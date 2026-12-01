@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modernization Operating Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: the question shift, then a four-quadrant wheel around "value", foundation strip, nine roles, series reading map, KPI vs DORA, revenue ranges drawn to one scale, improvement loop, first moves */
+:root {
+  --bg: #f2f4f5;
+  --surface: #ffffff;
+  --ink: #18202a;
+  --muted: #5a6573;
+  --line: #d6dce2;
+  --strat: #2f8a46;
+  --arch: #0e7f86;
+  --eng: #2958b8;
+  --data: #7442a6;
+  --strat-tint: #e3f3e7;
+  --arch-tint: #def2f3;
+  --eng-tint: #e5ecfa;
+  --data-tint: #efe7f8;
+  --gap: #b4442c;
+  --warn: #b98112;
+  --good: #2e7d40;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1217; --surface: #171c24; --ink: #e6eaf0; --muted: #a0abb8; --line: #2a323e;
+    --strat: #6cc47f; --arch: #4fc4ca; --eng: #86a9ec; --data: #bd9be2;
+    --strat-tint: #16301d; --arch-tint: #122f31; --eng-tint: #18243b; --data-tint: #261d36;
+    --gap: #ef8a70; --warn: #e5b955; --good: #6cc27d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1217; --surface: #171c24; --ink: #e6eaf0; --muted: #a0abb8; --line: #2a323e;
+  --strat: #6cc47f; --arch: #4fc4ca; --eng: #86a9ec; --data: #bd9be2;
+  --strat-tint: #16301d; --arch-tint: #122f31; --eng-tint: #18243b; --data-tint: #261d36;
+  --gap: #ef8a70; --warn: #e5b955; --good: #6cc27d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+
+/* hero */
+.hero { display: grid; gap: 16px; }
+.qs { display: grid; grid-template-columns: minmax(0,1fr) 40px minmax(0,1fr); gap: 10px; align-items: stretch; max-width: 760px; }
+.q { border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; }
+.q.old { background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.q.old b { text-decoration: line-through; text-decoration-color: var(--gap); text-decoration-thickness: 2px; }
+.q.new { background: var(--strat-tint); }
+.q.new b { color: var(--strat); }
+.q b { font-size: 19px; }
+.qs .arrow { display: grid; place-items: center; color: var(--muted); }
+
+/* wheel */
+.wheel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; position: relative; }
+.quad { border-radius: 16px; padding: 16px; background: var(--t); display: grid; gap: 10px; align-content: start; }
+.quad .hd { display: flex; gap: 8px; align-items: center; color: var(--c); font-weight: 700; font-size: 16px; }
+.quad .hd .ms { font-size: 24px; }
+.quad .boxes { display: grid; gap: 6px; }
+.box { background: var(--surface); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; }
+.box b { font-size: 14px; }
+.box span { font-size: 12px; color: var(--muted); }
+.q-strat { --c: var(--strat); --t: var(--strat-tint); }
+.q-arch { --c: var(--arch); --t: var(--arch-tint); }
+.q-eng { --c: var(--eng); --t: var(--eng-tint); }
+.q-data { --c: var(--data); --t: var(--data-tint); }
+.q-strat, .q-eng { padding-right: 70px; }
+.q-arch, .q-data { padding-left: 70px; }
+.core { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 120px; height: 120px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.3; padding: 14px; border: 6px solid var(--bg); }
+.core .ms { display: block; margin: 0 auto 2px; font-size: 26px; }
+.found { margin-top: 10px; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; }
+.f { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 4px; align-content: start; }
+.f .ms { font-size: 20px; color: var(--muted); }
+.f b { font-size: 13px; }
+.f span { font-size: 11px; color: var(--muted); }
+.foundlab { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: center; }
+
+/* roles */
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.role { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.role .ms { font-size: 24px; color: var(--muted); }
+.role b { display: block; font-size: 14px; }
+.role span { display: block; font-size: 12px; color: var(--muted); }
+.rolenote { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* series map */
+.series { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.s { display: grid; gap: 4px; align-content: start; border-top: 4px solid var(--c); }
+.s .n { font-size: 12px; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
+.s p { font-size: 13px; color: var(--muted); }
+.s.here { background: var(--strat-tint); border-color: transparent; border-top-color: var(--c); }
+.side { margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.side .card { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 8px; padding: 12px; font-size: 13px; }
+.side .card .ms { font-size: 22px; color: var(--muted); }
+.side b { display: block; font-size: 14px; }
+.side span.d { color: var(--muted); }
+
+/* kpi vs dora */
+.vs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.vsc { display: grid; gap: 10px; align-content: start; }
+.vrow { display: grid; grid-template-columns: 120px minmax(0,1fr) 90px; gap: 10px; align-items: center; font-size: 14px; }
+.vrow .bar { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+.vrow .bar i { display: block; height: 100%; border-radius: 6px; background: var(--c); }
+.vrow b { text-align: right; font-variant-numeric: tabular-nums; }
+.vsc .verdict { font-size: 13px; color: var(--muted); }
+.vsc .verdict b { color: var(--ink); }
+
+/* ranges */
+.ranges { display: grid; gap: 12px; }
+.rrow { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 12px; align-items: center; }
+.rrow .lab b { display: block; font-size: 14px; }
+.rrow .lab span { font-size: 12px; color: var(--muted); }
+.rtrack { position: relative; height: 26px; background: var(--bg); border-radius: 6px; }
+.rtrack .r { position: absolute; top: 3px; bottom: 3px; border-radius: 5px; background: var(--c); display: grid; place-items: center; color: var(--surface); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.axis { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 12px; }
+.ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rnote { font-size: 13px; color: var(--muted); }
+
+/* loop */
+.loop { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+.ls { display: grid; gap: 4px; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; position: relative; }
+.ls .ms { font-size: 22px; color: var(--strat); }
+.ls b { font-size: 14px; }
+.ls span { font-size: 12px; color: var(--muted); }
+.loopnote { margin-top: 8px; font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.loopnote .ms { font-size: 18px; }
+
+/* moves */
+.moves { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.move { display: grid; gap: 6px; align-content: start; }
+.move .ms { font-size: 26px; color: var(--strat); }
+.move p { font-size: 13px; color: var(--muted); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .found { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .series { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .vs { grid-template-columns: minmax(0,1fr); }
+  .loop { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .wheel { grid-template-columns: minmax(0,1fr); }
+  .core { position: static; transform: none; width: auto; height: auto; border-radius: 12px; border: 0; order: -1; }
+  .q-strat, .q-eng, .q-arch, .q-data { padding: 16px; }
+  .roles, .side, .moves { grid-template-columns: minmax(0,1fr); }
+  .qs { grid-template-columns: minmax(0,1fr); }
+  .qs .arrow { transform: rotate(90deg); height: 28px; }
+  .rrow, .axis { grid-template-columns: minmax(0,1fr); }
+  .axis > span:first-child { display: none; }
+  .vrow { grid-template-columns: 100px minmax(0,1fr) 80px; }
+  .loop { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 440px) {
+  .found, .series { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: rotated arrows were full-width and covered the boxes beside them */
+@media (max-width: 760px) { .arrow { justify-self: center; align-self: center; width: 28px; height: 28px; display: grid; place-items: center; flex: none; } }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Enterprise application modernization · ภาพ #1 ของซีรีส์</p>
+    <h1>วัด modernization<br>ด้วยมูลค่าที่สร้างได้</h1>
+    <p class="lead">องค์กรที่ได้เปรียบไม่ได้แค่ย้ายระบบขึ้น cloud แต่เปลี่ยนกลยุทธ์ สถาปัตยกรรม วิศวกรรม ข้อมูล AI ความปลอดภัย และวิธีทำงานไปทางเดียวกัน ภายใต้ operating model เดียว</p>
+    <div class="qs">
+      <div class="q old"><span class="eyebrow">คำถามเดิม</span><b>ย้ายไปกี่แอปแล้ว</b></div>
+      <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="q new"><span class="eyebrow">คำถามใหม่</span><b>สร้างมูลค่าที่วัดได้ไปเท่าไร</b></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Operating model</p>
+      <h2>สี่ส่วนในวงเดียว รอบการสร้างมูลค่า</h2>
+    </div>
+    <div class="wheel">
+      <div class="quad q-strat">
+        <div class="hd"><span class="ms" aria-hidden="true">flag</span>Strategy &amp; governance</div>
+        <div class="boxes">
+          <div class="box"><b>Strategy &amp; portfolio governance</b><span>จัดลำดับ portfolio · กำกับการลงทุน · value realization</span></div>
+        </div>
+      </div>
+      <div class="quad q-arch">
+        <div class="hd"><span class="ms" aria-hidden="true">account_tree</span>Architecture &amp; platforms</div>
+        <div class="boxes">
+          <div class="box"><b>Enterprise architecture</b><span>business · application · integration · technology</span></div>
+          <div class="box"><b>Platform engineering</b><span>golden paths · self-service · reusable components</span></div>
+          <div class="box"><b>Cloud &amp; infrastructure</b><span>hybrid/multi cloud · Kubernetes · IaC</span></div>
+        </div>
+      </div>
+      <div class="quad q-eng">
+        <div class="hd"><span class="ms" aria-hidden="true">build</span>Engineering &amp; operations</div>
+        <div class="boxes">
+          <div class="box"><b>Application modernization</b><span>8 R: retire · retain · replatform · refactor · rearchitect · rebuild · replace · repurchase</span></div>
+          <div class="box"><b>DevSecOps &amp; automation</b><span>CI/CD · test automation · shift left · policy as code</span></div>
+          <div class="box"><b>SRE &amp; observability</b><span>monitoring · tracing · AIOps · incident management</span></div>
+        </div>
+      </div>
+      <div class="quad q-data">
+        <div class="hd"><span class="ms" aria-hidden="true">database</span>Data &amp; AI intelligence</div>
+        <div class="boxes">
+          <div class="box"><b>Data &amp; AI enablement</b><span>data platform · data mesh · RAG · AI agents · MLOps</span></div>
+        </div>
+      </div>
+      <div class="core"><div><span class="ms" aria-hidden="true">diamond</span>สร้างมูลค่า<br>ให้องค์กร</div></div>
+    </div>
+    <div class="found">
+      <div class="f"><span class="ms" aria-hidden="true">groups</span><b>คนและวัฒนธรรม</b><span>upskilling · change management</span></div>
+      <div class="f"><span class="ms" aria-hidden="true">route</span><b>Process &amp; methods</b><span>agile · DevOps · lean · ITIL</span></div>
+      <div class="f"><span class="ms" aria-hidden="true">hub</span><b>Technology enablers</b><span>API · events · open standards</span></div>
+      <div class="f"><span class="ms" aria-hidden="true">handshake</span><b>Partners</b><span>ISV · startup · co-innovation</span></div>
+      <div class="f"><span class="ms" aria-hidden="true">eco</span><b>FinOps &amp; GreenOps</b><span>ต้นทุน · คาร์บอน</span></div>
+      <div class="f"><span class="ms" aria-hidden="true">gavel</span><b>Policy &amp; compliance</b><span>audit · privacy · ethics</span></div>
+    </div>
+    <p class="foundlab">ฐานหกอย่างที่ทำให้สี่ส่วนข้างบนทำงานได้จริง</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ใครทำอะไร</p>
+      <h2>เก้าบทบาท แต่ละเรื่องมีผู้รับผิดชอบสุดท้ายคนเดียว</h2>
+    </div>
+    <div class="roles">
+      <div class="role"><span class="ms" aria-hidden="true">account_balance</span><div><b>CEO / บอร์ด</b><span>กลยุทธ์ กำกับ รับรู้มูลค่า</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">memory</span><div><b>CIO / CTO</b><span>กลยุทธ์และการส่งมอบเทคโนโลยี</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">payments</span><div><b>CFO</b><span>การลงทุน ต้นทุน FinOps</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">shield_lock</span><div><b>CISO</b><span>ความปลอดภัย ความเสี่ยง compliance</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">storefront</span><div><b>ผู้นำธุรกิจ</b><span>ความต้องการ ลำดับความสำคัญ ผลลัพธ์</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">architecture</span><div><b>Enterprise architect</b><span>สถาปัตยกรรม มาตรฐาน governance</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">code</span><div><b>Developer / SRE</b><span>สร้าง ดูแล ปรับปรุง</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">insights</span><div><b>ผู้นำข้อมูลและ AI</b><span>มูลค่าจากข้อมูล นวัตกรรม AI</span></div></div>
+      <div class="role"><span class="ms" aria-hidden="true">diversity_3</span><div><b>ผู้ขาย / พาร์ตเนอร์</b><span>ระบบนิเวศ นวัตกรรมร่วม</span></div></div>
+    </div>
+    <p class="rolenote">บทบาทในภาพบอกแค่ว่าใครเกี่ยวข้อง ต้องทำ RACI เพิ่มเพื่อระบุว่าใครเป็นผู้ตัดสินสุดท้าย</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">แผนที่ซีรีส์ในคลังความรู้</p>
+      <h2>อ่านเรียงสี่ภาพ แล้วเสริมด้วยสามเรื่อง</h2>
+    </div>
+    <div class="series">
+      <article class="card s here" style="--c: var(--strat)"><span class="n">#1 · ภาพนี้</span><h3>Operating model</h3><p>ใครทำอะไร วัดอะไร</p></article>
+      <article class="card s" style="--c: var(--arch)"><span class="n">#2</span><h3>Capability &amp; value stream</h3><p>ลงทุน capability ไหน</p></article>
+      <article class="card s" style="--c: var(--eng)"><span class="n">#3</span><h3>Portfolio &amp; 7R</h3><p>แอปไหนทำอะไร</p></article>
+      <article class="card s" style="--c: var(--data)"><span class="n">#4</span><h3>Target architecture</h3><p>จะไปถึงภาพไหน</p></article>
+    </div>
+    <div class="side">
+      <div class="card"><span class="ms" aria-hidden="true">dashboard</span><div><b>Blueprint 10 โดเมน</b><span class="d">ภาพรวมครบทุกโดเมน</span></div></div>
+      <div class="card"><span class="ms" aria-hidden="true">savings</span><div><b>FinOps &amp; economics</b><span class="d">เงินไปไหน ได้อะไร</span></div></div>
+      <div class="card"><span class="ms" aria-hidden="true">gavel</span><div><b>10 คำถามก่อนอนุมัติ</b><span class="d">ควรอนุมัติไหม</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เป้า KPI ในภาพ เทียบ DORA 2024 ระดับ elite</p>
+      <h2>ตั้งเป้าเองโดยไม่ได้อิงเกณฑ์</h2>
+    </div>
+    <div class="vs">
+      <div class="card vsc">
+        <h3>Change failure rate (ยิ่งต่ำยิ่งดี)</h3>
+        <div class="vrow" style="--c: var(--warn)"><span>เป้าในภาพ</span><div class="bar"><i style="width:100%"></i></div><b>&lt; 10%</b></div>
+        <div class="vrow" style="--c: var(--good)"><span>DORA elite</span><div class="bar"><i style="width:50%"></i></div><b>≤ 5%</b></div>
+        <p class="verdict"><b>หลวมกว่า</b> เกณฑ์ elite สองเท่า</p>
+      </div>
+      <div class="card vsc">
+        <h3>เวลากู้คืนระบบ (ยิ่งสั้นยิ่งดี)</h3>
+        <div class="vrow" style="--c: var(--eng)"><span>เป้าในภาพ</span><div class="bar"><i style="width:50%"></i></div><b>&lt; 30 นาที</b></div>
+        <div class="vrow" style="--c: var(--good)"><span>DORA elite</span><div class="bar"><i style="width:100%"></i></div><b>&lt; 60 นาที</b></div>
+        <p class="verdict"><b>เข้มกว่า</b> เกณฑ์ elite ครึ่งหนึ่ง</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตัวเลขรายได้ในซีรีส์เดียวกัน · สเกล 0–25%</p>
+      <h2>สามภาพ สามช่วง ไม่มีแหล่งอ้างอิง</h2>
+    </div>
+    <div class="card ranges">
+      <div class="rrow"><div class="lab"><b>10 คำถามก่อนอนุมัติ</b><span>potential revenue growth</span></div><div class="rtrack"><span class="r" style="left:20%;width:28%;background:var(--muted)">5–12%</span></div></div>
+      <div class="rrow"><div class="lab"><b>#2 Capability</b><span>revenue growth target</span></div><div class="rtrack"><span class="r" style="left:40%;width:40%;background:var(--arch)">10–20%</span></div></div>
+      <div class="rrow"><div class="lab"><b>#1 Operating model</b><span>revenue growth</span></div><div class="rtrack"><span class="r" style="left:60%;width:40%;background:var(--strat)">15–25%</span></div></div>
+      <div class="axis"><span></span><div class="ticks"><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span><span>25%</span></div></div>
+      <p class="rnote">ช่วงที่ตั้งขึ้นต่างกันแม้เป็นผู้เขียนคนเดียว ใช้เป็นสมมติฐานได้ แต่ต้องวัด baseline ขององค์กรเอง</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">วงปรับปรุงต่อเนื่อง</p>
+      <h2>วัด เรียน ปรับ คิดใหม่ ทำให้ดีขึ้น แล้ววนซ้ำ</h2>
+    </div>
+    <div class="loop">
+      <div class="ls"><span class="ms" aria-hidden="true">analytics</span><b>Measure</b><span>KPI และตัวชี้วัด</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">school</span><b>Learn</b><span>insight และ feedback</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">tune</span><b>Optimize</b><span>ต้นทุนและประสิทธิภาพ</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">lightbulb</span><b>Innovate</b><span>capability ใหม่</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">autorenew</span><b>Improve</b><span>process และแพลตฟอร์ม</span></div>
+    </div>
+    <p class="loopnote"><span class="ms" aria-hidden="true">event_repeat</span>ทบทวนรายไตรมาส เทียบผลจริงกับเป้า</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เริ่มจากตรงไหน (ความเห็น)</p>
+      <h2>สามอย่างก่อนจัดโครงสร้างใหม่</h2>
+    </div>
+    <div class="moves">
+      <article class="card move"><span class="ms" aria-hidden="true">summarize</span><h3>เปลี่ยนรายงานโปรแกรม</h3><p>นับว่ามีกี่บรรทัดที่เป็นผลธุรกิจ แล้วใส่ KPI ผลธุรกิจ 3 ตัวพร้อม baseline</p></article>
+      <article class="card move"><span class="ms" aria-hidden="true">badge</span><h3>ตั้งเจ้าของสี่ส่วน</h3><p>แต่ละส่วนมีผู้รับผิดชอบสุดท้ายคนเดียว และทำ RACI ของเก้าบทบาท</p></article>
+      <article class="card move"><span class="ms" aria-hidden="true">filter_alt</span><h3>เลือก 2–3 กล่องก่อน</h3><p>จากแปดกล่องงาน เลือกตัวที่ผูกกับเป้าธุรกิจมากที่สุด แล้วค่อยขยาย</p></article>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">คำถามของผู้บริหารไม่ใช่ย้ายไปกี่แอป แต่โปรแกรมนี้สร้างมูลค่าที่วัดได้ไปเท่าไร</p>
+    <p class="src">ที่มา: โน้ต “Enterprise Application Modernization — Executive Operating Model” (13 พ.ย. 2026) จาก infographic #1 และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · เกณฑ์ DORA 2024 ระดับ elite จากรายงาน DORA 2024 ผ่านบทความสรุป (Octopus, InfoQ) · ช่วงรายได้มาจากภาพในซีรีส์ ไม่มีแหล่งอ้างอิง · ส่วน "เริ่มจากตรงไหน" เป็นความเห็น</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strategic governance architecture (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: portrait poster ~800 px, pale ground)
+   header: left series label + "Post 10 of 20" | centre navy title, sub-title, domain line, gold rule, tagline | right keyword list
+   row: left panel "why governance matters" (text + 5 icon rows) | centre wheel: navy arc label with 6 words, hub navy circle, 6 coloured petal circles (gold top, green top-right, red bottom-right, orange bottom, purple bottom-left, blue top-left) with curved arrows | right: 6 coloured question circles + 6 output rows
+   principles band: navy title, 5 icon columns
+   row: red "cost of weak" | quote | green "result of strong"
+   chevron row: 7 layers, governance highlighted green · tagline
+   footer text */
+:root { --bg:#f2f6fb; --panel:#ffffff; --line:#d3deec; --ink:#14213a; --muted:#4c5872;
+  --navy:#0f2f63; --gold:#f2b51c; --green:#2e9a4f; --red:#d4372b; --orange:#ea7a1c; --purple:#6a3fbf; --blue:#2a68c4; --teal:#1f9aa0; --white:#ffffff;
+  --redbg:#fdecea; --greenbg:#e8f6ec; --bluebg:#eaf1fb; --purplebg:#f1ecfb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1420; --panel:#172133; --line:#2b3a55; --ink:#e6ecf6; --muted:#a3afc6;
+  --navy:#0b2148; --gold:#f5c03e; --green:#55b56d; --red:#ec6b5b; --orange:#f09a4c; --purple:#9b78e6; --blue:#5b98e6; --teal:#45b7cc; --white:#ffffff;
+  --redbg:#3a1e1c; --greenbg:#17321f; --bluebg:#1b2a44; --purplebg:#261f40; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1420; --panel:#172133; --line:#2b3a55; --ink:#e6ecf6; --muted:#a3afc6;
+  --navy:#0b2148; --gold:#f5c03e; --green:#55b56d; --red:#ec6b5b; --orange:#f09a4c; --purple:#9b78e6; --blue:#5b98e6; --teal:#45b7cc; --white:#ffffff;
+  --redbg:#3a1e1c; --greenbg:#17321f; --bluebg:#1b2a44; --purplebg:#261f40; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Google Sans", "Prompt", system-ui, sans-serif; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.poster { max-width: 1000px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 12px; }
+header { display: grid; grid-template-columns: 110px minmax(0, 1fr) 110px; gap: 12px; align-items: start; text-align: center; }
+header .l { text-align: left; font-size: 11px; letter-spacing: .08em; line-height: 1.5; color: var(--navy); }
+header .l b { display: block; margin-top: 8px; font-size: 13px; letter-spacing: 0; }
+header .r { text-align: left; font-size: 10.5px; letter-spacing: .06em; line-height: 1.5; color: var(--navy); border-left: 1px solid var(--line); padding-left: 8px; }
+header h1 { margin: 0; color: var(--navy); font-size: clamp(24px, 4vw, 38px); font-weight: 800; line-height: 1.1; }
+header h2 { margin: 2px 0; color: var(--navy); font-size: clamp(18px, 2.8vw, 26px); font-weight: 700; }
+header p { margin: 0; font-size: 14px; color: var(--muted); }
+header .tg { border-top: 2px solid var(--gold); margin-top: 6px; padding-top: 6px; color: var(--navy); }
+.row3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; color: var(--navy); line-height: 1.15; }
+.why p { margin: 0 0 12px; font-size: 14px; }
+.why div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 12px; font-size: 13.5px; }
+.why .ms { font-size: 30px; }
+.wheel { --s: 480px; position: relative; width: 100%; max-width: var(--s); aspect-ratio: 1 / 1.05; margin: 0 auto; }
+.ring { position: absolute; inset: 14% 4% 0 4%; border-radius: 50%; background: radial-gradient(circle, #e2ecf9 55%, #c9dbf2 100%); box-shadow: inset 0 0 0 10px #dce8f7; }
+.arc { position: absolute; left: 8%; right: 8%; top: 0; height: 15%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: var(--navy); color: var(--white); text-align: center; padding-top: 2.5%; font-weight: 800; font-size: clamp(12px, 2.2vw, 17px); letter-spacing: .06em; }
+.arc small { display: block; font-weight: 400; font-size: clamp(9px, 1.5vw, 11.5px); letter-spacing: .02em; opacity: .9; margin-top: 2px; }
+.hub { position: absolute; left: 50%; top: 58%; width: 29%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--navy); color: var(--white); display: grid; place-items: center; text-align: center; padding: 6%; box-shadow: 0 0 0 5px var(--white), 0 6px 14px rgba(15,47,99,.35); }
+.hub b { font-size: clamp(13px, 2.2vw, 18px); line-height: 1.15; display: block; }
+.hub small { font-size: clamp(8.5px, 1.3vw, 11px); opacity: .9; display: block; margin-top: 4px; }
+.pet { position: absolute; width: 27%; aspect-ratio: 1; border-radius: 50%; background: var(--pc); color: var(--white); display: grid; align-content: center; justify-items: center; text-align: center; padding: 4%; transform: translate(-50%, -50%); box-shadow: 0 4px 10px rgba(15,47,99,.25); }
+.pet .ms { font-size: clamp(18px, 3.2vw, 28px); }
+.pet b { font-size: clamp(10px, 1.7vw, 13.5px); line-height: 1.1; }
+.pet i { font-style: normal; font-size: clamp(8.5px, 1.35vw, 11px); font-weight: 700; opacity: .95; }
+.pet small { display: none; font-size: clamp(7.5px, 1.2vw, 10px); line-height: 1.25; opacity: .95; margin-top: 2px; }
+.pet.dark { color: var(--navy); }
+.qs div { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+.qs i { width: 28px; height: 28px; border-radius: 50%; color: var(--white); font-style: normal; font-weight: 800; display: grid; place-items: center; }
+.outs div { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.outs .ms { color: var(--navy); font-size: 22px; }
+.stack { display: grid; gap: 12px; }
+.princ { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.princ h3 { margin: 0; background: var(--navy); color: var(--white); text-align: center; padding: 8px; font-size: 18px; letter-spacing: .03em; }
+.princ .row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.princ .row div { text-align: center; padding: 12px 8px; border-right: 1px solid var(--line); display: grid; justify-items: center; gap: 4px; font-size: 13px; }
+.princ .row div:last-child { border-right: 0; }
+.princ .ms { font-size: 32px; color: var(--navy); }
+.princ b { font-size: 14px; letter-spacing: .03em; }
+.row3b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; }
+.weak { background: var(--redbg); border: 1px solid #f3c2bb; border-radius: 10px; padding: 12px; }
+.strong { background: var(--greenbg); border: 1px solid #bfe3c9; border-radius: 10px; padding: 12px; }
+.weak h3 { color: var(--red); margin: 0 0 8px; font-size: 16px; } .strong h3 { color: var(--green); margin: 0 0 8px; font-size: 16px; }
+.weak li, .strong li { list-style: none; font-size: 13.5px; padding: 3px 0; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; }
+.weak ul, .strong ul { margin: 0; padding: 0; }
+.weak .ms { color: var(--red); font-size: 20px; } .strong .ms { color: var(--green); font-size: 20px; }
+.quote { background: var(--bluebg); border-radius: 10px; padding: 16px; text-align: center; font-size: 15px; color: var(--navy); display: grid; align-content: center; }
+.quote::before { content: "\201C"; font-size: 48px; line-height: .5; color: var(--blue); text-align: left; display: block; }
+.quote::after { content: "\201D"; font-size: 48px; line-height: .5; color: var(--blue); text-align: right; display: block; margin-top: 14px; }
+.layers { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.layers h3 { margin: 0 0 8px; text-align: center; color: var(--navy); font-size: 15px; letter-spacing: .04em; }
+.chev { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.chev div { background: var(--bluebg); color: var(--navy); font-size: 12px; font-weight: 600; text-align: center; padding: 10px 14px 10px 16px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%); display: grid; place-items: center; line-height: 1.2; }
+.chev div:first-child { background: var(--navy); color: var(--white); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.chev div.me { background: var(--green); color: var(--white); }
+.tagline { text-align: center; font-size: 11.5px; letter-spacing: .1em; color: var(--navy); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
+footer { display: grid; grid-template-columns: 1fr auto; gap: 12px; color: var(--navy); }
+footer b { display: block; font-size: 15px; }
+footer span { font-size: 12.5px; font-style: italic; color: var(--muted); }
+footer .au { text-align: right; }
+.credit { font-size: 11px; color: var(--muted); text-align: center; }
+@media (max-width: 860px) {
+  header { grid-template-columns: 1fr; } header .l, header .r { display: none; }
+  .row3, .row3b { grid-template-columns: 1fr; }
+  .princ .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .princ .row div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .chev { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } .chev div, .chev div:first-child { clip-path: none; border-radius: 6px; }
+  footer { grid-template-columns: 1fr; } footer .au { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <header>
+    <div class="l">ENTERPRISE<br>STRATEGY<br>MANAGEMENT<br>SERIES<b>ตอนที่ 10 จาก 20</b></div>
+    <div><h1>กลยุทธ์ถูกกำกับอย่างไร</h1><h2>Strategic Governance Architecture</h2><p>หนึ่งในโดเมนของ AI-Era Enterprise Strategy Management Architecture (AIEAF – ESMS)</p><p class="tg">จากการกำกับสู่ผลลัพธ์ | จากความรับผิดสู่มูลค่าที่ยั่งยืน</p></div>
+    <div class="r">PEOPLE<br>INSIGHTS<br>TECHNOLOGY<br>GOVERNANCE<br>FOR A BETTER<br>TOMORROW</div>
+  </header>
+
+  <div class="row3">
+    <div class="card why"><h3>ทำไม governance จึงสำคัญ</h3>
+      <p>กลยุทธ์กำกับตัวเองไม่ได้ ถ้าไม่มีสถาปัตยกรรม governance ที่ตั้งใจออกแบบ แม้กลยุทธ์ที่ดีที่สุดก็เสียทิศ แรงส่ง และมูลค่าได้</p>
+      <div><span class="ms" aria-hidden="true" style="color:var(--red)">track_changes</span>เจตนาและการลงมือไปทางเดียวกัน</div>
+      <div><span class="ms" aria-hidden="true" style="color:var(--green)">shield</span>มีความรับผิดชัดเจน</div>
+      <div><span class="ms" aria-hidden="true" style="color:var(--purple)">groups</span>ตัดสินใจบนข้อมูล</div>
+      <div><span class="ms" aria-hidden="true" style="color:var(--orange)">warning</span>เห็นและบริหารความเสี่ยงเชิงกลยุทธ์</div>
+      <div><span class="ms" aria-hidden="true" style="color:var(--blue)">settings</span>เรียนรู้และปรับตัวต่อเนื่อง</div>
+    </div>
+
+    <div class="wheel" role="img" aria-label="วงล้อ 6 หน้าที่ของ governance รอบแกน ESMS">
+      <div class="ring"></div>
+      <div class="arc">STRATEGIC GOVERNANCE ARCHITECTURE<small>People | Processes | Policies | Information | Technology | Culture</small></div>
+      <div class="pet dark" style="--pc:var(--gold); left:50%; top:28%"><span class="ms" aria-hidden="true">account_balance</span><b>STRATEGIC OVERSIGHT</b><i>บอร์ด / สภา</i><small>กำหนดทิศ · ดูแลความรับผิด · ติดตามมูลค่าระยะยาว</small></div>
+      <div class="pet" style="--pc:var(--green); left:80%; top:43%"><span class="ms" aria-hidden="true">groups</span><b>STRATEGIC DIRECTION</b><i>Executive Strategy Committee</i><small>แปลงเป็นลำดับความสำคัญ · จัดสรรทรัพยากร</small></div>
+      <div class="pet" style="--pc:var(--red); left:80%; top:74%"><span class="ms" aria-hidden="true">shield</span><b>STRATEGIC COORDINATION</b><i>ESMO</i><small>ประสาน ESMS · ส่ง intelligence · สนับสนุนการตัดสินใจ</small></div>
+      <div class="pet" style="--pc:var(--orange); left:50%; top:88%"><span class="ms" aria-hidden="true">settings</span><b>DECISION RIGHTS</b><i>ใครตัดสิน</i><small>สิทธิ์ตัดสินชัด · กลไกยกระดับ · โปร่งใส</small></div>
+      <div class="pet" style="--pc:var(--purple); left:20%; top:74%"><span class="ms" aria-hidden="true">description</span><b>STRATEGIC ACCOUNTABILITY</b><i>ใครเป็นเจ้าของผลลัพธ์</i><small>บทบาทชัด · รับผิดต่อผลงาน · มีผลตามมา</small></div>
+      <div class="pet" style="--pc:var(--blue); left:20%; top:43%"><span class="ms" aria-hidden="true">groups</span><b>REVIEW &amp; ADAPTATION</b><small>ทบทวนผลงาน · ท้าทายสมมติฐาน · ขับการปรับกลยุทธ์</small></div>
+      <div class="hub"><div><span class="ms" aria-hidden="true">explore</span><b>ESMS<br>GOVERNANCE<br>ARCHITECTURE</b><small>Oversight | Direction | Coordination | Accountability | Assurance | Adaptation</small></div></div>
+    </div>
+
+    <div class="stack">
+      <div class="card qs" style="background:var(--greenbg)"><h3>คำถามสำคัญของ governance</h3>
+        <div><i style="background:var(--green)">?</i>ใครอนุมัติเจตนากลยุทธ์</div>
+        <div><i style="background:var(--blue)">?</i>ใครกำกับกลยุทธ์และให้ผู้บริหารรับผิด</div>
+        <div><i style="background:var(--purple)">?</i>ตัดสินใจเชิงกลยุทธ์อย่างไร</div>
+        <div><i style="background:var(--orange)">?</i>ทบทวนผลงานเชิงกลยุทธ์อย่างไร</div>
+        <div><i style="background:var(--red)">?</i>บริหารความเสี่ยงและโอกาสอย่างไร</div>
+        <div><i style="background:var(--teal)">?</i>ปรับตัวอย่างไรเมื่อสถานการณ์เปลี่ยน</div>
+      </div>
+      <div class="card outs" style="background:var(--purplebg)"><h3>ผลลัพธ์ที่ต้องมี</h3>
+        <div><span class="ms" aria-hidden="true">description</span>Strategic Governance Framework</div>
+        <div><span class="ms" aria-hidden="true">account_tree</span>Decision Rights Matrix</div>
+        <div><span class="ms" aria-hidden="true">groups</span>Strategic Accountability Model</div>
+        <div><span class="ms" aria-hidden="true">calendar_month</span>Strategic Review Framework</div>
+        <div><span class="ms" aria-hidden="true">settings</span>Governance Calendar</div>
+        <div><span class="ms" aria-hidden="true">assignment</span>ESMO Charter</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="princ"><h3>หลักการ governance ของ ESMS</h3>
+    <div class="row">
+      <div><span class="ms" aria-hidden="true">balance</span><b>ชัดเจน</b>บทบาท สิทธิ์ตัดสิน และความรับผิดชัด</div>
+      <div><span class="ms" aria-hidden="true">shield</span><b>เชื่อมโยง</b>ต่อกลยุทธ์กับผลงาน ความเสี่ยง ทรัพยากร และการส่งมอบ</div>
+      <div><span class="ms" aria-hidden="true">visibility</span><b>โปร่งใส</b>ตัดสินบนหลักฐาน รายงานเปิดเผย</div>
+      <div><span class="ms" aria-hidden="true">sync</span><b>ปรับตัวได้</b>ทบทวนสม่ำเสมอและพร้อมปรับ</div>
+      <div><span class="ms" aria-hidden="true">groups</span><b>เน้นมูลค่า</b>ผลลัพธ์ที่ยั่งยืนระยะยาว</div>
+    </div>
+  </div>
+
+  <div class="row3b">
+    <div class="weak"><h3>ต้นทุนของ governance ที่อ่อน</h3><ul>
+      <li><span class="ms" aria-hidden="true">cancel</span>ลำดับความสำคัญขัดกัน</li><li><span class="ms" aria-hidden="true">cancel</span>กลยุทธ์เบี่ยง</li><li><span class="ms" aria-hidden="true">cancel</span>ลงทุนไม่ตรง</li>
+      <li><span class="ms" aria-hidden="true">cancel</span>ความรับผิดอ่อน</li><li><span class="ms" aria-hidden="true">cancel</span>ตัดสินใจแยกส่วน</li><li><span class="ms" aria-hidden="true">cancel</span>พลาดโอกาสเชิงกลยุทธ์</li></ul></div>
+    <div class="quote">กลยุทธ์ไม่ได้ฝังเป็นสถาบันได้ด้วยผู้นำอย่างเดียว แต่ด้วยสถาปัตยกรรม governance ที่กำหนดการกำกับ ความรับผิด สิทธิ์ตัดสิน กลไกทบทวน และการปรับกลยุทธ์</div>
+    <div class="strong"><h3>ผลของ governance ที่แข็ง</h3><ul>
+      <li><span class="ms" aria-hidden="true">check_circle</span>ทิศทางชัด</li><li><span class="ms" aria-hidden="true">check_circle</span>ตัดสินใจสอดคล้อง</li><li><span class="ms" aria-hidden="true">check_circle</span>ลงมือดีขึ้น</li>
+      <li><span class="ms" aria-hidden="true">check_circle</span>รับผิดมากขึ้น</li><li><span class="ms" aria-hidden="true">check_circle</span>บริหารความเสี่ยงเชิงรุก</li><li><span class="ms" aria-hidden="true">check_circle</span>เรียนรู้และปรับตัวต่อเนื่อง</li><li><span class="ms" aria-hidden="true">check_circle</span>มูลค่าเชิงกลยุทธ์ที่ยั่งยืน</li></ul></div>
+  </div>
+
+  <div class="layers"><h3>STRATEGIC GOVERNANCE ARCHITECTURE ใน AIEAF – ESMS</h3>
+    <div class="chev"><div>Strategic Intent</div><div class="me">Strategic Governance Architecture</div><div>Strategic Intelligence Architecture</div><div>Strategic Business Architecture</div><div>Information Architecture</div><div>Application Architecture</div><div>Technology Architecture</div></div>
+    <p class="tagline">สถาปัตยกรรมที่เชื่อมกัน · กลยุทธ์ที่ฉลาด · มูลค่าที่ยั่งยืน</p>
+  </div>
+
+  <footer><div><b>Enterprise Strategy Management Systems (ESMS)</b><span>capability เพื่ออนาคตที่ฉลาดและปรับตัวได้มากขึ้น</span></div>
+    <div class="au"><b>Gaitsewe Lenepa</b><span>Strategy &amp; Enterprise Transformation Management Leader<br>Enterprise Strategy Management (ESMS) Thought Leader</span></div></footer>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "How Is Strategy Governed? — Strategic Governance Architecture" (ESMS Post 10 of 20) โดย Gaitsewe Lenepa · ไม่ได้ใส่ภาพภูเขา</p>
+</div>
+
+</body>
+</html>

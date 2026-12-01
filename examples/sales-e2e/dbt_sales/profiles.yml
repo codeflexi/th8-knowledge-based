@@ -1,0 +1,23 @@
+sales:
+  target: dev
+  outputs:
+    # รันในเครื่อง: DuckDB ไฟล์เดียว ไม่ต้องติดตั้ง server
+    dev:
+      type: duckdb
+      path: sales_dev.duckdb
+      threads: 4
+
+    # รันบน Microsoft Fabric Warehouse (ต้องติดตั้ง dbt-fabric และ ODBC Driver 18)
+    # ค่าทั้งหมดมาจาก env var — ห้ามใส่ secret ลงไฟล์นี้
+    fabric:
+      type: fabric
+      driver: "ODBC Driver 18 for SQL Server"
+      server: "{{ env_var('FABRIC_SQL_ENDPOINT', '') }}"
+      port: 1433
+      database: "{{ env_var('FABRIC_WAREHOUSE', '') }}"
+      schema: dbo
+      authentication: ServicePrincipal
+      tenant_id: "{{ env_var('AZURE_TENANT_ID', '') }}"
+      client_id: "{{ env_var('AZURE_CLIENT_ID', '') }}"
+      client_secret: "{{ env_var('AZURE_CLIENT_SECRET', '') }}"
+      threads: 4

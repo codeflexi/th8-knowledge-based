@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TH8 AI Workflow Pilot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: a service staircase — four steps a client climbs, then the 4-week sprint and its three possible verdicts */
+:root { --bg:#f6f6f5; --paper:#ffffff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#fbeeee; --b:#2f2f33; --b-soft:#f0f0f1; --c:#8c2f39; --c-soft:#f6eaeb;
+  --alert:#b3261e; --alert-soft:#fde9e7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; color-scheme: dark; }
+.owl { width:22px; height:22px; flex:none; }
+.eyebrow { display:flex; align-items:center; gap:8px; }
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+.stairs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; align-items:end; }
+.st { background:var(--paper); border:1px solid var(--rule); border-top:4px solid var(--a); border-radius:8px; padding:14px; display:grid; gap:6px; align-content:start; min-width:0; }
+.st:nth-child(1) { min-height:170px; border-top-color:var(--muted); }
+.st:nth-child(2) { min-height:215px; }
+.st:nth-child(3) { min-height:270px; border-top-color:var(--b); background:var(--b-soft); }
+.st:nth-child(4) { min-height:320px; border-top-color:var(--c); }
+.st .n { font-size:13px; color:var(--muted); letter-spacing:.06em; }
+.st b { font-size:18px; line-height:1.25; }
+.st .p { font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; }
+.st:nth-child(3) .p { color:var(--b); } .st:nth-child(4) .p { color:var(--c); }
+.st .t { font-size:13.5px; color:var(--muted); }
+.st .d { font-size:14.5px; }
+.promise { font-size:clamp(18px,2.4vw,22px); font-weight:600; border-left:3px solid var(--a); padding:4px 0 4px 14px; max-width:46ch; }
+.route { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.verdict { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.verdict div { border-radius:8px; padding:12px 14px; display:grid; gap:4px; }
+.verdict b { font-size:17px; display:flex; gap:6px; align-items:center; }
+.verdict span { font-size:14.5px; }
+.v1 { background:var(--b-soft); } .v1 b { color:var(--b); }
+.v2 { background:var(--c-soft); } .v2 b { color:var(--c); }
+.v3 { background:var(--alert-soft); } .v3 b { color:var(--alert); }
+.vs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-top:14px; }
+.vs div { background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:12px; display:grid; gap:4px; align-content:start; min-width:0; }
+.vs .k { font-size:12.5px; color:var(--muted); letter-spacing:.04em; }
+.vs b { font-size:16px; line-height:1.3; }
+.vs span.d { font-size:14px; color:var(--muted); }
+.vs .start { border-color:var(--a); background:var(--a-soft); }
+.vs .start .k { color:var(--a); font-weight:600; }
+@media (max-width:860px) { .vs { grid-template-columns:1fr; } }
+.tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; }
+.tools div { border-top:2px solid var(--ink); padding-top:10px; display:grid; gap:4px; }
+.tools b { font-size:17px; } .tools b i { font-style:normal; color:var(--a); }
+.tools span { font-size:15px; color:var(--muted); }
+@media (max-width:760px) { .tools { grid-template-columns:1fr; gap:16px; } }
+.who { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; }
+.who div { border-top:2px solid var(--a); padding-top:10px; display:grid; gap:4px; }
+.who b { font-size:16px; }
+.who span { font-size:15px; color:var(--muted); }
+.gates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; }
+.gates div { padding:10px 0; border-top:1px solid var(--rule); display:grid; gap:6px; }
+.gates b { font-size:16px; }
+.gates .g { font-size:14.5px; color:var(--a); font-weight:600; display:flex; gap:6px; align-items:center; }
+.gates ul { margin:0; padding-left:18px; font-size:14.5px; display:grid; gap:3px; }
+@media (max-width:860px) {
+  .stairs, .verdict, .who, .gates { grid-template-columns:1fr; }
+  .st { min-height:0 !important; }
+  .route { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg>TH8 · บริการ AI Implementation</p>
+    <h1>มองทั้งเส้นงาน ลอง AI ที่จุดเดียว วัดผลก่อนขยาย</h1>
+    <p class="lead">ไม่ขายเครื่องมือ ไม่เริ่มจากคอร์ส วาด value stream ทั้งองค์กรก่อน หาคอขวด แล้วทดลองกับคนทำงานจริงที่จุดเดียว 4 สัปดาห์ ให้ตัวเลขเป็นคนตัดสิน</p>
+    <div class="stairs" role="img" aria-label="บันไดบริการ 4 ขั้น จากคุยฟรีถึงโค้ชรายเดือน">
+      <div class="st"><span class="n">ขั้น 0</span><b>AI Workflow Check</b><span class="p">ฟรี</span><span class="t">45 นาที ออนไลน์</span><span class="d">รู้ว่างานไหนเหมาะหรือไม่เหมาะกับ AI</span></div>
+      <div class="st"><span class="n">ขั้น 1</span><b>Diagnostic</b><span class="p">฿25,000</span><span class="t">workshop ครึ่งวัน + สรุปใน 3 วัน</span><span class="d">แผนที่ value stream 5–8 ช่วง, คอขวดและจุดที่คุ้มลอง AI 1–3 จุด, baseline, ข้อเสนอ pilot หน้าเดียว</span></div>
+      <div class="st"><span class="n">ขั้น 2 · บริการหลัก</span><b>Pilot Sprint</b><span class="p">฿80–150K</span><span class="t">4 สัปดาห์ · 3 รายแรก ฿45,000</span><span class="d">งานจริงหนึ่งจุดในเส้นงาน ตัวเลขก่อน-หลัง และคำแนะนำ ขยาย / ปรับ / หยุด</span></div>
+      <div class="st"><span class="n">ขั้น 3</span><b>Adoption Coach</b><span class="p">฿35–60K/เดือน</span><span class="t">ขั้นต่ำ 3 เดือน</span><span class="d">โค้ช 2 ครั้งต่อเดือน ทบทวนตัวเลข และขยายไปช่วงถัดไปของเส้นงานทุก 2–3 เดือน</span></div>
+    </div>
+    <p class="cap">ราคาเป็นบาท ไม่รวม VAT และยังเป็นสมมติฐานที่ต้องทดสอบกับลูกค้าจริง <span class="tag">สมมติฐาน</span> · Diagnostic หักคืนถ้าซื้อ Sprint ภายใน 30 วัน</p>
+  </section>
+
+  <section>
+    <h2>เริ่มกับใคร และเริ่มตรงไหนในเส้นงาน</h2>
+    <p class="promise">"ผมช่วยองค์กรหาจุดที่ AI สร้างมูลค่าจริงตลอดเส้นงาน ลองกับงานจริง 4 สัปดาห์ วัดผลก่อน-หลัง แล้วค่อยตัดสินใจว่าจะขยายไหม"</p>
+    <div class="who">
+      <div><b>ผู้บริหารที่ดูแลงานข้ามฝ่าย</b><span>CEO, COO, CFO หรือหัวหน้า transformation ในบริษัทรายได้ราว ฿500–5,000 ล้านต่อปี</span></div>
+      <div><b>วิธีเริ่ม</b><span>Diagnostic วาดทั้งเส้นก่อน แล้วเลือกจุดเดียวที่วัดง่ายและคุ้มที่สุดมาทำ Pilot</span></div>
+      <div><b>ยังไม่เหมาะใน 90 วันแรก</b><span>ธนาคารและประกัน เพราะการจัดซื้อและการกำกับใช้เวลานาน</span></div>
+    </div>
+    <div class="vs" role="img" aria-label="value stream 5 ช่วงและงานที่ pilot ได้ในแต่ละช่วง"><div class=""><span class="k">ช่วง 1</span><b>หาลูกค้าและขาย</b><span class="d">ใบเสนอราคา สรุปความต้องการลูกค้า</span></div><div class=""><span class="k">ช่วง 2</span><b>วางแผนและจัดซื้อ</b><span class="d">เอกสารประชุม S&amp;OP อีเมลตามของ สรุปสัญญา</span></div><div class=""><span class="k">ช่วง 3</span><b>ผลิตและส่งมอบ</b><span class="d">เอกสารส่งของ ตามสถานะคำสั่งซื้อ</span></div><div class="start"><span class="k">ช่วง 4 · เริ่มง่ายสุด</span><b>วางบิล เก็บเงิน ปิดงบ</b><span class="d">ตรวจใบแจ้งหนี้ กระทบยอด สรุปผลปิดงบ</span></div><div class=""><span class="k">ช่วง 5</span><b>บริการหลังขาย</b><span class="d">ตอบคำถามซ้ำ สรุปเคสร้องเรียน</span></div></div>
+    <p class="cap">ลำดับความง่ายในการเริ่มเป็นความเห็น ขึ้นกับข้อมูลและเจ้าของงานของแต่ละองค์กร <span class="tag">ความเห็น</span></p>
+  </section>
+
+  <section>
+    <h2>Pilot Sprint 4 สัปดาห์</h2>
+    <p class="sub">งานจริงหนึ่งจุดที่เลือกจาก Diagnostic ทีม 2–5 คน ข้ามฝ่ายได้ ใช้เครื่องมือที่องค์กรอนุมัติแล้วเท่านั้น</p>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">assignment</span></span><b>ก่อนเริ่ม</b><span class="d">ขอบเขต เจ้าของงาน เครื่องมือ กติกาข้อมูล</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">schedule</span></span><b>สัปดาห์ 1 วัดก่อน</b><span class="d">จับเวลา 10–20 เคสจริง รวมเวลารอตรงรอยต่อระหว่างฝ่าย</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">construction</span></span><b>สัปดาห์ 2 ออกแบบ</b><span class="d">วิธีทำงานใหม่ และจุดที่คนต้องตรวจ</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">groups</span></span><b>สัปดาห์ 3 ทดลอง</b><span class="d">ทีมใช้กับงานจริง จดเวลาและข้อผิดพลาด</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">gavel</span></span><b>สัปดาห์ 4 ตัดสินใจ</b><span class="d">เทียบ baseline ส่ง decision memo</span></div>
+    </div>
+    <h3>ผลมีได้ 3 แบบ และทุกแบบมีค่า</h3>
+    <div class="verdict">
+      <div class="v1"><b><span class="ms" aria-hidden="true">trending_up</span>ขยาย</b><span>เวลาต่อเคสลด ≥ 30% และข้อผิดพลาดไม่เพิ่ม</span></div>
+      <div class="v2"><b><span class="ms" aria-hidden="true">tune</span>ปรับ</b><span>ลดได้ 10–30% แก้จุดที่ติดแล้วลองใหม่</span></div>
+      <div class="v3"><b><span class="ms" aria-hidden="true">block</span>หยุด</b><span>ลดได้น้อยกว่า 10% หรือผิดพลาดเพิ่ม ลูกค้าไม่เสียเงินต่อ</span></div>
+    </div>
+    <p class="cap">เกณฑ์เป็นตัวอย่าง ตกลงใหม่กับลูกค้าทุกรายตั้งแต่สัปดาห์แรก <span class="tag">ตัวอย่าง</span> · ไม่รวมงานเชื่อม ERP เขียนซอฟต์แวร์ และตรวจ security เต็มรูป</p>
+  </section>
+
+  <section>
+    <h2>เครื่องมือของ TH8 ที่ใช้ใน Sprint</h2>
+    <p class="sub">TH8 ขายบริการเป็นหลัก เครื่องมือเป็นส่วนหนึ่งของ Sprint ใช้เมื่อเหมาะกับงาน ไม่ขายแยก</p>
+    <div class="tools">
+      <div><b>TH8 <i>SENSE</i></b><span>ตรวจจุดตัดสินใจที่เสี่ยงเสียเงิน เช่น ราคา PO ไม่ตรงสัญญา แล้วเตือนพร้อมหลักฐาน</span></div>
+      <div><b>TH8 <i>PLANSPHERE</i></b><span>ช่วยงานวางแผนการเงิน (FP&amp;A) เช่น สรุปส่วนต่างแผนกับยอดจริงให้ผู้บริหาร</span></div>
+    </div>
+    <p class="cap">ยืนยันความพร้อมของเครื่องมือก่อนเสนอลูกค้าแต่ละราย <span class="tag">ยังไม่ยืนยัน</span></p>
+  </section>
+
+  <section>
+    <h2>90 วันแรกของ TH8</h2>
+    <div class="gates">
+      <div><b>วัน 1–30 · ฟัง</b><ul><li>ทำ template 4 ชิ้น</li><li>ทักคนรู้จัก 30 คน คุยให้ได้ 15</li><li>LinkedIn 8 โพสต์</li></ul><span class="g"><span class="ms" aria-hidden="true">flag</span>ด่าน: ขาย Diagnostic 1 ราย</span></div>
+      <div><b>วัน 31–60 · ปิด</b><ul><li>ส่ง Diagnostic เสนอ Sprint ราคาเปิดตัว</li><li>workshop ฟรี 1 ครั้ง</li><li>คุยพาร์ทเนอร์ 2 ราย</li></ul><span class="g"><span class="ms" aria-hidden="true">flag</span>ด่าน: เซ็น Sprint 1 ราย</span></div>
+      <div><b>วัน 61–90 · พิสูจน์</b><ul><li>ส่ง Sprint เขียน case study</li><li>เสนอ retainer</li><li>ขึ้นราคาเป็นราคาปกติ</li></ul><span class="g"><span class="ms" aria-hidden="true">flag</span>ด่าน: case study 1 เรื่อง + งานต่อ 1 งาน</span></div>
+    </div>
+    <p class="cap">รายรับเดือนที่ 3: กรณีระวัง ฿70,000 · กรณีเป้าหมาย ฿140,000 ก่อนหักค่าใช้จ่ายและภาษี <span class="tag">สมมติฐาน</span></p>
+  </section>
+
+  <section>
+    <h2>ระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lock</span>ข้อมูลลูกค้า</span><p>ใช้เฉพาะเครื่องมือที่ลูกค้าอนุมัติ ไม่ป้อนข้อมูลลูกค้าเข้าเครื่องมือสาธารณะ แจ้ง DPO เมื่อมีข้อมูลส่วนบุคคล</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">construction</span>โค้ช ไม่ใช่คนสร้าง</span><p>ถ้าลูกค้าขอเชื่อมระบบบ่อย หาพาร์ทเนอร์และแยกราคางานสร้าง</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">warning</span>ไม่มีคนซื้อ</span><p>คุย 15 คนแล้วขาย Diagnostic ไม่ได้ เปลี่ยนกลุ่มหรืองานที่เสนอ ก่อนลดราคา</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำวันนี้ได้เลย</h3>
+      <div class="fields">
+        <div class="fd"><span>เขียนรายชื่อ</span>ผู้บริหารที่ดูแลงานข้ามฝ่าย 30 คน</div>
+        <div class="fd"><span>ส่งข้อความทัก</span>5 คนแรก ขอคุย 20 นาที</div>
+        <div class="fd"><span>ถามเหตุการณ์จริง</span>งานไปติดตรงรอยต่อระหว่างฝ่ายไหนบ่อยที่สุด</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">งานในองค์กรของคุณไปติดตรงรอยต่อระหว่างฝ่ายไหนบ่อยที่สุด</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: doc "TH8 AI Workflow Pilot — แผนเปิดบริการ" ต่อยอดจาก TH8 Business Starter Map · ราคา เวลา และรายรับทั้งหมดเป็นสมมติฐาน</p>
+  </section>
+</main>
+
+</body>
+</html>

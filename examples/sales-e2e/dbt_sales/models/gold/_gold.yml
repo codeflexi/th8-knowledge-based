@@ -1,0 +1,99 @@
+version: 2
+# Gold = ข้อมูลที่ certified ให้ Power BI semantic model และ AI ใช้
+# คำอธิบายทุกคอลัมน์ต้องครบ (ตัวตรวจ scripts/check_readiness.py จะล้มถ้าขาด)
+
+models:
+  - name: dim_date
+    description: ปฏิทินรายวันตามเวลาไทย
+    config: {meta: {owner: Data Platform, certified: true, pii: none, freshness: daily}}
+    columns:
+      - {name: date_key, description: วันที่, data_tests: [unique, not_null]}
+      - {name: year, description: ปี}
+      - {name: month, description: เดือน}
+      - {name: year_month, description: ปี-เดือน เช่น 2026-11}
+
+  - name: dim_store
+    description: สาขา ภาค และช่องทาง
+    config: {meta: {owner: Head of Sales Operations, certified: true, pii: none, freshness: daily}}
+    columns:
+      - {name: store_key, description: รหัสสาขาหรือช่องทาง, data_tests: [unique, not_null]}
+      - {name: store_name, description: ชื่อสาขา}
+      - {name: region, description: ภาค}
+      - {name: channel, description: store / web / marketplace}
+
+  - name: dim_product
+    description: สินค้าและหมวด
+    config: {meta: {owner: Head of Merchandising, certified: true, pii: none, freshness: daily}}
+    columns:
+      - {name: product_key, description: รหัสสินค้า, data_tests: [unique, not_null]}
+      - {name: product_name, description: ชื่อสินค้า}
+      - {name: category, description: หมวดสินค้า}
+      - {name: unit_cost_ex_vat, description: ต้นทุนต่อชิ้น ไม่รวม VAT}
+
+  - name: dim_customer
+    description: ลูกค้าแบบ SCD Type 2 หนึ่งแถวต่อช่วงเวลาของระดับสมาชิก
+    config: {meta: {owner: Head of CRM, certified: true, pii: none, freshness: daily}}
+    columns:
+      - {name: customer_sk, description: surrogate key, data_tests: [unique, not_null]}
+      - {name: customer_key, description: รหัสลูกค้า (M = สมาชิก, G = ไม่ใช่สมาชิก)}
+      - {name: is_member, description: 1 = สมาชิก 0 = ไม่ใช่}
+      - {name: identity_source, description: ที่มาของตัวตน own-channel / marketplace / walk-in}
+      - {name: tier, description: ระดับสมาชิกในช่วงเวลานั้น (Non-member สำหรับ guest)}
+      - {name: valid_from, description: วันที่ระดับนี้เริ่มมีผล}
+      - {name: valid_to, description: วันสุดท้ายที่ระดับนี้มีผล (9999-12-31 = ปัจจุบัน)}
+
+  - name: fact_sales
+    description: ยอดขายระดับบรรทัดสินค้า (grain = 1 บรรทัดในออร์เดอร์ที่ชำระแล้ว) ไม่รวม VAT
+    config: {meta: {owner: Head of Sales Operations, certified: true, pii: none, freshness: 15 minutes, grain: "order_id + line_no"}}
+    data_tests:
+      - unique_combination: {arguments: {columns: [order_id, line_no]}}
+    columns:
+      - {name: order_id, description: รหัสออร์เดอร์}
+      - {name: line_no, description: ลำดับบรรทัดในออร์เดอร์}
+      - name: date_key
+        description: วันที่ซื้อตามเวลาไทย
+        data_tests: [{relationships: {arguments: {to: ref('dim_date'), field: date_key}}}]
+      - name: customer_sk
+        description: ลูกค้าพร้อมระดับสมาชิก ณ วันที่ซื้อ
+        data_tests: [not_null, {relationships: {arguments: {to: ref('dim_customer'), field: customer_sk}}}]
+      - name: product_key
+        description: รหัสสินค้า
+        data_tests: [{relationships: {arguments: {to: ref('dim_product'), field: product_key}}}]
+      - name: store_key
+        description: สาขาหรือช่องทาง
+        data_tests: [{relationships: {arguments: {to: ref('dim_store'), field: store_key}}}]
+      - {name: qty, description: จำนวนชิ้น}
+      - {name: gross_amount, description: ราคาก่อนส่วนลด ไม่รวม VAT}
+      - {name: discount_amount, description: ส่วนลด ไม่รวม VAT}
+      - {name: net_amount, description: ยอดหลังส่วนลด ไม่รวม VAT ยังไม่หักการคืน}
+      - {name: cost_amount, description: ต้นทุนสินค้า ไม่รวม VAT}
+
+  - name: fact_returns
+    description: การคืนสินค้า (grain = 1 รายการคืน) dimension ชุดเดียวกับ fact_sales นับตามวันที่คืน ไม่รวม VAT
+    config: {meta: {owner: Head of Customer Service, certified: true, pii: none, freshness: daily, grain: "return_id"}}
+    columns:
+      - {name: return_id, description: รหัสรายการคืน, data_tests: [unique, not_null]}
+      - {name: order_id, description: ออร์เดอร์เดิมที่ถูกคืน}
+      - name: date_key
+        description: วันที่คืนตามเวลาไทย
+        data_tests: [{relationships: {arguments: {to: ref('dim_date'), field: date_key}}}]
+      - name: customer_sk
+        description: ลูกค้าพร้อมระดับสมาชิก ณ วันที่ซื้อเดิม
+        data_tests: [{relationships: {arguments: {to: ref('dim_customer'), field: customer_sk}}}]
+      - name: product_key
+        description: รหัสสินค้าที่คืน
+        data_tests: [{relationships: {arguments: {to: ref('dim_product'), field: product_key}}}]
+      - name: store_key
+        description: สาขาหรือช่องทางของออร์เดอร์เดิม
+        data_tests: [{relationships: {arguments: {to: ref('dim_store'), field: store_key}}}]
+      - {name: qty, description: จำนวนชิ้นที่คืน}
+      - {name: return_amount, description: มูลค่าที่คืน ไม่รวม VAT}
+      - {name: return_cost, description: ต้นทุนของสินค้าที่คืน ไม่รวม VAT}
+
+exposures:
+  - name: power_bi_sales_semantic_model
+    type: analysis
+    maturity: medium
+    owner: {name: BI Lead, email: bi-lead@example.com}
+    description: Power BI semantic model ของการขาย — ที่เดียวที่นิยาม metric (ดู semantic/sales_metrics.yaml) ใช้ทั้ง dashboard และ AI
+    depends_on: [ref('fact_sales'), ref('fact_returns'), ref('dim_date'), ref('dim_store'), ref('dim_product'), ref('dim_customer')]

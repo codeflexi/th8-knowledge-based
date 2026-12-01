@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FDE Framework (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source ~800x1000, light, faint grid paper):
+   header: "The FDE" huge black sans, "Decision-Making Framework" dark-red serif, subtitle line; author name badge top-right.
+   3 columns: [left 150: red header "Key Questions" + 5 items (round icon, bold question) split by dashed lines]
+              [centre: flowchart of 8 cream step boxes (icon left, title, mono sub-line, number top-right, heavy bottom bar black; red bar for 04 and 07; red titles for 02, 04, 07),
+               down-arrows between; 2 gold diamonds after 03 and 04 with red "No" tag → gold fix box → loop back up, green "yes" tag below;
+               05 fans into 4 small boxes then merges to 06; 07 contains a strip of 5 green-check gates]
+              [right 150: black header "Common FDE Trade-offs" + 5 items (icon, bold trade-off) split by dashed lines].
+   phone ≤ 900: one column, centre first, side columns after. */
+:root { --bg:#f6f3ec; --grid:rgba(0,0,0,.045); --ink:#151515; --cream:#fbf7ec; --red:#8e1b1b; --gold:#9a7428; --gold2:#a8842f; --green:#2f9a49; --muted:#4a4740; color-scheme:light }
+html,body{margin:0;color:var(--ink);background:var(--bg) repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 24px)}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.mono{font-family:ui-monospace,Menlo,Consolas,"Prompt",monospace}
+.poster{max-width:900px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.head h1{margin:0;line-height:1}
+.head .big{display:block;font-size:clamp(40px,7vw,64px);font-weight:900;letter-spacing:-.01em}
+.head .serif{display:block;font-family:Georgia,"Times New Roman",serif;color:var(--red);font-size:clamp(26px,4.4vw,42px);font-weight:700;margin-top:4px}
+.head p{margin:8px 0 0;font-size:clamp(13px,1.8vw,16px);font-weight:600}
+.badge{border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;background:#fff;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.badge .ms{font-size:26px}
+.cols{display:grid;grid-template-columns:138px minmax(0,1fr) 138px;gap:14px;align-items:start}
+.side{display:grid;gap:0}
+.side .sh{display:grid;justify-items:center;gap:6px;color:#fff;border-radius:6px;padding:14px 8px;text-align:center;font-weight:800;font-size:16px;margin-bottom:10px}
+.side .sh .ms{font-size:34px}
+.side.l .sh{background:var(--red)} .side.r .sh{background:var(--ink)}
+.side .list{border:1.5px solid var(--ink);border-radius:6px;background:var(--cream);padding:4px 10px}
+.si{display:grid;justify-items:center;gap:8px;text-align:center;padding:18px 0;font-weight:700;font-size:15.5px;line-height:1.3}
+.si+.si{border-top:2px dashed rgba(0,0,0,.4)}
+.si .ic{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid rgba(0,0,0,.2);display:grid;place-items:center}
+.si .ic .ms{font-size:26px}
+.l .si .ic .ms{color:var(--red)} .r .si .ic .ms{color:var(--gold)}
+.flow{display:grid;gap:0}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--cream);border:1.5px solid var(--ink);border-bottom:6px solid var(--ink);border-radius:4px;padding:9px 12px;position:relative}
+.step.rb{border-bottom-color:var(--red)}
+.step .num{position:absolute;top:6px;right:10px;font-weight:700;font-size:15px}
+.step .ms.i{font-size:32px}
+.step b{display:block;font-size:16px;padding-right:30px}
+.step.rt b{color:var(--red)}
+.step .mono{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.dn{display:grid;justify-items:center;height:22px}
+.dn::before{content:"";width:2px;height:16px;background:var(--ink)}
+.dn::after{content:"";border:6px solid transparent;border-top:7px solid var(--ink);margin-top:-1px}
+.dec{display:grid;grid-template-columns:minmax(0,.6fr) 190px 40px 140px 30px minmax(0,.2fr);align-items:center;gap:0;margin:2px 0}
+.dia{grid-column:2;background:var(--gold);color:#fff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);height:84px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13.5px;padding:0 34px;line-height:1.25}
+.no{grid-column:3;display:grid;justify-items:center;gap:2px}
+.tag{display:inline-block;border-radius:3px;padding:2px 7px;font-size:12px;font-weight:700;color:#fff}
+.tag.n{background:#c62828}.tag.y{background:var(--green)}
+.no .arrow{font-weight:700}
+.fix{grid-column:4;background:var(--gold2);color:#fff;border-radius:4px;padding:8px 10px;font-size:13px;font-weight:700;text-align:center;line-height:1.3}
+.loop{grid-column:5;justify-self:center;font-size:26px;color:var(--ink)}
+.yes{display:grid;justify-items:center;margin:0 0 2px}
+.yes .tag{margin-left:-60px}
+.paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 0}
+.pth{border:1.5px solid var(--ink);border-radius:4px;background:#fff;display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;align-items:center;padding:6px 8px;font-size:12.5px;font-weight:600}
+.pth .ms{font-size:22px;color:var(--gold)}
+.merge{height:26px;margin:0 12%;border:2px solid var(--ink);border-top:0;border-radius:0 0 10px 10px;position:relative}
+.merge::after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:6px solid transparent;border-top:7px solid var(--ink)}
+.merge i{position:absolute;bottom:-5px;width:8px;height:8px;border-radius:50%;background:#c62828}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px;border:1.5px solid rgba(0,0,0,.25);border-radius:4px;background:#fff;grid-column:1/-1}
+.gt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:5px;align-items:center;padding:6px 6px;font-size:12px;font-weight:600}
+.gt+.gt{border-left:1px solid rgba(0,0,0,.2)}
+.gt .ms{font-size:20px;color:var(--green)}
+.credit{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:780px){
+ .cols{grid-template-columns:1fr}
+ .flow{order:-1}
+ .side .list{display:grid;grid-template-columns:1fr 1fr}
+ .si+.si{border-top:0}
+ .si{border-top:2px dashed rgba(0,0,0,.3)}
+ .dec{grid-template-columns:1fr auto;gap:8px;justify-items:center}
+ .dia{grid-column:1/-1;width:220px}
+ .no,.fix,.loop{grid-column:auto}
+ .no{grid-column:1/-1;grid-auto-flow:column;gap:6px}
+ .fix{grid-column:1/-1}
+ .loop{display:none}
+ .yes .tag{margin-left:0}
+ .paths{grid-template-columns:1fr 1fr}
+ .gates{grid-template-columns:1fr 1fr}
+ .gt+.gt{border-left:0}
+ .merge{display:none}
+}
+@media (max-width:420px){.side .list{grid-template-columns:1fr}.head{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="head">
+    <h1><span class="big">The FDE</span><span class="serif">Decision-Making Framework</span></h1>
+    <span class="badge"><span class="ms" aria-hidden="true">account_circle</span>Naman Pandey</span>
+    <p style="grid-column:1/-1">Forward Deployed Engineer เปลี่ยนปัญหายุ่ง ๆ ขององค์กร ให้เป็นระบบที่พร้อมใช้งานจริงได้อย่างไร</p>
+  </header>
+
+  <div class="cols">
+    <aside class="side l" aria-label="คำถามหลัก">
+      <div class="sh"><span class="ms" aria-hidden="true">target</span>คำถามหลัก</div>
+      <div class="list">
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">search</span></span>ปัญหาไหนสำคัญที่สุด</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">warning</span></span>อะไรห้ามพัง</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">database</span></span>มีข้อมูลอะไรอยู่</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">verified_user</span></span>ทางไหนปลอดภัยที่สุด</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">rocket_launch</span></span>อะไรพิสูจน์คุณค่าได้เร็ว</div>
+      </div>
+    </aside>
+
+    <div class="flow" aria-label="แปดขั้นของกรอบตัดสินใจ">
+      <div class="step"><span class="num">01</span><span class="ms i" aria-hidden="true">target</span><span><b>ปัญหาธุรกิจ</b><span class="mono">ทำให้ชัดว่าลูกค้าเจ็บตรงไหน workflow เป็นอย่างไร และอยากได้ผลอะไร</span></span></div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="step rt"><span class="num">02</span><span class="ms i" aria-hidden="true">checklist</span><span><b>เกณฑ์ความสำเร็จ</b><span class="mono">กำหนด ROI, UX และตัวชี้วัดทางเทคนิคและการดำเนินงาน</span></span></div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="step"><span class="num">03</span><span class="ms i" aria-hidden="true">tune</span><span><b>บริบทและข้อจำกัด</b><span class="mono">งบ เวลา compliance security ความสามารถของทีม</span></span></div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="dec"><div class="dia">ทำได้ภายใต้<br>ข้อจำกัดไหม?</div><span class="no"><span class="tag n">No</span><span class="arrow" aria-hidden="true">→</span></span><div class="fix">ปรับขอบเขต<br>หรือข้อจำกัด</div><span class="ms loop" aria-hidden="true">u_turn_left</span></div>
+      <div class="yes"><span class="tag y">yes</span></div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="step rt rb"><span class="num">04</span><span class="ms i" aria-hidden="true">database</span><span><b>ความพร้อมของข้อมูลและระบบ</b><span class="mono">คุณภาพข้อมูล API สิทธิ์ infra และความเป็นไปได้ในการเชื่อมระบบ</span></span></div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="dec"><div class="dia">พร้อมสร้าง<br>ทางออกไหม?</div><span class="no"><span class="tag n">No</span><span class="arrow" aria-hidden="true">→</span></span><div class="fix">แก้ช่องว่างข้อมูล<br>สิทธิ์ หรือ infra</div><span class="ms loop" aria-hidden="true">u_turn_left</span></div>
+      <div class="yes"><span class="tag y">yes</span></div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="step"><span class="num">05</span><span class="ms i" aria-hidden="true">share</span><span><b>เลือกทางออก</b><span class="mono">เลือกระหว่าง workflow automation, copilot, AI app, agentic system</span></span></div>
+      <div class="paths">
+        <div class="pth"><span class="ms" aria-hidden="true">settings</span>Workflow Automation</div>
+        <div class="pth"><span class="ms" aria-hidden="true">co_present</span>Copilot</div>
+        <div class="pth"><span class="ms" aria-hidden="true">layers</span>AI App</div>
+        <div class="pth"><span class="ms" aria-hidden="true">smart_toy</span>Agentic System</div>
+      </div>
+      <div class="merge" aria-hidden="true"><i style="left:22%"></i><i style="left:47%"></i><i style="left:72%"></i></div>
+      <div class="dn" aria-hidden="true" style="height:12px"></div>
+      <div class="step"><span class="num">06</span><span class="ms i" aria-hidden="true">layers</span><span><b>ตัดสินใจด้านสถาปัตยกรรม</b><span class="mono">เลือกโมเดล RAG หรือ fine-tuning orchestration คนในวงจร hosting</span></span></div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="step rt rb" style="grid-template-columns:44px minmax(0,1fr)"><span class="num">07</span><span class="ms i" aria-hidden="true">verified_user</span><span><b>ตรวจสอบและด่านความเสี่ยง</b><span class="mono">evaluation, red teaming, latency, ต้นทุน, security, compliance</span></span>
+        <div class="gates">
+          <span class="gt"><span class="ms" aria-hidden="true">check_circle</span>Quality Gate</span>
+          <span class="gt"><span class="ms" aria-hidden="true">check_circle</span>Safety Gate</span>
+          <span class="gt"><span class="ms" aria-hidden="true">check_circle</span>Performance Gate</span>
+          <span class="gt"><span class="ms" aria-hidden="true">check_circle</span>Security Gate</span>
+          <span class="gt"><span class="ms" aria-hidden="true">check_circle</span>Compliance Gate</span>
+        </div>
+      </div>
+      <div class="dn" aria-hidden="true"></div>
+      <div class="step"><span class="num">08</span><span class="ms i" aria-hidden="true">rocket_launch</span><span><b>จาก Pilot สู่ Production</b><span class="mono">MVP, rollout, monitoring, feedback loop, ส่งมอบ และทำซ้ำ</span></span></div>
+    </div>
+
+    <aside class="side r" aria-label="สมดุลที่ FDE ต้องเลือก">
+      <div class="sh"><span class="ms" aria-hidden="true">balance</span>สมดุลที่ FDE<br>ต้องเลือก</div>
+      <div class="list">
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">bolt</span></span>ความเร็ว vs ความแข็งแรง</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">layers</span></span>สร้างเฉพาะ vs ใช้ซ้ำ</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">payments</span></span>ความแม่นยำ vs ต้นทุน</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">settings</span></span>ความเป็นอิสระ vs การควบคุม</div>
+        <div class="si"><span class="ic"><span class="ms" aria-hidden="true">verified_user</span></span>นวัตกรรม vs การปฏิบัติตามกฎ</div>
+      </div>
+    </aside>
+  </div>
+  <p class="credit">ฉบับภาษาไทยตามเลย์เอาต์และสีของ "The FDE Decision-Making Framework" โดย Naman Pandey · ไม่ได้ใช้รูปถ่ายผู้เขียน</p>
+</main>
+
+</body>
+</html>

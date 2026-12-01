@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Modelling Wheel (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec: portrait canvas ~1080 wide, white with soft blue network tint top-right.
+   Title navy 2 lines + italic subtitle; right tagline split by a vertical rule.
+   Grid 3 cols × 4 rows: row1 Conceptual | Logical | Physical; rows 2–3 left Dimensional, Data Vault · centre wheel (10 segments, white hub with DB icon) · right Warehouse, Data Lake; row4 Medallion | Data Mesh | Lakehouse.
+   Card: coloured header strip with icon + title, one-line description, steps 1–6 as tinted pills in 2 columns, step 7 full-width darker pill.
+   Bottom: navy Key Takeaway bar (bulb, yellow highlight) + 4-item colour legend. Thin connector lines from wheel to cards omitted. */
+:root { --navy:#152451; --ink:#1d2433; --muted:#4a5468; --line:#dfe5ee; --yellow:#ffd34d; }
+* { box-sizing:border-box; }
+body { margin:0; background:#ffffff; font-family:"Google Sans","Prompt",sans-serif; color:var(--ink); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+.canvas { max-width:1100px; margin:0 auto; padding:26px 22px 20px; display:grid; gap:16px; background:radial-gradient(circle at 95% 0, #e9eff9 0, transparent 260px), radial-gradient(circle at 50% 105%, #e7eefb 0, transparent 360px); }
+.top { display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; }
+h1 { margin:0; font-size:52px; line-height:1.05; color:var(--navy); font-weight:800; letter-spacing:-.01em; }
+.top .sub { margin:8px 0 0; font-size:25px; font-style:italic; color:var(--navy); }
+.tag { border-left:2px solid var(--navy); padding-left:14px; font-style:italic; font-size:17px; color:var(--navy); line-height:1.4; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 20px; grid-template-areas:"con log phy" "dim wh dw" "dv wh dl" "med mesh lh"; }
+.c-con{grid-area:con} .c-log{grid-area:log} .c-phy{grid-area:phy} .c-dim{grid-area:dim} .c-dw{grid-area:dw} .c-dv{grid-area:dv} .c-dl{grid-area:dl} .c-med{grid-area:med} .c-mesh{grid-area:mesh} .c-lh{grid-area:lh}
+.whl { grid-area:wh; display:grid; place-items:center; }
+.wheel { width:100%; max-width:380px; height:auto; }
+.card { background:#fff; border:1.5px solid var(--k); border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(20,40,90,.06); }
+.card h2 { margin:0; background:var(--ks); color:var(--k); font-size:19px; font-weight:700; padding:10px 12px; display:flex; gap:10px; align-items:center; border-bottom:1.5px solid var(--k); }
+.card h2 .ms { font-size:26px; }
+.card p { margin:10px 12px 8px; font-size:14px; line-height:1.4; }
+.card ol { list-style:none; margin:0 10px 10px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:5px 6px; }
+.card li { background:var(--ks); border-radius:5px; font-size:13px; padding:5px 6px; display:flex; gap:6px; align-items:center; }
+.card li i { font-style:normal; width:18px; height:18px; border-radius:50%; background:var(--k); color:#fff; font-size:11px; display:grid; place-items:center; flex:none; font-weight:600; }
+.card li.last { grid-column:1 / -1; background:color-mix(in srgb, var(--k) 22%, #fff); font-weight:600; }
+.card li.last i { background:var(--navy); }
+.take { display:grid; grid-template-columns:auto auto 1fr auto; gap:18px; align-items:center; background:var(--navy); color:#fff; border-radius:12px; padding:14px 18px; }
+.take .ms { font-size:36px; color:var(--yellow); }
+.take b.k { font-size:20px; padding-right:18px; border-right:1px solid rgba(255,255,255,.4); }
+.take p { margin:0; font-size:17px; line-height:1.4; font-weight:600; }
+.take p em { font-style:normal; color:var(--yellow); }
+.take small { font-size:14px; font-style:italic; max-width:280px; line-height:1.4; border-left:1px solid rgba(255,255,255,.4); padding-left:16px; }
+.legend { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.legend div { display:flex; gap:8px; align-items:flex-start; font-size:13px; line-height:1.35; padding:0 8px; border-left:1px solid var(--line); }
+.legend div:first-child { border-left:0; }
+.legend i { width:14px; height:14px; border-radius:50%; flex:none; margin-top:2px; }
+.legend b { display:block; color:var(--navy); }
+.credit { margin:0; text-align:center; font-size:12px; color:var(--muted); }
+@media (max-width:900px) {
+  h1 { font-size:32px; } .top .sub { font-size:17px; } .top { grid-template-columns:1fr; } .tag { font-size:14px; }
+  .grid { grid-template-columns:1fr; grid-template-areas:"wh" "con" "log" "phy" "dim" "dv" "dw" "dl" "lh" "med" "mesh"; }
+  .wheel { max-width:300px; }
+  .take { grid-template-columns:auto 1fr; } .take b.k { border:0; } .take p, .take small { grid-column:1 / -1; } .take small { border:0; padding:0; max-width:none; }
+  .legend { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="canvas">
+  <div class="top"><div><h1>Data Modelling and<br>Data Architecture</h1><p class="sub">วงล้อเดียว หลายวิธีคิดเรื่องข้อมูล</p></div><p class="tag">เลือกวิธีให้ถูก<br>สร้างให้รองรับการเติบโต</p></div>
+  <div class="grid">
+    <section class="card c-con" style="--k:#6a4bb8;--ks:#efe9fb"><h2><span class="ms" aria-hidden="true">hub</span>Conceptual Modelling</h2><p>จับ entity หลักของธุรกิจและความสัมพันธ์ ด้วยภาษาธรรมดา</p><ol><li><i>1</i>กำหนดขอบเขต</li><li><i>2</i>ตั้งชื่อ entity</li><li><i>3</i>แมปความสัมพันธ์</li><li><i>4</i>ตกลงศัพท์</li><li><i>5</i>ทบทวน</li><li><i>6</i>วาดแผนภาพ</li><li class="last"><i>7</i>ลงนามรับรอง</li></ol></section><section class="card c-log" style="--k:#3f68c8;--ks:#e6edfb"><h2><span class="ms" aria-hidden="true">account_tree</span>Logical Modelling</h2><p>เพิ่ม attribute, key และกฎ โดยยังไม่ผูกกับผลิตภัณฑ์ฐานข้อมูล</p><ol><li><i>1</i>ระบุ attribute</li><li><i>2</i>เลือก key</li><li><i>3</i>กำหนด cardinality</li><li><i>4</i>ใส่กฎ</li><li><i>5</i>Normalize</li><li><i>6</i>แก้ M:N</li><li class="last"><i>7</i>ตรวจแบบ</li></ol></section><section class="card c-phy" style="--k:#26867c;--ks:#e2f3f1"><h2><span class="ms" aria-hidden="true">database</span>Physical Modelling</h2><p>แปลงแบบ logical เป็นตาราง data type index และ storage บนแพลตฟอร์มที่เลือก</p><ol><li><i>1</i>เลือกแพลตฟอร์ม</li><li><i>2</i>สร้างตาราง</li><li><i>3</i>กำหนด data type</li><li><i>4</i>ใส่ constraint</li><li><i>5</i>วาง index</li><li><i>6</i>แบ่ง partition</li><li class="last"><i>7</i>ปรับประสิทธิภาพ</li></ol></section><section class="card c-dim" style="--k:#c23f6c;--ks:#fbe6ee"><h2><span class="ms" aria-hidden="true">bar_chart</span>Dimensional Modelling</h2><p>จัดข้อมูลวิเคราะห์เป็น fact และ dimension ให้ถามและตอบคำถามธุรกิจได้เร็ว</p><ol><li><i>1</i>เลือก process</li><li><i>2</i>ประกาศ grain</li><li><i>3</i>กำหนด fact</li><li><i>4</i>กำหนด dimension</li><li><i>5</i>เก็บประวัติ</li><li><i>6</i>สร้างลำดับชั้น</li><li class="last"><i>7</i>ตรวจตัวชี้วัด</li></ol></section><div class="whl"><svg viewBox="0 0 400 400" class="wheel" role="img" aria-label="วงล้อ 10 วิธี"><path d="M141.3,19.3 A190,190 0 0 1 258.7,19.3 L219.2,141.0 A62,62 0 0 0 180.8,141.0 Z" fill="#4f78d6" stroke="#fff" stroke-width="3"/><path d="M258.7,19.3 A190,190 0 0 1 353.7,88.3 L250.2,163.6 A62,62 0 0 0 219.2,141.0 Z" fill="#3aa597" stroke="#fff" stroke-width="3"/><path d="M353.7,88.3 A190,190 0 0 1 390.0,200.0 L262.0,200.0 A62,62 0 0 0 250.2,163.6 Z" fill="#2f9a70" stroke="#fff" stroke-width="3"/><path d="M390.0,200.0 A190,190 0 0 1 353.7,311.7 L250.2,236.4 A62,62 0 0 0 262.0,200.0 Z" fill="#2b9488" stroke="#fff" stroke-width="3"/><path d="M353.7,311.7 A190,190 0 0 1 258.7,380.7 L219.2,259.0 A62,62 0 0 0 250.2,236.4 Z" fill="#48ad9f" stroke="#fff" stroke-width="3"/><path d="M258.7,380.7 A190,190 0 0 1 141.3,380.7 L180.8,259.0 A62,62 0 0 0 219.2,259.0 Z" fill="#8fb2ec" stroke="#fff" stroke-width="3"/><path d="M141.3,380.7 A190,190 0 0 1 46.3,311.7 L149.8,236.4 A62,62 0 0 0 180.8,259.0 Z" fill="#5f8fdc" stroke="#fff" stroke-width="3"/><path d="M46.3,311.7 A190,190 0 0 1 10.0,200.0 L138.0,200.0 A62,62 0 0 0 149.8,236.4 Z" fill="#e48aa7" stroke="#fff" stroke-width="3"/><path d="M10.0,200.0 A190,190 0 0 1 46.3,88.3 L149.8,163.6 A62,62 0 0 0 138.0,200.0 Z" fill="#d65f86" stroke="#fff" stroke-width="3"/><path d="M46.3,88.3 A190,190 0 0 1 141.3,19.3 L180.8,141.0 A62,62 0 0 0 149.8,163.6 Z" fill="#7a5cc6" stroke="#fff" stroke-width="3"/><text x="200.0" y="72.0" transform="rotate(0 200.0 72.0)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Logical</text><text x="275.2" y="96.4" transform="rotate(-54 275.2 96.4)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Physical</text><text x="321.7" y="160.4" transform="rotate(-18 321.7 160.4)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Warehouse</text><text x="321.7" y="239.6" transform="rotate(18 321.7 239.6)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Data Lake</text><text x="275.2" y="303.6" transform="rotate(54 275.2 303.6)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Lakehouse</text><text x="200.0" y="328.0" transform="rotate(90 200.0 328.0)" text-anchor="middle" dominant-baseline="middle" fill="#1d2433" font-size="14.5" font-weight="600">Data Mesh</text><text x="124.8" y="303.6" transform="rotate(306 124.8 303.6)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Medallion</text><text x="78.3" y="239.6" transform="rotate(342 78.3 239.6)" text-anchor="middle" dominant-baseline="middle" fill="#1d2433" font-size="14.5" font-weight="600">Data Vault</text><text x="78.3" y="160.4" transform="rotate(18 78.3 160.4)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Dimensional</text><text x="124.8" y="96.4" transform="rotate(54 124.8 96.4)" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="14.5" font-weight="600">Conceptual</text><circle cx="200" cy="200" r="56" fill="#fff" stroke="#1b2a55" stroke-width="5"/><text x="200" y="202" text-anchor="middle" dominant-baseline="middle" font-family="Material Symbols Rounded" font-size="52" fill="#1b2a55">database</text></svg></div><section class="card c-dw" style="--k:#258a63;--ks:#e1f3ea"><h2><span class="ms" aria-hidden="true">warehouse</span>Data Warehouse</h2><p>รวมข้อมูลที่สะอาด มีโครงสร้าง จากหลายแหล่ง ไว้ในที่เดียวที่มีการกำกับ เพื่อรายงาน</p><ol><li><i>1</i>รวบรวมความต้องการ</li><li><i>2</i>สำรวจแหล่งข้อมูล</li><li><i>3</i>ออกแบบ schema</li><li><i>4</i>สร้าง ETL</li><li><i>5</i>โหลดข้อมูล</li><li><i>6</i>ทดสอบคุณภาพ</li><li class="last"><i>7</i>ให้บริการ BI</li></ol></section><section class="card c-dv" style="--k:#c23f6c;--ks:#fbe6ee"><h2><span class="ms" aria-hidden="true">verified_user</span>Data Vault Modelling</h2><p>แยก business key ความสัมพันธ์ และบริบท เป็น hub, link, satellite เพื่อเก็บประวัติครบ</p><ol><li><i>1</i>หา key</li><li><i>2</i>สร้าง hub</li><li><i>3</i>สร้าง link</li><li><i>4</i>เพิ่ม satellite</li><li><i>5</i>โหลด raw vault</li><li><i>6</i>เก็บประวัติ</li><li class="last"><i>7</i>เผยแพร่ mart</li></ol></section><section class="card c-dl" style="--k:#26867c;--ks:#e2f3f1"><h2><span class="ms" aria-hidden="true">waves</span>Data Lake</h2><p>เก็บข้อมูลดิบทุกรูปแบบราคาถูกบน object storage ใส่โครงสร้างตอนอ่าน</p><ol><li><i>1</i>นำเข้าข้อมูลดิบ</li><li><i>2</i>จัดโซน</li><li><i>3</i>ทำ catalog</li><li><i>4</i>กำหนดสิทธิ์</li><li><i>5</i>แบ่งไฟล์</li><li><i>6</i>ประมวลผล</li><li class="last"><i>7</i>ติดตามต้นทุน</li></ol></section><section class="card c-med" style="--k:#3f68c8;--ks:#e6edfb"><h2><span class="ms" aria-hidden="true">adjust</span>Medallion Architecture</h2><p>กลั่นข้อมูลผ่านชั้น bronze, silver, gold คุณภาพดีขึ้นทุกขั้น</p><ol><li><i>1</i>ลง Bronze</li><li><i>2</i>เก็บประวัติ</li><li><i>3</i>ล้างเป็น Silver</li><li><i>4</i>รวม entity ให้ตรงกัน</li><li><i>5</i>สรุปเป็น Gold</li><li><i>6</i>ทดสอบคุณภาพ</li><li class="last"><i>7</i>ให้บริการผู้ใช้</li></ol></section><section class="card c-mesh" style="--k:#3f68c8;--ks:#e6edfb"><h2><span class="ms" aria-hidden="true">share</span>Data Mesh</h2><p>มองข้อมูลเป็น product ที่ทีมโดเมนเป็นเจ้าของ บนแพลตฟอร์ม self-serve กลาง</p><ol><li><i>1</i>กำหนดโดเมน</li><li><i>2</i>ตั้งเจ้าของ</li><li><i>3</i>ออกแบบ product</li><li><i>4</i>ทำ contract</li><li><i>5</i>สร้างแพลตฟอร์ม</li><li><i>6</i>กติกาแบบ federated</li><li class="last"><i>7</i>เผยแพร่ product</li></ol></section><section class="card c-lh" style="--k:#26867c;--ks:#e2f3f1"><h2><span class="ms" aria-hidden="true">home</span>Data Lakehouse</h2><p>รวม lake ราคาถูกกับความสามารถแบบ warehouse เช่น ACID, schema enforcement และ SQL</p><ol><li><i>1</i>เลือก table format</li><li><i>2</i>นำข้อมูลลง</li><li><i>3</i>บังคับ schema</li><li><i>4</i>เปิด ACID</li><li><i>5</i>ปรับไฟล์</li><li><i>6</i>เพิ่ม governance</li><li class="last"><i>7</i>Query ด้วย SQL</li></ol></section>
+  </div>
+  <div class="take"><span class="ms" aria-hidden="true">lightbulb</span><b class="k">Key Takeaway</b><p>วิธีเหล่านี้ไม่ได้แข่งกัน<br><em>แต่แก้ปัญหาคนละระดับ</em></p><small>ทักษะสถาปัตยกรรมจริงคือรู้ว่าใช้วิธีไหนเมื่อไร และทำงานร่วมกันอย่างไร</small></div>
+  <div class="legend">
+    <div><i style="background:#7a5cc6"></i><span><b>ระดับพื้นฐาน</b>Conceptual, Logical, Physical</span></div>
+    <div><i style="background:#d65f86"></i><span><b>แบบเพื่อวิเคราะห์</b>Dimensional, Data Vault</span></div>
+    <div><i style="background:#2f9a70"></i><span><b>สถาปัตยกรรมหลัก</b>Warehouse, Lake, Lakehouse</span></div>
+    <div><i style="background:#5f8fdc"></i><span><b>Pattern สมัยใหม่</b>Data Mesh, Medallion</span></div>
+  </div>
+  <p class="credit">ฉบับภาษาไทย ตามเลย์เอาต์และสีของ "Data Modelling and Data Architecture" โดย Abhishek Sahu</p>
+</main>
+
+</body>
+</html>

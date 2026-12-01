@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA Blueprint Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec: canvas ~1500 wide. Header navy bar (title + subtitle | target-state box). Row of 10 chevrons (blue, blue, teal, green, green, orange x3, purple x2) after a label box.
+   Grid 4 columns: [problems red · solutions green · impact tiles] | [9-layer blueprint · capability-app table] | [maturity table · standards table · ADR flow + benefits] | [governance pyramid · tech-debt donut · repository list].
+   Row 2: three-year value engineering table + milestones (cols 2–3) | KPI dashboard (col 4). Bottom navy outcomes bar with 10 items. */
+:root{--bg:#f2f4f7;--paper:#fff;--ink:#14213a;--muted:#55627a;--rule:#d6dce6;--navy:#13294b;--nav2:#1d3a6b;
+ --blue:#1f5fa8;--teal:#11808a;--green:#2e8b57;--orange:#e07b1a;--purple:#5b3a9b;--red:#c62828;--red-s:#fdecea;--grn-s:#e9f6ee;--hl:#eef3fb;
+ --a:var(--blue);--a-soft:var(--hl);--b:var(--orange);--b-soft:#fdf0e2;--c:var(--green);--c-soft:var(--grn-s);--alert:var(--red);--alert-soft:var(--red-s)}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f141c;--paper:#18202c;--ink:#e6ebf3;--muted:#a3aec2;--rule:#2d3748;--navy:#0b1830;--nav2:#1a3260;--hl:#1b2840;--red-s:#3b2020;--grn-s:#163024;
+ --a:#8fb3ee;--a-soft:#1b2840;--b:#f0b27a;--b-soft:#3a2918;--c:#7fd1a2;--c-soft:#163024;--alert:#f08a80;--alert-soft:#3b2020; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f141c;--paper:#18202c;--ink:#e6ebf3;--muted:#a3aec2;--rule:#2d3748;--navy:#0b1830;--nav2:#1a3260;--hl:#1b2840;--red-s:#3b2020;--grn-s:#163024;
+ --a:#8fb3ee;--a-soft:#1b2840;--b:#f0b27a;--b-soft:#3a2918;--c:#7fd1a2;--c-soft:#163024;--alert:#f08a80;--alert-soft:#3b2020; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:13px;line-height:1.35}
+.rp{max-width:1560px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px));display:grid;gap:8px}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga";font-size:18px}
+.top{background:var(--navy);color:#fff;border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:center}
+.top h1{margin:0;font-size:30px;line-height:1.1;font-weight:700}
+.top h1 span{display:block;font-size:16px;font-weight:500;color:#c8d6f0;margin-top:3px}
+.top .sub{margin:6px 0 0;font-size:13px;color:#dfe8f7;border-left:2px solid #6f8fc5;padding-left:10px}
+.top .sub em{color:#b5c6e6}
+.tgt{background:#fff;color:var(--navy);border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center}
+.tgt .ms{font-size:36px;color:var(--navy)}
+.tgt b{display:block;font-size:15px;color:#c8102e}.tgt span{display:block;font-size:12.5px;font-weight:600}.tgt em{display:block;font-size:11.5px;color:#4a5872}
+.topics{display:grid;grid-template-columns:150px repeat(10,minmax(0,1fr));gap:3px}
+.tl{background:var(--navy);color:#fff;border-radius:6px;padding:8px;display:grid;align-content:center}
+.tl b{font-size:14px}.tl span{font-size:11px;color:#c8d6f0}
+.chev{color:#fff;padding:6px 14px 6px 18px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%);display:grid;justify-items:center;text-align:center;gap:1px;min-width:0}
+.chev:nth-child(2){clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);border-radius:6px 0 0 6px}
+.chev .ms{font-size:20px}.chev b{font-size:17px;line-height:1}.chev .en{font-size:11.5px;font-weight:600;line-height:1.15}.chev .th{font-size:10.5px;opacity:.9;line-height:1.2}
+.chev.c1{background:var(--blue)}.chev.c2{background:var(--teal)}.chev.c3{background:var(--green)}.chev.c4{background:var(--orange)}.chev.c5{background:var(--purple)}
+.grid{display:grid;grid-template-columns:300px minmax(0,1.6fr) minmax(0,1.05fr) minmax(0,1fr);gap:8px;align-items:start}
+.c1col{grid-row:span 2}
+.col{display:grid;gap:8px;min-width:0}
+.pn{background:var(--paper);border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-width:0}
+.pn h2{margin:0;background:var(--nav2);color:#fff;font-size:14px;padding:6px 10px;line-height:1.2}
+.pn h2 span{display:block;font-size:11px;font-weight:400;color:#c8d6f0}
+.pn.red h2{background:var(--red)} .pn.grn h2{background:var(--green)}
+.pn.red h2 span,.pn.grn h2 span{color:#fde3e3}
+.prob{list-style:none;margin:0;padding:6px 8px;display:grid;gap:5px}
+.prob li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;align-items:start}
+.prob .ms{background:var(--red);color:#fff;border-radius:6px;width:24px;height:24px;display:grid;place-items:center;font-size:16px}
+.prob b{display:block;font-size:13px}.prob em{display:block;font-size:11px;color:var(--muted)}.prob span{display:block;font-size:11.5px}
+.sol{list-style:none;margin:0;padding:6px 8px;display:grid;gap:4px}
+.sol li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:5px;font-size:12px}
+.sol .ms{color:var(--green);font-size:17px}
+.imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
+.imp div{display:grid;justify-items:center;text-align:center;gap:1px;border:1px solid var(--rule);border-radius:6px;padding:6px 4px}
+.imp .ms{color:var(--green);font-size:22px}.imp b{font-size:16px;color:var(--navy)}.imp span{font-size:11.5px}.imp em{font-size:10px;color:var(--muted)}
+.bp .flow{margin:0;padding:5px 8px;font-size:11.5px;font-weight:600;text-align:center;background:var(--hl);color:var(--nav2)}
+.ly{display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px;padding:4px 6px}
+.lt{background:var(--nav2);color:#fff;border-radius:6px;display:grid;align-content:center;justify-items:center;text-align:center;font-size:12px;font-weight:600;padding:4px}
+.lt span{font-size:10px;font-weight:400;color:#c8d6f0}
+.lb{border:1px solid var(--rule);border-radius:6px;padding:4px 6px}
+.lb .bt{margin:0 0 4px;text-align:center;font-weight:700;font-size:12px;color:var(--nav2)}
+.lb .it{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between}
+.lb .it>span{flex:1 1 0;min-width:72px;display:grid;justify-items:center;text-align:center;font-size:11.5px;border-radius:5px;padding:3px 2px;background:var(--hl)}
+.lb .it .ms{font-size:18px;color:var(--blue)}
+.lb .it small{font-size:10px;color:var(--muted)}
+.lb.obj .it>span{background:transparent}.lb.obj .ms{color:var(--green)}
+.lb.cap .it>span{color:#fff}
+.lb.cap .it>span:nth-child(1){background:#1f5fa8}.lb.cap .it>span:nth-child(2){background:#c0392b}.lb.cap .it>span:nth-child(3){background:#2e8b57}
+.lb.cap .it>span:nth-child(4){background:#7a4fa3}.lb.cap .it>span:nth-child(5){background:#e07b1a}.lb.cap .it>span:nth-child(6){background:#13294b}
+.lb.cap .ms{color:#fff}
+.lb.proc .it>span{background:#e3eefc;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,8px 50%);padding:5px 10px}
+.tb{width:100%;border-collapse:collapse;font-size:11.5px}
+.tb th{background:var(--hl);color:var(--nav2);text-align:left;padding:4px 6px;font-weight:600;border-bottom:1px solid var(--rule)}
+.tb td{padding:3px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tb td small{display:block;font-size:10px;color:var(--muted)}
+.tb .tot td{font-weight:700;background:#fdf6dc;color:#14213a}
+.tb .gp{color:var(--green);font-weight:600}
+.mat td:nth-child(n+2),.mat th:nth-child(n+2){text-align:center}
+.adr{display:flex;align-items:stretch;gap:2px;padding:8px 6px 4px}
+.as{flex:1 1 0;display:grid;justify-items:center;text-align:center;gap:2px;font-size:11px;min-width:0}
+.as .ms{font-size:22px;color:var(--nav2);border:1.5px solid var(--nav2);border-radius:6px;padding:3px}
+.as b{font-size:11px}.as span{font-size:10px;color:var(--muted)}
+.adr .ar{display:grid;place-items:center;color:var(--muted)}
+.mini{margin:2px 8px;font-size:11px;font-weight:600;color:var(--muted);text-align:center}
+.adb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px 8px 8px}
+.adb div{display:grid;justify-items:center;text-align:center;gap:1px}
+.adb b{font-size:16px;color:var(--navy)}.adb span{font-size:10.5px}.adb em{font-size:9.5px;color:var(--muted)}
+.pyr{display:grid;gap:4px;padding:8px}
+.pr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px;align-items:center}
+.pb{color:#fff;font-weight:600;font-size:11.5px;text-align:center;padding:5px 4px;border-radius:4px;margin:0 auto;line-height:1.15}
+.pb small{display:block;font-weight:400;font-size:10px;opacity:.9}
+.pd{font-size:11px}
+.debt{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:8px;align-items:center}
+.donut{width:116px;height:116px;border-radius:50%;background:conic-gradient(#2e8b57 0 42%,#d6dce6 42% 100%);display:grid;place-items:center}
+.hole{width:78px;height:78px;border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center;align-content:center}
+.hole b{font-size:20px;color:var(--navy)}.hole span{font-size:9.5px;color:var(--muted);line-height:1.15}
+.debt ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.debt li{display:grid;grid-template-columns:12px minmax(0,1fr) 34px;gap:6px;align-items:center;font-size:11.5px}
+.debt li i{width:10px;height:10px;border-radius:50%}
+.debt li small{display:block;font-size:10px;color:var(--muted)}
+.debt li b{text-align:right}
+.goal{margin:0 8px 8px;background:#fdf6dc;color:#14213a;border-radius:5px;padding:5px 8px;font-size:11.5px;font-weight:600;text-align:center}
+.repo{list-style:none;margin:0;padding:6px 10px;display:grid;gap:3px}
+.repo li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:12px;align-items:center}
+.repo .ms{color:var(--blue)}
+.ve{grid-column:2 / span 2}
+.ve td:first-child{width:24%}
+.ve th small{font-weight:400;color:var(--muted)}
+.miles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px;position:relative}
+.miles div{display:grid;justify-items:center;text-align:center;font-size:11px;gap:2px}
+.miles .dot{width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--grn-s)}
+.miles b{font-size:11.5px}.miles span{color:var(--muted);font-size:10.5px}
+.kpi .tb td:nth-child(n+2){white-space:nowrap}
+.outc{background:var(--navy);color:#fff;border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:140px repeat(10,minmax(0,1fr));gap:6px;align-items:center}
+.ol b{display:block;font-size:14px}.ol span{font-size:11px;color:#c8d6f0}
+.oi{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px;align-items:center;border-left:1px solid #34507f;padding-left:6px}
+.oi .ms{color:#7fd1a2;font-size:20px}
+.oi b{display:block;font-size:13px}.oi span{display:block;font-size:10.5px}.oi em{display:block;font-size:9.5px;color:#b5c6e6}
+.credit{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+@media (max-width:1180px){
+ .grid{grid-template-columns:1fr 1fr}.c1col{grid-row:auto}.ve{grid-column:auto}
+ .topics{grid-template-columns:repeat(5,minmax(0,1fr))}.tl{grid-column:1/-1}
+ .chev{clip-path:none;border-radius:6px}
+ .outc{grid-template-columns:repeat(5,minmax(0,1fr))}.ol{grid-column:1/-1}
+}
+@media (max-width:760px){
+ body{font-size:14px}
+ .top{grid-template-columns:1fr}.top h1{font-size:24px}
+ .grid{grid-template-columns:1fr}
+ .topics{grid-template-columns:1fr 1fr}
+ .outc{grid-template-columns:1fr 1fr}
+ .ly{grid-template-columns:1fr}.lt{justify-items:start;text-align:left}
+ .imp,.adb{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .adr{flex-direction:column;gap:8px}.adr .ar{display:none}
+ .miles{grid-template-columns:1fr}
+ .pn{overflow-x:auto}
+ .tb{font-size:12.5px}
+ .pr{grid-template-columns:1fr}.pb{width:100%!important}
+}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<header class="top"><div class="tt"><h1>Enterprise Architecture &amp; Technology Blueprint<span>พิมพ์เขียวสถาปัตยกรรมองค์กรและเทคโนโลยี</span></h1><p class="sub">ออกแบบสถาปัตยกรรมที่ขับการเปลี่ยนแปลงธุรกิจ ความคล่องตัว และมูลค่าที่วัดได้<br><em>Designing the architecture that powers business transformation, agility and measurable value</em></p></div><div class="tgt"><span class="ms" aria-hidden="true">track_changes</span><div><b>Target State (2030) · สถานะเป้าหมาย</b><span>องค์กรที่เรียบง่าย ขยายได้ ปลอดภัย เชื่อมกัน AI-native และคุ้มต้นทุน</span><em>A simplified, scalable, secure, integrated, AI-native &amp; cost-optimised enterprise</em></div></div></header>
+<nav class="topics"><div class="tl"><b>10 หัวข้อหลักในซีรีส์</b><span>The 10 Core Topics in this Series (Coverage)</span></div>
+<div class="chev c1"><span class="ms" aria-hidden="true">layers</span><b>1</b><span class="en">EA Transformation</span><span class="th">ปรับองค์กรด้วย EA · capability blueprint</span></div>
+<div class="chev c1"><span class="ms" aria-hidden="true">travel_explore</span><b>2</b><span class="en">Current-State EA Discovery</span><span class="th">สำรวจสถานะปัจจุบัน · inventory &amp; dependencies</span></div>
+<div class="chev c2"><span class="ms" aria-hidden="true">flag</span><b>3</b><span class="en">Target-State EA</span><span class="th">สถาปัตยกรรมปลายทาง · scalable &amp; integrated</span></div>
+<div class="chev c3"><span class="ms" aria-hidden="true">grid_view</span><b>4</b><span class="en">Capability-to-Application Mapping</span><span class="th">ผูก capability กับแอป · gaps &amp; redundancies</span></div>
+<div class="chev c3"><span class="ms" aria-hidden="true">verified_user</span><b>5</b><span class="en">EA Governance</span><span class="th">กำกับดูแล · standards &amp; rights</span></div>
+<div class="chev c4"><span class="ms" aria-hidden="true">settings</span><b>6</b><span class="en">Technology Standards</span><span class="th">มาตรฐานเทคโนโลยี · diversity &amp; fragmentation</span></div>
+<div class="chev c4"><span class="ms" aria-hidden="true">savings</span><b>7</b><span class="en">Technical Debt Assessment</span><span class="th">ประเมินหนี้เทคนิค · cost &amp; risk</span></div>
+<div class="chev c4"><span class="ms" aria-hidden="true">database</span><b>8</b><span class="en">EA Repository</span><span class="th">คลังข้อมูล EA · technology intelligence</span></div>
+<div class="chev c5"><span class="ms" aria-hidden="true">description</span><b>9</b><span class="en">Architecture Decision Records</span><span class="th">บันทึกการตัดสินใจ · ADR</span></div>
+<div class="chev c5"><span class="ms" aria-hidden="true">bar_chart</span><b>10</b><span class="en">EA Value Engineering</span><span class="th">คิดมูลค่าทางการเงิน · financial outcomes</span></div>
+</nav>
+<div class="grid">
+<div class="col c1col">
+<section class="pn red"><h2>ปัญหาธุรกิจที่เจอจริง<span>Real-Time Business Problems (Typical Enterprise)</span></h2><ul class="prob">
+<li><span class="ms" aria-hidden="true">hub</span><div><b>ภูมิทัศน์ IT ซับซ้อน แตกเป็นส่วน</b><em>Fragmented &amp; complex IT landscape</em><span>แอป 400+ · ฟังก์ชันซ้ำ 30–40% · หลายแพลตฟอร์ม</span></div></li>
+<li><span class="ms" aria-hidden="true">payments</span><div><b>ต้นทุนเทคโนโลยีสูง</b><em>High technology cost</em><span>งบ IT $100M ต่อปี · โตปีละ 12–15%</span></div></li>
+<li><span class="ms" aria-hidden="true">history</span><div><b>ระบบเก่าและหนี้เทคนิค</b><em>Legacy &amp; technical debt</em><span>แอป legacy สำคัญ 120 ตัว · 40% อายุเกิน 10 ปี</span></div></li>
+<li><span class="ms" aria-hidden="true">lan</span><div><b>การเชื่อมต่อและข้อมูลเป็นไซโล</b><em>Integration &amp; data silos</em><span>interface 650+ · 150 ไม่มีเอกสาร · ล้มบ่อย</span></div></li>
+<li><span class="ms" aria-hidden="true">schedule</span><div><b>ส่งมอบดิจิทัลช้า</b><em>Slow digital delivery</em><span>time to market 6–9 เดือน · change failure 18%</span></div></li>
+<li><span class="ms" aria-hidden="true">difference</span><div><b>สถาปัตยกรรมไม่สม่ำเสมอ</b><em>Architecture inconsistency</em><span>หลายเทคโนโลยี ไม่มีมาตรฐานร่วม</span></div></li>
+<li><span class="ms" aria-hidden="true">content_copy</span><div><b>ใช้ซ้ำน้อย สร้างซ้ำมาก</b><em>Limited reuse &amp; duplication</em><span>capability คล้ายกันสร้างหลายหน่วยธุรกิจ</span></div></li>
+<li><span class="ms" aria-hidden="true">help</span><div><b>การตัดสินใจเทคโนโลยีไม่ชัด</b><em>Unclear technology decisions</em><span>ไม่มีการประเมินเป็นระบบ เสี่ยง vendor lock-in</span></div></li>
+<li><span class="ms" aria-hidden="true">visibility_off</span><div><b>มองไม่เห็น คุมไม่ได้</b><em>Poor visibility &amp; control</em><span>ไม่มีแหล่งข้อมูลเทคโนโลยีเดียว</span></div></li>
+<li><span class="ms" aria-hidden="true">trending_down</span><div><b>มูลค่าธุรกิจเกิดน้อย</b><em>Low business value realisation</em><span>เงินลงทุนเทคโนโลยีไม่ผูกกับ EBITDA</span></div></li>
+</ul></section>
+<section class="pn grn"><h2>ทางแก้ด้วย EA และ blueprint<span>Solutions (Enterprise Architecture &amp; Blueprint)</span></h2><ul class="sol">
+<li><span class="ms" aria-hidden="true">check_circle</span><span>EA และ target architecture ที่ขับด้วย business capability</span></li>
+<li><span class="ms" aria-hidden="true">check_circle</span><span>สำรวจแอป infrastructure และ dependency ให้ครบ</span></li>
+<li><span class="ms" aria-hidden="true">check_circle</span><span>rationalise, standardise และ modernise ชุดเทคโนโลยี</span></li>
+<li><span class="ms" aria-hidden="true">check_circle</span><span>ตั้ง EA governance มาตรฐาน และกรอบ ADR</span></li>
+<li><span class="ms" aria-hidden="true">check_circle</span><span>วัดและลด technical debt ด้วยแผนที่มีมูลค่ารองรับ</span></li>
+<li><span class="ms" aria-hidden="true">check_circle</span><span>สร้าง EA repository เป็นแหล่งความจริงเดียว</span></li>
+<li><span class="ms" aria-hidden="true">check_circle</span><span>ผูกการตัดสินใจ architecture กับผลการเงิน (ROI, NPV)</span></li>
+<li><span class="ms" aria-hidden="true">check_circle</span><span>แพลตฟอร์มใช้ซ้ำได้ ปลอดภัย cloud-native พร้อม AI</span></li>
+</ul></section>
+<section class="pn nav"><h2>ผลต่อธุรกิจ<span>Business Impact (Illustrative Targets)</span></h2><div class="imp">
+<div><span class="ms" aria-hidden="true">savings</span><b>20–30%</b><span>ต้นทุน IT ลดลง</span><em>Lower IT cost</em></div>
+<div><span class="ms" aria-hidden="true">rocket_launch</span><b>50–70%</b><span>ออกสู่ตลาดเร็วขึ้น</span><em>Faster time to market</em></div>
+<div><span class="ms" aria-hidden="true">trending_up</span><b>300–500 bps</b><span>EBITDA ดีขึ้น</span><em>EBITDA improvement</em></div>
+<div><span class="ms" aria-hidden="true">groups</span><b>40–60%</b><span>ผลิตภาพสูงขึ้น</span><em>Higher productivity</em></div>
+<div><span class="ms" aria-hidden="true">verified</span><b>99.95%+</b><span>ระบบพร้อมใช้</span><em>Service availability</em></div>
+<div><span class="ms" aria-hidden="true">construction</span><b>25–40%</b><span>หนี้เทคนิคลดลง</span><em>Technical debt reduction</em></div>
+</div></section></div>
+<div class="col">
+<section class="pn nav bp"><h2>สถาปัตยกรรมเป้าหมายแบบครบวงจร<span>Enterprise Architecture Target State – End-to-End Blueprint</span></h2><p class="flow">Business Strategy → Capabilities → Processes → Applications → Data → Platforms → Cloud → AI → Security → Operations</p>
+<div class="ly"><div class="lt">Business Layer<span>ชั้นธุรกิจ</span></div><div class="lb obj"><p class="bt">เป้าหมายองค์กร · Corporate Business Objectives</p><div class="it">
+<span><span class="ms" aria-hidden="true">trending_up</span><b>Revenue Growth</b><small>+15–25%</small></span>
+<span><span class="ms" aria-hidden="true">savings</span><b>EBITDA</b><small>+300–500 bps</small></span>
+<span><span class="ms" aria-hidden="true">content_cut</span><b>Cost Optimisation</b><small>−20–30%</small></span>
+<span><span class="ms" aria-hidden="true">groups</span><b>Customer NPS</b><small>+20 pts</small></span>
+<span><span class="ms" aria-hidden="true">lightbulb</span><b>Innovation</b><small>50–70% faster</small></span>
+</div></div></div>
+<div class="ly"><div class="lt">Capability Layer<span>ชั้น capability</span></div><div class="lb cap"><p class="bt">Business Capabilities (ตัวอย่าง)</p><div class="it">
+<span><span class="ms" aria-hidden="true">person</span><b>Customer &amp; Revenue</b></span>
+<span><span class="ms" aria-hidden="true">account_balance</span><b>Finance &amp; Risk</b></span>
+<span><span class="ms" aria-hidden="true">local_shipping</span><b>Supply Chain &amp; Ops</b></span>
+<span><span class="ms" aria-hidden="true">badge</span><b>People &amp; Workplace</b></span>
+<span><span class="ms" aria-hidden="true">science</span><b>Products &amp; Innovation</b></span>
+<span><span class="ms" aria-hidden="true">computer</span><b>IT &amp; Digital</b></span>
+</div></div></div>
+<div class="ly"><div class="lt">Process Layer<span>ชั้นกระบวนการ</span></div><div class="lb proc"><p class="bt">Value Streams / Processes</p><div class="it">
+<span><b>Lead-to-Revenue</b></span>
+<span><b>Procure-to-Pay</b></span>
+<span><b>Order-to-Cash</b></span>
+<span><b>Record-to-Report</b></span>
+<span><b>Hire-to-Retire</b></span>
+<span><b>Plan-to-Produce</b></span>
+</div></div></div>
+<div class="ly"><div class="lt">Application Layer<span>ชั้นแอปพลิเคชัน</span></div><div class="lb app"><p class="bt">Application Portfolio (rationalised &amp; modernised)</p><div class="it">
+<span><span class="ms" aria-hidden="true">dashboard</span><b>ERP</b><small>SAP/Oracle</small></span>
+<span><span class="ms" aria-hidden="true">person</span><b>CRM</b><small>Salesforce</small></span>
+<span><span class="ms" aria-hidden="true">local_shipping</span><b>SCM</b></span>
+<span><span class="ms" aria-hidden="true">badge</span><b>HCM</b><small>Workday</small></span>
+<span><span class="ms" aria-hidden="true">history</span><b>Legacy Apps</b><small>Modernised</small></span>
+<span><span class="ms" aria-hidden="true">cloud</span><b>SaaS Apps</b><small>Best of breed</small></span>
+</div></div></div>
+<div class="ly"><div class="lt">Integration Layer<span>ชั้นการเชื่อมต่อ</span></div><div class="lb int"><p class="bt">Integration &amp; API Ecosystem</p><div class="it">
+<span><span class="ms" aria-hidden="true">api</span><b>API Management</b></span>
+<span><span class="ms" aria-hidden="true">sync_alt</span><b>iPaaS</b><small>MuleSoft/Boomi</small></span>
+<span><span class="ms" aria-hidden="true">hub</span><b>ESB</b><small>where needed</small></span>
+<span><span class="ms" aria-hidden="true">swap_horiz</span><b>EDI / B2B</b></span>
+</div></div></div>
+<div class="ly"><div class="lt">Data &amp; AI Layer<span>ชั้นข้อมูลและ AI</span></div><div class="lb data"><p class="bt">Data &amp; AI Foundation &amp; Cloud</p><div class="it">
+<span><span class="ms" aria-hidden="true">storage</span><b>Data Lakehouse</b><small>Snowflake/Databricks</small></span>
+<span><span class="ms" aria-hidden="true">account_tree</span><b>MDM</b><small>Customer/Product</small></span>
+<span><span class="ms" aria-hidden="true">auto_awesome</span><b>GenAI &amp; Agentic</b><small>LLM + RAG</small></span>
+<span><span class="ms" aria-hidden="true">swap_horiz</span><b>EDI / B2B</b></span>
+<span><span class="ms" aria-hidden="true">fact_check</span><b>Data Governance</b><small>&amp; Quality</small></span>
+</div></div></div>
+<div class="ly"><div class="lt">Platform &amp; Resilience<span>แพลตฟอร์มและความทนทาน</span></div><div class="lb sec"><p class="bt">Security, Risk &amp; Resilience (Zero Trust)</p><div class="it">
+<span><span class="ms" aria-hidden="true">key</span><b>IAM &amp; PAM</b></span>
+<span><span class="ms" aria-hidden="true">lock</span><b>Data Protection</b><small>&amp; Encryption</small></span>
+<span><span class="ms" aria-hidden="true">shield</span><b>Vulnerability Mgmt</b></span>
+<span><span class="ms" aria-hidden="true">cloud_sync</span><b>BCP / DR</b><small>RTO/RPO</small></span>
+<span><span class="ms" aria-hidden="true">gavel</span><b>Compliance</b><small>GDPR/SOX/etc</small></span>
+</div></div></div>
+<div class="ly"><div class="lt">Operations Layer<span>ชั้นปฏิบัติการ</span></div><div class="lb ops"><p class="bt">Operate, Observe &amp; Deliver</p><div class="it">
+<span><span class="ms" aria-hidden="true">support_agent</span><b>ITSM</b><small>ServiceNow</small></span>
+<span><span class="ms" aria-hidden="true">monitoring</span><b>SRE &amp; AIOps</b><small>monitor, predict</small></span>
+<span><span class="ms" aria-hidden="true">savings</span><b>FinOps</b><small>cost optimise</small></span>
+<span><span class="ms" aria-hidden="true">speed</span><b>Service Reliability</b><small>SLO/SLA</small></span>
+<span><span class="ms" aria-hidden="true">sync</span><b>Continuous Improvement</b></span>
+</div></div></div>
+</section>
+<section class="pn nav"><h2>ผูก capability กับแอป (ตัวอย่าง)<span>Business Capability to Application Mapping (Sample)</span></h2><table class="tb"><thead><tr><th>Business Capability</th><th># Apps</th><th>เป้า</th><th>Redundancy</th><th>Action</th></tr></thead><tbody>
+<tr><td>Customer &amp; Revenue</td><td>[อ่านไม่ออก]</td><td>28</td><td>−33%</td><td>Consolidate</td></tr>
+<tr><td>Finance &amp; Risk</td><td>[อ่านไม่ออก]</td><td>[อ่านไม่ออก]</td><td>−33%</td><td>Standardise</td></tr>
+<tr><td>Supply Chain &amp; Ops</td><td>58</td><td>35</td><td>−40%</td><td>Rationalise</td></tr>
+<tr><td>People &amp; Workplace</td><td>28</td><td>18</td><td>−35%</td><td>Rationalise</td></tr>
+<tr><td>Products &amp; Innovation</td><td>22</td><td>12</td><td>−45%</td><td>Platform</td></tr>
+<tr><td>IT &amp; Digital</td><td>46</td><td>28</td><td>−39%</td><td>Standardise</td></tr>
+<tr class="tot"><td>Total · รวม</td><td>232</td><td>143</td><td>−38%</td><td></td></tr></tbody></table></section>
+</div>
+<div class="col">
+<section class="pn nav"><h2>ประเมินความพร้อม EA<span>EA Maturity Assessment</span></h2><table class="tb mat"><thead><tr><th>Dimension · มิติ</th><th>Current<br>(1–5)</th><th>Target<br>(2030)</th><th>Maturity %</th><th>Gap</th></tr></thead><tbody>
+<tr><td>Business-IT Alignment</td><td>2.8</td><td>4.5</td><td>56%</td><td class="gp">+1.7</td></tr>
+<tr><td>Application Portfolio</td><td>2.6</td><td>4.6</td><td>52%</td><td class="gp">+2.0</td></tr>
+<tr><td>Data &amp; Analytics</td><td>2.1</td><td>4.5</td><td>42%</td><td class="gp">+2.4</td></tr>
+<tr><td>Integration &amp; APIs</td><td>2.2</td><td>4.5</td><td>44%</td><td class="gp">+2.3</td></tr>
+<tr><td>Cloud &amp; Platforms</td><td>2.6</td><td>4.6</td><td>52%</td><td class="gp">+2.0</td></tr>
+<tr><td>Security &amp; Resilience</td><td>2.9</td><td>4.7</td><td>58%</td><td class="gp">+1.8</td></tr>
+<tr><td>Architecture Governance</td><td>2.4</td><td>4.6</td><td>48%</td><td class="gp">+2.2</td></tr>
+<tr><td>Standards &amp; Reuse</td><td>2.3</td><td>4.5</td><td>46%</td><td class="gp">+2.2</td></tr>
+<tr><td>Operational Excellence</td><td>2.7</td><td>4.6</td><td>54%</td><td class="gp">+1.9</td></tr>
+<tr><td>Value Realisation</td><td>2.4</td><td>4.6</td><td>48%</td><td class="gp">+2.2</td></tr>
+<tr class="tot"><td>Overall Maturity · ภาพรวม</td><td>2.5</td><td>4.6</td><td>50%</td><td class="gp">+2.1</td></tr></tbody></table></section>
+<section class="pn nav"><h2>มาตรฐานเทคโนโลยี (ตัวอย่าง)<span>Technology Standards (Examples)</span></h2><table class="tb"><thead><tr><th>Domain</th><th>Standard / Platform</th><th>Target Outcome</th></tr></thead><tbody>
+<tr><td><b>Cloud</b></td><td>AWS / Azure / GCP (approved)</td><td>&gt;90% workloads on cloud</td></tr>
+<tr><td><b>Containers</b></td><td>Kubernetes (EKS/AKS/GKE)</td><td>70–80% containerised</td></tr>
+<tr><td><b>Integration</b></td><td>API-First, iPaaS</td><td>&gt;95% APIs governed</td></tr>
+<tr><td><b>Data &amp; AI</b></td><td>Lakehouse, MDM, GenAI (RAG)</td><td>&gt;98% data quality</td></tr>
+<tr><td><b>Security</b></td><td>Zero Trust, IAM, PAM, EDR</td><td>&lt;2% critical vulnerabilities</td></tr>
+<tr><td><b>DevOps</b></td><td>CI/CD, IaC, Policy-as-Code</td><td>&gt;80% automated delivery</td></tr>
+<tr><td><b>Observability</b></td><td>Logs, Metrics, Traces (OTel)</td><td>&gt;95% coverage</td></tr>
+<tr><td><b>ITSM</b></td><td>ServiceNow (global)</td><td>&gt;98% SLA adherence</td></tr>
+</tbody></table></section>
+<section class="pn nav"><h2>บันทึกการตัดสินใจ<span>Architecture Decision Records (ADR)</span></h2><div class="adr">
+<div class="as"><span class="ms" aria-hidden="true">help</span><b>Problem Statement</b><span>โจทย์</span></div><span class="ar">→</span>
+<div class="as"><span class="ms" aria-hidden="true">checklist</span><b>Options Evaluated</b><span>ทางเลือก</span></div><span class="ar">→</span>
+<div class="as"><span class="ms" aria-hidden="true">balance</span><b>Trade-offs</b><span>risk/cost/value</span></div><span class="ar">→</span>
+<div class="as"><span class="ms" aria-hidden="true">gavel</span><b>Decision &amp; Rationale</b><span>ตัดสินและเหตุผล</span></div><span class="ar">→</span>
+<div class="as"><span class="ms" aria-hidden="true">rate_review</span><b>Implementation &amp; Review</b><span>ลงมือและทบทวน</span></div>
+</div><p class="mini">ADR Benefits (Target) · ประโยชน์ที่ตั้งเป้า</p><div class="adb">
+<div><b>100%</b><span>ตัดสินใจสำคัญถูกบันทึก</span><em>critical decisions recorded</em></div>
+<div><b>&lt;10%</b><span>ข้อยกเว้นที่ไม่อนุมัติ</span><em>unapproved deviations</em></div>
+<div><b>&gt;90%</b><span>ตามรอยการตัดสินใจได้</span><em>decision traceability</em></div>
+<div><b>25–40%</b><span>ส่งมอบเร็วขึ้น</span><em>faster delivery</em></div>
+<div><b>&gt;95%</b><span>ผ่าน audit และ compliance</span><em>audit &amp; compliance</em></div>
+</div></section></div>
+<div class="col">
+<section class="pn nav"><h2>โมเดลกำกับดูแลและตัดสินใจ<span>EA Governance &amp; Decision Model</span></h2><div class="pyr">
+<div class="pr"><span class="pb" style="background:#1f5fa8;width:48%">Board / Transformation Committee<small>บอร์ด / คณะกรรมการ</small></span><span class="pd">กลยุทธ์ การลงทุน ความเสี่ยง มูลค่า</span></div>
+<div class="pr"><span class="pb" style="background:#1e8a8a;width:62%">Executive Steering<small>CEO, CIO, CFO, COO</small></span><span class="pd">ลำดับความสำคัญ งบ ผลประโยชน์</span></div>
+<div class="pr"><span class="pb" style="background:#2e8b57;width:76%">EA Review Board<small>Enterprise Architects</small></span><span class="pd">มาตรฐาน target architecture ข้อยกเว้น</span></div>
+<div class="pr"><span class="pb" style="background:#6b4bb0;width:88%">Architecture Working Groups<small>Domain / Capability</small></span><span class="pd">ออกแบบ pattern การใช้ซ้ำ</span></div>
+<div class="pr"><span class="pb" style="background:#7a4fa3;width:100%">Delivery &amp; Product Teams<small>Execution</small></span><span class="pd">ลงมือทำ และทำตามมาตรฐาน</span></div>
+</div></section>
+<section class="pn nav"><h2>ประเมินและแก้หนี้เทคนิค<span>Technical Debt Assessment &amp; Remediation</span></h2><div class="debt"><div class="donut" role="img" aria-label="หนี้เทคนิค 42 ล้านดอลลาร์ คิดเป็น 42 เปอร์เซ็นต์ของงบ IT"><div class="hole"><b>$42M</b><span>42% ของงบ IT<br>(of IT spend)</span></div></div><ul>
+<li><i style="background:#c62828"></i><span>Legacy Applications<small>แอป legacy</small></span><b>40%</b></li>
+<li><i style="background:#ef6c00"></i><span>Customisations<small>การ customise</small></span><b>25%</b></li>
+<li><i style="background:#1f5fa8"></i><span>Integration Complexity<small>การเชื่อมซับซ้อน</small></span><b>15%</b></li>
+<li><i style="background:#2e8b57"></i><span>Outdated Infrastructure<small>infra เก่า</small></span><b>10%</b></li>
+<li><i style="background:#7a4fa3"></i><span>Data &amp; Code Quality<small>คุณภาพข้อมูลและโค้ด</small></span><b>10%</b></li>
+</ul></div><p class="goal">เป้า: ลดหนี้เทคนิค 40% (เหลือ ~$25M) ใน 3 ปี · Target: reduce technical debt by 40% in 3 years</p></section>
+<section class="pn nav"><h2>คลังข้อมูล EA<span>Enterprise Architecture Repository · single source of technology intelligence</span></h2><ul class="repo">
+<li><span class="ms" aria-hidden="true">apps</span><span>Application Inventory (400+)</span></li>
+<li><span class="ms" aria-hidden="true">grid_view</span><span>Business Capabilities (50–100)</span></li>
+<li><span class="ms" aria-hidden="true">settings</span><span>Technology Components &amp; Standards</span></li>
+<li><span class="ms" aria-hidden="true">api</span><span>Integration &amp; API Catalogue (650+)</span></li>
+<li><span class="ms" aria-hidden="true">account_tree</span><span>Data Catalogue &amp; Lineage</span></li>
+<li><span class="ms" aria-hidden="true">schema</span><span>Architecture Diagrams &amp; Patterns</span></li>
+<li><span class="ms" aria-hidden="true">description</span><span>ADR &amp; Governance Artefacts</span></li>
+<li><span class="ms" aria-hidden="true">monitoring</span><span>Cost, Lifecycle &amp; Health Metrics</span></li>
+</ul></section></div>
+<section class="pn nav ve"><h2>Value engineering สามปี (จากปัจจุบันสู่เป้า)<span>Three-Year Architecture Value Engineering (from current state to target state)</span></h2><table class="tb"><thead><tr><th>Workstream</th><th>Year 1 (0–12 เดือน)<br><small>Foundation &amp; Visibility · วางฐานและมองเห็น</small></th><th>Year 2 (13–24 เดือน)<br><small>Modernise &amp; Integrate · ปรับและเชื่อม</small></th><th>Year 3 (25–36 เดือน)<br><small>Optimise &amp; Innovate · ปรับจูนและต่อยอด</small></th></tr></thead><tbody>
+<tr><td><b>EA Governance &amp; Standards</b></td><td>วางนโยบาย ตั้งบอร์ด</td><td>บังคับใช้และขยาย</td><td>compliance ต่อเนื่อง</td></tr>
+<tr><td><b>Application Rationalisation</b></td><td>สำรวจและจัดกลุ่ม (400 แอป)</td><td>รวมและ modernise</td><td>ปลดและ optimise (240 แอป)</td></tr>
+<tr><td><b>Cloud &amp; Platform Architecture</b></td><td>landing zone และ pilot</td><td>ย้ายและทำมาตรฐาน</td><td>optimise และ FinOps</td></tr>
+<tr><td><b>Integration &amp; API</b></td><td>กลยุทธ์ API และ catalogue</td><td>ย้ายไป iPaaS / event</td><td>ขยายและสร้างรายได้จาก API</td></tr>
+<tr><td><b>Data &amp; AI Architecture</b></td><td>ฐานข้อมูลและ MDM</td><td>lakehouse, analytics, GenAI</td><td>agentic AI และ analytics ขั้นสูง</td></tr>
+<tr><td><b>Technical Debt Reduction</b></td><td>ประเมินและจัดลำดับ ($42M)</td><td>แก้ 70% อันดับต้น</td><td>ลดได้ 40% ($25M)</td></tr>
+<tr><td><b>Value Realisation</b></td><td>กำหนด KPI และ baseline</td><td>วัดและเก็บผล ($20M)</td><td>ผลเต็มปี ($40M)</td></tr>
+</tbody></table><div class="miles">
+<div><span class="dot"></span><b>M1: EA Baseline</b><span>3 เดือน</span></div>
+<div><span class="dot"></span><b>M2: Target EA</b><span>6 เดือน</span></div>
+<div><span class="dot"></span><b>M3: 1st Value</b><span>12 เดือน</span></div>
+<div><span class="dot"></span><b>M4: 70% Modernised</b><span>24 เดือน</span></div>
+<div><span class="dot"></span><b>M5: Target State &amp; Full Benefits</b><span>36 เดือน</span></div>
+</div></section>
+<section class="pn nav kpi"><h2>แดชบอร์ด KPI ของ EA และการเปลี่ยนแปลง<span>Enterprise EA &amp; Transformation KPI Dashboard</span></h2><table class="tb"><thead><tr><th>KPI</th><th>Current</th><th>Target (2030)</th><th>Improvement</th></tr></thead><tbody>
+<tr><td># of Applications<small>จำนวนแอป</small></td><td>400</td><td>240</td><td class="gp">−40%</td></tr>
+<tr><td>IT Cost as % of Revenue<small>ต้นทุน IT ต่อรายได้</small></td><td>5.0%</td><td>3.5%</td><td class="gp">−1.5 pts (−30%)</td></tr>
+<tr><td>Technical Debt ($)<small>หนี้เทคนิค</small></td><td>$42M</td><td>$25M</td><td class="gp">−40%</td></tr>
+<tr><td>Time to Market<small>ออกสู่ตลาด</small></td><td>6–9 เดือน</td><td>2–3 เดือน</td><td class="gp">−60–70%</td></tr>
+<tr><td>Change Failure Rate<small>เปลี่ยนแล้วล้ม</small></td><td>18%</td><td>&lt;8%</td><td class="gp">−58%</td></tr>
+<tr><td>MTTR (Critical Incidents)<small>เวลากู้ระบบ</small></td><td>6.0 h</td><td>2.5 h</td><td class="gp">−58%</td></tr>
+<tr><td>Service Availability<small>ความพร้อมใช้</small></td><td>99.90%</td><td>≥99.95%</td><td class="gp">+0.05 pts</td></tr>
+<tr><td>Data Quality (Critical)<small>คุณภาพข้อมูล</small></td><td>92%</td><td>≥98%</td><td class="gp">+6 pts</td></tr>
+<tr><td>Architecture Compliance<small>ทำตามสถาปัตยกรรม</small></td><td>68%</td><td>≥95%</td><td class="gp">+27 pts</td></tr>
+<tr><td>Realised Financial Benefit<small>ผลประโยชน์ต่อปี</small></td><td>–</td><td>$40M</td><td class="gp">–</td></tr>
+</tbody></table></section>
+</div>
+<footer class="outc"><div class="ol"><b>ผลลัพธ์ทางธุรกิจ</b><span>Business Outcomes (2030)</span></div>
+<div class="oi"><span class="ms" aria-hidden="true">trending_up</span><div><b>+15–25%</b><span>รายได้โต</span><em>Revenue growth</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">savings</span><div><b>+300–500 bps</b><span>EBITDA</span><em>EBITDA improvement</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">content_cut</span><div><b>−20–30%</b><span>ต้นทุนดำเนินงาน</span><em>Operating cost</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">groups</span><div><b>40–60%</b><span>ผลิตภาพพนักงาน</span><em>Employee productivity</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">rocket_launch</span><div><b>50–70%</b><span>ออกสู่ตลาดเร็วขึ้น</span><em>Faster time to market</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">sentiment_satisfied</span><div><b>+20 pts</b><span>NPS ลูกค้า</span><em>Customer NPS</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">cloud_done</span><div><b>≥99.95%</b><span>ระบบพร้อมใช้</span><em>Service availability</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">construction</span><div><b>−40%</b><span>หนี้เทคนิค</span><em>Technical debt</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">verified</span><div><b>≥90%</b><span>ทำตามสถาปัตยกรรม</span><em>Architecture compliance</em></div></div>
+<div class="oi"><span class="ms" aria-hidden="true">payments</span><div><b>~$40M</b><span>ผลประโยชน์ต่อปี</span><em>Annual benefit</em></div></div>
+</footer>
+<p class="credit">ฉบับภาษาไทย–อังกฤษ ตามโครงและสีของภาพ "Enterprise Architecture &amp; Technology Blueprint" โดยผู้เขียนไม่ระบุ · ตัวเลขทั้งหมดเป็นเป้าตัวอย่างตามต้นฉบับ (illustrative targets) · [อ่านไม่ออก] = ตัวเลขในต้นฉบับอ่านไม่ชัด · Thai–English rebuild of the original layout; figures are the source's illustrative targets</p>
+</main>
+
+</body>
+</html>

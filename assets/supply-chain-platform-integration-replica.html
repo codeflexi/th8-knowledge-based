@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supply Chain Platform Integration (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (landscape poster, white panels with navy header strips):
+   header (navy): title with yellow second half + subtitle
+   KPI strip: 9 coloured metrics with icons
+   row 1: 1 objectives | 2 platform target view (3 chevrons blue/purple/green over platform bar + 8 tiles) | 3 integration & data
+          architecture (source systems → purple fabric → digital capabilities) | 4 technology stack (vendor names as text)
+   row 2: 5 process flow (3 lanes) | 6 control tower (4 left, screen, 4 right) | 7 KPI table
+   row 3: 8 roadmap (4 coloured chevrons + bullets) | 9 business impact bar chart (bar lengths as in the source) | 10 outcome tiles
+   footer: navy outcome band, yellow highlights. Phone ≤ 900px: one column. */
+:root { --bg:#e9eef5; --paper:#ffffff; --ink:#0f1d33; --muted:#566377; --rule:#d0dbea; --navy:#0b2350; --yel:#f6d32b;
+  --blu:#1f63c4; --pur:#7a3fc0; --grn:#2a8a3e; --org:#e07a12; --red:#d0312d; --tea:#178a8a; --s1:#e5edf9; --s2:#efe7fa; --s3:#e3f3e6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d121b; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2a3a52; --navy:#163a74;
+  --blu:#6f9fe6; --pur:#b08ce8; --grn:#68c27b; --org:#f2a55a; --red:#f07b70; --tea:#5cc7c7; --s1:#1a2a44; --s2:#2a2142; --s3:#16331f; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0d121b; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2a3a52; --navy:#163a74;
+  --blu:#6f9fe6; --pur:#b08ce8; --grn:#68c27b; --org:#f2a55a; --red:#f07b70; --tea:#5cc7c7; --s1:#1a2a44; --s2:#2a2142; --s3:#16331f; color-scheme: dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:12.5px; line-height:1.38; }
+h1,h2,h3,p,ul { margin:0; } ul { padding:0; list-style:none; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:18px; line-height:1; white-space:nowrap; direction:ltr; font-feature-settings:'liga'; display:inline-block; vertical-align:-4px; }
+.poster { max-width:1480px; margin:0 auto; padding:12px; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.top { background:var(--navy); color:#fff; border-radius:8px; padding:12px 16px; text-align:center; }
+.top h1 { font-size:30px; line-height:1.15; } .top h1 em { font-style:normal; color:var(--yel); } .top p { font-size:15px; opacity:.92; margin-top:4px; }
+.strip { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:6px; background:var(--paper); border:1.5px solid var(--rule); border-radius:8px; padding:8px; }
+.strip div { display:grid; grid-template-columns:34px minmax(0,1fr); gap:6px; align-items:center; min-width:0; }
+.strip .ms { font-size:32px; color:var(--c); } .strip b { display:block; color:var(--c); font-size:19px; line-height:1.1; } .strip span { font-size:11.5px; font-weight:600; line-height:1.2; }
+.p { background:var(--paper); border:1px solid var(--rule); border-radius:8px; overflow:hidden; min-width:0; display:grid; grid-template-rows:auto 1fr; }
+.p > h2 { background:var(--navy); color:#fff; font-size:14px; padding:6px 10px; }
+.bd { padding:8px 10px; min-width:0; display:grid; gap:6px; align-content:start; grid-template-columns:minmax(0,1fr); }
+.r1 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1.6fr) minmax(0,1fr); gap:8px; }
+.r2 { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1.3fr) minmax(0,1.3fr); gap:8px; }
+.r3 { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1.25fr) minmax(0,1.25fr); gap:8px; }
+.obj li { display:grid; grid-template-columns:26px minmax(0,1fr); gap:6px; padding:5px 0; font-size:13px; align-items:center; }
+.obj .ms { font-size:24px; }
+.chev3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
+.chev3 div { color:#fff; text-align:center; padding:10px 18px; font-weight:800; font-size:15px; clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,12px 50%); }
+.chev3 small { display:block; font-weight:400; font-size:11px; }
+.platbar { background:var(--blu); color:#fff; text-align:center; font-weight:700; font-size:14px; border-radius:20px; padding:6px; }
+.tiles8 { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; }
+.tiles8 div { border:1px solid var(--rule); border-radius:6px; text-align:center; padding:5px 2px; font-size:10.5px; line-height:1.2; min-width:0; overflow-wrap:anywhere; }
+.tiles8 .ms { display:block; color:var(--blu); font-size:20px; margin:0 auto 2px; }
+.arch { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr); gap:6px; align-items:center; }
+.arch h3 { background:var(--s1); text-align:center; font-size:12px; padding:3px; border-radius:4px; margin-bottom:4px; }
+.arch li { display:grid; grid-template-columns:20px minmax(0,1fr); gap:4px; border:1px solid var(--rule); border-radius:5px; padding:4px; margin-bottom:3px; font-size:11px; line-height:1.2; align-items:center; }
+.arch li b { display:block; font-size:11.5px; } .arch .ms { color:var(--blu); font-size:17px; }
+.arch .cap li .ms { color:var(--grn); }
+.fab { background:var(--pur); color:#fff; border-radius:8px; padding:10px 6px; text-align:center; display:grid; gap:8px; font-size:11.5px; }
+.fab b { display:block; font-size:13px; } .fab .ms { font-size:28px; display:block; margin:0 auto; }
+.stack li { padding:5px 0; border-top:1px solid var(--rule); font-size:12px; } .stack li:first-child { border-top:0; }
+.stack b { font-size:15px; margin-right:6px; }
+.lane { display:grid; grid-template-columns:110px repeat(4,minmax(0,1fr)); gap:4px; align-items:center; margin-bottom:5px; }
+.lane > span { color:#fff; font-weight:700; padding:7px 6px; border-radius:6px; background:var(--c); display:flex; gap:4px; align-items:center; font-size:13px; }
+.lane div { border:1.5px solid var(--c); border-radius:6px; padding:5px 4px; text-align:center; font-size:11px; line-height:1.2; min-width:0; background:var(--paper); }
+.ct { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr); gap:6px; align-items:center; }
+.ct li { display:grid; grid-template-columns:22px minmax(0,1fr); gap:4px; border:1px solid var(--rule); border-radius:5px; padding:5px; margin-bottom:4px; font-size:11.5px; align-items:center; }
+.ct .ms { color:var(--blu); }
+.screen { background:#0b1a3a; color:#fff; border:6px solid #2b2f36; border-radius:8px; padding:8px; text-align:center; display:grid; gap:6px; }
+.screen b { font-size:13px; }
+.screen .map { height:60px; border-radius:4px; background:radial-gradient(circle at 30% 40%,#2c7be5 0 6px,transparent 7px),radial-gradient(circle at 60% 55%,#2c7be5 0 5px,transparent 6px),radial-gradient(circle at 78% 35%,#2c7be5 0 5px,transparent 6px),#13284f; }
+.screen .bars { display:flex; gap:3px; align-items:end; height:30px; justify-content:center; } .screen .bars i { width:10px; background:#4fd18b; border-radius:2px; }
+.screen .ring { font-weight:800; color:#4fd18b; }
+table { width:100%; border-collapse:collapse; font-size:11.5px; }
+th { background:var(--s1); text-align:left; padding:4px; } td { padding:3.5px 4px; border-top:1px solid var(--rule); }
+td.n { white-space:nowrap; font-variant-numeric:tabular-nums; } td.up { color:var(--grn); font-weight:700; white-space:nowrap; background:var(--s3); }
+.ph4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+.ph4 > div { min-width:0; }
+.ph4 h3 { color:#fff; background:var(--c); text-align:center; font-size:12.5px; padding:6px 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,9px 50%); line-height:1.2; }
+.ph4 h3 small { display:block; font-weight:400; font-size:10.5px; }
+.ph4 li { padding-left:10px; position:relative; font-size:11.5px; margin-top:4px; } .ph4 li::before { content:"•"; position:absolute; left:0; color:var(--c); font-weight:800; }
+.chart { display:grid; gap:4px; }
+.chart .r { display:grid; grid-template-columns:150px minmax(0,1fr) 72px; gap:6px; align-items:center; font-size:11.5px; }
+.chart .t { height:14px; } .chart .t i { display:block; height:100%; border-radius:2px; }
+.chart b { white-space:nowrap; font-size:11.5px; }
+.axis { display:grid; grid-template-columns:150px minmax(0,1fr) 72px; gap:6px; font-size:10.5px; color:var(--muted); }
+.axis span:nth-child(2) { display:flex; justify-content:space-between; }
+.out { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.out div { text-align:center; min-width:0; } .out .ms { font-size:28px; color:var(--c); display:block; } .out b { display:block; color:var(--c); font-size:17px; line-height:1.1; } .out span { font-size:11px; font-weight:600; line-height:1.2; display:block; }
+.band { background:var(--navy); color:#fff; border-radius:8px; padding:12px 16px; display:grid; grid-template-columns:44px minmax(0,1fr); gap:12px; align-items:center; font-size:17px; font-weight:600; }
+.band .ms { font-size:38px; color:var(--yel); } .band em { font-style:normal; color:var(--yel); }
+.credit { color:var(--muted); font-size:11.5px; text-align:center; padding:2px 0 8px; }
+@media (max-width:1200px) { .strip { grid-template-columns:repeat(5,minmax(0,1fr)); } .r1 { grid-template-columns:repeat(2,minmax(0,1fr)); } .r2, .r3 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .r2 > :first-child, .r3 > :first-child { grid-column:1 / -1; } }
+@media (max-width:900px) {
+  .top h1 { font-size:22px; } .top p { font-size:13px; }
+  .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .r1, .r2, .r3, .arch, .ct { grid-template-columns:minmax(0,1fr); }
+  .chev3, .ph4 { grid-template-columns:minmax(0,1fr); } .chev3 div, .ph4 h3 { clip-path:none; border-radius:6px; }
+  .tiles8 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .lane { grid-template-columns:repeat(2,minmax(0,1fr)); } .lane > span { grid-column:1 / -1; }
+  .chart .r, .axis { grid-template-columns:110px minmax(0,1fr) 64px; }
+  .out { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .band { font-size:14px; }
+}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="top"><h1>Supply Chain Platform Integration <em>ข้าม Planning, Procurement และ Fulfilment</em></h1>
+    <p>platform supply chain เดียวที่ขับด้วยข้อมูล เพื่อ plan, source, make, move และ fulfil อย่างคล่องตัว ทนทาน และคุ้มต้นทุน</p></header>
+
+  <section class="strip">
+    <div style="--c:var(--grn)"><span class="ms" aria-hidden="true">savings</span><p><b>10–25%</b><span>ต้นทุน supply chain ลดลง</span></p></div>
+    <div style="--c:var(--pur)"><span class="ms" aria-hidden="true">schedule</span><p><b>20–40%</b><span>order cycle สั้นลง</span></p></div>
+    <div style="--c:var(--org)"><span class="ms" aria-hidden="true">settings</span><p><b>15–35%</b><span>forecast แม่นขึ้น</span></p></div>
+    <div style="--c:var(--blu)"><span class="ms" aria-hidden="true">inventory_2</span><p><b>25–50%</b><span>สต็อกลดลง</span></p></div>
+    <div style="--c:var(--red)"><span class="ms" aria-hidden="true">local_shipping</span><p><b>95–99%</b><span>fulfilment rate สูงขึ้น</span></p></div>
+    <div style="--c:var(--grn)"><span class="ms" aria-hidden="true">flag</span><p><b>30–60%</b><span>onboard ผู้ขายเร็วขึ้น</span></p></div>
+    <div style="--c:var(--pur)"><span class="ms" aria-hidden="true">verified_user</span><p><b>50–80%</b><span>ความเสี่ยงหยุดชะงักลดลง</span></p></div>
+    <div style="--c:var(--tea)"><span class="ms" aria-hidden="true">public</span><p><b>20–40%</b><span>CO₂ ลดลง</span></p></div>
+    <div style="--c:var(--red)"><span class="ms" aria-hidden="true">trending_up</span><p><b>1.5–3.0x</b><span>ROI (12–24 เดือน)</span></p></div>
+  </section>
+
+  <div class="r1">
+    <section class="p"><h2>1. Business Objectives &amp; Value Drivers</h2><div class="bd"><ul class="obj">
+      <li><span class="ms" aria-hidden="true" style="color:var(--red)">flag</span>รวม planning, procurement และ fulfilment บน platform เดียว</li>
+      <li><span class="ms" aria-hidden="true" style="color:var(--pur)">layers</span>เห็น ตรวจย้อน และควบคุมได้ทั้งสาย</li>
+      <li><span class="ms" aria-hidden="true" style="color:var(--blu)">settings</span>ลดต้นทุน working capital และความเสี่ยงด้าน supply</li>
+      <li><span class="ms" aria-hidden="true" style="color:var(--pur)">trending_up</span>เพิ่มระดับบริการและการส่งมอบให้ลูกค้า</li>
+      <li><span class="ms" aria-hidden="true" style="color:var(--grn)">public</span>supply chain ที่ทนทาน ยั่งยืน และคล่องตัว</li></ul></div></section>
+    <section class="p"><h2>2. End-to-End Integrated Supply Chain Platform (Target View)</h2><div class="bd">
+      <div class="chev3"><div style="background:var(--blu)">Planning<small>sense · plan · optimize</small></div><div style="background:var(--pur)">Procurement<small>source · buy · contract</small></div><div style="background:var(--grn)">Fulfilment<small>make · move · deliver</small></div></div>
+      <p class="platbar"><span class="ms" aria-hidden="true">cloud</span> Integrated Supply Chain Platform</p>
+      <div class="tiles8">
+        <div><span class="ms" aria-hidden="true">bar_chart</span>Demand planning</div><div><span class="ms" aria-hidden="true">account_tree</span>Supply planning</div><div><span class="ms" aria-hidden="true">description</span>Sourcing &amp; contracts</div><div><span class="ms" aria-hidden="true">payments</span>Procurement &amp; P2P</div>
+        <div><span class="ms" aria-hidden="true">inventory_2</span>Inventory &amp; warehouse</div><div><span class="ms" aria-hidden="true">task_alt</span>Order fulfilment</div><div><span class="ms" aria-hidden="true">local_shipping</span>Logistics &amp; distribution</div><div><span class="ms" aria-hidden="true">undo</span>Returns &amp; reverse logistics</div></div></div></section>
+    <section class="p"><h2>3. Integration &amp; Data Architecture (High Level)</h2><div class="bd arch">
+      <div><h3>Source systems</h3><ul>
+        <li><span class="ms" aria-hidden="true">dashboard</span><span><b>ERP</b>finance, production</span></li><li><span class="ms" aria-hidden="true">layers</span><span><b>PLM</b>product, BOM</span></li>
+        <li><span class="ms" aria-hidden="true">groups</span><span><b>Supplier systems</b>EDI / portal</span></li><li><span class="ms" aria-hidden="true">inventory_2</span><span><b>WMS / TMS</b>warehouse / transport</span></li>
+        <li><span class="ms" aria-hidden="true">storefront</span><span><b>Commerce / CRM</b>demand &amp; orders</span></li></ul></div>
+      <div class="fab"><span><span class="ms" aria-hidden="true">hub</span><b>Integration &amp; data fabric</b>APIs, iPaaS, events, EDI</span><span><span class="ms" aria-hidden="true">database</span><b>Unified supply chain data</b></span></div>
+      <div class="cap"><h3>Digital capabilities</h3><ul>
+        <li><span class="ms" aria-hidden="true">psychology</span><span><b>AI/ML forecasting</b></span></li><li><span class="ms" aria-hidden="true">tune</span><span><b>Optimization</b>inventory, network</span></li>
+        <li><span class="ms" aria-hidden="true">monitoring</span><span><b>Control tower</b>real-time visibility</span></li><li><span class="ms" aria-hidden="true">warning</span><span><b>Predictive risk</b>supply, logistics</span></li>
+        <li><span class="ms" aria-hidden="true">analytics</span><span><b>Analytics &amp; KPI</b>performance, cost, service</span></li></ul></div></div></section>
+    <section class="p"><h2>4. Platform &amp; Technology Stack</h2><div class="bd"><ul class="stack">
+      <li><b>SAP</b>IBP, S/4HANA</li><li><b>Oracle</b>Cloud SCM</li><li><b>Microsoft</b>Dynamics 365 SCM</li><li><b>Blue Yonder</b>supply chain planning</li>
+      <li><b>Coupa</b>procurement, supplier mgmt</li><li><b>Manhattan</b>warehouse, fulfilment</li><li>+ integration (MuleSoft, Boomi), data &amp; AI (Databricks, Snowflake ฯลฯ)</li></ul>
+      <p class="cap2" style="font-size:10.5px;color:var(--muted)">ในภาพเป็นโลโก้ ที่นี่แสดงเป็นข้อความ</p></div></section>
+  </div>
+
+  <div class="r2">
+    <section class="p"><h2>5. Integrated Process Flow (Plan → Source → Fulfil)</h2><div class="bd">
+      <div class="lane" style="--c:var(--blu)"><span><span class="ms" aria-hidden="true">account_tree</span>Planning</span><div>Demand sensing</div><div>Forecasting (AI/ML)</div><div>Supply &amp; capacity plan</div><div>Inventory optimization</div></div>
+      <div class="lane" style="--c:var(--pur)"><span><span class="ms" aria-hidden="true">payments</span>Procurement</span><div>Sourcing &amp; supplier mgmt</div><div>Contract &amp; spend control</div><div>Procure-to-pay (P2P)</div><div>Supplier collaboration</div></div>
+      <div class="lane" style="--c:var(--grn)"><span><span class="ms" aria-hidden="true">local_shipping</span>Fulfilment</span><div>Order orchestration</div><div>Warehouse operations</div><div>Distribution &amp; logistics</div><div>Delivery &amp; returns</div></div></div></section>
+    <section class="p"><h2>6. Control Tower: End-to-End Visibility &amp; Decisioning</h2><div class="bd ct">
+      <ul><li><span class="ms" aria-hidden="true">storage</span>Demand &amp; supply view</li><li><span class="ms" aria-hidden="true">inventory_2</span>Inventory health</li><li><span class="ms" aria-hidden="true">receipt_long</span>Order &amp; fulfilment</li><li><span class="ms" aria-hidden="true">groups</span>Supplier performance</li></ul>
+      <div class="screen" role="img" aria-label="จอ supply chain control tower"><b>Supply Chain Control Tower</b><span class="map"></span><span class="bars"><i style="height:40%"></i><i style="height:60%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:95%"></i></span><span class="ring">95%</span></div>
+      <ul><li><span class="ms" aria-hidden="true">lan</span>Network status</li><li><span class="ms" aria-hidden="true">warning</span>Risk &amp; disruption</li><li><span class="ms" aria-hidden="true">schedule</span>Service level (OTIF)</li><li><span class="ms" aria-hidden="true">savings</span>Cost &amp; working capital</li></ul></div></section>
+    <section class="p"><h2>7. Key KPIs and Improvement Targets</h2><div class="bd" style="padding:4px 6px">
+      <table><thead><tr><th>KPI</th><th>Baseline (typical)</th><th>Target</th><th>Improvement</th></tr></thead><tbody>
+        <tr><td>Forecast accuracy</td><td class="n">70–85%</td><td class="n">≥ 90–95%</td><td class="up">↑ 15–35%</td></tr>
+        <tr><td>Inventory turns</td><td class="n">4–6</td><td class="n">6–10</td><td class="up">↑ 25–67%</td></tr>
+        <tr><td>Order fulfilment rate</td><td class="n">90–95%</td><td class="n">≥ 95–99%</td><td class="up">↑ 3–9 pp</td></tr>
+        <tr><td>Order cycle time</td><td class="n">7–14 days</td><td class="n">4–8 days</td><td class="up">↓ 20–40%</td></tr>
+        <tr><td>Procurement cycle time</td><td class="n">10–30 days</td><td class="n">5–15 days</td><td class="up">↓ 30–60%</td></tr>
+        <tr><td>Supply chain cost (% of revenue)</td><td class="n">8–15%</td><td class="n">6–12%</td><td class="up">↓ 10–25%</td></tr>
+        <tr><td>Supplier onboarding time</td><td class="n">30–90 days</td><td class="n">10–30 days</td><td class="up">↓ 30–60%</td></tr>
+        <tr><td>Supply disruption risk (index)</td><td class="n">100 (baseline)</td><td class="n">20–50</td><td class="up">↓ 50–80%</td></tr>
+        <tr><td>CO₂ emissions (supply chain)</td><td class="n">100 (baseline)</td><td class="n">60–80</td><td class="up">↓ 20–40%</td></tr>
+      </tbody></table></div></section>
+  </div>
+
+  <div class="r3">
+    <section class="p"><h2>8. Program Roadmap (Illustrative: 12–24 Months)</h2><div class="bd"><div class="ph4">
+      <div style="--c:var(--blu)"><h3>Phase 1<small>Assess &amp; design (0–2 เดือน)</small></h3><ul><li>ประเมินสถานะปัจจุบันและมูลค่า</li><li>inventory ของกระบวนการ ข้อมูล integration</li><li>target architecture และ business case</li></ul></div>
+      <div style="--c:var(--grn)"><h3>Phase 2<small>Foundation &amp; integrate (2–6)</small></h3><ul><li>ตั้ง core platform (SCM, ERP, integration)</li><li>จัดระเบียบ master data และข้อมูลผู้ขาย</li><li>มาตรฐานกระบวนการหลัก</li><li>integration แรก (ERP, WMS, TMS, supplier)</li></ul></div>
+      <div style="--c:var(--org)"><h3>Phase 3<small>Build &amp; pilot (6–12)</small></h3><ul><li>ตั้งค่า planning, procurement, fulfilment</li><li>pilot กับหน่วยธุรกิจที่เลือก</li><li>control tower และ KPI dashboards</li><li>ยืนยันประโยชน์และปรับ</li></ul></div>
+      <div style="--c:var(--pur)"><h3>Phase 4<small>Scale &amp; optimize (12–24)</small></h3><ul><li>ขยายทั้งองค์กร (หลายไซต์/ภูมิภาค)</li><li>advanced analytics และ AI/ML</li><li>network และ inventory optimization</li><li>ปรับปรุงต่อเนื่องและ value realization</li></ul></div></div></div></section>
+    <section class="p"><h2>9. Business Impact (Illustrative)</h2><div class="bd chart" role="img" aria-label="กราฟแท่งผลกระทบตามภาพต้นฉบับ">
+      <div class="r"><span>Supply chain cost</span><span class="t"><i style="width:30%;background:var(--grn)"></i></span><b>↓ 10–25%</b></div>
+      <div class="r"><span>Inventory levels</span><span class="t"><i style="width:58%;background:var(--pur)"></i></span><b>↓ 25–50%</b></div>
+      <div class="r"><span>Order cycle time</span><span class="t"><i style="width:45%;background:var(--blu)"></i></span><b>↓ 20–40%</b></div>
+      <div class="r"><span>Forecast accuracy</span><span class="t"><i style="width:62%;background:var(--org)"></i></span><b>↑ 15–35%</b></div>
+      <div class="r"><span>Fulfilment rate</span><span class="t"><i style="width:62%;background:var(--tea)"></i></span><b>↑ 3–9 pp</b></div>
+      <div class="r"><span>Supplier onboarding time</span><span class="t"><i style="width:52%;background:#d6336c"></i></span><b>↓ 30–60%</b></div>
+      <div class="r"><span>Supply disruption risk</span><span class="t"><i style="width:64%;background:var(--pur)"></i></span><b>↓ 50–80%</b></div>
+      <div class="r"><span>CO₂ emissions</span><span class="t"><i style="width:40%;background:var(--grn)"></i></span><b>↓ 20–40%</b></div>
+      <div class="r"><span><b>Overall transformation ROI</b></span><span class="t"><i style="width:85%;background:var(--blu)"></i></span><b>1.5–3.0x</b></div>
+      <div class="axis"><span></span><span><i>0%</i><i>20%</i><i>40%</i><i>60%</i><i>80%</i><i>100%</i></span><span></span></div>
+      <p style="font-size:10.5px;color:var(--muted)">ความยาวแท่งตามภาพต้นฉบับ ซึ่งไม่ได้วาดตามค่าที่เขียน (ดูโน้ต)</p></div></section>
+    <section class="p"><h2>10. Expected Outcomes &amp; Value</h2><div class="bd"><div class="out">
+      <div style="--c:var(--grn)"><span class="ms" aria-hidden="true">savings</span><b>10–25%</b><span>ต้นทุน supply chain ลดลง</span></div>
+      <div style="--c:var(--pur)"><span class="ms" aria-hidden="true">schedule</span><b>20–40%</b><span>order cycle เร็วขึ้น</span></div>
+      <div style="--c:var(--blu)"><span class="ms" aria-hidden="true">bar_chart</span><b>15–35%</b><span>forecast แม่นขึ้น</span></div>
+      <div style="--c:var(--blu)"><span class="ms" aria-hidden="true">inventory_2</span><b>25–50%</b><span>สต็อกลดลง</span></div>
+      <div style="--c:var(--red)"><span class="ms" aria-hidden="true">local_shipping</span><b>95–99%</b><span>fulfilment rate สูงขึ้น</span></div>
+      <div style="--c:var(--grn)"><span class="ms" aria-hidden="true">flag</span><b>30–60%</b><span>onboard ผู้ขายเร็วขึ้น</span></div>
+      <div style="--c:var(--pur)"><span class="ms" aria-hidden="true">verified_user</span><b>50–80%</b><span>ความเสี่ยงหยุดชะงักลดลง</span></div>
+      <div style="--c:var(--grn)"><span class="ms" aria-hidden="true">public</span><b>20–40%</b><span>CO₂ ลดลง</span></div>
+      <div style="--c:var(--red)"><span class="ms" aria-hidden="true">trending_up</span><b>1.5–3.0x</b><span>ROI (12–24 เดือน)</span></div></div></div></section>
+  </div>
+
+  <section class="band"><span class="ms" aria-hidden="true">flag</span><p><em>Outcome:</em> supply chain ที่ต่อกัน ฉลาด และทนทาน เชื่อม planning, procurement และ fulfilment เพื่อบริการดีขึ้น ต้นทุนต่ำลง <em>คล่องตัวขึ้น และมูลค่าธุรกิจ 1.5–3.0x ใน 12–24 เดือน</em></p></section>
+
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีโดยประมาณของภาพ "Supply Chain Platform Integration Across Planning, Procurement and Fulfilment" ของ Chalapathi Reddy DS · ตัวเลขทั้งหมดเป็นเป้าตัวอย่างตามที่ผู้เขียนระบุ บางคู่ขัดกันเอง · โลโก้แสดงเป็นข้อความ</p>
+</main>
+
+</body>
+</html>

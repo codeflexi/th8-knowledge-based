@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จากกลยุทธ์สู่ Pilot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: hero = a zoom matrix (rows: L1, key L2, other L2, L3 · columns: the six steps) showing that capability detail is added only when the value stream needs it; then the executive reframe (projects → capabilities), the six steps walked with the CJ Express draft, what AI does vs what architects keep, cautions and close. */
+:root { --bg:#f4f6f9; --paper:#fff; --ink:#1b2230; --muted:#5e6676; --rule:#dde2ea;
+  --s:#1f7a4a; --s-soft:#e1f1e7; --d:#1f4fa8; --d-soft:#e3eaf8; --o:#e08a12; --o-soft:#fbefd9;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121620; --paper:#1b202b; --ink:#e7eaf1; --muted:#a3aabb; --rule:#333a4b;
+  --s:#82d1a2; --s-soft:#1b3326; --d:#8fb2f2; --d-soft:#1d2a44; --o:#f0c070; --o-soft:#3a2e17;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121620; --paper:#1b202b; --ink:#e7eaf1; --muted:#a3aabb; --rule:#333a4b;
+  --s:#82d1a2; --s-soft:#1b3326; --d:#8fb2f2; --d-soft:#1d2a44; --o:#f0c070; --o-soft:#3a2e17;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+.zoom{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px;margin-top:18px;overflow-x:auto}
+.zt{display:grid;grid-template-columns:150px repeat(6,minmax(70px,1fr));gap:4px;min-width:640px}
+.zt .h{font-size:12.5px;font-weight:700;text-align:center;padding:6px 2px;border-radius:6px}
+.zt .h.s{background:var(--s-soft);color:var(--s)} .zt .h.d{background:var(--d-soft);color:var(--d)}
+.zt .rl{font-size:13.5px;font-weight:600;display:flex;align-items:center}
+.zt .rl small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.c{height:34px;border-radius:5px;background:var(--bg);border:1px dashed var(--rule)}
+.c.on{border:0}
+.c.on.s{background:var(--s)} .c.on.d{background:var(--d)} .c.on.o{background:var(--o)}
+.zcap{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.zcap b{color:var(--ink)}
+/* reframe */
+.re{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.re div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px;font-size:clamp(16px,2vw,19px);font-weight:600}
+.re div small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-bottom:4px}
+.re .old{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--rule)}
+.re .new{border:2px solid var(--d)}
+.re .ms{font-size:28px;color:var(--muted)}
+@media (max-width:640px){.re{grid-template-columns:1fr}.re .ms{transform:rotate(90deg);justify-self:center}}
+/* walk */
+.walk{display:grid;gap:0}
+.w{display:grid;grid-template-columns:44px 210px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--rule)}
+.w .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.w.s .n{background:var(--s)} .w.d .n{background:var(--d)} .w.o .n{background:var(--o)}
+.w b{display:block;font-size:16px}.w .en{font-size:12.5px;color:var(--muted)}
+.w p{margin:0;font-size:15px}
+@media (max-width:640px){.w{grid-template-columns:40px minmax(0,1fr)}.w p{grid-column:2}}
+/* ai split */
+.split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
+.split>div{padding:16px 18px}.split>div+div{border-left:1px solid var(--rule)}
+.split h3{margin:0 0 8px;font-size:17px;display:flex;gap:8px;align-items:center}
+.split ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}
+@media (max-width:640px){.split{grid-template-columns:1fr}.split>div+div{border-left:0;border-top:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">ถอดบทเรียน · From Strategy to Pilots Using Capabilities and Value Streams</p>
+  <h1>คุยกลยุทธ์ด้วย capability ลงมือด้วย value stream</h1>
+  <p class="lead">หกขั้นนี้เชื่อมเป้าหมายของผู้บริหารไปถึง pilot ที่วัดผลได้ เคล็ดลับคือไม่ทำ capability ละเอียดทั้งองค์กรตั้งแต่ต้น แต่เติมรายละเอียดเฉพาะตอนที่ value stream ต้องใช้</p>
+  <div class="zoom" role="img" aria-label="ตารางแสดงว่าแต่ละขั้นใช้ capability ระดับไหน">
+    <div class="zt">
+      <span></span>
+      <span class="h s">1 กลยุทธ์</span><span class="h s">2 Capability</span><span class="h s">3 Heat map</span>
+      <span class="h d">4 Solution</span><span class="h d">5 Value stream</span><span class="h d">6 Pilot</span>
+      <span class="rl"><span>L1<small>ภาพรวมทั้งองค์กร</small></span></span>
+      <span class="c"></span><span class="c on s"></span><span class="c on s"></span><span class="c on d"></span><span class="c on d"></span><span class="c on d"></span>
+      <span class="rl"><span>L2 ที่สำคัญ<small>เชิงกลยุทธ์</small></span></span>
+      <span class="c"></span><span class="c on s"></span><span class="c on s"></span><span class="c on d"></span><span class="c on d"></span><span class="c on d"></span>
+      <span class="rl"><span>L2 ที่เหลือ<small>เติมภายหลัง</small></span></span>
+      <span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c on o"></span><span class="c on o"></span>
+      <span class="rl"><span>L3<small>รายละเอียดงาน</small></span></span>
+      <span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c on o"></span><span class="c on o"></span>
+    </div>
+    <p class="zcap"><b>เขียว</b> ช่วงคุยกลยุทธ์ · <b>น้ำเงิน</b> ช่วงลงมือ · <b>ส้ม</b> รายละเอียดที่เติมเฉพาะ value stream ที่เลือก</p>
+  </div>
+</section>
+
+<section>
+  <h2>คำถามที่เปลี่ยนวาระผู้บริหาร</h2>
+  <div class="re">
+    <div class="old"><small>คำถามเดิม</small>โครงการไหนควรได้งบ</div>
+    <span class="ms" aria-hidden="true">arrow_forward</span>
+    <div class="new"><small>คำถามใหม่</small>capability ไหนต้องดีขึ้นเพื่อให้ถึงเป้า</div>
+  </div>
+</section>
+
+<section>
+  <h2>ลองเดินหกขั้นกับร่าง CJ Express</h2>
+  <p>ใช้ร่าง capability และ value stream จากข้อมูลสาธารณะที่ทำไว้ <span class="tag">ขั้น 2–6 เป็นการวิเคราะห์ของเรา</span></p>
+  <div class="walk">
+    <div class="w s"><span class="n">1</span><span><b>เข้าใจกลยุทธ์</b><span class="en">Understand Business Strategy</span></span><p>ขยายเป็น 5,000 สาขาใน 3 ปี (ตามที่ประกาศ)</p></div>
+    <div class="w s"><span class="n">2</span><span><b>วาง capability</b><span class="en">Frame capabilities</span></span><p>25 L1 เช่น พัฒนาสาขาใหม่ · พยากรณ์และเติมสินค้า · บริหารกำลังคน</p></div>
+    <div class="w s"><span class="n">3</span><span><b>จัดลำดับด้วย heat map</b><span class="en">Prioritize – heat map</span></span><p>พัฒนาสาขาใหม่ กำลังคน และพยากรณ์สินค้า อยู่โซน Invest First (คะแนนตัวอย่าง)</p></div>
+    <div class="w d"><span class="n">4</span><span><b>จับคู่ทางแก้</b><span class="en">Map solutions</span></span><p>checklist เปิดร้านดิจิทัล · ชุดสต็อกเปิดร้านอัตโนมัติ · onboarding พนักงานที่วัดได้</p></div>
+    <div class="w d"><span class="n">5</span><span><b>เลือก value stream</b><span class="en">Select value streams</span></span><p>"เปิดสาขาใหม่" แล้วเติม L2/L3 เฉพาะขั้นได้ใบอนุญาต และขั้นพร้อมเปิด</p></div>
+    <div class="w o"><span class="n">6</span><span><b>กำหนด pilot</b><span class="en">Scope pilots and delivery</span></span><p>ชุดสต็อกเปิดร้านอัตโนมัติกับ 20 สาขาใหม่ในภาคเดียว วัดยอดขาย 30 วันแรกและของเสีย</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>AI ช่วยตรงไหน คนยังต้องทำอะไร</h2>
+  <div class="split">
+    <div><h3><span class="ms" aria-hidden="true">smart_toy</span>AI ช่วยร่าง</h3><ul><li>อ่านแผนกลยุทธ์แล้วร่าง capability model</li><li>ประเมินความพร้อมเบื้องต้นและทำ heat map</li><li>จับคู่แอปกับ capability</li><li>เสนอ value stream และ pilot</li></ul></div>
+    <div><h3><span class="ms" aria-hidden="true">person</span>สถาปนิกยังเป็นเจ้าของ</h3><ul><li>ตกลงเป้าหมายกับผู้บริหาร</li><li>ยืนยันคะแนนกับเจ้าของ capability</li><li>ตัดสินใจลงทุนและ governance</li><li>เลือก pilot และเกณฑ์ขยาย</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">menu_book</span>ตัดมาจาก white paper</span><p>ไม่มีกรณีศึกษาหรือตัวเลข และต้องขอรับฉบับเต็ม</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">swap_horiz</span>ขั้น 4 กับ 5 มักวนกัน</span><p>solution ที่ดีมักมาจากการเห็นคอขวดใน value stream ก่อน <span class="tag">ความเห็น</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync</span>ภาพไม่มีวงย้อน</span><p>ผล pilot ควรย้อนกลับไปปรับ heat map และลำดับการลงทุน</p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">โครงการที่ขอเงินปีหน้า บอกได้ไหมว่าช่วย capability ไหน และ capability นั้นอยู่สีอะไร</p>
+  <p class="src">ที่มา: ภาพและบทความ "From Strategy to Pilots Using Capabilities and Value Streams" โดย Business Architecture Info (2026) · ตัวอย่าง CJ Express เป็นร่างจากข้อมูลสาธารณะ ไม่ใช่เอกสารของบริษัท · โน้ต 2026-12-01-strategy-to-pilots-capabilities-value-streams</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

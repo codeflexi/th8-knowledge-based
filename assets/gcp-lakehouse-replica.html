@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lakehouse บน Google Cloud (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — light wide sheet.
+   steps row: 5 numbered circles (blue, orange, green, purple, blue) with arrows.
+   main grid: c1 sources + ingestion | → | Bronze column (orange) | → | Silver column (green, widest: tech row, layer panel + governance side box,
+   rationale, best practice) | → | Gold column (purple) | → | c5 data products + tools.
+   bottom: navy "why not BigQuery" tile · Silver checks · VS · Gold checks · platform services 6 columns.
+   Phone ≤ 1000: one column, arrows hidden. */
+:root { --bg: #eef2f8; --paper: #ffffff; --tint: #f7f9fc; --ink: #1b2340; --muted: #5a6380; --line: #cfd8ea; --blue: #1f5fd1; --navy: #102a6b; --orange: #e0661a; --green: #1f7a3c; --purple: #5b2fb8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1220; --paper: #161b2c; --tint: #1b2135; --ink: #e6e9f3; --muted: #a0a8c2; --line: #2c3450; --blue: #7ea6f4; --navy: #9fb3f0; --orange: #f2a061; --green: #6fcf8f; --purple: #b79af2; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1220; --paper: #161b2c; --tint: #1b2135; --ink: #e6e9f3; --muted: #a0a8c2; --line: #2c3450; --blue: #7ea6f4; --navy: #9fb3f0; --orange: #f2a061; --green: #6fcf8f; --purple: #b79af2; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; line-height: 1.3;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h2, h3, h4, p, ul { margin: 0; } ul { list-style: none; padding: 0; }
+.sheet { max-width: 1400px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.cut { text-align: center; color: var(--navy); font-weight: 700; font-size: 13px; margin-bottom: 10px; } .cut small { color: var(--muted); font-weight: 400; }
+.steps { display: grid; grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); align-items: center; margin-bottom: 12px; }
+.st { display: flex; gap: 10px; align-items: flex-start; } .st h2 { font-size: 17px; } .st p { font-size: 12px; }
+.st .c { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 16px; }
+.c.blue { background: #1f5fd1; } .c.orange { background: #e0661a; } .c.green { background: #1f7a3c; } .c.purple { background: #5b2fb8; }
+h2.blue { color: var(--blue); } h2.orange { color: var(--orange); } h2.green { color: var(--green); } h2.purple { color: var(--purple); }
+.ar { font-style: normal; color: var(--navy); font-size: 18px; text-align: center; align-self: center; }
+.g { display: grid; grid-template-columns: minmax(0,1fr) 22px minmax(0,1.3fr) 22px minmax(0,2.6fr) 22px minmax(0,1.5fr) 22px minmax(0,1.5fr); align-items: stretch; }
+.c1, .c5 { display: grid; gap: 8px; align-content: start; }
+.bx { border: 1.5px solid var(--line); border-radius: 6px; padding: 8px; background: var(--paper); min-width: 0; }
+.col { display: grid; gap: 8px; align-content: start; }
+.col.or { border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); } .col.gr { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); } .col.pu { border-color: color-mix(in srgb, var(--purple) 45%, var(--line)); }
+.hb { color: var(--navy); font-size: 12px; text-align: center; margin-bottom: 6px; }
+.il li { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 6px; align-items: center; padding: 4px 0; font-size: 11.5px; }
+.il.bl .ms { color: var(--navy); font-size: 22px; } .il.sm li { font-size: 11px; } .il small { color: var(--muted); font-size: 9.5px; }
+.more { font-size: 10px; padding-left: 32px; margin-top: 2px; }
+.tech { display: flex; gap: 10px; align-items: center; justify-content: center; } .tech .ms { font-size: 34px; color: var(--blue); }
+.tech b { display: block; font-size: 14px; } .tech b.o { color: #c0392b; } .tech small { color: var(--muted); }
+.ban { color: #fff; text-align: center; font-weight: 700; font-size: 13px; padding: 5px; border-radius: 3px 3px 0 0; }
+.ban.o { background: #e0661a; } .ban.gn { background: #1f7a3c; } .ban.p { background: #5b2fb8; }
+.in { border: 1.5px solid var(--line); border-top: 0; padding: 6px 10px; margin-top: -8px; }
+.or .il .ms { color: var(--blue); font-size: 18px; }
+.rat { border: 1.5px solid var(--line); border-radius: 4px; padding: 8px; }
+h4 { font-size: 11.5px; margin-bottom: 4px; } h4.o { color: var(--orange); text-align: center; } h4.gn { color: var(--green); } h4.p { color: var(--purple); } .c { text-align: center; }
+.ck li { padding: 3px 0 3px 18px; position: relative; font-size: 11px; } .ck li::before { content: "✓"; position: absolute; left: 2px; font-weight: 700; }
+.ck.o li::before { color: var(--orange); } .ck.gn li::before { color: var(--green); } .ck.p li::before { color: var(--purple); }
+.bp { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 6px; border: 1px solid var(--line); border-radius: 4px; padding: 8px; background: var(--tint); font-size: 11px; }
+.bp b { display: block; font-size: 11px; } .bp b.o { color: var(--orange); } .bp b.gn { color: var(--green); } .bp b.p { color: var(--purple); }
+.or .bp .ms { color: var(--orange); } .gr .bp .ms { color: var(--green); } .pu .bp .ms { color: var(--purple); }
+.tech3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; } .tech3 div { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+.tech3 .ms { font-size: 28px; color: var(--blue); } .tech3 b { display: block; color: var(--green); } .tech3 small { color: var(--muted); }
+.sv2 { display: grid; grid-template-columns: minmax(0,2.3fr) minmax(0,.95fr); gap: 6px; }
+.svm, .gov { min-width: 0; } .svm { border: 1.5px solid var(--line); border-radius: 4px; padding: 0 8px 8px; } .svm .ban { margin: 0 -8px 6px; }
+.dm { font-weight: 700; display: flex; gap: 6px; align-items: center; font-size: 12px; margin-bottom: 6px; } .dm .ms { color: var(--green); } .dm.c { display: block; }
+.dv, .er { display: grid; grid-template-columns: minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr); gap: 2px; align-items: center; margin-bottom: 6px; }
+.dv span { border: 1px solid var(--line); border-radius: 4px; padding: 8px 4px; display: flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: wrap; font-weight: 600; font-size: 10.5px; min-width: 0; } .dv .ms { color: var(--green); font-size: 18px; }
+.dv i, .er i { font-style: normal; text-align: center; color: var(--muted); }
+.er span { display: grid; justify-items: center; text-align: center; font-size: 10px; gap: 2px; } .er .ms { color: var(--blue); font-size: 30px; } .er small { color: var(--muted); }
+.gov { border: 1.5px solid var(--line); border-radius: 4px; padding: 6px; } .gov h4 { color: var(--navy); text-align: center; font-size: 11px; } .gov .ms { color: var(--blue) !important; }
+.why { color: var(--green); font-weight: 700; font-size: 11px; margin-top: 4px; } .why.p { color: var(--purple); } .wd { font-size: 10.5px; padding-left: 12px; }
+.pu .in { margin-top: -8px; }
+.pr div { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; align-items: start; padding: 5px 0; font-size: 10.5px; color: var(--muted); }
+.pr b { display: block; color: var(--navy); font-size: 11.5px; } .pr .ms { font-size: 26px; }
+.pr div:nth-child(1) .ms { color: var(--green); } .pr div:nth-child(2) .ms { color: #d32f2f; } .pr div:nth-child(3) .ms { color: var(--orange); } .pr div:nth-child(4) .ms { color: var(--blue); } .pr div:nth-child(5) .ms { color: var(--blue); }
+.pr.tl .ms { color: var(--blue) !important; } .pr.tl b { color: var(--ink); }
+.bot { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.35fr) 36px minmax(0,1.45fr) minmax(0,3.6fr); gap: 0; margin-top: 12px; border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; align-items: stretch; }
+.why0 { background: #10306f; color: #fff; padding: 10px; font-weight: 700; font-size: 13px; display: grid; gap: 10px; align-content: center; } .why0 span .ms { font-size: 30px; margin-right: 10px; }
+.cmp { padding: 8px 10px; } .vs { align-self: center; justify-self: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-weight: 700; color: var(--navy); font-size: 11px; }
+.plat { border-left: 1.5px solid var(--line); padding: 8px 10px; } .plat h4 { color: var(--blue); font-size: 13px; margin-bottom: 8px; }
+.pg { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0; } .pg > div { padding: 0 8px; border-left: 1px solid var(--line); } .pg > div:first-child { border-left: 0; }
+.pg b { display: flex; gap: 4px; align-items: center; color: var(--navy); font-size: 11.5px; margin-bottom: 4px; } .pg .ms { color: var(--blue); font-size: 18px; }
+.pg ul { list-style: disc; padding-left: 14px; font-size: 10.5px; line-height: 1.6; }
+.credit { margin-top: 8px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 1000px) {
+  body { font-size: 13px; }
+  .steps { grid-template-columns: minmax(0,1fr); gap: 8px; } .steps .ar, .g > .ar { display: none; }
+  .g { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .sv2 { grid-template-columns: minmax(0,1fr); } .tech3 { grid-template-columns: minmax(0,1fr); }
+  .bot { grid-template-columns: minmax(0,1fr); } .plat { border-left: 0; border-top: 1.5px solid var(--line); } .pg { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 0; } .pg > div { border-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<p class="cut">…Recommended Enterprise Design Patterns Using Google Cloud Technologies <small>(ภาพต้นฉบับถูกตัดด้านบน)</small></p>
+<div class="steps"><div class="st"><b class="c blue">1</b><div><h2 class="blue">INGEST</h2><p>นำข้อมูลเข้า<br>จากทุกแหล่ง</p></div></div><i class="ar">→</i><div class="st"><b class="c orange">2</b><div><h2 class="orange">BRONZE</h2><p>เก็บข้อมูลดิบ<br>(Immutable)</p></div></div><i class="ar">→</i><div class="st"><b class="c green">3</b><div><h2 class="green">SILVER</h2><p>รวมและ model<br>ข้อมูลองค์กร</p></div></div><i class="ar">→</i><div class="st"><b class="c purple">4</b><div><h2 class="purple">GOLD</h2><p>Analytics<br>พร้อมใช้ทางธุรกิจ</p></div></div><i class="ar">→</i><div class="st"><b class="c blue">5</b><div><h2 class="blue">CONSUMPTION</h2><p>ส่ง data product<br>ให้หน่วยงานและผู้ใช้</p></div></div></div>
+<div class="g">
+  <div class="c1">
+    <section class="bx"><h3 class="hb">SOURCE SYSTEMS</h3><ul class="il bl"><li><span class="ms" aria-hidden="true">account_balance</span><span>Core Banking<br>Systems</span></li><li><span class="ms" aria-hidden="true">database</span><span>Databases</span></li><li><span class="ms" aria-hidden="true">cloud</span><span>Applications<br>(SaaS)</span></li><li><span class="ms" aria-hidden="true">description</span><span>Files / Logs</span></li><li><span class="ms" aria-hidden="true">api</span><span>APIs</span></li><li><span class="ms" aria-hidden="true">sensors</span><span>IoT / Devices</span></li><li><span class="ms" aria-hidden="true">domain</span><span>Third Party &amp;<br>External Data</span></li></ul><p class="more">…and more</p></section>
+    <section class="bx"><h3 class="hb">INGESTION SERVICES</h3><ul class="il bl sm"><li><span class="ms" aria-hidden="true">hub</span><span>Datastream<br><small>(Change Data Capture)</small></span></li><li><span class="ms" aria-hidden="true">drive_file_move</span><span>Cloud Storage Transfer<br><small>(Managed File Transfer)</small></span></li><li><span class="ms" aria-hidden="true">hub</span><span>Pub/Sub<br><small>(Streaming Ingestion)</small></span></li><li><span class="ms" aria-hidden="true">hub</span><span>Dataflow<br><small>(Stream / Batch Ingestion)</small></span></li></ul><p class="more">…and more</p></section>
+  </div><i class="ar">→</i>
+  <section class="bx col or">
+    <div class="tech"><span class="ms" aria-hidden="true">database</span><div><b class="o">Cloud Storage</b><small>(Data Lake)</small></div></div>
+    <div class="ban o">BRONZE LAYER</div><div class="in"><ul class="il bl"><li><span class="ms" aria-hidden="true">deployed_code</span><span>Format &nbsp;: Parquet</span></li><li><span class="ms" aria-hidden="true">shield</span><span>Pattern &nbsp;: Immutable</span></li><li><span class="ms" aria-hidden="true">calendar_month</span><span>Partitioned by<br>Ingestion Date / Source</span></li><li><span class="ms" aria-hidden="true">visibility</span><span>Schema-on-read</span></li><li><span class="ms" aria-hidden="true">inventory_2</span><span>เก็บข้อมูลต้นฉบับ<br>(Full fidelity)</span></li></ul></div>
+    <div class="rat"><h4 class="o">DESIGN RATIONALE</h4><ul class="ck o"><li>ต้นทุน storage ต่ำที่สุด</li><li>เก็บข้อมูลต้นทางตามจริง</li><li>แหล่งความจริงที่แก้ไม่ได้</li><li>replay และประมวลใหม่ได้ง่าย</li><li>รองรับ use case ปลายน้ำทั้งหมด</li><li>format เปิด engine ไหนก็อ่านได้</li></ul></div>
+    <div class="bp"><span class="ms" aria-hidden="true">star</span><div><b class="o">BEST PRACTICE</b><span>เก็บทุกอย่างครั้งเดียว<br>ดิบและแก้ไม่ได้</span></div></div>
+  </section><i class="ar">→</i>
+  <section class="bx col gr">
+    <div class="tech3"><div><span class="ms" aria-hidden="true">database</span><span><b>Cloud Storage</b><small>(Storage)</small></span></div><div><span class="ms" aria-hidden="true">ac_unit</span><span><b>Apache Iceberg</b><small>(Table Format)</small></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span><b>BigLake</b><small>(Table Access)</small></span></div></div>
+    <div class="sv2"><div class="svm"><div class="ban gn">SILVER LAYER</div>
+      <p class="dm"><span class="ms" aria-hidden="true">account_tree</span> Data Model: Data Vault</p>
+      <div class="dv"><span><span class="ms" aria-hidden="true">hub</span>Hubs</span><i>→</i><span><span class="ms" aria-hidden="true">share</span>Links</span><i>→</i><span><span class="ms" aria-hidden="true">description</span>Satellites</span></div>
+      <ul class="ck gn"><li>Full history &amp; auditability</li><li>Schema evolution ไม่ต้องหยุดระบบ</li><li>รองรับการเปลี่ยนแปลงของระบบต้นทาง</li><li>Enterprise integration &amp; conformed data</li><li>รองรับ use case ปลายน้ำหลายแบบ</li><li>ออกแบบเพื่อ data quality &amp; traceability</li></ul></div>
+      <div class="gov"><h4>GOVERNANCE &amp;<br>CATALOG</h4><ul class="il bl sm"><li><span class="ms" aria-hidden="true">hub</span><span>Dataplex<br><small>(Vendor-neutral)</small></span></li><li><span class="ms" aria-hidden="true">menu_book</span><span>Catalog</span></li><li><span class="ms" aria-hidden="true">account_tree</span><span>Lineage</span></li><li><span class="ms" aria-hidden="true">verified</span><span>Data Quality</span></li><li><span class="ms" aria-hidden="true">lock</span><span>Policies &amp;<br>Access Control</span></li></ul></div></div>
+    <div class="rat"><h4 class="gn c">DESIGN RATIONALE</h4>
+      <p class="why">✓ Why Iceberg (Table Format)</p><p class="wd">Open table format • ACID transactions • Schema evolution<br>Time travel • Works with multiple engines • Vendor-neutral</p>
+      <p class="why">✓ Why BigLake (Table Access)</p><p class="wd">Unified access to data in Cloud Storage • Fine-grained security<br>Use with BigQuery, Spark, Trino &amp; more • Cost-efficient</p>
+      <p class="why">✓ Why Data Vault (Data Model)</p><p class="wd">Enterprise-wide integration • Historical tracking • Handles change<br>Easy to extend • Conformed data for many use cases</p></div>
+    <div class="bp"><span class="ms" aria-hidden="true">star</span><div><b class="gn">BEST PRACTICE</b><span>ใช้ Iceberg + Data Vault สร้างมุมมององค์กรเดียว<br>ที่เชื่อถือได้และรวมกันแล้ว</span></div></div>
+  </section><i class="ar">→</i>
+  <section class="bx col pu">
+    <div class="tech"><span class="ms" aria-hidden="true">query_stats</span><div><b>BigQuery</b><small>(Analytics Tables)</small></div></div>
+    <div class="ban p">GOLD LAYER</div>
+    <div class="in"><p class="dm c">Data Model:<br>ER Model / Star Schema</p>
+      <div class="er"><span><span class="ms" aria-hidden="true">table_view</span>Normalized<br><small>(ER Model)</small></span><i>→</i><span><span class="ms" aria-hidden="true">hub</span>Dimensional<br><small>(Star Schema)</small></span><i>→</i><span><span class="ms" aria-hidden="true">bar_chart</span>Optimized<br><small>Analytics</small></span></div>
+      <ul class="ck p"><li>Business entities &amp; relationships</li><li>Star schemas เพื่อ performance</li><li>Conformed &amp; aggregate data</li><li>Optimized for SQL analytics</li><li>Row-level security &amp; governance</li></ul></div>
+    <div class="rat"><h4 class="p c">DESIGN RATIONALE</h4><p class="why p">Why BigQuery (Platform)</p><p class="wd">Serverless, fully managed • Optimized for SQL analytics • High performance • Automatic scaling • Cost-efficient</p>
+      <p class="why p">Why ER / Star Schema (Data Model)</p><p class="wd">Business-friendly • Optimized joins &amp; aggregations • Better semantic layer • Ideal for BI &amp; dashboards</p></div>
+    <div class="bp"><span class="ms" aria-hidden="true">star</span><div><b class="p">BEST PRACTICE</b><span>Model ตามธุรกิจ ใช้ ER/Star schema<br>ใน BigQuery เพื่อ analytics ที่เร็วและเชื่อถือได้</span></div></div>
+  </section><i class="ar">→</i>
+  <div class="c5">
+    <section class="bx"><h3 class="hb">DATA PRODUCTS (ตัวอย่าง)</h3><div class="pr"><div><span class="ms" aria-hidden="true">paid</span><span><b>Finance &amp; FP&amp;A</b>Budgeting, Forecasting, Profitability</span></div><div><span class="ms" aria-hidden="true">shield</span><span><b>Risk &amp; Compliance</b>Credit Risk, Market Risk, Operational Risk</span></div><div><span class="ms" aria-hidden="true">description</span><span><b>Regulatory Reporting</b>SOX, IFRS, Basel, Statutory Reports</span></div><div><span class="ms" aria-hidden="true">person</span><span><b>Customer 360</b>Unified Customer View, Segmentation, Loyalty</span></div><div><span class="ms" aria-hidden="true">campaign</span><span><b>Marketing Analytics</b>Campaign Insights, Customer Acquisition</span></div></div></section>
+    <section class="bx"><h3 class="hb">ACCESS &amp; CONSUMPTION TOOLS</h3><div class="pr tl"><div><span class="ms" aria-hidden="true">insights</span><span><b>Looker / Looker Studio</b>(Dashboards &amp; Reporting)</span></div><div><span class="ms" aria-hidden="true">neurology</span><span><b>Vertex AI / AI Platform</b>(ML Models &amp; Predictions)</span></div><div><span class="ms" aria-hidden="true">code_blocks</span><span><b>Notebooks</b>(BigQuery / Vertex AI / Colab)</span></div><div><span class="ms" aria-hidden="true">data_object</span><span><b>APIs &amp; Applications</b>(Operational &amp; Real-time)</span></div></div></section>
+  </div>
+</div>
+<div class="bot">
+  <div class="why0"><p>WHY NOT LOAD<br>EVERYTHING<br>DIRECTLY<br>TO BIGQUERY?</p><span><span class="ms" aria-hidden="true">database</span><span class="ms" aria-hidden="true">info</span></span></div>
+  <div class="cmp"><h4 class="gn">SILVER (Iceberg on Cloud Storage)</h4><ul class="ck gn"><li>Open format (vendor neutral)</li><li>Works with multiple engines</li><li>Much lower storage cost</li><li>Handles large historical data efficiently</li><li>Ideal for integration &amp; transformation</li><li>Native Data Vault modeling</li><li>Decouples storage from compute</li></ul></div>
+  <span class="vs">VS</span>
+  <div class="cmp"><h4 class="p">GOLD (BigQuery Native Tables)</h4><ul class="ck p"><li>Optimized for SQL analytics &amp; BI</li><li>High-performance serverless engine</li><li>Automatic scaling &amp; concurrency</li><li>Advanced features (partitioning, pruning, clustering, materialized views)</li><li>Best for dashboards, reporting &amp; ad hoc queries</li><li>Designed for business consumption</li></ul></div>
+  <div class="plat"><h4 class="c">PLATFORM SERVICES (ใช้กับทุกชั้น)</h4><div class="pg"><div><b><span class="ms" aria-hidden="true">shield</span>Security</b><ul><li>IAM</li><li>VPC Service Controls</li><li>CMEK</li><li>DLP</li></ul></div><div><b><span class="ms" aria-hidden="true">gavel</span>Governance</b><ul><li>Dataplex</li><li>Policy Tags</li><li>Data Catalog</li><li>Lineage</li></ul></div><div><b><span class="ms" aria-hidden="true">check_circle</span>Data Quality</b><ul><li>Dataplex Data Quality</li><li>Quality Rules</li><li>Data Profiling</li><li>Quality Scorecards</li></ul></div><div><b><span class="ms" aria-hidden="true">monitoring</span>Observability</b><ul><li>Cloud Monitoring</li><li>Cloud Logging</li><li>Audit Logs</li><li>Alert Policies</li></ul></div><div><b><span class="ms" aria-hidden="true">savings</span>Cost Optimization</b><ul><li>Lifecycle Policies</li><li>Reservations</li><li>Slot Management</li><li>Right-sizing</li></ul></div><div><b><span class="ms" aria-hidden="true">settings</span>Automation</b><ul><li>CI/CD</li><li>Terraform (IaC)</li><li>Cloud Composer</li><li>Workflows</li></ul></div></div></div>
+</div>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Recommended Enterprise Design Patterns Using Google Cloud Technologies" (ผู้เขียนไม่ระบุ) · ไม่มีโลโก้ผลิตภัณฑ์ ใช้ไอคอนแทน · หัวกล่อง governance ในต้นฉบับสะกดเพี้ยน ("CONSUNANCE &amp; CARLLOG") และกล่องมุมขวาบนถูกตัดจึงไม่ได้ใส่ · ปัจจุบัน Data Catalog ปิดแล้ว (ย้ายไป Knowledge Catalog) และ BigLake เปลี่ยนชื่อเป็น Lakehouse</p>
+</main>
+
+</body>
+</html>

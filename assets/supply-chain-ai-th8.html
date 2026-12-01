@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supply Chain AI สามชั้น</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: a three-tier pyramid (Traditional → Generative → Agentic) beside nine supply-chain jobs from a Thai manufacturer-distributor, then a 3×3 benefit grid and where TH8 would start */
+:root { --bg:#f6f6f5; --paper:#ffffff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#fbeeee; --b:#2f2f33; --b-soft:#f0f0f1; --c:#8c2f39; --c-soft:#f6eaeb;
+  --alert:#b3261e; --alert-soft:#fde9e7; --band-ink:#ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --band-ink:#141416; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --band-ink:#141416; color-scheme: dark; }
+.owl { width:22px; height:22px; flex:none; }
+.eyebrow { display:flex; align-items:center; gap:8px; }
+h1 em { font-style:normal; color:var(--a); }
+.who { display:inline-flex; gap:8px; align-items:center; font-size:14px; color:var(--muted); border:1px solid var(--rule); border-radius:999px; padding:4px 14px; background:var(--paper); }
+
+.pyr { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); column-gap:28px; row-gap:10px; }
+.band { position:relative; min-height:100%; }
+.band i { position:absolute; inset:0; display:block; }
+.t1 i { background:var(--b); clip-path:polygon(50% 0, 66.6% 100%, 33.3% 100%); }
+.t2 i { background:var(--c); clip-path:polygon(33.3% 0, 66.6% 0, 83.3% 100%, 16.6% 100%); }
+.t3 i { background:var(--a); clip-path:polygon(16.6% 0, 83.3% 0, 100% 100%, 0 100%); }
+.band b { position:absolute; left:0; right:0; bottom:18%; text-align:center; color:var(--band-ink); font-size:21px; line-height:1.2; font-weight:600; }
+.t1 b { font-size:13px; bottom:6%; }
+.band b small { display:block; font-size:13px; font-weight:400; opacity:.85; }
+.t1 b small { font-size:11px; }
+.jobs { display:grid; gap:8px; }
+.job { display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; align-items:start; background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:11px 14px; }
+.job .n { width:30px; height:30px; border-radius:7px; display:grid; place-items:center; font-size:14px; font-weight:600; background:var(--k-soft); color:var(--k); font-variant-numeric:tabular-nums; }
+.job b { font-size:16.5px; display:block; line-height:1.35; }
+.job span { font-size:14px; color:var(--muted); display:block; margin-top:2px; }
+.k1 { --k:var(--b); --k-soft:var(--b-soft); } .k2 { --k:var(--c); --k-soft:var(--c-soft); } .k3 { --k:var(--a); --k-soft:var(--a-soft); }
+.j2 { margin-left:12px; } .j3 { margin-left:24px; }
+
+.ben { background:var(--paper); border:1px solid var(--rule); border-radius:16px; overflow:hidden; }
+.ben h2 { margin:0; background:var(--b); color:var(--bg); text-align:center; padding:14px; font-size:22px; }
+.cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
+.col { padding:16px 18px 18px; display:grid; gap:12px; align-content:start; border-right:1px solid var(--rule); min-width:0; }
+.col:last-child { border-right:0; }
+.col h3 { margin:0; font-size:15px; text-align:center; padding:6px; border-radius:6px; background:var(--k-soft); color:var(--k); }
+.row { display:grid; gap:3px; }
+.row .l { font-size:11.5px; letter-spacing:.08em; color:var(--muted); font-weight:600; }
+.row p { margin:0; font-size:14.5px; line-height:1.5; }
+.row p strong { color:var(--k); font-weight:600; }
+
+.start { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; }
+.start div { border-top:3px solid var(--k); padding-top:10px; display:grid; gap:4px; }
+.start b { font-size:16px; }
+.start span { font-size:14.5px; color:var(--muted); }
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+
+@media (max-width:760px) {
+  .pyr { grid-template-columns:1fr; }
+  .band { min-height:64px; }
+  .band i { clip-path:none !important; border-radius:10px; }
+  .band b, .t1 b { position:relative; z-index:1; display:block; padding:12px 14px; font-size:18px; text-align:left; }
+  .t1 b small { font-size:13px; }
+  .j2, .j3 { margin-left:0; }
+  .cols, .start { grid-template-columns:1fr; gap:18px; }
+  .col { border-right:0; border-bottom:1px solid var(--rule); }
+  .col:last-child { border-bottom:0; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg>TH8 · AI ในงานซัพพลายเชน</p>
+    <h1>อธิบาย <em>Supply Chain AI</em> ให้เข้าใจ</h1>
+    <p class="lead">AI ในซัพพลายเชนมีสามชั้น ชั้นล่างต่อยอดจากชั้นบน ตัวอย่างทั้งหมดมาจากงานของบริษัทผลิตและจัดจำหน่ายไทยขนาดกลาง ที่มี ERP คลังสินค้าหลายแห่ง และขายผ่านตัวแทนกับร้านค้าปลีก</p>
+    <span class="who">บริษัทตัวอย่าง: รายได้ 500–5,000 ล้านบาท · ผลิตเองบางส่วน นำเข้าวัตถุดิบบางส่วน <span class="tag">ตัวอย่าง</span></span>
+  </section>
+
+  <section>
+    <div class="pyr">
+      <div class="band t1" role="img" aria-label="ชั้นบน Traditional AI"><i></i><b>Traditional AI<small>ทำนาย</small></b></div>
+      <div class="jobs">
+        <div class="job k1"><span class="n">1</span><div><b>พยากรณ์ยอดขายรายสินค้า รายสาขา</b><span>ยอดฐานต่อ SKU, ช่วงสงกรานต์และปีใหม่, วันหลังเงินเดือนออกของสาขาใกล้นิคมฯ</span></div></div>
+        <div class="job k1 j2"><span class="n">2</span><div><b>จัดกลุ่มสินค้าและค่าใช้จ่าย (ABC-XYZ)</b><span>สินค้าหมุนช้าที่ค้างคลัง, ค่าซื้อจุกจิกของโรงงาน (MRO), พิกัดศุลกากรของวัตถุดิบนำเข้า</span></div></div>
+        <div class="job k1 j3"><span class="n">3</span><div><b>จับความผิดปกติในการส่งของและการผลิต</b><span>ซัพพลายเออร์ส่งช้ากว่าที่ตกลง, ห้องเย็นอุณหภูมิหลุด, ของเสียในไลน์ผลิตพุ่ง</span></div></div>
+      </div>
+
+      <div class="band t2" role="img" aria-label="ชั้นกลาง Generative AI"><i></i><b>Generative AI<small>สร้างเอกสารและคำตอบ</small></b></div>
+      <div class="jobs">
+        <div class="job k2"><span class="n">4</span><div><b>ร่างเอกสารประชุม S&amp;OP และใบขอราคา</b><span>สรุปส่วนต่างแผนกับยอดจริงให้ผู้บริหาร, RFQ ถึงซัพพลายเออร์, อีเมลตามของที่ส่งช้า</span></div></div>
+        <div class="job k2 j2"><span class="n">5</span><div><b>อ่านเอกสารซัพพลายเออร์ให้เข้า ERP</b><span>ใบส่งของและใบกำกับภาษีหลายรูปแบบ, หน่วยไม่ตรง (ลังกับชิ้น), จับคู่เข้าช่องใน ERP</span></div></div>
+        <div class="job k2 j3"><span class="n">6</span><div><b>ค้นสัญญาและ SOP พร้อมอ้างอิง (RAG)</b><span>ราคาตามสัญญา, เงื่อนไข Incoterms ของของนำเข้า, ขั้นตอน QC พร้อมเลขข้อที่อ้างถึง</span></div></div>
+      </div>
+
+      <div class="band t3" role="img" aria-label="ชั้นล่าง Agentic AI"><i></i><b>Agentic AI<small>ลงมือทำตามสิทธิ์</small></b></div>
+      <div class="jobs">
+        <div class="job k3"><span class="n">7</span><div><b>agent ใช้ ERP ตามสิทธิ์ที่ตรวจแล้ว</b><span>เทียบ PO ใบรับของ และใบแจ้งหนี้ทุกใบ ราคาไม่ตรงสัญญาก็เตือนพร้อมหลักฐาน</span></div></div>
+        <div class="job k3 j2"><span class="n">8</span><div><b>หลาย agent ประสานกันเมื่อส่งของไม่ทัน</b><span>agent สต็อก การผลิต และจัดซื้อ เสนอทางเลือกเมื่อออเดอร์ตัวแทนรายใหญ่เสี่ยงส่งไม่ครบ</span></div></div>
+        <div class="job k3 j3"><span class="n">9</span><div><b>ศูนย์ควบคุมพร้อมเกณฑ์อนุมัติ</b><span>เสนอเร่ง PO หรือโอนสต็อกระหว่างคลัง เกินวงเงินที่ตั้งไว้ต้องให้คนอนุมัติ</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ben">
+    <h2>ประโยชน์ทางธุรกิจของแต่ละชั้น</h2>
+    <div class="cols">
+      <div class="col k1"><h3>Traditional AI</h3>
+        <div class="row"><span class="l">ลดงานมือ</span><p><strong>ปานกลาง:</strong> คำนวณตามสูตรและแจ้งเตือนเมื่อตัวเลขผิดปกติ</p></div>
+        <div class="row"><span class="l">ช่วยคนวางแผน</span><p><strong>น้อย:</strong> ให้ตัวเลข แต่ไม่บอกว่าเพราะอะไรและควรทำอะไรต่อ</p></div>
+        <div class="row"><span class="l">เปลี่ยนวิธีทำ S&amp;OP</span><p><strong>น้อย:</strong> ผลพยากรณ์อยู่ใน dashboard ฝ่ายอื่นยังส่งต่อกันด้วย Excel</p></div>
+      </div>
+      <div class="col k2"><h3>Generative AI</h3>
+        <div class="row"><span class="l">ลดงานมือ</span><p><strong>ปานกลาง:</strong> ร่างเอกสารและอีเมลได้เร็ว แต่ยังต้องมีคนตรวจและกดส่ง</p></div>
+        <div class="row"><span class="l">ช่วยคนวางแผน</span><p><strong>สูง:</strong> หาข้อสัญญา เตรียม RFQ และอธิบายส่วนต่างให้ผู้บริหารเข้าใจเร็วขึ้น</p></div>
+        <div class="row"><span class="l">เปลี่ยนวิธีทำ S&amp;OP</span><p><strong>ปานกลาง:</strong> แต่ละขั้นเร็วขึ้น แต่เวลารอระหว่างฝ่ายยังเท่าเดิม</p></div>
+      </div>
+      <div class="col k3"><h3>Agentic AI</h3>
+        <div class="row"><span class="l">ลดงานมือ</span><p><strong>สูง:</strong> ทำงานซ้ำตามกติกาที่ตกลงไว้ และปิดเคสง่ายได้เอง</p></div>
+        <div class="row"><span class="l">ช่วยคนวางแผน</span><p><strong>สูง:</strong> ส่งเฉพาะเคสที่ต้องตัดสินใจมาให้คน พร้อมหลักฐานครบ</p></div>
+        <div class="row"><span class="l">เปลี่ยนวิธีทำ S&amp;OP</span><p><strong>สูง:</strong> ประสาน ERP คลัง และจัดซื้อตรงรอยต่อ ภายใต้เกณฑ์อนุมัติ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ถ้าเริ่มกับ TH8 จะวัดอะไรในแต่ละชั้น</h2>
+    <div class="start">
+      <div class="k1" style="--k:var(--b)"><b>Traditional</b><span>ความคลาดเคลื่อนของพยากรณ์ และของขาดสต็อกหรือค้างคลัง</span></div>
+      <div class="k2" style="--k:var(--c)"><b>Generative</b><span>เวลาเตรียมประชุม S&amp;OP และเวลาหาคำตอบจากสัญญา</span></div>
+      <div class="k3" style="--k:var(--a)"><b>Agentic</b><span>เคสค้างในคิวคนกี่วัน และส่งของครบตรงเวลา (OTIF)</span></div>
+    </div>
+    <p class="cap">เริ่มจากรอยต่อเดียวในเส้นงาน วัดก่อนและหลัง 4 สัปดาห์ แล้วค่อยขยับไปชั้นถัดไป <span class="tag">ความเห็น</span></p>
+  </section>
+
+  <section class="close">
+    <p class="q">ซัพพลายเชนของคุณตอนนี้ใช้ AI อยู่ชั้นไหน และติดอยู่ตรงรอยต่อไหน</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">โครงภาพตาม "อธิบาย Supply Chain AI ให้เข้าใจ" โดย Nguyen Tran · ตัวอย่างและคำอธิบายใหม่สำหรับบริบทลูกค้า TH8 · บริษัทและงานทั้งหมดเป็นตัวอย่าง</p>
+  </section>
+</main>
+
+</body>
+</html>

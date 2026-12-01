@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เราคือทะเล</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: from storm to sea — outside pressure (storm slate) meets a mind larger than the problem (sea blue); growth in green, trust in amber, the listener's language in violet; read self → leader → organization */
+:root {
+  --bg: #f1f4f5;
+  --surface: #ffffff;
+  --ink: #142024;
+  --muted: #56656a;
+  --line: #d4dfe2;
+  --sea: #13708a;
+  --sea-tint: #dfeff3;
+  --storm: #59607a;
+  --storm-tint: #e7e9f0;
+  --grow: #2e8650;
+  --grow-tint: #e2f2e7;
+  --trust: #ad6c12;
+  --trust-tint: #f8edda;
+  --voice: #6a4bb8;
+  --voice-tint: #ece7f8;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1416; --surface: #162024; --ink: #e4eef0; --muted: #98aab0; --line: #26353a;
+    --sea: #5cc0d8; --sea-tint: #12303a; --storm: #a3a9c4; --storm-tint: #232634;
+    --grow: #62c58a; --grow-tint: #15301f; --trust: #e6b25c; --trust-tint: #352710;
+    --voice: #b19ced; --voice-tint: #26203d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1416; --surface: #162024; --ink: #e4eef0; --muted: #98aab0; --line: #26353a;
+  --sea: #5cc0d8; --sea-tint: #12303a; --storm: #a3a9c4; --storm-tint: #232634;
+  --grow: #62c58a; --grow-tint: #15301f; --trust: #e6b25c; --trust-tint: #352710;
+  --voice: #b19ced; --voice-tint: #26203d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5.4vw, 50px); line-height: 1.12; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.card p { font-size: 14px; color: var(--muted); }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.key { display: inline-flex; gap: 6px; align-items: center; border-radius: 999px; padding: 4px 12px 4px 8px; font-size: 14px; font-weight: 500; }
+.key .ms { font-size: 18px; }
+.k-sea { background: var(--sea-tint); color: var(--sea); }
+.k-trust { background: var(--trust-tint); color: var(--trust); }
+.k-voice { background: var(--voice-tint); color: var(--voice); }
+
+/* gale */
+.gale { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.g { background: var(--storm-tint); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.g .letter { font-size: 34px; font-weight: 700; color: var(--storm); line-height: 1; }
+.g h3 { font-size: 15px; }
+.g p { font-size: 13.5px; color: var(--muted); }
+.gale-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+/* sea */
+.sea { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+.vessel { border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; }
+.vessel .ms { font-size: 40px; }
+.bucket { background: var(--surface); border: 1px solid var(--line); }
+.bucket .ms { color: var(--storm); }
+.ocean { background: var(--sea-tint); }
+.ocean .ms { color: var(--sea); }
+.vessel p { font-size: 15px; }
+.quote { margin-top: 14px; font-size: clamp(20px, 3vw, 26px); font-weight: 600; color: var(--sea); }
+.quote small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 4px; }
+
+/* pyramid */
+.pyr { display: grid; gap: 8px; justify-items: center; }
+.tier { border-radius: 12px; padding: 14px 18px; display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 12px; align-items: start; width: 100%; }
+.tier .ms { font-size: 28px; }
+.t3 { max-width: 560px; background: var(--grow-tint); } .t3 .ms { color: var(--grow); }
+.t2 { max-width: 760px; background: var(--sea-tint); } .t2 .ms { color: var(--sea); }
+.t1 { max-width: 960px; background: var(--surface); border: 1px solid var(--line); } .t1 .ms { color: var(--sea); }
+.tier .lvl { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.tier p { font-size: 14px; color: var(--muted); }
+.tier .tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tier .tools span { background: var(--bg); border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+.pyr-note { font-size: 13px; color: var(--muted); text-align: center; }
+
+/* discipline */
+.disc { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.disc .card .ms { font-size: 28px; color: var(--sea); }
+.disc-warn { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.dw { background: var(--storm-tint); border-radius: 12px; padding: 12px 14px; font-size: 14px; display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 10px; }
+.dw .ms { color: var(--storm); font-size: 22px; }
+
+/* leader */
+.leader { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 14px; }
+.judge { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 12px; }
+.axes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.axis { background: var(--sea-tint); border-radius: 10px; padding: 10px; text-align: center; display: grid; gap: 4px; }
+.axis .ms { color: var(--sea); }
+.axis b { font-size: 14px; }
+.axis span { font-size: 12.5px; color: var(--muted); }
+.wisdom { text-align: center; font-weight: 600; color: var(--sea); display: flex; gap: 6px; justify-content: center; align-items: center; }
+.heal { background: var(--grow-tint); border-radius: 16px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.heal .ms { color: var(--grow); font-size: 32px; }
+.heal p { font-size: 14px; }
+
+/* org */
+.org { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.org .card .ms { font-size: 26px; color: var(--sea); }
+.org-row2 { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.org-row2 span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+.mode { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.mode .card h3 { display: flex; gap: 8px; align-items: center; }
+.mode .card .ms { color: var(--storm); }
+
+/* trust & voice */
+.tv { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.tvc { border-radius: 16px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.tvc.trust { background: var(--trust-tint); } .tvc.trust .ms { color: var(--trust); }
+.tvc.voice { background: var(--voice-tint); } .tvc.voice .ms { color: var(--voice); }
+.tvc .ms { font-size: 32px; }
+.tvc p { font-size: 14px; }
+.tvc .from { font-size: 13px; color: var(--muted); }
+
+/* do */
+.do { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.do h2 { display: flex; gap: 10px; align-items: center; }
+.do h2 .ms { color: var(--sea); font-size: 30px; }
+.do ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.do li { background: var(--bg); border-radius: 12px; padding: 14px; font-size: 14px; display: grid; gap: 6px; align-content: start; }
+.do li .ms { color: var(--sea); }
+.do li b { font-size: 15px; }
+.do li span { color: var(--muted); }
+.care { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 10px; font-size: 13.5px; color: var(--muted); }
+.care .ms { font-size: 20px; color: var(--storm); }
+
+.close { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 10px; }
+.close blockquote { margin: 0; font-size: clamp(19px, 2.6vw, 24px); font-weight: 500; line-height: 1.45; max-width: 46ch; }
+.close .src { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .gale, .org { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .leader, .tv { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .sea, .disc, .disc-warn, .mode, .do ul { grid-template-columns: minmax(0,1fr); }
+  .axes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 440px) {
+  .gale, .org { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Hub — ผู้นำและวิธีคิด</span>
+    <h1>เราไม่ใช่เรือลำเล็ก เราคือทะเล</h1>
+    <p class="lead">โลกข้างหน้าจะหนักขึ้น เราเปลี่ยนโลกไม่ได้ แต่ฝึกใจให้ใหญ่กว่าปัญหาได้ แล้วนำคนด้วยความไว้ใจ และพูดด้วยภาษาของคนฟัง</p>
+    <div class="keys">
+      <span class="key k-sea"><span class="ms" aria-hidden="true">water</span>ทะเล</span>
+      <span class="key k-trust"><span class="ms" aria-hidden="true">handshake</span>ไว้ใจ</span>
+      <span class="key k-voice"><span class="ms" aria-hidden="true">record_voice_over</span>ภาษาคนฟัง</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-gale">
+    <div class="section-head"><span class="eyebrow">ทำไมสำคัญตอนนี้</span><h2 id="h-gale">แรงกดดัน 4 ด้านมาพร้อมกัน: GALE</h2></div>
+    <div class="gale">
+      <div class="g"><span class="letter">G</span><h3>Geopolitics</h3><p>สหรัฐกับจีนไม่คุยกัน โลกตกลงเรื่องการกำกับ AI ไม่ได้</p></div>
+      <div class="g"><span class="letter">A</span><h3>AI</h3><p>ฟองสบู่ที่อาจแตก การโจมตีไซเบอร์ที่เร็วกว่าการป้องกัน</p></div>
+      <div class="g"><span class="letter">L</span><h3>Labor disruption</h3><p>ชนชั้นกลางถูกแทนที่ ฐานผู้เสียภาษีหด</p></div>
+      <div class="g"><span class="letter">E</span><h3>Environment</h3><p>ภัยธรรมชาติที่ทำให้โมเดลประเมินความเสี่ยงแบบเดิมใช้ไม่ได้</p></div>
+    </div>
+    <p class="gale-note">คุณกระทิงประเมินว่าปี 2027 จะหนักกว่า 2026 และไม่มี playbook ความสำเร็จแบบเดิมให้ใช้ เหลือข้อเดียวคือ "ต้องไม่แพ้"</p>
+  </section>
+
+  <section aria-labelledby="h-sea">
+    <div class="section-head"><span class="eyebrow">ภาพเปรียบ</span><h2 id="h-sea">ปัญหาเท่าเดิม ต่างกันที่ใจใหญ่แค่ไหน</h2></div>
+    <div class="sea">
+      <div class="vessel bucket"><span class="ms" aria-hidden="true">delete</span><h3>เทขยะใส่ถังน้ำ</h3><p>เหม็นทั้งถัง เรื่องเล็กลามไปทั้งวัน</p></div>
+      <div class="vessel ocean"><span class="ms" aria-hidden="true">waves</span><h3>เทขยะลงทะเล</h3><p>แทบไม่มีผล ใจที่กว้างและสงบหาทางออกได้ แม้ข้างนอกวุ่นวาย</p></div>
+    </div>
+    <p class="quote">"เราไม่ใช่เรือลำเล็ก เราคือทะเล"<small>คำของพระอาจารย์ ที่คุณกระทิงเล่าใน Mission To The Moon</small></p>
+  </section>
+
+  <section aria-labelledby="h-pyr">
+    <div class="section-head"><span class="eyebrow">ระดับตัวเรา</span><h2 id="h-pyr">ปัญหา 3 ระดับ ฐานต้องแน่นก่อน</h2></div>
+    <div class="pyr">
+      <div class="tier t3"><span class="ms" aria-hidden="true">park</span><div><span class="lvl">ชั้น 3 · ชีวิตพัง</span><h3>โตกว่าเดิม ไม่ใช่แค่กลับที่เดิม</h3><div class="tools"><span>Post-traumatic growth*</span></div></div></div>
+      <div class="tier t2"><span class="ms" aria-hidden="true">sailing</span><div><span class="lvl">ชั้น 2 · เรือหาย</span><h3>ทุกข์ให้เป็น แล้วเด้งกลับ</h3><p>ทุกข์ได้ แต่ไม่จมอยู่ในนั้น</p><div class="tools"><span>ทุกข์ให้เป็น</span><span>Resilience*</span></div></div></div>
+      <div class="tier t1"><span class="ms" aria-hidden="true">timer</span><div><span class="lvl">ชั้น 1 · ขี้นกตกใส่หัว</span><h3>เรื่องเล็กให้จบใน 90 วินาที</h3><p>ก่อนนอนทบทวน "ธนาคารอารมณ์" อารมณ์ลบคือหนี้เสีย ต่อวันควรต่ำกว่า 5%</p><div class="tools"><span>หลัก 90 วินาที</span><span>ธนาคารอารมณ์ NPL &lt; 5%</span><span>วินัยทางใจที่มีการเรียนรู้</span></div></div></div>
+    </div>
+    <p class="pyr-note">* ชื่อเฟรมเวิร์กอนุมานจากซับไตเติลที่ตกหล่น</p>
+  </section>
+
+  <section aria-labelledby="h-disc">
+    <div class="section-head"><span class="eyebrow">วินัยอย่างเดียวไม่พอ</span><h2 id="h-disc">ต้องมาคู่กันสามอย่าง</h2></div>
+    <div class="disc">
+      <div class="card"><span class="ms" aria-hidden="true">event_repeat</span><h3>วินัย</h3><p>ทำให้เป็นระบบ ไม่พึ่งแรงใจรายวัน</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">school</span><h3>การเรียนรู้</h3><p>ทบทวนว่าพลาดเพราะอะไร จะได้ไม่ผิดซ้ำที่เดิม</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">battery_charging_full</span><h3>เติมพลังบวก</h3><p>จัดการอารมณ์ลบ ไม่ซ้ำเติมตัวเองจนหมดแรง</p></div>
+    </div>
+    <div class="disc-warn">
+      <div class="dw"><span class="ms" aria-hidden="true">replay</span><span>มีวินัย แต่ไม่เรียนรู้ → ผิดซ้ำที่เดิม</span></div>
+      <div class="dw"><span class="ms" aria-hidden="true">battery_alert</span><span>มีวินัย แต่จัดการอารมณ์ลบไม่ได้ → หมดแรง</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-leader">
+    <div class="section-head"><span class="eyebrow">ระดับผู้นำ</span><h2 id="h-leader">Judgment ที่ AI แทนไม่ได้</h2></div>
+    <div class="leader">
+      <div class="judge">
+        <div class="axes">
+          <div class="axis"><span class="ms" aria-hidden="true">visibility</span><b>Foresight</b><span>มองไกล</span></div>
+          <div class="axis"><span class="ms" aria-hidden="true">bolt</span><b>Courage</b><span>กล้า</span></div>
+          <div class="axis"><span class="ms" aria-hidden="true">explore</span><b>Conviction</b><span>เชื่อมั่น</span></div>
+          <div class="axis"><span class="ms" aria-hidden="true">restaurant</span><b>Taste</b><span>รู้ว่าอะไรดี</span></div>
+        </div>
+        <p class="wisdom"><span class="ms" aria-hidden="true">north</span>เหนือขึ้นไปคือ Wisdom</p>
+        <p style="font-size:13.5px;color:var(--muted)">เหมือนกัปตันเรือที่ดูเมฆออก กล้าเลี้ยว เชื่อในเส้นทาง และรู้ว่าท่าเรือไหนดี · กับดัก: conviction กลายเป็นความดื้อ</p>
+      </div>
+      <div class="heal">
+        <span class="ms" aria-hidden="true">spa</span>
+        <h3>พักฟื้นคือทักษะของผู้นำ</h3>
+        <p>ผู้นำที่สู้อย่างเดียวโดยไม่พักจะหมดไฟ ตัวอย่างในคลิปคือ CEO ที่ไปเป็นเด็กเสิร์ฟ 2 สัปดาห์ แล้วกลับมาด้วยสมองที่โล่ง</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-org">
+    <div class="section-head"><span class="eyebrow">ระดับองค์กร</span><h2 id="h-org">องค์กรที่ไม่แพ้ และไม่ตายก่อนคู่แข่ง</h2></div>
+    <div class="org">
+      <div class="card"><span class="ms" aria-hidden="true">person</span><h3>DRI</h3><p>งานทุกเรื่องมีเจ้าของคนเดียว ไม่ใช่ "ใครว่างก็ทำ"</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">soup_kitchen</span><h3>Founder mode</h3><p>ผู้บริหารลงไปเห็นของจริง เหมือนเจ้าของร้านที่ยังเข้าครัวชิมเอง</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">loop</span><h3>Micro loop</h3><p>รู้ผลเร็ว ชิมแกงทุกครั้งที่เติมเครื่อง ไม่รอตอนยกเสิร์ฟ</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">military_tech</span><h3>Last man standing</h3><p>อยู่รอดนานพอ ได้ตลาดจากคนที่ออกไปก่อน</p></div>
+    </div>
+    <div class="org-row2"><span>AI transformation (ถ้า AI กระทบธุรกิจ)</span><span>AI-native measurement</span><span>ตัวเบา</span><span>ย้ายตามแม่น้ำ</span></div>
+    <div class="mode">
+      <div class="card"><h3><span class="ms" aria-hidden="true">rocket_launch</span>ผู้ประกอบการ</h3><p>มักเห็นแต่ upside ฝึกถามว่า "ถ้าพลาด เราจะไม่ตายใช่ไหม"</p></div>
+      <div class="card"><h3><span class="ms" aria-hidden="true">apartment</span>บริษัทใหญ่</h3><p>มักเห็นแต่ downside ฝึกมองโอกาสและกล้าทุ่ม โดยถ้าไม่เวิร์กต้องไม่ตาย</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tv">
+    <div class="section-head"><span class="eyebrow">นำคนอื่น</span><h2 id="h-tv">อำนาจมาจากความไว้ใจ และพูดเป็นภาษาของคนฟัง</h2></div>
+    <div class="tv">
+      <div class="tvc trust">
+        <span class="ms" aria-hidden="true">handshake</span>
+        <h3>ไว้ใจ: เป็นปั๊ม ไม่ใช่ด่าน</h3>
+        <p>อำนาจไม่ได้มาจากตำแหน่ง แต่มาจากความไว้ใจและการช่วยให้ทีมสำเร็จ คนแวะปั๊มเองเพราะได้ประโยชน์ แต่หลบด่านตรวจ</p>
+        <span class="from">จากโน้ต EA เลิกบังคับ เริ่มใช้อิทธิพล</span>
+      </div>
+      <div class="tvc voice">
+        <span class="ms" aria-hidden="true">record_voice_over</span>
+        <h3>ภาษาคนฟัง: 15 วินาทีในห้องบอร์ด</h3>
+        <p>รู้ว่าใครฟัง เลือกเลนส์ของเขา พูดหนึ่งประโยค ตัวเลขหนึ่งตัว แล้วบอกว่าต้องการให้ตัดสินใจอะไร</p>
+        <span class="from">จากโน้ต EA 15-second pitch</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-do">
+    <div class="do">
+      <h2 id="h-do"><span class="ms" aria-hidden="true">checklist</span>ทำพรุ่งนี้ได้เลย</h2>
+      <ul>
+        <li><span class="ms" aria-hidden="true">timer</span><b>หลัก 90 วินาที</b><span>ใช้กับเรื่องกวนใจเรื่องแรกของวัน</span></li>
+        <li><span class="ms" aria-hidden="true">savings</span><b>ธนาคารอารมณ์</b><span>ก่อนนอนให้คะแนนหนี้เสียทางอารมณ์ของวันนั้น</span></li>
+        <li><span class="ms" aria-hidden="true">person</span><b>DRI</b><span>งานสำคัญ 5 เรื่องของไตรมาสนี้ มีเจ้าของคนเดียวแล้วหรือยัง</span></li>
+      </ul>
+      <div class="care"><span class="ms" aria-hidden="true">favorite</span><span>ปัญหาสุขภาพจิตที่รุนแรงควรพบผู้เชี่ยวชาญ เทคนิคฝึกใจเหล่านี้ไม่ได้ใช้แทนการรักษา</span></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <blockquote>ช่วงนี้คุณกำลังแบกขี้นกอะไรอยู่บ้าง</blockquote>
+    <p class="src">ที่มา: Hub — ผู้นำและวิธีคิด ในคลังความรู้ · หลัก: "ล้มเป็นพันครั้ง แต่ไม่ยอมแพ้ กับคุณกระทิง พูนผล" Mission To The Moon EP.2779 · ร่วมกับโน้ต EA เลิกบังคับ เริ่มใช้อิทธิพล และ EA 15-second pitch</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

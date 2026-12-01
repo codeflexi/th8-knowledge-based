@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Value Architect One-Pager</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: personal capability sheet — statement header with the gap it closes, five numbered capabilities as a chain (strategy → value), why-me trio, audience strip, 60-second pitch card, durability ladder, open gaps checklist */
+:root {
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --ink: #18201c;
+  --muted: #5a665f;
+  --line: #d7ddd8;
+  --c1: #5a3f9c;
+  --c2: #0f7a6c;
+  --c3: #2b5f9e;
+  --c4: #9a5b12;
+  --c5: #2e7d40;
+  --accent: #0f5f55;
+  --accent-tint: #e2f1ee;
+  --gap: #b4442c;
+  --warn: #b98112;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1311; --surface: #171e1b; --ink: #e6ede9; --muted: #9eb0a6; --line: #29342f;
+    --c1: #b49be6; --c2: #52c2b1; --c3: #86b0e6; --c4: #e3ac63; --c5: #73c585;
+    --accent: #5ccab9; --accent-tint: #14302b; --gap: #ef8a70; --warn: #e5b955; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1311; --surface: #171e1b; --ink: #e6ede9; --muted: #9eb0a6; --line: #29342f;
+  --c1: #b49be6; --c2: #52c2b1; --c3: #86b0e6; --c4: #e3ac63; --c5: #73c585;
+  --accent: #5ccab9; --accent-tint: #14302b; --gap: #ef8a70; --warn: #e5b955; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4.4vw, 40px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; max-width: 30ch; }
+h2 { font-size: 21px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 20px; align-items: stretch; }
+.hero .txt { display: grid; gap: 14px; align-content: start; }
+.hook { display: flex; flex-wrap: wrap; gap: 6px; }
+.hook span { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.hook span i { font-style: normal; color: var(--muted); font-weight: 500; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.gapcard { background: var(--accent-tint); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.gapcard .lab { font-size: 13px; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 6px; }
+.gapcard .lab .ms { font-size: 20px; }
+.stat { display: grid; gap: 2px; }
+.stat b { font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+.gapcard .foot { font-size: 12px; color: var(--muted); }
+
+/* five capabilities chain */
+.chain { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.cap { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+.cap .top { display: flex; align-items: center; justify-content: space-between; }
+.cap .top .ms { color: var(--c); font-size: 28px; }
+.cap .n { font-size: 12px; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
+.cap .q { font-size: 13px; color: var(--muted); font-style: italic; }
+.cap .ev { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.cap .ev b { color: var(--ink); font-weight: 600; }
+.chainnote { margin-top: 10px; font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.chainnote .ms { font-size: 18px; }
+
+/* why me */
+.why { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.w { display: grid; gap: 8px; align-content: start; }
+.w .ms { font-size: 28px; color: var(--accent); }
+.w p { font-size: 14px; color: var(--muted); }
+
+/* audience */
+.aud { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.a { display: grid; gap: 6px; align-content: start; }
+.a .who { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 14px; }
+.a .who .ms { font-size: 20px; color: var(--muted); }
+.a .say { font-size: 14px; }
+.a .t { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* pitch */
+.pitch { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; }
+.beats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.beat { display: grid; gap: 4px; align-content: start; }
+.beat .k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.beat p { font-size: 14px; }
+.ph { display: inline-block; background: var(--accent-tint); color: var(--accent); border: 1px dashed var(--accent); border-radius: 6px; padding: 0 6px; font-size: 13px; }
+.pitch .warn { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: flex-start; }
+.pitch .warn .ms { font-size: 16px; color: var(--warn); }
+
+/* durability */
+.dur { display: grid; gap: 10px; }
+.drow { display: grid; grid-template-columns: 170px minmax(0,1fr) 110px; gap: 14px; align-items: center; }
+.drow .lab b { display: block; font-size: 15px; }
+.drow .lab span { font-size: 12px; color: var(--muted); }
+.drow .bar { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+.drow .bar i { display: block; height: 100%; background: var(--c); border-radius: 7px; }
+.drow .yr { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.drow .act { grid-column: 2 / 4; font-size: 12px; color: var(--muted); margin-top: -6px; }
+.shift { margin-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.shift .card { display: grid; gap: 6px; align-content: start; }
+.shift .card b { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.shift .card b .ms { font-size: 20px; }
+.shift .card p { font-size: 13px; color: var(--muted); }
+.shift .ai b .ms { color: var(--muted); }
+.shift .me b .ms { color: var(--accent); }
+
+/* gaps */
+.gaps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.gaps li { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.gaps li .ms { font-size: 20px; color: var(--muted); }
+.gaps li.top { border-color: var(--gap); }
+.gaps li.top .ms { color: var(--gap); }
+.gaps li span.d { display: block; font-size: 12px; color: var(--muted); }
+
+.close { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(19px, 2.8vw, 24px); font-weight: 600; line-height: 1.4; max-width: 38ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0,1fr); }
+  .chain { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .aud, .beats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .why, .shift, .gaps { grid-template-columns: minmax(0,1fr); }
+  .drow { grid-template-columns: minmax(0,1fr) 90px; }
+  .drow .lab { grid-column: 1 / 3; }
+  .drow .act { grid-column: 1 / 3; margin-top: 0; }
+}
+@media (max-width: 440px) {
+  .chain, .aud, .beats { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="txt">
+      <p class="eyebrow">จุดขาย · ใช้คุยกับลูกค้าและสัมภาษณ์งาน</p>
+      <h1>ผมช่วยองค์กรเปลี่ยนเงินลงทุนด้านเทคโนโลยีและ AI ให้เป็นผลธุรกิจที่วัดได้</h1>
+      <p style="color: var(--muted); font-size: 17px; max-width: 60ch;">เริ่มจาก capability ที่ธุรกิจต้องการ ทำให้ข้อมูลมีความหมายเดียว ระบบต่อกันแบบเปลี่ยนได้ และทุกตัวเลขมีเจ้าของ</p>
+      <div class="hook">
+        <span><i>1</i>ลงตรงไหน</span><span><i>2</i>ข้อมูลเชื่อได้</span><span><i>3</i>ระบบไม่พัง</span><span><i>4</i>มีเจ้าของ</span><span><i>5</i>พิสูจน์เงิน</span>
+      </div>
+    </div>
+    <aside class="gapcard">
+      <span class="lab"><span class="ms" aria-hidden="true">trending_flat</span>ช่องว่างที่ผมปิด</span>
+      <div class="stat"><b>81%</b><span>องค์กรไทยยังทดลอง AI · ขยายได้จริง 19% (Deloitte Thailand 2026)</span></div>
+      <div class="stat"><b>86.4%</b><span>ผู้ใช้ AI บอกผลลัพธ์ไม่ได้ (NECTEC 2026)</span></div>
+      <p class="foot">ลงทุนแล้ว แต่บอกไม่ได้ว่าได้อะไรกลับมา</p>
+    </aside>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ห้าความสามารถ · เรียงจากกลยุทธ์ไปถึงผล</p>
+      <h2>ตอบคำถามที่ผู้บริหารถามจริง</h2>
+    </div>
+    <div class="chain">
+      <article class="cap" style="--c: var(--c1)">
+        <div class="top"><span class="ms" aria-hidden="true">account_tree</span><span class="n">1</span></div>
+        <h3>แปลกลยุทธ์เป็นการลงทุน</h3>
+        <span class="q">"จะลงเงินตรงไหนก่อน"</span>
+        <span class="ev"><b>หลักฐาน:</b> capability map 8 ขั้น · target architecture 7 ชั้น · 7R</span>
+      </article>
+      <article class="cap" style="--c: var(--c2)">
+        <div class="top"><span class="ms" aria-hidden="true">database</span><span class="n">2</span></div>
+        <h3>ทำข้อมูลให้ AI ใช้ได้</h3>
+        <span class="q">"ทำไม AI ตอบตัวเลขไม่ตรง"</span>
+        <span class="ev"><b>หลักฐาน:</b> medallion · semantic layer · ontology · <b>ตัวอย่างการขายที่รันได้ (ตัวตรวจ 88 → 99)</b></span>
+      </article>
+      <article class="cap" style="--c: var(--c3)">
+        <div class="top"><span class="ms" aria-hidden="true">hub</span><span class="n">3</span></div>
+        <h3>ออกแบบระบบให้ทน</h3>
+        <span class="q">"เปลี่ยนระบบเดียว พังทั้งบ้าน"</span>
+        <span class="ev"><b>หลักฐาน:</b> design for failure · API/event · multi-agent · Zero Trust</span>
+      </article>
+      <article class="cap" style="--c: var(--c4)">
+        <div class="top"><span class="ms" aria-hidden="true">shield_lock</span><span class="n">4</span></div>
+        <h3>กำกับดูแลและความเสี่ยง</h3>
+        <span class="q">"ใครรับผิดชอบ AI ตัวนี้"</span>
+        <span class="ev"><b>หลักฐาน:</b> AI RACI · lifecycle management · ธนาคาร/ธปท. · PDPA</span>
+      </article>
+      <article class="cap" style="--c: var(--c5)">
+        <div class="top"><span class="ms" aria-hidden="true">payments</span><span class="n">5</span></div>
+        <h3>พิสูจน์มูลค่า</h3>
+        <span class="q">"เงินที่ลงไปได้อะไรกลับมา"</span>
+        <span class="ev"><b>หลักฐาน:</b> 10 คำถามก่อนอนุมัติ · FinOps · ต้นทุนต่อหน่วย · วัดผล 90/180/365</span>
+      </article>
+    </div>
+    <p class="chainnote"><span class="ms" aria-hidden="true">menu_book</span>รายละเอียดแต่ละข้อมีโน้ตและ hub ในคลังความรู้รองรับ</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ทำไมต้องเป็นผม</p>
+      <h2>สามอย่างที่หาครบในคนเดียวได้ยาก</h2>
+    </div>
+    <div class="why">
+      <article class="card w"><span class="ms" aria-hidden="true">swap_vert</span><h3>เชื่อมได้ทั้งเส้น ตั้งแต่บอร์ดถึงโค้ด</h3><p>คุย capability และ ROI กับผู้บริหาร และลงมือทำ dbt, semantic layer, CI ที่ตรวจว่า metric มีเจ้าของได้เอง</p></article>
+      <article class="card w"><span class="ms" aria-hidden="true">fact_check</span><h3>ตรวจข้อเท็จจริงก่อนเชื่อ</h3><p>หาเจอตัวเลขในเอกสารที่ปรึกษาที่ไม่ลงกันเอง และสถิติที่ไม่มีงานวัดจริง ผู้บริหารไม่ต้องอ้างตัวเลขผิด</p></article>
+      <article class="card w"><span class="ms" aria-hidden="true">flag</span><h3>ทำของเล็กให้จบก่อนขยาย</h3><p>process เดียว 90 วัน เทียบ baseline ลดความเสี่ยงของคนอนุมัติงบ</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">พูดยังไงตามคนฟัง</p>
+      <h2>ประโยคหลักเดียว ปรับตามคนที่นั่งตรงข้าม</h2>
+    </div>
+    <div class="aud">
+      <article class="card a"><span class="who"><span class="ms" aria-hidden="true">groups</span>ผู้บริหารฝั่งลูกค้า</span><p class="say">"ผมช่วยเลือก 3–5 capability ที่ขวางเป้าคุณมากที่สุด แล้วพิสูจน์ผลใน 90 วัน"</p><span class="t">10–15 นาที</span></article>
+      <article class="card a"><span class="who"><span class="ms" aria-hidden="true">architecture</span>CIO / architect</span><p class="say">"ตัดภาพ reference ให้เหลือ target ที่ทำได้ ต่อด้วย API และ event วัดต้นทุนต่อหน่วย"</p><span class="t">30–45 นาที</span></article>
+      <article class="card a"><span class="who"><span class="ms" aria-hidden="true">badge</span>สัมภาษณ์งาน</span><p class="say">"ผมช่วยให้โครงการ AI ผ่านคณะกรรมการลงทุน เพราะมีตัวเลข มีเจ้าของ และวัดผลได้"</p><span class="t">3–5 นาที</span></article>
+      <article class="card a"><span class="who"><span class="ms" aria-hidden="true">account_balance</span>ธนาคาร</span><p class="say">เพิ่มสามเส้นป้องกัน แนวทาง AI ของ ธปท. PDPA และ audit trail</p><span class="t">ตามโจทย์</span></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Pitch 60 วินาที</p>
+      <h2>ปัญหา → สาเหตุ → ทางแก้ → ถามกลับ</h2>
+    </div>
+    <div class="pitch">
+      <div class="beats">
+        <div class="beat"><span class="k">ปัญหา</span><p>องค์กรไทยลงทุน AI มาก แต่ 81% ยังติดที่ pilot</p></div>
+        <div class="beat"><span class="k">สาเหตุ</span><p>ตัวเลขหลายเวอร์ชัน ไม่มีเจ้าของ และไม่มีใครวัดผลหลังขึ้นระบบ</p></div>
+        <div class="beat"><span class="k">ทางแก้</span><p>เริ่มจาก capability ที่ขวางเป้า ทำข้อมูลให้ครบชั้น ตั้ง governance วัดผลเทียบ baseline ที่ 90 วัน <span class="ph">ใส่เรื่องจริงของคุณ 1 เรื่อง</span></p></div>
+        <div class="beat"><span class="k">ถามกลับ</span><p>"องค์กรของคุณติดอยู่ตรงขั้นไหนครับ"</p></div>
+      </div>
+      <p class="warn"><span class="ms" aria-hidden="true">info</span>ตัวอย่างการขายและสยามฟู้ดส์เป็น demo ที่สร้างขึ้นเอง ถ้าใช้ ให้บอกคนฟังว่าเป็น demo</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ยังใช้ได้ไหมใน 5–10 ปี (ความเห็น)</p>
+      <h2>หลักคิดอยู่ยาว เครื่องมือต้องตรวจทุกปี</h2>
+    </div>
+    <div class="card dur">
+      <div class="drow" style="--c: var(--c5)"><div class="lab"><b>หลักคิด</b><span>capability นำ · ข้อมูลมีเจ้าของ · design for failure · baseline</span></div><div class="bar"><i style="width:100%"></i></div><span class="yr">10 ปีขึ้นไป</span><span class="act">ใช้เป็นแกนเล่าเรื่อง ยิ่งมี AI agent ยิ่งสำคัญ</span></div>
+      <div class="drow" style="--c: var(--c3)"><div class="lab"><b>รูปแบบและกรอบ</b><span>medallion · semantic layer · 7R · FinOps · DORA</span></div><div class="bar"><i style="width:50%"></i></div><span class="yr">3–7 ปี</span><span class="act">ทบทวนปีละครั้ง (DORA เป็น 5 ตัวในปี 2024 · FinOps ขยายไป SaaS/AI ปี 2025)</span></div>
+      <div class="drow" style="--c: var(--c4)"><div class="lab"><b>เครื่องมือ</b><span>Fabric · Databricks · dbt · agent frameworks</span></div><div class="bar"><i style="width:20%"></i></div><span class="yr">1–3 ปี</span><span class="act">ตรวจความทันสมัยทุกปี</span></div>
+      <div class="drow" style="--c: var(--gap)"><div class="lab"><b>สถิติ</b><span>% pilot · % ล้มเหลว · ช่วงผลลัพธ์</span></div><div class="bar"><i style="width:8%"></i></div><span class="yr">ไม่ถึง 1 ปี</span><span class="act">อ้างเฉพาะตัวที่ตรวจแล้ว พร้อมปีที่เผยแพร่</span></div>
+      <div class="shift">
+        <div class="card ai"><b><span class="ms" aria-hidden="true">smart_toy</span>AI จะทำแทนได้มากขึ้น</b><p>เขียน SQL/dbt · วาดไดอะแกรม · ร่าง business case · ทำ inventory ระบบ</p></div>
+        <div class="card me"><b><span class="ms" aria-hidden="true">person</span>งานที่ยังต้องเป็นคน</b><p>เลือก capability ที่สำคัญ · ให้ผู้บริหารตกลงสูตรเดียว · ตั้งเจ้าของ · ตัดสินหยุดโครงการ · รับผิดชอบต่อ regulator</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ช่องว่างที่ต้องเติม</p>
+      <h2>ห้าอย่างที่ทำให้จุดขายแข็งขึ้น</h2>
+    </div>
+    <ul class="gaps">
+      <li class="top"><span class="ms" aria-hidden="true">priority_high</span><span>กรณีศึกษาของตัวเอง 2–3 เรื่อง<span class="d">ตัวเลขก่อน/หลัง · หลักฐานที่หนักที่สุด</span></span></li>
+      <li><span class="ms" aria-hidden="true">smart_toy</span><span>ตัวอย่าง AI agent ที่รันได้<span class="d">evals · guardrails · MCP · สิทธิ์ · ต้นทุนต่อ inference</span></span></li>
+      <li><span class="ms" aria-hidden="true">shield_lock</span><span>ความปลอดภัยของ AI<span class="d">prompt injection · data leakage · red teaming</span></span></li>
+      <li><span class="ms" aria-hidden="true">groups</span><span>การเปลี่ยนแปลงในคน<span class="d">adoption · workflow redesign · 10-20-70</span></span></li>
+      <li><span class="ms" aria-hidden="true">storefront</span><span>ความลึกอีกหนึ่งอุตสาหกรรม<span class="d">ค้าปลีกหรือการผลิต นอกจากธนาคาร</span></span></li>
+    </ul>
+  </section>
+
+  <footer class="close">
+    <p class="quote">งานของผมคือทำให้ผู้บริหารตอบได้ว่า เงินที่ลงไปกับเทคโนโลยีและ AI ได้อะไรกลับมา</p>
+    <p class="src">ที่มา: hub "จุดขายของผม" (13 พ.ย. 2026) รวมจากโน้ตในคลังความรู้ · ตัวเลข 81%/19% จาก Deloitte Thailand 2026 และ 86.4% จาก NECTEC 2026 (ตรวจในโน้ต AI pilot-to-value gap) · ส่วน "ทำไมต้องเป็นผม" อายุความรู้ และช่องว่างเป็นความเห็นจากการวิเคราะห์ ต้องเติมหลักฐานจากงานจริง</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

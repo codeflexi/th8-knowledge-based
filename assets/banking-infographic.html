@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ธนาคารทำงานยังไง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: three pillars of a bank (money · rules · systems & people) each with its own color, read top to bottom like a balance sheet; Thai terms, failure-proof payments, AI ownership and an interview kit follow */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --ink: #15201b;
+  --muted: #56625c;
+  --line: #d6dfda;
+  --money: #1d7a4c;      /* เงิน: ส่วนต่าง */
+  --money-tint: #e1f1e8;
+  --rule: #2a4a8f;       /* กฎ: ผู้กำกับ */
+  --rule-tint: #e4eaf6;
+  --system: #a5641a;     /* ระบบและคน */
+  --system-tint: #f6ecdf;
+  --gap: #b4442c;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1412; --surface: #17201c; --ink: #e6ede9; --muted: #9ba9a2; --line: #29352f;
+    --money: #5cc48d; --money-tint: #16301f; --rule: #8aa8ee; --rule-tint: #1a2540;
+    --system: #e3a457; --system-tint: #35260f; --gap: #ef8a70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1412; --surface: #17201c; --ink: #e6ede9; --muted: #9ba9a2; --line: #29352f;
+  --money: #5cc48d; --money-tint: #16301f; --rule: #8aa8ee; --rule-tint: #1a2540;
+  --system: #e3a457; --system-tint: #35260f; --gap: #ef8a70; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.pillars-mini { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; gap: 6px; align-items: center; border-radius: 999px; padding: 4px 12px 4px 8px; font-size: 14px; font-weight: 500; }
+.pill .ms { font-size: 18px; }
+.pill.money { background: var(--money-tint); color: var(--money); }
+.pill.rule { background: var(--rule-tint); color: var(--rule); }
+.pill.system { background: var(--system-tint); color: var(--system); }
+
+/* money flow */
+.flow { display: grid; grid-template-columns: minmax(0,1fr) 120px minmax(0,1fr); gap: 14px; align-items: stretch; }
+.side { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.side h3 { display: flex; gap: 8px; align-items: center; }
+.side h3 .ms { color: var(--money); }
+.side li { font-size: 14px; color: var(--muted); padding-left: 14px; position: relative; }
+.side li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; border-radius: 50%; background: var(--money); }
+.bankcore { display: grid; place-items: center; align-content: center; gap: 6px; text-align: center; }
+.bankcore .circle { width: 72px; height: 72px; border-radius: 50%; background: var(--money); color: #fff; display: grid; place-items: center; }
+.bankcore .circle .ms { font-size: 36px; }
+.bankcore span.t { font-size: 13px; color: var(--muted); }
+.pnl { margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.pnl .side li::before { background: var(--money); }
+.pnl .cost li::before { background: var(--gap); }
+.pnl .cost h3 .ms { color: var(--gap); }
+.risk { margin-top: 14px; background: var(--money-tint); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.risk .ms { color: var(--money); }
+
+/* two ways to fail */
+.fail { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.failc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.failc .top { display: flex; gap: 10px; align-items: center; }
+.failc .top .ms { color: var(--rule); font-size: 30px; }
+.failc .measure { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { background: var(--rule-tint); color: var(--rule); border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+.failc p { font-size: 14px; color: var(--muted); }
+.big { font-size: 26px; font-weight: 700; color: var(--rule); line-height: 1.2; }
+.conduct { margin-top: 14px; background: var(--rule-tint); border-radius: 14px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; }
+.conduct b { color: var(--rule); }
+.conduct span { display: inline-flex; gap: 6px; align-items: center; }
+.conduct .ms { font-size: 20px; color: var(--rule); }
+
+/* systems & people */
+.sys { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.sysc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.sysc .ms { color: var(--system); font-size: 28px; }
+.sysc p { font-size: 13px; color: var(--muted); }
+.sysc.core { background: var(--system-tint); border-color: transparent; }
+.lines { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.lnc { border-top: 3px solid var(--line); padding-top: 10px; display: grid; gap: 4px; }
+.lnc:nth-child(1) { border-color: var(--money); } .lnc:nth-child(2) { border-color: var(--rule); } .lnc:nth-child(3) { border-color: var(--system); }
+.lnc .lbl { font-size: 13px; color: var(--muted); font-weight: 500; }
+.lnc p { font-size: 14px; color: var(--muted); }
+
+/* thai mapping */
+.map-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 600px; font-size: 14px; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+td.st { white-space: nowrap; }
+.ok { color: var(--money); font-weight: 600; }
+.warn { color: var(--gap); font-weight: 600; }
+
+/* payments */
+.pay { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.payc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.payc .ms { font-size: 26px; color: var(--system); }
+.payc p { font-size: 13px; color: var(--muted); }
+.scenario { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; }
+.scenario .ms { color: var(--gap); }
+.scenario p { font-size: 14px; color: var(--muted); }
+
+/* AI */
+.ai { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 14px; }
+.aic { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+.aic li { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 10px; font-size: 14px; }
+.aic li .ms { font-size: 22px; color: var(--rule); }
+.aic li span.d { color: var(--muted); display: block; }
+
+/* interview kit */
+.kit { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+.talk { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.talk ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
+.talk ol li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; font-size: 14px; }
+.talk ol li::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; color: #fff; }
+.talk ol li:nth-child(1)::before { background: var(--money); } .talk ol li:nth-child(2)::before { background: var(--rule); } .talk ol li:nth-child(3)::before { background: var(--system); }
+.talk ol li b { display: block; }
+.talk ol li span { color: var(--muted); }
+.qa { display: grid; gap: 10px; }
+.qa details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.qa summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.qa summary:focus-visible { outline: 2px solid var(--rule); outline-offset: 2px; border-radius: 4px; }
+.qa details p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.homework { margin-top: 14px; background: var(--money-tint); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 14px; align-items: start; }
+.homework .ms { color: var(--money); font-size: 32px; }
+.homework .nums { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.homework .nums span { background: var(--surface); border-radius: 8px; padding: 4px 10px; font-weight: 600; font-size: 14px; }
+
+.close { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 10px; }
+.close blockquote { margin: 0; font-size: clamp(19px, 2.6vw, 24px); font-weight: 500; line-height: 1.45; max-width: 46ch; }
+.close .src { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .sys, .pay { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ai, .kit { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .flow { grid-template-columns: minmax(0,1fr); }
+  .bankcore { grid-auto-flow: column; justify-content: start; text-align: left; }
+  .pnl, .fail, .lines { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 440px) {
+  .sys, .pay { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: grids with an implicit auto column grew to their widest child */
+.wrap, header.hero, .hero, .section-head, section { min-width: 0; }
+.wrap { grid-template-columns: minmax(0,1fr); }
+.wrap > *, .hero > *, .section-head > *, section > * { min-width: 0; }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Hub — Banking · เตรียมสัมภาษณ์และคุยงานกับลูกค้าธนาคาร</span>
+    <h1>ธนาคารทำงานยังไง</h1>
+    <p class="lead">ธนาคารรับฝากเงินที่ถอนได้ทุกเมื่อ แล้วปล่อยกู้ระยะยาว กำไรมาจากส่วนต่าง จึงต้องมีกฎกันไม่ให้ทุนหมดหรือเงินสดหมด และมีระบบที่บันทึกทุกบาทโดยห้ามล่ม</p>
+    <div class="pillars-mini">
+      <span class="pill money"><span class="ms" aria-hidden="true">payments</span>ส่วนต่าง</span>
+      <span class="pill rule"><span class="ms" aria-hidden="true">account_balance</span>กันพังสองทาง</span>
+      <span class="pill system"><span class="ms" aria-hidden="true">database</span>ระบบห้ามล่ม</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-money">
+    <div class="section-head"><span class="eyebrow">1 · เงิน</span><h2 id="h-money">ยืมสั้น ให้กู้ยาว กินส่วนต่าง</h2></div>
+    <div class="flow">
+      <div class="side"><h3><span class="ms" aria-hidden="true">savings</span>เงินเข้า (Funding)</h3><ul><li>เงินฝากออมทรัพย์ กระแสรายวัน ฝากประจำ</li><li>หุ้นกู้และเงินกู้ยืม</li><li>ส่วนของผู้ถือหุ้น (ทุน)</li></ul></div>
+      <div class="bankcore"><span class="circle"><span class="ms" aria-hidden="true">account_balance</span></span><span class="t">ธนาคาร</span></div>
+      <div class="side"><h3><span class="ms" aria-hidden="true">trending_up</span>เงินออก (Assets)</h3><ul><li>สินเชื่อรายย่อยและสินเชื่อองค์กร</li><li>พันธบัตรรัฐบาล</li><li>เงินสำรองที่ธนาคารกลาง</li></ul></div>
+    </div>
+    <div class="pnl">
+      <div class="side"><h3><span class="ms" aria-hidden="true">add_circle</span>รายได้</h3><ul><li>ส่วนต่างดอกเบี้ย (Net interest income)</li><li>ค่าธรรมเนียม</li><li>กำไรจาก treasury</li></ul></div>
+      <div class="side cost"><h3><span class="ms" aria-hidden="true">remove_circle</span>ต้นทุน</h3><ul><li>ดอกเบี้ยจ่าย</li><li>คนและเทคโนโลยี</li><li>สำรองหนี้เสีย ซึ่งกินทั้งกำไรและทุน</li></ul></div>
+    </div>
+    <div class="risk"><span class="ms" aria-hidden="true">warning</span><p>ความเสี่ยงหลักมาจากที่เดียวกับกำไร: เงินที่ยืมมาถอนได้ทันที แต่เงินที่ปล่อยกู้คืนกลับมาช้า</p></div>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <div class="section-head"><span class="eyebrow">2 · กฎ</span><h2 id="h-rules">กันพังสองทาง</h2></div>
+    <div class="fail">
+      <div class="failc">
+        <div class="top"><span class="ms" aria-hidden="true">shield</span><h3>ทุนไม่พอรับขาดทุน</h3></div>
+        <span class="big">Basel III</span>
+        <div class="measure"><span class="tag">CET1 ratio</span><span class="tag">Risk-weighted assets</span><span class="tag">Capital buffers</span></div>
+        <p>หนี้เสียกินทุนก่อน ทุนหมดคือจบ สินเชื่อที่เสี่ยงกว่าต้องกันทุนมากกว่า</p>
+      </div>
+      <div class="failc">
+        <div class="top"><span class="ms" aria-hidden="true">water_drop</span><h3>เงินสดไม่พอให้ถอน</h3></div>
+        <span class="big num">LCR 30 วัน · NSFR 1 ปี</span>
+        <div class="measure"><span class="tag">ธปท. กำหนด LCR ขั้นต่ำ 100%</span></div>
+        <p>มีกำไรก็ล้มได้ ถ้าคนแห่มาถอนแล้วขายสินทรัพย์เป็นเงินสดไม่ทัน LCR ดูการรอดช่วงวิกฤต NSFR ดูความสมดุลของแหล่งเงินทุน</p>
+      </div>
+    </div>
+    <div class="conduct">
+      <b>กฎพฤติกรรม</b>
+      <span><span class="ms" aria-hidden="true">badge</span>KYC / AML</span>
+      <span><span class="ms" aria-hidden="true">groups</span>คุ้มครองผู้บริโภค</span>
+      <span><span class="ms" aria-hidden="true">lock</span>ข้อมูลส่วนบุคคล</span>
+      <span><span class="ms" aria-hidden="true">security</span>Cyber resilience</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sys">
+    <div class="section-head"><span class="eyebrow">3 · ระบบและคน</span><h2 id="h-sys">บันทึกทุกบาท แยกคนทำกับคนคุม</h2></div>
+    <div class="sys">
+      <div class="sysc core"><span class="ms" aria-hidden="true">database</span><h3>Core banking</h3><p>บัญชีและ ledger คิดดอกเบี้ย ปิดยอดสิ้นวัน (end-of-day batch) ล่มเมื่อไหร่ทุกช่องทางหยุด</p></div>
+      <div class="sysc"><span class="ms" aria-hidden="true">smartphone</span><h3>ช่องทาง</h3><p>แอป สาขา ATM เปลี่ยนได้บ่อย แต่ต้องต่อกับ core เสมอ</p></div>
+      <div class="sysc"><span class="ms" aria-hidden="true">sync_alt</span><h3>ระบบโอนเงิน</h3><p>PromptPay (National ITMX), BAHTNET, บัตร, SWIFT</p></div>
+      <div class="sysc"><span class="ms" aria-hidden="true">insights</span><h3>Treasury และ ALM</h3><p>ALCO ดูสภาพคล่อง ความเสี่ยงดอกเบี้ย และอัตราแลกเปลี่ยน</p></div>
+    </div>
+    <div class="lines">
+      <div class="lnc"><span class="lbl">Line 1</span><h3>ธุรกิจ</h3><p>เป็นเจ้าของความเสี่ยง งาน IT และ AI ที่สร้างระบบอยู่ตรงนี้</p></div>
+      <div class="lnc"><span class="lbl">Line 2</span><h3>Risk และ compliance</h3><p>คุมและ challenge line 1</p></div>
+      <div class="lnc"><span class="lbl">Line 3</span><h3>Internal audit</h3><p>ตรวจอิสระ รายงานต่อบอร์ด</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-thai">
+    <div class="section-head"><span class="eyebrow">พูดเป็นคำไทย</span><h2 id="h-thai">ภาพต้นฉบับเป็นบริบทอินเดีย สัมภาษณ์ที่ไทยใช้คำเหล่านี้</h2></div>
+    <div class="map-wrap">
+      <table>
+        <thead><tr><th>ในภาพต้นฉบับ</th><th>ในไทย</th><th>สถานะ</th></tr></thead>
+        <tbody>
+          <tr><td>Central bank (RBI, Fed, ECB)</td><td>ธนาคารแห่งประเทศไทย (ธปท.)</td><td class="st ok">ตรวจแล้ว</td></tr>
+          <tr><td>Deposit insurance (DICGC, FDIC)</td><td>สถาบันคุ้มครองเงินฝาก <span class="num">1 ล้านบาท</span> ต่อผู้ฝากต่อสถาบัน ตั้งแต่ 11 ส.ค. 2564</td><td class="st ok">ตรวจแล้ว</td></tr>
+          <tr><td>RTGS</td><td>BAHTNET ของ ธปท.</td><td class="st ok">ตรวจแล้ว</td></tr>
+          <tr><td>UPI, NEFT</td><td>PromptPay โดย National ITMX</td><td class="st ok">ตรวจแล้ว</td></tr>
+          <tr><td>LCR / NSFR</td><td>ธปท. ใช้ทั้งคู่ ขั้นต่ำ LCR <span class="num">100%</span></td><td class="st ok">ตรวจแล้ว</td></tr>
+          <tr><td>CRR / SLR (India)</td><td>ไทยไม่มีกฎชื่อนี้ตรง ๆ อย่าใช้คำนี้</td><td class="st warn">ยังไม่ได้ตรวจ</td></tr>
+          <tr><td>DPDP, GDPR</td><td>PDPA</td><td class="st warn">ยังไม่ได้ตรวจ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pay">
+    <div class="section-head"><span class="eyebrow">เงินที่วิ่ง</span><h2 id="h-pay">payments ต้องออกแบบทางพัง ห้ามซ้ำ ห้ามหาย</h2></div>
+    <div class="pay">
+      <div class="payc"><span class="ms" aria-hidden="true">key</span><h3>Idempotency key</h3><p>ส่งซ้ำกี่ครั้ง ตัดเงินครั้งเดียว</p></div>
+      <div class="payc"><span class="ms" aria-hidden="true">undo</span><h3>Compensation</h3><p>พังครึ่งทาง ต้องย้อนขั้นที่ทำไปแล้วได้</p></div>
+      <div class="payc"><span class="ms" aria-hidden="true">route</span><h3>Correlation ID</h3><p>ตามธุรกรรมได้ตั้งแต่แอปถึง core</p></div>
+      <div class="payc"><span class="ms" aria-hidden="true">balance</span><h3>Reconciliation</h3><p>กระทบยอดทุกวันว่าไม่มีเงินหายหรือเกิน</p></div>
+    </div>
+    <div class="scenario"><span class="ms" aria-hidden="true">error</span><p>ตัวอย่างประกอบ: gateway ตอบช้าจนหมดเวลา ระบบส่งคำขอตัดเงินซ้ำ ถ้าไม่มี idempotency key ลูกค้าโดนตัดสองครั้ง และถ้าไม่มี correlation ID call center ก็ตอบไม่ได้ว่าเงินอยู่ตรงไหน</p></div>
+  </section>
+
+  <section aria-labelledby="h-ai">
+    <div class="section-head"><span class="eyebrow">AI ในธนาคาร</span><h2 id="h-ai">ทุกระบบ AI มีเจ้าของ และอยู่ใน three lines</h2></div>
+    <div class="ai">
+      <div class="aic">
+        <ul>
+          <li><span class="ms" aria-hidden="true">person</span><div><b>Model Owner = line 1</b><span class="d">เช่น หัวหน้าสินเชื่อเป็นเจ้าของโมเดลอนุมัติสินเชื่อ</span></div></li>
+          <li><span class="ms" aria-hidden="true">rule</span><div><b>CISO · DPO · Compliance = line 2</b><span class="d">ให้ความเห็นและ challenge ก่อนขึ้นใช้งาน</span></div></li>
+          <li><span class="ms" aria-hidden="true">verified</span><div><b>Internal Audit = line 3</b><span class="d">ตรวจ control ของ AI โดยไม่อยู่ในสายสร้าง</span></div></li>
+        </ul>
+      </div>
+      <div class="aic">
+        <h3>แนวทาง AI ของ ธปท. (ก.ย. 2568)</h3>
+        <ul>
+          <li><span class="ms" aria-hidden="true">groups</span><div>บอร์ดและผู้บริหารระดับสูงรับผิดชอบ</div></li>
+          <li><span class="ms" aria-hidden="true">smart_toy</span><div>ลูกค้าต้องรู้ว่ากำลังคุยกับ AI และติดต่อพนักงานได้</div></li>
+          <li><span class="ms" aria-hidden="true">timeline</span><div>บริหารความเสี่ยงตลอดวงจร รวม AI ของ third party</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-kit">
+    <div class="section-head"><span class="eyebrow">ชุดเตรียมสัมภาษณ์</span><h2 id="h-kit">ตอบ "ธนาคารทำงานยังไง" ใน 90 วินาที</h2></div>
+    <div class="kit">
+      <div class="talk">
+        <ol>
+          <li><div><b>เงิน</b><span>รับฝากที่ถอนได้ทุกเมื่อ ปล่อยกู้ระยะยาว กำไรและความเสี่ยงมาจากที่เดียวกัน</span></div></li>
+          <li><div><b>กฎ</b><span>ทุนพอรับหนี้เสีย (Basel III) เงินสดพอให้ถอน (LCR 30 วัน, NSFR 1 ปี) และกฎดูแลลูกค้า</span></div></li>
+          <li><div><b>ระบบและคน</b><span>core banking บันทึกทุกบาท ช่องทางเป็นประตู three lines คอยคุม</span></div></li>
+        </ol>
+        <p style="font-size:14px;color:var(--muted)">ปิดด้วย: ธนาคารขายความเชื่อใจ</p>
+      </div>
+      <div class="qa">
+        <details><summary>ทำไมธนาคารมีกำไรแต่ยังล้มได้</summary><p>เพราะสภาพคล่อง ถ้าผู้ฝากแห่ถอนและขายสินทรัพย์ไม่ทัน จึงมี LCR และ NSFR</p></details>
+        <details><summary>LCR กับ NSFR ต่างกันยังไง</summary><p>LCR ดูการรอด 30 วันแรกของวิกฤต NSFR ดูความสมดุลของแหล่งเงินทุนในหนึ่งปี ใช้คู่กัน</p></details>
+        <details><summary>งานของคุณอยู่ line ไหน</summary><p>งาน IT และ AI ที่สร้างระบบอยู่ line 1 ต้องให้ line 2 challenge และ line 3 ตรวจได้ จึงออกแบบ log และ control ตั้งแต่ต้น</p></details>
+        <details><summary>ทำไมเปลี่ยน core banking ยาก</summary><p>ทุกช่องทาง การโอน และรายงานพึ่งมัน ข้อมูลต้องย้ายโดยไม่ผิดแม้บาทเดียว หลายที่จึงครอบด้วยชั้น API ก่อน</p></details>
+        <details><summary>end-of-day batch คืออะไร</summary><p>งานปิดยอดสิ้นวัน คิดดอกเบี้ย ปรับยอด และออกรายงาน บางธุรกรรมจึงมีผลวันทำการถัดไป</p></details>
+      </div>
+    </div>
+    <div class="homework">
+      <span class="ms" aria-hidden="true">menu_book</span>
+      <div>
+        <h3>ทำก่อนวันสัมภาษณ์</h3>
+        <p style="color:var(--muted);font-size:14px">เปิดรายงานประจำปีหรือ Pillar 3 ของธนาคารที่จะไป แล้วหา 3 ตัวเลขนี้ พร้อมซ้อมพูดว่าแต่ละตัวบอกอะไร</p>
+        <div class="nums"><span>NIM</span><span>LCR</span><span>CET1 ratio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <blockquote>ธนาคารขายความเชื่อใจ เงินคือธุรกิจ กฎคือเงื่อนไขที่ทำให้ยังได้รับความเชื่อใจ และระบบคือหลักฐานของความเชื่อใจนั้นทุกวัน</blockquote>
+    <p class="src">ที่มา: Hub — Banking ในคลังความรู้ (โน้ตธนาคารทำงานยังไง, integration architecture, AI governance RACI) · ตัวเลขกำกับดูแลตรวจจาก BIS, ธนาคารพาณิชย์, ธปท. และบทสรุปของ Tilleke &amp; Gibbins · ฉากตัดเงินซ้ำเป็นตัวอย่างประกอบ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ทำไม EA ไม่มีใครฟัง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: signature = the strategy-to-outcome chain drawn as six links with five broken joints (link_off marks) — each joint labelled with the disconnect and its fix — and an "ownership gap" band running under the whole chain. Then the use-case ledger with investment bars to scale, decision framework with fast lane, questions architecture intelligence answers, number check, first step. */
+:root { --bg:#f6f6f5; --paper:#ffffff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#fbeeee; --b:#2f2f33; --b-soft:#efeff1; --c:#8c2f39; --c-soft:#f6eaeb;
+  --alert:#b3261e; --alert-soft:#fde9e7; --ok:#3d6b55; --ok-soft:#e8f1ec; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --ok:#8fc7a8; --ok-soft:#1d2b24; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --ok:#8fc7a8; --ok-soft:#1d2b24; color-scheme: dark; }
+.owl { width:22px; height:22px; flex:none; }
+.eyebrow { display:flex; align-items:center; gap:8px; }
+h1 em { font-style:normal; color:var(--a); }
+.chain { background:var(--paper); border:1px solid var(--rule); border-radius:14px; padding:18px; max-width:1060px; display:grid; gap:12px; }
+.links { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; align-items:stretch; }
+.lk { border:2px solid var(--ink); border-radius:10px; padding:10px 8px; text-align:center; display:grid; gap:2px; align-content:center; margin:0 16px; position:relative; background:var(--paper); }
+.lk:first-child { margin-left:0; } .lk:last-child { margin-right:0; }
+.lk b { font-size:15px; line-height:1.2; } .lk small { font-size:12.5px; color:var(--muted); }
+.lk:not(:last-child)::after { content:"link_off"; font-family:"Material Symbols Rounded"; position:absolute; right:-28px; top:50%; transform:translateY(-50%); font-size:22px; color:var(--alert); background:var(--paper); }
+.lk.out { border-color:var(--ok); } .lk.out b { color:var(--ok); }
+.breaks { display:grid; grid-template-columns:1fr repeat(5,minmax(0,2fr)) 1fr; gap:8px; }
+.bk { border-top:2px solid var(--alert); padding-top:6px; display:grid; gap:3px; }
+.bk .n { font-size:12px; color:var(--alert); font-weight:600; } .bk b { font-size:14.5px; } .bk span { font-size:13px; color:var(--muted); line-height:1.35; }
+.bk span.fx { color:var(--ok); }
+.own { border:1.5px dashed var(--alert); background:var(--alert-soft); border-radius:8px; padding:8px 12px; font-size:14px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.own b { color:var(--alert); } .own .fx { color:var(--ok); }
+.chain .foot { font-size:14px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; }
+.uc { max-width:1000px; display:grid; }
+.ur { display:grid; grid-template-columns:200px minmax(0,1fr) 160px; gap:12px; align-items:center; padding:8px 0; border-top:1px solid var(--rule); font-size:15px; }
+.ur.h { font-size:12.5px; color:var(--muted); border-top:0; }
+.ur .bar { display:flex; align-items:center; gap:8px; } .ur .bar i { display:block; height:12px; background:var(--b); border-radius:3px; }
+.ur .bar em { font-style:normal; font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); }
+.ur .sv { font-size:14px; font-variant-numeric:tabular-nums; }
+.ur.tot { border-top:2px solid var(--ink); font-weight:600; }
+.crit { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 14px; max-width:1000px; }
+.crit div { border-top:2px solid var(--ink); padding-top:8px; } .crit b { font-size:17px; display:block; } .crit span { font-size:13.5px; color:var(--muted); }
+.lanes { display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:1000px; }
+.lane { border:1px solid var(--rule); background:var(--paper); border-radius:10px; padding:12px 14px; display:grid; gap:4px; }
+.lane b { font-size:16px; } .lane span { font-size:14px; color:var(--muted); }
+.lane.fast { border-color:var(--ok); } .lane.fast b { color:var(--ok); }
+.ai { max-width:860px; margin:0; padding:0; list-style:none; display:grid; }
+.ai li { display:grid; grid-template-columns:200px minmax(0,1fr); gap:14px; padding:9px 0; border-top:1px solid var(--rule); font-size:15.5px; }
+.ai li b { font-weight:600; }
+.tbl { overflow-x:auto; max-width:1000px; }
+.tbl table { border-collapse:collapse; width:100%; min-width:600px; font-size:15px; background:var(--paper); }
+.tbl th { text-align:left; font-size:13px; color:var(--muted); font-weight:600; padding:8px 12px; border-bottom:2px solid var(--ink); }
+.tbl td { padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; font-variant-numeric:tabular-nums; }
+.v { font-size:12.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; font-weight:600; }
+.v.ok { background:var(--ok-soft); color:var(--ok); } .v.no { background:var(--alert-soft); color:var(--alert); }
+.first { max-width:860px; font-size:16.5px; margin:0; }
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+@media (max-width:860px) {
+  .links { grid-template-columns:1fr; gap:22px; } .lk { margin:0 !important; }
+  .lk:not(:last-child)::after { right:50%; top:auto; bottom:-24px; transform:translateX(50%); }
+  .breaks { grid-template-columns:1fr; } .breaks .sp { display:none; }
+  .ur { grid-template-columns:minmax(0,1fr); gap:4px; } .ur.h { display:none; }
+  .crit { grid-template-columns:1fr 1fr; gap:14px; } .lanes { grid-template-columns:1fr; }
+  .ai li { grid-template-columns:1fr; gap:2px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg> TH8 · Enterprise architecture</p>
+    <h1>EA ทำงานหนัก แต่ไม่มีใครฟัง · <em>เพราะสายโซ่ขาดเป็นช่วง</em></h1>
+    <p class="lead">เส้นทางจากกลยุทธ์ไปถึงผลลัพธ์ทางธุรกิจควรต่อกันเป็นเส้นเดียว แต่ในหลายองค์กรขาดอยู่ 5 จุด และไม่มีใครเป็นเจ้าของร่วมกัน EA จึงถูกเรียกหลังจากตัดสินใจไปแล้ว</p>
+    <div class="chain" role="img" aria-label="สายโซ่หกข้อจากกลยุทธ์ถึงผลลัพธ์ มีรอยขาดห้าจุด แต่ละจุดมีสาเหตุและวิธีต่อ และแถบปัญหาความเป็นเจ้าของใต้สายโซ่">
+      <div class="links">
+        <div class="lk"><b>กลยุทธ์และ OKR</b><small>จะแข่งที่ไหน</small></div>
+        <div class="lk"><b>Roadmap สถาปัตยกรรม</b><small>capability · platform</small></div>
+        <div class="lk"><b>Business case</b><small>TCO · ROI · EBITDA</small></div>
+        <div class="lk"><b>การอนุมัติ</b><small>ARB · PPM</small></div>
+        <div class="lk"><b>การลงมือ</b><small>โครงการ · platform</small></div>
+        <div class="lk out"><b>ผลลัพธ์ที่วัดได้</b><small>รายได้ · margin · ความเสี่ยง</small></div>
+      </div>
+      <div class="breaks">
+        <span class="sp"></span>
+        <div class="bk"><span class="n">ขาดจุดที่ 1</span><b>ไม่ผูกกับกลยุทธ์</b><span>roadmap ไม่ได้ผูกกับ OKR</span><span class="fx">ต่อ: ทุกรายการต้องอ้าง OKR</span></div>
+        <div class="bk"><span class="n">ขาดจุดที่ 2</span><b>ไม่ผูกกับการเงิน</b><span>ไม่มี TCO, ROI หรือผลต่อ EBITDA</span><span class="fx">ต่อ: ไม่มี business case ไม่มีงบ</span></div>
+        <div class="bk"><span class="n">ขาดจุดที่ 3</span><b>อนุมัติช้า</b><span>ARB ทำให้ทุกโครงการต้องรอ</span><span class="fx">ต่อ: เกณฑ์ชัด และมีช่องเร็ว</span></div>
+        <div class="bk"><span class="n">ขาดจุดที่ 4</span><b>พอร์ตซับซ้อน</b><span>แอปซ้ำ แพลตฟอร์มกระจาย ทำให้ลงมือยาก</span><span class="fx">ต่อ: dependency map และลดแอป</span></div>
+        <div class="bk"><span class="n">ขาดจุดที่ 5</span><b>ลงมือไม่เกิดผล</b><span>target architecture ไม่กลายเป็นตัวเลข</span><span class="fx">ต่อ: baseline ที่การเงินอนุมัติ</span></div>
+        <span class="sp"></span>
+      </div>
+      <div class="own"><b>ใต้ทั้งเส้น: ไม่มีเจ้าของร่วม</b><span>ธุรกิจ การเงิน และเทคโนโลยีต่างคนต่างรับผิดชอบช่วงของตัวเอง</span><span class="fx">ต่อ: RACI ที่ระบุเจ้าของผลลัพธ์ และ steering committee ระดับ CxO</span></div>
+      <p class="foot">6 จุดขาดมาจากโพสต์ต้นฉบับ ส่วนตำแหน่งของแต่ละจุดบนสายโซ่เป็นการตีความของเรา</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>use case 6 เรื่องในภาพ: ลงทุนเท่าไร ได้อะไร</h2>
+    <div class="uc">
+      <div class="ur h"><span>Use case</span><span>เงินลงทุน (ภาพสมมติ)</span><span>ผลที่ระบุ</span></div>
+      <div class="ur"><span>Data &amp; AI enablement</span><span class="bar"><i style="width:100%"></i><em>$15M</em></span><span class="sv">รายได้ +5–10%</span></div>
+      <div class="ur"><span>Application rationalization</span><span class="bar"><i style="width:66.7%"></i><em>$10M</em></span><span class="sv">ประหยัด $12–18M</span></div>
+      <div class="ur"><span>Cloud optimization</span><span class="bar"><i style="width:53.3%"></i><em>$8M</em></span><span class="sv">ประหยัด $8–14M</span></div>
+      <div class="ur"><span>Process reengineering</span><span class="bar"><i style="width:53.3%"></i><em>$8M</em></span><span class="sv">ประหยัด $6–12M</span></div>
+      <div class="ur"><span>Integration modernization</span><span class="bar"><i style="width:46.7%"></i><em>$7M</em></span><span class="sv">เร็วขึ้น 40–60%</span></div>
+      <div class="ur"><span>Security &amp; compliance</span><span class="bar"><i style="width:33.3%"></i><em>$5M</em></span><span class="sv">compliance ≥ 95%</span></div>
+      <div class="ur tot"><span>รวม</span><span>$53M</span><span class="sv">ประหยัดที่ระบุ $26–44M</span></div>
+    </div>
+    <p class="src">เงินประหยัดที่ระบุไว้รวมกันได้ $26–44M ยังไม่ถึงเป้าลดงบ IT 20–30% ($60–90M) ที่ภาพอ้าง ตัวเลขทั้งหมดเป็นสถานการณ์สมมติ</p>
+  </section>
+
+  <section>
+    <h2>ARB ต้องเร็ว และตัดสินด้วยเกณฑ์</h2>
+    <div class="crit">
+      <div><b>Value</b><span>ช่วย OKR ข้อไหน</span></div>
+      <div><b>Cost</b><span>TCO 3–5 ปี</span></div>
+      <div><b>Risk</b><span>ความเสี่ยงที่เพิ่มหรือลด</span></div>
+      <div><b>Speed</b><span>ใช้เวลาออกสู่ตลาดเท่าไร</span></div>
+      <div><b>Compliance</b><span>ข้อกำหนดที่เกี่ยวข้อง</span></div>
+    </div>
+    <div class="lanes">
+      <div class="lane fast"><b>ช่องเร็ว · ตอบภายใน 5 วัน (ตัวอย่าง)</b><span>โครงการที่ใช้ pattern มาตรฐานและไม่เพิ่มระบบใหม่</span></div>
+      <div class="lane"><b>ช่องเต็ม</b><span>ระบบใหม่ ข้อยกเว้นจากมาตรฐาน หรืองบเกินเพดาน</span></div>
+    </div>
+    <p class="src">เกณฑ์ 5 ข้อมาจากภาพ (architecture decision framework) ส่วนการแบ่งสองช่องเป็นข้อเสนอของเรา เพื่อแก้ปัญหาอนุมัติช้า</p>
+  </section>
+
+  <section>
+    <h2>Architecture intelligence ตอบคำถามอะไร</h2>
+    <ul class="ai">
+      <li><b>Portfolio insights</b><span>เรามีแอปอะไร ซ้ำกันกี่ตัว ใครเป็นเจ้าของ</span></li>
+      <li><b>Dependency &amp; impact</b><span>ถ้าปิดระบบนี้ จะกระทบ interface และกระบวนการไหน</span></li>
+      <li><b>Scenario analysis</b><span>ทางเลือก A หรือ B ต่างกันอย่างไรในเรื่องต้นทุนและเวลา</span></li>
+      <li><b>Cost &amp; value analytics</b><span>ต้นทุนต่อปีของแต่ละ capability เทียบกับมูลค่าที่ได้</span></li>
+      <li><b>Investment prioritization</b><span>เงินก้อนถัดไปควรลงที่ไหนก่อน</span></li>
+    </ul>
+    <p class="src">ทั้งหมดต้องมีข้อมูลจริงอยู่เบื้องหลัง ได้แก่ repository, CMDB และต้นทุนแบบ TBM ภาพไม่ได้บอกว่างานส่วนนี้ใช้ต้นทุนเท่าไร</p>
+  </section>
+
+  <section>
+    <h2>ตัวเลขในภาพ ตรงกันไหม</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>ในภาพ</th><th>คำนวณใหม่</th><th>ผล</th></tr></thead>
+      <tbody>
+        <tr><td>งบ IT $300M = 7.9% ของรายได้ $3.8B</td><td>300 ÷ 3,800 = 7.9%</td><td><span class="v ok">ตรง</span></td></tr>
+        <tr><td>งบ IT $300M → $210–240M = ลด 20–30%</td><td>ตรงทั้งสองปลาย</td><td><span class="v ok">ตรง</span></td></tr>
+        <tr><td>แอป 1,240 → 620–870 = ลด 30–50%</td><td>870 = ลด 29.8%</td><td><span class="v ok">ตรง</span></td></tr>
+        <tr><td>Time-to-market 12 → 6–8 สัปดาห์ = เร็วขึ้น 40–60%</td><td>= 33–50% · อีกส่วนของภาพเขียน ≤ 6 สัปดาห์</td><td><span class="v no">ไม่ตรง</span></td></tr>
+        <tr><td>ผลรวม use case เทียบกับเป้าลดงบ</td><td>$26–44M เทียบ $60–90M</td><td><span class="v no">ไม่ถึง</span></td></tr>
+        <tr><td>ผลกระทบ "typical" เช่น ต้นทุนสูงขึ้น 10–20%</td><td>ภาพไม่อ้างแหล่งที่มา</td><td><span class="v no">ไม่มีแหล่ง</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้</h2>
+    <p class="first">หยิบ architecture decision 5 เรื่องล่าสุดมาไล่ดูว่าขาดจุดไหน: ผูกกับ OKR ไหม · มี TCO หรือ ROI ไหม · อนุมัติใช้เวลากี่วัน · ใครเป็นเจ้าของผล · วัดผลได้หรือยัง จุดที่ขาดบ่อยที่สุดคือจุดที่ควรเริ่มแก้</p>
+  </section>
+
+  <section class="close">
+    <p class="q">EA ของคุณมีอิทธิพลต่อการจัดสรรงบ หรือยังผลิตแค่เอกสารสถาปัตยกรรมอยู่</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: infographic "Why Enterprise Architecture Fails to Influence Business Decisions" และโพสต์ LinkedIn (ผู้เขียนไม่ระบุ ตัวเลขเป็นสถานการณ์สมมติตาม disclaimer) · TBM Council (TBM Taxonomy 4.1) · โน้ต 2026-11-23-why-ea-fails-to-influence-decisions</p>
+  </section>
+</main>
+
+</body>
+</html>

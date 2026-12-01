@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ข้อมูลนี้มาจากไหน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature is a reverse trace — one AI answer is followed back to the exact prompt version, RAG index version, source documents and their provenance labels, ending in a targeted recall; then the three concepts, the six-stage controls, the evidence an auditor asks for, and the checked framework mapping */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --ok:#3d6b55; --ok-soft:#e3eee8; --hold:#9a6a12; --hold-soft:#f6ecd6; --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --hold:#d9aa55; --hold-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --hold:#d9aa55; --hold-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; }
+
+.owl { width:22px; height:22px; flex:none; }
+
+/* reverse trace */
+.tr { min-width:880px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; align-items:stretch; }
+.tr .n { position:relative; padding:12px 14px 14px; border-top:3px solid var(--ink); background:var(--paper); border-right:1px solid var(--rule); display:grid; gap:6px; align-content:start; min-width:0; }
+.tr .n:last-child { border-right:0; }
+.tr .n .k { font-size:11.5px; color:var(--muted); letter-spacing:.06em; font-weight:600; }
+.tr .n b { font-size:15.5px; }
+.tr .n .lab { font-family:"Google Sans",ui-monospace,monospace; font-size:12.5px; background:var(--b-soft); border-radius:6px; padding:6px 8px; line-height:1.5; }
+.tr .n.start { border-top-color:var(--a); background:var(--a-soft); }
+.tr .n.bad { border-top-color:var(--alert); }
+.tr .n.bad .lab.x { background:var(--alert-soft); color:var(--alert); }
+.tr .n .ar { position:absolute; left:-12px; top:12px; width:22px; height:22px; border-radius:50%; background:var(--paper); border:1px solid var(--rule); display:grid; place-items:center; font-family:"Material Symbols Rounded"; font-size:16px; color:var(--muted); }
+.recall { margin-top:10px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:start; background:var(--ink); color:var(--paper); border-radius:14px; padding:16px 18px; }
+.recall .ms { color:var(--paper); font-size:30px; }
+.recall b { font-size:18px; display:block; margin-bottom:4px; }
+
+/* three concepts */
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); }
+.three .t { padding:14px; border-right:1px solid var(--rule); display:grid; gap:6px; align-content:start; }
+.three .t:last-child { border-right:0; }
+.three .t .ms { color:var(--a); font-size:26px; }
+.three b { font-size:17px; }
+.three .q { color:var(--a); font-weight:600; font-size:14px; }
+.three small { color:var(--muted); font-size:13px; }
+
+/* stages */
+.st { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+.st .s { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:10px; display:grid; gap:6px; align-content:start; font-size:13px; min-width:0; }
+.st .s .n { font-size:12px; font-weight:600; color:var(--a); }
+.st .s b { font-size:14.5px; }
+.st .s.new { border:2px solid var(--a); }
+.st .s .ev { font-size:12px; color:var(--muted); border-top:1px dashed var(--rule); padding-top:6px; }
+
+/* framework */
+.fm { display:grid; gap:0; }
+.fm .r { display:grid; grid-template-columns:140px minmax(0,1fr) minmax(0,1.2fr); gap:14px; padding:10px 0; border-bottom:1px solid var(--rule); }
+.fm .r:last-child { border-bottom:0; }
+.fm .nm { font-weight:600; }
+.fm .ck { font-size:13.5px; color:var(--muted); }
+.fm .ck.ok::before { content:"✓ "; color:var(--ok); font-weight:700; }
+.fm .ck.wn::before { content:"⚠ "; color:var(--hold); font-weight:700; }
+
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+
+@media (max-width:900px) { .st { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:760px) {
+  .three { grid-template-columns:1fr; }
+  .three .t { border-right:0; border-bottom:1px solid var(--rule); }
+  .fm .r { grid-template-columns:1fr; gap:4px; }
+  .recall { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">AI Governance in Practice · Series 28</p>
+    <h1>คำตอบของ AI ต้องย้อนกลับไปถึงเอกสารต้นทางได้</h1>
+    <p class="lead">AI ที่ผ่านการทดสอบและไม่เคยมีเหตุ ก็ยังตอบไม่ได้ว่าพฤติกรรมมาจากข้อมูลไหน ถ้าไม่ได้ติดตามว่าข้อมูลมาจากไหน ผ่านการแปลงอะไร และถูกแก้โดยไม่มีใครรู้หรือเปล่า</p>
+  </section>
+
+  <section>
+    <h2>ย้อนรอยคำตอบหนึ่งคำตอบ</h2>
+    <p class="sub">เครือโรงพยาบาลไทยซื้อคลินิกเฉพาะทาง แล้วนำประวัติการรักษาเข้าคลังความรู้ของผู้ช่วย AI แพทย์ ผู้ตรวจถามว่าคำตอบเมื่อวานมาจากไหน <span class="tag">ตัวอย่างสมมติ</span></p>
+    <div class="panel scroll">
+      <div class="tr" role="list" aria-label="ย้อนรอยจากคำตอบของ AI กลับไปถึงเอกสารต้นทาง พบเอกสารที่ไม่มีความยินยอม">
+        <div class="n start" role="listitem"><span class="k">1 · คำตอบ</span><b>AI แนะนำแนวการรักษา</b><span class="lab">answer_id 8812<br>12 พ.ย. 2026 14:05</span><span class="cap">จาก log การใช้งาน</span></div>
+        <div class="n" role="listitem"><span class="ar" aria-hidden="true">arrow_back</span><span class="k">2 · ระบบตอนนั้น</span><b>prompt + model ที่ใช้</b><span class="lab">prompt v14<br>model ตรึง version</span><span class="cap">จาก version log</span></div>
+        <div class="n" role="listitem"><span class="ar" aria-hidden="true">arrow_back</span><span class="k">3 · RAG index</span><b>index ฉบับไหน</b><span class="lab">index 2026-11-03<br>re-index หลังรวมกิจการ</span><span class="cap">จาก index version log</span></div>
+        <div class="n bad" role="listitem"><span class="ar" aria-hidden="true">arrow_back</span><span class="k">4 · เอกสารที่ถูกดึง</span><b>3 เอกสาร</b><span class="lab">2 ฉบับ: รพ.หลัก</span><span class="lab x">1 ฉบับ: คลินิก X ก่อนรวม · ไม่พบบันทึกความยินยอม</span><span class="cap">จาก retrieval log</span></div>
+        <div class="n bad" role="listitem"><span class="ar" aria-hidden="true">arrow_back</span><span class="k">5 · ป้าย provenance</span><b>มาจากไหน ใครเป็นเจ้าของ</b><span class="lab">source: คลินิก X<br>owner: DPO เครือ<br>batch: import-0921</span><span class="cap">จากทะเบียนแหล่ง RAG</span></div>
+      </div>
+    </div>
+    <div class="recall"><span class="ms" aria-hidden="true">undo</span><div><b>ถอดเฉพาะ batch import-0921 ออกจาก index</b>เหมือนเรียกคืนผักเฉพาะล็อตที่มีปัญหา ไม่ต้องทิ้งคลังความรู้ทั้งหมด และตอบผู้ตรวจได้ว่าคำตอบไหนได้รับผลกระทบ ทำได้เพราะมีป้ายและ version ตั้งแต่ต้นทาง</div></div>
+  </section>
+
+  <section>
+    <h2>สามคำ สามคำถาม</h2>
+    <div class="three">
+      <div class="t"><span class="ms" aria-hidden="true">route</span><b>Lineage</b><span class="q">ข้อมูลไหลและถูกแปลงอย่างไร</span><small>แผนที่จากต้นทางถึงคำตอบ</small></div>
+      <div class="t"><span class="ms" aria-hidden="true">badge</span><b>Provenance</b><span class="q">มาจากไหน ใครเป็นเจ้าของ ผ่านอะไรมา</span><small>สูติบัตรของข้อมูล</small></div>
+      <div class="t"><span class="ms" aria-hidden="true">verified_user</span><b>Integrity</b><span class="q">ถ้าถูกแก้ ตรวจเจอไหม</span><small>ซองที่มีตราประทับ เปิดแล้วเห็นรอย</small></div>
+    </div>
+    <p class="cap">Data trust คือผลรวมของทั้งสามข้อ บวกกับคุณภาพและความเหมาะกับวัตถุประสงค์</p>
+  </section>
+
+  <section>
+    <h2>คุมข้อมูลตลอด 6 ช่วง</h2>
+    <p class="sub">กรอบแดงคือช่วงที่ยุค GenAI เพิ่มเข้ามา ต้องคุม version ของ index และ prompt ด้วย ไม่ใช่แค่ dataset · แถวล่างของแต่ละกล่องคือหลักฐานที่ช่วงนั้นต้องทิ้งไว้</p>
+    <div class="st">
+      <div class="s"><span class="n">1</span><b>ต้นทางและรับเข้า</b>แหล่งที่อนุมัติ license ความยินยอม<span class="ev">ทะเบียนแหล่ง · ผลตรวจกฎหมาย</span></div>
+      <div class="s"><span class="n">2</span><b>เตรียมและติดป้าย</b>กฎคุณภาพ ตรวจ bias การแปลงที่ตามรอยได้<span class="ev">ผลตรวจคุณภาพและ bias</span></div>
+      <div class="s"><span class="n">3</span><b>ฝึกและ fine-tune</b>version ของ dataset ติดตามการทดลอง<span class="ev">ค่าตั้งการฝึก · dataset version</span></div>
+      <div class="s new"><span class="n">4</span><b>Retrieval / RAG</b>แหล่งความรู้ที่ควบคุม ติดตามการเปลี่ยน สิทธิ์<span class="ev">ทะเบียนแหล่ง RAG · index version log</span></div>
+      <div class="s new"><span class="n">5</span><b>ผลลัพธ์และการใช้งาน</b>ตามรอยคำตอบ ความปลอดภัยของเนื้อหา<span class="ev">log การเข้าถึง (ใคร อะไร เมื่อไร)</span></div>
+      <div class="s"><span class="n">6</span><b>เก็บรักษาและทำลาย</b>ระยะเวลาเก็บ ลบตามกฎ<span class="ev">บันทึกการเก็บและทำลาย</span></div>
+    </div>
+    <p class="cap">ทุกครั้งที่เปลี่ยนแหล่งข้อมูล pipeline หรือ index ต้องประเมินผลกระทบปลายน้ำ การ re-index ควรผ่าน change control เหมือนการปล่อยโค้ด <span class="tag">ความเห็น</span></p>
+  </section>
+
+  <section>
+    <h2>framework mapping ในภาพ ตรวจแล้ว</h2>
+    <div class="panel">
+      <div class="fm">
+        <div class="r"><span class="nm">EU AI Act</span><span>มาตรา 10, 12</span><span class="ck ok">10 การกำกับข้อมูลฝึก ตรวจสอบ ทดสอบ · 12 บันทึก log อัตโนมัติตลอดอายุ (ระบบ high-risk)</span></div>
+        <div class="r"><span class="nm">NIST AI RMF</span><span>Map, Measure, Manage</span><span class="ck ok">เป็นฟังก์ชันของ AI RMF 1.0</span></div>
+        <div class="r"><span class="nm">ISO/IEC 42001</span><span>ข้อ 8.4, 8.5</span><span class="ck wn">สารบัญที่พบมีถึง 8.4 (ประเมินผลกระทบ) ไม่พบ 8.5 · control เรื่องข้อมูลอยู่ Annex A.7</span></div>
+        <div class="r"><span class="nm">ISO/IEC 27001</span><span>A.8, A.9</span><span class="ck wn">ฉบับ 2022 มี A.5–A.8 · A.9 เป็นเลขของฉบับ 2013 ภาพผสมสองฉบับ</span></div>
+        <div class="r"><span class="nm">COBIT 2019</span><span>APO14, BAI06</span><span class="ck wn">Managed Data และ Managed IT Changes ตามความรู้เดิม ยังไม่ได้ตรวจแหล่ง</span></div>
+      </div>
+    </div>
+    <p class="cap">ภาพยกตัวอย่าง GDPR และ DPDP (อินเดีย) สำหรับองค์กรไทยต้องดู PDPA ซึ่งนับข้อมูลสุขภาพเป็นข้อมูลอ่อนไหว</p>
+  </section>
+
+  <section>
+    <div class="form">
+      <h3><span class="ms" aria-hidden="true">assignment</span>เริ่มจาก AI ที่ใช้ RAG หนึ่งตัว</h3>
+      <div class="fields">
+        <div class="fd"><span>ทะเบียนแหล่ง</span>เอกสารชุดไหน เจ้าของ วันอัปเดต สิทธิ์เข้าถึง</div>
+        <div class="fd"><span>version</span>เก็บ index ทุกฉบับ ไม่ทับฉบับเก่า</div>
+        <div class="fd"><span>log</span>บันทึกว่าแต่ละคำตอบดึงเอกสารไหน</div>
+        <div class="fd"><span>ทดสอบ</span>ลองย้อนรอยคำตอบเมื่อวานหนึ่งคำตอบ จับเวลา</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">AI ขององค์กรคุณตอบเมื่อวาน คุณบอกได้ไหมว่าคำตอบนั้นมาจากเอกสารฉบับไหน?</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: "AI Data Lineage, Provenance &amp; Trust Controls" ซีรีส์ AI Governance in Practice ตอนที่ 28 และโพสต์ LinkedIn (ผู้เขียนไม่ระบุ) · EU AI Act มาตรา 10, 12 · สารบัญ ISO/IEC 42001 (IEC preview) · ANSI (ISO/IEC 27001 2013 vs 2022) · ตัวอย่างโรงพยาบาลเป็นกรณีสมมติ · โน้ต 2026-11-23-ai-data-lineage-provenance-trust</p>
+  </section>
+</main>
+
+</body>
+</html>

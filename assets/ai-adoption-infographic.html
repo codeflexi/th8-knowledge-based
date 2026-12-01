@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ใช้ AI แล้ว ทำไมยังไม่ได้เงิน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: a narrowing funnel from "use" (slate blue) to "value" (green); causes in rust, fixes in four levers (redesign, measure, foundation, owner), agent-era guard rails in amber */
+:root {
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #151b24;
+  --muted: #586271;
+  --line: #d7dde5;
+  --use: #3d5f8f;          /* ใช้ AI */
+  --use-tint: #e4ebf4;
+  --value: #24834d;        /* ได้เงินจริง */
+  --value-tint: #e2f2e8;
+  --gap: #b4472b;          /* สาเหตุ */
+  --gap-tint: #f9e9e3;
+  --guard: #a86c0f;        /* รั้ว / เจ้าของ */
+  --guard-tint: #f8eddb;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1318; --surface: #171d25; --ink: #e6ebf2; --muted: #9ca6b4; --line: #29313c;
+    --use: #8eaedb; --use-tint: #1b2638; --value: #61c58b; --value-tint: #15301f;
+    --gap: #ef8c70; --gap-tint: #3a1f17; --guard: #e5b25c; --guard-tint: #352710;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1318; --surface: #171d25; --ink: #e6ebf2; --muted: #9ca6b4; --line: #29313c;
+  --use: #8eaedb; --use-tint: #1b2638; --value: #61c58b; --value-tint: #15301f;
+  --gap: #ef8c70; --gap-tint: #3a1f17; --guard: #e5b25c; --guard-tint: #352710;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.num { font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.card p { font-size: 14px; color: var(--muted); }
+.src-line { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.key { display: inline-flex; gap: 6px; align-items: center; border-radius: 999px; padding: 4px 12px 4px 8px; font-size: 14px; font-weight: 500; }
+.key .ms { font-size: 18px; }
+.k1 { background: var(--gap-tint); color: var(--gap); }
+.k2 { background: var(--value-tint); color: var(--value); }
+.k3 { background: var(--use-tint); color: var(--use); }
+.k4 { background: var(--guard-tint); color: var(--guard); }
+
+/* funnel */
+.funnel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.frow { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 14px; align-items: center; }
+.frow .lbl { font-size: 15px; font-weight: 500; }
+.frow .lbl span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.track { position: relative; height: 34px; background: var(--bg); border-radius: 8px; }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: var(--use); display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #fff; font-weight: 700; font-size: 15px; }
+.fill.v { background: var(--value); }
+.fill.small { justify-content: flex-start; padding: 0; }
+.fill.small span { position: absolute; left: calc(100% + 8px); color: var(--value); }
+
+/* thai */
+.thai { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.stat .big { font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--use); }
+.stat.hot .big { color: var(--gap); }
+.stat p { font-size: 14px; color: var(--muted); }
+.stat .who { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.caveat { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
+.caveat span { display: inline-flex; gap: 6px; align-items: center; }
+.caveat .ms { font-size: 18px; color: var(--gap); }
+
+/* analogy */
+.analogy { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 18px; align-items: center; }
+.factories { display: flex; gap: 8px; align-items: center; }
+.fac { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; }
+.fac .ms { font-size: 30px; }
+.fac.old { background: var(--bg); } .fac.old .ms { color: var(--muted); }
+.fac.mid { background: var(--use-tint); } .fac.mid .ms { color: var(--use); }
+.fac.new { background: var(--value-tint); } .fac.new .ms { color: var(--value); }
+.factories .ms.arrow { color: var(--muted); font-size: 20px; }
+.analogy p { font-size: 15px; }
+.analogy .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+/* causes */
+.causes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.causes .card .ms { color: var(--gap); font-size: 28px; }
+
+/* levers */
+.levers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.lever { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 14px; align-items: start; }
+.lever .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.l1 .ic { background: var(--value); } .l2 .ic { background: var(--use); } .l3 .ic { background: var(--use); } .l4 .ic { background: var(--guard); }
+.lever p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.lever .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lever .tags span { background: var(--bg); border-radius: 6px; padding: 2px 8px; font-size: 12.5px; }
+
+/* agents */
+.agents { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.agents .card .ms { color: var(--guard); font-size: 28px; }
+
+/* do */
+.do { background: var(--value-tint); border-radius: 16px; padding: 20px; display: grid; gap: 14px; }
+.do h2 { display: flex; gap: 10px; align-items: center; }
+.do h2 .ms { color: var(--value); font-size: 30px; }
+.do ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; counter-reset: s; }
+.do li { background: var(--surface); border-radius: 12px; padding: 14px; font-size: 14px; display: grid; gap: 6px; align-content: start; }
+.do li::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%; background: var(--value); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.do li b { font-size: 15px; }
+.do li span { color: var(--muted); }
+
+.close { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 10px; }
+.close blockquote { margin: 0; font-size: clamp(19px, 2.6vw, 24px); font-weight: 500; line-height: 1.45; max-width: 46ch; }
+.close .src { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .thai, .causes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .levers { grid-template-columns: minmax(0,1fr); }
+  .do ol { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .frow { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .analogy { grid-template-columns: minmax(0,1fr); }
+  .agents { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 440px) {
+  .thai, .causes, .do ol { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">Hub — AI ในองค์กร</span>
+    <h1>ใช้ AI แล้ว ทำไมยังไม่ได้เงิน</h1>
+    <p class="lead">ปัญหาตอนนี้ไม่ใช่เอา AI ขึ้นใช้งานไม่ได้ แต่คือใช้แล้วยังไม่กลายเป็นกำไร เพราะองค์กรไม่ได้เปลี่ยนวิธีทำงาน ไม่ได้วัดผล และไม่มีเจ้าของผลลัพธ์</p>
+    <div class="keys">
+      <span class="key k1"><span class="ms" aria-hidden="true">money_off</span>ใช้แล้ว ≠ ได้เงิน</span>
+      <span class="key k2"><span class="ms" aria-hidden="true">straighten</span>วัดก่อนเริ่ม</span>
+      <span class="key k3"><span class="ms" aria-hidden="true">foundation</span>ฐานเดียว</span>
+      <span class="key k4"><span class="ms" aria-hidden="true">badge</span>มีเจ้าของ</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-funnel">
+    <div class="section-head"><span class="eyebrow">ภาพรวมโลก</span><h2 id="h-funnel">จากใช้ AI ถึงได้ผลจริงจัง ทางแคบลงทุกขั้น</h2></div>
+    <div class="funnel" role="img" aria-label="ใช้ AI 88% scale 44% เห็นผลต่อ EBIT 37% ได้ผลจริงจังประมาณ 6%">
+      <div class="frow"><span class="lbl">ใช้ AI<span>อย่างน้อยหนึ่งงาน</span></span><div class="track"><div class="fill num" style="width:88%">88%</div></div></div>
+      <div class="frow"><span class="lbl">Scale ได้<span>ขยายเกิน pilot</span></span><div class="track"><div class="fill num" style="width:44%">44%</div></div></div>
+      <div class="frow"><span class="lbl">เห็นผลต่อ EBIT<span>มีผลต่อกำไรบ้าง</span></span><div class="track"><div class="fill v num" style="width:37%">37%</div></div></div>
+      <div class="frow"><span class="lbl">ได้ผลจริงจัง<span>high performer</span></span><div class="track"><div class="fill v small num" style="width:6%"><span>~6%</span></div></div></div>
+    </div>
+    <p class="src-line">ที่มา: McKinsey 2026 (ตามโน้ตในคลัง) · ตัวเลขเป็นการตอบแบบสำรวจของผู้บริหาร ไม่ใช่ ROI ที่ตรวจทางการเงินแล้ว</p>
+  </section>
+
+  <section aria-labelledby="h-thai">
+    <div class="section-head"><span class="eyebrow">ประเทศไทย</span><h2 id="h-thai">ใช้กว้าง แต่วัดผลไม่ได้</h2></div>
+    <div class="thai">
+      <div class="stat hot"><span class="big num">86.4%</span><p>ของผู้ใช้ AI บอกผลลัพธ์ไม่ได้</p><span class="who">NECTEC 2026</span></div>
+      <div class="stat"><span class="big num">81%</span><p>ยังอยู่ขั้นทดลอง มีเพียง 19% ที่ scale ได้</p><span class="who">Deloitte Thailand 2026</span></div>
+      <div class="stat"><span class="big num">~70%</span><p>มองว่า AI เป็นเรื่องของฝ่าย IT</p><span class="who">Deloitte Thailand 2026</span></div>
+      <div class="stat hot"><span class="big num">57%</span><p>ของพนักงานปิดบังการใช้ AI ในงาน</p><span class="who">KPMG / Melbourne 2025</span></div>
+    </div>
+    <div class="caveat"><span><span class="ms" aria-hidden="true">block</span>อย่าอ้าง MIT "95% ล้มเหลว" เพราะตรวจสอบย้อนกลับไม่ได้</span><span><span class="ms" aria-hidden="true">info</span>ตัวเลขเป็นความเห็นของผู้ตอบแบบสำรวจ ไม่ใช่ภาพแทนทุกบริษัท</span></div>
+  </section>
+
+  <section aria-labelledby="h-analogy">
+    <div class="analogy">
+      <div class="factories" aria-hidden="true">
+        <span class="fac old"><span class="ms">factory</span></span>
+        <span class="ms arrow">arrow_forward</span>
+        <span class="fac mid"><span class="ms">bolt</span></span>
+        <span class="ms arrow">arrow_forward</span>
+        <span class="fac new"><span class="ms">conversion_path</span></span>
+      </div>
+      <div>
+        <h2 id="h-analogy">เปลี่ยนเครื่องยนต์แล้ว แต่ยังไม่เปลี่ยนผังโรงงาน</h2>
+        <p>โรงงานเปลี่ยนจากไอน้ำมาใช้ไฟฟ้า แต่ยังวางเครื่องจักรผังเดิม ผลผลิตแทบไม่ขยับอยู่หลายสิบปี จนออกแบบโรงงานใหม่ทั้งหมด ผลผลิตถึงพุ่ง</p>
+        <p class="sub">AI ตอนนี้ก็เหมือนกัน เอาไปเสียบกับงานแบบเดิม เวลาที่ประหยัดได้จึงหายไปเป็นเวลาว่าง</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-causes">
+    <div class="section-head"><span class="eyebrow">สาเหตุ</span><h2 id="h-causes">AI ไม่ได้ไม่เก่ง องค์กรต่างหากที่ยังไม่เปลี่ยน</h2></div>
+    <div class="causes">
+      <div class="card"><span class="ms" aria-hidden="true">repeat</span><h3>ไม่เปลี่ยนงาน</h3><p>เสียบ AI เข้ากับขั้นตอนเดิม ไม่ได้ออกแบบ workflow ใหม่</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">help</span><h3>ไม่วัดผล</h3><p>ไม่มี baseline ก่อนเริ่ม จึงบอกไม่ได้ว่าดีขึ้นเท่าไร</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">person_off</span><h3>ไม่มีเจ้าของ</h3><p>ยกให้ IT ทั้งที่ผลลัพธ์อยู่ในงานของฝ่ายธุรกิจ</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">visibility_off</span><h3>ต่างคนต่างทำ</h3><p>ห้ามหรืออนุมัติช้า คนจึงใช้ shadow AI ที่องค์กรมองไม่เห็นและขยายผลไม่ได้</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-levers">
+    <div class="section-head"><span class="eyebrow">ทางแก้</span><h2 id="h-levers">สี่คันโยกที่โน้ตในหัวข้อนี้ชี้ตรงกัน</h2></div>
+    <div class="levers">
+      <div class="lever l1"><span class="ic"><span class="ms" aria-hidden="true">schema</span></span><div><h3>ออกแบบงานใหม่</h3><p>ปัจจัยที่แยกผู้ชนะชัดที่สุด เลือกงานที่ขอบเขตชัด ทำซ้ำปริมาณมาก และวัดผลได้</p><div class="tags"><span>Workflow redesign</span><span>10-20-70</span></div></div></div>
+      <div class="lever l2"><span class="ic"><span class="ms" aria-hidden="true">straighten</span></span><div><h3>วัดก่อนเริ่ม และมีเกณฑ์หยุด</h3><p>จด baseline ก่อน ตั้ง stage-gate ว่าเมื่อไรขยาย เมื่อไรหยุด ยอมรับว่าผลอาจตกก่อนขึ้น (J-curve)</p><div class="tags"><span>Baseline</span><span>Stage-gate</span><span>Productivity J-curve</span></div></div></div>
+      <div class="lever l3"><span class="ic"><span class="ms" aria-hidden="true">foundation</span></span><div><h3>ฐานกลางเดียว</h3><p>AI เป็นขั้นบนสุดของบันได ต้องมีข้อมูลที่ certified สูตรตัวเลขที่เดียว และความหมายที่ AI อ่านได้</p><div class="tags"><span>Semantic layer</span><span>Context + ontology</span><span>Data platform ห้าชั้น</span></div></div></div>
+      <div class="lever l4"><span class="ic"><span class="ms" aria-hidden="true">badge</span></span><div><h3>มีเจ้าของ และ governance เป็นบริการ</h3><p>ทุกระบบ AI มี model owner ฝั่งธุรกิจ หนึ่ง A ต่อกิจกรรม อนุมัติตามระดับความเสี่ยงแทนการห้ามเหมารวม</p><div class="tags"><span>RACI</span><span>DRI</span><span>Governance as a Service</span></div></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-agents">
+    <div class="section-head"><span class="eyebrow">ยุค AI agent</span><h2 id="h-agents">อิสระได้ แต่ต้องอยู่ในรั้ว</h2></div>
+    <div class="agents">
+      <div class="card"><span class="ms" aria-hidden="true">account_tree</span><h3>หลาย agent</h3><p>งานมีกฎและต้อง audit ใช้หัวหน้า (orchestrator) งานสำรวจให้อิสระในรั้ว security และการอนุมัติ</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">fence</span><h3>Context: รู้ · ทำ · รั้ว</h3><p>ถามก่อนว่าอะไรต้องจำกัด ให้สิทธิ์เท่าที่งานใช้ และความจำมีอายุ</p></div>
+      <div class="card"><span class="ms" aria-hidden="true">verified</span><h3>ใช้เฉพาะของที่รับรอง</h3><p>agent เรียก metric จาก semantic layer ไม่คำนวณเองจากตารางดิบ คำตอบจึงตรงกับ dashboard</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-do">
+    <div class="do">
+      <h2 id="h-do"><span class="ms" aria-hidden="true">checklist</span>ทำพรุ่งนี้ได้เลย กับ pilot หนึ่งตัว</h2>
+      <ol>
+        <li><b>เลือก pilot</b><span>ตัวที่ทุกคนบอกว่าดี แต่ไม่มีใครรู้ว่าดีขึ้นเท่าไร</span></li>
+        <li><b>จด baseline</b><span>เวลา ต้นทุน หรือความผิดพลาดของงานนั้นตอนนี้</span></li>
+        <li><b>ตั้งเจ้าของ</b><span>หนึ่งคนจากฝ่ายธุรกิจ ไม่ใช่ IT</span></li>
+        <li><b>กำหนดเกณฑ์</b><span>ตัวเลขแค่ไหนจึงขยาย แค่ไหนจึงหยุด</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="close">
+    <blockquote>ที่บริษัทคุณ มี AI ตัวไหนที่ทุกคนบอกว่าดี แต่ไม่มีใครรู้ว่าดีขึ้นเท่าไร</blockquote>
+    <p class="src">ที่มา: Hub — AI ในองค์กร ในคลังความรู้ (AI ติด pilot, EEA Part 20, multi-agent, AI governance RACI, context ของ agent, semantic layer) · ตัวเลข: McKinsey 2026, Deloitte Thailand 2026, NECTEC 2026, KPMG/University of Melbourne 2025 ตามที่ตรวจไว้ในโน้ต</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

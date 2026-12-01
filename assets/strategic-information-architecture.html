@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strategic information architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: a funnel — five noisy sources on top narrow through curation into one decision and value; then curation's six qualities, the eight domains, symptoms → remedy, a boardroom example */
+:root { --bg:#f4f5f1; --paper:#ffffff; --ink:#1a2330; --muted:#5a6470; --rule:#d9ddd4;
+  --a:#1f5a96; --a-soft:#e1ebf6; --b:#2d8a5d; --b-soft:#e0f1e7; --c:#c98a12; --c-soft:#fbefd3; --alert:#bf3a2e; --alert-soft:#f9e2de; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11151a; --paper:#192028; --ink:#e5e9ee; --muted:#9ca6b1; --rule:#2c343d;
+  --a:#82aee6; --a-soft:#1b2a3e; --b:#6cc69a; --b-soft:#163126; --c:#ebb954; --c-soft:#372a10; --alert:#ee8176; --alert-soft:#3b1d1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#11151a; --paper:#192028; --ink:#e5e9ee; --muted:#9ca6b1; --rule:#2c343d;
+  --a:#82aee6; --a-soft:#1b2a3e; --b:#6cc69a; --b-soft:#163126; --c:#ebb954; --c-soft:#372a10; --alert:#ee8176; --alert-soft:#3b1d1a; color-scheme: dark; }
+.srcs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.srcs div { border: 1px dashed var(--rule); border-radius: 6px; padding: 8px; font-size: 13px; text-align: center; background: var(--paper); }
+.srcs .ms { display: block; color: var(--muted); font-size: 22px; margin-bottom: 2px; }
+.funnel { display: grid; gap: 4px; justify-items: center; margin-top: 8px; }
+.fl { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; border-radius: 4px; padding: 7px 12px; color: #fff; font-size: 14px; max-width: 100%; }
+.fl b { font-weight: 600; }
+.fl span.n { font-variant-numeric: tabular-nums; opacity: .85; }
+.fl span.d { font-size: 12.5px; opacity: .92; }
+.fl.cur { outline: 3px solid var(--c); outline-offset: 2px; }
+.fun-cap { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--b); }
+.six div { padding: 10px 10px 10px 0; font-size: 14px; }
+.six b { display: block; font-size: 16px; color: var(--b); font-weight: 600; }
+.doms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 18px; }
+.doms div { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.doms b { display: block; font-weight: 600; font-size: 15px; }
+.doms span { font-size: 13px; color: var(--muted); }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; }
+.board div { border-top: 3px solid var(--alert); padding-top: 8px; }
+.board .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--alert); }
+.board span { font-size: 13px; color: var(--muted); display: block; }
+.board-fix { margin-top: 12px; border-left: 3px solid var(--b); padding: 6px 12px; background: var(--b-soft); font-size: 15px; }
+@media (max-width: 760px) {
+  .srcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fl { grid-template-columns: 2em minmax(0, 1fr); width: 100% !important; }
+  .fl span.d { grid-column: 2; }
+  .six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doms { grid-template-columns: 1fr 1fr; }
+  .board { grid-template-columns: 1fr; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Enterprise strategy management · ตอนที่ 11 จาก 20</span>
+    <h1>ปัญหาไม่ได้อยู่ที่กลยุทธ์ แต่อยู่ที่ตัวเลขที่ใช้ตัดสินกลยุทธ์</h1>
+    <p class="lead">ผู้บริหารต้องตัดสินเรื่องใหญ่ทุกวัน แต่ตัวเลขมีหลายชุด รายงานขัดกัน และผลงานกับความเสี่ยงอยู่คนละที่ องค์กรจึงต้องออกแบบเส้นทางที่เชื่อได้ ตั้งแต่ข้อมูลดิบไปจนถึงการตัดสินใจ</p>
+    <div class="srcs" aria-label="แหล่งข้อมูลกลยุทธ์ 5 กลุ่ม">
+      <div><span class="ms" aria-hidden="true">database</span>ข้อมูลภายใน</div>
+      <div><span class="ms" aria-hidden="true">public</span>ข่าวสารภายนอก</div>
+      <div><span class="ms" aria-hidden="true">groups</span>ผู้มีส่วนได้เสีย</div>
+      <div><span class="ms" aria-hidden="true">description</span>เอกสารกลยุทธ์</div>
+      <div><span class="ms" aria-hidden="true">forum</span>ข้อมูลไม่มีโครงสร้าง</div>
+    </div>
+    <div class="funnel" role="img" aria-label="กรวย 8 ขั้น จากข้อมูลดิบถึงมูลค่าเชิงกลยุทธ์ โดยมีการคัดสรรข้อมูลเป็นขั้นสำคัญ">
+      <div class="fl" style="width:100%;background:#7c8794"><span class="n">1</span><b>Data Sources</b><span class="d">เก็บจากภายในและภายนอก</span></div>
+      <div class="fl cur" style="width:92%;background:var(--b)"><span class="n">2</span><b>Data &amp; Digital Curation</b><span class="d">คัด ตรวจ กำกับ ใส่บริบท</span></div>
+      <div class="fl" style="width:84%;background:#2e7fa8"><span class="n">3</span><b>Information Management</b><span class="d">สารสนเทศที่เชื่อได้</span></div>
+      <div class="fl" style="width:76%;background:#5b56b5"><span class="n">4</span><b>Knowledge Management</b><span class="d">เก็บบทเรียนและความรู้</span></div>
+      <div class="fl" style="width:68%;background:#c27a12"><span class="n">5</span><b>Strategic Intelligence</b><span class="d">analytics, AI, foresight</span></div>
+      <div class="fl" style="width:60%;background:#b8452f"><span class="n">6</span><b>Decision Support</b><span class="d">scenario และทางเลือก</span></div>
+      <div class="fl" style="width:52%;background:var(--a)"><span class="n">7</span><b>Informed Decisions</b><span class="d">ตัดสินบนหลักฐาน</span></div>
+      <div class="fl" style="width:44%;background:#2b7a4b"><span class="n">8</span><b>Strategic Value</b><span class="d">ผลกระทบและมูลค่า</span></div>
+    </div>
+    <div class="fun-cap"><span>ข้อมูลมาก เสียงดัง</span><span>ความกว้างของกรวยใช้สื่อความหมาย ไม่ใช่ข้อมูลจริง</span><span>น้อยลง แต่เชื่อได้</span></div>
+  </section>
+
+  <section>
+    <h2>ขั้นที่มักถูกข้าม: การคัดสรรข้อมูล</h2>
+    <p class="sub">องค์กรส่วนใหญ่เน้นเก็บข้อมูล แต่น้อยแห่งที่คัด ถ้าไม่คัดจะได้แค่กองข้อมูล ถ้าคัดจะได้ intelligence ข้อมูลกลยุทธ์ที่คัดแล้วต้องมี 6 อย่าง</p>
+    <div class="six">
+      <div><b>เกี่ยวข้อง</b>ใช้ตัดสินเรื่องที่กำลังตัดสิน</div>
+      <div><b>เชื่อได้</b>รู้ที่มาและตรวจแล้ว</div>
+      <div><b>มีการกำกับ</b>มีเจ้าของและนิยาม</div>
+      <div><b>มีบริบท</b>เทียบเป้า เทียบช่วงก่อน</div>
+      <div><b>เข้าถึงได้</b>คนที่ต้องใช้หาเจอ</div>
+      <div><b>พร้อมตัดสินใจ</b>สรุปเป็นทางเลือก</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>8 โดเมนที่ต้องเห็นเป็นภาพเดียว</h2>
+    <div class="doms">
+      <div><b>Strategic Intent</b><span>วิสัยทัศน์ ธีม เป้าหมาย</span></div>
+      <div><b>Performance</b><span>KPI เป้าและผลงาน</span></div>
+      <div><b>Risks &amp; Opportunities</b><span>การประเมินความเสี่ยง โอกาสใหม่</span></div>
+      <div><b>Portfolio &amp; Investment</b><span>โครงการ งบ ประโยชน์ที่ได้</span></div>
+      <div><b>People &amp; Capability</b><span>ทักษะ ความพร้อมขององค์กร</span></div>
+      <div><b>Stakeholder</b><span>ความต้องการ ความรู้สึก</span></div>
+      <div><b>External Environment</b><span>ตลาด เทคโนโลยี กฎระเบียบ</span></div>
+      <div><b>Knowledge &amp; Learning</b><span>บทเรียน งานวิจัย</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>อาการ → วิธีแก้</h2>
+    <div class="ledger">
+      <div class="r"><span class="dim">หลายความจริง</span><span class="from">ยอดขายเดียวกันมีหลายตัวเลข</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">นิยามเดียว เจ้าของคนเดียว</span></div>
+      <div class="r"><span class="dim">ตัดสินใจช้า</span><span class="from">ประชุมเถียงว่าตัวเลขไหนถูก</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">decision pack ที่มีทางเลือกก่อนประชุม</span></div>
+      <div class="r"><span class="dim">ข้อมูลล้น</span><span class="from">dashboard เพิ่มทุกเดือน</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ตัวเลขกลยุทธ์ 20 ตัวที่ใช้ตัดสินจริง</span></div>
+      <div class="r"><span class="dim">ไม่เห็นสัญญาณอ่อน</span><span class="from">ดูแต่ข้อมูลภายใน</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">คัดข่าวภายนอกและความเห็นลูกค้าเข้ามาด้วย</span></div>
+      <div class="r"><span class="dim">ผิดซ้ำ</span><span class="from">บทเรียนอยู่ในหัวคน</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เก็บบทเรียนภายใน 30 วันหลังปิดโครงการ</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ยอดขายเดือนนี้ในห้องบอร์ด</h2>
+    <p class="sub">กลุ่มค้าปลีกที่ยอดขายเดือนเดียวกันมี 3 ตัวเลข <span class="tag">ตัวอย่างสมมติ</span></p>
+    <div class="board">
+      <div><span class="v">ฝ่ายขาย</span><span>รวมภาษี</span></div>
+      <div><span class="v">การเงิน</span><span>หลังหักสินค้าคืน</span></div>
+      <div><span class="v">ดิจิทัล</span><span>รวมคำสั่งที่ยังไม่ส่ง</span></div>
+    </div>
+    <p class="board-fix">ทางแก้คือตั้งนิยามเดียว ให้การเงินเป็นเจ้าของ แล้วเก็บไว้ใน semantic layer กลาง จากนั้นทุกรายงานรวมถึง AI ดึงตัวเลขจากที่เดียวกัน</p>
+  </section>
+
+  <section>
+    <h2>ข้อควรระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">psychology</span>AI สร้างหลายความจริงเพิ่ม</span><p>ถ้าไม่มีนิยามกลาง ทุกคนจะให้ AI สร้างรายงานของตัวเอง และตัวเลขจะขัดกันมากขึ้น</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>บางทีปัญหาคือกลยุทธ์จริง</span><p>ข้อมูลที่ดีไม่ช่วยถ้าผู้บริหารไม่กล้าตัดสิน หรือเลือกทิศทางผิด</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">layers</span>ห่วงโซ่เดิมของผู้เขียน</span><p>เกือบเหมือนห่วงโซ่ในตอน decision architecture และต่อยอดจาก DIKW ซึ่งถูกวิจารณ์ว่าการแปลงแต่ละขั้นไม่ได้เป็นเส้นตรง</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้</h2>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เปิดวาระประชุมผู้บริหารครั้งล่าสุด</h3>
+      <div class="fields">
+        <div class="fd"><span>แต่ละวาระใช้ตัวเลขอะไร</span>มาจากระบบหรือไฟล์ไหน</div>
+        <div class="fd"><span>ตัวเลขไหนแต่ละฝ่ายให้ไม่ตรงกัน</span>นี่คือรายการแรกที่ต้องคัด</div>
+        <div class="fd"><span>ใครเป็นเจ้าของนิยาม</span>ชื่อคน ไม่ใช่ชื่อฝ่าย</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">องค์กรของคุณจัดการข้อมูลกลยุทธ์อยู่ หรือแค่สะสมข้อมูลไว้</p>
+    <p class="src">ที่มา: ภาพและโพสต์ "What Information Does the Strategy Management System Need to Function Effectively?" (Enterprise Strategy Management Series Post 11 of 20) โดย Gaitsewe Lenepa · นิยาม digital curation จาก Digital Curation Centre</p>
+  </section>
+</main>
+
+</body>
+</html>

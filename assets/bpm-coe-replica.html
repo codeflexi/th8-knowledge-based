@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BPM CoE Framework (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source ~1280x1070, white): title two lines (bold black, then regular) beside a logo (not reproduced);
+   band 1 light-green "Management processes": chevrons MP01/MP02 stacked, MP03, MP04, MP05, MP06/MP07 stacked (green chevrons);
+   band 2 light-blue: left column "Complementary services" CS01–05 (white boxes), centre panel "Main services" MS01–10 in two navy columns, right column CS06–10;
+   band 3 blue "Technologies": 8 white tiles T01–T08;
+   band 4 grey "Supporting processes": chevrons SP01–SP05 (light grey).
+   Bilingual EN + TH in every box. Phone: chevrons and columns stack. */
+:root { --g:#7ccf5a; --gb:#dff1d3; --b:#cfe3f7; --bb:#5b9be0; --navy:#123574; --grey:#dcdfe3; --gr2:#c6cad0; --ink:#111827; --muted:#4f5868; color-scheme:light }
+html,body{background:#fff;color:var(--ink);margin:0}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.poster{max-width:1300px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.ttl{text-align:center}
+.ttl h1{margin:0;font-size:clamp(20px,2.8vw,34px);font-weight:900;line-height:1.2}
+.ttl h1 span{display:block;font-weight:400;font-size:.9em;margin-top:4px}
+.ttl p{margin:6px 0 0;font-size:clamp(13px,1.6vw,17px);color:var(--muted)}
+.band{border-radius:18px;padding:10px 14px 14px}
+.band h2{margin:0 0 8px;font-size:clamp(16px,1.8vw,21px);font-weight:800}
+.band h2 small{font-weight:500;font-size:13px;color:var(--muted);margin-left:6px}
+.mp{background:var(--gb)} .sv{background:var(--b)} .tc{background:#a9cdf0} .sp{background:#eceef1}
+.cv{padding:10px 26px 10px 26px;font-size:13.5px;font-weight:700;text-align:center;line-height:1.25;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%);display:grid;align-content:center;min-height:64px}
+.cv small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.cv.g{background:var(--g)} .cv.gy{background:var(--gr2)}
+.mprow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1.2fr;gap:6px;align-items:center}
+.stack{display:grid;gap:6px}
+.sprow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.svgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:12px;align-items:start}
+.svcol h3,.mainp h3{margin:0 0 6px;font-size:clamp(14px,1.5vw,18px);font-weight:800;text-align:center}
+.svcol h3 small,.mainp h3 small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.bx{background:#fff;border-radius:8px;padding:8px 10px;font-size:13.5px;font-weight:700;line-height:1.25;min-height:46px}
+.bx small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.svcol{display:grid;gap:6px}
+.mainp{background:#e6f0fb;border-radius:12px;padding:8px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px}
+.bx.n{background:var(--navy);color:#fff} .bx.n small{color:#cfdcf2}
+.trow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.tile{background:#eef5fc;border-radius:8px;padding:8px 6px;text-align:center;font-weight:800;font-size:14px;line-height:1.2;display:grid;align-content:center;min-height:56px}
+.tile small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.credit{font-size:12px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:980px){
+ .mprow,.sprow{grid-template-columns:1fr 1fr}
+ .cv{clip-path:none;border-radius:8px}
+ .svgrid{grid-template-columns:1fr}
+ .mainp{order:-1}
+ .trow{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:520px){.mgrid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.mprow,.sprow{grid-template-columns:1fr}.trow{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="ttl"><h1>BPM Is Not a Department. It Is an Organizational Capability.<span>A Framework for a BPM Center of Excellence (BPM CoE)</span></h1><p>BPM ไม่ใช่แผนก แต่เป็นความสามารถขององค์กร · กรอบศูนย์ความเป็นเลิศด้าน BPM</p></header>
+
+  <section class="band mp"><h2>Management processes<small>กระบวนการบริหาร</small></h2>
+    <div class="mprow">
+      <div class="stack"><div class="cv g"><b>MP01</b> Strategy translation into processes<small>แปลงกลยุทธ์เป็นกระบวนการ</small></div><div class="cv g"><b>MP02</b> BPM demand identification and analysis<small>หาและวิเคราะห์ความต้องการ BPM</small></div></div>
+      <div class="cv g"><b>MP03</b> BPM services development, planning<small>พัฒนาและวางแผนบริการ BPM</small></div><div class="cv g"><b>MP04</b> BPM services programming<small>จัดตารางบริการ BPM</small></div><div class="cv g"><b>MP05</b> BPM services monitoring<small>ติดตามบริการ BPM</small></div>
+      <div class="stack"><div class="cv g"><b>MP06</b> BPM results evaluation<small>ประเมินผล BPM</small></div><div class="cv g"><b>MP07</b> BPM culture dissemination<small>เผยแพร่วัฒนธรรม BPM</small></div></div>
+    </div>
+  </section>
+
+  <section class="band sv">
+    <div class="svgrid">
+      <div class="svcol"><h3>Complementary services<small>บริการเสริม</small></h3><div class="bx "><b>CS01</b> Lean &amp; six sigma oriented improvement<small>ปรับปรุงแบบ Lean และ Six Sigma</small></div><div class="bx "><b>CS02</b> Reference models implementation<small>ใช้ reference model</small></div><div class="bx "><b>CS03</b> Systems specification<small>ระบุ spec ระบบ</small></div><div class="bx "><b>CS04</b> Process automation<small>automation กระบวนการ</small></div><div class="bx "><b>CS05</b> Business rules management<small>บริหารกฎธุรกิจ</small></div></div>
+      <div class="mainp"><h3>Main services<small>บริการหลัก</small></h3><div class="mgrid"><div class="bx n"><b>MS01</b> Process architecture maintenance<small>ดูแลสถาปัตยกรรมกระบวนการ</small></div><div class="bx n"><b>MS02</b> Process modeling (As-is)<small>วาดกระบวนการปัจจุบัน</small></div><div class="bx n"><b>MS03</b> Process improvement (To-be)<small>ออกแบบกระบวนการใหม่</small></div><div class="bx n"><b>MS04</b> Process documentation<small>จัดทำเอกสารกระบวนการ</small></div><div class="bx n"><b>MS05</b> Process change management<small>บริหารการเปลี่ยนแปลงกระบวนการ</small></div><div class="bx n"><b>MS06</b> Process performance measurement<small>วัดผลกระบวนการ</small></div><div class="bx n"><b>MS07</b> Process management training and education<small>ฝึกอบรมและให้ความรู้</small></div><div class="bx n"><b>MS08</b> Process compliance<small>การปฏิบัติตามกระบวนการ</small></div><div class="bx n"><b>MS09</b> Process maturity management<small>บริหารระดับความพร้อม</small></div><div class="bx n"><b>MS10</b> Process benchmarking &amp; innovation<small>เทียบเคียงและนวัตกรรม</small></div></div></div>
+      <div class="svcol"><h3>Complementary services<small>บริการเสริม</small></h3><div class="bx "><b>CS06</b> Process auditing<small>ตรวจสอบกระบวนการ</small></div><div class="bx "><b>CS07</b> Risk and internal control management<small>ความเสี่ยงและควบคุมภายใน</small></div><div class="bx "><b>CS08</b> Competencies management<small>บริหารสมรรถนะ</small></div><div class="bx "><b>CS09</b> Management of improvement projects<small>บริหารโครงการปรับปรุง</small></div><div class="bx "><b>CS10</b> Process cost management<small>บริหารต้นทุนกระบวนการ</small></div></div>
+    </div>
+  </section>
+
+  <section class="band tc"><h2 style="text-align:center">Technologies<small>เทคโนโลยี</small></h2>
+    <div class="trow"><div class="tile">T01 Workflow<small>ระบบงานตามขั้นตอน</small></div><div class="tile">T02 BI<small>รายงานและวิเคราะห์</small></div><div class="tile">T03 Simulation<small>จำลองกระบวนการ</small></div><div class="tile">T04 SOA<small>สถาปัตยกรรมบริการ</small></div><div class="tile">T05 BAM<small>ติดตามกิจกรรมธุรกิจ</small></div><div class="tile">T06 BRMS<small>ระบบกฎธุรกิจ</small></div><div class="tile">T07 ECM<small>จัดการเอกสาร</small></div><div class="tile">T08 CEP<small>ประมวลผลเหตุการณ์</small></div></div>
+  </section>
+
+  <section class="band sp"><h2>Supporting processes<small>กระบวนการสนับสนุน</small></h2>
+    <div class="sprow"><div class="cv gy"><b>SP01</b> Administration of models repository<small>ดูแลคลังโมเดล</small></div><div class="cv gy"><b>SP02</b> Administration of BPM roles and responsibilities<small>บทบาทและความรับผิดชอบ BPM</small></div><div class="cv gy"><b>SP03</b> Administration of BPM services portfolio<small>พอร์ตบริการ BPM</small></div><div class="cv gy"><b>SP04</b> Administration of BPM human resources<small>คน BPM</small></div><div class="cv gy"><b>SP05</b> Administration of BPM budget<small>งบประมาณ BPM</small></div></div>
+  </section>
+
+  <p class="credit">ฉบับสองภาษาตามเลย์เอาต์และสีของภาพที่โพสต์ (TEST OVER TEXT ไม่ได้ใช้โลโก้) ซึ่งอ้างกรอบของ Jesus, Macieira, Karrer &amp; Rosemann (2009) BPTrends, Figure 1 · คำแปลไทยเป็นของเรา</p>
+</main>
+
+</body>
+</html>

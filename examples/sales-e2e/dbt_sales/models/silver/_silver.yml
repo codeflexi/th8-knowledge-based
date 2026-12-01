@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: store
+    description: สาขาและช่องทางขาย รหัสเดียวทุกระบบ
+    config: {meta: {owner: Head of Sales Operations, certified: false, pii: none, freshness: daily}}
+    columns:
+      - name: store_key
+        description: รหัสสาขาหรือช่องทาง
+        data_tests: [unique, not_null]
+      - name: channel
+        description: store / web / marketplace
+        data_tests:
+          - accepted_values: {arguments: {values: [store, web, marketplace]}}
+
+  - name: product
+    description: สินค้าจาก SAP material master
+    config: {meta: {owner: Head of Merchandising, certified: false, pii: none, freshness: daily}}
+    columns:
+      - name: product_key
+        description: รหัสสินค้า (SAP material)
+        data_tests: [unique, not_null]
+
+  - name: customer_tier_history
+    description: ประวัติระดับสมาชิก หนึ่งแถวต่อช่วงเวลา
+    config: {meta: {owner: Head of CRM, certified: false, pii: none, freshness: daily}}
+    data_tests:
+      - unique_combination: {arguments: {columns: [member_id, valid_from]}}
+
+  - name: customer
+    description: ลูกค้าที่รวมตัวตนข้ามช่องทางด้วย hash ของเบอร์และอีเมล (ไม่มีข้อมูลส่วนบุคคลดิบ)
+    config: {meta: {owner: Head of CRM, certified: false, pii: hashed, freshness: 15 minutes}}
+    columns:
+      - name: customer_key
+        description: M = สมาชิก, G- = guest, G-MKT- = ผู้ซื้อ marketplace, G-WALKIN = หน้าร้านไม่แจ้งเบอร์
+        data_tests: [unique, not_null]
+
+  - name: orders
+    description: หัวออร์เดอร์ทุกช่องทาง เวลาไทย มีสถานะ paid / cancelled
+    config: {meta: {owner: Head of Sales Operations, certified: false, pii: none, freshness: 15 minutes}}
+    columns:
+      - name: order_id
+        description: รหัสออร์เดอร์ ไม่ซ้ำทุกช่องทาง
+        data_tests: [unique, not_null]
+      - name: store_key
+        description: สาขาหรือช่องทาง
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('store'), field: store_key}}
+      - name: customer_key
+        description: ลูกค้า
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('customer'), field: customer_key}}
+      - name: status
+        description: paid / cancelled
+        data_tests:
+          - accepted_values: {arguments: {values: [paid, cancelled]}}
+
+  - name: order_line
+    description: บรรทัดสินค้า มีทั้งยอดรวม VAT และไม่รวม VAT
+    config: {meta: {owner: Head of Sales Operations, certified: false, pii: none, freshness: 15 minutes}}
+    data_tests:
+      - unique_combination: {arguments: {columns: [order_id, line_no]}}
+    columns:
+      - name: order_id
+        description: รหัสออร์เดอร์
+        data_tests:
+          - relationships: {arguments: {to: ref('orders'), field: order_id}}
+      - name: product_key
+        description: รหัสสินค้า
+        data_tests:
+          - relationships: {arguments: {to: ref('product'), field: product_key}}
+
+  - name: return_line
+    description: การคืนสินค้า มูลค่าจากราคาสุทธิต่อชิ้นของบรรทัดเดิม
+    config: {meta: {owner: Head of Customer Service, certified: false, pii: none, freshness: daily}}
+    columns:
+      - name: return_id
+        description: รหัสรายการคืน
+        data_tests: [unique, not_null]

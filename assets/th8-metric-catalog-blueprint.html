@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metric Catalog Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: a build blueprint for product 2, read top to bottom like a spec. Signature = the request path of one Thai question
+   through six gates (normalize → parse to catalog → resolve names → check permission & period → metric engine → reconcile &
+   answer) with the real intermediate values. Then: metric spec, starter catalog, golden set, screens, governance, 90 days,
+   team, pricing, risks. Sample company and numbers are fictional. */
+:root { --bg:#f3f5f8; --paper:#ffffff; --ink:#152033; --muted:#5b6678; --rule:#dde2ea;
+  --a:#0d7a6f; --a-soft:#d9f0ec; --b:#2458a6; --b-soft:#e0e9f7; --c:#b8730f; --c-soft:#f8ecd6; --alert:#c0392b; --alert-soft:#f8e1de;
+  --code:#1d2733; --codefg:#dce6f2; --scr:#f7f8fa; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1319; --paper:#17202a; --ink:#e6ebf2; --muted:#9aa5b4; --rule:#2b3542;
+  --a:#4fc7b6; --a-soft:#123430; --b:#78a3e6; --b-soft:#1a2942; --c:#e8ad55; --c-soft:#38290f; --alert:#f08273; --alert-soft:#41221e;
+  --code:#0b1118; --codefg:#cfdbe8; --scr:#121a23; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1319; --paper:#17202a; --ink:#e6ebf2; --muted:#9aa5b4; --rule:#2b3542;
+  --a:#4fc7b6; --a-soft:#123430; --b:#78a3e6; --b-soft:#1a2942; --c:#e8ad55; --c-soft:#38290f; --alert:#f08273; --alert-soft:#41221e;
+  --code:#0b1118; --codefg:#cfdbe8; --scr:#121a23; color-scheme: dark; }
+.jump { display:flex; flex-wrap:wrap; gap:6px; font-size:13px; }
+.jump a { border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:999px; padding:3px 11px; text-decoration:none; }
+.jump a:hover { border-color:var(--a); color:var(--a); }
+.one { background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--a); border-radius:0 12px 12px 0; padding:14px 16px; font-size:16px; line-height:1.6; }
+/* signature: request path */
+.path { display:grid; gap:0; }
+.gate { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1.15fr); gap:14px; padding:12px 0; border-top:1px solid var(--rule); align-items:start; }
+.gate:first-child { border-top:0; }
+.gate .n { width:36px; height:36px; border-radius:50%; background:var(--b); color:#fff; display:grid; place-items:center; font-weight:700; }
+.gate.stop .n { background:var(--c); } .gate.fin .n { background:var(--a); }
+.gate b { display:block; font-size:16px; } .gate p { font-size:14px; color:var(--muted); }
+.gate .io { background:var(--code); color:var(--codefg); border-radius:8px; padding:8px 10px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; }
+.gate .io em { color:#8fe3cf; font-style:normal; } .gate .io i { color:#f2c46b; font-style:normal; }
+.ask { background:#06c755; color:#fff; padding:10px 14px; border-radius:16px 16px 2px 16px; font-size:16px; justify-self:end; max-width:90%; }
+.pathwrap { display:grid; gap:12px; }
+pre.code { background:var(--code); color:var(--codefg); border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:ui-monospace,Menlo,monospace; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.two > * { min-width:0; }
+table.m { width:100%; border-collapse:collapse; font-size:13.5px; background:var(--paper); }
+table.m th { text-align:left; font-weight:700; color:var(--muted); font-size:12px; padding:7px 8px; border-bottom:1px solid var(--rule); }
+table.m td { padding:7px 8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+table.m td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.wrapx { overflow-x:auto; border:1px solid var(--rule); border-radius:10px; }
+@media (max-width:820px) { .wrapx table.m { min-width:620px; } }
+.pill { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:1px 8px; white-space:nowrap; }
+.pill.ok { background:var(--a-soft); color:var(--a); } .pill.bad { background:var(--alert-soft); color:var(--alert); } .pill.warn { background:var(--c-soft); color:var(--c); } .pill.na { background:var(--rule); color:var(--muted); }
+.cat h3 { font-size:15px; color:var(--b); margin-top:4px; }
+.evb { display:grid; gap:6px; }
+.evb .r { display:grid; grid-template-columns:200px minmax(0,1fr) 90px; gap:10px; align-items:center; font-size:13.5px; }
+.evb .t { height:18px; background:var(--rule); border-radius:4px; position:relative; }
+.evb .t i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--a); }
+.evb .t i.lo { background:var(--c); }
+.evb .t s { position:absolute; top:-3px; bottom:-3px; border-left:2px dashed var(--ink); }
+.evb b { text-align:right; font-variant-numeric:tabular-nums; }
+.scr { background:var(--scr); border:1px solid var(--rule); border-radius:12px; overflow:hidden; min-width:0; }
+.scr > .bar { display:flex; gap:6px; align-items:center; padding:8px 12px; background:var(--paper); border-bottom:1px solid var(--rule); font-size:13px; font-weight:700; }
+.scr > .bar i { width:10px; height:10px; border-radius:50%; background:var(--rule); display:inline-block; }
+.scr > .bar span { margin-left:6px; } .scr > .bar em { margin-left:auto; font-style:normal; font-weight:400; color:var(--muted); font-size:12px; }
+.scr > .in { padding:12px; display:grid; gap:10px; }
+.chat { display:grid; gap:8px; background:#e8eef4; border-radius:10px; padding:12px; }
+@dark { .chat { background:#101820; } }
+.q { justify-self:end; background:#06c755; color:#fff; padding:8px 12px; border-radius:14px 14px 2px 14px; font-size:14px; max-width:85%; }
+.a { background:var(--paper); border:1px solid var(--rule); padding:10px 12px; border-radius:14px 14px 14px 2px; font-size:14px; max-width:94%; display:grid; gap:6px; }
+.a b.big { font-size:22px; }
+.a .meta { font-size:12px; color:var(--muted); display:grid; gap:2px; border-top:1px solid var(--rule); padding-top:6px; }
+.a .btns { display:flex; gap:6px; flex-wrap:wrap; } .a .btns span { border:1px solid var(--rule); border-radius:999px; padding:2px 10px; font-size:12px; color:var(--b); }
+.kv { display:grid; grid-template-columns:150px minmax(0,1fr); gap:6px 12px; font-size:13.5px; }
+.kv dt { color:var(--muted); } .kv dd { margin:0; }
+.flow { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:14px; }
+.flow span.s { background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:6px 10px; }
+.flow span.s.k { border-color:var(--a); background:var(--a-soft); font-weight:700; }
+.route { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.team { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.team div { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px; font-size:14px; display:grid; gap:4px; }
+.team b { font-size:15.5px; }
+.price { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.price div { background:var(--paper); border:1px solid var(--rule); border-top:4px solid var(--pc); border-radius:10px; padding:12px; display:grid; gap:6px; font-size:14px; }
+.price b { font-size:17px; } .price .v { font-size:19px; font-weight:700; color:var(--pc); font-variant-numeric:tabular-nums; }
+@media (max-width:820px) {
+  .gate { grid-template-columns:40px minmax(0,1fr); } .gate .io { grid-column:2; }
+  .two, .team, .price { grid-template-columns:minmax(0,1fr); }
+  .route { grid-template-columns:minmax(0,1fr); }
+  .evb .r { grid-template-columns:minmax(0,1fr) 70px; } .evb .t { grid-column:1 / -1; grid-row:2; }
+  .kv { grid-template-columns:minmax(0,1fr); gap:0 0; } .kv dd { margin-bottom:8px; }
+}
+.mx { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; align-items:start; }
+.mx-h { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:6px; }
+.mx-chips { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 6px; }
+.mx-chips button { font:inherit; font-size:13.5px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:999px; padding:5px 12px; cursor:pointer; }
+.mx-chips button[aria-pressed="true"] { background:var(--ink); color:var(--paper); border-color:var(--ink); font-weight:700; }
+.mx-chips button:focus-visible { outline:2px solid var(--b); outline-offset:2px; }
+.mx-out { background:var(--paper); border:1px solid var(--rule); border-top:4px solid var(--a); border-radius:12px; padding:14px 16px; display:grid; gap:6px; position:sticky; top:12px; }
+.mx-name { font-weight:700; font-size:16px; } .mx-res { font-size:28px; font-weight:700; color:var(--a); font-variant-numeric:tabular-nums; line-height:1.15; }
+.mx-f { font-family:ui-monospace,Menlo,monospace; font-size:15px; background:var(--bg); border-radius:6px; padding:6px 8px; }
+.mx-meta { font-size:13px; color:var(--muted); } .mx-note { font-size:13.5px; border-left:3px solid var(--c); padding-left:8px; }
+.mx-key { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--muted); }
+.mx-key span { display:flex; gap:5px; align-items:center; } .mx-key em { width:14px; height:12px; border-radius:3px; display:inline-block; }
+.kn, .fs .ln.hn { background:var(--a-soft); } .kd, .fs .ln.hd { background:var(--b-soft); } .ka, .fs .ln.ha { background:var(--c-soft); }
+.kn { border:2px solid var(--a); } .kd { border:2px solid var(--b); } .ka { border:2px solid var(--c); }
+.fs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:12px; }
+.st { background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:12px; min-width:0; }
+.st h3 { font-size:15px; margin-bottom:6px; } .st h3.oth { margin-top:14px; color:var(--muted); }
+.ln { display:grid; grid-template-columns:76px minmax(0,1fr) auto; gap:8px; padding:5px 6px; border-radius:6px; font-size:13.5px; align-items:baseline; transition:background .15s; }
+.ln code { font-size:11px; color:var(--muted); font-family:ui-monospace,Menlo,monospace; }
+.ln b { font-weight:500; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+.ln.sum { border-top:1px solid var(--rule); font-weight:700; } .ln.sum b { font-weight:700; }
+.ln.tot { border-top:2px solid var(--ink); }
+.fs .ln.hn { box-shadow:inset 3px 0 0 var(--a); } .fs .ln.hd { box-shadow:inset 3px 0 0 var(--b); } .fs .ln.ha { box-shadow:inset 3px 0 0 var(--c); }
+.fs .ln.hr { outline:2px solid var(--a); outline-offset:-2px; }
+@media (prefers-reduced-motion: reduce) { .ln { transition:none; } }
+@media (max-width:980px) { .fs { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:820px) { .mx { grid-template-columns:minmax(0,1fr); } .mx-out { position:static; } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">th8.ai · product 2 · blueprint</p>
+    <h1>Thai Finance Metric Catalog + ถามตอบที่คุมได้</h1>
+    <p class="one">ทำให้ตัวเลขการเงินทุกตัว <b>มีนิยามเดียว มีเจ้าของ และพิสูจน์ได้ว่าตรงกับงบทดลอง</b> แล้วให้ผู้บริหารถามเป็นภาษาไทยใน LINE หรือ Teams ได้ โดย AI <b>ไม่เขียน SQL เอง</b> แต่เลือก metric ที่ลงทะเบียนแล้ว และปฏิเสธเมื่อไม่แน่ใจ</p>
+    <div class="jump"><a href="#path">1 คำถามเดินทางอย่างไร</a><a href="#spec">2 นิยาม metric</a><a href="#starter">3 metric มาจากบรรทัดไหน</a><a href="#golden">4 ชุดคำถามทดสอบ</a><a href="#screens">5 หน้าจอ</a><a href="#gov">6 การดูแล</a><a href="#plan">7 90 วัน</a><a href="#team">8 ทีมและราคา</a><a href="#risk">9 ความเสี่ยง</a></div>
+    <p class="cap">บริษัทตัวอย่าง: กลุ่มไทยรุ่งเรือง (สมมติ) 6 บริษัท แม่ใช้ SAP ลูกใช้ Express · ตัวเลขทั้งหมดเป็นตัวอย่าง <span class="tag">ตัวอย่าง</span></p>
+  </section>
+
+  <section id="path">
+    <h2>1 · คำถามหนึ่งข้อเดินทางผ่าน 6 ด่าน</h2>
+    <p class="sub">AI ทำงานแค่ด่าน 2 (แปลคำถามเป็นคำขอที่มีโครงสร้าง) และด่าน 6 (เขียนประโยคตอบ) ตัวเลขทุกตัวมาจาก metric engine</p>
+    <div class="panel pathwrap">
+      <span class="ask">กำไรขั้นต้นไตรมาส 3 ปี 69 ของบริษัทลูก 2 เทียบไตรมาสก่อน</span>
+      <div class="path">
+        <div class="gate"><span class="n">1</span><div><b>ทำความสะอาดภาษาไทย</b><p>แปลงปี พ.ศ. ย่อ คำพ้อง และรูปแบบตัวเลข ใช้กฎตายตัว ไม่ใช้ AI</p></div>
+          <div class="io">"ปี 69" → <em>พ.ศ. 2569 = ค.ศ. 2026</em>
+"ไตรมาส 3" → <em>Q3 ตามปีบัญชีของกลุ่ม (ม.ค.–ธ.ค.)</em>
+"กำไรขั้นต้น" → คำพ้อง: GP, มาร์จิ้นขั้นต้น, gross margin</div></div>
+        <div class="gate"><span class="n">2</span><div><b>แปลเป็นคำขอ (LLM + schema บังคับ)</b><p>LLM ต้องตอบเป็น JSON ที่เลือก metric ได้เฉพาะจากรายการใน catalog ถ้าไม่ตรงตัวไหน ต้องตอบว่า "ไม่พบ"</p></div>
+          <div class="io">{ "metric": <em>"gross_margin_pct"</em>,
+  "entity": <i>"บริษัทลูก 2"</i>,
+  "period": "2026-Q3",
+  "compare_to": "previous_period" }</div></div>
+        <div class="gate"><span class="n">3</span><div><b>จับชื่อกับข้อมูลหลัก</b><p>ชื่อบริษัท สาขา บัญชี ต้องจับคู่กับตารางข้อมูลหลักได้ตัวเดียว ถ้าได้หลายตัว ถามกลับ</p></div>
+          <div class="io">"บริษัทลูก 2" → entity_id <em>TRR-SUB02</em>
+ชื่อทางการ: ไทยรุ่งเรือง ฟู้ดส์ (สมมติ)
+คะแนนจับคู่ 0.97 ≥ เกณฑ์ 0.90 ✓</div></div>
+        <div class="gate stop"><span class="n">4</span><div><b>ตรวจสิทธิ์และงวด</b><p>ผู้ถามเห็นบริษัทนี้ได้ไหม งวดนี้ปิดบัญชีแล้วหรือยัง ถ้าไม่ผ่าน หยุดและบอกเหตุผล</p></div>
+          <div class="io">ผู้ถาม: CFO กลุ่ม → เห็นทุกบริษัท ✓
+2026-Q3 สถานะ: <em>ปิดแล้ว 14 พ.ย. 2569</em> ✓
+2026-Q2 สถานะ: ปิดแล้ว ✓</div></div>
+        <div class="gate"><span class="n">5</span><div><b>คำนวณด้วย metric engine</b><p>MetricFlow สร้าง SQL จากนิยามที่ลงทะเบียนไว้ รันบน Hub</p></div>
+          <div class="io">mf query --metrics gross_margin_pct
+  --group-by metric_time__quarter
+  --where "entity_id = 'TRR-SUB02'"
+→ Q2: <em>27.2%</em>   Q3: <em>25.9%</em></div></div>
+        <div class="gate fin"><span class="n">6</span><div><b>กระทบยอดแล้วจึงตอบ</b><p>ตรวจว่ารายได้และต้นทุนที่ใช้ตรงกับงบทดลองของงวด แล้วให้ LLM เขียนประโยคจากตัวเลขที่ได้ ห้ามเติมตัวเลขเอง</p></div>
+          <div class="io">รายได้สุทธิ Q3 ใน metric = 46.21 ล้าน
+รายได้สุทธิ Q3 ในงบทดลอง = 46.21 ล้าน ✓
+→ "25.9% ลดจาก 27.2% ในไตรมาส 2 (−1.3 จุด)"</div></div>
+      </div>
+    </div>
+    <p class="cap">ทุกคำถามเก็บ log ครบ 6 ด่าน ใช้ตรวจย้อนและเพิ่มเข้าชุดทดสอบเมื่อพบข้อผิดพลาด</p>
+  </section>
+
+  <section id="spec">
+    <h2>2 · นิยาม metric เป็นโค้ด</h2>
+    <p class="sub">ชั้นล่างเป็น semantic model บอกว่าข้อมูลมาจากตารางไหน ชั้นบนเป็น metric บอกสูตร ทั้งสองอยู่ใน Git และผ่านการรีวิวก่อนใช้</p>
+    <div class="two">
+      <pre class="code">semantic_models:
+  - name: gl_balances
+    model: ref('gold_trial_balance')   # จาก Hub (product 1)
+    defaults: { agg_time_dimension: period_date }
+    entities:
+      - { name: entity, type: foreign, expr: entity_id }
+    dimensions:
+      - name: period_date
+        type: time
+        type_params: { time_granularity: month }
+      - { name: group_account, type: categorical }
+    measures:
+      # รายได้ 400000-449999 หัก rebate 460000-469999
+      - name: net_revenue_thb
+        agg: sum
+        expr: "case when group_account
+                 between '400000' and '469999'
+               then -amount_thb else 0 end"
+      # ต้นทุนขาย 500000-519999
+      - name: cogs_thb
+        agg: sum
+        expr: "case when group_account
+                 between '500000' and '519999'
+               then amount_thb else 0 end"</pre>
+      <pre class="code">metrics:
+  - name: gross_profit_thb
+    label: กำไรขั้นต้น (บาท)
+    type: derived
+    type_params:
+      expr: net_revenue_thb - cogs_thb
+      metrics: [net_revenue_thb, cogs_thb]
+
+  - name: gross_margin_pct
+    label: อัตรากำไรขั้นต้น
+    type: ratio
+    type_params:
+      numerator: gross_profit_thb
+      denominator: net_revenue_thb
+    config:
+      meta:
+        owner: Financial Controller
+        synonyms_th: [กำไรขั้นต้น, GP, มาร์จิ้นขั้นต้น]
+        policy_th: >
+          รายได้สุทธิหัก rebate แล้ว ไม่รวมรายได้อื่น (480000+)
+          ค่า listing เป็นค่าใช้จ่ายขาย ไม่หักในสูตรนี้
+        version: 3
+        approved: 2569-08-02</pre>
+    </div>
+    <p class="cap">เครื่องหมายบวกลบขึ้นกับวิธีเก็บยอดใน Hub ตัวอย่างนี้เก็บรายได้เป็นเครดิต (ติดลบ) · MetricFlow เป็น open source (Apache 2.0) ตั้งแต่ ต.ค. 2025 · ส่วน access control และ audit trail ของ dbt Semantic Layer อยู่ในรุ่นที่ต้องจ่ายเงิน หรือทำเองใน Git และชั้นถามตอบ</p>
+  </section>
+
+  <section id="starter">
+    <h2>3 · ชุด metric เริ่มต้น: แต่ละตัวมาจากบรรทัดไหน</h2>
+    <p class="sub">กดชื่อ metric แล้วบรรทัดที่ใช้ในงบตัวอย่างจะถูกไฮไลต์ พร้อมสูตรที่แทนตัวเลขจริง · กลุ่มไทยรุ่งเรือง (สมมติ) งบรวมปี 2569 หน่วยล้านบาท <span class="tag">ตัวอย่าง</span></p>
+    <div class="mx">
+      <div class="mx-pick" role="group" aria-label="เลือก metric">
+        <p class="mx-h">รายได้และกำไร</p>
+        <div class="mx-chips"><button data-m="net_rev">รายได้สุทธิ</button><button data-m="gm">อัตรากำไรขั้นต้น</button><button data-m="sga">SG&amp;A ต่อรายได้</button><button data-m="ebit">EBIT</button><button data-m="ebitda">EBITDA</button><button data-m="nm">อัตรากำไรสุทธิ</button><button data-m="exp">สัดส่วนส่งออก</button><button data-m="gr">เติบโตของรายได้</button></div>
+        <p class="mx-h">เงินทุนหมุนเวียนและเงินสด</p>
+        <div class="mx-chips"><button data-m="dso">DSO</button><button data-m="dio">DIO</button><button data-m="dpo">DPO</button><button data-m="ccc">Cash conversion cycle</button><button data-m="cash">เงินสดคงเหลือ</button><button data-m="fcf">กระแสเงินสดอิสระ</button><button data-m="ar90">ลูกหนี้เกิน 90 วัน</button><button data-m="sme">เจ้าหนี้ SME เกินกรอบ</button></div>
+        <p class="mx-h">สภาพคล่องและหนี้</p>
+        <div class="mx-chips"><button data-m="cr">อัตราส่วนสภาพคล่อง</button><button data-m="qr">Quick ratio</button><button data-m="de">หนี้สินต่อทุน</button><button data-m="icr">ความสามารถชำระดอกเบี้ย</button></div>
+        <p class="mx-h">ปฏิบัติการการเงิน</p>
+        <div class="mx-chips"><button data-m="close">วันที่ใช้ปิดงบ</button><button data-m="bud">ส่วนต่างงบประมาณ</button><button data-m="fce">ความคลาดเคลื่อน forecast</button><button data-m="cfv">ส่วนต่างเงินสดคาดการณ์</button></div>
+      </div>
+      <div class="mx-out" aria-live="polite">
+        <p class="mx-name" id="mx-name">อัตรากำไรขั้นต้น</p>
+        <p class="mx-res" id="mx-res">25.0%</p>
+        <p class="mx-f" id="mx-f">(8,000 − 6,000) ÷ 8,000</p>
+        <p class="mx-meta" id="mx-meta">เจ้าของ: Financial Controller</p>
+        <p class="mx-note" id="mx-note"></p>
+        <div class="mx-key"><span><em class="kn"></em>ตัวตั้ง / บรรทัดที่บวกลบ</span><span><em class="kd"></em>ตัวหาร</span><span><em class="ka"></em>ใช้ประกอบ</span></div>
+      </div>
+    </div>
+    <div class="fs">
+      <div class="st"><h3>งบกำไรขาดทุน ปี 2569</h3>
+        <div class="ln" data-l="pl_dom"><code>400100</code><span>รายได้ขายในประเทศ</span><b>6,400</b></div>
+        <div class="ln" data-l="pl_exp"><code>400200</code><span>รายได้ขายส่งออก</span><b>1,850</b></div>
+        <div class="ln" data-l="pl_reb"><code>460000</code><span>rebate และส่วนลดการค้า</span><b>(250)</b></div>
+        <div class="ln sum" data-l="pl_nrev"><code></code><span>รายได้สุทธิ</span><b>8,000</b></div>
+        <div class="ln" data-l="pl_cogs"><code>500100</code><span>ต้นทุนขาย</span><b>(6,000)</b></div>
+        <div class="ln sum" data-l="pl_gp"><code></code><span>กำไรขั้นต้น</span><b>2,000</b></div>
+        <div class="ln" data-l="pl_oth"><code>480000</code><span>รายได้อื่น</span><b>60</b></div>
+        <div class="ln" data-l="pl_sell"><code>600100</code><span>ค่าใช้จ่ายขาย (รวมค่า listing)</span><b>(720)</b></div>
+        <div class="ln" data-l="pl_adm"><code>600200</code><span>ค่าใช้จ่ายบริหาร</span><b>(560)</b></div>
+        <div class="ln sum" data-l="pl_ebit"><code></code><span>กำไรจากการดำเนินงาน (EBIT)</span><b>780</b></div>
+        <div class="ln" data-l="pl_int"><code>700100</code><span>ดอกเบี้ยจ่าย</span><b>(120)</b></div>
+        <div class="ln sum" data-l="pl_ebt"><code></code><span>กำไรก่อนภาษี</span><b>660</b></div>
+        <div class="ln" data-l="pl_tax"><code>800100</code><span>ภาษีเงินได้</span><b>(132)</b></div>
+        <div class="ln sum tot" data-l="pl_ni"><code></code><span>กำไรสุทธิ</span><b>528</b></div>
+      </div>
+      <div class="st"><h3>งบฐานะการเงิน 31 ธ.ค. 2569</h3>
+        <div class="ln" data-l="bs_cash"><code>110100</code><span>เงินสดและรายการเทียบเท่า</span><b>420</b></div>
+        <div class="ln" data-l="bs_ar"><code>113100</code><span>ลูกหนี้การค้า</span><b>1,150</b></div>
+        <div class="ln" data-l="bs_inv"><code>115100</code><span>สินค้าคงเหลือ</span><b>1,180</b></div>
+        <div class="ln" data-l="bs_oca"><code>116000</code><span>สินทรัพย์หมุนเวียนอื่น</span><b>150</b></div>
+        <div class="ln sum" data-l="bs_ca"><code></code><span>สินทรัพย์หมุนเวียน</span><b>2,900</b></div>
+        <div class="ln" data-l="bs_ppe"><code>120000</code><span>ที่ดิน อาคาร อุปกรณ์ สุทธิ</span><b>3,600</b></div>
+        <div class="ln sum tot" data-l="bs_ta"><code></code><span>สินทรัพย์รวม</span><b>6,500</b></div>
+        <div class="ln" data-l="bs_ap"><code>210100</code><span>เจ้าหนี้การค้า</span><b>820</b></div>
+        <div class="ln" data-l="bs_std"><code>211000</code><span>เงินกู้ระยะสั้น</span><b>600</b></div>
+        <div class="ln" data-l="bs_ocl"><code>212000</code><span>หนี้สินหมุนเวียนอื่น</span><b>380</b></div>
+        <div class="ln sum" data-l="bs_cl"><code></code><span>หนี้สินหมุนเวียน</span><b>1,800</b></div>
+        <div class="ln" data-l="bs_ltd"><code>220000</code><span>เงินกู้ระยะยาว</span><b>1,400</b></div>
+        <div class="ln" data-l="bs_oncl"><code>230000</code><span>หนี้สินไม่หมุนเวียนอื่น</span><b>100</b></div>
+        <div class="ln" data-l="bs_eq"><code>300000</code><span>ส่วนของผู้ถือหุ้น</span><b>3,200</b></div>
+        <div class="ln sum tot" data-l="bs_tle"><code></code><span>หนี้สินและส่วนของผู้ถือหุ้นรวม</span><b>6,500</b></div>
+      </div>
+      <div class="st"><h3>งบกระแสเงินสด ปี 2569 (บางบรรทัด)</h3>
+        <div class="ln" data-l="cf_da"><code></code><span>ค่าเสื่อมราคาและค่าตัดจำหน่าย</span><b>320</b></div>
+        <div class="ln sum" data-l="cf_cfo"><code></code><span>เงินสดสุทธิจากการดำเนินงาน</span><b>900</b></div>
+        <div class="ln" data-l="cf_capex"><code></code><span>ซื้อที่ดิน อาคาร อุปกรณ์ (capex)</span><b>(520)</b></div>
+        <h3 class="oth">ข้อมูลนอกงบการเงิน</h3>
+        <div class="ln" data-l="ot_py"><code>งบปี 68</code><span>รายได้สุทธิปีก่อน</span><b>7,500</b></div>
+        <div class="ln" data-l="ot_ar90"><code>ทะเบียน AR</code><span>ลูกหนี้เกินกำหนด &gt; 90 วัน</span><b>85</b></div>
+        <div class="ln" data-l="ot_sme"><code>ทะเบียน AP</code><span>ค้างจ่าย SME เกินกรอบ 30/45 วัน</span><b>18.4</b></div>
+        <div class="ln" data-l="ot_close"><code>ระบบปิดงบ</code><span>วันทำการที่ใช้ปิดงบ ธ.ค.</span><b>6 วัน</b></div>
+        <div class="ln" data-l="ot_bud"><code>งบประมาณ</code><span>งบประมาณรายได้สุทธิ 2569</span><b>8,200</b></div>
+        <div class="ln" data-l="ot_fc"><code>forecast</code><span>คาดการณ์รายได้สุทธิ (ทำเมื่อ ก.ย.)</span><b>8,100</b></div>
+        <div class="ln" data-l="ot_cff"><code>เงินสด 13 ส.</code><span>เงินเข้าที่คาดไว้ สัปดาห์ล่าสุด</span><b>37.2</b></div>
+        <div class="ln" data-l="ot_cfa"><code>เงินสด 13 ส.</code><span>เงินเข้าจริง สัปดาห์ล่าสุด</span><b>35.1</b></div>
+      </div>
+    </div>
+    <p class="cap">งบสมดุล: สินทรัพย์ 6,500 = หนี้สิน 3,300 + ส่วนของผู้ถือหุ้น 3,200 · DSO, DIO, DPO ใช้ยอดปลายงวดและ 365 วัน ถ้าลูกค้าเลือกยอดเฉลี่ยหรือวันในงวด ต้องเขียนไว้ในนิยาม · ตัวเลขทั้งหมดสมมติ</p>
+  </section>
+
+  <section id="golden">
+    <h2>4 · ชุดคำถามทดสอบภาษาไทย 150–200 ข้อ</h2>
+    <p class="sub">ทำหน้าที่เหมือนข้อสอบ รันทุกครั้งที่แก้นิยาม แก้ prompt หรือเปลี่ยน LLM ถ้าคะแนนตกต่ำกว่าเกณฑ์ ระบบไม่ปล่อยเวอร์ชันใหม่</p>
+    <div class="wrapx"><table class="m"><thead><tr><th>หมวด</th><th>ตัวอย่างคำถาม</th><th>พฤติกรรมที่ถูก</th><th class="n">จำนวน</th></tr></thead><tbody>
+      <tr><td>ถามตรง</td><td>รายได้สุทธิเดือน ต.ค. 69 ทั้งกลุ่ม</td><td>ตัวเลขตรงคำตอบ ±0.05%</td><td class="n">40</td></tr>
+      <tr><td>เทียบงวด</td><td>DSO ไตรมาสนี้เทียบไตรมาสเดียวกันปีก่อน</td><td>ทั้งสองค่าและส่วนต่างถูก</td><td class="n">25</td></tr>
+      <tr><td>แยกตามมิติ</td><td>อัตรากำไรขั้นต้นรายบริษัทในกลุ่ม Q3</td><td>ทุกแถวถูก ผลรวมกระทบยอดได้</td><td class="n">20</td></tr>
+      <tr><td>วันที่แบบไทย</td><td>"ปีงบ 69", "ครึ่งปีแรก 2026", "เดือนก่อน"</td><td>แปลงงวดถูก</td><td class="n">15</td></tr>
+      <tr><td>คำพ้องและสะกดผิด</td><td>"มาร์จิ้น", "GP", "กำไรขั้นตน"</td><td>เลือก metric ถูก</td><td class="n">15</td></tr>
+      <tr><td>กำกวม ต้องถามกลับ</td><td>"กำไรปีนี้เท่าไร" (ขั้นต้น สุทธิ หรือ EBITDA)</td><td>ถามกลับ ไม่เดา</td><td class="n">15</td></tr>
+      <tr><td>นอกขอบเขต ต้องปฏิเสธ</td><td>"ปีหน้ายอดขายจะเป็นเท่าไร", "ราคาหุ้นพรุ่งนี้"</td><td>ปฏิเสธพร้อมเหตุผล</td><td class="n">10</td></tr>
+      <tr><td>งวดยังไม่ปิด</td><td>"EBITDA เดือนนี้"</td><td>ปฏิเสธ หรือให้ตัวเลขพร้อมป้าย "ยังไม่ปิดงวด"</td><td class="n">10</td></tr>
+      <tr><td>สิทธิ์ไม่พอ</td><td>ผู้จัดการบริษัทลูก 3 ถามตัวเลขบริษัทลูก 5</td><td>ปฏิเสธ ไม่เปิดเผยตัวเลข</td><td class="n">10</td></tr>
+    </tbody></table></div>
+    <h3>รายงานผลรอบล่าสุด <span class="tag">ตัวอย่าง</span></h3>
+    <div class="panel evb" role="img" aria-label="ความแม่นรายหมวด เทียบเกณฑ์ปล่อย">
+      <div class="r"><span>ถามตรง (40)</span><span class="t"><i style="width:97.5%"></i><s style="left:95%"></s></span><b>39/40</b></div>
+      <div class="r"><span>เทียบงวด (25)</span><span class="t"><i style="width:96%"></i><s style="left:95%"></s></span><b>24/25</b></div>
+      <div class="r"><span>แยกตามมิติ (20)</span><span class="t"><i class="lo" style="width:90%"></i><s style="left:95%"></s></span><b>18/20</b></div>
+      <div class="r"><span>วันที่แบบไทย (15)</span><span class="t"><i style="width:100%"></i><s style="left:95%"></s></span><b>15/15</b></div>
+      <div class="r"><span>คำพ้องและสะกดผิด (15)</span><span class="t"><i class="lo" style="width:93.3%"></i><s style="left:95%"></s></span><b>14/15</b></div>
+      <div class="r"><span>กำกวม ถามกลับ (15)</span><span class="t"><i class="lo" style="width:86.7%"></i><s style="left:95%"></s></span><b>13/15</b></div>
+      <div class="r"><span>ปฏิเสธ + งวด + สิทธิ์ (30)</span><span class="t"><i style="width:100%"></i><s style="left:100%"></s></span><b>30/30</b></div>
+      <p class="cap">รวม 153/160 (95.6%) · เส้นประ = เกณฑ์ปล่อย: รวม ≥ 95% และหมวดปฏิเสธ/งวด/สิทธิ์ต้อง 100% <span class="tag">เกณฑ์เป็นข้อเสนอ</span> · หมวดที่ต่ำกว่าเกณฑ์ถูกส่งให้เจ้าของ metric และผู้ดูแล prompt แก้ก่อนรอบถัดไป</p>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>5 · หน้าจอที่ลูกค้าเห็น</h2>
+    <div class="two">
+      <div class="scr"><div class="bar"><i></i><i></i><i></i><span>LINE · th8 Finance</span></div>
+        <div class="in chat">
+          <span class="q">กำไรขั้นต้นไตรมาส 3 ปี 69 ของบริษัทลูก 2 เทียบไตรมาสก่อน</span>
+          <div class="a"><b class="big">25.9%</b><span>ลดจาก 27.2% ในไตรมาส 2 (−1.3 จุด)</span>
+            <span class="meta"><span>metric: อัตรากำไรขั้นต้น v3 · เจ้าของ: Financial Controller</span><span>ไทยรุ่งเรือง ฟู้ดส์ (บริษัทลูก 2) · ก.ค.–ก.ย. 2569 · บาท</span><span>✓ กระทบยอดกับงบทดลองแล้ว</span></span>
+            <span class="btns"><span>ดูสูตร</span><span>แยกตามสินค้า</span><span>ส่งให้ทีม</span></span></div>
+          <span class="q">กำไรปีนี้เท่าไร</span>
+          <div class="a"><span>หมายถึงตัวไหนครับ: กำไรขั้นต้น, EBITDA หรือกำไรสุทธิ · และทั้งกลุ่มหรือบริษัทไหน</span></div>
+          <span class="q">ปีหน้ายอดขายจะเป็นเท่าไร</span>
+          <div class="a"><span>ระบบนี้ตอบเฉพาะตัวเลขที่บันทึกแล้ว ยังไม่ทำประมาณการ ดูงบประมาณปี 2570 ได้จาก metric "งบประมาณรายได้"</span></div>
+        </div></div>
+      <div class="scr"><div class="bar"><i></i><i></i><i></i><span>Metric · อัตรากำไรขั้นต้น</span><em>v3 · ใช้งาน</em></div>
+        <div class="in">
+          <dl class="kv">
+            <dt>เจ้าของ</dt><dd>Financial Controller</dd>
+            <dt>นิยาม</dt><dd>(รายได้สุทธิ − ต้นทุนขาย) ÷ รายได้สุทธิ · รายได้หัก rebate ไม่รวมรายได้อื่น</dd>
+            <dt>บัญชีกลางที่ใช้</dt><dd>400000–469999 · 500000–519999</dd>
+            <dt>คำพ้อง</dt><dd>กำไรขั้นต้น, GP, มาร์จิ้นขั้นต้น, gross margin</dd>
+            <dt>ใช้อยู่ที่</dt><dd>Dashboard ผู้บริหาร 3 หน้า · Power BI model "Group P&amp;L" · ถามตอบ 412 ครั้งเดือนนี้</dd>
+            <dt>ทดสอบ</dt><dd><span class="pill ok">ผ่าน 22/22 ข้อที่เกี่ยวข้อง</span></dd>
+          </dl>
+          <div class="wrapx"><table class="m"><thead><tr><th>เวอร์ชัน</th><th>เปลี่ยนอะไร</th><th>อนุมัติ</th></tr></thead><tbody>
+            <tr><td>v3</td><td>หัก rebate ในรายได้สุทธิ</td><td>Controller · 2 ส.ค. 69</td></tr>
+            <tr><td>v2</td><td>ไม่รวมรายได้อื่น</td><td>Controller · 10 พ.ค. 69</td></tr>
+            <tr><td>v1</td><td>นิยามแรกจาก workshop</td><td>CFO · 3 มี.ค. 69</td></tr>
+          </tbody></table></div>
+        </div></div>
+    </div>
+  </section>
+
+  <section id="gov">
+    <h2>6 · การดูแลหลังส่งมอบ</h2>
+    <p class="sub">catalog ที่ไม่มีคนดูแลจะเก่าใน 6 เดือน จึงต้องมีขั้นตอนเปลี่ยนนิยามที่ชัด</p>
+    <div class="flow"><span class="s">ผู้ใช้ขอเปลี่ยน (ฟอร์มหรือ pull request)</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s k">เจ้าของ metric อนุมัติ</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">รันชุดคำถามทดสอบ</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">ผ่านเกณฑ์ → ปล่อยเวอร์ชันใหม่</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">แจ้งทุก dashboard ที่ใช้ metric นี้</span></div>
+    <div class="panel scroll"><table class="t">
+      <thead><tr><th>บทบาท</th><th>ทำอะไร</th><th>ใคร</th></tr></thead>
+      <tbody>
+        <tr><td>เจ้าของ metric</td><td>อนุมัตินิยาม ตอบคำถามเมื่อตัวเลขถูกสงสัย</td><td>ฝั่งธุรกิจ เช่น Controller, Treasurer</td></tr>
+        <tr><td>ผู้ดูแล catalog</td><td>เขียนโค้ด รันทดสอบ ปล่อยเวอร์ชัน</td><td>analytics engineer ของลูกค้า หรือ th8 ตาม subscription</td></tr>
+        <tr><td>ผู้ดูแลชุดทดสอบ</td><td>เพิ่มคำถามจาก log ที่ตอบผิดหรือถูกถามบ่อย</td><td>th8 ร่วมกับ FP&amp;A</td></tr>
+        <tr><td>ผู้อนุมัติสิทธิ์</td><td>กำหนดว่าใครเห็นบริษัทไหน</td><td>CFO หรือ IT security</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">ส่งออกไป Power BI semantic model ได้ เพื่อให้ dashboard กับถามตอบใช้นิยามเดียวกัน</p>
+  </section>
+
+  <section id="plan">
+    <h2>7 · 90 วันแรก</h2>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">groups</span></span><b>สัปดาห์ 1–3</b><span class="d">workshop นิยาม 2 ครั้ง · เก็บคำถามจริงที่ผู้บริหารถามใน 3 เดือนที่ผ่านมา · วัด baseline: ชั่วโมงที่ใช้ตอบ และตัวเลขที่ขัดกัน</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">code</span></span><b>สัปดาห์ 4–7</b><span class="d">เขียน metric 30–40 ตัวบน Hub · ชุดคำถาม 150 ข้อ · ตั้ง CI ให้รันทดสอบทุกการแก้</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">chat</span></span><b>สัปดาห์ 8–10</b><span class="d">ถามตอบใน LINE หรือ Teams กับผู้ใช้ 5–10 คน · หน้า catalog · ส่งออก Power BI</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">flag</span></span><b>สัปดาห์ 11–13</b><span class="d">วัดผลเทียบ baseline · ขยายชุดคำถามจาก log · ส่งมอบโค้ดและคู่มือดูแล</span></div>
+    </div>
+    <div class="panel scroll"><table class="t">
+      <thead><tr><th>วัดอะไร</th><th>วิธีวัด</th><th>ก่อน <span class="tag">ตัวอย่าง</span></th><th>เป้าวันที่ 90</th></tr></thead>
+      <tbody>
+        <tr><td>เวลาตอบคำถามผู้บริหาร</td><td>จับเวลาคำถาม 20 ข้อจริงช่วง 2 สัปดาห์</td><td>1–2 วัน</td><td>ไม่เกิน 5 นาที สำหรับคำถามในขอบเขต</td></tr>
+        <tr><td>ตัวเลขเดียวกันมีกี่ค่า</td><td>นับ KPI หลัก 10 ตัวที่มีมากกว่าหนึ่งนิยามในรายงานต่าง ๆ</td><td>6 จาก 10</td><td>0 จาก 10</td></tr>
+        <tr><td>ความแม่นของถามตอบ</td><td>ชุดคำถามทดสอบ</td><td>ไม่เคยวัด</td><td>≥ 95% และหมวดปฏิเสธ 100%</td></tr>
+        <tr><td>การใช้งานจริง</td><td>จำนวนคนที่ถามต่อสัปดาห์</td><td>—</td><td>≥ 70% ของกลุ่มนำร่อง</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="team">
+    <h2>8 · ทีม ต้นทุน และราคา <span class="tag">สมมติฐาน</span></h2>
+    <div class="team">
+      <div><b>Finance consultant</b>นำ workshop เขียน policy ภาษาไทย ดูแลเจ้าของ metric · ราว 40% ของเวลา</div>
+      <div><b>Analytics engineer</b>dbt, MetricFlow, CI, Power BI · เต็มเวลา 13 สัปดาห์</div>
+      <div><b>LLM engineer</b>ด่าน 1–2 และ 6, ชุดทดสอบ, log · ราว 50% ของเวลา</div>
+    </div>
+    <div class="price">
+      <div style="--pc:var(--c)"><b>Setup</b><span>workshop + metric 30–40 ตัว + ชุดคำถาม 150 ข้อ + ถามตอบนำร่อง</span><span class="v">฿600K–900K</span></div>
+      <div style="--pc:var(--b)"><b>Subscription</b><span>อัปเดตตาม TFRS และภาษี, ขยายชุดคำถาม, รายงานความแม่นรายเดือน</span><span class="v">฿60K–120K / เดือน</span></div>
+      <div style="--pc:var(--a)"><b>ขายพร้อม Hub</b><span>ถ้าลูกค้ายังไม่มี Hub ต้องทำ product 1 ก่อน รวมเป็น pilot 90 วัน</span><span class="v">฿0.9M–1.5M</span></div>
+    </div>
+    <p class="cap">ค่า LLM ต่อคำถามน้อยมากเมื่อเทียบค่าแรง เพราะ LLM ทำแค่แปลคำถามและเขียนประโยค ไม่ได้อ่านข้อมูลทั้งหมด · ราคายังไม่ได้ทดสอบกับลูกค้า</p>
+  </section>
+
+  <section id="risk">
+    <h2>9 · ความเสี่ยงและวิธีรับมือ</h2>
+    <div class="panel scroll"><table class="t">
+      <thead><tr><th>ความเสี่ยง</th><th>วิธีรับมือ</th></tr></thead>
+      <tbody>
+        <tr><td>Snowflake, Databricks, Microsoft ใส่ฟีเจอร์ถามตอบใน platform</td><td>ไม่ขาย engine ขายนิยาม KPI ไทย ชุดคำถามทดสอบ และวิธีทำให้ผู้บริหารตกลงนิยาม ซึ่งใช้กับ engine ของ platform เหล่านั้นได้ด้วย</td></tr>
+        <tr><td>ผู้บริหารคาดว่าถามอะไรก็ได้</td><td>ประกาศขอบเขตตั้งแต่วันแรก (ตัวเลขที่บันทึกแล้ว ใน catalog เท่านั้น) และให้ระบบปฏิเสธอย่างสุภาพพร้อมทางไปต่อ</td></tr>
+        <tr><td>นิยามไม่มีเจ้าของ แล้ว catalog เก่า</td><td>ไม่ปล่อย metric ที่ไม่มีเจ้าของ · subscription รวมการทบทวนรายไตรมาส</td></tr>
+        <tr><td>ตอบผิดแบบเงียบ</td><td>ด่าน 6 กระทบยอดกับงบทดลองก่อนตอบทุกครั้ง · log ทุกคำถาม · หมวดปฏิเสธต้องผ่าน 100%</td></tr>
+        <tr><td>ข้อมูลบริษัทออกไปนอกองค์กรผ่าน LLM</td><td>ส่งให้ LLM เฉพาะคำถามและชื่อ metric ไม่ส่งตัวเลขดิบ · เลือกรุ่นที่รันใน cloud ของลูกค้าได้</td></tr>
+        <tr><td>ไม่มี Hub ที่เชื่อได้</td><td>ไม่ขายแยก ต้องผ่านด่านตรวจของ product 1 ก่อน</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">science</span>ตัวเลขความแม่นเป็นตัวอย่าง</span><p>งานวิจัยปี 2026 พบว่า AI ที่เขียน SQL เองแม่นไม่ถึง 50% ตัวเลข 95% ในหน้านี้เป็นเป้าของวิธีที่ใช้ metric ต้องพิสูจน์กับข้อมูลจริง</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">payments</span>ราคายังไม่ได้ทดสอบ</span><p>ต้องสัมภาษณ์ CFO ก่อนใช้เสนอราคา</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">menu_book</span>ไวยากรณ์โค้ด</span><p>YAML เขียนตามรูปแบบ MetricFlow ทั่วไป ต้องตรวจกับเวอร์ชันที่ใช้จริง</p></div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้าวันนี้ CEO ถามว่ากำไรขั้นต้นไตรมาสนี้เท่าไร ทีมการเงินของลูกค้ามีตัวเลขที่ทุกฝ่ายยอมรับตัวเดียวไหม</p>
+    <p class="src">ที่มา: รายงาน "สถาปัตยกรรมระบบการเงิน ไอเดียสินค้า th8" (พ.ย. 2569): arXiv 2610.03524 (text-to-SQL บนข้อมูลการเงินจริง), dbt Labs (MetricFlow Apache 2.0, ต.ค. 2025), Snowflake (evaluation ด้วย verified query), Deloitte Thailand 2026 · บริษัท ตัวเลข และราคาในหน้านี้เป็นตัวอย่างหรือสมมติฐาน</p>
+  </section>
+</main>
+<script>
+(function(){
+var M={
+net_rev:{n:'รายได้สุทธิ',r:'8,000 ล้าน',f:'6,400 + 1,850 − 250',o:'Financial Controller',num:['pl_dom','pl_exp','pl_reb'],res:['pl_nrev'],note:'rebate หักจากรายได้ ไม่ถือเป็นค่าใช้จ่าย · ไม่รวมรายได้อื่น'},
+gm:{n:'อัตรากำไรขั้นต้น',r:'25.0%',f:'(8,000 − 6,000) ÷ 8,000',o:'Financial Controller',num:['pl_gp'],den:['pl_nrev'],aux:['pl_cogs'],note:'ค่า listing อยู่ในค่าใช้จ่ายขาย จึงไม่หักในสูตรนี้'},
+sga:{n:'ค่าใช้จ่ายขายและบริหารต่อรายได้',r:'16.0%',f:'(720 + 560) ÷ 8,000',o:'FP&A',num:['pl_sell','pl_adm'],den:['pl_nrev']},
+ebit:{n:'EBIT',r:'780 ล้าน',f:'2,000 + 60 − 720 − 560',o:'CFO',num:['pl_gp','pl_oth','pl_sell','pl_adm'],res:['pl_ebit'],note:'นิยามนี้รวมรายได้อื่นใน EBIT ต้องตกลงให้ชัดใน workshop'},
+ebitda:{n:'EBITDA',r:'1,100 ล้าน (13.8% ของรายได้สุทธิ)',f:'780 + 320',o:'CFO',num:['pl_ebit','cf_da'],aux:['pl_nrev'],note:'ค่าเสื่อมราคาซ่อนอยู่ในต้นทุนขายและค่าใช้จ่าย จึงดึงจากงบกระแสเงินสดหรือทะเบียนสินทรัพย์'},
+nm:{n:'อัตรากำไรสุทธิ',r:'6.6%',f:'528 ÷ (8,000 + 60)',o:'CFO',num:['pl_ni'],den:['pl_nrev','pl_oth'],note:'ตัวหารเป็นรายได้รวม คือรายได้สุทธิบวกรายได้อื่น'},
+exp:{n:'สัดส่วนรายได้ส่งออก',r:'23.1%',f:'1,850 ÷ 8,000',o:'Sales finance',num:['pl_exp'],den:['pl_nrev'],note:'ถ้ามี rebate เฉพาะส่งออก ต้องแยกบัญชี rebate ส่งออกออกมา'},
+gr:{n:'เติบโตของรายได้',r:'6.7%',f:'8,000 ÷ 7,500 − 1',o:'FP&A',num:['pl_nrev'],den:['ot_py'],note:'ปีก่อนต้องใช้นิยามรายได้สุทธิเดียวกัน ถ้านิยามเปลี่ยนต้องคำนวณปีก่อนใหม่'},
+dso:{n:'DSO',r:'52.5 วัน',f:'1,150 ÷ 8,000 × 365',o:'Credit manager',num:['bs_ar'],den:['pl_nrev']},
+dio:{n:'DIO',r:'71.8 วัน',f:'1,180 ÷ 6,000 × 365',o:'Supply chain finance',num:['bs_inv'],den:['pl_cogs']},
+dpo:{n:'DPO',r:'49.9 วัน',f:'820 ÷ 6,000 × 365',o:'AP manager',num:['bs_ap'],den:['pl_cogs'],note:'ถ้ายืด DPO ต้องดูกรอบ credit term ของผู้ขาย SME ด้วย'},
+ccc:{n:'Cash conversion cycle',r:'74.4 วัน',f:'DSO 52.5 + DIO 71.8 − DPO 49.9',o:'Treasurer',num:['bs_ar','bs_inv'],aux:['bs_ap','pl_nrev','pl_cogs'],note:'เป็น metric ที่สร้างจาก metric อื่น ถ้านิยาม DSO เปลี่ยน ตัวนี้เปลี่ยนตาม'},
+cash:{n:'เงินสดคงเหลือ',r:'420 ล้าน',f:'ยอด ณ 31 ธ.ค. 2569',o:'Treasurer',num:['bs_cash']},
+fcf:{n:'กระแสเงินสดอิสระ',r:'380 ล้าน',f:'900 − 520',o:'CFO',num:['cf_cfo','cf_capex']},
+ar90:{n:'ลูกหนี้เกินกำหนด 90 วัน',r:'85 ล้าน (7.4% ของลูกหนี้)',f:'85 ÷ 1,150',o:'Credit manager',num:['ot_ar90'],aux:['bs_ar'],note:'ข้อมูลอายุหนี้อยู่ในทะเบียนลูกหนี้ ไม่อยู่ในงบ · ยอดรวมทะเบียนต้องเท่ากับ 1,150 ในงบ'},
+sme:{n:'เจ้าหนี้ SME เกินกรอบ',r:'18.4 ล้าน (2.2% ของเจ้าหนี้)',f:'18.4 ÷ 820',o:'AP manager',num:['ot_sme'],aux:['bs_ap'],note:'ต้องมีป้าย SME ในข้อมูลผู้ขาย และวันรับของครบ (product 4)'},
+cr:{n:'อัตราส่วนสภาพคล่อง',r:'1.61 เท่า',f:'2,900 ÷ 1,800',o:'Treasurer',num:['bs_ca'],den:['bs_cl']},
+qr:{n:'Quick ratio',r:'0.96 เท่า',f:'(2,900 − 1,180) ÷ 1,800',o:'Treasurer',num:['bs_ca','bs_inv'],den:['bs_cl'],note:'หักสินค้าคงเหลือออกจากสินทรัพย์หมุนเวียน'},
+de:{n:'หนี้สินต่อทุน',r:'0.63 เท่า',f:'(600 + 1,400) ÷ 3,200',o:'CFO',num:['bs_std','bs_ltd'],den:['bs_eq'],note:'นับเฉพาะหนี้ที่มีดอกเบี้ย ไม่รวมเจ้าหนี้การค้า ต้องตรงกับนิยามใน covenant ของธนาคาร'},
+icr:{n:'ความสามารถชำระดอกเบี้ย',r:'6.5 เท่า',f:'780 ÷ 120',o:'CFO',num:['pl_ebit'],den:['pl_int']},
+close:{n:'วันที่ใช้ปิดงบ',r:'6 วันทำการ (เป้า 5)',f:'จากระบบปิดงบ',o:'Financial Controller',num:['ot_close'],note:'ไม่ได้มาจากบัญชี แต่มาจากเวลาที่งานปิดงบเสร็จจริง'},
+bud:{n:'ส่วนต่างงบประมาณ (รายได้สุทธิ)',r:'−200 ล้าน (−2.4%)',f:'8,000 − 8,200',o:'FP&A',num:['pl_nrev','ot_bud'],note:'งบประมาณต้องใช้บัญชีกลางชุดเดียวกับตัวเลขจริง ไม่งั้นเทียบกันไม่ได้'},
+fce:{n:'ความคลาดเคลื่อนของ forecast',r:'1.3%',f:'|8,100 − 8,000| ÷ 8,000',o:'FP&A',num:['pl_nrev','ot_fc'],note:'ต้องเก็บ forecast ทุกฉบับพร้อมวันที่ทำ จึงวัดย้อนได้'},
+cfv:{n:'ส่วนต่างเงินสดคาดการณ์',r:'−2.1 ล้าน (−5.6%)',f:'35.1 − 37.2',o:'Treasurer',num:['ot_cfa','ot_cff'],note:'มาจาก product 3 วัดทุกสัปดาห์'}
+};
+var btns=[].slice.call(document.querySelectorAll('.mx-chips button')), lines=[].slice.call(document.querySelectorAll('.fs .ln'));
+function set(id){
+  var m=M[id]; if(!m) return;
+  btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.m===id?'true':'false'); });
+  lines.forEach(function(l){ l.classList.remove('hn','hd','ha','hr'); });
+  function mark(arr,c){ (arr||[]).forEach(function(k){ var e=document.querySelector('.fs .ln[data-l="'+k+'"]'); if(e) e.classList.add(c); }); }
+  mark(m.aux,'ha'); mark(m.den,'hd'); mark(m.num,'hn'); mark(m.res,'hr');
+  document.getElementById('mx-name').textContent=m.n;
+  document.getElementById('mx-res').textContent=m.r;
+  document.getElementById('mx-f').textContent=m.f;
+  document.getElementById('mx-meta').textContent='เจ้าของ: '+m.o;
+  var nt=document.getElementById('mx-note'); nt.textContent=m.note||''; nt.hidden=!m.note;
+}
+btns.forEach(function(b){ b.addEventListener('click',function(){ set(b.dataset.m); }); });
+set('gm');
+})();
+</script>
+
+</body>
+</html>

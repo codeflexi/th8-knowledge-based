@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent S&OP ที่ตัวเลขลงตัว</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: bilingual explainer. Hero = one stock-transfer proposal walking through the gates (agent proposes → locked skill + code computes → tie-out arithmetic → quarantine → spend guard → approval card), with the tie-out drawn as a stock ledger sum. Then chat-on-export vs architecture (ledger), the four layers stacked, the five control-plane gates, cautions, start small. */
+:root { --bg:#f6f3ee; --paper:#fff; --ink:#1d2420; --muted:#5d655f; --rule:#e2ddd3;
+  --pine:#1f4d3a; --pine-s:#dfece5; --rust:#c8643c; --rust-s:#f8e6dc; --slate:#3c5a78; --slate-s:#e2eaf3;
+  --a:var(--pine); --a-soft:var(--pine-s); --b:var(--rust); --b-soft:var(--rust-s); --c:var(--slate); --c-soft:var(--slate-s);
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141714; --paper:#1d221f; --ink:#e8ece9; --muted:#a6afa9; --rule:#343c37;
+  --pine:#86cfac; --pine-s:#18342a; --rust:#f0a07c; --rust-s:#3b2519; --slate:#9ab8d8; --slate-s:#1d2a38;
+  --a:var(--pine); --a-soft:var(--pine-s); --b:var(--rust); --b-soft:var(--rust-s); --c:var(--slate); --c-soft:var(--slate-s);
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141714; --paper:#1d221f; --ink:#e8ece9; --muted:#a6afa9; --rule:#343c37;
+  --pine:#86cfac; --pine-s:#18342a; --rust:#f0a07c; --rust-s:#3b2519; --slate:#9ab8d8; --slate-s:#1d2a38;
+  --a:var(--pine); --a-soft:var(--pine-s); --b:var(--rust); --b-soft:var(--rust-s); --c:var(--slate); --c-soft:var(--slate-s);
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.en{display:block;font-size:.8em;font-weight:400;color:var(--muted);margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em}
+/* gate walk */
+.walk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:20px;background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.st{padding:14px 12px;display:grid;gap:6px;align-content:start;border-right:1px solid var(--rule);position:relative}
+.st:last-child{border-right:0;background:var(--pine-s)}
+.st .k{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.st .ms{font-size:26px;color:var(--pine)}
+.st.gate .ms{color:var(--rust)}
+.st b{font-size:15.5px;line-height:1.3}
+.st p{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.st .en{font-size:12px}
+.tie{grid-column:1/-1;border-top:1px solid var(--rule);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--bg)}
+.sum{display:grid;grid-template-columns:auto auto;gap:2px 18px;font-variant-numeric:tabular-nums;font-size:15px}
+.sum span:nth-child(even){text-align:right;font-weight:600}
+.sum .ln{grid-column:1/-1;border-top:2px solid var(--ink);margin:4px 0}
+.sum .ok{color:var(--pine)}
+.tie p{margin:0;font-size:14px}
+.tie .en{font-size:12.5px}
+@media (max-width:980px){.walk{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3){border-right:0}.st:nth-child(-n+3){border-bottom:1px solid var(--rule)}}
+@media (max-width:560px){.walk{grid-template-columns:1fr}.st{border-right:0;border-bottom:1px solid var(--rule)}.tie{grid-template-columns:1fr}}
+/* layers */
+.stack{display:grid;gap:8px}
+.lyr{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start;border-radius:12px;padding:12px 14px;background:var(--paper);border:1px solid var(--rule)}
+.lyr .n{font-size:13px;font-weight:600;color:var(--muted)}
+.lyr b{display:block;font-size:17px}
+.lyr .en{font-size:12.5px}
+.lyr p{margin:0;font-size:14px}
+.lyr.core{border:2px solid var(--pine)}
+.lyr.gw{border:2px solid var(--rust);background:var(--rust-s)}
+.lyr.ctl{background:var(--pine);color:#fff;border-color:var(--pine)} .lyr.ctl .n,.lyr.ctl .en{color:#d7e8df}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips span{font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:2px 9px;background:var(--bg)}
+.lyr.ctl .chips span{background:transparent;border-color:#7fae96;color:#fff}
+@media (max-width:640px){.lyr{grid-template-columns:1fr}}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">ถอดบทเรียน · Supply-chain-centric agentic architecture · Nguyen Tran</p>
+  <h1>AI วางแผนได้ แต่ตัวเลขต้องลงตัวก่อนถึงคน<span class="en">AI may plan, but the numbers must tie out before a person sees them</span></h1>
+  <p class="lead">pilot AI ซัพพลายเชนส่วนใหญ่ติด เพราะเอาแชตไปต่อกับไฟล์ export จาก ERP ภาพนี้เสนอโครงที่ทุกข้อเสนอของ agent ต้องผ่านสูตรล็อก ด่านกระทบยอด และคนอนุมัติ<span class="en">Most supply chain AI pilots stall because a chat is bolted onto ERP exports. Here every agent proposal passes locked formulas, a tie-out gate and a human sign-off.</span></p>
+  <div class="walk">
+    <div class="st"><span class="k">1 · เสนอ · PROPOSE</span><span class="ms" aria-hidden="true">smart_toy</span><b>agent เสนอโอนสต็อก 1,200 ลัง</b><p>คลังเหนือล้น คลังใต้ใกล้ขาด<span class="en">Transfer 1,200 cases north → south</span></p></div>
+    <div class="st"><span class="k">2 · คำนวณ · COMPUTE</span><span class="ms" aria-hidden="true">function</span><b>สูตรล็อก + โค้ดคิดเลข</b><p>DIO, OTIF จาก SKILL.md · Python/SQL ไม่ใช่โมเดล<span class="en">Locked skill, deterministic math</span></p></div>
+    <div class="st gate"><span class="k">3 · ด่าน · TIE-OUT</span><span class="ms" aria-hidden="true">balance</span><b>ยอดสต็อกต้องลงตัว</b><p>ไม่ลงตัว = ไม่ส่งต่อ<span class="en">Zero-tolerance reconciliation</span></p></div>
+    <div class="st gate"><span class="k">4 · ด่าน · QUARANTINE</span><span class="ms" aria-hidden="true">block</span><b>ข้อมูลขาดต้องกัก</b><p>SKU ไม่มี lead time ห้ามเดาเป็นศูนย์<span class="en">Never impute zero lead times</span></p></div>
+    <div class="st gate"><span class="k">5 · ด่าน · SPEND</span><span class="ms" aria-hidden="true">payments</span><b>เพดานตามอำนาจ</b><p>มูลค่าโอนเทียบ DOA และ safety stock<span class="en">Role &amp; DOA guardrails</span></p></div>
+    <div class="st"><span class="k">6 · คนเซ็น · SIGN-OFF</span><span class="ms" aria-hidden="true">task_alt</span><b>การ์ดอนุมัติใน Teams</b><p>หัวหน้าวางแผนกดอนุมัติ มีบันทึก<span class="en">Approval card, logged</span></p></div>
+    <div class="tie">
+      <div class="sum" role="img" aria-label="ยอดยกมา 8,400 บวกรับ 3,000 ลบส่ง 5,100 ลบปรับยอด 300 เท่ากับยอดยกไป 6,000 ลงตัว">
+        <span>ยอดยกมา · Opening</span><span>8,400</span>
+        <span>+ รับเข้า · Receipts</span><span>3,000</span>
+        <span>− ส่งออก · Shipments</span><span>5,100</span>
+        <span>− ปรับยอด/ของเสีย · Adjustments</span><span>300</span>
+        <span class="ln"></span>
+        <span>= ยอดยกไป · Closing</span><span class="ok">6,000 ✓</span>
+      </div>
+      <p>ด่านที่ 3 ในตัวอย่างนี้ โพสต์ต้นฉบับเขียนแค่ ยกมา + รับ − ส่ง = ยกไป งานจริงต้องมีแถวปรับยอด ของเสีย และของระหว่างทางด้วย ไม่อย่างนั้นด่านจะเตือนผิดตลอด <span class="tag">ตัวอย่างสมมติ</span><span class="en">The post's formula omits adjustments, scrap and in-transit; real tie-outs need them.</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>แชตต่อไฟล์ export vs สถาปัตยกรรม<span class="en">Chat on exports vs an architecture</span></h2>
+  <div class="ledger">
+    <div class="r"><span class="dim">ตัวเลข · Math</span><span class="from">โมเดลคิดเอง · model guesses</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">โค้ดคิด ทดสอบได้ · deterministic code</span></div>
+    <div class="r"><span class="dim">สูตร KPI · KPI formulas</span><span class="from">แต่ละคนเขียน prompt เอง</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">SKILL.md มีเวอร์ชันและเจ้าของ</span></div>
+    <div class="r"><span class="dim">ข้อมูล · Data</span><span class="from">Excel จากอีเมล</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">API/MCP + MDM ที่สะอาด</span></div>
+    <div class="r"><span class="dim">ข้อมูลขาด · Gaps</span><span class="from">เดาเป็นศูนย์เงียบ ๆ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">กักไว้ แจ้งเจ้าของ · quarantine</span></div>
+    <div class="r"><span class="dim">การลงมือ · Action</span><span class="from">สร้าง PO เอง</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เสนอ แล้วคนเซ็นตามเพดาน</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สี่ชั้นของสถาปัตยกรรม<span class="en">The four layers</span></h2>
+  <div class="stack">
+    <div class="lyr"><span class="n">1 · EXPERIENCE<span class="en">ชั้นที่คนใช้</span></span><div><b>มาหาคนตรงจุดที่ต้องตัดสิน</b><p>control tower, การ์ดอนุมัติใน Slack/Teams, copilot ใน ERP, HTML brief · ผู้ใช้: planner, buyer/3PL และ agent ของ supplier<span class="en">Exception briefs and approval cards, not another dashboard</span></p></div></div>
+    <div class="lyr core"><span class="n">2 · AGENTIC PLATFORM<span class="en">แกน agent</span></span><div><b>แยกตรรกะธุรกิจออกจากกลไกทำงาน</b><p>โดเมน: inventory/DIO · demand bias · supplier OTIF · BOM/capacity · ค่าขนส่ง · S&amp;OP pre-read<span class="en">Domain logic separate from the execution framework</span></p><div class="chips"><span>SKILL.md library</span><span>multi-agent orchestration</span><span>RAG สัญญาและ BOM</span><span>Python/SQL math</span><span>memory ข้ามรอบ</span><span>human sign-off</span></div></div></div>
+    <div class="lyr gw"><span class="n">3 · INTEGRATION + GATEWAY<span class="en">ประตูเดียว</span></span><div><b>ต่อทุกระบบผ่าน API/MCP gateway</b><p>ERP, APS/IBP, WMS, TMS, SRM, FP&amp;A · ASN/IoT event · tool catalog ที่ตรวจแล้ว · ข้อมูลหลัก SKU, BOM, lead time<span class="en">One gateway, verified tools, clean master data</span></p></div></div>
+    <div class="lyr ctl"><span class="n">4 · CONTROL PLANE<span class="en">ชั้นกำกับ</span></span><div><b>ห้าด่านที่ทุกคำขอต้องผ่าน</b><div class="chips"><span>อำนาจ role/DOA · IAM</span><span>ทะเบียนเวอร์ชัน skill</span><span>tie-out ไม่ยอมคลาด</span><span>กักข้อมูลขาด</span><span>เพดาน safety stock และ PO</span></div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง<span class="en">Read with care</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">query_stats</span>80% ไม่มีแหล่ง</span><p>โพสต์ไม่อ้างที่มา ใกล้สุดคือ Gartner (2026): มีเพียง 17% ของ pilot ที่ขยายผลได้ ทิศทางเดียวกัน คนละนิยาม · Unsourced; Gartner reports 17% scale.</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">fact_check</span>ยังไม่มี evals</span><p>ชั้นกำกับไม่มีการวัดความแม่นของ agent เช่น WAPE หรือผลเสนอที่คนแก้ · No agent evals in the control plane.</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">database</span>MDM มาก่อน</span><p>ถ้า lead time และ BOM ยังไม่สะอาด จะติดที่ชั้นข้อมูลก่อน AI · Master data comes first.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ · Start tomorrow</h3>
+    <div class="fields">
+      <div class="fd"><span>ล็อก · Lock</span>สูตร OTIF ให้ทุกฝ่ายใช้ตรงกัน · One OTIF formula</div>
+      <div class="fd"><span>นับ · Count</span>SKU ที่ไม่มี lead time · SKUs with no lead time</div>
+      <div class="fd"><span>เริ่ม · Start</span>agent อ่านอย่างเดียว: S&amp;OP pre-read · Read-only pre-read first</div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">ห้อง S&amp;OP ของคุณ เถียงกันเรื่องการตัดสินใจ หรือเถียงกันเรื่องตัวเลข<span class="en" style="font-size:.7em">Does your S&amp;OP meeting argue about decisions, or about numbers?</span></p>
+  <p class="src">ที่มา · Source: ภาพและโพสต์ "Supply-chain-centric agentic architecture" โดย Nguyen Tran (2026) · <a href="https://www.gartner.com/en/newsroom/press-releases/2026-04-29-gartner-survey-finds-technology-integration-and-talent-perceived-as-key-roadblocks-to-scaling-ai-in-supply-chain">Gartner 2026</a> · <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">MCP → Linux Foundation</a> · ตัวอย่างตัวเลขและการตีความเป็นของเรา · โน้ต 2026-12-01-supply-chain-agentic-architecture</p>
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · Measure first, then scale · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

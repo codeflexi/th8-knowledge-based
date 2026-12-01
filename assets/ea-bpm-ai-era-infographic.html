@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หลักการ EA/BPM ในยุค AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: hero = where the effort goes, drawn as two stacked bars (head · middle · tail) before and with AI — the middle shrinks, head and tail stay; then a 14-framework verdict matrix (more important · change the way · partly outdated) with what to add; the five missing pieces; cautions and close. */
+:root { --bg:#f4f6f8; --paper:#fff; --ink:#1c2230; --muted:#5d6475; --rule:#dfe3ea;
+  --up:#2f7a55; --ups:#e2f2e9; --chg:#2f6fe0; --chgs:#e3ebfb; --old:#c0712a; --olds:#fbeedd;
+  --hd:#6b4bc4; --md:#a9b2c2; --tl:#2f7a55; --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#13161c; --paper:#1c2029; --ink:#e7e9f0; --muted:#a4a9b9; --rule:#343949;
+  --up:#82d1a2; --ups:#1b3326; --chg:#8fb2f2; --chgs:#1d2a44; --old:#f0b07a; --olds:#3a2818;
+  --hd:#b6a1f2; --md:#5a6273; --tl:#82d1a2; --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#13161c; --paper:#1c2029; --ink:#e7e9f0; --muted:#a4a9b9; --rule:#343949;
+  --up:#82d1a2; --ups:#1b3326; --chg:#8fb2f2; --chgs:#1d2a44; --old:#f0b07a; --olds:#3a2818;
+  --hd:#b6a1f2; --md:#5a6273; --tl:#82d1a2; --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+.eff{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin-top:18px;display:grid;gap:12px}
+.er{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.er .l b{display:block;font-size:15px}.er .l span{font-size:12.5px;color:var(--muted)}
+.bar{display:flex;height:44px;border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:600}
+.bar span{display:flex;align-items:center;justify-content:center;color:#fff;padding:0 6px;text-align:center;line-height:1.15}
+.bar .h{background:var(--hd)} .bar .m{background:var(--md);color:var(--ink)} .bar .t{background:var(--tl)}
+.ecap{font-size:13.5px;color:var(--muted);margin:0}
+@media (max-width:600px){.er{grid-template-columns:1fr}}
+.mx{width:100%;border-collapse:collapse;font-size:14px}
+.mx th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 6px}
+.mx th.c{text-align:center}
+.mx td{border-bottom:1px solid var(--rule);padding:9px 6px;vertical-align:middle}
+.mx td.c{text-align:center}
+.mx td:first-child{font-weight:600}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%}
+.d-up{background:var(--up)} .d-chg{background:var(--chg)} .d-old{background:var(--old)}
+.add{font-size:13px;color:var(--muted)}
+@media (max-width:720px){.mx thead{display:none}.mx tr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--rule)}.mx td{border:0;padding:0}.mx td.c:empty{display:none}.mx td:first-child{grid-column:1/-1}.mx td.add{grid-column:1/-1}}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+.lg .dot{width:12px;height:12px;vertical-align:-1px;margin-right:5px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.fv{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--hd);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}
+.fv .ms{font-size:26px;color:var(--hd)}
+.fv b{font-size:15px}.fv p{margin:0;font-size:13.5px;color:var(--muted)}
+@media (max-width:900px){.five{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.five{grid-template-columns:1fr}}
+
+.lk{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-weight:400;font-size:12.5px}
+.lk a{color:var(--chg);text-decoration:none;border-bottom:1px solid var(--rule)}
+.lk a:hover{border-bottom-color:var(--chg)}
+.local-only{display:none}
+html.is-local .local-only{display:inline}
+.chain{font-size:14px;font-weight:600;color:var(--hd);overflow-wrap:anywhere}
+.skl{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--ink)}
+.sk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.sk .n{font-size:30px;font-weight:600;color:var(--hd);line-height:1}
+.sk .t{margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.sk .t code{font-size:18px;font-weight:600;color:var(--ink);background:none;padding:0}
+.sk .lad{font-size:12.5px;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:1px 9px}
+.sk dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;margin:0;font-size:14.5px}
+.sk dt{color:var(--muted);font-size:13px}
+.sk dd{margin:0}
+.pr{display:flex;gap:8px;align-items:flex-start;background:var(--chgs);border-radius:8px;padding:9px 12px;margin:10px 0 0;font-size:14px;overflow-wrap:anywhere}
+.pr .ms{font-size:18px;color:var(--chg);margin-top:2px}
+.tips{margin-top:16px;display:grid;gap:8px;font-size:14.5px}
+.tips p{margin:0}
+@media (max-width:600px){.sk dl{grid-template-columns:1fr}.sk dt{margin-top:4px}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">สังเคราะห์ 14 กรอบที่ถอดบทเรียน · 30 พ.ย.–1 ธ.ค. 2026</p>
+  <h1>หลักการไม่ตกยุค ที่ตกยุคคือการใช้แบบช้าและเน้นเอกสาร</h1>
+  <p class="lead">AI ทำให้งานช่วงกลาง คือวาด ร่าง เขียนเอกสาร และสร้างระบบ ถูกลงมาก แต่หัวกับท้าย คือเลือก ให้ความหมาย กำหนดอำนาจ และวัดคุณค่า มีค่ามากขึ้น</p>
+  <div class="eff" role="img" aria-label="แรงงานในงาน architecture แบ่งหัว กลาง ท้าย ก่อนและหลังมี AI">
+    <div class="er"><span class="l"><b>ก่อนมี AI</b>แรงทั้งหมด 100</span><div class="bar"><span class="h" style="width:20%">หัว · เลือก ความหมาย</span><span class="m" style="width:60%">กลาง · วาด ร่าง เอกสาร สร้าง</span><span class="t" style="width:20%">ท้าย · อำนาจ วัดผล</span></div></div>
+    <div class="er"><span class="l"><b>มี AI ช่วย</b>แรงทั้งหมด ~55</span><div class="bar" style="width:55%"><span class="h" style="width:36%">หัว</span><span class="m" style="width:27%">กลาง</span><span class="t" style="width:37%">ท้าย</span></div></div>
+    <p class="ecap">ช่วงกลางเหลือราวหนึ่งในสี่ หัวกับท้ายเท่าเดิมจึงกลายเป็นงานหลัก <span class="tag">สัดส่วนเป็นภาพอธิบาย ไม่ใช่ข้อมูลวัดจริง</span></p>
+  </div>
+</section>
+
+<section>
+  <h2>14 กรอบ อยู่ตรงไหน</h2>
+  <p><span class="tag">ความเห็น</span></p>
+  <p class="add">ลิงก์ใต้ชื่อกรอบ: Infographic และ Replica เปิดไฟล์ในคลังเมื่อเปิดหน้านี้จากเครื่อง หรือเปิดเวอร์ชันออนไลน์ (ส่วนตัว) เมื่อเปิดจากเว็บ · โน้ต .md แสดงเฉพาะตอนเปิดจากเครื่อง</p>
+  <table class="mx">
+    <thead><tr><th>กรอบ</th><th class="c">สำคัญขึ้น</th><th class="c">เปลี่ยนวิธีทำ</th><th class="c">ส่วนย่อยล้าสมัย</th><th>ต้องเติม</th></tr></thead>
+    <tbody>
+      <tr><td>Gears of Business Value<span class="lk"><a class="local-only" href="../notes/2026-12-01-gears-of-business-value.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"><span class="dot d-up" aria-label="สำคัญขึ้น"></span></td><td class="c"></td><td class="c"></td><td class="add">วัด value realization ที่รวมผลจาก agent</td></tr>
+      <tr><td>Strategy to Pilots (capability + value stream)<span class="lk"><a class="local-only" href="../notes/2026-12-01-strategy-to-pilots-capabilities-value-streams.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"><span class="dot d-up" aria-label="สำคัญขึ้น"></span></td><td class="c"></td><td class="c"></td><td class="add">ให้ AI ร่าง capability และ heat map</td></tr>
+      <tr><td>Ontology-driven AI<span class="lk"><a class="local-only" href="../notes/2026-11-30-ontology-driven-ai-reference-architecture.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"><span class="dot d-up" aria-label="สำคัญขึ้น"></span></td><td class="c"></td><td class="c"></td><td class="add">เริ่มทีละ domain</td></tr>
+      <tr><td>Governance vs Control Plane<span class="lk"><a class="local-only" href="../notes/2026-11-30-ai-governance-vs-ai-control-plane.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"><span class="dot d-up" aria-label="สำคัญขึ้น"></span></td><td class="c"></td><td class="c"></td><td class="add">เป็นกรอบยุค AI อยู่แล้ว</td></tr>
+      <tr><td>5 คำถามบอร์ด<span class="lk"><a class="local-only" href="../notes/2026-11-30-board-5-questions-ai-budget.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"><span class="dot d-up" aria-label="สำคัญขึ้น"></span></td><td class="c"></td><td class="c"></td><td class="add">ความเข้มตามความเสี่ยง</td></tr>
+      <tr><td>ERP แกนกลาง (agent เสนอ กติกาตัดสิน)<span class="lk"><a class="local-only" href="../notes/2026-11-30-ledger-core-erp-thought-machine.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)สินค้า TH8 (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"><span class="dot d-up" aria-label="สำคัญขึ้น"></span></td><td class="c"></td><td class="c"></td><td class="add">ชั้นกติกาที่เป็นโค้ด</td></tr>
+      <tr><td>วางแผนโครงการ 6 ขั้น<span class="lk"><a class="local-only" href="../notes/2026-11-30-project-planning-6-steps-ai-era.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"><span class="dot d-chg" aria-label="เปลี่ยนวิธีทำ"></span></td><td class="c"></td><td class="add">หัวแน่น กลางสั้น ท้ายถี่</td></tr>
+      <tr><td>Minimum Viable Business Architecture<span class="lk"><a class="local-only" href="../notes/2026-12-01-minimum-viable-business-architecture.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"><span class="dot d-chg" aria-label="เปลี่ยนวิธีทำ"></span></td><td class="c"></td><td class="add">ชั้น &quot;ใครทำ&quot; ต้องมี agent</td></tr>
+      <tr><td>BMC → กระบวนการ<span class="lk"><a class="local-only" href="../notes/2026-12-01-business-model-canvas-to-processes.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"><span class="dot d-chg" aria-label="เปลี่ยนวิธีทำ"></span></td><td class="c"></td><td class="add">ระบุกระบวนการที่ agent ทำ</td></tr>
+      <tr><td>BPI · BPRd · BPR · BPT<span class="lk"><a class="local-only" href="../notes/2026-12-01-process-change-to-business-model-change.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"><span class="dot d-chg" aria-label="เปลี่ยนวิธีทำ"></span></td><td class="c"></td><td class="add">ทำ heatmap BMC ทุกครั้งที่ใส่ AI</td></tr>
+      <tr><td>FDE decision framework<span class="lk"><a class="local-only" href="../notes/2026-11-30-fde-decision-making-framework.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"><span class="dot d-chg" aria-label="เปลี่ยนวิธีทำ"></span></td><td class="c"></td><td class="add">แผนส่งมอบและคนดูแลต่อ</td></tr>
+      <tr><td>50 กลไกทีม EA<span class="lk"><a class="local-only" href="../notes/2026-11-30-ea-team-50-operational-mechanisms.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"><span class="dot d-chg" aria-label="เปลี่ยนวิธีทำ"></span></td><td class="c"></td><td class="add">ตัววัดผลทีม EA</td></tr>
+      <tr><td>BPM CoE (2009)<span class="lk"><a class="local-only" href="../notes/2026-12-01-bpm-center-of-excellence-framework.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"></td><td class="c"><span class="dot d-old" aria-label="ส่วนย่อยล้าสมัย"></span></td><td class="add">process mining · RPA · AI agent · evals</td></tr>
+      <tr><td>91 meta-object ของ Layered EA<span class="lk"><a class="local-only" href="../notes/2026-11-30-layered-ea-meta-objects-90-day-sprint.md">โน้ต .md</a>Infographic (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)Replica (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)</span></td><td class="c"></td><td class="c"></td><td class="c"><span class="dot d-old" aria-label="ส่วนย่อยล้าสมัย"></span></td><td class="add">เพิ่มชนิด agent · model · eval และไม่ต้องครบก่อนใช้</td></tr>
+    </tbody>
+  </table>
+  <div class="lg"><span><span class="dot d-up"></span>สำคัญขึ้น 6</span><span><span class="dot d-chg"></span>เปลี่ยนวิธีทำ 6</span><span><span class="dot d-old"></span>ส่วนย่อยล้าสมัย 2</span></div>
+</section>
+
+<section>
+  <h2>ห้าเรื่องที่กรอบเดิมยังขาด</h2>
+  <div class="five">
+    <div class="fv"><span class="ms" aria-hidden="true">smart_toy</span><b>Agent เป็นผู้ทำงาน</b><p>ใน lane, role และชั้น "ใครทำ" ต้องบอกว่าคนหรือ agent และใช้สิทธิ์ใคร</p></div>
+    <div class="fv"><span class="ms" aria-hidden="true">traffic</span><b>ควบคุมตอนระบบทำงาน</b><p>นโยบายต้องตัดสินทุกคำขอ ไม่ใช่อยู่แค่ในเอกสาร</p></div>
+    <div class="fv"><span class="ms" aria-hidden="true">fact_check</span><b>ประเมินคำตอบ AI</b><p>กระบวนการเร็วแต่ตอบผิด ทำลายคุณค่า ต้องมี evals</p></div>
+    <div class="fv"><span class="ms" aria-hidden="true">hub</span><b>ชั้นความหมาย</b><p>AI ต้องรู้ว่าข้อมูลหลายระบบเป็นเรื่องเดียวกัน</p></div>
+    <div class="fv"><span class="ms" aria-hidden="true">update</span><b>อัปเดตเร็ว</b><p>แอปและ agent เกิดทุกสัปดาห์ แผนผังรายปีไม่ทัน</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">edit_note</span>ทั้งหน้าเป็นความเห็น</span><p>สังเคราะห์จากการอ่านกรอบ 14 ตัว ไม่ได้มาจากงานวิจัยที่วัดผลในยุค AI</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">tune</span>ขึ้นกับบริบท</span><p>องค์กรที่ยังไม่ใช้ AI agent อาจยังไม่ต้องเติมห้าเรื่องทันที</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">gavel</span>ความรับผิดชอบยังเป็นของคน</span><p>AI อาจช่วยตัดสินใจมากขึ้น แต่อำนาจและความรับผิดชอบทางกฎหมายยังอยู่ที่คน</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>ชุด skill วิเคราะห์ธุรกิจ ใช้ตามลำดับนี้</h2>
+  <p>สร้างจากกรอบในหน้านี้ เรียงตามขั้นบริการของ TH8 แต่ละ skill ส่งตารางให้ตัวถัดไปด้วย ID เดียวกัน (OPP · capability · P1 · action) จึงตามรอยจากกลยุทธ์ถึงการควบคุม agent ได้ <span class="tag">skill อยู่ใน ~/.claude/skills</span></p>
+  <p class="chain" aria-label="ลำดับการใช้ skill">business-scan → capability-to-pilots → value-stream-analysis → bpmn-process-analysis → ai-pilot-case → agent-control-design → thai-infographic</p>
+  <ol class="skl">
+    <li class="sk">
+      <span class="n">1</span>
+      <div class="b">
+        <p class="t"><code>business-scan</code><span class="lad">Workflow Check · สัปดาห์แรกของ Diagnostic</span></p>
+        <dl>
+          <dt>เพื่ออะไร</dt><dd>ดูภาพธุรกิจทั้งตัว แล้วหาจุดที่น่าลงทุน 3–5 จุด</dd>
+          <dt>ทำงานอย่างไร</dt><dd>BMC 9 ช่อง → กลุ่มกระบวนการ → ไล่แปดเฟืองหาจุดที่หลวม → ให้คะแนนผลต่อ BMC แบบ BPI ถึง BPT</dd>
+          <dt>ได้อะไร</dt><dd>ตารางโอกาส OPP-1… พร้อม value driver ทางแก้ที่ง่ายที่สุด และ skill ที่ควรใช้ต่อ</dd>
+        </dl>
+        <p class="pr"><span class="ms" aria-hidden="true">chat</span>สแกนธุรกิจบริษัทผลิตชิ้นส่วนยานยนต์ในระยอง พนักงาน 600 คน ใช้ SAP B1 สัปดาห์หน้าจะคุยกับ MD ครั้งแรก ควรใช้ AI ตรงไหนก่อน</p>
+      </div>
+    </li>
+    <li class="sk">
+      <span class="n">2</span>
+      <div class="b">
+        <p class="t"><code>capability-to-pilots</code><span class="lad">Diagnostic</span></p>
+        <dl>
+          <dt>เพื่ออะไร</dt><dd>เลือกจุดลงทุนจากกลยุทธ์ แล้วแปลงเป็น pilot ไม่เกิน 3 ตัว</dd>
+          <dt>ทำงานอย่างไร</dt><dd>เป้าหมาย → capability map L1/L2 → heat map (ความสำคัญ × ความพร้อม) → ทางแก้ → เลือก value stream → pilot P1–P3 ตรวจโมเดลด้วย c2p.py</dd>
+          <dt>ได้อะไร</dt><dd>heat map ที่บอกสูตร · capability ที่ใช้ร่วมมาก · pilot พร้อม KPI และตารางตามรอยถึงเป้าหมาย</dd>
+        </dl>
+        <p class="pr"><span class="ms" aria-hidden="true">chat</span>ทำ capability map กับ heat map ของกลุ่มโรงแรม 12 แห่ง เป้าคือเพิ่มจองตรงจาก 18% เป็น 30% แล้วเลือก pilot ไม่เกิน 3 ตัว</p>
+      </div>
+    </li>
+    <li class="sk">
+      <span class="n">3</span>
+      <div class="b">
+        <p class="t"><code>value-stream-analysis</code><span class="lad">Diagnostic (เจาะหนึ่งสาย)</span></p>
+        <dl>
+          <dt>เพื่ออะไร</dt><dd>เจาะ value stream ที่เลือกว่าติดที่ stage ไหน</dd>
+          <dt>ทำงานอย่างไร</dt><dd>แตก stage → แมปกับ capability ระบบ ข้อมูล และผู้ทำ (คน หรือ agent) → ให้คะแนน → หาคอขวด</dd>
+          <dt>ได้อะไร</dt><dd>ตาราง stage · cross-map · gap score · คอขวดพร้อมหลักฐาน</dd>
+        </dl>
+        <p class="pr"><span class="ms" aria-hidden="true">chat</span>วิเคราะห์ value stream เปิดสาขาใหม่ของ CJ แบบเต็ม หาว่าคอขวดอยู่ stage ไหน</p>
+      </div>
+    </li>
+    <li class="sk">
+      <span class="n">4</span>
+      <div class="b">
+        <p class="t"><code>bpmn-process-analysis</code><span class="lad">Diagnostic → Pilot Sprint</span></p>
+        <dl>
+          <dt>เพื่ออะไร</dt><dd>ลงรายละเอียดขั้นตอนใน stage ที่เป็นคอขวด</dd>
+          <dt>ทำงานอย่างไร</dt><dd>AS-IS ที่ถูกหลัก BPMN → ตั้งคำถามสี่มุม (จุดตัดสินใจ การส่งต่อ ข้อยกเว้น ความติดขัด) → TO-BE ที่มี lane ของ agent และจุดให้คนอนุมัติ</dd>
+          <dt>ได้อะไร</dt><dd>แผนภาพ AS-IS และ TO-BE · ตารางข้อค้นพบ · ตัวชี้วัดก่อนและหลัง · ไฟล์ BPMN XML</dd>
+        </dl>
+        <p class="pr"><span class="ms" aria-hidden="true">chat</span>ทำ AS-IS TO-BE กระบวนการรับใบแจ้งหนี้ supplier จนบันทึกลง SAP B1 หาคอขวดและจุดที่ agent ช่วยได้</p>
+      </div>
+    </li>
+    <li class="sk">
+      <span class="n">5</span>
+      <div class="b">
+        <p class="t"><code>ai-pilot-case</code><span class="lad">Pilot Sprint</span></p>
+        <dl>
+          <dt>เพื่ออะไร</dt><dd>ทำข้อเสนอ pilot ที่บอร์ดหรือ CFO อนุมัติได้ และวัดผลได้จริง</dd>
+          <dt>ทำงานอย่างไร</dt><dd>จัดระดับความเสี่ยง → ตอบ 7 คำถามบอร์ด → เลือกทางแก้ที่ง่ายที่สุด → ด่าน FDE → KPI (ไม่มี baseline เขียนว่า ต้องวัดก่อน) → แผน 90 วันพร้อมด่าน</dd>
+          <dt>ได้อะไร</dt><dd>one-pager · ตาราง KPI · เกณฑ์ไปต่อ ปรับ หยุด · แผน 90 วัน · สูตรมูลค่าโดยไม่เดา ROI</dd>
+        </dl>
+        <p class="pr"><span class="ms" aria-hidden="true">chat</span>ทำ business case กับแผน 90 วันเสนอ CFO: ใช้ AI อ่านใบแจ้งหนี้ supplier 1,500 ใบต่อเดือนแล้วบันทึกลง SAP B1</p>
+      </div>
+    </li>
+    <li class="sk">
+      <span class="n">6</span>
+      <div class="b">
+        <p class="t"><code>agent-control-design</code><span class="lad">Pilot Sprint → Adoption Coach</span></p>
+        <dl>
+          <dt>เพื่ออะไร</dt><dd>กำหนดว่า agent ทำอะไรได้เอง อะไรต้องให้คนอนุมัติ ก่อนเปิดใช้จริง</dd>
+          <dt>ทำงานอย่างไร</dt><dd>ทำรายการทุกการกระทำ → ประเมินความเสี่ยง → ระดับอิสระสี่ระดับพร้อมเพดานและคนรับผิดชอบ → agent เสนอ กติกาตัดสิน → ศัพท์กลาง → ชุดทดสอบ</dd>
+          <dt>ได้อะไร</dt><dd>ตารางสิทธิ์ตัดสินใจ · guardrail spec · ช่องว่างของการควบคุมตอนระบบทำงาน · ชุดทดสอบก่อนเปิดใช้</dd>
+        </dl>
+        <p class="pr"><span class="ms" aria-hidden="true">chat</span>ออกแบบการควบคุม AI agent ที่ตอบแชตคืนสินค้าและออก refund ใน Shopify อะไรทำเองได้ อะไรต้องให้คนอนุมัติ ต้องทดสอบอะไรก่อนเปิด</p>
+      </div>
+    </li>
+    <li class="sk">
+      <span class="n">7</span>
+      <div class="b">
+        <p class="t"><code>thai-infographic</code><span class="lad">ทุกขั้น (ส่งมอบให้ลูกค้า)</span></p>
+        <dl>
+          <dt>เพื่ออะไร</dt><dd>ทำผลวิเคราะห์ให้เป็นหน้าเดียวที่ผู้บริหารอ่านจบในหนึ่งนาที</dd>
+          <dt>ทำงานอย่างไร</dt><dd>รับตารางจาก skill ก่อนหน้า → เลือกภาพหลักหนึ่งภาพ → ตรวจการแสดงผลบนมือถือ → publish และเก็บสำเนาในคลัง</dd>
+          <dt>ได้อะไร</dt><dd>หน้า HTML ภาษาไทย รองรับโหมดมืด และลิงก์กลับไปที่โน้ต</dd>
+        </dl>
+        <p class="pr"><span class="ms" aria-hidden="true">chat</span>ทำ infographic จากผล capability-to-pilots ของกลุ่มโรงแรม ให้ผู้บริหารเห็น pilot สามตัวและเหตุผล</p>
+      </div>
+    </li>
+  </ol>
+  <div class="tips">
+    <p><b>ไม่ต้องใช้ครบทุกตัว</b> ถ้ารู้แล้วว่าติดที่สายไหน เริ่มที่ value-stream-analysis ได้เลย ถ้ามีไอเดีย pilot ชัดแล้ว เริ่มที่ ai-pilot-case และใช้ agent-control-design เฉพาะเมื่อ agent เขียนข้อมูลหรือแตะเงิน ลูกค้า หรือข้อมูลส่วนบุคคล</p>
+    <p><b>เรียกทั้งสายในครั้งเดียว</b></p>
+    <p class="pr"><span class="ms" aria-hidden="true">chat</span>สแกนธุรกิจ [ชื่อบริษัท] ด้วย business-scan แล้วเอา OPP-1 ไปทำ capability-to-pilots ต่อ เลือก P1 มาทำ business case ด้วย ai-pilot-case และถ้า P1 ใช้ agent ให้ทำ agent-control-design ด้วย สุดท้ายทำ infographic สรุปหน้าเดียว</p>
+    <p><b>กติการ่วมของทุกตัว:</b> ติดป้ายสมมติ อนุมาน ความเห็น และตัวอย่าง · ไม่แต่งตัวเลขของลูกค้า · KPI ที่ไม่มี baseline เขียนว่า ต้องวัดก่อน · มีคอลัมน์ผู้ทำ คน หรือ agent เสมอ</p>
+    <p class="src">ทดสอบ 1 ธ.ค. 2026 skill ละหนึ่งเคส: มี skill ผ่าน 23.5 จาก 24 ข้อตรวจ · สองเคสที่รันเทียบแบบไม่มี skill ผ่าน 7 จาก 12 <span class="tag">ยังทดสอบไม่ครบ</span></p>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">แผนผังกระบวนการขององค์กรคุณ มี agent อยู่ในนั้นแล้วหรือยัง และใครเป็นคนอนุมัติงานของมัน</p>
+  <p class="src">ที่มา: สังเคราะห์จากโน้ตในคลัง 14 ฉบับ (30 พ.ย.–1 ธ.ค. 2026) · ทั้งหน้าเป็นความเห็นของเรา · โน้ต 2026-12-01-ea-bpm-principles-in-ai-era</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+<script>
+(function(){try{if(location.protocol==="file:"){document.documentElement.classList.add("is-local");
+document.querySelectorAll("a[data-local]").forEach(function(a){a.href=a.getAttribute("data-local");});}}catch(e){}})();
+</script>
+
+</body>
+</html>

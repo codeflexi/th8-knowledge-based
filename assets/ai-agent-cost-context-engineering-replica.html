@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Agent Cost (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: dark; }
+
+/* Layout spec (source: portrait ~800x1000, near-black canvas, neon outlines)
+   title box (cyan border): "AI Agent Cost Is a [yellow]Context Problem" + subtitle
+   P1 (orange border): red header pill; row A 8 nodes User Request(cyan) → Plan … Respond (purple); row B 1 User Request → 6 Model Calls → Large Context ×6 → Higher Token Cost (orange); right list box "Context carried into every step" + red pill; bottom pill with target icon
+   P2 (orange border): orange header pill; col 1 five source boxes (blue); col 2 Context Router (teal); col 3 Context Engineering Layer (teal, 3×2 cards: green, purple, yellow / teal, purple, teal); col 4 AI Agent Runtime + green "Minimal Relevant Context"
+   row: Before (red) + After (green) | Real Enterprise Use Cases (yellow header, 3 cards)
+   row: Token & Cost Observability loop (teal) | Measure What Matters (2-col checks)
+   row: Key Takeaway (purple) | Context Window Capacity Is Not a Target (yellow) | Production Impact (blue)
+   footer: AI chip + "Sudarshan Reddy | AI Architecture Insights" (yellow) */
+:root { --bg:#05080d; --ink:#e8edf3; --muted:#aab4c0; --cyan:#22d3ee; --orange:#f59e0b; --purple:#8b5cf6; --teal:#14b8a6;
+  --green:#22c55e; --red:#ef4444; --yellow:#facc15; --blue:#3b82f6; --card:#0b1220; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; }
+.ms { font-family:"Material Symbols Rounded"; font-weight:normal; font-style:normal; line-height:1; display:inline-block; white-space:nowrap; font-feature-settings:"liga"; }
+.poster { max-width:1060px; margin:0 auto; padding-block:16px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); display:grid; gap:12px; }
+.tb { border:2px solid var(--cyan); border-radius:14px; text-align:center; padding:8px 12px; box-shadow:0 0 12px rgba(34,211,238,.35); }
+.tb h1 { margin:0; font-size:clamp(22px,4vw,36px); font-weight:800; }
+.tb h1 em { font-style:normal; color:var(--yellow); }
+.tb p { margin:2px 0 0; font-size:15px; color:var(--ink); }
+.pn { border:2px solid var(--orange); border-radius:14px; padding:12px; position:relative; display:grid; gap:10px; box-shadow:0 0 10px rgba(245,158,11,.25); }
+.pill { justify-self:center; border-radius:10px; padding:5px 14px; font-weight:700; font-size:16px; display:inline-flex; gap:8px; align-items:center; }
+.pill.red { background:#5c0f12; border:1.5px solid var(--red); }
+.pill.or { background:#3a2504; border:1.5px solid var(--orange); color:var(--yellow); }
+.p1 { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:12px; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:4px; }
+.nd { border:1.5px solid var(--purple); background:#1c1240; border-radius:9px; padding:6px 8px; display:grid; justify-items:center; gap:3px; font-size:12.5px; font-weight:600; text-align:center; min-width:0; }
+.nd .ms { font-size:22px; color:#c4b5fd; }
+.nd.u { border-color:var(--cyan); background:#06232b; }
+.nd.u .ms { color:var(--cyan); }
+.nd.o { border-color:var(--orange); background:#2c1c05; }
+.nd.o .ms { color:var(--yellow); }
+.nd.w { border-color:var(--cyan); background:#08131d; }
+.ar { color:var(--ink); font-size:18px; }
+.lst { border:1.5px solid #374151; border-radius:10px; padding:8px 10px; font-size:13px; display:grid; gap:6px; align-content:start; }
+.lst h3 { margin:0; color:var(--orange); font-size:14px; display:flex; gap:6px; align-items:center; }
+.lst ul { margin:0; padding-left:16px; display:grid; gap:2px; }
+.lst .warn { background:#5c0f12; border:1.5px solid var(--red); border-radius:8px; padding:5px 8px; text-align:center; font-weight:700; }
+.bot { border:1.5px solid #4b5563; border-radius:20px; padding:6px 14px; font-weight:600; display:flex; gap:8px; align-items:center; justify-content:center; text-align:center; font-size:14.5px; }
+.bot .ms { color:var(--red); }
+.bot em { font-style:normal; color:var(--yellow); }
+.p2 { display:grid; grid-template-columns:170px 100px minmax(0,1fr) 150px; gap:10px; align-items:center; }
+.src { display:grid; gap:6px; }
+.sb { border:1.5px solid var(--blue); border-radius:8px; padding:5px 8px; display:grid; grid-template-columns:28px minmax(0,1fr); gap:6px; align-items:center; font-size:12px; color:var(--muted); background:#071226; }
+.sb .ms { font-size:24px; color:var(--ink); }
+.sb b { display:block; color:var(--ink); font-size:13.5px; }
+.rt { border:1.5px solid var(--teal); border-radius:10px; padding:10px 8px; text-align:center; display:grid; gap:4px; background:#04201d; font-size:12px; color:var(--muted); }
+.rt .ms { font-size:30px; color:var(--teal); justify-self:center; }
+.rt b { color:var(--teal); font-size:17px; line-height:1.15; }
+.cel { border:2px solid var(--teal); border-radius:12px; padding:10px; background:#031614; display:grid; gap:8px; }
+.cel h3 { margin:0; text-align:center; color:var(--yellow); font-size:18px; }
+.cg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.cc { border:1.5px solid var(--c); border-radius:9px; padding:7px; font-size:12px; color:var(--muted); background:#0a1018; display:grid; gap:3px; align-content:start; }
+.cc b { color:var(--c); font-size:13.5px; display:flex; gap:5px; align-items:center; }
+.cc b .ms { font-size:20px; }
+.cc span { color:var(--ink); }
+.run { display:grid; gap:8px; }
+.run .box { border:2px solid var(--cyan); border-radius:10px; padding:8px; background:#06202a; }
+.run .box b { display:flex; gap:6px; align-items:center; color:var(--cyan); font-size:16px; }
+.run ul { margin:4px 0 0; padding-left:18px; font-size:14px; }
+.run .min { background:#0f3b22; border:1.5px solid var(--green); border-radius:8px; text-align:center; padding:6px; font-weight:600; font-size:13px; }
+.r3 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:12px; }
+.ba { border:1.5px solid #374151; border-radius:12px; padding:10px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.side { display:grid; gap:8px; justify-items:center; align-content:start; text-align:center; font-size:12.5px; }
+.side .hd { width:100%; border-radius:8px; padding:5px; font-weight:700; display:flex; gap:6px; justify-content:center; align-items:center; font-size:14px; }
+.side.b .hd { background:#5c0f12; border:1.5px solid var(--red); } .side.a .hd { background:#0f3b22; border:1.5px solid var(--green); }
+.side .in { border:1.5px solid #6b7280; border-radius:8px; padding:6px; }
+.side .llm { border:1.5px solid var(--purple); background:#1c1240; border-radius:8px; padding:5px 12px; font-weight:700; display:flex; gap:6px; align-items:center; }
+.side .res { border-radius:6px; padding:5px; font-weight:600; width:100%; }
+.side.b .res { background:#5c0f12; } .side.a .res { background:#0f3b22; }
+.side .dn { font-size:18px; }
+.uc { border:1.5px solid #4b5563; border-radius:12px; padding:10px; display:grid; gap:8px; }
+.uc .pill { color:var(--yellow); border:1.5px solid var(--yellow); background:#2e2604; }
+.ucg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.ucc { border:1.5px solid var(--blue); border-radius:9px; padding:7px; font-size:12px; display:grid; gap:5px; align-content:start; background:#071226; }
+.ucc b { font-size:13px; color:var(--cyan); display:flex; gap:5px; align-items:center; }
+.ucc .ok { border:1.5px solid var(--green); background:#0f3b22; border-radius:7px; padding:5px; font-weight:600; }
+.r4 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+.obs { border:1.5px solid var(--teal); border-radius:12px; padding:10px; display:grid; gap:8px; }
+.obs h3, .mm h3 { margin:0; font-size:15px; display:flex; gap:6px; align-items:center; }
+.obs h3 { color:var(--teal); }
+.lp { display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; }
+.lp .nd { border-color:var(--teal); background:#04201d; font-size:12px; }
+.lp .nd .ms { color:var(--teal); }
+.lpb { border:1.5px solid var(--teal); border-radius:20px; padding:4px 10px; text-align:center; font-size:12.5px; }
+.mm { border:1.5px solid #4b5563; border-radius:12px; padding:10px; display:grid; gap:8px; }
+.mm h3 { color:var(--yellow); }
+.ck { display:grid; grid-template-columns:1fr 1fr; gap:5px 12px; font-size:13.5px; }
+.ck span { display:flex; gap:6px; align-items:center; }
+.ck .ms { color:var(--green); font-size:18px; }
+.r5 { display:grid; grid-template-columns:1fr 1fr 1.1fr; gap:12px; }
+.kt { border:1.5px solid var(--purple); border-radius:12px; padding:10px; font-size:13px; display:grid; gap:6px; align-content:start; }
+.kt h3 { margin:0; font-size:16px; display:flex; gap:6px; align-items:center; }
+.kt h3 .ms { color:var(--yellow); }
+.cw { border:1.5px solid var(--yellow); border-radius:12px; padding:10px; font-size:13px; display:grid; gap:8px; align-content:start; text-align:center; }
+.cw h3 { margin:0; color:var(--yellow); font-size:16px; }
+.cw .eq { background:var(--yellow); color:#1a1400; border-radius:8px; padding:6px; font-weight:700; }
+.pi { border:1.5px solid var(--blue); border-radius:12px; padding:10px; display:grid; gap:6px; align-content:start; }
+.pi h3 { margin:0; font-size:16px; display:flex; gap:6px; align-items:center; }
+.pi h3 .ms { color:var(--cyan); }
+.ft { display:flex; justify-content:center; align-items:center; gap:10px; border-top:1.5px solid var(--cyan); padding-top:10px; font-size:clamp(16px,2.6vw,22px); font-weight:700; color:var(--yellow); }
+.ft .chip { border:2px solid var(--cyan); border-radius:8px; padding:2px 6px; color:var(--cyan); font-size:15px; }
+.credit { margin:0; text-align:center; font-size:12px; color:var(--muted); }
+@media (max-width:820px) {
+  .p1, .p2, .r3, .r4, .r5, .ba { grid-template-columns:1fr; }
+  .cg, .ucg { grid-template-columns:1fr 1fr; }
+  .rt { justify-self:stretch; }
+}
+@media (max-width:460px) { .cg, .ucg, .ck { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="tb"><h1>AI Agent Cost Is a <em>Context Problem</em></h1><p>ลด token เวลาตอบ และต้นทุน agent ด้วย context engineering ที่ดีขึ้น</p></div>
+
+  <div class="pn">
+    <span class="pill red">ทำไมคำขอเดียวของ agent ถึงแพง?</span>
+    <div class="p1">
+      <div style="display:grid;gap:10px;min-width:0">
+        <div class="flow">
+          <div class="nd u"><span class="ms" aria-hidden="true">person</span>User<br>Request</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">checklist</span>Plan</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">storage</span>Retrieve</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">psychology</span>Reason</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">construction</span>Tool Call</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">sync</span>Re-plan</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">verified_user</span>Validate</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">chat</span>Respond</div>
+        </div>
+        <div class="flow">
+          <div class="nd w">1 User<br>Request</div><span class="ar">→</span>
+          <div class="nd"><span class="ms" aria-hidden="true">layers</span>6 Model Calls</div><span class="ar">→</span>
+          <div class="nd w"><span class="ms" aria-hidden="true">description</span>Large Context × 6</div><span class="ar">→</span>
+          <div class="nd o"><span class="ms" aria-hidden="true">savings</span>Token Cost + Latency สูงขึ้น</div>
+        </div>
+      </div>
+      <div class="lst"><h3><span class="ms" aria-hidden="true">layers</span>บริบทที่แบกไปทุกขั้น</h3>
+        <ul><li>System prompt</li><li>ประวัติบทสนทนา</li><li>Memory (สั้น / ยาว)</li><li>ผล RAG (เอกสาร)</li><li>Tool schemas (ทุกตัว)</li><li>ผลเครื่องมือก่อนหน้า</li><li>นโยบาย / กฎธุรกิจ</li><li>Business state (ลูกค้า, txn, workflow)</li></ul>
+        <div class="warn">ทุกการเรียกโมเดล แบกบริบทซ้ำได้อีก</div></div>
+    </div>
+    <div class="bot"><span class="ms" aria-hidden="true">adjust</span><span>ส่วนที่แพงมักไม่ใช่การเรียกโมเดลครั้งเดียว <em>แต่คือบริบทที่ส่งซ้ำตลอด workflow ของ agent</em></span></div>
+  </div>
+
+  <div class="pn">
+    <span class="pill or"><span class="ms" aria-hidden="true">settings</span>Context Engineering Architecture สำหรับ AI Agent ที่คุ้มต้นทุน</span>
+    <div class="p2">
+      <div class="src">
+        <div class="sb"><span class="ms" aria-hidden="true">groups</span><div><b>Business State</b>ลูกค้า ธุรกรรม workflow</div></div>
+        <div class="sb"><span class="ms" aria-hidden="true">menu_book</span><div><b>Knowledge / RAG</b>เอกสาร นโยบาย ความรู้องค์กร</div></div>
+        <div class="sb"><span class="ms" aria-hidden="true">database</span><div><b>Memory</b>ระยะสั้น ระยะยาวที่เกี่ยว</div></div>
+        <div class="sb"><span class="ms" aria-hidden="true">construction</span><div><b>Tools</b>API, MCP server, DB, แอปองค์กร</div></div>
+        <div class="sb"><span class="ms" aria-hidden="true">forum</span><div><b>Conversation</b>ข้อความล่าสุด ประวัติที่สรุปแล้ว</div></div>
+      </div>
+      <div class="rt"><span class="ms" aria-hidden="true">filter_alt</span><b>Context<br>Router</b>ตัดสินว่าขั้นนี้ต้องใช้ข้อมูลอะไร</div>
+      <div class="cel"><h3>Context Engineering Layer</h3>
+        <div class="cg">
+          <div class="cc" style="--c:var(--green)"><b><span class="ms" aria-hidden="true">search</span>1. ค้นเฉพาะที่ต้องใช้</b><span>ค้น 20 → จัดอันดับ → ส่ง 3</span>(ลด RAG token ที่ไม่เกี่ยว)</div>
+          <div class="cc" style="--c:#a78bfa"><b><span class="ms" aria-hidden="true">layers</span>2. Context Compaction</b><span>สรุปขั้นที่เสร็จ → เก็บ state + การตัดสินใจสำคัญ</span>(ไม่เล่นซ้ำทั้งหมด)</div>
+          <div class="cc" style="--c:var(--yellow)"><b><span class="ms" aria-hidden="true">inventory_2</span>3. Prompt / Context Caching</b><span>system instructions, นโยบาย, tool schema → แคชและใช้ซ้ำ</span>(ไม่ประมวลผลซ้ำ)</div>
+          <div class="cc" style="--c:var(--teal)"><b><span class="ms" aria-hidden="true">construction</span>4. Dynamic Tool Loading</b><span>50 tools → จำแนกงาน → เปิดแค่ 3</span>(ส่งเฉพาะเครื่องมือที่เกี่ยว)</div>
+          <div class="cc" style="--c:#a78bfa"><b><span class="ms" aria-hidden="true">hub</span>5. Model Routing</b><span>ความยากของงาน → โมเดลเล็ก / ทั่วไป / reasoning</span>(ใช้โมเดลที่เหมาะ)</div>
+          <div class="cc" style="--c:var(--teal)"><b><span class="ms" aria-hidden="true">tune</span>6. Output Control</b><span>output ยาว → JSON มีโครงสร้าง / คำตอบสั้น</span>(ลด output token)</div>
+        </div></div>
+      <div class="run"><div class="box"><b><span class="ms" aria-hidden="true">smart_toy</span>AI Agent Runtime</b><ul><li>Plan</li><li>Decide</li><li>Execute</li><li>Validate</li></ul></div><div class="min">Minimal Relevant Context</div></div>
+    </div>
+  </div>
+
+  <div class="r3">
+    <div class="ba">
+      <div class="side b"><span class="hd"><span class="ms" aria-hidden="true">close</span>BEFORE (แพงกว่า)</span><div class="in">Prompt ใหญ่ + ประวัติทั้งหมด + เครื่องมือทุกตัว + RAG ก้อนใหญ่</div><span class="dn">↓</span><div class="llm"><span class="ms" aria-hidden="true">auto_awesome</span>LLM</div><span class="dn">↓</span><div class="res">Token สูง | ช้า | แพง</div></div>
+      <div class="side a"><span class="hd"><span class="ms" aria-hidden="true">check</span>AFTER (ปรับแล้ว)</span><div class="in">บริบทที่เกี่ยว + เครื่องมือที่เลือก + ประวัติย่อ + โมเดลที่เลือก</div><span class="dn">↓</span><div class="llm"><span class="ms" aria-hidden="true">smart_toy</span>AI Agent</div><span class="dn">↓</span><div class="res">Token ต่ำ | เร็วขึ้น | คุมต้นทุนได้</div></div>
+    </div>
+    <div class="uc"><span class="pill"><span class="ms" aria-hidden="true">adjust</span>Use Case จริงในองค์กร</span>
+      <div class="ucg">
+        <div class="ucc"><b><span class="ms" aria-hidden="true">support_agent</span>1. Customer Support</b><span><u>ก่อน:</u> แชตทั้งหมด เอกสารทั้งหมด เครื่องมือทั้งหมด</span><span><u>หลัง:</u> ข้อความล่าสุด สถานะบัญชี เอกสารอันดับต้น</span><div class="ok">บริบทเล็กลง ตอบเร็วขึ้น ถูกลง</div></div>
+        <div class="ucc"><b><span class="ms" aria-hidden="true">layers</span>2. RAG / Policy</b><span><u>ก่อน:</u> ค้น 20 ส่งทั้งหมด</span><span><u>หลัง:</u> ค้น 20 → rerank → top 3 → ย่อ → LLM</span><div class="ok">คุณภาพการค้นลด token ที่เสีย</div></div>
+        <div class="ucc"><b><span class="ms" aria-hidden="true">settings</span>3. Operations</b><span><u>Flow:</u> incident → ตรวจ → เรียก API → validate → กู้คืน</span><span><u>หลัง:</u> checkpoint + state ปัจจุบัน + ผลเครื่องมือที่เกี่ยว</span><div class="ok">agent ที่รันนานต้องย่อบริบท</div></div>
+      </div></div>
+  </div>
+
+  <div class="r4">
+    <div class="obs"><h3><span class="ms" aria-hidden="true">bar_chart</span>Token &amp; Cost Observability (Cost Governance)</h3>
+      <div class="lp"><div class="nd"><span class="ms" aria-hidden="true">smart_toy</span>Agent Execution</div><span class="ar">→</span><div class="nd"><span class="ms" aria-hidden="true">sensors</span>Telemetry<br>(token, calls, latency)</div><span class="ar">→</span><div class="nd"><span class="ms" aria-hidden="true">monitoring</span>Cost Dashboard</div><span class="ar">→</span><div class="nd"><span class="ms" aria-hidden="true">sync</span>Optimization Feedback</div></div>
+      <div class="lpb">วัด → หาจุดสูญเปล่า → ปรับ → วัดใหม่</div></div>
+    <div class="mm"><h3><span class="ms" aria-hidden="true">bar_chart</span>วัดสิ่งที่สำคัญ (ไม่ใช่แค่ยอดรายเดือน)</h3>
+      <div class="ck"><span><span class="ms" aria-hidden="true">check_circle</span>Cost per Task</span><span><span class="ms" aria-hidden="true">check_circle</span>Context Tokens per Step</span><span><span class="ms" aria-hidden="true">check_circle</span>Cost per Successful Task</span><span><span class="ms" aria-hidden="true">check_circle</span>Cache Hit Rate</span><span><span class="ms" aria-hidden="true">check_circle</span>Tokens per Agent Run</span><span><span class="ms" aria-hidden="true">check_circle</span>Retrieval Efficiency</span><span><span class="ms" aria-hidden="true">check_circle</span>Model Calls per Task</span><span><span class="ms" aria-hidden="true">check_circle</span>Tool Calls per Run</span></div></div>
+  </div>
+
+  <div class="r5">
+    <div class="kt"><h3><span class="ms" aria-hidden="true">lightbulb</span>ข้อสรุปสำคัญ</h3>
+      <div class="ck" style="grid-template-columns:1fr"><span><span class="ms" aria-hidden="true">check_circle</span>ลดค่า AI ไม่ใช่แค่เรื่องเลือกโมเดล</span><span><span class="ms" aria-hidden="true">check_circle</span>แต่เป็นเรื่อง context engineering ด้วย</span><span><span class="ms" aria-hidden="true">check_circle</span>บริบทมากขึ้นให้ความจุ</span><span><span class="ms" aria-hidden="true">check_circle</span>บริบทที่ดีขึ้นให้ประสิทธิภาพ</span></div></div>
+    <div class="cw"><h3>ความจุ Context Window ไม่ใช่เป้าหมาย</h3><p style="margin:0">โมเดลรับบริบทได้มาก ไม่ได้แปลว่าเราควรส่งมาก</p><div class="eq">Right Context → Right Model → Right Time → Lower Cost</div></div>
+    <div class="pi"><h3><span class="ms" aria-hidden="true">bar_chart</span>ผลใน Production</h3>
+      <div class="ck"><span><span class="ms" aria-hidden="true">check_circle</span>input token น้อยลง</span><span><span class="ms" aria-hidden="true">check_circle</span>เลือกเครื่องมือดีขึ้น</span><span><span class="ms" aria-hidden="true">check_circle</span>เรียกโมเดลเกินจำเป็นน้อยลง</span><span><span class="ms" aria-hidden="true">check_circle</span>ค้นได้ตรงขึ้น</span><span><span class="ms" aria-hidden="true">check_circle</span>ค่า inference ต่ำลง</span><span><span class="ms" aria-hidden="true">check_circle</span>ค่า AI คาดการณ์ได้</span><span><span class="ms" aria-hidden="true">check_circle</span>agent ตอบเร็วขึ้น</span><span><span class="ms" aria-hidden="true">check_circle</span>ขยาย workflow ได้</span></div></div>
+  </div>
+
+  <div class="ft"><span class="chip">AI</span>Sudarshan Reddy | AI Architecture Insights</div>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "AI Agent Cost Is a Context Problem" โดย Sudarshan Reddy</p>
+</div>
+
+</body>
+</html>

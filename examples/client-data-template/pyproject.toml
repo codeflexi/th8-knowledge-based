@@ -1,0 +1,21 @@
+[project]
+name = "client-data"
+version = "0.1.0"
+description = "Data + AI starter for a client: dlt -> DuckDB -> dbt -> Streamlit, with pandera checks and an optional Pydantic AI agent"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.2",
+    "pandas>=2.2",
+    "dlt[duckdb]>=1.10",
+    "dbt-duckdb>=1.9",
+    "pandera>=0.22",
+    "streamlit>=1.40",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+ai = ["pydantic-ai-slim[anthropic,openai,google]>=1.0"]
+dev = ["marimo>=0.10"]
+
+[tool.uv]
+package = false

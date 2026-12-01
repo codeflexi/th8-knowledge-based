@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>AI Theater 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--red:#b3261e;--red-s:#f9e3e1;--dark:#232a2e;--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#dbe2e0;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--agt:#2b5cad;--agt-s:#e1eafa;--alert:#b3261e;--alert-s:#f9e3e1}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:40px 60px 32px;height:1350px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.eb{font-size:20px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:4px 0 0;font-size:52px;line-height:1.12;font-weight:600}
+h1 .en{display:block;font-size:27px;margin-top:4px;font-weight:500}
+.desk{background:var(--paper);border:1px solid var(--rule);border-radius:22px;padding:18px 20px;display:grid;gap:12px}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.doc{background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.doc .h{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:600}
+.doc .h .ms{font-size:28px;color:var(--muted)}
+.doc .h .en{font-size:15px}
+.doc .amt{font-size:34px;font-weight:600;font-family:Inter;font-variant-numeric:tabular-nums}
+.doc.p .amt{color:var(--led)}
+.doc .d{font-size:15px;color:var(--muted)}
+.bar{display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:18px;font-weight:600;color:#fff}
+.bar .a{background:var(--led);width:97.2%;display:flex;align-items:center;padding-left:16px}
+.bar .b{background:var(--wht);width:2.8%}
+.leg{display:flex;justify-content:space-between;font-size:17px;color:var(--muted)}
+.leg b{color:var(--wht)}
+.vd{display:flex;gap:12px;align-items:flex-start;background:var(--wht-s);border-radius:14px;padding:14px 16px;font-size:20px;font-weight:500}
+.vd .ms{font-size:30px;color:var(--wht)}
+.vd .en{display:block;font-size:16px;margin-top:2px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.l{border-radius:16px;padding:12px 14px;display:grid;gap:6px;align-content:start;background:var(--paper);border:1px solid var(--rule)}
+.l .top{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.l .top .ms{font-size:26px}
+.l b{font-size:20px;font-weight:600;line-height:1.25}
+.l .en{font-size:15px}
+.l .o{font-size:16px;border-radius:10px;padding:7px 10px;margin-top:4px}
+.bad .top{color:var(--alert)} .bad .o{background:var(--alert-s);color:var(--alert)}
+.mid .top{color:var(--wht)} .mid .o{background:var(--wht-s);color:var(--wht)}
+.good{border:3px solid var(--led)} .good .top{color:var(--led)} .good .o{background:var(--led-s);color:var(--led)}
+.fut{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fh{display:flex;justify-content:space-between;align-items:baseline}
+.fh h2{margin:0;font-size:26px;font-weight:600}.fh h2 .en{font-size:18px;margin-left:8px}
+.tag{font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--paper)}
+.f{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.f svg{width:96px;height:72px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.f b{font-size:18px;font-weight:600;line-height:1.25;display:block}.f .en{font-size:14.5px;display:block}
+.c{fill:var(--led-s);stroke:var(--led);stroke-width:2}.g{fill:var(--agt-s);stroke:var(--agt);stroke-width:1.6}.k{stroke:#8a979c;stroke-width:1.6;fill:none}.ap{fill:#f3f5f4;stroke:#8a979c;stroke-width:1.6}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}
+.ck div{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:start;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.ck .n{font-family:Inter;font-size:26px;font-weight:600;color:var(--led);line-height:1}
+.ck b{font-size:18px;font-weight:500;line-height:1.3;display:block}.ck .en{font-size:14.5px;display:block;margin-top:2px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:18px}
+.q{font-size:23px;font-weight:600;line-height:1.3;max-width:760px}.q .en{display:block;font-size:17px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+:root{--agt:#2b5cad;--agt-s:#e1eafa}
+.shape{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:16px 18px}
+.shape figure{margin:0;display:grid;gap:8px;justify-items:center;text-align:center}
+.shape svg{width:100%;max-width:400px;height:auto}
+.shape figcaption b{display:block;font-size:18px}.shape figcaption .en{font-size:13px}
+.shape .arr{font-size:30px;color:var(--muted);text-align:center}
+.sv-t{font-family:Prompt,sans-serif;font-size:14px;fill:#fff}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ro{border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start;background:var(--paper);border:1px solid var(--rule)}
+.ro .t{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600}.ro .t .ms{font-size:26px;color:var(--led)}
+.ro p{margin:0;font-size:16px;line-height:1.45}.ro .en{display:block;font-size:13px}
+.ro.hl{border:2px solid var(--led)}
+.hc{background:var(--dark);color:#fff;border-radius:16px;padding:16px 18px;display:grid;gap:10px}
+.hc h3{margin:0;font-size:20px}.hc h3 .en{color:#b9c4c8;font-size:14px;margin-left:8px}
+.hc .chips{display:flex;flex-wrap:wrap;gap:7px}
+.hc .chips span{font-size:15px;border:1px solid #6d7b80;border-radius:999px;padding:3px 12px}
+.hc p{margin:0;font-size:14.5px;color:#d7dee0}
+.qs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.qs div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;display:grid;gap:3px;align-content:start}
+.qs .n{font-family:Inter;font-size:20px;font-weight:600;color:var(--led)}
+.qs b{font-size:14.5px;font-weight:600;line-height:1.3}.qs .en{font-size:11.5px}.hc p .en{color:#aab6ba;font-size:13px}
+</style></head><body>
+<div class="pg">
+  <div><div class="eb">AI ในองค์กร · AI THEATER TO AI-NATIVE</div>
+    <h1>องค์กรเปลี่ยนจากพีระมิด<br>เป็นรูปเพชร<span class="en">The organisation shifts from a pyramid to a diamond</span></h1></div>
+
+  <div class="shape">
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="พีระมิด ฐานกว้างคืองานทักษะพื้นฐาน">
+      <polygon points="150,10 290,190 10,190" fill="#d9dfdd"/>
+      <polygon points="58,128 242,128 290,190 10,190" fill="#8a979c"/>
+      <text class="sv-t" x="150" y="166" text-anchor="middle">งานพื้นฐาน ~45%</text>
+      <text x="150" y="95" text-anchor="middle" font-family="Prompt" font-size="14" fill="#56646b">ผู้บริหาร · ผู้เชี่ยวชาญ</text>
+    </svg><figcaption><b>พีระมิดเดิม</b><span class="en">Classic pyramid</span></figcaption></figure>
+    <span class="arr">→</span>
+    <figure><svg viewBox="0 0 300 200" role="img" aria-label="รูปเพชร ช่วงกลางกว้าง ฐานแคบ">
+      <polygon points="150,10 270,100 150,190 30,100" fill="#dcefe7"/>
+      <polygon points="60,78 240,78 270,100 240,122 60,122 30,100" fill="#1d6b52"/>
+      <text class="sv-t" x="150" y="105" text-anchor="middle">ทีมเล็ก + AI · Nano-preneur</text>
+      <text x="150" y="160" text-anchor="middle" font-family="Prompt" font-size="13" fill="#56646b">งานซ้ำ → AI</text>
+    </svg><figcaption><b>รูปเพชร</b><span class="en">Diamond</span></figcaption></figure>
+  </div>
+
+  <div class="roles">
+    <div class="ro hl"><span class="t"><span class="ms">rocket_launch</span>Nano-preneur</span><p>ทีมเล็กทำงานกับ AI และรู้สึกเป็นเจ้าของ<span class="en">Small teams with AI, owner mindset</span></p></div>
+    <div class="ro"><span class="t"><span class="ms">person_pin</span>DRI</span><p>คนเดียวรับผิดชอบตัวชี้วัดสำคัญโดยตรง<span class="en">One person owns the key metric</span></p></div>
+    <div class="ro"><span class="t"><span class="ms">tune</span>Right AI · right job</span><p>เลือก AI ตามงาน ต้นทุน token และความเสี่ยง<span class="en">Match AI to job, tokenomics, risk</span></p></div>
+  </div>
+
+  <div class="hc">
+    <h3>Human Core · สิ่งที่ยังต้องเป็นคน<span class="en">What stays human</span></h3>
+    <div class="chips"><span>ความพิถีพิถัน · craft</span><span>รสนิยม · taste</span><span>เข้าใจบริบท · context</span><span>วิจารณญาณ · judgement</span><span>ความกล้า · courage</span><span>ความไว้ใจ · trust</span></div>
+    <p>ครูผู้เชี่ยวชาญ · นักขายระดับสูง · นักจิตบำบัด · กลยุทธ์แนวหน้า<span class="en"> — "AI will force you to be the best at being average."</span></p>
+  </div>
+
+  <div>
+    <div class="fh"><h2>5 คำถามที่ผู้นำต้องตอบ<span class="en">Five questions for leaders</span></h2></div>
+    <div class="qs" style="margin-top:10px">
+      <div><span class="n">1</span><b>เร่งงานเดิม หรือสร้างอนาคตใหม่</b><span class="en">Speed up old work or build new?</span></div>
+      <div><span class="n">2</span><b>ทรานส์ฟอร์มเพื่ออนาคตจริงไหม</b><span class="en">Is it truly for the future?</span></div>
+      <div><span class="n">3</span><b>อะไรทำน้อยแต่ได้มาก</b><span class="en">Least effort, most impact?</span></div>
+      <div><span class="n">4</span><b>ยกพนักงานเป็นเจ้าของผลงานอย่างไร</b><span class="en">Nano-preneurs and DRIs — how?</span></div>
+      <div><span class="n">5</span><b>งานไหนต้องเป็นมนุษย์</b><span class="en">What must stay human?</span></div>
+    </div>
+  </div>
+  <p class="note" style="margin:0">จาก session ของ เรืองโรจน์ พูนผล (กระทิง) · MEGA AI SKILLS FEST 2026 · สรุปโดย Future Trends</p>
+  <div class="foot"><div class="q">งานไหนในองค์กรของคุณ ที่ต้องเป็นคนเสมอ<span class="en">Which work in your organisation must always stay human?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small></span></div></div>
+</div></body></html>

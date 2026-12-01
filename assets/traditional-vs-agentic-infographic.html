@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traditional vs Agentic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = two architecture stacks aligned row by row, the middle column says what happened to each layer
+   (same / reshaped / new / became a tool / widened). Business apps + ERP slide into "Tools & enterprise APIs" — the point of the page.
+   Then a ledger of what each discipline adds, an eval scorecard drawn to scale (sample), a tool-permission card for one agent,
+   first decisions, cautions. Colours: old-system steel blue, agent violet, knowledge teal, alert red. */
+:root { --bg: #f4f5f9; --paper: #ffffff; --ink: #161b33; --muted: #5b6178; --rule: #d9dce8;
+  --a: #2a4d9b; --a-soft: #e2e9f7; --b: #6a3fc0; --b-soft: #ece4fa; --c: #11807a; --c-soft: #dcf1ef; --alert: #c23a32; --alert-soft: #f8e1df; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1120; --paper: #171a2c; --ink: #e6e8f2; --muted: #9da2b8; --rule: #2b2f46;
+  --a: #8eaaf0; --a-soft: #1c274a; --b: #b89af2; --b-soft: #2a2047; --c: #6fd0c8; --c-soft: #133331; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0f1120; --paper: #171a2c; --ink: #e6e8f2; --muted: #9da2b8; --rule: #2b2f46;
+  --a: #8eaaf0; --a-soft: #1c274a; --b: #b89af2; --b-soft: #2a2047; --c: #6fd0c8; --c-soft: #133331; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; }
+.arch { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,150px) minmax(0,1fr); gap: 6px 10px; align-items: stretch; }
+.arch .hd { font-size: 13px; color: var(--muted); letter-spacing: .04em; padding-bottom: 4px; }
+.arch .hd.n { color: var(--b); }
+.L, .R { border-radius: 6px; padding: 8px 12px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.L { border: 1.5px solid var(--a); background: var(--a-soft); }
+.L.none { border: 1.5px dashed var(--rule); background: transparent; color: var(--muted); font-size: 13px; }
+.R { border: 1.5px solid var(--b); background: var(--b-soft); }
+.R.new { background: var(--b); color: var(--paper); border-color: var(--b); font-weight: 600; }
+.R.tool { border: 2px solid var(--c); background: var(--c-soft); font-weight: 600; }
+.M { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 13px; color: var(--muted); text-align: center; }
+.M.k { color: var(--c); font-weight: 600; } .M.n { color: var(--b); font-weight: 600; }
+.L .ms, .R .ms { font-size: 19px; }
+@media (max-width: 680px) { .arch { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .arch .M { grid-column: 1 / -1; justify-content: flex-start; padding-top: 6px; } .arch .hd.m { display: none; } }
+.ledger .r { grid-template-columns: minmax(0,120px) minmax(0,1fr) 36px minmax(0,1.3fr); }
+.ledger .to { color: var(--b); }
+/* eval scorecard */
+.score { display: grid; gap: 8px; }
+.srow { display: grid; grid-template-columns: minmax(0,180px) minmax(0,1fr) 64px; gap: 10px; align-items: center; font-size: 15px; }
+.track { height: 14px; background: var(--rule); border-radius: 7px; overflow: hidden; }
+.fill { height: 100%; background: var(--c); } .fill.bad { background: var(--alert); }
+.srow b { font-variant-numeric: tabular-nums; text-align: right; }
+.gate { margin-top: 6px; font-size: 14px; color: var(--muted); }
+@media (max-width: 560px) { .srow { grid-template-columns: minmax(0,1fr) 56px; } .srow .track { grid-column: 1 / -1; grid-row: 2; } }
+/* permission card */
+.perm { border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); max-width: 560px; }
+.perm .top { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 1.5px solid var(--ink); font-weight: 600; }
+.perm .top small { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.perm .pr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding: 8px 14px; border-top: 1px solid var(--rule); font-size: 15px; align-items: center; }
+.perm .pr:nth-child(2) { border-top: 0; }
+.ok { color: var(--c); font-weight: 600; display: flex; gap: 4px; align-items: center; } .no { color: var(--alert); font-weight: 600; display: flex; gap: 4px; align-items: center; }
+.perm .ft { padding: 8px 14px; border-top: 1.5px solid var(--ink); font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ถอดจาก infographic "Traditional Software Development vs Agentic AI Development" · 17 พ.ย. 2026</div>
+    <h1>แอปเดิมไม่ได้หายไป แต่กลายเป็นเครื่องมือของ agent</h1>
+    <p class="lead">งานวิศวกรรมย้ายจากเขียนทุกขั้นเป็นโค้ด ไปเป็นออกแบบเป้าหมาย ความรู้ เครื่องมือ และรั้ว ส่วน ERP กับ API ต้องพร้อมกว่าเดิม</p>
+    <div class="panel">
+      <div class="arch">
+        <span class="hd">แบบเดิม</span><span class="hd m"></span><span class="hd n">แบบ agentic</span>
+        <div class="L"><span class="ms" aria-hidden="true">group</span>Users</div><span class="M">เหมือนเดิม</span><div class="R"><span class="ms" aria-hidden="true">group</span>Users</div>
+        <div class="L"><span class="ms" aria-hidden="true">devices</span>Web / Mobile UI</div><span class="M">เปลี่ยนรูป</span><div class="R"><span class="ms" aria-hidden="true">chat</span>AI experience layer</div>
+        <div class="L none">ไม่มี</div><span class="M n">เพิ่มใหม่</span><div class="R new"><span class="ms" aria-hidden="true">account_tree</span>Agent orchestrator</div>
+        <div class="L none">ไม่มี</div><span class="M n">เพิ่มใหม่</span><div class="R new"><span class="ms" aria-hidden="true">groups</span>Multi-agent system</div>
+        <div class="L"><span class="ms" aria-hidden="true">apps</span>Business apps · ERP / CRM / HRMS</div><span class="M k"><span class="ms" aria-hidden="true">arrow_forward</span>กลายเป็นเครื่องมือ</span><div class="R tool"><span class="ms" aria-hidden="true">build</span>Tools &amp; enterprise APIs</div>
+        <div class="L"><span class="ms" aria-hidden="true">database</span>Databases</div><span class="M">ขยายเป็นความรู้</span><div class="R"><span class="ms" aria-hidden="true">hub</span>Knowledge layer</div>
+        <div class="L"><span class="ms" aria-hidden="true">dns</span>Infrastructure</div><span class="M">เพิ่ม GPU, vector DB</span><div class="R"><span class="ms" aria-hidden="true">dns</span>Infrastructure</div>
+      </div>
+      <p class="cap">agent ทำได้เท่าที่ API ของระบบเดิมเปิดให้ ถ้า ERP ไม่มี API หรือข้อมูลผิด agent ก็ทำงานไม่ได้ หรือผิดเร็วขึ้น</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>ทุกฝ่ายมีงานเพิ่ม ไม่ใช่แค่ทีม AI</h2>
+    <p class="sub">จากสิบมิติในภาพ ห้าเรื่องที่องค์กรมักลืม</p>
+    <div class="ledger">
+      <div class="r"><span class="dim">ทดสอบ</span><span class="from">ฟังก์ชันทำงานไหม</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">จบงานไหม เหตุผลถูกไหม แต่งเรื่องไหม ทนการหลอกไหม</span></div>
+      <div class="r"><span class="dim">Security</span><span class="from">ใครเข้าระบบได้</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">agent เรียกเครื่องมือไหนได้ จำอะไรได้ ทิ้ง audit trail</span></div>
+      <div class="r"><span class="dim">ข้อมูล</span><span class="from">ตารางและรายงาน</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เอกสาร นโยบาย อีเมล เข้า knowledge graph และ vector DB</span></div>
+      <div class="r"><span class="dim">Ops</span><span class="from">CI/CD, monitoring, logging</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ดู trace ต้นทุน คุณภาพ แล้ว observe → evaluate → learn → improve</span></div>
+      <div class="r"><span class="dim">ทีม</span><span class="from">BA, dev, QA, DevOps</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เพิ่มทักษะ agent design, knowledge, safety, AgentOps</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ปล่อยใช้จริงเมื่อคะแนนผ่านเกณฑ์</h2>
+    <p class="sub">agent ไม่ให้คำตอบเดิมทุกครั้ง จึงวัดเป็นสัดส่วนจากชุดสถานการณ์ <span class="tag">ตัวอย่าง</span></p>
+    <div class="panel score">
+      <div class="srow"><span>จบงานถูกต้อง</span><div class="track"><div class="fill" style="width:91%"></div></div><b>91%</b></div>
+      <div class="srow"><span>ส่งต่อคนอย่างเหมาะสม</span><div class="track"><div class="fill" style="width:6%"></div></div><b>6%</b></div>
+      <div class="srow"><span>ตอบผิดหรือแต่งข้อมูล</span><div class="track"><div class="fill bad" style="width:3%"></div></div><b>3%</b></div>
+      <p class="gate">ชุดทดสอบ 200 เคสคืนสินค้า รวมเคสยากและเคสหลอก เกณฑ์ที่ตกลงไว้: ผิดไม่เกิน 2% ยังไม่ผ่าน ต้องแก้ก่อนปล่อย</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>คุมที่เครื่องมือ แม่นกว่าคุมที่ prompt</h2>
+    <p class="sub">agent ร่างใบเสนอราคาของบริษัทจัดจำหน่าย <span class="tag">ตัวอย่าง</span></p>
+    <div class="perm">
+      <div class="top"><span class="ms" aria-hidden="true">badge</span>สิทธิ์ของ agent ใบเสนอราคา<small>ทบทวนทุก 3 เดือน</small></div>
+      <div class="pr"><span>อ่านสต็อกจาก ERP</span><span class="ok"><span class="ms" aria-hidden="true">check</span>ได้</span></div>
+      <div class="pr"><span>อ่านราคาพิเศษของลูกค้า</span><span class="ok"><span class="ms" aria-hidden="true">check</span>ได้</span></div>
+      <div class="pr"><span>อ่านวงเงินเครดิต</span><span class="ok"><span class="ms" aria-hidden="true">check</span>ได้</span></div>
+      <div class="pr"><span>แก้ราคาในระบบ</span><span class="no"><span class="ms" aria-hidden="true">block</span>ไม่ได้</span></div>
+      <div class="pr"><span>ส่งใบเสนอราคาถึงลูกค้า</span><span class="no"><span class="ms" aria-hidden="true">block</span>คนกดส่ง</span></div>
+      <div class="ft">ทุกการเรียกเครื่องมือบันทึก trace: เวลา ข้อมูลที่อ่าน เหตุผล และผู้อนุมัติ</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มจากหนึ่งงาน</h2>
+    <div class="panel scroll"><table class="t" style="min-width:620px">
+      <thead><tr><th>ตัดสินใจ</th><th>ใครรับผิดชอบ</th><th>วัดอะไร</th></tr></thead>
+      <tbody>
+        <tr><td>เลือกงานหลายขั้นที่คนต้องเปิดหลายระบบ และมี API ครบ</td><td>AI product owner + เจ้าของกระบวนการ</td><td>เวลาจบงานต่อรายการ (วัด baseline ก่อน)</td></tr>
+        <tr><td>สร้างชุด eval ก่อนเขียน agent</td><td>QA lead</td><td>% จบงาน, % ตอบผิด ในชุด 100–200 เคส</td></tr>
+        <tr><td>กำหนดสิทธิ์เครื่องมือและ audit trail</td><td>Security + เจ้าของระบบ</td><td>% การกระทำที่มี trace</td></tr>
+        <tr><td>กำหนดต้นทุนต่องานและเกณฑ์หยุดโครงการ</td><td>Sponsor ฝั่งธุรกิจ</td><td>ต้นทุนต่องานที่จบ เทียบคนทำ</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ก่อนนำไปใช้</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">trending_down</span>Gartner: มากกว่า 40% จะถูกยกเลิก</span><p>คาดว่าโครงการ agentic AI มากกว่า 40% จะถูกยกเลิกภายในสิ้นปี 2027 เพราะต้นทุนสูง คุณค่าไม่ชัด และคุมความเสี่ยงไม่พอ ภาพไม่พูดเรื่องต้นทุนเลย</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">help</span>"+40% ตำแหน่งใหม่" ไม่มีแหล่ง</span><p>ภาพไม่บอกว่า 40% ของอะไร องค์กรขนาดกลางไม่ต้องจ้างครบ 9 ตำแหน่ง รวมเป็นบทบาทเดียวก่อนได้</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">calculate</span>งานที่ต้องถูกเป๊ะยังควรเป็นโค้ด</span><p>คำนวณภาษี โอนเงิน ตัดสต็อก ให้ agent เรียกเครื่องมือที่ deterministic แทนการคิดเอง และ "เรียนรู้ต่อเนื่อง" ต้องผ่าน eval ก่อนปล่อย</p></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="q">ระบบไหนในองค์กรคุณที่พร้อมให้ agent เรียกผ่าน API แล้วจริง ๆ?</p>
+    <p class="src">ที่มา: โน้ต "Traditional software vs agentic AI development" (2026-11-17) ถอดจาก infographic "Traditional Software Development vs Agentic AI Development" (ไม่ระบุผู้เขียน) · Gartner press release มิ.ย. 2025 ตามที่ The Star และ W.Media รายงาน · ตัวเลข eval และสิทธิ์ agent เป็นตัวอย่างสมมติ</p>
+  </footer>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retail Decision Authority Engineering (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (landscape poster, white panels with navy header strips and white number circles):
+   header band: cart icon + title | subtitle | tag column right
+   row 1: 1 trigger | 2 impact | 3 root cause | 4 pyramid framework (wider) | 5 target outcomes
+   row 2: left col (6 RACI catalog, 7 capabilities) | centre 8 architecture (stakeholders → decision engineering (purple) → operating
+          capability (blue chevrons) → application & integration → data & AI (green) → tech & security (navy)) | right col (9 12-layer, 10 KPI)
+   row 3: 11 roadmap (5 coloured chevrons) | 12 financial value tiles | engage box (navy)
+   Phone ≤ 900px: one column. */
+:root { --bg:#e9eef5; --paper:#ffffff; --ink:#0f1d33; --muted:#566377; --rule:#d3dce8; --navy:#0e2a5a; --blue:#1f5fbf; --sky:#e3edfb;
+  --pur:#6a3fb0; --pur-s:#efe8fa; --grn:#1f8a3b; --grn-s:#e3f3e7; --org:#e07a12; --org-s:#fdf0e0; --red:#c62828; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d121a; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2a3a52; --navy:#1b3d78; --blue:#6f9fe6; --sky:#1a2a44;
+  --pur:#a98ae6; --pur-s:#2a2142; --grn:#64c47e; --grn-s:#16331f; --org:#f2a55a; --org-s:#3a2814; --red:#f07b70; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0d121a; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2a3a52; --navy:#1b3d78; --blue:#6f9fe6; --sky:#1a2a44;
+  --pur:#a98ae6; --pur-s:#2a2142; --grn:#64c47e; --grn-s:#16331f; --org:#f2a55a; --org-s:#3a2814; --red:#f07b70; color-scheme: dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:12.5px; line-height:1.38; }
+h1,h2,h3,p,ul { margin:0; } ul { padding:0; list-style:none; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:17px; line-height:1; white-space:nowrap; direction:ltr; font-feature-settings:'liga'; display:inline-block; vertical-align:-3px; }
+.poster { max-width:1480px; margin:0 auto; padding:12px; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.top { background:var(--navy); color:#fff; border-radius:8px; padding:12px 16px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:16px; align-items:center; }
+.top .cart { font-size:46px; color:#f5c518; }
+.top h1 { font-size:28px; line-height:1.15; } .top h1 span { font-weight:400; font-size:17px; opacity:.9; }
+.top p { font-size:13.5px; opacity:.88; margin-top:4px; }
+.top .tags { font-size:11.5px; opacity:.85; text-align:right; line-height:1.6; border-left:1px solid rgba(255,255,255,.3); padding-left:12px; }
+.p { background:var(--paper); border:1px solid var(--rule); border-radius:8px; overflow:hidden; min-width:0; display:grid; grid-template-rows:auto 1fr; }
+.p > h2 { background:var(--navy); color:#fff; font-size:13.5px; padding:6px 10px; display:flex; gap:8px; align-items:center; }
+.p > h2 i { font-style:normal; background:#fff; color:var(--navy); width:20px; height:20px; border-radius:50%; display:inline-grid; place-items:center; font-size:12px; font-weight:800; flex:none; }
+.p > h2 small { font-weight:400; opacity:.85; font-size:12px; }
+.bd { padding:8px 10px; min-width:0; display:grid; gap:6px; align-content:start; grid-template-columns:minmax(0,1fr); }
+.r1 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.45fr) minmax(0,1fr); gap:8px; }
+.r2 { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,2.1fr) minmax(0,1.05fr); gap:8px; }
+.r3 { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1.6fr) minmax(0,.8fr); gap:8px; }
+.col { display:grid; gap:8px; align-content:start; min-width:0; grid-template-columns:minmax(0,1fr); }
+.sq li { padding-left:14px; position:relative; margin:2px 0; } .sq li::before { content:""; position:absolute; left:0; top:5px; width:7px; height:7px; background:var(--red); }
+.kv li { display:grid; grid-template-columns:20px minmax(0,1fr) auto; gap:6px; padding:3px 0; border-top:1px solid var(--rule); align-items:center; }
+.kv li:first-child { border-top:0; } .kv b { white-space:nowrap; } .kv .ms { color:var(--org); }
+.kv.g b { color:var(--grn); } .kv.g .ms { color:var(--grn); }
+.rc li { display:grid; grid-template-columns:20px minmax(0,1fr); gap:6px; padding:3px 0; } .rc .ms { color:var(--blue); }
+.pyr { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:8px; align-items:center; }
+.tri { display:grid; gap:3px; justify-items:center; }
+.tri div { color:#fff; text-align:center; padding:4px 6px; font-weight:700; font-size:12px; line-height:1.2; }
+.tri small { display:block; font-weight:400; font-size:10.5px; opacity:.9; }
+.tri div:nth-child(1) { width:46%; background:var(--pur); clip-path:polygon(12% 0,88% 0,100% 100%,0 100%); }
+.tri div:nth-child(2) { width:62%; background:var(--blue); } .tri div:nth-child(3) { width:76%; background:var(--grn); }
+.tri div:nth-child(4) { width:90%; background:var(--org); } .tri div:nth-child(5) { width:100%; background:var(--navy); }
+.own p.h { background:var(--navy); color:#fff; font-weight:700; padding:3px 6px; border-radius:4px; margin-bottom:4px; font-size:12px; }
+.own li { padding-left:12px; position:relative; margin:4px 0; font-size:11.5px; } .own li::before { content:"•"; position:absolute; left:2px; color:var(--blue); }
+table { width:100%; border-collapse:collapse; font-size:11.5px; }
+th { background:var(--sky); text-align:left; padding:4px 5px; font-weight:700; }
+td { padding:3px 5px; border-top:1px solid var(--rule); vertical-align:top; }
+td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+td .ms { color:var(--org); font-size:15px; margin-right:3px; }
+.cap2 { font-size:11px; color:var(--muted); text-align:center; }
+.cap7 td:first-child { font-weight:700; white-space:nowrap; } .cap7 .ms { color:var(--blue); }
+.arch { display:grid; gap:6px; }
+.sh { display:grid; grid-template-columns:minmax(0,1.2fr) repeat(5,minmax(0,1fr)); gap:6px; }
+.sh div { border:1.5px solid var(--rule); border-radius:6px; padding:6px; text-align:center; font-size:11.5px; min-width:0; }
+.sh div b { display:block; font-size:13px; } .sh div .ms { color:var(--blue); font-size:22px; }
+.sh .lead { background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700; display:grid; place-items:center; font-size:13px; }
+.layer { border-radius:6px; border:1.5px solid var(--c); background:var(--s); padding:0 6px 6px; }
+.layer > h3 { background:var(--c); color:#fff; font-size:12.5px; text-align:center; margin:0 -6px 6px; padding:4px; }
+.flow { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; }
+.flow div, .chev div, .apps div, .dai div, .fnd div { background:var(--paper); border:1px solid var(--rule); border-radius:5px; padding:5px; text-align:center; font-size:11px; min-width:0; }
+.flow b, .chev b, .apps b, .dai b, .fnd b { display:block; font-size:12px; }
+.flow .ms, .apps .ms, .dai .ms, .fnd .ms { color:var(--c); font-size:20px; }
+.chev { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; }
+.chev div { clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%,7px 50%); border:0; background:var(--paper); padding:5px 12px; }
+.apps { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; }
+.intg { margin-top:5px; background:var(--c); color:#fff; border-radius:4px; text-align:center; padding:3px; font-size:11px; }
+.dai { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+.fnd { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+.L1 { --c:var(--pur); --s:var(--pur-s); } .L2 { --c:var(--blue); --s:var(--sky); } .L3 { --c:#2a6fd6; --s:var(--sky); } .L4 { --c:var(--grn); --s:var(--grn-s); } .L5 { --c:var(--navy); --s:var(--sky); }
+.l12 td:first-child { width:24px; } .l12 td:first-child span { display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--navy); color:#fff; font-size:10.5px; font-weight:700; }
+.l12 td:nth-child(2) { font-weight:700; white-space:nowrap; }
+.kpi td.up { color:var(--grn); font-weight:700; } .kpi td.v { font-weight:700; }
+.phases { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+.phases > div { min-width:0; }
+.phases h3 { color:#fff; background:var(--c); font-size:12.5px; text-align:center; padding:5px 12px; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,8px 50%); line-height:1.2; }
+.phases h3 small { display:block; font-weight:400; font-size:10.5px; }
+.phases ul { padding:5px 2px 0 4px; } .phases li { padding-left:11px; position:relative; margin:2px 0; font-size:11.5px; } .phases li::before { content:"•"; position:absolute; left:0; color:var(--c); font-weight:800; }
+.f1 { --c:var(--blue); } .f2 { --c:#2a6fd6; } .f3 { --c:var(--grn); } .f4 { --c:var(--org); } .f5 { --c:var(--pur); }
+.val { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+.val div { text-align:center; border-right:1px solid var(--rule); padding:4px 2px; min-width:0; } .val div:last-child { border-right:0; }
+.val .ms { font-size:30px; color:var(--c); } .val b { display:block; font-size:19px; color:var(--grn); } .val span { display:block; font-weight:700; } .val small { color:var(--muted); font-size:11px; }
+.v1 { --c:var(--grn); } .v2 { --c:var(--org); } .v3 { --c:var(--red); } .v4 { --c:var(--org); } .v5 { --c:var(--org); } .v6 { --c:var(--pur); }
+.eng { background:var(--navy); color:#fff; border-radius:8px; padding:12px; display:grid; gap:8px; align-content:center; }
+.eng .ms { font-size:34px; color:#f5c518; } .eng h2 { font-size:18px; color:#f5c518; line-height:1.2; } .eng p { font-size:12.5px; opacity:.92; }
+.credit { color:var(--muted); font-size:11.5px; text-align:center; padding:2px 0 8px; }
+@media (max-width:1200px) { .r1 { grid-template-columns:repeat(3,minmax(0,1fr)); } .r2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .r2 > .p.big { grid-column:1 / -1; grid-row:1; } .r3 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .r3 .eng { grid-column:1 / -1; } }
+@media (max-width:900px) {
+  .top { grid-template-columns:minmax(0,1fr); } .top .cart, .top .tags { display:none; } .top h1 { font-size:21px; }
+  .r1, .r2, .r3, .pyr { grid-template-columns:minmax(0,1fr); }
+  .sh, .flow, .dai, .fnd, .phases, .val { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .chev, .apps { grid-template-columns:repeat(2,minmax(0,1fr)); } .chev div { clip-path:none; border:1px solid var(--rule); }
+  .phases h3 { clip-path:none; border-radius:5px; }
+}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="top">
+    <span class="ms cart" aria-hidden="true">shopping_cart</span>
+    <div><h1>Retail Decision Authority Engineering <span>| สร้างความเป็นเจ้าของการตัดสินใจทั้งหมวดสินค้า ภาค สาขา และช่องทาง</span></h1>
+      <p>กรอบปฏิบัติครบวงจร เพื่อออกแบบ กำกับ และใช้งานสิทธิ์ตัดสินใจในค้าปลีก ให้ได้ผลเร็วขึ้น กำไรขึ้น และรับผิดชอบได้</p></div>
+    <div class="tags">Retail Enterprise Strategy | Business Architecture<br>Operating Model | Decision Intelligence | Value Realization</div>
+  </header>
+
+  <div class="r1">
+    <section class="p"><h2><i>1</i>Business Trigger <small>– สถานการณ์จริง</small></h2><div class="bd"><ul class="sq">
+      <li>ผลงานหมวดสินค้าแกว่ง (±20%)</li><li>วงจรตัดสินใจช้า (7–21 วัน)</li><li>การตัดสินใจขัดกันข้ามภาค</li><li>สต็อกพอกและ markdown สูงขึ้น</li><li>ราคาและโปรไม่สม่ำเสมอ</li><li>สาขากับช่องทางดิจิทัลไม่ตรงกัน</li><li>ไม่ชัดว่าใครเป็นเจ้าของการตัดสินใจและส่งต่อเรื่อง</li></ul></div></section>
+    <section class="p"><h2><i>2</i>Business Impact <small>(รายปี, ตัวอย่าง)</small></h2><div class="bd"><ul class="kv">
+      <li><span class="ms" aria-hidden="true">bar_chart</span>Revenue at risk<b>$48.0M (10% ของ $480M)</b></li>
+      <li><span class="ms" aria-hidden="true">trending_up</span>Gross margin erosion<b>$12.8M (−2.7 pp)</b></li>
+      <li><span class="ms" aria-hidden="true">payments</span>EBITDA impact<b>$8.6M (−1.8 pp)</b></li>
+      <li><span class="ms" aria-hidden="true">inventory_2</span>Inventory carrying cost<b>$7.2M (+11%)</b></li>
+      <li><span class="ms" aria-hidden="true">delete</span>Markdowns &amp; wastage<b>$5.0M (+25%)</b></li>
+      <li><span class="ms" aria-hidden="true">schedule</span>Decision cycle time<b>21 วัน (→ 7 วัน)</b></li>
+      <li><span class="ms" aria-hidden="true">person</span>Customer NPS<b>62 (→ 72, +10 pts)</b></li></ul></div></section>
+    <section class="p"><h2><i>3</i>Root-Cause Analysis</h2><div class="bd"><ul class="rc">
+      <li><span class="ms" aria-hidden="true">help</span>ไม่มี decision rights ชัด (ใครตัด ตัดอะไร ถึงไหน)</li>
+      <li><span class="ms" aria-hidden="true">database</span>ข้อมูลกระจายใน ERP, POS, CRM, WMS และ eCommerce</li>
+      <li><span class="ms" aria-hidden="true">warning</span>override ท้องถิ่นโดยไม่มี guardrail ทางการเงิน</li>
+      <li><span class="ms" aria-hidden="true">schedule</span>ช้า manual และอนุมัติหลายชั้น</li>
+      <li><span class="ms" aria-hidden="true">rule</span>นโยบายและการจัดการข้อยกเว้นไม่สม่ำเสมอ</li>
+      <li><span class="ms" aria-hidden="true">analytics</span>analytics และ scenario modeling จำกัด</li></ul></div></section>
+    <section class="p"><h2><i>4</i>Decision Authority Model <small>– Framework</small></h2><div class="bd pyr">
+      <div class="tri" role="img" aria-label="พีระมิด 5 ระดับ">
+        <div>Enterprise<small>strategy &amp; guardrails</small></div><div>Category<small>assortment, pricing, promo</small></div><div>Region<small>allocation, local mix, inventory</small></div><div>Store<small>execution, availability, merchandising</small></div><div>Channel<small>store | eCommerce | marketplace | B2B</small></div></div>
+      <div class="own"><p class="h">Decision ownership &amp; scope</p><ul><li>policy, investment, portfolio, เป้า P&amp;L</li><li>category strategy, pricing bands, promotions</li><li>assortment รายภาค demand allocation</li><li>store execution, ราคาท้องถิ่น, display, replenishment</li><li>channel strategy, offers, fulfillment, service levels</li></ul></div>
+    </div></section>
+    <section class="p"><h2><i>5</i>Target Outcomes <small>(12–18 เดือน)</small></h2><div class="bd"><ul class="kv g">
+      <li><span class="ms" aria-hidden="true">trending_up</span>Revenue growth<b>+6–12%</b></li><li><span class="ms" aria-hidden="true">savings</span>Gross margin<b>+2.5–4.0 pp</b></li>
+      <li><span class="ms" aria-hidden="true">payments</span>EBITDA margin<b>+1.8–3.0 pp</b></li><li><span class="ms" aria-hidden="true">inventory_2</span>Inventory days<b>−14–20 วัน</b></li>
+      <li><span class="ms" aria-hidden="true">local_shipping</span>Markdowns<b>−20–35%</b></li><li><span class="ms" aria-hidden="true">schedule</span>Decision cycle time<b>21 → 7 วัน (−67%)</b></li>
+      <li><span class="ms" aria-hidden="true">flag</span>Category hit rate<b>+8–15 pp</b></li><li><span class="ms" aria-hidden="true">person</span>Customer NPS<b>62 → 72 (+10 pts)</b></li></ul></div></section>
+  </div>
+
+  <div class="r2">
+    <div class="col">
+      <section class="p"><h2><i>6</i>Retail Decision Catalog &amp; Decision Rights <small>(ตัวอย่าง)</small></h2><div class="bd" style="padding:4px 6px">
+        <table><thead><tr><th>Decision area</th><th>ตัวอย่าง</th><th>Owner (R)</th><th>A</th><th>C</th><th>I</th></tr></thead><tbody>
+          <tr><td>Category</td><td>mix, range, delist</td><td>Category Head</td><td>MD</td><td>Finance</td><td>Region</td></tr>
+          <tr><td>Pricing</td><td>price bands, changes, elasticity</td><td>Pricing Lead</td><td>MD</td><td>Finance</td><td>Stores</td></tr>
+          <tr><td>Promotion</td><td>campaign, offer, funding</td><td>Marketing Lead</td><td>MD</td><td>Finance</td><td>Channel</td></tr>
+          <tr><td>Assortment</td><td>SKU, depth, localization</td><td>Merchandising</td><td>Category</td><td>Region</td><td>Stores</td></tr>
+          <tr><td>Inventory</td><td>replenishment, safety stock</td><td>Supply Chain</td><td>COO</td><td>Finance</td><td>Stores</td></tr>
+          <tr><td>Allocation</td><td>regional/store allocation</td><td>Planning Lead</td><td>SCM</td><td>Region</td><td>Stores</td></tr>
+          <tr><td>Store execution</td><td>display, planogram, local offer</td><td>Store Manager</td><td>Region</td><td>Marketing</td><td>SCM</td></tr>
+          <tr><td>Channel</td><td>channel offer, fulfillment</td><td>Channel Head</td><td>MD</td><td>SCM</td><td>IT</td></tr>
+          <tr><td>Supplier</td><td>sourcing, term, cost change</td><td>Procurement</td><td>MD</td><td>Finance</td><td>Category</td></tr>
+          <tr><td>Investment</td><td>capex, new store, remodel</td><td>Strategy/PMO</td><td>CEO</td><td>Finance</td><td>Operations</td></tr>
+        </tbody></table><p class="cap2">R – Responsible | A – Accountable | C – Consulted | I – Informed</p></div></section>
+      <section class="p"><h2><i>7</i>Enterprise Capabilities &amp; Implementation Focus</h2><div class="bd" style="padding:4px 6px">
+        <table class="cap7"><thead><tr><th>Capability</th><th>สิ่งที่การทำต้องครอบคลุม</th></tr></thead><tbody>
+          <tr><td><span class="ms" aria-hidden="true">account_tree</span>Process engineering</td><td>BPMN, process mining, workflow orchestration, process ownership</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">dashboard</span>Enterprise applications</td><td>SAP, Oracle, Microsoft Dynamics, Salesforce, Manhattan, Blue Yonder</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">sync_alt</span>Integration</td><td>MuleSoft, Boomi, Kafka, APIs, EDI, event streaming</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">database</span>Data engineering</td><td>Databricks, Snowflake, data lakes, lakehouse, MDM, data quality</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">cloud</span>Cloud infrastructure</td><td>AWS, Azure, GCP, Kubernetes, edge computing</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">psychology</span>AI &amp; analytics</td><td>ML, optimization, computer vision, forecasting, decision intelligence</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">shield</span>Security</td><td>Zero Trust, IAM, PAM, SIEM, endpoint security, privacy</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">fact_check</span>Quality engineering</td><td>automation, performance testing, integration testing, chaos engineering</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">construction</span>Delivery engineering</td><td>CI/CD, DevSecOps, GitOps, SRE, release governance</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">account_balance</span>Financial controls</td><td>budgeting, reconciliation, audit evidence, benefit realization</td></tr>
+          <tr><td><span class="ms" aria-hidden="true">gavel</span>Enterprise governance</td><td>RACI, decision rights, risk management, architecture governance</td></tr>
+        </tbody></table></div></section>
+    </div>
+
+    <section class="p big"><h2><i>8</i>End-to-End Decision Authority Architecture <small>– จากข้อมูลสู่การลงมือ</small></h2><div class="bd arch">
+      <div class="sh">
+        <div class="lead">Business stakeholders &amp; decision forums</div>
+        <div><span class="ms" aria-hidden="true">person</span><b>CEO</b>strategy &amp; execution</div>
+        <div><span class="ms" aria-hidden="true">settings</span><b>COO</b>operations &amp; execution</div>
+        <div><span class="ms" aria-hidden="true">account_balance</span><b>CFO</b>financial guardrails</div>
+        <div><span class="ms" aria-hidden="true">computer</span><b>CDO/CIO</b>digital &amp; data</div>
+        <div><span class="ms" aria-hidden="true">groups</span><b>Business heads</b>category | region | channel</div>
+      </div>
+      <div class="layer L1"><h3>Decision Engineering Layer</h3><div class="flow">
+        <div><span class="ms" aria-hidden="true">input</span><b>Decision intake</b>business need</div>
+        <div><span class="ms" aria-hidden="true">hub</span><b>Decision model</b>rules &amp; policies</div>
+        <div><span class="ms" aria-hidden="true">analytics</span><b>Analytics &amp; optimization</b>ML / forecast / what-if</div>
+        <div><span class="ms" aria-hidden="true">groups</span><b>Decision rights &amp; authority</b>RACI | delegation | limits</div>
+        <div><span class="ms" aria-hidden="true">task_alt</span><b>Approval &amp; execution</b>workflow | auto | manual</div>
+        <div><span class="ms" aria-hidden="true">query_stats</span><b>Outcome tracking</b>KPIs | $ impact</div></div></div>
+      <div class="layer L2"><h3>Retail Operating Capability Layer (end-to-end)</h3><div class="chev">
+        <div><b>Plan</b>demand, category</div><div><b>Source</b>supplier, cost</div><div><b>Merchandise</b>assortment, pricing</div><div><b>Allocate</b>region/store, channel</div>
+        <div><b>Sell</b>store | digital | marketplace</div><div><b>Fulfill</b>WMS, pick-pack, delivery</div><div><b>Serve</b>CX, returns, loyalty</div><div><b>Measure</b>P&amp;L, value, performance</div></div></div>
+      <div class="layer L3"><h3>Application &amp; Integration Layer</h3><div class="apps">
+        <div><span class="ms" aria-hidden="true">dashboard</span><b>ERP</b>finance, procure, inventory</div><div><span class="ms" aria-hidden="true">person</span><b>CRM</b>customer, loyalty</div>
+        <div><span class="ms" aria-hidden="true">storefront</span><b>POS</b>store ops, transactions</div><div><span class="ms" aria-hidden="true">inventory_2</span><b>WMS</b>warehouse, fulfillment</div>
+        <div><span class="ms" aria-hidden="true">local_shipping</span><b>SCM</b>planning, replenishment</div><div><span class="ms" aria-hidden="true">public</span><b>eCommerce</b>web, app, OMS</div>
+        <div><span class="ms" aria-hidden="true">layers</span><b>MDM</b>product, customer, supplier</div><div><span class="ms" aria-hidden="true">bar_chart</span><b>Analytics</b>BI, reporting, decision</div></div>
+        <p class="intg">Integration layer: APIs | iPaaS (MuleSoft / Boomi) | event streaming (Kafka) | EDI | data synchronization</p></div>
+      <div class="layer L4"><h3>Data &amp; AI Platform Layer</h3><div class="dai">
+        <div><span class="ms" aria-hidden="true">cloud_download</span><b>Data ingestion</b>POS, ERP, WMS, digital, partner</div><div><span class="ms" aria-hidden="true">database</span><b>Data lake / lakehouse</b>Databricks | Snowflake</div>
+        <div><span class="ms" aria-hidden="true">badge</span><b>Master data</b>product, customer, store, supplier</div><div><span class="ms" aria-hidden="true">psychology</span><b>AI &amp; analytics</b>forecast, pricing, optimization, CV</div>
+        <div><span class="ms" aria-hidden="true">storage</span><b>Decision data mart</b>category, store, channel, P&amp;L</div><div><span class="ms" aria-hidden="true">notification_important</span><b>Real-time insights</b>alerts, exceptions, next best action</div></div></div>
+      <div class="layer L5"><h3>Technology &amp; Security Foundation</h3><div class="fnd">
+        <div><span class="ms" aria-hidden="true">cloud</span><b>Cloud</b>AWS | Azure | GCP</div><div><span class="ms" aria-hidden="true">memory</span><b>Kubernetes</b>&amp; containers</div>
+        <div><span class="ms" aria-hidden="true">shield_lock</span><b>Security</b>Zero Trust, IAM, PAM</div><div><span class="ms" aria-hidden="true">monitoring</span><b>Observability</b>monitoring, AIOps</div>
+        <div><span class="ms" aria-hidden="true">code</span><b>CI/CD &amp; DevSecOps</b>GitOps, SRE</div><div><span class="ms" aria-hidden="true">verified_user</span><b>Resilience</b>backup, DR, HA</div></div></div>
+    </div></section>
+
+    <div class="col">
+      <section class="p"><h2><i>9</i>12-Layer Enterprise Problem-Solving Framework</h2><div class="bd" style="padding:4px 6px">
+        <table class="l12"><tbody>
+          <tr><td><span>1</span></td><td>Business trigger</td><td>เหตุเฉพาะ (margin ลด ของค้างมาก ฟื้นช้า)</td></tr>
+          <tr><td><span>2</span></td><td>Business impact</td><td>รายได้ gross margin EBITDA cash flow CX</td></tr>
+          <tr><td><span>3</span></td><td>Root-cause analysis</td><td>กระบวนการ ข้อมูล ระบบ และความเป็นเจ้าของ</td></tr>
+          <tr><td><span>4</span></td><td>Business process</td><td>BPMN ปัจจุบันและเป้าหมาย (plan-buy-merchandise-sell-fulfill-serve)</td></tr>
+          <tr><td><span>5</span></td><td>Source systems</td><td>ERP, POS, WMS, CRM, eCommerce, SCM, finance, partner</td></tr>
+          <tr><td><span>6</span></td><td>Data architecture</td><td>ingestion, validation, transformation, MDM, lakehouse</td></tr>
+          <tr><td><span>7</span></td><td>Technology architecture</td><td>application, integration, cloud, platform, infrastructure</td></tr>
+          <tr><td><span>8</span></td><td>[อ่านไม่ออก] engineering</td><td>business rules, decision tables, optimization, human approvals</td></tr>
+          <tr><td><span>9</span></td><td>Execution architecture</td><td>workflows, system actions, exception queues, escalation</td></tr>
+          <tr><td><span>10</span></td><td>Control architecture</td><td>security, compliance, audit trail, monitoring, accountability</td></tr>
+          <tr><td><span>11</span></td><td>KPI &amp; financial measurement</td><td>baseline, target, actual, frequency, owner, USD impact</td></tr>
+          <tr><td><span>12</span></td><td>Implementation roadmap</td><td>discovery, pilot, integration, testing, rollout, stabilization, value realization</td></tr>
+        </tbody></table></div></section>
+      <section class="p"><h2><i>10</i>KPI &amp; Financial Measurement</h2><div class="bd" style="padding:4px 6px">
+        <table class="kpi"><thead><tr><th>Metric</th><th class="num">Baseline</th><th class="num">Target</th><th class="num">Improvement</th><th class="num">Est. annual value</th></tr></thead><tbody>
+          <tr><td>Revenue growth (YoY)</td><td class="num">6.2%</td><td class="num">12.1%</td><td class="num up">+5.9 pp</td><td class="num v">$28.3M</td></tr>
+          <tr><td>Gross margin</td><td class="num">32.0%</td><td class="num">35.5%</td><td class="num up">+3.5 pp</td><td class="num v">$16.8M</td></tr>
+          <tr><td>EBITDA margin</td><td class="num">2.8%</td><td class="num">8.8%</td><td class="num up">+6.0 pp</td><td class="num v">$33.7M</td></tr>
+          <tr><td>Inventory days</td><td class="num">76</td><td class="num">60</td><td class="num up">−16 days</td><td class="num v">$7.2M (carrying cost)</td></tr>
+          <tr><td>Cost-to-serve %</td><td class="num">12.0%</td><td class="num">9.8%</td><td class="num up">−2.2 pp</td><td class="num v">$10.6M</td></tr>
+          <tr><td>Customer CLV</td><td class="num">$720</td><td class="num">$860</td><td class="num up">+19.4%</td><td class="num v">$28.8M</td></tr>
+          <tr><td>Decision cycle time</td><td class="num">21 days</td><td class="num">7 days</td><td class="num up">−67%</td><td class="num">productivity gain</td></tr>
+          <tr><td>Order fulfillment cycle</td><td class="num">3.2 days</td><td class="num">1.8 days</td><td class="num up">−44%</td><td class="num">CX &amp; cost benefit</td></tr>
+        </tbody></table></div></section>
+    </div>
+  </div>
+
+  <div class="r3">
+    <section class="p"><h2><i>11</i>Implementation Roadmap <small>– 5 เฟส (12–20 สัปดาห์จนเห็นผลแรก)</small></h2><div class="bd"><div class="phases">
+      <div class="f1"><h3>Phase 1<small>Discover (0–4 wk)</small></h3><ul><li>ประเมินธุรกิจและ P&amp;L</li><li>decision catalog และเจ้าของ</li><li>ภาพรวมข้อมูลและระบบ</li><li>baseline KPI และ value case</li></ul></div>
+      <div class="f2"><h3>Phase 2<small>Design (5–8 wk)</small></h3><ul><li>decision model และ RACI เป้าหมาย</li><li>ออกแบบกระบวนการใหม่ (BPMN)</li><li>ออกแบบข้อมูลและ integration</li><li>ออกแบบ solution และ control</li></ul></div>
+      <div class="f3"><h3>Phase 3<small>Build (9–12 wk)</small></h3><ul><li>ตั้งค่า application และ workflow</li><li>สร้างกฎและ analytics</li><li>dashboard และ alert</li><li>pilot (หมวด/ภาค/ช่องทาง)</li></ul></div>
+      <div class="f4"><h3>Phase 4<small>Rollout (13–16 wk)</small></h3><ul><li>ขยายไปหมวดและภาคอื่น</li><li>อบรมผู้ใช้และตั้ง governance</li><li>ใช้ control และ monitoring จริง</li></ul></div>
+      <div class="f5"><h3>Phase 5<small>Realize (17–20 wk)</small></h3><ul><li>ทำให้การทำงานนิ่ง</li><li>วัดประโยชน์ทางการเงิน</li><li>ปรับกฎและเกณฑ์</li><li>ปรับปรุงต่อเนื่อง</li></ul></div>
+    </div></div></section>
+    <section class="p"><h2><i>12</i>Financial Value Realization <small>(ตัวอย่าง, รายปี)</small></h2><div class="bd"><div class="val">
+      <div class="v1"><span class="ms" aria-hidden="true">bar_chart</span><b>+12.1%</b><span>Revenue</span><small>($480M → $538M)</small></div>
+      <div class="v2"><span class="ms" aria-hidden="true">savings</span><b>+3.5 pp</b><span>Gross margin</span><small>(32.0% → 35.5%)</small></div>
+      <div class="v3"><span class="ms" aria-hidden="true">flag</span><b>+$33.7M</b><span>EBITDA</span><small>($13.6M → $47.3M)</small></div>
+      <div class="v4"><span class="ms" aria-hidden="true">inventory_2</span><b>−16 วัน</b><span>Inventory</span><small>(76 → 60)</small></div>
+      <div class="v5"><span class="ms" aria-hidden="true">settings</span><b>−2.2 pp</b><span>Cost-to-serve</span><small>(12.0% → 9.8%)</small></div>
+      <div class="v6"><span class="ms" aria-hidden="true">groups</span><b>+19.4%</b><span>Customer CLV</span><small>($720 → $860)</small></div>
+    </div></div></section>
+    <section class="eng"><span class="ms" aria-hidden="true">handshake</span><h2>Engage for a Retail Decision Authority Assessment</h2><p>กำหนดสิทธิ์ตัดสินใจ ออกแบบ operating model ทำ solution และส่งมอบการปรับปรุง P&amp;L ที่วัดได้</p></section>
+  </div>
+
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีโดยประมาณของภาพ "Retail Decision Authority Engineering" ของ Chalapathi Reddy DS · ตัวเลขทั้งหมดเป็นตัวอย่างตามที่ผู้เขียนระบุ และบางจุดขัดกันเอง (ดูโน้ต) · ภาพร้านค้าในต้นฉบับไม่ได้ทำซ้ำ</p>
+</main>
+
+</body>
+</html>

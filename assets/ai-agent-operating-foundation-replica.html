@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ฐานปฏิบัติการ AI agent (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: portrait poster ~1024 px, white ground, navy/teal/green/gold, 3D icons)
+   header: two-line headline (line 2 starts navy then gold), small-caps subtitle (vendor logo row omitted)
+   band 1 "Enterprise AI Execution Journey": navy pill title; 8 cards in one row, icon + bold title + 2-line text, o→ connectors between
+   band 2 "The Operating Foundation": 3 columns — left 3 cards | 6-segment wheel with centre circle | right 3 cards;
+          connectors: Business Ownership ← Observe, Context & Knowledge ← Execute, Identity & Permissions ← Approve,
+          Human Oversight ← Retrieve, Auditability & Monitoring ← Validate, Exception & Escalation ← Approve
+          wheel order clockwise from top: Understand (navy), Retrieve (teal), Validate (green), Approve (navy), Execute (teal), Observe (gold)
+   band 3 "Five Essential Foundation Layers": 5 cards, icon + title + 2 lines
+   band 4 "AI Agent Maturity Path": 5 icons on plinths with o→ connectors
+   footer: wide navy bar with large text */
+:root { --bg:#ffffff; --card:#f3f6fb; --line:#d6deea; --ink:#14213d; --muted:#3f4b63;
+  --navy:#173a74; --blue:#2563c9; --teal:#2593b0; --green:#4f9b2c; --gold:#e3a51e; --white:#ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1522; --card:#18213a; --line:#2a3656; --ink:#e8edf7; --muted:#a9b4cc;
+  --navy:#2b5bb0; --blue:#6b9ef0; --teal:#3db3d1; --green:#71bd4b; --gold:#f0b83a; --white:#ffffff; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f1522; --card:#18213a; --line:#2a3656; --ink:#e8edf7; --muted:#a9b4cc;
+  --navy:#2b5bb0; --blue:#6b9ef0; --teal:#3db3d1; --green:#71bd4b; --gold:#f0b83a; --white:#ffffff; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Google Sans", "Prompt", system-ui, sans-serif; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.poster { max-width: 1040px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 22px; }
+.head { text-align: center; }
+.head h1 { margin: 0; font-size: clamp(28px, 5vw, 50px); font-weight: 800; line-height: 1.12; color: var(--navy); }
+.head h1 em { font-style: normal; color: var(--gold); }
+.head p { margin: 10px 0 0; font-size: clamp(14px, 2vw, 20px); font-weight: 700; color: var(--navy); letter-spacing: .02em; }
+.band { display: flex; justify-content: center; }
+.band span { background: linear-gradient(180deg, #2a5aa8, var(--navy)); color: var(--white); font-weight: 700; font-size: clamp(16px, 2.4vw, 24px); padding: 6px 36px; border-radius: 999px; box-shadow: 0 3px 8px rgba(23,58,116,.25); text-align: center; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 6px rgba(20,33,61,.08); }
+.ic { font-size: 40px; }
+.c-blue { color: var(--blue); } .c-teal { color: var(--teal); } .c-green { color: var(--green); } .c-gold { color: var(--gold); } .c-navy { color: var(--navy); }
+/* journey */
+.journey { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+.journey .card { position: relative; text-align: center; padding: 12px 6px 12px; display: grid; justify-items: center; gap: 4px; align-content: start; }
+.journey b { font-size: 14px; line-height: 1.25; }
+.journey span.t { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.journey .card:not(:last-child)::after { content: ""; position: absolute; right: -10px; top: 34px; width: 10px; border-top: 2px solid var(--ink); }
+/* foundation */
+.found { display: grid; grid-template-columns: minmax(0, 1fr) 52px auto 52px minmax(0, 1fr); gap: 14px 0; align-items: center; }
+.side { display: grid; gap: 14px; }
+.fc { padding: 10px 12px 12px; }
+.fc h3 { margin: 0 0 8px; display: flex; gap: 10px; align-items: center; font-size: 17px; font-weight: 700; }
+.fc h3 .tile { flex: none; width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; color: var(--white); }
+.fc h3 .tile .ms { font-size: 26px; }
+.fc ul { margin: 0; padding: 0 0 0 4px; list-style: none; display: grid; gap: 3px; font-size: 13.5px; color: var(--muted); }
+.fc li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); margin-right: 8px; vertical-align: 1px; }
+.conn { display: grid; gap: 14px; align-self: stretch; grid-template-rows: repeat(3, 1fr); }
+.conn span { display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); }
+.conn span::before { content: "◁──○"; font-size: 13px; color: var(--ink); letter-spacing: -1px; }
+.conn.r span::before { content: "○──▷"; }
+.conn.r span::before { content: "◁──○"; }
+.wheel { --s: 300px; width: var(--s); height: var(--s); border-radius: 50%; position: relative;
+  background: conic-gradient(from -30deg, var(--navy) 0 60deg, var(--teal) 60deg 120deg, var(--green) 120deg 180deg, var(--navy) 180deg 240deg, var(--teal) 240deg 300deg, var(--gold) 300deg 360deg);
+  box-shadow: 0 6px 18px rgba(20,33,61,.25); }
+.wheel::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -30deg, var(--bg) 0 1.6deg, transparent 1.6deg 60deg); }
+.hubc { position: absolute; inset: 27%; border-radius: 50%; background: var(--bg); border: 4px solid var(--line); display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 15px; line-height: 1.2; color: var(--navy); padding: 6px; }
+.seg { position: absolute; left: 50%; top: 50%; width: 80px; margin: -26px 0 0 -40px; text-align: center; color: var(--white); font-weight: 700; font-size: 13.5px;
+  transform: rotate(var(--a)) translateY(calc(var(--s) * -0.375)) rotate(calc(var(--a) * -1)); display: grid; justify-items: center; gap: 2px; }
+.seg .ms { font-size: 24px; }
+/* layers */
+.layers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.layers .card { padding: 14px 10px; text-align: center; display: grid; justify-items: center; gap: 6px; align-content: start; }
+.layers b { font-size: 16px; }
+.layers span.t { font-size: 13px; color: var(--muted); line-height: 1.35; }
+/* maturity */
+.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.path > div { position: relative; display: grid; justify-items: center; gap: 4px; text-align: center; }
+.path .ms { font-size: 48px; }
+.path .pl { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 14px; line-height: 1.25; }
+.path > div:not(:last-child)::after { content: "○──▷"; position: absolute; right: -24px; top: 16px; font-size: 13px; color: var(--ink); letter-spacing: -1px; }
+.cta { background: linear-gradient(180deg, #23529e, var(--navy)); color: var(--white); border-radius: 999px; text-align: center; font-size: clamp(18px, 3.4vw, 36px); padding: 16px 20px; box-shadow: 0 6px 14px rgba(23,58,116,.3); letter-spacing: .02em; }
+footer { font-size: 12px; color: var(--muted); text-align: center; }
+@media (max-width: 1000px) {
+  .journey { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .journey .card::after { display: none; }
+  .found { grid-template-columns: 1fr; justify-items: center; }
+  .found .side { width: 100%; }
+  .conn { display: none; }
+  .wheel { order: -1; }
+  .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .path { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .path > div::after { display: none; }
+}
+@media (max-width: 520px) {
+  .journey, .layers, .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wheel { --s: 270px; }
+  .seg { font-size: 12px; } .hubc { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="head">
+    <h1>AI agent ตัวต่อไปของคุณ<br>ต้องมี <em>ฐานปฏิบัติการ</em></h1>
+    <p>จากผู้ช่วย AI สู่งานอัตโนมัติที่มีการกำกับดูแล</p>
+  </div>
+
+  <div class="band"><span>เส้นทางการทำงาน AI ในองค์กร</span></div>
+  <div class="journey">
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">chat</span><b>1. AI Assistant</b><span class="t">ตอบคำถาม</span></div>
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">assignment</span><b>2. งานธุรกิจ</b><span class="t">ระบุงานที่อนุมัติแล้ว</span></div>
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">database</span><b>3. บริบทที่เชื่อได้</b><span class="t">ดึงข้อมูลที่เกี่ยวข้อง</span></div>
+    <div class="card"><span class="ms ic c-green" aria-hidden="true">badge</span><b>4. Agent Identity</b><span class="t">กำหนดสิทธิ์การเข้าถึง</span></div>
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">settings</span><b>5. Workflow Orchestration</b><span class="t">เชื่อมเครื่องมือและแอป</span></div>
+    <div class="card"><span class="ms ic c-green" aria-hidden="true">verified_user</span><b>6. Governance Gates</b><span class="t">ตรวจนโยบายและการอนุมัติ</span></div>
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">bolt</span><b>7. ลงมืออย่างปลอดภัย</b><span class="t">ทำเฉพาะที่ได้รับอนุญาต</span></div>
+    <div class="card"><span class="ms ic c-green" aria-hidden="true">bar_chart</span><b>8. ผลลัพธ์ธุรกิจ</b><span class="t">วัดผลและเก็บร่องรอย</span></div>
+  </div>
+
+  <div class="band"><span>ฐานปฏิบัติการ</span></div>
+  <div class="found">
+    <div class="side">
+      <div class="card fc"><h3><span class="tile" style="background:var(--navy)"><span class="ms" aria-hidden="true">groups</span></span>เจ้าของธุรกิจ</h3><ul><li>กำหนดเจ้าของให้ทุก agent</li><li>ผูกกับเป้าหมายธุรกิจและ KPI</li></ul></div>
+      <div class="card fc"><h3><span class="tile" style="background:var(--green)"><span class="ms" aria-hidden="true">database</span></span>บริบทและความรู้</h3><ul><li>ใช้ข้อมูลที่เชื่อได้และเป็นปัจจุบัน</li><li>ใส่บริบทที่เกี่ยวข้องให้ทุกงาน</li></ul></div>
+      <div class="card fc"><h3><span class="tile" style="background:var(--gold)"><span class="ms" aria-hidden="true">shield</span></span>Identity และสิทธิ์</h3><ul><li>จัดการสิทธิ์ agent อย่างปลอดภัย</li><li>ใช้ least privilege</li></ul></div>
+    </div>
+    <div class="conn"><span></span><span></span><span></span></div>
+    <div class="wheel" role="img" aria-label="วงจร 6 ขั้น: Understand, Retrieve, Validate, Approve, Execute, Observe">
+      <div class="seg" style="--a:0deg"><span class="ms" aria-hidden="true">lightbulb</span>Understand</div>
+      <div class="seg" style="--a:60deg"><span class="ms" aria-hidden="true">database</span>Retrieve</div>
+      <div class="seg" style="--a:120deg"><span class="ms" aria-hidden="true">verified_user</span>Validate</div>
+      <div class="seg" style="--a:180deg"><span class="ms" aria-hidden="true">task_alt</span>Approve</div>
+      <div class="seg" style="--a:240deg"><span class="ms" aria-hidden="true">settings</span>Execute</div>
+      <div class="seg" style="--a:300deg"><span class="ms" aria-hidden="true">bar_chart</span>Observe</div>
+      <div class="hubc">วงจรทำงาน<br>ของ agent<br>ที่มีการกำกับ</div>
+    </div>
+    <div class="conn r"><span></span><span></span><span></span></div>
+    <div class="side">
+      <div class="card fc"><h3><span class="tile" style="background:var(--green)"><span class="ms" aria-hidden="true">groups</span></span>คนกำกับดูแล</h3><ul><li>ทบทวนการกระทำสำคัญ</li><li>มี human-in-the-loop ในการตัดสินใจ</li></ul></div>
+      <div class="card fc"><h3><span class="tile" style="background:var(--blue)"><span class="ms" aria-hidden="true">monitoring</span></span>ตรวจสอบย้อนหลังและเฝ้าดู</h3><ul><li>ติดตามการกระทำและการตัดสินใจ</li><li>เก็บ audit trail ครบ</li></ul></div>
+      <div class="card fc"><h3><span class="tile" style="background:var(--gold)"><span class="ms" aria-hidden="true">warning</span></span>จัดการ exception และส่งต่อ</h3><ul><li>ตรวจความผิดปกติตั้งแต่เนิ่น ๆ</li><li>ส่งต่อทีมที่รับผิดชอบ</li></ul></div>
+    </div>
+  </div>
+
+  <div class="band"><span>ฐาน 5 ชั้นที่ต้องมี</span></div>
+  <div class="layers">
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">menu_book</span><b>ความรู้ที่เชื่อได้</b><span class="t">ใช้ข้อมูลที่เชื่อถือได้และเป็นปัจจุบัน</span></div>
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">construction</span><b>เข้าถึงเครื่องมืออย่างปลอดภัย</b><span class="t">คุมการเข้าถึงเครื่องมือขององค์กร</span></div>
+    <div class="card"><span class="ms ic c-green" aria-hidden="true">verified_user</span><b>Policy Controls</b><span class="t">บังคับใช้นโยบายและ guardrail</span></div>
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">groups</span><b>คนอนุมัติ</b><span class="t">ต้องอนุมัติก่อนทำงานสำคัญ</span></div>
+    <div class="card"><span class="ms ic c-blue" aria-hidden="true">monitoring</span><b>เฝ้าดูการทำงาน</b><span class="t">ติดตามผลงานและการทำตามกฎ</span></div>
+  </div>
+
+  <div class="band"><span>เส้นทางความพร้อมของ AI agent</span></div>
+  <div class="path">
+    <div><span class="ms c-blue" aria-hidden="true">computer</span><span class="pl">AI Assistants</span></div>
+    <div><span class="ms c-blue" aria-hidden="true">grid_view</span><span class="pl">Task Agents</span></div>
+    <div><span class="ms c-blue" aria-hidden="true">account_tree</span><span class="pl">Workflow Agents</span></div>
+    <div><span class="ms c-green" aria-hidden="true">verified_user</span><span class="pl">Governed Autonomous Agents</span></div>
+    <div><span class="ms c-navy" aria-hidden="true">factory</span><span class="pl">Coordinated Enterprise Operations</span></div>
+  </div>
+
+  <div class="cta">สำรวจวิสัยทัศน์ Agentic Factory</div>
+  <footer>ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Your Next AI Agent Needs an Operating Foundation" โดย LuMay AI · ไม่ได้ใส่โลโก้และไอคอน 3D ของต้นฉบับ</footer>
+</div>
+
+</body>
+</html>

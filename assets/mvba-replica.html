@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MVBA (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source ~1280x720, very light blue-white): centred navy title with yellow underline stroke under "Minimum".
+   4 rows, each with a left head block (icon, bold title, italic question) and 4 columns aligned to value stream stages:
+   row 1 Value Streams: navy chevron head + chevrons Acquire (light blue), Produce (mint), Fulfil (yellow), Serve (peach) with line icons;
+   row 2 Capabilities: pale blue head + brace + 3 group labels (Customer & Market / Product & Service / Operations & Delivery) + 3×4 cells shaded Low→Very High;
+   row 3 Data: lavender arrow head + 4 lavender boxes with chart icon, separated by → ;
+   row 4 Human Resources: pale yellow arrow head + one yellow band split in 4 with team icon;
+   legend box bottom-right: Value Stream Contribution (Capabilities) Low/Medium/High/Very High swatches.
+   Bilingual EN + TH everywhere. Shades read by eye from the source. */
+:root { --navy:#13305e; --ink:#152238; --muted:#4f5b70; --bg:#f4f8fc;
+  --a:#bfe3fb; --p:#bdf0d8; --f:#fde9a6; --s:#fdd6c0;
+  --c1:#cdebfb; --c2:#8fd0f4; --c3:#3f9fe6; --c4:#1d66cf;
+  --dt:#ece6fb; --dtb:#b8a7ea; --hr:#fbf1cf; --hrb:#e9cf7a; color-scheme:light }
+html,body{background:var(--bg);color:var(--ink);margin:0}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:300;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.poster{max-width:1300px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.ttl{text-align:center}
+.ttl h1{margin:0;color:var(--navy);font-size:clamp(24px,3.6vw,44px);font-weight:900}
+.ttl h1 u{text-decoration:none;background:linear-gradient(transparent 82%,#f2b51b 82% 94%,transparent 94%)}
+.ttl span{display:block;font-size:clamp(14px,1.8vw,19px);font-weight:700;color:var(--muted);margin-top:2px}
+.row{display:grid;grid-template-columns:250px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+.head{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;padding:10px 26px 10px 14px;border-radius:12px}
+.head .ms{font-size:44px}
+.head b{display:block;font-size:clamp(17px,1.9vw,22px);font-weight:800;line-height:1.1}
+.head em{display:block;font-size:13px;line-height:1.25}
+.head small{display:block;font-size:12px;font-style:normal;opacity:.85}
+.h-vs{background:var(--navy);color:#fff;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.h-dt{background:var(--dt);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.h-hr{background:var(--hr);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.chev{display:grid;justify-items:center;align-content:center;gap:2px;padding:10px 22px 10px 30px;min-height:96px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%);margin-right:-12px}
+.chev:last-child{margin-right:0}
+.chev .ms{font-size:40px;color:var(--navy)}
+.chev b{font-size:clamp(18px,2vw,24px);font-weight:800;color:var(--navy)}
+.chev small{font-size:12.5px;color:var(--muted)}
+.ca{background:var(--a)} .cp{background:var(--p)} .cf{background:var(--f)} .cs{background:var(--s)}
+.caprow{display:grid;grid-template-columns:126px 140px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
+.caphead{grid-row:1/4;background:#dcebf8;border-radius:12px;display:grid;justify-items:center;align-content:center;text-align:center;gap:4px;padding:10px}
+.caphead .ms{font-size:40px;color:var(--navy)}
+.caphead b{font-size:clamp(15px,1.6vw,18px);font-weight:800}
+.caphead em{font-size:13px}
+.caphead small{font-size:12px;color:var(--muted)}
+.grp{display:grid;grid-template-columns:24px minmax(0,1fr);gap:5px;align-items:center;background:#fff;border:1px solid #dbe4ef;border-radius:8px;padding:6px 6px;overflow-wrap:anywhere;font-size:12.5px;font-weight:700;line-height:1.2}
+.grp .ms{font-size:24px;color:var(--navy)}
+.grp small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.cell{border-radius:6px;display:grid;place-content:center;text-align:center;padding:8px 6px;font-weight:700;font-size:13.5px;line-height:1.2;min-height:58px}
+.cell small{display:block;font-weight:500;font-size:11.5px;margin-top:2px}
+.v1{background:var(--c1)} .v2{background:var(--c2)} .v3{background:var(--c3);color:#fff} .v4{background:var(--c4);color:#fff}
+.v1 small,.v2 small{color:var(--muted)} .v3 small,.v4 small{color:#eaf3ff}
+.dbox{background:#fff;border:1.5px solid var(--dtb);border-radius:10px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;padding:8px 10px;position:relative}
+.dbox .ms{font-size:28px;color:var(--navy)}
+.dbox b{display:block;font-size:13.5px;line-height:1.2}
+.dbox em{display:block;font-size:11.5px;color:var(--muted)}
+.dbox+.dbox::before{content:"→";position:absolute;left:-12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--navy)}
+.band{grid-column:2/-1;background:var(--hr);border:1.5px solid var(--hrb);border-radius:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.team{display:grid;justify-items:center;gap:2px;padding:8px;text-align:center}
+.team+.team{border-left:1.5px solid var(--hrb)}
+.team .ms{font-size:30px;color:var(--navy)}
+.team b{font-size:14.5px}.team small{font-size:12px;color:var(--muted)}
+.legend{justify-self:end;background:#fff;border:1.5px solid #cbd9ea;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px}
+.legend b{font-weight:700}
+.legend .sw{display:grid;justify-items:center;gap:3px;font-size:12px}
+.legend .sw i{width:44px;height:16px;border-radius:4px;display:block}
+.credit{font-size:12px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:1000px){
+ .row{grid-template-columns:1fr 1fr}
+ .row .head{grid-column:1/-1;clip-path:none}
+ .chev{clip-path:none;margin-right:0;border-radius:10px}
+ .caprow{grid-template-columns:1fr 1fr}
+ .caphead{grid-row:auto;grid-column:1/-1}
+ .grp{grid-column:1/-1}
+ .dbox+.dbox::before{display:none}
+ .band{grid-column:1/-1;grid-template-columns:1fr 1fr}
+ .team+.team{border-left:0}
+ .legend{justify-self:stretch}
+}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="ttl"><h1><u>Minimum</u> Viable Business Architecture</h1><span>สถาปัตยกรรมธุรกิจขั้นต่ำที่ใช้งานได้</span></header>
+
+  <div class="row" aria-label="Value streams">
+    <div class="head h-vs"><span class="ms" aria-hidden="true">target</span><span><b>Value Streams</b><em>How we deliver value</em><small>ส่งมอบคุณค่าอย่างไร</small></span></div>
+    <div class="chev ca"><span class="ms" aria-hidden="true">handshake</span><b>Acquire</b><small>หาลูกค้า</small></div>
+    <div class="chev cp"><span class="ms" aria-hidden="true">settings</span><b>Produce</b><small>ผลิต</small></div>
+    <div class="chev cf"><span class="ms" aria-hidden="true">local_shipping</span><b>Fulfil</b><small>จัดส่ง</small></div>
+    <div class="chev cs"><span class="ms" aria-hidden="true">volunteer_activism</span><b>Serve</b><small>บริการ</small></div>
+  </div>
+
+  <div class="caprow" aria-label="Capabilities">
+    <div class="caphead"><span class="ms" aria-hidden="true">account_tree</span><b>Capabilities</b><em>What we do</em><small>เราทำอะไร</small></div>
+    <div class="grp"><span class="ms" aria-hidden="true">chess</span><span>Customer &amp; Market<small>ลูกค้าและตลาด</small></span></div>
+    <div class="cell v1">Market Research &amp; Insight<small>วิจัยตลาดและ insight</small></div>
+    <div class="cell v2">Demand Planning<small>วางแผนความต้องการ</small></div>
+    <div class="cell v1">Order Management<small>บริหารคำสั่งซื้อ</small></div>
+    <div class="cell v3">Customer Relationship<small>ความสัมพันธ์ลูกค้า</small></div>
+    <div class="grp"><span class="ms" aria-hidden="true">deployed_code</span><span>Product &amp; Service<small>สินค้าและบริการ</small></span></div>
+    <div class="cell v1">Portfolio Management<small>บริหารพอร์ตสินค้า</small></div>
+    <div class="cell v4">Product Design &amp; Development<small>ออกแบบและพัฒนาสินค้า</small></div>
+    <div class="cell v2">Supply &amp; Distribution<small>จัดหาและกระจายสินค้า</small></div>
+    <div class="cell v2">Service Management<small>บริหารบริการ</small></div>
+    <div class="grp"><span class="ms" aria-hidden="true">settings</span><span>Operations &amp; Delivery<small>ปฏิบัติการและส่งมอบ</small></span></div>
+    <div class="cell v1">Supplier Management<small>บริหารผู้ขาย</small></div>
+    <div class="cell v4">Production Management<small>บริหารการผลิต</small></div>
+    <div class="cell v3">Logistics &amp; Delivery<small>โลจิสติกส์และจัดส่ง</small></div>
+    <div class="cell v2">Service Operations<small>ปฏิบัติการบริการ</small></div>
+  </div>
+
+  <div class="row" aria-label="Data">
+    <div class="head h-dt"><span class="ms" aria-hidden="true">database</span><span><b>Data</b><em>What we collect, manage and analyse</em><small>เก็บ จัดการ และวิเคราะห์อะไร</small></span></div>
+    <div class="dbox"><span class="ms" aria-hidden="true">monitoring</span><span><b>Market &amp; Customer Data</b><em>(BI: Market Analytics)</em><em>ข้อมูลตลาดและลูกค้า</em></span></div>
+    <div class="dbox"><span class="ms" aria-hidden="true">monitoring</span><span><b>Product &amp; Engineering Data</b><em>(BI: Product Analytics)</em><em>ข้อมูลสินค้าและวิศวกรรม</em></span></div>
+    <div class="dbox"><span class="ms" aria-hidden="true">monitoring</span><span><b>Order &amp; Supply Data</b><em>(BI: Operations Analytics)</em><em>ข้อมูลคำสั่งซื้อและซัพพลาย</em></span></div>
+    <div class="dbox"><span class="ms" aria-hidden="true">monitoring</span><span><b>Service &amp; Experience Data</b><em>(BI: Customer Analytics)</em><em>ข้อมูลบริการและประสบการณ์</em></span></div>
+  </div>
+
+  <div class="row" aria-label="Human resources">
+    <div class="head h-hr"><span class="ms" aria-hidden="true">groups</span><span><b>Human Resources</b><em>Who does it</em><small>ใครทำ</small></span></div>
+    <div class="band">
+      <div class="team"><span class="ms" aria-hidden="true">groups</span><b>Acquisition Teams</b><small>ทีมหาลูกค้า</small></div>
+      <div class="team"><span class="ms" aria-hidden="true">groups</span><b>Production Teams</b><small>ทีมผลิต</small></div>
+      <div class="team"><span class="ms" aria-hidden="true">groups</span><b>Fulfilment Teams</b><small>ทีมจัดส่ง</small></div>
+      <div class="team"><span class="ms" aria-hidden="true">groups</span><b>Service Teams</b><small>ทีมบริการ</small></div>
+    </div>
+  </div>
+
+  <div class="legend"><b>Value Stream Contribution (Capabilities)</b><span style="color:var(--muted)">ระดับที่ capability มีส่วนต่อคุณค่า</span>
+    <span class="sw"><i style="background:var(--c1)"></i>Low · ต่ำ</span><span class="sw"><i style="background:var(--c2)"></i>Medium · กลาง</span><span class="sw"><i style="background:var(--c3)"></i>High · สูง</span><span class="sw"><i style="background:var(--c4)"></i>Very High · สูงมาก</span></div>
+  <p class="credit">ฉบับสองภาษาตามเลย์เอาต์และสีของภาพต้นฉบับ "Minimum Viable Business Architecture" (ผู้เขียนไม่ระบุ · ไม่ได้ใช้โลโก้ต้นฉบับ) · เฉดสีอ่านจากภาพด้วยตา · คำแปลไทยเป็นของเรา</p>
+</main>
+
+</body>
+</html>

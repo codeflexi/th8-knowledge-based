@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG + Observability</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one slow balance-inquiry request drawn along its real path (app → API → queue → middleware → mainframe), with live signals pinned where they appear; above it, the two context sources side by side. */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+.src2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.src2{grid-template-columns:1fr}}
+.sb{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;display:grid;gap:8px;align-content:start}
+.sb .k{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.sb h3{margin:0;font-size:20px}
+.sb .q{font-size:15px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule)}
+.sb.obs{border-color:var(--a)}
+.sb.obs .chips span{border-color:var(--a);color:var(--a)}
+.weak{font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px}
+
+.path{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;overflow-x:auto}
+.pg{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));grid-template-rows:auto auto auto;gap:10px 0;min-width:720px;align-items:stretch}
+.hop{grid-row:2;border:1.5px solid var(--b);border-radius:8px;padding:8px;text-align:center;font-size:14px;background:var(--paper);margin:0 10px;position:relative}
+.hop small{display:block;font-size:11.5px;color:var(--muted)}
+.hop:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.hop.hot{border-color:var(--a);background:var(--a-soft)}
+.seg{grid-row:3;grid-column:5 / 7;margin:0 10px;border-top:4px solid var(--a);padding-top:6px;font-size:13px;color:var(--a);text-align:center}
+.pin{grid-row:1;font-size:12.5px;border-left:2px solid var(--a);padding:2px 0 2px 8px;margin:0 10px;align-self:end}
+.pin b{display:block;font-size:12px;color:var(--a);letter-spacing:.04em}
+.ue{font-size:13px;color:var(--muted);margin-top:12px}
+
+.ans{display:grid;gap:0}
+.ar{display:grid;grid-template-columns:160px minmax(0,1fr) 150px;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.ar .who{font-weight:600;font-size:15px}
+.ar .who small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.ar q{font-size:15px;quotes:"“" "”"}
+.ar .val{font-size:13px;color:var(--muted)}
+.ar.best .who{color:var(--a)}
+.lvl{display:flex;gap:3px;margin-top:4px}.lvl i{width:16px;height:6px;border-radius:2px;background:var(--b-soft)}.lvl i.on{background:var(--a)}
+@media (max-width:680px){.ar{grid-template-columns:1fr}}
+
+.eins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ein{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.ein .n{font-size:13px;color:var(--a);font-weight:600}
+.ein b{display:block;font-size:18px;margin:2px 0 6px}
+.ein p{margin:0;font-size:14.5px}
+.ein .eg{display:block;margin-top:8px;font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px}
+@media (max-width:760px){.eins{grid-template-columns:1fr}}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.roles h3{margin:0 0 8px;font-size:17px;display:flex;gap:8px;align-items:center}
+.roles ul{margin:0;padding-left:20px;font-size:15px;line-height:1.7}
+@media (max-width:640px){.roles{grid-template-columns:1fr}}
+.sigm{display:none}
+@media (max-width:700px){
+  .path{overflow-x:visible}
+  .pg{min-width:0;grid-template-columns:1fr;grid-template-rows:none;gap:8px}
+  .pin,.seg{display:none}
+  .hop{grid-row:auto;margin:0}
+  .hop:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%)}
+  .pg{row-gap:18px}
+  .sigm{display:grid;gap:6px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+  .sigm li{border-left:2px solid var(--a);padding-left:8px}
+  .sigm b{color:var(--a);font-size:12px;margin-right:6px}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">AI agent ด้านปฏิบัติการ · IBM Technology</p>
+  <h1>อ่าน runbook ครบ ก็ยังไม่รู้ว่าระบบเป็นอะไรตอนนี้</h1>
+  <p class="lead">agent ที่ช่วยทีม ops ต้องใช้บริบทสองแบบ คือความรู้ว่าระบบ "ควรเป็นอย่างไร" กับหลักฐานว่า "เป็นอย่างไรตอนนี้" ถ้ามีแค่แบบเดียว คำตอบยังไม่ช่วยให้สอบสวนต่อได้</p>
+  <div class="src2">
+    <div class="sb"><span class="k">System knowledge · RAG</span><h3>ควรเป็นอย่างไร</h3><p class="q">ระบบทำงานอย่างไร พึ่งระบบอะไร ต้องทำตามขั้นตอนไหน เคยเจออาการคล้ายกันไหม</p><div class="chips"><span>runbook</span><span>เอกสาร</span><span>architecture</span><span>ticket เก่า</span></div><p class="weak">จุดอ่อน: runbook อาจเขียนไว้หลายเดือนแล้ว และผังแสดงแค่การออกแบบที่ตั้งใจไว้</p></div>
+    <div class="sb obs"><span class="k">Live operational context · Observability</span><h3>เป็นอย่างไรตอนนี้</h3><p class="q">ตอนนี้เกิดอะไร เปลี่ยนตรงไหน ส่วนไหนเกี่ยว มีอะไรเปลี่ยนก่อนเกิดอาการไหม</p><div class="chips"><span>metrics</span><span>logs / events</span><span>traces</span><span>topology</span><span>change</span></div><p class="weak">จุดอ่อน: telemetry อาจไม่ครบ และสัญญาณที่เกิดพร้อมกันไม่ได้แปลว่าเป็นสาเหตุ</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>คำขอเดียว ผ่านหลายระบบ หลายทีม</h2>
+  <p class="sub">ลูกค้าเช็กยอดเงินในแอปธนาคารแล้วช้ากว่าปกติ ลูกค้าเห็นเป็นการกระทำเดียว แต่ฝั่งระบบคือห่วงโซ่ที่หลายทีมดูแลด้วยเครื่องมือคนละตัว</p>
+  <div class="path">
+    <div class="pg" role="img" aria-label="เส้นทางคำขอ แอป API คิว middleware mainframe โดยช่วง middleware ถึง mainframe ช้าที่สุด">
+      <div class="pin" style="grid-column:4"><b>METRICS</b>คิวที่เกี่ยวข้องเริ่มโต</div>
+      <div class="pin" style="grid-column:5"><b>CHANGE</b>มีการแก้ config ไม่นานก่อนเริ่มช้า</div>
+      <div class="pin" style="grid-column:6"><b>LOGS</b>เห็นรูปแบบ timeout</div>
+      <div class="hop">ผู้ใช้<small>แอป mobile banking</small></div>
+      <div class="hop">Distributed app<small>ปกติ</small></div>
+      <div class="hop">API layer<small>ปกติ</small></div>
+      <div class="hop hot">Message queue<small>โตขึ้น</small></div>
+      <div class="hop hot">Middleware</div>
+      <div class="hop hot">Mainframe</div>
+      <div class="seg"><b>TRACE</b> · ช่วงนี้เวลาเพิ่มขึ้นมากที่สุด</div>
+    </div>
+    <ul class="sigm"><li><b>TRACE</b>ช่วง middleware ถึง mainframe เวลาเพิ่มขึ้นมากที่สุด</li><li><b>METRICS</b>คิวที่เกี่ยวข้องเริ่มโต</li><li><b>LOGS</b>เห็นรูปแบบ timeout</li><li><b>CHANGE</b>มีการแก้ config ไม่นานก่อนเริ่มช้า</li></ul>
+    <p class="ue">ไม่มีสัญญาณตัวไหนพิสูจน์สาเหตุได้ แต่เมื่อรวมกัน agent มีฐานที่ดีพอจะช่วยคนสอบสวนต่อ</p>
+  </div>
+</section>
+
+<section>
+  <h2>คำตอบเปลี่ยนไปเมื่อเพิ่มบริบท</h2>
+  <div class="ans">
+    <div class="ar"><span class="who">โมเดลทั่วไป<span class="lvl"><i class="on"></i><i></i><i></i></span></span><q>อาจเกิดจาก network latency ทรัพยากรไม่พอ database contention หรือ error ของแอป</q><span class="val">ถูกในทางเทคนิค แต่ไม่ช่วยสอบสวน</span></div>
+    <div class="ar"><span class="who">+ RAG<span class="lvl"><i class="on"></i><i class="on"></i><i></i></span></span><q>เส้นทางนี้ผ่าน component เหล่านี้ runbook ที่ใช้ได้คือฉบับนี้ และทีมมักตรวจสิ่งเหล่านี้</q><span class="val">ตรงกับระบบจริง แต่ยังเป็นแค่ "ควรเป็น"</span></div>
+    <div class="ar best"><span class="who">+ Observability<span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i></span></span><q>ช่วง distributed app ปกติ ช่วง middleware ถึง mainframe ช้าขึ้นมากที่สุด คิวโตในช่วงเดียวกัน และมีการแก้ config ไม่นานก่อนเริ่มช้า ควรตรวจก่อน แต่ยังไม่ได้พิสูจน์ว่าเป็นสาเหตุ</q><span class="val">จำเพาะ มีหลักฐาน และแยกสิ่งที่รู้ออกจากสิ่งที่เป็นไปได้</span></div>
+  </div>
+  <p class="cap">ข้อความในเครื่องหมายคำพูดเรียบเรียงจากคลิป</p>
+</section>
+
+<section>
+  <h2>ตอบเป็นสามส่วน ตามการตัดสินใจถัดไปของคน</h2>
+  <div class="eins">
+    <div class="ein"><span class="n">1</span><b>หลักฐาน</b><p>สัญญาณอะไรเปลี่ยน เปลี่ยนตรงไหน มี log trace metric หรือ event ไหนรองรับ</p><span class="eg">trace ช่วง middleware ถึง mainframe · คิวโต · timeout</span></div>
+    <div class="ein"><span class="n">2</span><b>ผลกระทบ</b><p>แอป บริการ หรือ workflow ไหนพึ่งส่วนที่ผิดปกติ ซึ่งอาจข้ามหลายทีม รวมถึง middleware และ mainframe</p><span class="eg">บริการอื่นที่ใช้ mainframe เดียวกัน</span></div>
+    <div class="ein"><span class="n">3</span><b>ขั้นต่อไป</b><p>จาก runbook และหลักฐาน ต้องตรวจอะไรต่อ</p><span class="eg">config ที่เพิ่งเปลี่ยน · คิวที่โต · เทียบกับ baseline · เรียกทีมเจ้าของ</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>คนยังเป็นผู้ตัดสิน</h2>
+  <div class="roles">
+    <div><h3><span class="ms" aria-hidden="true">smart_toy</span>Agent</h3><ul><li>ดึงบริบท</li><li>สรุป</li><li>เชื่อมสัญญาณเข้าด้วยกัน</li><li>จัดลำดับสิ่งที่ควรตรวจ</li></ul></div>
+    <div><h3><span class="ms" aria-hidden="true">person</span>Operator</h3><ul><li>ตรวจหลักฐาน</li><li>ประเมินผลกระทบต่อการให้บริการ</li><li>ตัดสินว่าจะทำอะไร</li></ul></div>
+  </div>
+  <p class="cap">เป้าหมายคือให้คนเห็นภาพครบเร็วขึ้น โดยหลักฐานยังมองเห็นได้และการตัดสินใจยังมีคนรับผิดชอบ ไม่ใช่การเอาคนออกจากงาน</p>
+</section>
+
+<section>
+  <h2>ข้อควรระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">difference</span>เกิดพร้อมกัน ไม่ใช่สาเหตุ</span><p>change ที่เพิ่งเกิดอาจเกี่ยวหรืออาจบังเอิญ agent ต้องเขียนให้ชัดว่าข้อไหนรู้แน่ และข้อไหนเป็นแค่ความเป็นไปได้</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">shield_lock</span>log มีข้อมูลลูกค้า</span><p>ก่อนส่ง log ให้ LLM ต้องปิดบังข้อมูลส่วนบุคคล เช่นเลขบัญชี <span class="tag">ความเห็น</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">construction</span>ฐานต้องมีก่อน</span><p>ถ้ายังไม่มี trace ข้ามระบบ หรือข้อมูล change ยังอยู่ในอีเมล agent จะเห็นแค่ครึ่งเดียว คลิปไม่มีตัวเลข MTTR <span class="tag">ความเห็น</span></p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">incident ล่าสุดของคุณ ทีมต้องเปิดเครื่องมือกี่ตัวกว่าจะรู้ว่าควรเริ่มสอบสวนตรงไหน</p>
+  <p class="src">ที่มา: <a href="https://www.youtube.com/watch?v=hvnPWgfmvyI">IBM Technology, "Why AI Agents Need RAG + Observability" (12 พ.ย. 2026)</a> · <a href="https://arxiv.org/abs/2005.11401">Lewis et al., RAG (NeurIPS 2020)</a> · <a href="https://opentelemetry.io/docs/specs/status/">OpenTelemetry spec status</a> · โน้ต 2026-11-24-ai-agents-rag-plus-observability</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

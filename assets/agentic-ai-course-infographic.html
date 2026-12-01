@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic AI ครบชุด</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: agent anatomy — the perceive→think→act→observe ring in the middle, memory / tools / RAG / MCP around it, the whole thing inside a red dashed guardrail frame. */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+.frame{border:2.5px dashed var(--a);border-radius:18px;padding:30px 16px 16px;position:relative;background:var(--paper)}
+.frame>.lbl{position:absolute;top:-13px;left:18px;background:var(--paper);padding:0 8px;color:var(--a);font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center}
+.frame>.lbl .ms{font-size:18px}
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:12px}
+.part{border:1.5px solid var(--rule);border-radius:12px;padding:12px;display:grid;gap:6px;align-content:start;background:var(--bg)}
+.part .h{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px}
+.part .h .ms{font-size:22px;color:var(--c)}
+.part p{margin:0;font-size:13.5px;line-height:1.5}
+.part .x{font-size:12.5px;color:var(--muted)}
+.mem{grid-column:2;grid-row:1}.tools{grid-column:1;grid-row:2}.rag{grid-column:3;grid-row:2}.mcp{grid-column:2;grid-row:3}
+.core{grid-column:2;grid-row:2;border:2px solid var(--b);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--paper)}
+.core .t{text-align:center;font-weight:700;font-size:17px}
+.ring{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.ring div{border-radius:10px;padding:8px;text-align:center;font-size:13px;background:var(--a-soft)}
+.ring div b{display:block;font-size:15px;color:var(--a)}
+.ring div:nth-child(1){order:1}.ring div:nth-child(2){order:2}.ring div:nth-child(3){order:4}.ring div:nth-child(4){order:3}
+.core .loop{text-align:center;font-size:12.5px;color:var(--muted)}
+.ext{grid-column:1;grid-row:1;align-self:center;font-size:13px;color:var(--muted);padding:6px}
+.ext b{display:block;color:var(--ink);font-size:15px}
+.ext2{grid-column:3;grid-row:1;align-self:center;font-size:13px;color:var(--muted);padding:6px}
+.ext2 b{display:block;color:var(--ink);font-size:15px}
+.ext3{grid-column:1;grid-row:3;align-self:center;font-size:13px;color:var(--muted)}
+.ext4{grid-column:3;grid-row:3;align-self:center;font-size:13px;color:var(--muted)}
+@media (max-width:820px){.anat{grid-template-columns:1fr}.mem,.tools,.rag,.mcp,.core,.ext,.ext2,.ext3,.ext4{grid-column:1;grid-row:auto}.core{order:-1}.ext3,.ext4{display:none}}
+.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ph{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
+.ph .n{font-size:12.5px;color:var(--a);font-weight:600;letter-spacing:.04em}
+.ph b{font-size:17px}
+.ph .chain{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px}
+.ph .chain span{border:1.5px solid var(--b);border-radius:6px;padding:3px 8px;background:var(--paper)}
+.ph .chain i{font-style:normal;color:var(--muted)}
+.ph p{margin:0;font-size:13.5px;color:var(--muted)}
+@media (max-width:760px){.pipe{grid-template-columns:1fr}}
+.rule2{border-left:4px solid var(--a);padding:8px 12px;background:var(--a-soft);border-radius:0 8px 8px 0;font-size:14.5px}
+.topo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tp{border-top:3px solid var(--b);padding-top:8px;font-size:14px}
+.tp b{display:block;font-size:15.5px}
+.tp .d{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--muted);display:block;margin:4px 0}
+.tp.hot{border-top-color:var(--a)}
+@media (max-width:760px){.topo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.safe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.safe{grid-template-columns:1fr}}
+.sl h3{margin:0 0 6px;font-size:16px}
+.sl div{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px;display:flex;gap:8px;align-items:flex-start}
+.sl .ms{font-size:19px;flex:none}
+.sl.th .ms{color:var(--alert)}.sl.df .ms{color:var(--c)}
+.pri{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pri span{border:1.5px solid var(--a);color:var(--a);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;background:var(--paper)}
+.route{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.route{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">Agentic AI · สรุปคอร์ส 37 นาที</p>
+  <h1>Chatbot ตอบคำถาม Agent ทำงานให้จนเสร็จ</h1>
+  <p class="lead">agent รับเป้าหมาย แล้ววนรับรู้ คิด ลงมือ และดูผลจนงานเสร็จ ที่ทำได้เพราะมีเครื่องมือ ความจำ ความรู้ภายนอก และการเชื่อมต่อมาตรฐาน ทั้งหมดต้องอยู่ในกรอบความปลอดภัย เพราะเมื่อ agent พลาด ผลเกิดขึ้นจริง</p>
+  <div class="frame"><span class="lbl"><span class="ms" aria-hidden="true">shield</span>Guardrails ล้อมทุกอย่าง</span>
+    <div class="anat">
+      <div class="ext"><b>LLM</b>ทายโทเค็นถัดไป · temperature · context window คือความจำขณะทำงาน</div>
+      <div class="part mem"><span class="h"><span class="ms" aria-hidden="true">menu_book</span>Memory</span><p>sensory · working (context) · episodic · semantic</p><span class="x">LLM ไม่มีความจำถาวรในตัว สองชนิดหลังจึงเก็บไว้ภายนอก</span></div>
+      <div class="ext2"><b>5 คุณสมบัติของ agent</b>perception · reasoning · planning · action · adaptation</div>
+      <div class="part tools"><span class="h"><span class="ms" aria-hidden="true">construction</span>Tools</span><p>ค้นข้อมูล · คำนวณ/รันโค้ด · ไฟล์ · สื่อสาร · เรียก AI ตัวอื่น</p><span class="x">LLM เลือกเครื่องมือจากคำอธิบาย ถ้าคำอธิบายคลุมเครือ ก็เลือกผิด เรียกหลายเครื่องมือพร้อมกันได้</span></div>
+      <div class="core" role="img" aria-label="วงจร perceive think act observe"><span class="t">วงจร agent</span>
+        <div class="ring"><div><b>Perceive</b>รับข้อมูลเข้า</div><div><b>Think</b>ให้เหตุผล</div><div><b>Act</b>เรียกเครื่องมือ</div><div><b>Observe</b>ดูผล</div></div>
+        <span class="loop">↻ วนจนเสร็จ ชนจำนวนรอบสูงสุด หรือเกิดข้อผิดพลาด · ReAct: เขียนความคิดก่อนลงมือทุกครั้ง</span></div>
+      <div class="part rag"><span class="h"><span class="ms" aria-hidden="true">travel_explore</span>RAG + Vector DB</span><p>ดึงความรู้จากเอกสารของเรามาใส่ prompt ตอนที่ต้องใช้</p><span class="x">embedding แปลงความหมายเป็นตัวเลข ส่วน vector DB ค้นชิ้นที่ใกล้ที่สุด (HNSW, cosine)</span></div>
+      <div class="ext3">ทุก agent ต้องมีจำนวนรอบสูงสุด</div>
+      <div class="part mcp"><span class="h"><span class="ms" aria-hidden="true">hub</span>MCP</span><p>มาตรฐานเปิดสำหรับเชื่อมเครื่องมือ: host · client · server โดย server เปิดให้ใช้ tools, resources และ prompts</p><span class="x">เชื่อมครั้งเดียวใช้ได้กับ AI หลายตัว ปัจจุบันอยู่ใต้ Linux Foundation (AAIF)</span></div>
+      <div class="ext4">คนอนุมัติก่อนการกระทำที่ย้อนไม่ได้</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>RAG สามเฟส</h2>
+  <div class="pipe">
+    <div class="ph"><span class="n">1 · INDEX</span><b>เตรียมความรู้</b><div class="chain"><span>เอกสาร</span><i>→</i><span>แบ่งชิ้น</span><i>→</i><span>embedding</span><i>→</i><span>vector DB</span></div><p>ชิ้นเล็กไปเสียบริบท ชิ้นใหญ่ไปค้นไม่แม่น ใช้ hierarchical chunking เก็บทั้งชิ้นเล็กและชิ้นแม่</p></div>
+    <div class="ph"><span class="n">2 · RETRIEVE</span><b>ค้นชิ้นที่เกี่ยว</b><div class="chain"><span>คำถาม</span><i>→</i><span>embedding</span><i>→</i><span>หาชิ้นที่ใกล้ที่สุด</span></div><p>agentic RAG ให้ agent ตัดสินเองว่าจะค้นเมื่อไรและค้นกี่รอบ</p></div>
+    <div class="ph"><span class="n">3 · GENERATE</span><b>ตอบจากหลักฐาน</b><div class="chain"><span>ชิ้นที่ค้นได้</span><i>+</i><span>คำถาม</span><i>→</i><span>LLM</span></div><p>คำตอบอิงเอกสารของเราเอง ไม่อิงแค่สิ่งที่โมเดลเรียนมา</p></div>
+  </div>
+  <p class="rule2"><b>กฎทอง:</b> ใช้ embedding model ตัวเดียวกันทั้งตอน index และตอนค้น ถ้าเปลี่ยนโมเดล ต้องทำ index ใหม่ทั้งหมด</p>
+</section>
+
+<section>
+  <h2>6 แบบของการคิด</h2>
+  <div class="panel scroll">
+    <table class="t" style="min-width:620px">
+      <thead><tr><th>แบบ</th><th>ทำอย่างไร</th><th>เหมาะกับ</th></tr></thead>
+      <tbody>
+        <tr><td><b>ReAct</b></td><td>คิด → ลงมือ → สังเกต สลับกันไป</td><td>งานทั่วไปที่ทางเดินคาดไม่ได้</td></tr>
+        <tr><td><b>Chain-of-thought</b></td><td>เขียนเหตุผลทีละขั้นก่อนตอบ</td><td>คณิต ตรรกะ งานหลายขั้น</td></tr>
+        <tr><td><b>Plan-and-execute</b></td><td>วางแผนทั้งหมดก่อน แล้วทำทีละขั้น</td><td>workflow ที่คาดการณ์ได้</td></tr>
+        <tr><td><b>Tree of thoughts</b></td><td>แตกหลายแนวคิดพร้อมกัน แล้วประเมิน</td><td>ปัญหาเชิงกลยุทธ์ (ใช้ compute มาก)</td></tr>
+        <tr><td><b>Reflection</b></td><td>ทำ → ล้ม → ทบทวน → ทำใหม่</td><td>โค้ดและงานที่ตรวจผลได้</td></tr>
+        <tr><td><b>LATS</b></td><td>tree search + ReAct + reflection</td><td>ปัญหาเดิมพันสูง (แพงและซับซ้อน)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">คลิปบอกว่า production ส่วนใหญ่ใช้ ReAct คู่กับ reflection เพราะง่ายพอจะเชื่อถือได้ และยืดหยุ่นพอจะรับเรื่องไม่คาดคิด</p>
+</section>
+
+<section>
+  <h2>Multi-agent 4 แบบ</h2>
+  <div class="topo">
+    <div class="tp"><b>ต่อกันเป็นสาย</b><span class="d">A → B → C → D</span>นักวิจัย → นักเขียน → บรรณาธิการ</div>
+    <div class="tp"><b>ขนาน</b><span class="d">A ∥ B ∥ C → รวมผล</span>งานย่อยที่แยกกันได้</div>
+    <div class="tp hot"><b>Manager–worker</b><span class="d">orchestrator → ผู้เชี่ยวชาญ</span>แบบที่พบบ่อยที่สุดในทางปฏิบัติ</div>
+    <div class="tp"><b>Debate</b><span class="d">เสนอ ⇄ วิจารณ์ → กรรมการ</span>ได้งานคุณภาพสูงกว่า agent ตัวเดียว</div>
+  </div>
+</section>
+
+<section>
+  <h2>ความปลอดภัยเป็นฐาน ไม่ใช่ของเสริม</h2>
+  <div class="safe">
+    <div class="sl th"><h3>ภัยที่ต้องกัน</h3>
+      <div><span class="ms" aria-hidden="true">warning</span><span><b>Prompt injection:</b> ข้อความที่ซ่อนอยู่ในเว็บหรือเอกสารสั่งให้ agent ทำตาม</span></div>
+      <div><span class="ms" aria-hidden="true">warning</span><span><b>Scope creep:</b> สั่งให้ "จัดโฟลเดอร์" แล้ว agent ลบของที่ต้องใช้</span></div>
+      <div><span class="ms" aria-hidden="true">warning</span><span><b>ลูปไม่จบ:</b> เรียก API นับพันครั้ง ค่าใช้จ่ายพุ่ง</span></div></div>
+    <div class="sl df"><h3>วิธีป้องกัน</h3>
+      <div><span class="ms" aria-hidden="true">filter_alt</span>guardrails ขาเข้าและขาออก</div>
+      <div><span class="ms" aria-hidden="true">person</span>คนอนุมัติก่อนการกระทำที่ย้อนไม่ได้</div>
+      <div><span class="ms" aria-hidden="true">lock</span>sandbox สำหรับรันโค้ด</div>
+      <div><span class="ms" aria-hidden="true">speed</span>rate limit และจำนวนรอบสูงสุด</div></div>
+  </div>
+  <div class="pri"><span>สิทธิ์น้อยที่สุด</span><span>เลือกทางที่ย้อนกลับได้</span><span>โปร่งใส</span><span>ไม่แน่ใจให้ถาม</span></div>
+</section>
+
+<section>
+  <h2>เส้นทางเรียน: สร้างจริงถึงจะเข้าใจ</h2>
+  <div class="route">
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">school</span></span><b>สัปดาห์ 1–2</b><span class="d">พื้นฐาน LLM, prompt, เรียก API ครั้งแรก</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">smart_toy</span></span><b>สัปดาห์ 3–4</b><span class="d">เขียนวงจร ReAct เอง + ค้นเว็บและรันโค้ด</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">database</span></span><b>สัปดาห์ 5–6</b><span class="d">RAG และความจำด้วย Chroma, hybrid retrieval</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">account_tree</span></span><b>สัปดาห์ 7–8</b><span class="d">LangChain/LlamaIndex, plan-and-execute, MCP</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">groups</span></span><b>สัปดาห์ 9–10</b><span class="d">multi-agent: ให้ agent หนึ่งตรวจงานอีกตัว, orchestrator</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">monitoring</span></span><b>Production</b><span class="d">guardrails, observability, วัดอัตราสำเร็จ latency และต้นทุน</span></div>
+  </div>
+  <p class="cap">เริ่มเล็ก: agent ตัวเดียว งานเดียว เครื่องมือไม่กี่ตัว ใช้ได้ครบวงจรก่อน แล้วค่อยเพิ่มความซับซ้อน</p>
+</section>
+
+<section>
+  <h2>ข้อควรระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">schedule</span>ตัวเลข context window เก่าแล้ว</span><p>คลิปบอกว่า Claude Opus ราว 200K โทเค็น แต่ตามเอกสารของ Anthropic ตอนนี้ Opus 4.6 และ Opus 5 รองรับ 1M</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">badge</span>ชื่อและบทบาทที่คลาดเคลื่อน</span><p>"Quadrant" ที่ถูกคือ Qdrant และคลิปอธิบายว่า MCP client คือตัวโมเดล ซึ่งน่าจะคลาดเคลื่อน <span class="tag">อนุมาน</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">help</span>หลักของผู้สอน ไม่ใช่ผลวิจัย</span><p>"iceberg ลด token 60–80%" และกฎ "60-30-10" ไม่มีแหล่งอ้างอิง และ RAG ช่วยลด hallucination แต่ไม่ได้ทำให้หายหมด</p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">ถ้าจะเริ่ม agent ตัวแรก คุณจะเลือกงานไหน และจะให้มันหยุดถามคนตรงไหน</p>
+  <p class="src">ที่มา: <a href="https://www.youtube.com/watch?v=Pn95eOlw5qk">Tejas AI, "Complete Agentic AI Course" (18 มิ.ย. 2026)</a> · <a href="https://anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">Anthropic: MCP สู่ Agentic AI Foundation</a> · <a href="https://claude.com/resources/articles/1m-context-ga">Anthropic: 1M context</a> · โน้ต 2026-11-30-agentic-ai-complete-course</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

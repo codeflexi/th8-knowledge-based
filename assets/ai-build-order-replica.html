@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ลำดับสร้าง AI (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: canvas ~1280 wide, light grey paper.
+   Header row: big title + subtitle left; 3-line note right (muted).
+   3 equal columns (STAGE n green caps · big stage name + 2-line description beside it).
+   Each column: isometric stack of 15 slabs (Model bottom → Feedback top), full = solid colour + dark stroke,
+   lite = pale tint + dashed stroke, not-in-stage = faint grey.
+   Under each stack: 4 bullet lines with green "+"; thin rule; "build this stage $x  support $y/yr".
+   Bottom-right total line with green build total. Footer: wordmark left, small square mark right (not reproduced). */
+:root{--bg:#f3f3f2;--ink:#1d1d1f;--muted:#6d6d70;--rule:#d9d9d7;--green:#5b7a1e;--plus:#6c8f2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.page{max-width:1280px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+h1{font-size:clamp(34px,5vw,58px);font-weight:500;letter-spacing:-.02em;margin:0;line-height:1.1}
+.subt{font-size:20px;color:var(--muted);margin:8px 0 0}
+.note{font-size:14px;color:var(--muted);text-align:right;line-height:1.5;max-width:280px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:44px}
+.col{display:flex;flex-direction:column;min-width:0}
+.stg{font-size:13px;letter-spacing:.12em;color:var(--green);font-weight:600}
+.nm{display:flex;gap:14px;align-items:flex-start;margin-top:4px;min-height:64px}
+.nm b{font-size:38px;font-weight:500;letter-spacing:-.01em;line-height:1}
+.nm span{font-size:14.5px;line-height:1.4;padding-top:2px}
+.stk{width:100%;max-width:360px;height:auto;align-self:center;margin:6px 0 10px;font-family:"Google Sans","Prompt",system-ui,sans-serif}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;line-height:1.4;min-height:150px}
+li{display:grid;grid-template-columns:18px 1fr}
+li::before{content:"+";color:var(--plus);font-weight:600}
+.cost{border-top:1px solid var(--rule);margin-top:16px;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;color:var(--muted)}
+.cost b{font-size:24px;font-weight:500;color:var(--ink);margin-left:4px}
+.cost small{font-size:12px}
+.total{text-align:right;margin-top:14px;font-size:15px;color:var(--muted)}
+.total b{font-size:24px;font-weight:500;color:var(--ink)}
+.total b.g{color:var(--green)}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:40px;flex-wrap:wrap}
+.foot .wm{font-size:22px}.foot .wm small{font-size:12px;letter-spacing:.1em;color:var(--muted);margin-left:12px}
+.credit{font-size:12.5px;color:var(--muted);max-width:640px;line-height:1.5}
+@media (max-width:900px){
+  .head{grid-template-columns:1fr}.note{text-align:left}
+  .cols{grid-template-columns:1fr;gap:44px}
+  ul{min-height:0}.total{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="head">
+    <div><h1>สร้าง AI ตามลำดับไหน?</h1><p class="subt">ปล่อยของเล็กก่อน ทดสอบ เรียนรู้ แล้วค่อยเพิ่มชั้นถัดไป</p></div>
+    <p class="note">Hybrid: open source + SaaS สำหรับ marketplace 500 คน ใช้วิศวกรในบริษัทที่อยู่ใน EU ตัวเลขเป็นค่าประมาณคร่าว ๆ</p>
+  </div>
+  <div class="cols">
+    <div class="col">
+      <span class="stg">STAGE 1</span>
+      <div class="nm"><b>Pilot</b><span>ทีมเดียว ใช้กับงานจริง ทุกคำตอบ trace และทดสอบได้</span></div>
+      <svg class="stk" viewBox="0 0 360 480" role="img" aria-label="กองชั้น pilot">
+<polygon points="19.0,384.2 281.0,439.8 345.0,407.8 83.0,352.2" fill="#86868a" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="281.0,439.8 345.0,407.8 345.0,431.8 281.0,463.8" fill="#68686b" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="19.0,384.2 281.0,439.8 281.0,463.8 19.0,408.2" fill="#86868a" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="27.0" y="400.2" transform="rotate(12 27.0 400.2)" fill="#fff" font-size="12.5">Model</text>
+<polygon points="24.0,360.2 276.0,413.8 340.0,381.8 88.0,328.2" fill="#3f7a64" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="276.0,413.8 340.0,381.8 340.0,405.8 276.0,437.8" fill="#315f4e" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="24.0,360.2 276.0,413.8 276.0,437.8 24.0,384.2" fill="#3f7a64" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="32.0" y="376.2" transform="rotate(12 32.0 376.2)" fill="#fff" font-size="12.5">System prompt</text>
+<polygon points="29.0,336.3 271.0,387.7 335.0,355.7 93.0,304.3" fill="#b4cfc3" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="271.0,387.7 335.0,355.7 335.0,379.7 271.0,411.7" fill="#9eb6ab" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="29.0,336.3 271.0,387.7 271.0,411.7 29.0,360.3" fill="#b4cfc3" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="37.0" y="352.3" transform="rotate(12 37.0 352.3)" fill="#1d1d1f" font-size="12.5">Knowledge base lite</text>
+<polygon points="34.0,312.3 266.0,361.7 330.0,329.7 98.0,280.3" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="266.0,361.7 330.0,329.7 330.0,353.7 266.0,385.7" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="34.0,312.3 266.0,361.7 266.0,385.7 34.0,336.3" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="42.0" y="328.3" transform="rotate(12 42.0 328.3)" fill="#bdbec0" font-size="12.5">Semantic layer</text>
+<polygon points="39.0,288.4 261.0,335.6 325.0,303.6 103.0,256.4" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="261.0,335.6 325.0,303.6 325.0,327.6 261.0,359.6" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="39.0,288.4 261.0,335.6 261.0,359.6 39.0,312.4" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="47.0" y="304.4" transform="rotate(12 47.0 304.4)" fill="#bdbec0" font-size="12.5">Data quality</text>
+<polygon points="44.0,264.5 256.0,309.5 320.0,277.5 108.0,232.5" fill="#bfdfca" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="256.0,309.5 320.0,277.5 320.0,301.5 256.0,333.5" fill="#a8c4b1" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="44.0,264.5 256.0,309.5 256.0,333.5 44.0,288.5" fill="#bfdfca" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="52.0" y="280.5" transform="rotate(12 52.0 280.5)" fill="#1d1d1f" font-size="12.5">Harness lite</text>
+<polygon points="49.0,240.5 251.0,283.5 315.0,251.5 113.0,208.5" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="251.0,283.5 315.0,251.5 315.0,275.5 251.0,307.5" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="49.0,240.5 251.0,283.5 251.0,307.5 49.0,264.5" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="57.0" y="256.5" transform="rotate(12 57.0 256.5)" fill="#bdbec0" font-size="12.5">Memory</text>
+<polygon points="54.0,216.6 246.0,257.4 310.0,225.4 118.0,184.6" fill="#c8e5d2" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="246.0,257.4 310.0,225.4 310.0,249.4 246.0,281.4" fill="#b0c9b8" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="54.0,216.6 246.0,257.4 246.0,281.4 54.0,240.6" fill="#c8e5d2" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="62.0" y="232.6" transform="rotate(12 62.0 232.6)" fill="#1d1d1f" font-size="12.5">MCP &amp; skills hub lite</text>
+<polygon points="59.0,192.7 241.0,231.3 305.0,199.3 123.0,160.7" fill="#c8e5d2" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="241.0,231.3 305.0,199.3 305.0,223.3 241.0,255.3" fill="#b0c9b8" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="59.0,192.7 241.0,231.3 241.0,255.3 59.0,216.7" fill="#c8e5d2" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="67.0" y="208.7" transform="rotate(12 67.0 208.7)" fill="#1d1d1f" font-size="12.5">Channel lite</text>
+<polygon points="64.0,168.7 236.0,205.3 300.0,173.3 128.0,136.7" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="236.0,205.3 300.0,173.3 300.0,197.3 236.0,229.3" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="64.0,168.7 236.0,205.3 236.0,229.3 64.0,192.7" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="72.0" y="184.7" transform="rotate(12 72.0 184.7)" fill="#bdbec0" font-size="12.5">Identity + access</text>
+<polygon points="69.0,144.8 231.0,179.2 295.0,147.2 133.0,112.8" fill="#f1e3bd" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="231.0,179.2 295.0,147.2 295.0,171.2 231.0,203.2" fill="#d4c7a6" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="69.0,144.8 231.0,179.2 231.0,203.2 69.0,168.8" fill="#f1e3bd" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="77.0" y="160.8" transform="rotate(12 77.0 160.8)" fill="#1d1d1f" font-size="12.5">Filter lite</text>
+<polygon points="74.0,120.8 226.0,153.2 290.0,121.2 138.0,88.8" fill="#dcecc0" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="226.0,153.2 290.0,121.2 290.0,145.2 226.0,177.2" fill="#c1cfa8" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<polygon points="74.0,120.8 226.0,153.2 226.0,177.2 74.0,144.8" fill="#dcecc0" stroke="#2a2a2c" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="82.0" y="136.8" transform="rotate(12 82.0 136.8)" fill="#1d1d1f" font-size="12.5">Gateway lite</text>
+<polygon points="79.0,96.9 221.0,127.1 285.0,95.1 143.0,64.9" fill="#5e7a3c" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="221.0,127.1 285.0,95.1 285.0,119.1 221.0,151.1" fill="#495f2e" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="79.0,96.9 221.0,127.1 221.0,151.1 79.0,120.9" fill="#5e7a3c" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="87.0" y="112.9" transform="rotate(12 87.0 112.9)" fill="#fff" font-size="12.5">Traces</text>
+<polygon points="84.0,73.0 216.0,101.0 280.0,69.0 148.0,41.0" fill="#5e7a3c" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="216.0,101.0 280.0,69.0 280.0,93.0 216.0,125.0" fill="#495f2e" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="84.0,73.0 216.0,101.0 216.0,125.0 84.0,97.0" fill="#5e7a3c" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="92.0" y="89.0" transform="rotate(12 92.0 89.0)" fill="#fff" font-size="12.5">Evals</text>
+<polygon points="89.0,49.0 211.0,75.0 275.0,43.0 153.0,17.0" fill="#fbfbfa" stroke="#b9b9bb" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="211.0,75.0 275.0,43.0 275.0,67.0 211.0,99.0" fill="#f1f1ef" stroke="#b9b9bb" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="89.0,49.0 211.0,75.0 211.0,99.0 89.0,73.0" fill="#fbfbfa" stroke="#b9b9bb" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="97.0" y="65.0" transform="rotate(12 97.0 65.0)" fill="#b3b3b6" font-size="12.5">Feedback</text>
+</svg>
+      <ul>
+        <li>คำตอบมาจากเอกสารของทีมใน git</li>
+        <li>Traces และ evals: ทุกคำตอบมี log และมีคะแนน</li>
+        <li>Assistant ในแชตของทีม เข้าถึง DWH และ BI ได้</li>
+        <li>Gateway lite: key, call log และ injection rules</li>
+      </ul>
+      <div class="cost"><span>สร้าง stage นี้<b>$10–20k</b></span><span>ค่าดูแล<b>$40–99k</b><small>/ปี</small></span></div>
+    </div>
+    <div class="col">
+      <span class="stg">STAGE 2</span>
+      <div class="nm"><b>Production</b><span>ผู้ใช้ทุกคน มีสิทธิ์เข้าถึงและความจำ</span></div>
+      <svg class="stk" viewBox="0 0 360 480" role="img" aria-label="กองชั้น prod">
+<polygon points="19.0,384.2 281.0,439.8 345.0,407.8 83.0,352.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="281.0,439.8 345.0,407.8 345.0,431.8 281.0,463.8" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="19.0,384.2 281.0,439.8 281.0,463.8 19.0,408.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="27.0" y="400.2" transform="rotate(12 27.0 400.2)" fill="#bdbec0" font-size="12.5">Model</text>
+<polygon points="24.0,360.2 276.0,413.8 340.0,381.8 88.0,328.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="276.0,413.8 340.0,381.8 340.0,405.8 276.0,437.8" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="24.0,360.2 276.0,413.8 276.0,437.8 24.0,384.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="32.0" y="376.2" transform="rotate(12 32.0 376.2)" fill="#bdbec0" font-size="12.5">System prompt</text>
+<polygon points="29.0,336.3 271.0,387.7 335.0,355.7 93.0,304.3" fill="#3f7a64" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="271.0,387.7 335.0,355.7 335.0,379.7 271.0,411.7" fill="#315f4e" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="29.0,336.3 271.0,387.7 271.0,411.7 29.0,360.3" fill="#3f7a64" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="37.0" y="352.3" transform="rotate(12 37.0 352.3)" fill="#fff" font-size="12.5">Knowledge base</text>
+<polygon points="34.0,312.3 266.0,361.7 330.0,329.7 98.0,280.3" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="266.0,361.7 330.0,329.7 330.0,353.7 266.0,385.7" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="34.0,312.3 266.0,361.7 266.0,385.7 34.0,336.3" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="42.0" y="328.3" transform="rotate(12 42.0 328.3)" fill="#bdbec0" font-size="12.5">Semantic layer</text>
+<polygon points="39.0,288.4 261.0,335.6 325.0,303.6 103.0,256.4" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="261.0,335.6 325.0,303.6 325.0,327.6 261.0,359.6" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="39.0,288.4 261.0,335.6 261.0,359.6 39.0,312.4" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="47.0" y="304.4" transform="rotate(12 47.0 304.4)" fill="#bdbec0" font-size="12.5">Data quality</text>
+<polygon points="44.0,264.5 256.0,309.5 320.0,277.5 108.0,232.5" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="256.0,309.5 320.0,277.5 320.0,301.5 256.0,333.5" fill="#467e5f" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="44.0,264.5 256.0,309.5 256.0,333.5 44.0,288.5" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="52.0" y="280.5" transform="rotate(12 52.0 280.5)" fill="#fff" font-size="12.5">Harness</text>
+<polygon points="49.0,240.5 251.0,283.5 315.0,251.5 113.0,208.5" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="251.0,283.5 315.0,251.5 315.0,275.5 251.0,307.5" fill="#467e5f" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="49.0,240.5 251.0,283.5 251.0,307.5 49.0,264.5" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="57.0" y="256.5" transform="rotate(12 57.0 256.5)" fill="#fff" font-size="12.5">Memory</text>
+<polygon points="54.0,216.6 246.0,257.4 310.0,225.4 118.0,184.6" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="246.0,257.4 310.0,225.4 310.0,249.4 246.0,281.4" fill="#467e5f" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="54.0,216.6 246.0,257.4 246.0,281.4 54.0,240.6" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="62.0" y="232.6" transform="rotate(12 62.0 232.6)" fill="#fff" font-size="12.5">MCP &amp; skills hub</text>
+<polygon points="59.0,192.7 241.0,231.3 305.0,199.3 123.0,160.7" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="241.0,231.3 305.0,199.3 305.0,223.3 241.0,255.3" fill="#467e5f" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="59.0,192.7 241.0,231.3 241.0,255.3 59.0,216.7" fill="#5aa27a" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="67.0" y="208.7" transform="rotate(12 67.0 208.7)" fill="#fff" font-size="12.5">Channel + handoff</text>
+<polygon points="64.0,168.7 236.0,205.3 300.0,173.3 128.0,136.7" fill="#e0c552" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="236.0,205.3 300.0,173.3 300.0,197.3 236.0,229.3" fill="#ae993f" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="64.0,168.7 236.0,205.3 236.0,229.3 64.0,192.7" fill="#e0c552" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="72.0" y="184.7" transform="rotate(12 72.0 184.7)" fill="#1d1d1f" font-size="12.5">Identity + access</text>
+<polygon points="69.0,144.8 231.0,179.2 295.0,147.2 133.0,112.8" fill="#e0c552" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="231.0,179.2 295.0,147.2 295.0,171.2 231.0,203.2" fill="#ae993f" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="69.0,144.8 231.0,179.2 231.0,203.2 69.0,168.8" fill="#e0c552" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="77.0" y="160.8" transform="rotate(12 77.0 160.8)" fill="#1d1d1f" font-size="12.5">Filter</text>
+<polygon points="74.0,120.8 226.0,153.2 290.0,121.2 138.0,88.8" fill="#b5db62" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="226.0,153.2 290.0,121.2 290.0,145.2 226.0,177.2" fill="#8daa4c" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="74.0,120.8 226.0,153.2 226.0,177.2 74.0,144.8" fill="#b5db62" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="82.0" y="136.8" transform="rotate(12 82.0 136.8)" fill="#1d1d1f" font-size="12.5">Gateway</text>
+<polygon points="79.0,96.9 221.0,127.1 285.0,95.1 143.0,64.9" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="221.0,127.1 285.0,95.1 285.0,119.1 221.0,151.1" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="79.0,96.9 221.0,127.1 221.0,151.1 79.0,120.9" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="87.0" y="112.9" transform="rotate(12 87.0 112.9)" fill="#bdbec0" font-size="12.5">Traces</text>
+<polygon points="84.0,73.0 216.0,101.0 280.0,69.0 148.0,41.0" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="216.0,101.0 280.0,69.0 280.0,93.0 216.0,125.0" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="84.0,73.0 216.0,101.0 216.0,125.0 84.0,97.0" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="92.0" y="89.0" transform="rotate(12 92.0 89.0)" fill="#bdbec0" font-size="12.5">Evals</text>
+<polygon points="89.0,49.0 211.0,75.0 275.0,43.0 153.0,17.0" fill="#fbfbfa" stroke="#b9b9bb" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="211.0,75.0 275.0,43.0 275.0,67.0 211.0,99.0" fill="#f1f1ef" stroke="#b9b9bb" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="89.0,49.0 211.0,75.0 211.0,99.0 89.0,73.0" fill="#fbfbfa" stroke="#b9b9bb" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="97.0" y="65.0" transform="rotate(12 97.0 65.0)" fill="#b3b3b6" font-size="12.5">Feedback</text>
+</svg>
+      <ul>
+        <li>Knowledge base ราย domain และรายทีม, LLM wiki ผ่าน MCP</li>
+        <li>Agent loop เต็มรูป และ tool catalog ที่มีสิทธิ์เข้าถึง</li>
+        <li>Memory, ปิดบัง PII, budget และส่งต่อให้คน</li>
+        <li>Eval skills: ทีมทดสอบ agent ของตัวเองได้</li>
+      </ul>
+      <div class="cost"><span>สร้าง stage นี้<b>$18–34k</b></span><span>ค่าดูแล<b>+$142–465k</b><small>/ปี</small></span></div>
+    </div>
+    <div class="col">
+      <span class="stg">STAGE 3</span>
+      <div class="nm"><b>Scale</b><span>ตัวเลขตรงกับรายงาน และคุมต้นทุนได้</span></div>
+      <svg class="stk" viewBox="0 0 360 480" role="img" aria-label="กองชั้น scale">
+<polygon points="19.0,384.2 281.0,439.8 345.0,407.8 83.0,352.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="281.0,439.8 345.0,407.8 345.0,431.8 281.0,463.8" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="19.0,384.2 281.0,439.8 281.0,463.8 19.0,408.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="27.0" y="400.2" transform="rotate(12 27.0 400.2)" fill="#bdbec0" font-size="12.5">Model</text>
+<polygon points="24.0,360.2 276.0,413.8 340.0,381.8 88.0,328.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="276.0,413.8 340.0,381.8 340.0,405.8 276.0,437.8" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="24.0,360.2 276.0,413.8 276.0,437.8 24.0,384.2" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="32.0" y="376.2" transform="rotate(12 32.0 376.2)" fill="#bdbec0" font-size="12.5">System prompt</text>
+<polygon points="29.0,336.3 271.0,387.7 335.0,355.7 93.0,304.3" fill="#3f7a64" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="271.0,387.7 335.0,355.7 335.0,379.7 271.0,411.7" fill="#315f4e" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="29.0,336.3 271.0,387.7 271.0,411.7 29.0,360.3" fill="#3f7a64" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="37.0" y="352.3" transform="rotate(12 37.0 352.3)" fill="#fff" font-size="12.5">Knowledge base</text>
+<polygon points="34.0,312.3 266.0,361.7 330.0,329.7 98.0,280.3" fill="#3a6e5c" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="266.0,361.7 330.0,329.7 330.0,353.7 266.0,385.7" fill="#2d5547" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="34.0,312.3 266.0,361.7 266.0,385.7 34.0,336.3" fill="#3a6e5c" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="42.0" y="328.3" transform="rotate(12 42.0 328.3)" fill="#fff" font-size="12.5">Semantic layer</text>
+<polygon points="39.0,288.4 261.0,335.6 325.0,303.6 103.0,256.4" fill="#3a6e5c" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="261.0,335.6 325.0,303.6 325.0,327.6 261.0,359.6" fill="#2d5547" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="39.0,288.4 261.0,335.6 261.0,359.6 39.0,312.4" fill="#3a6e5c" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="47.0" y="304.4" transform="rotate(12 47.0 304.4)" fill="#fff" font-size="12.5">Data quality</text>
+<polygon points="44.0,264.5 256.0,309.5 320.0,277.5 108.0,232.5" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="256.0,309.5 320.0,277.5 320.0,301.5 256.0,333.5" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="44.0,264.5 256.0,309.5 256.0,333.5 44.0,288.5" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="52.0" y="280.5" transform="rotate(12 52.0 280.5)" fill="#bdbec0" font-size="12.5">Harness</text>
+<polygon points="49.0,240.5 251.0,283.5 315.0,251.5 113.0,208.5" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="251.0,283.5 315.0,251.5 315.0,275.5 251.0,307.5" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="49.0,240.5 251.0,283.5 251.0,307.5 49.0,264.5" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="57.0" y="256.5" transform="rotate(12 57.0 256.5)" fill="#bdbec0" font-size="12.5">Memory</text>
+<polygon points="54.0,216.6 246.0,257.4 310.0,225.4 118.0,184.6" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="246.0,257.4 310.0,225.4 310.0,249.4 246.0,281.4" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="54.0,216.6 246.0,257.4 246.0,281.4 54.0,240.6" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="62.0" y="232.6" transform="rotate(12 62.0 232.6)" fill="#bdbec0" font-size="12.5">MCP &amp; skills hub</text>
+<polygon points="59.0,192.7 241.0,231.3 305.0,199.3 123.0,160.7" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="241.0,231.3 305.0,199.3 305.0,223.3 241.0,255.3" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="59.0,192.7 241.0,231.3 241.0,255.3 59.0,216.7" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="67.0" y="208.7" transform="rotate(12 67.0 208.7)" fill="#bdbec0" font-size="12.5">Channel + handoff</text>
+<polygon points="64.0,168.7 236.0,205.3 300.0,173.3 128.0,136.7" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="236.0,205.3 300.0,173.3 300.0,197.3 236.0,229.3" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="64.0,168.7 236.0,205.3 236.0,229.3 64.0,192.7" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="72.0" y="184.7" transform="rotate(12 72.0 184.7)" fill="#bdbec0" font-size="12.5">Identity + access</text>
+<polygon points="69.0,144.8 231.0,179.2 295.0,147.2 133.0,112.8" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="231.0,179.2 295.0,147.2 295.0,171.2 231.0,203.2" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="69.0,144.8 231.0,179.2 231.0,203.2 69.0,168.8" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="77.0" y="160.8" transform="rotate(12 77.0 160.8)" fill="#bdbec0" font-size="12.5">Filter</text>
+<polygon points="74.0,120.8 226.0,153.2 290.0,121.2 138.0,88.8" fill="#b5db62" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="226.0,153.2 290.0,121.2 290.0,145.2 226.0,177.2" fill="#8daa4c" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="74.0,120.8 226.0,153.2 226.0,177.2 74.0,144.8" fill="#b5db62" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="82.0" y="136.8" transform="rotate(12 82.0 136.8)" fill="#1d1d1f" font-size="12.5">Gateway</text>
+<polygon points="79.0,96.9 221.0,127.1 285.0,95.1 143.0,64.9" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="221.0,127.1 285.0,95.1 285.0,119.1 221.0,151.1" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="79.0,96.9 221.0,127.1 221.0,151.1 79.0,120.9" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="87.0" y="112.9" transform="rotate(12 87.0 112.9)" fill="#bdbec0" font-size="12.5">Traces</text>
+<polygon points="84.0,73.0 216.0,101.0 280.0,69.0 148.0,41.0" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="216.0,101.0 280.0,69.0 280.0,93.0 216.0,125.0" fill="#e6e8e4" stroke="#dedfdc" stroke-width="1"/>
+<polygon points="84.0,73.0 216.0,101.0 216.0,125.0 84.0,97.0" fill="#f1f2ef" stroke="#dedfdc" stroke-width="1"/>
+<text x="92.0" y="89.0" transform="rotate(12 92.0 89.0)" fill="#bdbec0" font-size="12.5">Evals</text>
+<polygon points="89.0,49.0 211.0,75.0 275.0,43.0 153.0,17.0" fill="#4f6a20" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="211.0,75.0 275.0,43.0 275.0,67.0 211.0,99.0" fill="#3d5218" stroke="#1d1d1f" stroke-width="1.6"/>
+<polygon points="89.0,49.0 211.0,75.0 211.0,99.0 89.0,73.0" fill="#4f6a20" stroke="#1d1d1f" stroke-width="1.6"/>
+<text x="97.0" y="65.0" transform="rotate(12 97.0 65.0)" fill="#fff" font-size="12.5">Feedback</text>
+</svg>
+      <ul>
+        <li>Knowledge routing: เลือกแหล่งที่ถูกให้แต่ละ session</li>
+        <li>Semantic layer และ data quality: ตัวเลขที่เชื่อได้</li>
+        <li>Gateway: cache และ routing เมื่อค่าใช้จ่ายเกิน ~$3k ต่อเดือน</li>
+        <li>Eval loop: ดู pass rate รายสัปดาห์จาก golden set และ trace</li>
+      </ul>
+      <div class="cost"><span>สร้าง stage นี้<b>$14–28k</b></span><span>ค่าดูแล<b>+$32–66k</b><small>/ปี</small></span></div>
+    </div>
+  </div>
+  <p class="total">รวม 3 stage: สร้าง <b class="g">$42–82k</b> · ค่าดูแลเมื่อเต็มขนาด <b>$215–630k</b>/ปี</p>
+  <div class="foot">
+    <p class="credit">ฉบับภาษาไทยนี้ทำตามเลย์เอาต์และสีของภาพ "In what order do you build AI?" ของ stop token (ไม่ระบุชื่อผู้เขียน) ตัวเลขเป็นประมาณการของผู้เขียนต้นฉบับ คิดจากค่าแรงวิศวกรใน EU · ไม่ได้ทำซ้ำโลโก้</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ต่อ supply chain ทั้งสาย</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: the signature is the seams. Two rows of the same three stages (plan → procure → fulfil): today the hand-offs are
+   Excel, e-mail and phone calls; target, each stage reads one shared data layer and urgent changes travel as events.
+   Then the 12 steps, control tower vs dashboard, KPIs that pull against each other, the inventory maths drawn to scale. */
+:root { --bg:#f3f6f8; --paper:#ffffff; --ink:#15202e; --muted:#5a6676; --rule:#dce3ea;
+  --a:#1f63c4; --a-soft:#e3edfb; --b:#7a3fc0; --b-soft:#efe7fa; --c:#2a8a3e; --c-soft:#e1f2e5; --alert:#c0392b; --alert-soft:#f8e1de; --amber:#b7791f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f141b; --paper:#18202b; --ink:#e7ecf3; --muted:#9aa5b5; --rule:#2c3644;
+  --a:#78a6ea; --a-soft:#1b2a42; --b:#b593ea; --b-soft:#2a2142; --c:#6cc77f; --c-soft:#163320; --alert:#f08273; --alert-soft:#41221e; --amber:#e3b05c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f141b; --paper:#18202b; --ink:#e7ecf3; --muted:#9aa5b5; --rule:#2c3644;
+  --a:#78a6ea; --a-soft:#1b2a42; --b:#b593ea; --b-soft:#2a2142; --c:#6cc77f; --c-soft:#163320; --alert:#f08273; --alert-soft:#41221e; --amber:#e3b05c; color-scheme: dark; }
+.seam { display:grid; gap:14px; }
+.row { display:grid; grid-template-columns:110px minmax(0,1fr) 120px minmax(0,1fr) 120px minmax(0,1fr); gap:8px; align-items:center; }
+.row > .lbl { font-weight:700; font-size:15px; }
+.row > .lbl small { display:block; font-weight:400; color:var(--muted); font-size:12.5px; }
+.stg { border-radius:10px; padding:12px; color:#fff; font-weight:700; font-size:16px; min-width:0; }
+.stg small { display:block; font-weight:400; font-size:12.5px; opacity:.92; }
+.p1 { background:var(--a); } .p2 { background:var(--b); } .p3 { background:var(--c); }
+.gap { text-align:center; font-size:13px; line-height:1.3; color:var(--alert); border:2px dashed var(--alert); border-radius:8px; padding:6px 4px; background:var(--alert-soft); }
+.gap .ms { display:block; margin:0 auto 2px; }
+.ok { text-align:center; font-size:13px; line-height:1.3; color:var(--c); padding:6px 4px; }
+.ok .ms { display:block; margin:0 auto 2px; }
+.data { grid-column:2 / -1; background:var(--ink); color:var(--paper); border-radius:8px; padding:8px 12px; text-align:center; font-size:14px; font-weight:600; }
+.row.after { row-gap:8px; }
+.t3 td:first-child { font-weight:700; white-space:nowrap; }
+.t3 td:first-child.pl { color:var(--a); } .t3 td:first-child.pr { color:var(--b); } .t3 td:first-child.fu { color:var(--c); }
+.ct { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+.ct > div { padding:16px 20px; min-width:0; } .ct > div + div { border-left:1px dashed var(--rule); }
+.ct h3 { display:flex; gap:8px; align-items:center; margin-bottom:6px; }
+.ct ul { margin:0; padding-left:18px; } .ct li { padding:3px 0; }
+.inv { display:grid; gap:10px; }
+.inv .r { display:grid; grid-template-columns:230px minmax(0,1fr) 70px; gap:12px; align-items:center; font-size:14.5px; }
+.inv .tr { height:24px; background:var(--a-soft); border-radius:4px; position:relative; }
+.inv .tr i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--a); }
+.inv .r.claim .tr i { background:var(--alert); }
+.inv b { text-align:right; font-variant-numeric:tabular-nums; }
+.route { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media (max-width:860px) {
+  .row { grid-template-columns:minmax(0,1fr); } .row > .lbl { margin-top:4px; } .data { grid-column:auto; }
+  .gap, .ok { text-align:left; display:flex; gap:8px; align-items:center; border-width:0 0 0 3px; border-radius:0; padding:4px 10px; }
+  .gap .ms, .ok .ms { display:inline-block; margin:0; transform:rotate(90deg); }
+}
+@media (max-width:640px) {
+  .ct { grid-template-columns:minmax(0,1fr); } .ct > div + div { border-left:0; border-top:1px dashed var(--rule); }
+  .inv .r { grid-template-columns:minmax(0,1fr) 60px; } .inv .tr { grid-column:1 / -1; grid-row:2; }
+  .route { grid-template-columns:minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Supply chain platform integration</p>
+    <h1>ระบบครบ แต่ไม่ได้คุยกัน</h1>
+    <p class="lead">มี ERP ระบบจัดซื้อ ระบบคลัง ครบทุกตัว แต่ยังของขาดบางภาค ล้นอีกภาค ปัญหาอยู่ที่รอยต่อระหว่างระบบ ไม่ใช่ตัวระบบ</p>
+    <div class="panel seam" role="img" aria-label="วันนี้รอยต่อระหว่าง planning procurement fulfilment คือ Excel อีเมล และโทรศัพท์ เป้าหมายคือทุกช่วงอ่านข้อมูลกลางชุดเดียวและส่งเหตุการณ์ด่วนทันที">
+      <div class="row">
+        <span class="lbl">วันนี้<small>ส่งต่อด้วยคน</small></span>
+        <div class="stg p1">Planning<small>พยากรณ์ใน Excel</small></div>
+        <div class="gap"><span class="ms" aria-hidden="true">arrow_forward</span>ส่งไฟล์ทางอีเมล รอบละสัปดาห์</div>
+        <div class="stg p2">Procurement<small>สั่งตามความเคยชิน</small></div>
+        <div class="gap"><span class="ms" aria-hidden="true">arrow_forward</span>โทรถามว่าของเข้าเมื่อไร</div>
+        <div class="stg p3">Fulfilment<small>คลังไม่รู้ว่ามีโปร</small></div>
+      </div>
+      <div class="row after">
+        <span class="lbl">เป้าหมาย<small>ส่งต่อด้วยข้อมูล</small></span>
+        <div class="stg p1">Planning<small>sense · plan · optimize</small></div>
+        <div class="ok"><span class="ms" aria-hidden="true">bolt</span>พยากรณ์ไหลเข้าแผนซื้อ</div>
+        <div class="stg p2">Procurement<small>source · buy · contract</small></div>
+        <div class="ok"><span class="ms" aria-hidden="true">bolt</span>ผู้ขายส่งช้า แจ้งเตือนทันที</div>
+        <div class="stg p3">Fulfilment<small>make · move · deliver</small></div>
+        <div class="data">ข้อมูลกลางชุดเดียว: รหัสสินค้า ผู้ขาย คลัง ตรงกันทุกระบบ · ต่อผ่าน API, events, EDI</div>
+      </div>
+    </div>
+    <p class="cap">แถว "วันนี้" เป็นอาการทั่วไปที่ใช้อธิบาย <span class="tag">ตัวอย่าง</span> · แถว "เป้าหมาย" ตามภาพต้นฉบับหัวข้อ 2 และ 3</p>
+  </section>
+
+  <section>
+    <h2>12 ขั้นที่ต้องต่อกัน</h2>
+    <div class="panel scroll"><table class="t t3">
+      <tbody>
+        <tr><td class="pl">Planning</td><td>demand sensing</td><td>forecasting (AI/ML)</td><td>supply &amp; capacity plan</td><td>inventory optimization</td></tr>
+        <tr><td class="pr">Procurement</td><td>sourcing &amp; supplier mgmt</td><td>contract &amp; spend control</td><td>procure-to-pay</td><td>supplier collaboration</td></tr>
+        <tr><td class="fu">Fulfilment</td><td>order orchestration</td><td>warehouse operations</td><td>distribution &amp; logistics</td><td>delivery &amp; returns</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">ตามภาพต้นฉบับหัวข้อ 5 · ก่อนต่อ ต้องทำ master data สินค้า ผู้ขาย และสถานที่ให้ตรงกันก่อน</p>
+  </section>
+
+  <section>
+    <h2>Control tower ต้องพาไปสู่การตัดสินใจ</h2>
+    <div class="panel ct">
+      <div><h3><span class="ms" aria-hidden="true">dashboard</span>Dashboard</h3><ul><li>แสดงตัวเลขและแผนที่</li><li>คนต้องเข้าไปดูเอง</li><li>ไม่มีใครรับผิดชอบสิ่งที่เห็น</li></ul></div>
+      <div><h3><span class="ms" aria-hidden="true">notification_important</span>Control tower</h3><ul><li>เตือนเมื่อสต็อก ออเดอร์ หรือผู้ขายผิดปกติ</li><li>บอกว่ากระทบลูกค้ารายไหน เท่าไร</li><li>มีเจ้าของและเวลาที่ต้องตัดสินใจ</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>KPI ที่ดึงกันเอง ต้องดูคู่กัน</h2>
+    <div class="ledger">
+      <div class="r"><span class="dim">สต็อก</span><span class="from">ลดสต็อก 25–50%</span><span class="ar ms" aria-hidden="true">sync_alt</span><span class="to">อัตราส่งครบ 95–99% ต้องไม่ตก</span></div>
+      <div class="r"><span class="dim">ต้นทุน</span><span class="from">ลดต้นทุน supply chain</span><span class="ar ms" aria-hidden="true">sync_alt</span><span class="to">ความเสี่ยงจากผู้ขายรายเดียวต้องไม่เพิ่ม</span></div>
+      <div class="r"><span class="dim">ความเร็ว</span><span class="from">รอบสั่งซื้อสั้นลง</span><span class="ar ms" aria-hidden="true">sync_alt</span><span class="to">การคุมการใช้จ่ายต้องยังอยู่</span></div>
+    </div>
+    <p class="cap">ตัวเลขเป็นเป้าตัวอย่างจากภาพ <span class="tag">ตัวอย่าง</span></p>
+  </section>
+
+  <section>
+    <h2>เลขสต็อกในภาพไม่ลงกัน</h2>
+    <p class="sub">inventory turns เพิ่มขึ้น แปลว่าสต็อกลดลงเท่าไร วาดตามสัดส่วน</p>
+    <div class="panel inv" role="img" aria-label="turns เพิ่ม 25 เปอร์เซ็นต์ สต็อกลด 20 เปอร์เซ็นต์ turns เพิ่ม 67 เปอร์เซ็นต์ สต็อกลด 40 เปอร์เซ็นต์ ภาพอ้างลด 25 ถึง 50 เปอร์เซ็นต์">
+      <div class="r"><span>turns +25% → สต็อกลด</span><span class="tr"><i style="width:40%"></i></span><b>20%</b></div>
+      <div class="r"><span>turns +67% → สต็อกลด</span><span class="tr"><i style="width:80%"></i></span><b>40%</b></div>
+      <div class="r claim"><span>ภาพอ้างสูงสุด</span><span class="tr"><i style="width:100%"></i></span><b>50%</b></div>
+      <p class="cap">แถบเต็ม = ลด 50% · สต็อกลดครึ่งหนึ่งต้องเพิ่ม turns เป็นสองเท่า (+100%) ไม่ใช่ +67% · ตัวอื่นที่ไม่ลง: order cycle 7–14 → 4–8 วัน คือลด ~43% ไม่ใช่ 20–40%</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Roadmap 4 เฟส <span class="tag">12–24 เดือน ตัวอย่าง</span></h2>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">travel_explore</span></span><b>Assess &amp; design</b><span class="d">0–2 เดือน · สถานะปัจจุบัน business case</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">database</span></span><b>Foundation</b><span class="d">2–6 เดือน · master data, integration แรก</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">science</span></span><b>Build &amp; pilot</b><span class="d">6–12 เดือน · หน่วยธุรกิจเดียว control tower</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">trending_up</span></span><b>Scale</b><span class="d">12–24 เดือน · ทุกไซต์ AI/ML optimization</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>อ่านอย่างระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">bar_chart</span>กราฟไม่ได้วาดตามค่า</span><p>แกน 0–100% แต่แท่ง ROI 1.5–3.0x ยาวที่สุด และ ROI ไม่มีฐานคำนวณ</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">database</span>AI forecasting ไม่ช่วยถ้าข้อมูลไม่ตรง</span><p>ตัวเลข "AI ลด error 20–50%" ที่วนอยู่ในเว็บ พบแต่ในบล็อกผู้ขาย ไม่พบรายงานต้นทาง</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync_alt</span>ไม่ต้องเปลี่ยนเป็นเจ้าเดียว</span><p>รายชื่อผู้ขายในภาพเป็นตัวอย่าง ส่วนใหญ่ต่อระบบเดิมผ่านข้อมูลกลางได้</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ไล่เส้นทางของตัวเลขพยากรณ์ 1 ตัว</h3>
+      <div class="fields">
+        <div class="fd"><span>สินค้าขายดี 1 ตัว</span>…</div>
+        <div class="fd"><span>พยากรณ์ไปถึงจัดซื้อผ่าน</span>กี่ไฟล์ กี่คน</div>
+        <div class="fd"><span>ใช้เวลากี่วัน</span>…</div>
+        <div class="fd"><span>รหัสสินค้าตรงกันทุกระบบไหม</span>ใช่ / ไม่</div>
+      </div></div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้าพรุ่งนี้ลูกค้ารายใหญ่เพิ่มออเดอร์สองเท่า ใครในบริษัทจะรู้ก่อน และรู้ภายในกี่ชั่วโมง</p>
+    <p class="src">ที่มา: infographic "Supply Chain Platform Integration Across Planning, Procurement and Fulfilment" และโพสต์ของ Chalapathi Reddy DS · ตัวเลขทั้งหมดเป็นเป้าตัวอย่างตามที่ผู้เขียนระบุ · การตรวจเลขทำเอง</p>
+  </section>
+</main>
+
+</body>
+</html>

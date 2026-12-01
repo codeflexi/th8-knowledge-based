@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ontology-driven AI (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source poster ~1280x660, light):
+   title navy bold centred + subtitle.
+   row of 6 columns joined by small navy arrows → : [Sources][Integration][Foundation][Semantic & Knowledge (wide, purple)][AI Intelligence][Outcomes].
+   normal column = navy header tab (white bold text) over white card with thin blue-grey border; items = line icon + bold name + grey sub-line.
+   semantic column = lavender panel, purple header, two sub-columns (Enterprise Ontology | Knowledge Graph) each: graph icon, bold title, sub, dashed list box; ⟷ between lists.
+   row 2 = full-width box with navy header "Cross-Cutting Capabilities – Enterprise Trust, Control, and Scale", 7 cells with icon + bold + sub.
+   row 3 = dark purple pill bar, white italic bold text with → arrows.
+   phone ≤1000: single column, arrows hidden. */
+:root { --bg:#f6f7fb; --navy:#1c3768; --navy2:#2a4a82; --card:#fff; --line:#c8d2e4; --grey:#4d566a; --pur:#4b2e8f; --pur-soft:#efe9fa; --pur-line:#b9a7e3; --pur-dark:#3a2a7c; color-scheme:light }
+html,body{background:var(--bg);color:#1a2238;margin:0}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:300;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.poster{max-width:1340px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+.title{text-align:center}
+.title h1{margin:0;color:var(--navy);font-size:clamp(22px,2.9vw,36px);font-weight:800;line-height:1.2}
+.title p{margin:6px 0 0;color:var(--navy2);font-size:clamp(14px,1.6vw,20px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1.75fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:stretch}
+.arr{display:grid;place-items:center;color:var(--navy);font-size:17px;font-weight:700}
+.col{display:grid;grid-template-rows:auto 1fr;border:1.5px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden;min-width:0}
+.col>h2{margin:0;background:var(--navy);color:#fff;font-size:15px;font-weight:700;text-align:center;padding:10px 8px;line-height:1.3}
+.items{display:grid;gap:8px;padding:10px 8px;align-content:start}
+.itm{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;background:#f7f9fc;border-radius:6px;padding:7px 6px}
+.itm .ms{font-size:24px;color:var(--navy)}
+.itm b{display:block;font-size:13px;line-height:1.3}
+.itm span{font-size:11.5px;color:var(--grey);line-height:1.3}
+.sem{border:1.5px solid var(--pur-line);border-radius:8px;background:var(--pur-soft);overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0;align-self:center}
+.sem>h2{margin:0;background:var(--pur);color:#fff;font-size:15.5px;font-weight:700;text-align:center;padding:11px 8px}
+.semb{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:6px;padding:14px 12px;align-items:start}
+.sc{display:grid;justify-items:center;gap:4px;text-align:center}
+.sc>.ms{font-size:40px;color:var(--pur)}
+.sc b{font-size:14px}.sc small{font-size:11.5px;color:var(--grey)}
+.dl{margin:6px 0 0;padding:10px 10px 10px 22px;border:1.5px dashed var(--pur-line);border-radius:6px;background:#fff;display:grid;gap:7px;text-align:left;font-size:12.5px;justify-self:stretch}
+.lr{align-self:center;justify-self:center;color:var(--pur);font-size:22px;font-weight:700;margin-top:80px}
+.cross{border:1.5px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+.cross>h2{margin:0;background:var(--navy);color:#fff;font-size:16px;font-weight:700;text-align:center;padding:10px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:10px 6px}
+.cc{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;align-items:center;padding:6px 8px}
+.cc+.cc{border-left:1px solid var(--line)}
+.cc .ms{font-size:28px;color:var(--navy)}
+.cc b{display:block;font-size:12.5px;line-height:1.3}
+.cc span{font-size:11px;color:var(--grey)}
+.bar{background:var(--pur-dark);color:#fff;border-radius:999px;text-align:center;padding:12px 18px;font-size:clamp(14px,1.6vw,19px);font-weight:700;font-style:italic}
+.credit{font-size:12.5px;color:var(--grey);text-align:center;margin:0}
+@media (max-width:1000px){
+ .cols{grid-template-columns:1fr;gap:10px}
+ .arr{display:none}
+ .cgrid{grid-template-columns:1fr 1fr}
+ .cc+.cc{border-left:0}
+ .cc{border-top:1px solid var(--line)}
+}
+@media (max-width:520px){.semb{grid-template-columns:1fr}.lr{margin:0;transform:rotate(90deg)}.cgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="title">
+    <h1>สถาปัตยกรรม AI ที่ขับเคลื่อนด้วย Enterprise Ontology</h1>
+    <p>เชื่อมข้อมูล ความหมาย และความฉลาด สู่องค์กรที่ขับเคลื่อนด้วยความรู้</p>
+  </header>
+
+  <div class="cols">
+    <section class="col"><h2>แหล่งข้อมูล<br>ขององค์กร</h2><div class="items">
+      <div class="itm"><span class="ms" aria-hidden="true">database</span><span><b>ระบบหลักองค์กร</b>ERP, CRM, SCM</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">receipt_long</span><span><b>ข้อมูลปฏิบัติการ</b>ธุรกรรม, IoT, Streaming</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">description</span><span><b>ข้อมูลไม่มีโครงสร้าง</b>เอกสาร รายงาน อีเมล PDF</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">image</span><span><b>ข้อมูลเฉพาะ domain</b>คลินิก สินค้า วิจัย ฯลฯ</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">cloud</span><span><b>ข้อมูลภายนอก</b>พาร์ตเนอร์ ข้อมูลเปิด อุตสาหกรรม</span></div>
+    </div></section>
+    <div class="arr" aria-hidden="true">→</div>
+    <section class="col"><h2>Data Integration<br>&amp; Engineering</h2><div class="items">
+      <div class="itm"><span class="ms" aria-hidden="true">settings</span><span><b>Ingestion</b>Batch / Streaming</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">swap_horiz</span><span><b>ETL / ELT</b>และประมวลผลข้อมูล</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">fact_check</span><span><b>คุณภาพข้อมูล</b>และการเติมข้อมูล</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">code</span><span><b>ทำมาตรฐาน</b>และปรับให้สอดคล้อง</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">account_tree</span><span><b>Metadata</b>และเก็บ lineage</span></div>
+    </div></section>
+    <div class="arr" aria-hidden="true">→</div>
+    <section class="col"><h2>ฐานข้อมูล<br>ขององค์กร</h2><div class="items">
+      <div class="itm"><span class="ms" aria-hidden="true">waves</span><span><b>Data Lakehouse</b>มีโครงสร้าง กึ่ง และไม่มีโครงสร้าง</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">account_balance</span><span><b>Data Warehouse</b>ข้อมูลที่คัดและจัดแบบจำลองแล้ว</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">storage</span><span><b>Master &amp; Reference</b>MDM / RDM</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">layers</span><span><b>Domain Data Products</b>เชื่อถือได้ ใช้ซ้ำได้</span></div>
+    </div></section>
+    <div class="arr" aria-hidden="true">→</div>
+    <section class="sem"><h2>ชั้นความหมายและความรู้</h2>
+      <div class="semb">
+        <div class="sc"><span class="ms" aria-hidden="true">account_tree</span><b>Enterprise Ontology</b><small>(Semantic Model)</small>
+          <ul class="dl"><li>แนวคิดทางธุรกิจ</li><li>Entity และความสัมพันธ์</li><li>Taxonomy และคำศัพท์</li><li>กฎและข้อจำกัดทางธุรกิจ</li><li>นิยามกลาง</li></ul></div>
+        <span class="lr" aria-hidden="true">⟷</span>
+        <div class="sc"><span class="ms" aria-hidden="true">hub</span><b>Knowledge Graph</b><small>(ความรู้ที่เชื่อมกัน)</small>
+          <ul class="dl"><li>ความสัมพันธ์ของ entity</li><li>บริบทและ lineage</li><li>ความรู้ที่อนุมานได้</li><li>Graph reasoning</li><li>ความรู้เฉพาะ domain</li></ul></div>
+      </div>
+    </section>
+    <div class="arr" aria-hidden="true">→</div>
+    <section class="col"><h2>ชั้น AI</h2><div class="items">
+      <div class="itm"><span class="ms" aria-hidden="true">psychology</span><span><b>Generative AI</b>LLMs / Domain LLMs</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">layers</span><span><b>RAG</b>Retrieval-Augmented Generation</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">smart_toy</span><span><b>AI Agents</b>รู้บริบท มุ่งเป้าหมาย</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">monitoring</span><span><b>Predictive &amp; Prescriptive AI</b>ML / Analytics</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">manage_search</span><span><b>ค้นหาและถามตอบภาษาธรรมชาติ</b>Semantic Retrieval</span></div>
+    </div></section>
+    <div class="arr" aria-hidden="true">→</div>
+    <section class="col"><h2>ผลลัพธ์ทางธุรกิจ<br>/ การใช้งาน</h2><div class="items">
+      <div class="itm"><span class="ms" aria-hidden="true">insights</span><span><b>Decision Intelligence</b>ข้อมูลเชิงลึกและคำแนะนำ</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">groups</span><span><b>แอปธุรกิจ</b>ขาย ซัพพลายเชน ปฏิบัติการ คลินิก ฯลฯ</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">account_tree</span><span><b>Process Automation</b>และ AI Workflows</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">dashboard</span><span><b>Analytics &amp; Reporting</b>Self-Service / BI</span></div>
+      <div class="itm"><span class="ms" aria-hidden="true">lightbulb</span><span><b>นวัตกรรม</b>วิจัยเร็วขึ้น ค้นพบยา ดูแลเฉพาะบุคคล พัฒนาสินค้า</span></div>
+    </div></section>
+  </div>
+
+  <section class="cross"><h2>ความสามารถที่ครอบทุกชั้น – ความเชื่อถือ การควบคุม และการขยายตัว</h2>
+    <div class="cgrid">
+      <div class="cc"><span class="ms" aria-hidden="true">shield</span><span><b>Data Governance</b>&amp; Stewardship</span></div>
+      <div class="cc"><span class="ms" aria-hidden="true">lock</span><span><b>Security &amp; Privacy</b><span>สิทธิ์เข้าถึง การปฏิบัติตาม</span></span></div>
+      <div class="cc"><span class="ms" aria-hidden="true">layers</span><span><b>Metadata &amp;</b>Semantic Catalog</span></div>
+      <div class="cc"><span class="ms" aria-hidden="true">account_tree</span><span><b>Data Lineage</b>&amp; Traceability</span></div>
+      <div class="cc"><span class="ms" aria-hidden="true">workspace_premium</span><span><b>มาตรฐานและการทำงานร่วมกัน</b><span>HL7, FHIR, CDISC ฯลฯ</span></span></div>
+      <div class="cc"><span class="ms" aria-hidden="true">cloud</span><span><b>Scalability &amp; Performance</b><span>Cloud / Hybrid</span></span></div>
+      <div class="cc"><span class="ms" aria-hidden="true">autorenew</span><span><b>Monitoring &amp; ปรับปรุงต่อเนื่อง</b><span>คุณภาพ ความแม่นยำ ความเกี่ยวข้อง</span></span></div>
+    </div>
+  </section>
+
+  <div class="bar">องค์กรที่ขับเคลื่อนด้วยความรู้: จากข้อมูล → สู่ความหมาย → สู่ผลทางธุรกิจด้วย AI</div>
+  <p class="credit">ฉบับภาษาไทยตามเลย์เอาต์และสีของ "Enterprise Ontology-Driven AI Reference Architecture" (ผู้เขียนไม่ระบุ) · แก้คำสะกด Steaming เป็น Streaming</p>
+</main>
+
+</body>
+</html>

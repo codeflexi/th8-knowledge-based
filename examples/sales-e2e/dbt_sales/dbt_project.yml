@@ -1,0 +1,45 @@
+name: sales
+version: "0.1.0"
+config-version: 2
+profile: sales
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # ใช้ hash ข้อมูลส่วนบุคคล — ของจริงเก็บใน Key Vault แล้วส่งเข้าทาง env var
+  pii_salt: "{{ env_var('PII_SALT', 'dev-only-salt') }}"
+  calendar_start: "2026-10-01"
+  calendar_end: "2026-11-30"
+  gl_tolerance: 1.00   # บาท: ยอมให้ต่างจากบัญชีได้ไม่เกินเท่านี้ต่อเดือน
+
+seeds:
+  sales:
+    bronze:
+      +schema: bronze
+      +tags: ["bronze_sample"]   # ใช้แทนข้อมูลที่ Data Factory ดึงเข้าเท่านั้น — บน Fabric ให้ exclude
+      +column_types:
+        ts: varchar
+        order_ts_utc: varchar
+        order_date: varchar
+        valid_from: varchar
+        return_date: varchar
+        phone: varchar
+        member_phone: varchar
+    reference:
+      +schema: reference
+
+models:
+  sales:
+    silver:
+      +schema: silver
+      +materialized: table
+      intermediate:
+        +materialized: ephemeral
+    gold:
+      +schema: gold
+      +materialized: table

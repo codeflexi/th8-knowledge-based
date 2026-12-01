@@ -1,0 +1,9 @@
+-- SQL เก่าใน dashboard "Sales Overview" (ตัวอย่างของ semantic drift)
+-- ใครเขียน: ไม่ทราบ | ปรับล่าสุด: ไม่ทราบ
+-- AOV สูตรนี้ใช้ยอดก่อนส่วนลด รวม VAT และนับออร์เดอร์ที่ยกเลิกด้วย
+SELECT
+  SUM(ol.gross_incl_vat)              AS revenue,
+  COUNT(DISTINCT o.order_id)          AS orders,
+  SUM(ol.gross_incl_vat) / COUNT(DISTINCT o.order_id) AS aov
+FROM silver.orders o
+JOIN silver.order_line ol ON ol.order_id = o.order_id;

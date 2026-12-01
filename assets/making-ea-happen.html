@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Making EA Happen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* split */
+.split { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.split .zone { font-size: 13px; font-weight: 600; letter-spacing: .05em; }
+.split .items { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.split .it { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 0 10px; padding: 6px 12px 6px 0; }
+.split .it + .it { padding-left: 12px; border-left: 1px solid var(--rule); }
+.split .it .ms { grid-row: 1 / 3; font-size: 32px; color: var(--zc); }
+.split .it b { color: var(--zc); }
+.split .it span { font-size: 14px; color: var(--muted); }
+.split .line { position: relative; border-top: 2px dashed var(--alert); margin-block: 14px 8px; }
+.split .line > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); background: var(--paper); padding: 0 12px; color: var(--alert); font-weight: 600; font-size: 14px; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) {
+  .split .items { grid-template-columns: minmax(0,1fr); }
+  .split .it, .split .it + .it { padding: 8px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .split .line > span { white-space: normal; text-align: center; width: max-content; max-width: 92%; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: two systems flow into one decision, which forks into execution or the EA museum */
+:root { --bg:#f5f5f2; --paper:#ffffff; --ink:#1c2228; --muted:#5d6670; --rule:#dcdfe2;
+  --a:#3c5a80; --a-soft:#e5ebf3; --b:#2f6b55; --b-soft:#e1efe8; --c:#a8761e; --c-soft:#f6ecd8;
+  --alert:#b3261e; --alert-soft:#fbe5e3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121517; --paper:#1a1f23; --ink:#e7eaed; --muted:#9ba5ae; --rule:#2e353b;
+  --a:#8fb0d8; --a-soft:#1d2733; --b:#7cc4a6; --b-soft:#172a23; --c:#e2b866; --c-soft:#33281a;
+  --alert:#f08a80; --alert-soft:#3b1c1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121517; --paper:#1a1f23; --ink:#e7eaed; --muted:#9ba5ae; --rule:#2e353b;
+  --a:#8fb0d8; --a-soft:#1d2733; --b:#7cc4a6; --b-soft:#172a23; --c:#e2b866; --c-soft:#33281a;
+  --alert:#f08a80; --alert-soft:#3b1c1a; color-scheme: dark; }
+.sys { display:grid; grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr); gap:18px; align-items:center; }
+.col h3 { margin:0 0 4px; font-size:16px; }
+.col .cap { margin:0 0 6px; }
+.col .r { display:grid; grid-template-columns:24px minmax(0,1fr); gap:8px; padding:7px 0; border-top:1px solid var(--rule); align-items:start; }
+.col .r .ms { font-size:20px; color:var(--a); }
+.col .r b { font-weight:600; font-size:15px; display:block; }
+.col .r span.d { font-size:13px; color:var(--muted); }
+.col.people .r .ms { color:var(--c); }
+.dec { border:2px solid var(--ink); border-radius:50%; aspect-ratio:1; max-width:100%; display:grid; place-content:center; text-align:center; padding:22px; gap:6px; background:var(--paper); }
+.dec .ms { font-size:34px; justify-self:center; }
+.dec b { font-size:19px; line-height:1.2; }
+.dec span { font-size:13px; color:var(--muted); }
+.fork { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:16px; }
+.out { border-radius:10px; padding:14px 16px; display:grid; gap:8px; align-content:start; }
+.out.go { background:var(--b-soft); }
+.out.mu { background:var(--c-soft); }
+.out h3 { margin:0; font-size:17px; }
+.out.go h3 { color:var(--b); } .out.mu h3 { color:var(--c); }
+.out ul { margin:0; padding:0; list-style:none; display:grid; gap:5px; font-size:15px; }
+.out li { display:flex; gap:8px; align-items:center; }
+.out.go li .ms { color:var(--b); font-size:18px; } .out.mu li .ms { color:var(--alert); font-size:18px; }
+.out .end { margin-top:4px; padding-top:8px; border-top:1px solid var(--rule); font-weight:600; display:flex; gap:8px; align-items:center; }
+.dims { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 22px; }
+.dims div { border-top:3px solid var(--a); padding-top:10px; }
+.dims div:last-child { border-top-color:var(--b); }
+.dims b { display:block; font-size:18px; }
+.dims span { font-size:15px; color:var(--muted); }
+.chain { display:flex; flex-wrap:wrap; gap:6px 4px; align-items:center; font-size:15px; }
+.chain span.s { padding:5px 10px; border:1px solid var(--rule); border-radius:4px; background:var(--paper); }
+.chain span.s.it { border-color:var(--a); color:var(--a); }
+.chain .ms { color:var(--muted); font-size:18px; }
+.quote { border-left:3px solid var(--a); padding:6px 0 6px 14px; font-size:17px; max-width:66ch; }
+.quote.bad { border-color:var(--muted); color:var(--muted); }
+.debt { display:grid; gap:0; }
+.debt .r { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; padding:10px 0; border-top:1px solid var(--rule); font-size:15px; }
+.debt .r span:last-child { color:var(--muted); }
+.debt .sum { padding:12px 0 0; border-top:2px solid var(--ink); font-weight:600; font-size:16px; }
+td .pos { font-size:12.5px; color:var(--muted); }
+@media (max-width:860px) {
+  .sys { grid-template-columns:1fr; }
+  .dec { max-width:240px; justify-self:center; }
+  .fork, .dims { grid-template-columns:1fr; gap:14px; }
+  .debt .r { grid-template-columns:1fr; gap:2px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Enterprise architecture · การตัดสินใจ</p>
+    <h1>แบบถูกต้องยังไม่พอ ต้องมีคนที่ทำให้มันเกิด</h1>
+    <p class="lead">EA มักแมปแค่ระบบที่จะเปลี่ยน แต่การตัดสินใจเกิดในอีกระบบหนึ่ง คืองบ อำนาจ อิทธิพล และแรงจูงใจของคน</p>
+    <div class="sys">
+      <div class="col">
+        <h3>ระบบที่ถูกเปลี่ยน</h3><p class="cap">สิ่งที่เราออกแบบ</p>
+        <div class="r"><span class="ms" aria-hidden="true">settings</span><div><b>Business capabilities</b><span class="d">ธุรกิจทำอะไร</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">route</span><div><b>Processes</b><span class="d">งานทำอย่างไร</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">description</span><div><b>Information</b><span class="d">ต้องใช้ข้อมูลอะไร</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">dashboard</span><div><b>Applications</b><span class="d">อะไรช่วยงานธุรกิจ</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">database</span><div><b>Data</b><span class="d">เก็บและแชร์อย่างไร</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">cloud</span><div><b>Technology</b><span class="d">โครงสร้างพื้นฐานและแพลตฟอร์ม</span></div></div>
+      </div>
+      <div class="dec"><span class="ms" aria-hidden="true">signpost</span><b>Architecture decision</b><span>เลือกทางที่ให้มูลค่าต่อองค์กรมากที่สุด</span></div>
+      <div class="col people">
+        <h3>ระบบที่ทำให้เปลี่ยนได้</h3><p class="cap">คนที่ทำให้เกิด</p>
+        <div class="r"><span class="ms" aria-hidden="true">payments</span><div><b>Budget</b><span class="d">ใครจ่าย</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">gavel</span><div><b>Authority</b><span class="d">ใครมีสิทธิ์ตัดสินใจ</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">hub</span><div><b>Influence</b><span class="d">ใครเปลี่ยนผลได้</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">savings</span><div><b>Incentives</b><span class="d">อะไรขับพฤติกรรม</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">badge</span><div><b>Ownership · Relationships</b><span class="d">ใครรับผิดชอบ · เครือข่ายทางการและไม่เป็นทางการ</span></div></div>
+        <div class="r"><span class="ms" aria-hidden="true">schedule</span><div><b>Competing priorities</b><span class="d">เรื่องอื่นที่แย่งความสนใจ</span></div></div>
+      </div>
+    </div>
+    <div class="fork">
+      <div class="out go"><h3>ตรรกะเทคนิค + องค์กรเห็นตรงกัน</h3>
+        <ul><li><span class="ms" aria-hidden="true">check</span>stakeholder หลักสนับสนุน</li><li><span class="ms" aria-hidden="true">check</span>มีงบและคน</li><li><span class="ms" aria-hidden="true">check</span>เจ้าของชัด</li><li><span class="ms" aria-hidden="true">check</span>ตรงกับลำดับความสำคัญธุรกิจ</li></ul>
+        <div class="end"><span class="ms" aria-hidden="true">trending_up</span>Commitment → Execution</div></div>
+      <div class="out mu"><h3>ตรรกะเทคนิค แต่องค์กรไม่ไปด้วย</h3>
+        <ul><li><span class="ms" aria-hidden="true">block</span>stakeholder ต่อต้าน</li><li><span class="ms" aria-hidden="true">block</span>เรื่องอื่นมาก่อน</li><li><span class="ms" aria-hidden="true">block</span>ไม่มีงบ เจ้าของไม่ชัด</li><li><span class="ms" aria-hidden="true">block</span>ล่าช้า มีทางเลี่ยง แล้วหมดแรง</li></ul>
+        <div class="end"><span class="ms" aria-hidden="true">account_balance</span>The EA museum: ตัดสินดี แต่ไม่เคยเกิด</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ห้องประชุมเดียว คุยกันคนละเรื่อง</h2>
+    <p class="sub">ตัวอย่างจากบทความ: ทีม EA เสนอรวมหลาย platform เป็นตัวกลาง ตัวเลขชัด แต่…</p>
+    <div class="debt">
+      <div class="r"><span>BU หนึ่งถืองบ platform เดิม</span><span>คุยเรื่องเงิน</span></div>
+      <div class="r"><span>ผู้บริหารคนหนึ่งเพิ่งลงทุน platform คู่แข่งเมื่อสองปีก่อน</span><span>คุยเรื่องหน้าตาและความรับผิดชอบ</span></div>
+      <div class="r"><span>ทีม delivery กลัวพลาดกำหนดส่ง</span><span>คุยเรื่องเวลา</span></div>
+      <div class="r"><span>การเงินเห็นด้วย แต่อยากเห็นเงินประหยัดปีนี้</span><span>คุยเรื่องปีงบประมาณ</span></div>
+      <div class="r"><span>ธุรกิจอยากได้ฟังก์ชันใหม่ทันที</span><span>คุยเรื่องความเร็ว</span></div>
+      <p class="sum">ข้อเสนออาจดีกว่าทางเทคนิค แต่เป็นไปไม่ได้ทางองค์กร</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>ทุกการตัดสินใจมี 4 มิติ</h2>
+    <div class="dims">
+      <div><b>Authority</b><span>ใครตัดสินตามตำแหน่ง</span></div>
+      <div><b>Influence</b><span>ใครเปลี่ยนผลได้จริง ไม่ว่าตำแหน่งอะไร</span></div>
+      <div><b>Interest</b><span>ใครได้ ใครเสีย</span></div>
+      <div><b>Commitment</b><span>ใครต้องจ่าย ทำ ดูแล และปกป้องหลังตัดสิน</span></div>
+    </div>
+    <p class="cap">อนุมัติแล้วแต่ไม่มีเจ้าของ = ข้อเสนอที่แนบรายงานการประชุม (เรียบเรียงจากบทความ)</p>
+  </section>
+
+  <section>
+    <h2>เริ่มจากกลยุทธ์ ไม่ใช่จากเทคโนโลยี</h2>
+    <p class="sub">การตัดสินใจใหญ่ต้องไล่ย้อนได้ตามห่วงโซ่นี้ ไม่งั้น architecture governance กลายเป็นแค่ technology governance</p>
+    <div class="chain"><span class="s">Strategy</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Outcomes</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Value streams</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Capabilities</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Gaps</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Initiatives</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s it">IT changes</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s it">Investments</span></div>
+    <p class="quote bad">"ควรเปลี่ยน platform นี้ เพราะผิดมาตรฐานสถาปัตยกรรม"</p>
+    <p class="quote">"กลยุทธ์ 3 ข้อนี้ต้องการ capability สำคัญ 4 ตัวที่ดีขึ้น platform ปัจจุบันจำกัด 2 ตัว และนี่คือทางเลือกการลงทุน"</p>
+  </section>
+
+  <section>
+    <h2>ARB ทำอะไรได้ และทำอะไรไม่ได้</h2>
+    <div class="split">
+      <div class="zone" style="color:var(--b)">ARB ทำได้</div>
+      <div class="items" style="--zc:var(--b)">
+        <div class="it"><span class="ms" aria-hidden="true">task_alt</span><b>อนุมัติ target state</b><span>และมาตรฐาน</span></div>
+        <div class="it"><span class="ms" aria-hidden="true">block</span><b>ปฏิเสธแอป</b><span>หรือออก exception</span></div>
+        <div class="it"><span class="ms" aria-hidden="true">timeline</span><b>อนุมัติ roadmap</b><span>บนกระดาษ</span></div>
+      </div>
+      <div class="line"><span><span class="ms" aria-hidden="true">gavel</span>เส้นที่ ARB ข้ามไม่ได้</span></div>
+      <div class="zone">ARB ทำไม่ได้</div>
+      <div class="items" style="--zc:var(--ink)">
+        <div class="it"><span class="ms" aria-hidden="true">payments</span><b>เสกงบ</b><span>หรือเปลี่ยนลำดับความสำคัญผู้บริหาร</span></div>
+        <div class="it"><span class="ms" aria-hidden="true">help</span><b>ลบความต้องการธุรกิจ</b><span>ที่ทำให้มีคนขอแอปนั้น</span></div>
+        <div class="it"><span class="ms" aria-hidden="true">undo</span><b>รับประกันว่าจะมีคนถอน exception</b><span>และลงมือตาม roadmap</span></div>
+      </div>
+    </div>
+    <p class="cap">ARB ควรเป็นที่ยืนยัน ไม่ใช่ที่เริ่มคุย ถ้าเจอการเงินครั้งแรกในห้อง ARB ก็สายไปแล้ว</p>
+  </section>
+
+  <section>
+    <h2>Political map: 10 คำถามก่อนตัดสินใจใหญ่</h2>
+    <div class="panel scroll"><table class="t">
+      <thead><tr><th>#</th><th>คำถาม</th><th>เพราะ</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>ใครถืองบ</td><td>ไม่มีงบ target architecture เป็นแค่ความหวัง</td></tr>
+        <tr><td class="num">2</td><td>ใครเป็นเจ้าของ capability ที่กระทบ</td><td>เขาต้องอยู่กับผลทางธุรกิจ</td></tr>
+        <tr><td class="num">3</td><td>ใครมีอำนาจตัดสินตามตำแหน่ง</td><td>อาจไม่ใช่ architect หรือ CIO</td></tr>
+        <tr><td class="num">4</td><td>ใครมีอิทธิพลไม่เป็นทางการ</td><td>อาจไม่อยู่ในผัง governance</td></tr>
+        <tr><td class="num">5</td><td>ใครได้ประโยชน์</td><td>จะเป็นผู้สนับสนุน</td></tr>
+        <tr><td class="num">6</td><td>ใครเสียอะไร</td><td>งบ อำนาจ คน vendor สถานะ</td></tr>
+        <tr><td class="num">7</td><td>ใครขวางเงียบ ๆ ได้</td><td>อนุมัติกับลงมือเป็นคนละเรื่อง</td></tr>
+        <tr><td class="num">8</td><td>ใครต้องการหลักฐาน</td><td>security: ความเสี่ยง · การเงิน: ตัวเลข · ops: ความเสถียร</td></tr>
+        <tr><td class="num">9</td><td>ใครต้องการความมั่นใจ</td><td>แรงต้านบางทีมาจากความไม่แน่ใจ</td></tr>
+        <tr><td class="num">10</td><td>ใครต้องเป็นเจ้าของผลลัพธ์</td><td>ต้องมีเจ้าของนอก architecture repository</td></tr>
+      </tbody></table></div>
+    <p class="cap">จัดท่าที: executive sponsor · ผู้สนับสนุนเต็มที่ · ผู้สนับสนุนแบบระวัง · ผู้ที่อาจขวาง · เป็นกลาง · ต้องการหลักฐานเพิ่ม</p>
+  </section>
+
+  <section>
+    <h2>หนี้สถาปัตยกรรมคือสิ่งที่แรงจูงใจผลิต</h2>
+    <p class="sub">การตัดสินใจแต่ละเรื่องสมเหตุสมผล แต่รวมกันได้องค์กรที่ไร้เหตุผล</p>
+    <div class="debt">
+      <div class="r"><span>PM วัดที่ส่งทันธันวาคม</span><span>ไม่ได้วัดที่ลดระบบซ้ำใน 5 ปี</span></div>
+      <div class="r"><span>ผู้บริหารคุมงบสายงาน</span><span>ไม่ได้คุมต้นทุนความซับซ้อนขององค์กร</span></div>
+      <div class="r"><span>ทีม product ได้รางวัลจากความเร็ว</span><span>ไม่ใช่จากการใช้ซ้ำ</span></div>
+      <div class="r"><span>architect รับผิดชอบมาตรฐาน</span><span>แต่ไม่มีอำนาจเหนือการลงทุน</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>ไม่ใช่เล่นการเมือง</span><p>บทความบอกชัดว่าคือ stakeholder analysis ที่ลึกขึ้น เพื่อเตรียมองค์กรให้ตัดสินใจ</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lock</span>แผนที่นี้อ่อนไหว</span><p>ระบุว่าใครอาจขวาง ถ้าหลุดออกไปจะเสียความไว้ใจ เก็บแบบจำกัดคนเห็น</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">warning</span>ไม่มีตัวเลขรองรับ</span><p>สัดส่วนมติ ARB ที่ไม่เกิดจริงเป็นประสบการณ์ผู้เขียน ต้องวัดในองค์กรเอง</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้ได้เลย</h3>
+      <div class="fields">
+        <div class="fd"><span>เลือก 1 มติ ARB</span>ที่อนุมัติแล้วแต่ยังไม่เกิด</div>
+        <div class="fd"><span>ตอบ 10 คำถาม</span>ดูว่าข้อไหนไม่มีคำตอบ</div>
+        <div class="fd"><span>หาเจ้าของ</span>คนนอกทีม EA ที่จะรับผลลัพธ์</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">มติ ARB ล่าสุดที่ทีมคุณอนุมัติ ตอนนี้มีใครเป็นเจ้าของ และมีงบหรือยัง</p>
+    <p class="src">ที่มา: infographic "Making Enterprise Architecture Happen" และบทความเรื่อง political architecture ของ EA — Business Architecture Info, 2026</p>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spec-driven vs Waterfall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: stairs vs loop — waterfall drawn as descending steps with the spec frozen at the top; spec-driven as a short loop; then the spec itself shown as a markdown file that gains one line. */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --alert:#b3261e; --alert-soft:#f9e3e1; --code:#f3f3f1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; --code:#19191b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; --code:#19191b; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:780px){.vs{grid-template-columns:1fr}}
+.pn{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.pn h3{margin:0;font-size:19px}.pn .sub{margin:0;font-size:14px;color:var(--muted)}
+.stairs{display:grid;gap:6px}
+.stp{border:1.5px solid var(--b);border-radius:6px;padding:7px 10px;font-size:14px;background:var(--paper)}
+.stp:nth-child(1){margin-left:0;width:56%;background:var(--b-soft)}
+.stp:nth-child(2){margin-left:11%;width:56%}
+.stp:nth-child(3){margin-left:22%;width:56%}
+.stp:nth-child(4){margin-left:33%;width:56%}
+.stp:nth-child(5){margin-left:44%;width:56%}
+.stp small{color:var(--muted);font-size:12px;margin-left:6px}
+.frz{font-size:12.5px;color:var(--c);display:flex;gap:6px;align-items:center}
+.frz .ms{font-size:17px}
+.loop{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto auto;gap:6px 8px;align-items:center;justify-items:center;padding:6px 0}
+.nd{border:1.5px solid var(--a);background:var(--a-soft);border-radius:999px;padding:7px 14px;font-size:14px;text-align:center}
+.nd small{display:block;font-size:11.5px;color:var(--muted)}
+.lo-t{grid-column:1 / 4}
+.lo-l{grid-column:1;grid-row:2}.lo-c{grid-column:2;grid-row:2;color:var(--muted);font-size:13px}.lo-r{grid-column:3;grid-row:2}
+.lo-b{grid-column:1 / 4;grid-row:3}
+.ar{color:var(--muted)}
+.dur{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.dur span{border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
+.dur span b{color:var(--a)}
+.file{background:var(--code);border:1px solid var(--rule);border-radius:10px;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-x:auto}
+.file .fh{padding:8px 14px;border-bottom:1px solid var(--rule);font-size:12.5px;color:var(--muted)}
+.file ol{margin:0;padding:10px 14px 12px 44px}
+.file li{padding:3px 0}
+.file li.new{background:var(--a-soft);color:var(--ink);box-shadow:-34px 0 0 var(--a-soft),-37px 0 0 var(--a)}
+.file li.new::after{content:"  ← เติมหลังพบ edge case";font-family:"Prompt",sans-serif;font-size:12px;color:var(--a)}
+.found{font-size:14px;margin:0}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.jobs div{border-top:3px solid var(--a);padding-top:10px}
+.jobs b{display:block;font-size:17px;margin-bottom:4px}
+.jobs p{margin:0;font-size:14.5px}
+@media (max-width:700px){.jobs{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.two h3{margin:0 0 6px;font-size:17px}
+.two p{margin:0;font-size:15px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+.rules li{font-size:15px;padding:8px 0;list-style:none;display:flex;gap:8px}
+.rules{padding:0;margin:0}
+.rules li .ms{color:var(--a);font-size:19px}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">AI ช่วยเขียนโค้ด · IBM Technology</p>
+  <h1>เขียน spec ก่อน ไม่ได้แปลว่ากลับไปเป็น waterfall</h1>
+  <p class="lead">ถ้าเขียน spec ทั้งหมดไว้ก่อน แช่แข็ง แล้วส่งให้ agent นั่นคือ waterfall ที่แค่ล้มเร็วขึ้น ความต่างเริ่มตอนลงมือสร้าง คือ spec สั้น วนเร็ว และอยู่ข้างโค้ด</p>
+  <div class="vs">
+    <div class="pn">
+      <h3>Waterfall</h3><p class="sub">แต่ละขั้นต้องจบก่อนขั้นถัดไป</p>
+      <div class="stairs" role="img" aria-label="บันได requirements ลงไป design build test deploy">
+        <div class="stp">requirements<small>spec อยู่ตรงนี้</small></div>
+        <div class="stp">design</div>
+        <div class="stp">build</div>
+        <div class="stp">test<small>รู้ว่าถูกหรือไม่ตรงนี้</small></div>
+        <div class="stp">deploy</div>
+      </div>
+      <p class="frz"><span class="ms" aria-hidden="true">lock</span>spec เขียนครบก่อนเขียนโค้ดบรรทัดแรก และค้างเก่าตอน deploy</p>
+      <div class="dur"><span>รอบละ <b>หลายเดือน</b> ต่อโครงการ</span></div>
+    </div>
+    <div class="pn">
+      <h3>Spec-driven development</h3><p class="sub">spec เป็นจุดเริ่มของวง ไม่ใช่บนสุดของบันได</p>
+      <div class="loop" role="img" aria-label="spec ไป agent build ไป validate ไป refine spec แล้ววนกลับ">
+        <div class="nd lo-t">spec<small>สั้น อยู่ใน repo</small></div>
+        <div class="nd lo-l">refine spec<small>เจอ edge case ก็เติม</small></div>
+        <span class="lo-c">↻</span>
+        <div class="nd lo-r">agent build<small>สร้างตาม spec</small></div>
+        <div class="nd lo-b">validate<small>ตรวจกับ spec</small></div>
+      </div>
+      <div class="dur"><span>รอบละ <b>ชั่วโมงถึงวัน</b> ต่อ feature</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>spec จริงอาจมีแค่สามบรรทัด</h2>
+  <p class="sub">ตัวอย่างในคลิป: feature รีเซ็ตรหัสผ่าน</p>
+  <div class="file">
+    <div class="fh">specs/password-reset.md</div>
+    <ol>
+      <li>ส่งลิงก์รีเซ็ตทางอีเมล</li>
+      <li>ลิงก์หมดอายุใน 15 นาที</li>
+      <li>ใช้ได้ครั้งเดียว</li>
+      <li class="new">ใช้ได้เฉพาะลิงก์ล่าสุด</li>
+    </ol>
+  </div>
+  <p class="found">ตอนตรวจรอบแรกพบว่ายังไม่ได้ระบุว่าถ้าผู้ใช้ขอลิงก์สองครั้งจะเป็นอย่างไร จึงเติมบรรทัดที่ 4 แล้ววนใหม่ ไฟล์นี้อยู่ใน repo มีเวอร์ชันเหมือนโค้ด จึงไม่ค้างเก่า</p>
+</section>
+
+<section>
+  <h2>spec ใช้ทำงานได้สามอย่าง</h2>
+  <p class="sub">มากกว่าเอกสาร requirement เพราะทั้ง agent คนเขียนเทสต์ และคนตรวจรับอ่านไฟล์เดียวกัน</p>
+  <div class="jobs">
+    <div><b>นำทางการสร้าง</b><p>agent สร้างโค้ดจาก spec</p></div>
+    <div><b>กำหนดเทสต์</b><p>รู้ว่า "ใช้ได้" หมายถึงอะไร</p></div>
+    <div><b>ตรวจผล</b><p>เทียบผลกับสิ่งที่บอกไว้ว่าจะเกิด</p></div>
+  </div>
+  <p class="cap">ถ้าเคยเขียนเทสต์ที่ล้มก่อนเขียนโค้ด เทสต์นั้นคือ spec ขนาดเล็ก spec-driven ขยายไอเดียเดียวกันขึ้นไปเป็นระดับ feature</p>
+</section>
+
+<section>
+  <h2>ทำไมยุค AI ทำให้ spec คุ้มขึ้น</h2>
+  <div class="two">
+    <div><h3><span class="ms" aria-hidden="true">help</span> บริบท</h3><p>เพื่อนร่วมทีมถามเราได้ แต่ agent จะเดาในส่วนที่ไม่รู้ spec ที่ดีบอกให้รู้ว่าสร้างอะไร มีข้อจำกัดอะไร และรู้ได้อย่างไรว่าใช้ได้</p></div>
+    <div><h3><span class="ms" aria-hidden="true">payments</span> ความกำกวมมีราคา</h3><p>ทุก requirement ที่ไม่ชัดกลายเป็น prompt เพิ่ม รอบเพิ่ม และการตรวจเพิ่ม เสียทั้งเงินและเวลา ส่วน agent ก็ช่วยร่างและอัปเดต spec ได้</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>ใส่ security และ compliance ไว้ใน spec ด้วย</h2>
+  <p class="sub">waterfall มักเจอเรื่องเหล่านี้ตอน QA ซึ่งช้าเกินไป</p>
+  <ul class="rules">
+    <li><span class="ms" aria-hidden="true">key</span>ทุก endpoint ต้องยืนยันตัวตน</li>
+    <li><span class="ms" aria-hidden="true">shield_lock</span>ไม่เก็บข้อมูลส่วนบุคคลของผู้ใช้ใน log</li>
+    <li><span class="ms" aria-hidden="true">lock</span>ไม่มี secret ฝังในโค้ด</li>
+  </ul>
+</section>
+
+<section>
+  <h2>ข้อควรระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">tune</span>อย่าเขียน spec ทุกอย่าง</span><p>แก้ bug เล็ก ๆ ไม่ต้องมี spec ที่คุ้มคือ feature ใหญ่ที่ข้ามหลาย service หรือโครงการ modernization</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">description</span>spec ยาวคือ waterfall ในคราบใหม่</span><p>เครื่องมือที่สร้างเอกสารหลายไฟล์ให้อัตโนมัติอาจพาทีมกลับไปเขียนยาว ต้องคุมให้ทุกบรรทัดทดสอบได้ <span class="tag">ความเห็น</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">science</span>ยังไม่มีตัวเลข</span><p>คลิปไม่ได้วัดว่าลดรอบ prompt ได้เท่าไร ให้นับจำนวนรอบต่อ feature ของทีมเองเทียบกัน</p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">feature ล่าสุดที่ให้ AI ทำ วนรอบ prompt กี่ครั้ง และกี่ครั้งที่เกิดจาก requirement ที่ไม่ชัด</p>
+  <p class="src">ที่มา: <a href="https://www.youtube.com/watch?v=GpZ5T51jE4U">IBM Technology, "Spec-Driven Development vs. Waterfall: What's Different for AI Coding?" (9 พ.ย. 2026)</a> · เครื่องมือที่ใช้แนวนี้: <a href="https://github.github.com/spec-kit/">GitHub Spec Kit</a>, <a href="https://kiro.dev/enterprise/">AWS Kiro</a> (ไม่ได้อยู่ในคลิป) · โน้ต 2026-11-24-spec-driven-development-vs-waterfall</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

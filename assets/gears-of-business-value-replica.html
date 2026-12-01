@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gears of Business Value (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source ~1230x1540, soft white-blue): seven toothed gears stepping diagonally top-left → bottom-right (purple, blue, teal, green, yellow, orange, blue),
+   curved arrows between them, title block top-right (navy, gold underline, blue/purple coloured phrase), two bracket boxes on the left (Strategic Alignment blue, Value Delivery orange),
+   a "Cross-Mapping" pill with two arrows between Value Streams and Business Capabilities, a legend box bottom-left, and a glowing green capsule "Value Realization" bottom-right.
+   Drawn as one SVG; bilingual EN + TH. Phone: SVG hidden, ordered cards shown instead. */
+:root { --navy:#13235b; --ink:#141b2e; --muted:#4d566a; color-scheme:light }
+html,body{background:linear-gradient(160deg,#ffffff,#eef4fb);color:var(--ink);margin:0}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.wrapr{max-width:1080px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px))}
+.poster svg{width:100%;height:auto;display:block}
+.poster text{font-family:"Google Sans","Prompt",sans-serif}
+.poster text.ms{font-family:"Material Symbols Rounded"}
+.phone{display:none;gap:10px}
+.credit{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+@media (max-width:760px){.poster{display:none}.phone{display:grid}}
+.ph-t h1{margin:0;color:var(--navy);font-size:26px;font-weight:900;line-height:1.15}
+.ph-t p{margin:4px 0 0;font-size:15px}
+.ph-t p b{color:#2f6fe0} .ph-t p i{font-style:normal;color:#6b2fb0;font-weight:700}
+.gc{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;border:3px solid var(--c)}
+.gc .ms{font-size:30px;color:var(--c);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.gc b{display:block;font-size:17px} .gc small{display:block;font-size:13px;color:var(--muted)} .gc em{display:block;font-size:13px}
+.grpl{border-radius:10px;padding:8px 12px;font-size:13.5px}
+.real{background:linear-gradient(135deg,#1e7a36,#2fae52);color:#fff;border-radius:999px;padding:14px 18px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;box-shadow:0 0 18px rgba(80,220,120,.55)}
+.real .ms{font-size:34px} .real b{display:block;font-size:19px} .real em{display:block;font-size:13px}
+</style>
+</head>
+<body>
+
+<main class="wrapr">
+ <div class="poster">
+ <svg viewBox="0 0 1230 1560" role="img" aria-label="เฟืองเจ็ดตัวจาก Value Proposition ถึง Business Processes และปลายทาง Value Realization">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+  <!-- title -->
+  <text x="680" y="88" font-size="62" font-weight="900" fill="#13235b">The Gears of</text>
+  <text x="680" y="158" font-size="62" font-weight="900" fill="#13235b">Business Value</text>
+  <path d="M810 192 Q950 172 1080 190" stroke="#f2b51b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <text x="680" y="232" font-size="24" font-weight="700" fill="#33405a">ฟันเฟืองของคุณค่าทางธุรกิจ</text>
+  <text x="680" y="290" font-size="38" font-weight="800" fill="#13235b">From <tspan fill="#2f6fe0">Value Proposition</tspan></text>
+  <text x="680" y="338" font-size="38" font-weight="800" fill="#13235b">to <tspan fill="#6b2fb0">Value Realization</tspan></text>
+  <text x="680" y="372" font-size="18" fill="#33405a">จากคุณค่าที่สัญญา สู่คุณค่าที่เกิดจริง</text>
+  <text x="680" y="410" font-size="20" font-style="italic" fill="#33405a"><tspan x="680">A conceptual framework for aligning strategy,</tspan><tspan x="680" dy="26">business architecture and BPM to realize</tspan><tspan x="680" dy="26">business value.</tspan></text>
+  <text x="680" y="492" font-size="15.5" fill="#4d566a"><tspan x="680">กรอบแนวคิดเชื่อมกลยุทธ์ สถาปัตยกรรมธุรกิจ และ BPM</tspan><tspan x="680" dy="21">เพื่อให้เกิดคุณค่าทางธุรกิจ</tspan></text>
+  <!-- arrows between gears -->
+  <g fill="none" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)">
+   <path d="M300 80 Q360 70 375 140" stroke="#6b2fb0"/>
+   <path d="M560 360 Q600 380 600 420" stroke="#2f6fe0"/>
+   <path d="M690 520 Q730 560 720 600" stroke="#3fb83f"/>
+   <path d="M880 960 Q930 990 920 1030" stroke="#f0782a"/>
+   <path d="M1050 1250 Q1090 1300 1060 1340" stroke="#1d5fc8"/>
+  </g>
+  <g>
+ <path d="M334.0,205.0 L354.8,212.1 L353.0,229.6 L331.1,232.2 L324.2,254.4 L340.7,268.9 L332.3,284.4 L311.1,278.3 L296.2,296.2 L306.0,315.9 L292.2,327.0 L275.0,313.4 L254.4,324.2 L255.8,346.1 L238.9,351.1 L228.2,331.9 L205.0,334.0 L197.9,354.8 L180.4,353.0 L177.8,331.1 L155.6,324.2 L141.1,340.7 L125.6,332.3 L131.7,311.1 L113.8,296.2 L94.1,306.0 L83.0,292.2 L96.6,275.0 L85.8,254.4 L63.9,255.8 L58.9,238.9 L78.1,228.2 L76.0,205.0 L55.2,197.9 L57.0,180.4 L78.9,177.8 L85.8,155.6 L69.3,141.1 L77.7,125.6 L98.9,131.7 L113.8,113.8 L104.0,94.1 L117.8,83.0 L135.0,96.6 L155.6,85.8 L154.2,63.9 L171.1,58.9 L181.8,78.1 L205.0,76.0 L212.1,55.2 L229.6,57.0 L232.2,78.9 L254.4,85.8 L268.9,69.3 L284.4,77.7 L278.3,98.9 L296.2,113.8 L315.9,104.0 L327.0,117.8 L313.4,135.0 L324.2,155.6 L346.1,154.2 L351.1,171.1 L331.9,181.8 Z" fill="#8e3fc4"/>
+ <circle cx="205" cy="205" r="107" fill="#fbfdff"/>
+ <circle cx="205" cy="205" r="107" fill="none" stroke="#8e3fc4" stroke-opacity=".35" stroke-width="5"/>
+ <text class="ms" x="205" y="132" font-size="38" fill="#8e3fc4" text-anchor="middle">diamond</text>
+ <text x="205" y="162" font-size="23" font-weight="800" fill="#141b2e" text-anchor="middle"><tspan x="205" dy="0">Value</tspan><tspan x="205" dy="26">Proposition</tspan></text>
+ <text x="205" y="210" font-size="14.5" fill="#33405a" text-anchor="middle" font-weight="600">คุณค่าที่นำเสนอ</text>
+ <text x="205" y="232" font-size="13.5" font-style="italic" fill="#3d4659" text-anchor="middle"><tspan x="205" dy="0">What value do we</tspan><tspan x="205" dy="17">promise to our</tspan><tspan x="205" dy="17">customers?</tspan></text>
+ <text x="205" y="287" font-size="12.5" fill="#5b6474" text-anchor="middle">เราสัญญาคุณค่าอะไรกับลูกค้า</text>
+</g><g>
+ <path d="M536.1,330.0 L554.9,336.4 L553.2,352.2 L533.5,354.4 L527.3,374.4 L542.2,387.5 L534.5,401.4 L515.5,396.0 L502.1,412.1 L510.9,429.9 L498.5,439.8 L483.0,427.5 L464.4,437.3 L465.7,457.0 L450.5,461.5 L440.9,444.2 L420.0,446.1 L413.6,464.9 L397.8,463.2 L395.6,443.5 L375.6,437.3 L362.5,452.2 L348.6,444.5 L354.0,425.5 L337.9,412.1 L320.1,420.9 L310.2,408.5 L322.5,393.0 L312.7,374.4 L293.0,375.7 L288.5,360.5 L305.8,350.9 L303.9,330.0 L285.1,323.6 L286.8,307.8 L306.5,305.6 L312.7,285.6 L297.8,272.5 L305.5,258.6 L324.5,264.0 L337.9,247.9 L329.1,230.1 L341.5,220.2 L357.0,232.5 L375.6,222.7 L374.3,203.0 L389.5,198.5 L399.1,215.8 L420.0,213.9 L426.4,195.1 L442.2,196.8 L444.4,216.5 L464.4,222.7 L477.5,207.8 L491.4,215.5 L486.0,234.5 L502.1,247.9 L519.9,239.1 L529.8,251.5 L517.5,267.0 L527.3,285.6 L547.0,284.3 L551.5,299.5 L534.2,309.1 Z" fill="#2f6fe0"/>
+ <circle cx="420" cy="330" r="96" fill="#fbfdff"/>
+ <circle cx="420" cy="330" r="96" fill="none" stroke="#2f6fe0" stroke-opacity=".35" stroke-width="5"/>
+ <text class="ms" x="420" y="257" font-size="38" fill="#2f6fe0" text-anchor="middle">target</text>
+ <text x="420" y="287" font-size="23" font-weight="800" fill="#141b2e" text-anchor="middle"><tspan x="420" dy="0">Business</tspan><tspan x="420" dy="26">Strategy</tspan></text>
+ <text x="420" y="335" font-size="14.5" fill="#33405a" text-anchor="middle" font-weight="600">กลยุทธ์ธุรกิจ</text>
+ <text x="420" y="357" font-size="13.5" font-style="italic" fill="#3d4659" text-anchor="middle"><tspan x="420" dy="0">How will we compete</tspan><tspan x="420" dy="17">and deliver value?</tspan></text>
+ <text x="420" y="395" font-size="12.5" fill="#5b6474" text-anchor="middle">จะแข่งและส่งมอบคุณค่าอย่างไร</text>
+</g><g>
+ <path d="M671.8,520.0 L689.9,526.1 L688.2,541.3 L669.3,543.5 L663.3,562.8 L677.6,575.4 L670.3,588.8 L652.0,583.6 L639.1,599.1 L647.5,616.2 L635.6,625.8 L620.6,613.9 L602.8,623.3 L604.0,642.3 L589.4,646.6 L580.1,630.0 L560.0,631.8 L553.9,649.9 L538.7,648.2 L536.5,629.3 L517.2,623.3 L504.6,637.6 L491.2,630.3 L496.4,612.0 L480.9,599.1 L463.8,607.5 L454.2,595.6 L466.1,580.6 L456.7,562.8 L437.7,564.0 L433.4,549.4 L450.0,540.1 L448.2,520.0 L430.1,513.9 L431.8,498.7 L450.7,496.5 L456.7,477.2 L442.4,464.6 L449.7,451.2 L468.0,456.4 L480.9,440.9 L472.5,423.8 L484.4,414.2 L499.4,426.1 L517.2,416.7 L516.0,397.7 L530.6,393.4 L539.9,410.0 L560.0,408.2 L566.1,390.1 L581.3,391.8 L583.5,410.7 L602.8,416.7 L615.4,402.4 L628.8,409.7 L623.6,428.0 L639.1,440.9 L656.2,432.5 L665.8,444.4 L653.9,459.4 L663.3,477.2 L682.3,476.0 L686.6,490.6 L670.0,499.9 Z" fill="#1fa79a"/>
+ <circle cx="560" cy="520" r="93" fill="#fbfdff"/>
+ <circle cx="560" cy="520" r="93" fill="none" stroke="#1fa79a" stroke-opacity=".35" stroke-width="5"/>
+ <text class="ms" x="560" y="447" font-size="38" fill="#1fa79a" text-anchor="middle">flag</text>
+ <text x="560" y="477" font-size="23" font-weight="800" fill="#141b2e" text-anchor="middle"><tspan x="560" dy="0">Strategic</tspan><tspan x="560" dy="26">Objectives</tspan></text>
+ <text x="560" y="525" font-size="14.5" fill="#33405a" text-anchor="middle" font-weight="600">วัตถุประสงค์เชิงกลยุทธ์</text>
+ <text x="560" y="547" font-size="13.5" font-style="italic" fill="#3d4659" text-anchor="middle"><tspan x="560" dy="0">What must we</tspan><tspan x="560" dy="17">achieve?</tspan></text>
+ <text x="560" y="585" font-size="12.5" fill="#5b6474" text-anchor="middle">ต้องบรรลุอะไร</text>
+</g><g>
+ <path d="M803.9,700.0 L819.9,705.4 L818.4,718.9 L801.7,720.8 L796.4,737.8 L809.1,749.0 L802.6,760.9 L786.4,756.2 L774.9,769.9 L782.4,785.1 L771.9,793.6 L758.6,783.1 L742.8,791.4 L744.0,808.2 L731.0,812.0 L722.8,797.3 L705.0,798.9 L699.6,814.9 L686.1,813.4 L684.2,796.7 L667.2,791.4 L656.0,804.1 L644.1,797.6 L648.8,781.4 L635.1,769.9 L619.9,777.4 L611.4,766.9 L621.9,753.6 L613.6,737.8 L596.8,739.0 L593.0,726.0 L607.7,717.8 L606.1,700.0 L590.1,694.6 L591.6,681.1 L608.3,679.2 L613.6,662.2 L600.9,651.0 L607.4,639.1 L623.6,643.8 L635.1,630.1 L627.6,614.9 L638.1,606.4 L651.4,616.9 L667.2,608.6 L666.0,591.8 L679.0,588.0 L687.2,602.7 L705.0,601.1 L710.4,585.1 L723.9,586.6 L725.8,603.3 L742.8,608.6 L754.0,595.9 L765.9,602.4 L761.2,618.6 L774.9,630.1 L790.1,622.6 L798.6,633.1 L788.1,646.4 L796.4,662.2 L813.2,661.0 L817.0,674.0 L802.3,682.2 Z" fill="#5cc23a"/>
+ <circle cx="705" cy="700" r="82" fill="#fbfdff"/>
+ <circle cx="705" cy="700" r="82" fill="none" stroke="#5cc23a" stroke-opacity=".35" stroke-width="5"/>
+ <text class="ms" x="705" y="627" font-size="38" fill="#5cc23a" text-anchor="middle">trending_up</text>
+ <text x="705" y="657" font-size="23" font-weight="800" fill="#141b2e" text-anchor="middle"><tspan x="705" dy="0">Value</tspan><tspan x="705" dy="26">Drivers</tspan></text>
+ <text x="705" y="705" font-size="14.5" fill="#33405a" text-anchor="middle" font-weight="600">ตัวขับเคลื่อนคุณค่า</text>
+ <text x="705" y="727" font-size="13.5" font-style="italic" fill="#3d4659" text-anchor="middle"><tspan x="705" dy="0">What drives</tspan><tspan x="705" dy="17">strategic value?</tspan></text>
+ <text x="705" y="765" font-size="12.5" fill="#5b6474" text-anchor="middle">อะไรขับคุณค่าเชิงกลยุทธ์</text>
+</g><g>
+ <path d="M602.5,850.0 L619.9,855.9 L618.3,870.5 L600.1,872.6 L594.3,891.1 L608.1,903.2 L601.1,916.1 L583.4,911.1 L571.0,926.0 L579.1,942.5 L567.7,951.7 L553.3,940.3 L536.1,949.3 L537.3,967.6 L523.2,971.8 L514.3,955.8 L495.0,957.5 L489.1,974.9 L474.5,973.3 L472.4,955.1 L453.9,949.3 L441.8,963.1 L428.9,956.1 L433.9,938.4 L419.0,926.0 L402.5,934.1 L393.3,922.7 L404.7,908.3 L395.7,891.1 L377.4,892.3 L373.2,878.2 L389.2,869.3 L387.5,850.0 L370.1,844.1 L371.7,829.5 L389.9,827.4 L395.7,808.9 L381.9,796.8 L388.9,783.9 L406.6,788.9 L419.0,774.0 L410.9,757.5 L422.3,748.3 L436.7,759.7 L453.9,750.7 L452.7,732.4 L466.8,728.2 L475.7,744.2 L495.0,742.5 L500.9,725.1 L515.5,726.7 L517.6,744.9 L536.1,750.7 L548.2,736.9 L561.1,743.9 L556.1,761.6 L571.0,774.0 L587.5,765.9 L596.7,777.3 L585.3,791.7 L594.3,808.9 L612.6,807.7 L616.8,821.8 L600.8,830.7 Z" fill="#f2b51b"/>
+ <circle cx="495" cy="850" r="89" fill="#fbfdff"/>
+ <circle cx="495" cy="850" r="89" fill="none" stroke="#f2b51b" stroke-opacity=".35" stroke-width="5"/>
+ <text class="ms" x="495" y="777" font-size="38" fill="#f2b51b" text-anchor="middle">double_arrow</text>
+ <text x="495" y="807" font-size="23" font-weight="800" fill="#141b2e" text-anchor="middle"><tspan x="495" dy="0">Value</tspan><tspan x="495" dy="26">Streams</tspan></text>
+ <text x="495" y="855" font-size="14.5" fill="#33405a" text-anchor="middle" font-weight="600">สายธารคุณค่า</text>
+ <text x="495" y="877" font-size="13.5" font-style="italic" fill="#3d4659" text-anchor="middle"><tspan x="495" dy="0">How does stakeholder</tspan><tspan x="495" dy="17">value unfold?</tspan></text>
+ <text x="495" y="915" font-size="12.5" fill="#5b6474" text-anchor="middle">คุณค่าไหลถึงผู้รับอย่างไร</text>
+</g><g>
+ <path d="M861.1,920.0 L879.9,926.4 L878.2,942.2 L858.5,944.4 L852.3,964.4 L867.2,977.5 L859.5,991.4 L840.5,986.0 L827.1,1002.1 L835.9,1019.9 L823.5,1029.8 L808.0,1017.5 L789.4,1027.3 L790.7,1047.0 L775.5,1051.5 L765.9,1034.2 L745.0,1036.1 L738.6,1054.9 L722.8,1053.2 L720.6,1033.5 L700.6,1027.3 L687.5,1042.2 L673.6,1034.5 L679.0,1015.5 L662.9,1002.1 L645.1,1010.9 L635.2,998.5 L647.5,983.0 L637.7,964.4 L618.0,965.7 L613.5,950.5 L630.8,940.9 L628.9,920.0 L610.1,913.6 L611.8,897.8 L631.5,895.6 L637.7,875.6 L622.8,862.5 L630.5,848.6 L649.5,854.0 L662.9,837.9 L654.1,820.1 L666.5,810.2 L682.0,822.5 L700.6,812.7 L699.3,793.0 L714.5,788.5 L724.1,805.8 L745.0,803.9 L751.4,785.1 L767.2,786.8 L769.4,806.5 L789.4,812.7 L802.5,797.8 L816.4,805.5 L811.0,824.5 L827.1,837.9 L844.9,829.1 L854.8,841.5 L842.5,857.0 L852.3,875.6 L872.0,874.3 L876.5,889.5 L859.2,899.1 Z" fill="#f0782a"/>
+ <circle cx="745" cy="920" r="96" fill="#fbfdff"/>
+ <circle cx="745" cy="920" r="96" fill="none" stroke="#f0782a" stroke-opacity=".35" stroke-width="5"/>
+ <text class="ms" x="745" y="847" font-size="38" fill="#f0782a" text-anchor="middle">hive</text>
+ <text x="745" y="877" font-size="23" font-weight="800" fill="#141b2e" text-anchor="middle"><tspan x="745" dy="0">Business</tspan><tspan x="745" dy="26">Capabilities</tspan></text>
+ <text x="745" y="925" font-size="14.5" fill="#33405a" text-anchor="middle" font-weight="600">ความสามารถทางธุรกิจ</text>
+ <text x="745" y="947" font-size="13.5" font-style="italic" fill="#3d4659" text-anchor="middle"><tspan x="745" dy="0">What must we be able</tspan><tspan x="745" dy="17">to do?</tspan></text>
+ <text x="745" y="985" font-size="12.5" fill="#5b6474" text-anchor="middle">ต้องทำอะไรได้</text>
+</g><g>
+ <path d="M1041.1,1160.0 L1059.9,1166.4 L1058.2,1182.2 L1038.5,1184.4 L1032.3,1204.4 L1047.2,1217.5 L1039.5,1231.4 L1020.5,1226.0 L1007.1,1242.1 L1015.9,1259.9 L1003.5,1269.8 L988.0,1257.5 L969.4,1267.3 L970.7,1287.0 L955.5,1291.5 L945.9,1274.2 L925.0,1276.1 L918.6,1294.9 L902.8,1293.2 L900.6,1273.5 L880.6,1267.3 L867.5,1282.2 L853.6,1274.5 L859.0,1255.5 L842.9,1242.1 L825.1,1250.9 L815.2,1238.5 L827.5,1223.0 L817.7,1204.4 L798.0,1205.7 L793.5,1190.5 L810.8,1180.9 L808.9,1160.0 L790.1,1153.6 L791.8,1137.8 L811.5,1135.6 L817.7,1115.6 L802.8,1102.5 L810.5,1088.6 L829.5,1094.0 L842.9,1077.9 L834.1,1060.1 L846.5,1050.2 L862.0,1062.5 L880.6,1052.7 L879.3,1033.0 L894.5,1028.5 L904.1,1045.8 L925.0,1043.9 L931.4,1025.1 L947.2,1026.8 L949.4,1046.5 L969.4,1052.7 L982.5,1037.8 L996.4,1045.5 L991.0,1064.5 L1007.1,1077.9 L1024.9,1069.1 L1034.8,1081.5 L1022.5,1097.0 L1032.3,1115.6 L1052.0,1114.3 L1056.5,1129.5 L1039.2,1139.1 Z" fill="#2f86d8"/>
+ <circle cx="925" cy="1160" r="96" fill="#fbfdff"/>
+ <circle cx="925" cy="1160" r="96" fill="none" stroke="#2f86d8" stroke-opacity=".35" stroke-width="5"/>
+ <text class="ms" x="925" y="1087" font-size="38" fill="#2f86d8" text-anchor="middle">account_tree</text>
+ <text x="925" y="1117" font-size="23" font-weight="800" fill="#141b2e" text-anchor="middle"><tspan x="925" dy="0">Business</tspan><tspan x="925" dy="26">Processes</tspan></text>
+ <text x="925" y="1165" font-size="14.5" fill="#33405a" text-anchor="middle" font-weight="600">กระบวนการธุรกิจ</text>
+ <text x="925" y="1187" font-size="13.5" font-style="italic" fill="#3d4659" text-anchor="middle"><tspan x="925" dy="0">How is the work</tspan><tspan x="925" dy="17">performed to deliver</tspan><tspan x="925" dy="17">value?</tspan></text>
+ <text x="925" y="1242" font-size="12.5" fill="#5b6474" text-anchor="middle">งานทำอย่างไรเพื่อส่งมอบคุณค่า</text>
+</g>
+  <!-- cross mapping -->
+  <rect x="360" y="1030" width="240" height="44" rx="22" fill="#fff" stroke="#9ab3d6" stroke-width="2"/>
+  <text x="480" y="1050" font-size="19" font-weight="800" fill="#33405a" text-anchor="middle">Cross-Mapping</text>
+  <text x="480" y="1068" font-size="12.5" fill="#5b6474" text-anchor="middle">จับคู่ value stream กับ capability</text>
+  <g fill="none" stroke="#f2a21b" stroke-width="4" marker-end="url(#ah)"><path d="M372 1030 Q360 1000 380 975"/><path d="M600 1060 Q640 1060 660 1030"/></g>
+  <!-- left boxes -->
+  <rect x="30" y="400" width="245" height="270" rx="18" fill="#fff" stroke="#c7d6ee" stroke-width="2"/>
+  <rect x="45" y="420" width="210" height="72" rx="14" fill="#2f6fe0"/>
+  <text class="ms" x="80" y="470" font-size="36" fill="#fff" text-anchor="middle">target</text>
+  <text x="170" y="452" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">Strategic</text>
+  <text x="170" y="478" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">Alignment</text>
+  <text x="55" y="525" font-size="17" font-style="italic" fill="#1c2540"><tspan x="55">Turn the value promise into</tspan><tspan x="55" dy="22">clear direction and</tspan><tspan x="55" dy="22">measurable drivers.</tspan></text>
+  <text x="55" y="602" font-size="14" fill="#4d566a"><tspan x="55">แปลงคำสัญญาคุณค่าเป็นทิศทาง</tspan><tspan x="55" dy="19">ที่ชัด และตัวขับที่วัดได้</tspan></text>
+  <path d="M290 400 L310 400 L310 680 L290 680" fill="none" stroke="#2f6fe0" stroke-width="3"/>
+  <rect x="30" y="740" width="245" height="330" rx="18" fill="#fffaf2" stroke="#f3cf9a" stroke-width="2"/>
+  <rect x="45" y="760" width="210" height="72" rx="14" fill="#f0782a"/>
+  <text class="ms" x="80" y="810" font-size="36" fill="#fff" text-anchor="middle">deployed_code</text>
+  <text x="170" y="792" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">Value</text>
+  <text x="170" y="818" font-size="21" font-weight="800" fill="#fff" text-anchor="middle">Delivery</text>
+  <text x="55" y="868" font-size="17" font-style="italic" fill="#1c2540"><tspan x="55">Design the end-to-end</tspan><tspan x="55" dy="22">flow of value and ensure</tspan><tspan x="55" dy="22">the required capabilities.</tspan></text>
+  <text x="55" y="946" font-size="14" fill="#4d566a"><tspan x="55">ออกแบบการไหลของคุณค่า</tspan><tspan x="55" dy="19">ตั้งแต่ต้นจนจบ และสร้าง</tspan><tspan x="55" dy="19">capability ที่จำเป็น</tspan></text>
+  <path d="M290 640 L310 640 L310 1060 L340 1060" fill="none" stroke="#f0782a" stroke-width="3"/>
+  <!-- legend -->
+  <rect x="30" y="1320" width="470" height="170" rx="18" fill="#fff" stroke="#c7d6ee" stroke-width="2"/>
+  <path d="M109.0,1370.0 L112.9,1372.1 L112.0,1377.3 L107.6,1378.0 L104.4,1384.1 L106.3,1388.1 L102.6,1391.8 L98.6,1389.8 L92.4,1392.8 L91.6,1397.2 L86.4,1398.0 L84.4,1394.0 L77.6,1392.8 L74.4,1395.9 L69.7,1393.5 L70.4,1389.1 L65.6,1384.1 L61.2,1384.7 L58.8,1380.0 L62.0,1376.8 L61.0,1370.0 L57.1,1367.9 L58.0,1362.7 L62.4,1362.0 L65.6,1355.9 L63.7,1351.9 L67.4,1348.2 L71.4,1350.2 L77.6,1347.2 L78.4,1342.8 L83.6,1342.0 L85.6,1346.0 L92.4,1347.2 L95.6,1344.1 L100.3,1346.5 L99.6,1350.9 L104.4,1355.9 L108.8,1355.3 L111.2,1360.0 L108.0,1363.2 Z" fill="none" stroke="#141b2e" stroke-width="3"/>
+  <text x="130" y="1362" font-size="18" fill="#141b2e"><tspan font-weight="800">Gear:</tspan> A Key Building Block in the Value Chain</text>
+  <text x="130" y="1386" font-size="14" fill="#4d566a">เฟือง: ส่วนสำคัญในห่วงโซ่คุณค่า</text>
+  <path d="M60 1450 Q80 1425 110 1430" stroke="#1d5fc8" stroke-width="5" fill="none" marker-end="url(#ah)"/>
+  <text x="130" y="1440" font-size="18" fill="#141b2e"><tspan font-weight="800">Arrow:</tspan> Logical Flow</text>
+  <text x="130" y="1462" font-size="15" fill="#33405a">(From Intention to Realized Value)</text>
+  <text x="130" y="1482" font-size="14" fill="#4d566a">ลูกศร: ลำดับเชิงเหตุผล จากเจตนาสู่คุณค่าที่เกิดจริง</text>
+  <!-- realization capsule -->
+  <rect x="720" y="1345" width="470" height="160" rx="80" fill="#1e7a36" stroke="#6ee08c" stroke-width="5"/>
+  <text class="ms" x="820" y="1450" font-size="78" fill="#fff" text-anchor="middle">insights</text>
+  <line x1="895" y1="1380" x2="895" y2="1470" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+  <text x="915" y="1398" font-size="34" font-weight="900" fill="#fff">Value</text>
+  <text x="915" y="1434" font-size="34" font-weight="900" fill="#fff">Realization</text>
+  <text x="915" y="1460" font-size="16" font-style="italic" fill="#eafff0">Did we deliver the promised value?</text>
+  <text x="915" y="1482" font-size="14" fill="#d8f7e2">คุณค่าที่เกิดจริง: ส่งมอบคุณค่าที่สัญญาได้ไหม</text>
+ </svg>
+ </div>
+ <div class="phone">
+  <div class="ph-t"><h1>The Gears of Business Value</h1><p>From <b>Value Proposition</b> to <i>Value Realization</i><br>จากคุณค่าที่สัญญา สู่คุณค่าที่เกิดจริง</p></div>
+  <div class="gc" style="--c:#8e3fc4"><span class="ms" aria-hidden="true">diamond</span><span><b>Value Proposition</b><small>คุณค่าที่นำเสนอ</small><em>What value do we promise to our customers?</em><small>เราสัญญาคุณค่าอะไรกับลูกค้า</small></span></div><div class="grpl" style="background:#e6efff">Strategic Alignment · แปลงคำสัญญาเป็นทิศทางและตัวขับที่วัดได้</div><div class="gc" style="--c:#2f6fe0"><span class="ms" aria-hidden="true">target</span><span><b>Business Strategy</b><small>กลยุทธ์ธุรกิจ</small><em>How will we compete and deliver value?</em><small>จะแข่งและส่งมอบคุณค่าอย่างไร</small></span></div><div class="gc" style="--c:#1fa79a"><span class="ms" aria-hidden="true">flag</span><span><b>Strategic Objectives</b><small>วัตถุประสงค์เชิงกลยุทธ์</small><em>What must we achieve?</em><small>ต้องบรรลุอะไร</small></span></div><div class="gc" style="--c:#5cc23a"><span class="ms" aria-hidden="true">trending_up</span><span><b>Value Drivers</b><small>ตัวขับเคลื่อนคุณค่า</small><em>What drives strategic value?</em><small>อะไรขับคุณค่าเชิงกลยุทธ์</small></span></div><div class="grpl" style="background:#fff1e2">Value Delivery · ออกแบบการไหลของคุณค่า และ cross-map กับ capability</div><div class="gc" style="--c:#f2b51b"><span class="ms" aria-hidden="true">double_arrow</span><span><b>Value Streams</b><small>สายธารคุณค่า</small><em>How does stakeholder value unfold?</em><small>คุณค่าไหลถึงผู้รับอย่างไร</small></span></div><div class="gc" style="--c:#f0782a"><span class="ms" aria-hidden="true">hive</span><span><b>Business Capabilities</b><small>ความสามารถทางธุรกิจ</small><em>What must we be able to do?</em><small>ต้องทำอะไรได้</small></span></div><div class="gc" style="--c:#2f86d8"><span class="ms" aria-hidden="true">account_tree</span><span><b>Business Processes</b><small>กระบวนการธุรกิจ</small><em>How is the work performed to deliver value?</em><small>งานทำอย่างไรเพื่อส่งมอบคุณค่า</small></span></div>
+  <div class="real"><span class="ms" aria-hidden="true">insights</span><span><b>Value Realization</b><em>Did we deliver the promised value?</em><em>ส่งมอบคุณค่าที่สัญญาได้ไหม</em></span></div>
+ </div>
+ <p class="credit">ฉบับสองภาษาตามเลย์เอาต์และสีของภาพต้นฉบับ "The Gears of Business Value" (ผู้เขียนไม่ระบุ · ไม่ได้ใช้โลโก้ต้นฉบับ) · คำแปลไทยเป็นของเรา</p>
+</main>
+
+</body>
+</html>

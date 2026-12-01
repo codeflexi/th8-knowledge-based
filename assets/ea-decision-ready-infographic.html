@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คำแนะนำพร้อมตัดสินใจ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = one decision paper, drawn as paper: five bands top to bottom (decision, recommendation, implications,
+   evidence, drill-down). The top two are bold and short; implications is a small ruled grid; evidence and drill-down are
+   appendix tabs sticking out of the right edge — "they want to know it is there". Then the dilution strip from the post
+   (⚫ → ◕ → ◯ → ?) with what gets dropped at each step, a symptom→fix ledger, before/after split, implications checklist, cautions.
+   Colours: boardroom ink blue, decision green, appendix amber, alert red. */
+:root { --bg: #f4f4f1; --paper: #ffffff; --ink: #1a1f2e; --muted: #5d6374; --rule: #dadbd5;
+  --a: #1f4fa3; --a-soft: #e2e9f6; --b: #1f7a4c; --b-soft: #dcf0e4; --c: #a5690c; --c-soft: #f6e9d3; --alert: #bd3a2e; --alert-soft: #f7dfdb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111318; --paper: #1a1d25; --ink: #e6e8ee; --muted: #a0a5b4; --rule: #2e323c;
+  --a: #8eaaf0; --a-soft: #1d2749; --b: #6fcf9c; --b-soft: #143023; --c: #e9b45e; --c-soft: #382a12; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #111318; --paper: #1a1d25; --ink: #e6e8ee; --muted: #a0a5b4; --rule: #2e323c;
+  --a: #8eaaf0; --a-soft: #1d2749; --b: #6fcf9c; --b-soft: #143023; --c: #e9b45e; --c-soft: #382a12; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; }
+.paperwrap { position: relative; max-width: 760px; margin: 0 auto; padding-right: 64px; }
+.memo { background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 1px 0 var(--rule), 4px 4px 0 var(--rule); padding: 22px 24px; font-size: 15px; }
+.memo .mh { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: var(--muted); border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 12px; }
+.band { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.band:first-of-type { border-top: 0; }
+.band .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--paper); font-weight: 700; font-size: 14px; background: var(--a); }
+.band .k { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+.band.d1 p { font-size: 19px; font-weight: 700; line-height: 1.35; } .band.d2 p { font-size: 17px; font-weight: 600; color: var(--b); }
+.band.d2 .n { background: var(--b); }
+.imp { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; border: 1px solid var(--rule); margin-top: 4px; }
+.imp div { padding: 6px 8px; border-left: 1px solid var(--rule); font-size: 14px; } .imp div:first-child { border-left: 0; }
+.imp b { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.band.d4 .n, .band.d5 .n { background: var(--c); }
+.band.d4 p, .band.d5 p { color: var(--muted); font-size: 14px; }
+.tabs { position: absolute; right: 0; top: 52%; display: grid; gap: 8px; }
+.tabs span { writing-mode: vertical-rl; background: var(--c-soft); border: 1px solid var(--c); color: var(--c); border-left: 0; border-radius: 0 6px 6px 0; padding: 12px 6px; font-size: 13px; font-weight: 600; }
+.memo .ft { margin-top: 10px; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .paperwrap { padding-right: 0; } .tabs { position: static; display: flex; gap: 6px; margin-top: 8px; } .tabs span { writing-mode: horizontal-tb; border: 1px solid var(--c); border-radius: 6px; padding: 4px 10px; } .imp { grid-template-columns: minmax(0,1fr); } .imp div { border-left: 0; border-top: 1px solid var(--rule); } .imp div:first-child { border-top: 0; } }
+/* dilution */
+.dil { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.dil div { display: grid; justify-items: center; text-align: center; gap: 6px; font-size: 14px; }
+.dot { width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--ink); }
+.dot.f { background: var(--ink); } .dot.t { background: conic-gradient(var(--ink) 0 75%, transparent 75% 100%); }
+.dot.e { background: transparent; } .dot.q { border-style: dashed; display: grid; place-items: center; font-size: 28px; font-weight: 700; color: var(--alert); border-color: var(--alert); }
+.dil b { font-size: 14.5px; } .dil small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+@media (max-width: 600px) { .dil { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.ledger .r { grid-template-columns: minmax(0,1fr) 36px minmax(0,1.4fr); }
+.ledger .from { color: var(--alert); } .ledger .to { color: var(--b); }
+.ba { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--paper); }
+.ba > div { padding: 14px 16px; } .ba > div + div { border-left: 1px solid var(--rule); }
+.ba h3 { font-size: 15px; margin-bottom: 8px; } .ba .bf h3 { color: var(--alert); } .ba .af h3 { color: var(--b); }
+.slide { border: 1.5px solid var(--rule); border-radius: 4px; padding: 26px 14px; text-align: center; font-size: 17px; font-weight: 600; }
+.ba ol { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.6; }
+.ba .out { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 640px) { .ba { grid-template-columns: minmax(0,1fr); } .ba > div + div { border-left: 0; border-top: 1px solid var(--rule); } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ถอดจาก infographic และโพสต์ "Executives do not hate details. They hate details without context." · 17 พ.ย. 2026</div>
+    <h1>ผู้บริหารไม่ได้เกลียดรายละเอียด แต่เกลียดรายละเอียดที่ไม่มีบริบท</h1>
+    <p class="lead">สั้นไม่ได้แปลว่าครบ เปิดด้วยการตัดสินใจและข้อเสนอ แปลผลเป็นเงิน ความเสี่ยง เวลา แล้วมีหลักฐานเรียงไว้ให้เจาะลงไปได้</p>
+    <div class="paperwrap">
+      <div class="memo">
+        <div class="mh"><span>Decision paper · เสนอคณะกรรมการบริหาร</span><span>กลุ่มค้าปลีก · ตัวอย่างสมมติ</span></div>
+        <div class="band d1"><span class="n">1</span><div><span class="k">DECISION</span><p>ขออนุมัติเลือกระบบ POS เดียวภายในไตรมาสนี้ เพื่อทันเปิดสาขาใหม่ 40 แห่งปีหน้า</p></div></div>
+        <div class="band d2"><span class="n">2</span><div><span class="k">RECOMMENDATION</span><p>ใช้ระบบของแบรนด์ A ทั้งกลุ่ม ย้ายแบรนด์ B ภายใน 9 เดือน</p></div></div>
+        <div class="band d3"><span class="n">3</span><div><span class="k">IMPLICATIONS</span>
+          <div class="imp"><div><b>ต้นทุน</b>ช่วงประมาณการ ไม่ใช่ตัวเลขเดียว</div><div><b>ความเสี่ยง</b>หน้าร้านสะดุดช่วงย้าย 2 สัปดาห์ต่อสาขา</div><div><b>ถ้ารอ</b>ซื้อ license แบรนด์ B เพิ่มอีกหนึ่งปี</div></div></div></div>
+        <div class="band d4"><span class="n">4</span><div><span class="k">EVIDENCE</span><p>สมมติฐาน 6 ข้อ · การพึ่งพา ERP และ loyalty · ทางเลือก B และ "ไม่ทำ" ที่เทียบแล้ว</p></div></div>
+        <div class="band d5"><span class="n">5</span><div><span class="k">DRILL-DOWN</span><p>ภาคผนวก ก–ค และ ADR-031 เปิดได้เมื่อมีคำถาม</p></div></div>
+        <p class="ft">หน้าแรกอ่านจบในไม่กี่นาที ส่วนที่เหลืออยู่ในภาคผนวก</p>
+      </div>
+      <div class="tabs" aria-hidden="true"><span>ภาคผนวก ก</span><span>ภาคผนวก ข</span><span>ADR</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>ย่อแล้วย่ออีก จนเหลือแต่คำถาม</h2>
+    <p class="sub">ภาพจากโพสต์ ⚫ → ◕ → ◯ → ? กับสิ่งที่หายไปในแต่ละรอบ</p>
+    <div class="panel dil">
+      <div><span class="dot f"></span><b>ฉบับเต็ม</b><small>ปัญหา ทางเลือก ผลกระทบ สมมติฐาน ข้อจำกัด</small></div>
+      <div><span class="dot t"></span><b>ย่อครั้งแรก</b><small>ตัดการพึ่งพาระหว่างระบบ และ trade-off</small></div>
+      <div><span class="dot e"></span><b>ย่ออีกครั้ง</b><small>ตัดสมมติฐาน ผลของการรอ ข้อจำกัดที่ไม่สบายใจ</small></div>
+      <div><span class="dot q">?</span><b>เหลือหัวข้อ</b><small>"แนะนำรวมระบบ" ที่ต้องเชื่อไปก่อน</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>สี่อาการ ตรวจได้ก่อนส่งเอกสาร</h2>
+    <div class="ledger">
+      <div class="r"><span class="from">Too high-level</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">บรรทัดแรกบอกว่าต้องตัดสินอะไร ภายในเมื่อไร</span></div>
+      <div class="r"><span class="from">Missing trade-offs</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">มีอย่างน้อยสองทางเลือก รวม "ไม่ทำ" และบอกว่าเสียอะไร</span></div>
+      <div class="r"><span class="from">Hidden assumptions</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เขียนสมมติฐานเป็นข้อ บอกว่าถ้าผิด ข้อเสนอเปลี่ยนอย่างไร</span></div>
+      <div class="r"><span class="from">Weak confidence</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">บอกระดับความมั่นใจและสิ่งที่ยังไม่รู้ตรง ๆ</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เรื่องเดียวกัน สองแบบ</h2>
+    <p class="sub"><span class="tag">ตัวอย่าง</span></p>
+    <div class="ba">
+      <div class="bf"><h3>แบบเดิม</h3><div class="slide">"แนะนำรวมระบบ POS<br>เพื่อลดความซับซ้อน"</div><p class="out">ผู้บริหารถามกลับ 6 ข้อ เลื่อนไปประชุมหน้า</p></div>
+      <div class="af"><h3>แบบพร้อมตัดสินใจ</h3><ol><li>ตัดสินอะไร: เลือก POS เดียวภายในไตรมาสนี้</li><li>แนะนำ: ใช้ระบบแบรนด์ A ย้าย B ใน 9 เดือน</li><li>กระทบ: ต้นทุนเป็นช่วง · ความเสี่ยงหน้าร้าน · ถ้ารอต้องซื้อ license อีกปี</li><li>หลักฐาน: สมมติฐาน การพึ่งพา ทางเลือกที่เทียบ</li><li>เจาะลึก: ภาคผนวกและ ADR</li></ol><p class="out">ผู้บริหารถาม 2 ข้อ อนุมัติในการประชุมเดียว</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ชั้น implications ถามครบหกด้าน</h2>
+    <p class="sub">จากโพสต์: ต้นทุน ความเสี่ยง คน กระบวนการ เทคโนโลยี เวลา</p>
+    <div class="panel scroll"><table class="t" style="min-width:560px">
+      <thead><tr><th>ด้าน</th><th>คำถามที่ต้องตอบไว้ก่อน</th></tr></thead>
+      <tbody>
+        <tr><td>ต้นทุน</td><td>ลงทุนเท่าไร เป็นช่วง และค่าใช้จ่ายต่อปีหลังจากนั้น</td></tr>
+        <tr><td>ความเสี่ยง</td><td>อะไรพังได้ระหว่างเปลี่ยน และเราจะรู้ได้อย่างไร</td></tr>
+        <tr><td>คน</td><td>ใครต้องเรียนใหม่ ใครเสียงานเดิม</td></tr>
+        <tr><td>กระบวนการ</td><td>ขั้นตอนไหนต้องเปลี่ยน ช่วงไหนต้องทำสองระบบคู่กัน</td></tr>
+        <tr><td>เทคโนโลยี</td><td>พึ่งระบบอะไร ระบบไหนต้องแก้ตาม</td></tr>
+        <tr><td>เวลา</td><td>ถ้ารอหกเดือน เสียอะไร</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ก่อนนำไปใช้</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">stacks</span>อย่าแก้ underdose ด้วย overdose</span><p>ใส่ทุกอย่างลงสไลด์ก็กลับไปเจอปัญหาเดิม ทางแก้คือจัดชั้น ไม่ใช่เพิ่มปริมาณ</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">forum</span>เป็นความเห็นจากประสบการณ์</span><p>โพสต์ไม่มีงานวิจัยอ้าง แนวคิดตรงกับ pyramid principle ของ Barbara Minto ที่งานที่ปรึกษาใช้มานาน</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">payments</span>ตัวเลขต้องมาจากเจ้าของ</span><p>ชั้น implications ต้องมีตัวเลข จับคู่กับฝ่ายการเงินและเจ้าของธุรกิจ อย่าประมาณเองคนเดียว</p></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="q">สไลด์ล่าสุดที่คุณนำเสนอ มีบรรทัดไหนที่ผู้บริหารต้อง "เชื่อไปก่อน" บ้าง?</p>
+    <p class="src">ที่มา: โน้ต "คำแนะนำแบบพร้อมตัดสินใจ" (2026-11-17) ถอดจาก infographic และโพสต์ "Executives do not hate details. They hate details without context." (ไม่ระบุผู้เขียน) · Pyramid principle ตามแหล่งรอง (BetterUp, StrategyU) · ตัวอย่าง POS เป็นสถานการณ์สมมติ</p>
+  </footer>
+</main>
+
+</body>
+</html>

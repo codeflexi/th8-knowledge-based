@@ -1,0 +1,75 @@
+# Semantic layer ของการขาย — นิยาม metric ที่เดียว (รูปแบบคล้าย metric view)
+# ทุกจำนวนเงินไม่รวม VAT, ปฏิทินเดือนตามเวลาไทย
+# รอบแรกเว้นช่องไว้ 4 จุด รอบนี้เติมครบแล้ว (การตัดสินใจเป็นตัวอย่างสมมติ ดูหมายเหตุ decided)
+version: 1
+source: gold.fact_sales
+joins:
+  - gold.dim_date on date_key
+  - gold.dim_store on store_key
+  - gold.dim_product on product_key
+  - gold.dim_customer on customer_sk
+  - gold.fact_returns on date_key/store_key/product_key (สำหรับ metric ที่หักการคืน)
+dimensions: [year_month, region, channel, store_name, category, tier]
+
+metrics:
+  - name: gross_sales
+    label: ยอดขายก่อนส่วนลด
+    description: ราคาขาย × จำนวน ของออร์เดอร์ที่ชำระแล้ว ไม่รวม VAT ก่อนหักส่วนลดและการคืน
+    owner: CFO
+    expr: SUM(fs.gross_amount)
+
+  - name: discount_amount
+    label: ส่วนลดรวม
+    description: ส่วนลดทุกประเภทที่ให้ในบรรทัดขาย รวมส่วนลดจาก marketplace ไม่รวม VAT
+    owner: Head of Commercial
+    expr: SUM(fs.discount_amount)
+
+  - name: net_sales
+    label: รายได้สุทธิ
+    description: ยอดหลังส่วนลด หักมูลค่าสินค้าที่ถูกคืน ไม่รวม VAT — คำว่า "ยอดขาย" ของผู้บริหารหมายถึงตัวนี้
+    owner: CFO
+    expr: SUM(fs.net_amount) - COALESCE(SUM(fr.return_amount), 0)
+
+  - name: orders
+    label: จำนวนออร์เดอร์
+    description: จำนวนออร์เดอร์ที่ชำระแล้ว ไม่นับออร์เดอร์ที่ยกเลิก
+    owner: Head of Sales Operations
+    expr: COUNT(DISTINCT fs.order_id)
+
+  - name: units_sold
+    label: จำนวนชิ้นที่ขาย
+    description: จำนวนชิ้นในออร์เดอร์ที่ชำระแล้ว ก่อนหักการคืน
+    owner: Head of Merchandising
+    expr: SUM(fs.qty)
+
+  - name: aov
+    label: ยอดเฉลี่ยต่อออร์เดอร์
+    description: net_sales หารด้วย orders
+    owner: CFO
+    expr: net_sales / orders
+
+  - name: active_customers
+    label: ลูกค้าที่ซื้อ
+    description: จำนวนลูกค้าที่มีออร์เดอร์ชำระแล้วในช่วงเวลา นับทั้งสมาชิกและ guest (รวมผู้ซื้อ marketplace) ลูกค้าหน้าร้านที่ไม่แจ้งเบอร์นับรวมเป็น 1 ราย (G-WALKIN) จึงต่ำกว่าจริง
+    owner: Head of CRM
+    decided: 2026-11-12 ประชุม CRM + Sales Ops (ตัวอย่างสมมติ)
+    expr: COUNT(DISTINCT dc.customer_key)
+
+  - name: gross_margin
+    label: กำไรขั้นต้น
+    description: net_sales หักต้นทุนสินค้าที่ขายสุทธิจากการคืน
+    owner: CFO
+    expr: net_sales - (SUM(fs.cost_amount) - COALESCE(SUM(fr.return_cost), 0))
+
+  - name: gross_margin_pct
+    label: อัตรากำไรขั้นต้น
+    description: gross_margin หารด้วย net_sales
+    owner: CFO
+    expr: gross_margin / net_sales
+
+  - name: return_rate
+    label: อัตราการคืนสินค้า
+    description: จำนวนชิ้นที่ถูกคืนหารด้วยจำนวนชิ้นที่ขายในช่วงเวลาเดียวกัน การคืนนับตามวันที่คืน ไม่ใช่วันที่ซื้อ (นับเป็นชิ้น ไม่ใช่มูลค่า)
+    owner: Head of Customer Service
+    decided: 2026-11-12 ประชุม Customer Service + CFO (ตัวอย่างสมมติ)
+    expr: SUM(fr.qty) / SUM(fs.qty)

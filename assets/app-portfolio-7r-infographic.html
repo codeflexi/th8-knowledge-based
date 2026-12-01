@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Portfolio 7R</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: moving-day triage — journey track, weighted scoring bars to scale, seven R cards coloured from "keep" to "change most", vendor comparison grid, Microsoft planning split, TIME quadrant, roadmap, checks, Thai-sized example */
+:root {
+  --bg: #f2f4f2;
+  --surface: #ffffff;
+  --ink: #18211d;
+  --muted: #5a6760;
+  --line: #d6ddd8;
+  --keep: #5f6b66;
+  --out: #b4442c;
+  --move: #2b62a8;
+  --tune: #0f7a6c;
+  --build: #7a4aa0;
+  --swap: #b07612;
+  --good: #2e7d40;
+  --warn: #b98112;
+  --keep-tint: #eceff0;
+  --out-tint: #fae8e3;
+  --move-tint: #e5edf8;
+  --tune-tint: #e0f2ef;
+  --build-tint: #f0e8f7;
+  --swap-tint: #f8eedb;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1311; --surface: #171e1b; --ink: #e6ede9; --muted: #9eb0a6; --line: #29342f;
+    --keep: #a9b5af; --out: #ef8a70; --move: #86ade6; --tune: #55c3b4; --build: #bd9ae0; --swap: #e3b25e;
+    --good: #6cc27d; --warn: #e5b955;
+    --keep-tint: #20262a; --out-tint: #3a1f1a; --move-tint: #172537; --tune-tint: #12302b; --build-tint: #271e35; --swap-tint: #33281a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1311; --surface: #171e1b; --ink: #e6ede9; --muted: #9eb0a6; --line: #29342f;
+  --keep: #a9b5af; --out: #ef8a70; --move: #86ade6; --tune: #55c3b4; --build: #bd9ae0; --swap: #e3b25e;
+  --good: #6cc27d; --warn: #e5b955;
+  --keep-tint: #20262a; --out-tint: #3a1f1a; --move-tint: #172537; --tune-tint: #12302b; --build-tint: #271e35; --swap-tint: #33281a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: var(--t); color: var(--c); }
+
+/* journey */
+.journey { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); position: relative; }
+.journey .line { position: absolute; top: 19px; left: 20px; right: 20px; height: 2px; background: var(--line); }
+.js { display: grid; gap: 6px; padding-right: 8px; align-content: start; }
+.js .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); position: relative; z-index: 1; }
+.js .dot .ms { font-size: 22px; }
+.js h3 { font-size: 14px; }
+.js p { font-size: 12px; color: var(--muted); }
+
+/* scoring */
+.score { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.bars { display: grid; gap: 10px; }
+.srow { display: grid; grid-template-columns: 130px minmax(0,1fr) 44px; gap: 10px; align-items: center; font-size: 14px; }
+.srow .bar { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; }
+.srow .bar i { display: block; height: 100%; background: var(--tune); border-radius: 6px; }
+.srow .w { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.srow .d { grid-column: 2 / 4; font-size: 12px; color: var(--muted); margin-top: -6px; }
+.formula { display: grid; gap: 10px; align-content: start; }
+.formula .f { font-size: 20px; font-weight: 700; color: var(--tune); }
+.formula p { font-size: 14px; color: var(--muted); }
+.formula .rule { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 8px; font-size: 14px; }
+.formula .rule .ms { font-size: 20px; color: var(--warn); }
+
+/* 7R */
+.rs { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; }
+.r { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 12px; padding: 12px; display: grid; gap: 6px; align-content: start; }
+.r .ms { color: var(--c); font-size: 26px; }
+.r b { font-size: 15px; }
+.r .th { font-size: 12px; color: var(--muted); }
+.r .when { font-size: 12px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.r .n { font-size: 12px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
+.k-keep { --c: var(--keep); --t: var(--keep-tint); }
+.k-out { --c: var(--out); --t: var(--out-tint); }
+.k-move { --c: var(--move); --t: var(--move-tint); }
+.k-tune { --c: var(--tune); --t: var(--tune-tint); }
+.k-build { --c: var(--build); --t: var(--build-tint); }
+.k-swap { --c: var(--swap); --t: var(--swap-tint); }
+.dist { margin-top: 12px; display: flex; height: 22px; border-radius: 6px; overflow: hidden; }
+.dist i { display: block; height: 100%; }
+.distkey { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.effort { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.effort .grad { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--keep), var(--move), var(--tune), var(--build)); }
+
+/* vendor grid */
+.vg { overflow-x: auto; }
+.vg table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 14px; }
+.vg th, .vg td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.vg th { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vg td:first-child, .vg th:first-child { text-align: left; font-weight: 600; }
+.vg .y { color: var(--good); font-weight: 700; }
+.vg .nn { color: var(--muted); }
+.vg .p { color: var(--warn); font-size: 12px; font-weight: 600; }
+.vgnote { margin-top: 10px; display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 8px; font-size: 14px; padding: 12px 14px; border-radius: 10px; background: var(--swap-tint); }
+.vgnote .ms { color: var(--swap); font-size: 22px; }
+
+/* split + time */
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: stretch; }
+.split { display: grid; gap: 12px; align-content: start; }
+.split .bar { display: flex; height: 40px; border-radius: 8px; overflow: hidden; }
+.split .bar div { display: grid; place-items: center; color: var(--surface); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.split .lg { display: grid; gap: 6px; font-size: 13px; }
+.split .lg span { display: flex; gap: 8px; align-items: center; }
+.split .lg i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.split .note { font-size: 13px; color: var(--muted); }
+.time { display: grid; gap: 8px; align-content: start; }
+.quad { display: grid; grid-template-columns: 26px minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0,1fr) minmax(0,1fr) 22px; gap: 6px; }
+.q { border-radius: 10px; padding: 10px; display: grid; gap: 2px; align-content: start; background: var(--t); }
+.q b { font-size: 15px; color: var(--c); }
+.q span { font-size: 12px; }
+.ax { font-size: 11px; color: var(--muted); display: grid; place-items: center; }
+.ax.v { writing-mode: vertical-rl; transform: rotate(180deg); grid-row: 1 / 3; }
+.ax.h { grid-column: 2 / 4; }
+
+/* roadmap */
+.road { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.ph { display: grid; gap: 6px; align-content: start; border-top: 5px solid var(--c); }
+.ph .t { font-size: 13px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
+.ph p { font-size: 13px; color: var(--muted); }
+
+/* checks */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.chk { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.chk .ms { font-size: 24px; }
+.chk.bad .ms { color: var(--out); } .chk.warn .ms { color: var(--warn); } .chk.ok .ms { color: var(--good); }
+.chk b { display: block; font-size: 15px; font-weight: 600; }
+.chk span { display: block; font-size: 13px; color: var(--muted); }
+
+/* example */
+.ex { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.exr { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.exr .ms { font-size: 24px; color: var(--c); }
+.exr b { display: block; font-size: 14px; }
+.exr .rr { display: inline-block; font-size: 12px; font-weight: 700; color: var(--c); background: var(--t); border-radius: 6px; padding: 0 8px; margin-top: 2px; }
+.exr span.d { display: block; font-size: 12px; color: var(--muted); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .journey { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 18px; }
+  .journey .line { display: none; }
+  .score, .two { grid-template-columns: minmax(0,1fr); }
+  .rs { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .road, .ex { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .journey { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .checks { grid-template-columns: minmax(0,1fr); }
+  .srow { grid-template-columns: 100px minmax(0,1fr) 40px; }
+}
+@media (max-width: 440px) {
+  .rs, .road, .ex { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: grids with an implicit auto column grew to their widest child */
+.wrap, header.hero, .hero, .section-head, section { min-width: 0; }
+.wrap { grid-template-columns: minmax(0,1fr); }
+.wrap > *, .hero > *, .section-head > *, section > * { min-width: 0; }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Application portfolio assessment &amp; 7R</p>
+    <h1>ปลดก่อนย้าย<br>หนึ่งแอปหนึ่งคำตอบ</h1>
+    <p class="lead">Modernization เริ่มจากการตัดสินใจลงทุน ไม่ใช่การย้ายแอป สำรวจทุกแอป ให้คะแนนหลายมิติ แล้วให้แต่ละแอปได้ R ข้อเดียว บางแอปควรเก็บไว้ บางแอปควรปลด</p>
+    <div class="tags">
+      <span class="tag k-keep" style="color:var(--c);background:var(--t)">รู้ก่อน</span>
+      <span class="tag k-tune" style="color:var(--c);background:var(--t)">ให้คะแนน</span>
+      <span class="tag k-move" style="color:var(--c);background:var(--t)">หนึ่งแอปหนึ่ง R</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เส้นทางประเมิน</p>
+      <h2>เจ็ดขั้น จากรายการแอปถึงการวัดผล</h2>
+    </div>
+    <div class="journey">
+      <div class="line" aria-hidden="true"></div>
+      <div class="js"><span class="dot"><span class="ms" aria-hidden="true">search</span></span><h3>Discover</h3><p>CMDB · scanner · บิล · สัมภาษณ์</p></div>
+      <div class="js"><span class="dot"><span class="ms" aria-hidden="true">category</span></span><h3>Classify</h3><p>จัดกลุ่ม ตัดซ้ำ ตั้งเจ้าของ</p></div>
+      <div class="js"><span class="dot"><span class="ms" aria-hidden="true">checklist</span></span><h3>Assess</h3><p>ให้คะแนนหลายมิติ</p></div>
+      <div class="js"><span class="dot"><span class="ms" aria-hidden="true">account_tree</span></span><h3>Analyze</h3><p>dependency · ความซ้ำซ้อน</p></div>
+      <div class="js"><span class="dot"><span class="ms" aria-hidden="true">gavel</span></span><h3>Decide</h3><p>เลือก R ข้อเดียว</p></div>
+      <div class="js"><span class="dot"><span class="ms" aria-hidden="true">sort</span></span><h3>Prioritize</h3><p>คุณค่า เทียบความพยายาม</p></div>
+      <div class="js"><span class="dot"><span class="ms" aria-hidden="true">flag</span></span><h3>Execute</h3><p>ทำ วัด รับรู้มูลค่า</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ให้คะแนนแบบถ่วงน้ำหนัก (จากภาพต้นฉบับ)</p>
+      <h2>เจ็ดมิติ รวมเป็นคะแนนเดียว</h2>
+    </div>
+    <div class="score">
+      <div class="card bars">
+        <div class="srow"><span>Business</span><div class="bar"><i style="width:100%"></i></div><span class="w">20%</span><span class="d">ความสำคัญ · capability · ผลต่อรายได้และลูกค้า</span></div>
+        <div class="srow"><span>Application</span><div class="bar"><i style="width:75%"></i></div><span class="w">15%</span><span class="d">ตรงความต้องการ · ใช้ง่าย · ดูแลง่าย</span></div>
+        <div class="srow"><span>Technology</span><div class="bar"><i style="width:75%"></i></div><span class="w">15%</span><span class="d">หนี้เทคนิค · integration · cloud readiness</span></div>
+        <div class="srow"><span>Risk &amp; compliance</span><div class="bar"><i style="width:75%"></i></div><span class="w">15%</span><span class="d">security · ข้อมูลอ่อนไหว · กฎระเบียบ</span></div>
+        <div class="srow"><span>Future readiness</span><div class="bar"><i style="width:75%"></i></div><span class="w">15%</span><span class="d">AI readiness · automation · roadmap ผู้ขาย</span></div>
+        <div class="srow"><span>Operations</span><div class="bar"><i style="width:50%"></i></div><span class="w">10%</span><span class="d">ค่ารัน · incident · ความพร้อมใช้</span></div>
+        <div class="srow"><span>Data</span><div class="bar"><i style="width:50%"></i></div><span class="w">10%</span><span class="d">คุณภาพ · lineage · คุณค่าต่อ AI</span></div>
+      </div>
+      <div class="card formula">
+        <span class="eyebrow">สูตร</span>
+        <span class="f">Σ (คะแนน 1–5 × น้ำหนัก)</span>
+        <p>ดูคู่กับ heat map ผลกระทบธุรกิจ × ความเสี่ยงทางเทคนิค และ TCO หลายปี</p>
+        <div class="rule"><span class="ms" aria-hidden="true">warning</span><span>ตกลงน้ำหนักกับผู้บริหารก่อนให้คะแนน ไม่งั้นจะมีการปรับน้ำหนักทีหลังให้แอปที่อยากได้ชนะ</span></div>
+        <div class="rule"><span class="ms" aria-hidden="true">fact_check</span><span>ให้คะแนนจากหลักฐาน: incident ค่าใช้จ่าย ผู้ใช้จริง</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">7R ในภาพต้นฉบับ</p>
+      <h2>เจ็ดคำตอบ เรียงจากเปลี่ยนน้อยไปเปลี่ยนมาก</h2>
+    </div>
+    <div class="rs">
+      <div class="r k-keep"><span class="ms" aria-hidden="true">inventory_2</span><b>Retain</b><span class="th">เก็บไว้แบบเดิม</span><span class="when">คุณค่าสูง เสี่ยงต่ำ ค่ารันต่ำ</span><span class="n">312 · 25%</span></div>
+      <div class="r k-out"><span class="ms" aria-hidden="true">delete</span><b>Retire</b><span class="th">ปลด</span><span class="when">ไม่มีคุณค่า ซ้ำ ใช้น้อย ค่าสูง</span><span class="n">222 · 18%</span></div>
+      <div class="r k-move"><span class="ms" aria-hidden="true">cloud_upload</span><b>Rehost</b><span class="th">ยกไปแบบเดิม</span><span class="when">ต้องย้ายเร็ว ความซับซ้อนต่ำ</span><span class="n">145 · 12%</span></div>
+      <div class="r k-move"><span class="ms" aria-hidden="true">tune</span><b>Replatform</b><span class="th">ย้ายแล้วปรับบางส่วน</span><span class="when">อยากได้ managed service ลดต้นทุน</span><span class="n">168 · 13%</span></div>
+      <div class="r k-tune"><span class="ms" aria-hidden="true">code</span><b>Refactor</b><span class="th">ปรับโค้ด ฟังก์ชันเดิม</span><span class="when">หนี้เทคนิค ประสิทธิภาพ</span><span class="n">178 · 14%</span></div>
+      <div class="r k-build"><span class="ms" aria-hidden="true">architecture</span><b>Rearchitect</b><span class="th">ออกแบบใหม่</span><span class="when">สถาปัตยกรรมแย่ ต้องขยายมาก</span><span class="n">112 · 9%</span></div>
+      <div class="r k-swap"><span class="ms" aria-hidden="true">storefront</span><b>Replace</b><span class="th">ซื้อ SaaS หรือสร้างใหม่</span><span class="when">ไม่ตรงกลยุทธ์ มีของดีกว่า</span><span class="n">108 · 9%</span></div>
+    </div>
+    <div class="dist" role="img" aria-label="สัดส่วน 7R ตัวอย่าง">
+      <i style="width:25%;background:var(--keep)"></i><i style="width:18%;background:var(--out)"></i><i style="width:12%;background:var(--move);opacity:.75"></i><i style="width:13%;background:var(--move)"></i><i style="width:14%;background:var(--tune)"></i><i style="width:9%;background:var(--build)"></i><i style="width:9%;background:var(--swap)"></i>
+    </div>
+    <p class="distkey">สัดส่วนตัวอย่างจากภาพต้นฉบับ (1,247 แอป) · ตัวเลขรวมได้ 1,245</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">"7R" ไม่ใช่มาตรฐานเดียว</p>
+      <h2>แต่ละแหล่งใช้คำไม่เหมือนกัน</h2>
+    </div>
+    <div class="card vg">
+      <table>
+        <thead><tr><th>คำ</th><th>ภาพต้นฉบับ</th><th>AWS</th><th>Microsoft CAF</th></tr></thead>
+        <tbody>
+          <tr><td>Retain · Retire · Rehost · Replatform · Refactor</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Rearchitect</td><td class="y">✓</td><td class="p">รวมใน refactor</td><td class="y">✓</td></tr>
+          <tr><td>Replace / Repurchase</td><td class="y">Replace</td><td class="y">Repurchase</td><td class="y">Replace</td></tr>
+          <tr><td>Rebuild</td><td class="p">รวมใน replace</td><td class="nn">—</td><td class="y">✓</td></tr>
+          <tr><td>Relocate</td><td class="nn">—</td><td class="y">✓</td><td class="nn">—</td></tr>
+          <tr><td>รวม</td><td class="num">7</td><td class="num">7</td><td class="num">8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="vgnote"><span class="ms" aria-hidden="true">handshake</span><span>เลือกชุดไหนก็ได้ แต่เขียนนิยามไว้และให้ทั้งทีมใช้ชุดเดียว ไม่งั้นจะเถียงกันว่า refactor กับ rearchitect ต่างกันแค่ไหน</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ไม่ใช่ทุกแอปต้องย้าย</p>
+      <h2>ตัวเลขวางแผนคร่าว ๆ และภาษาที่สั้นกว่า</h2>
+    </div>
+    <div class="two">
+      <div class="card split">
+        <h3>Microsoft Cloud Adoption Framework</h3>
+        <div class="bar" role="img" aria-label="ปลด 35% แทนที่ 15% ย้าย 50%">
+          <div style="width:35%;background:var(--out)">35%</div>
+          <div style="width:15%;background:var(--swap)">15%</div>
+          <div style="width:50%;background:var(--move)">50%</div>
+        </div>
+        <div class="lg">
+          <span><i style="background:var(--out)"></i>ปลด (retire)</span>
+          <span><i style="background:var(--swap)"></i>แทนที่ (replace)</span>
+          <span><i style="background:var(--move)"></i>ย้ายแบบแก้เท่าที่จำเป็น (rehost/replatform)</span>
+        </div>
+        <p class="note">ตัวเลขวางแผนคร่าว ๆ สำหรับองค์กรทั่วไป ไม่ใช่เป้าหมาย</p>
+      </div>
+      <div class="card time">
+        <h3>TIME model คุยกับผู้บริหาร</h3>
+        <div class="quad">
+          <span class="ax v">คุณค่าธุรกิจ →</span>
+          <div class="q k-swap"><b>Migrate</b><span>คุณค่าสูง เทคนิคไม่เหมาะ · หาของทดแทน</span></div>
+          <div class="q k-tune"><b>Invest</b><span>คุณค่าสูง เทคนิคดี · ลงทุนเพิ่ม</span></div>
+          <div class="q k-out"><b>Eliminate</b><span>คุณค่าต่ำ เทคนิคไม่เหมาะ · ปลด</span></div>
+          <div class="q k-keep"><b>Tolerate</b><span>คุณค่าต่ำ เทคนิคพอใช้ · ทนไว้ก่อน</span></div>
+          <span class="ax h">ความเหมาะสมทางเทคนิค →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ลำดับลงมือ (จากภาพต้นฉบับ)</p>
+      <h2>ปลดก่อน ย้ายตาม ปรับทีหลัง</h2>
+    </div>
+    <div class="road">
+      <article class="card ph" style="--c: var(--out)"><span class="t">0–3 เดือน</span><h3>Quick wins</h3><p>ปลดแอปคุณค่าต่ำ ตั้ง governance และมาตรฐาน</p></article>
+      <article class="card ph" style="--c: var(--move)"><span class="t">3–6 เดือน</span><h3>Foundation</h3><p>rehost / replatform แอปสำคัญ · cloud ข้อมูล ความปลอดภัย</p></article>
+      <article class="card ph" style="--c: var(--tune)"><span class="t">6–12 เดือน</span><h3>Scale</h3><p>refactor / rearchitect ระบบหลัก · DevSecOps</p></article>
+      <article class="card ph" style="--c: var(--build)"><span class="t">12+ เดือน</span><h3>Transform</h3><p>replace และสร้างแพลตฟอร์มใหม่ · AI และ analytics</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตรวจก่อนเอาไปอ้าง</p>
+      <h2>ตัวเลขในภาพต้นฉบับ</h2>
+    </div>
+    <div class="checks">
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>ส่วนใหญ่ลงกันดี</b><span>น้ำหนักรวม 100% · ค่ารัน $512M × 3 ปี = $1,536M · ลด $445M = 29% · value รวม $960M</span></div></div>
+      <div class="card chk bad"><span class="ms" aria-hidden="true">calculate</span><div><b>ผลรวม 7R ไม่ครบ</b><span>312+222+145+168+178+112+108 = 1,245 ไม่ใช่ 1,247</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">content_copy</span><div><b>เลข 312 ซ้ำสามที่</b><span>business critical · high risk · retain น่าจะคัดลอกซ้ำ</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">warning</span><div><b>ตัวเลขเป้าหมายไม่มีแหล่ง</b><span>ลดแอปซ้ำ 25–40% · ROI 3–5x · องค์กรใหญ่มี 1,000–10,000+ แอป</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตัวอย่างสมมติ · สยามฟู้ดส์ รายได้ 5,200 ล้านบาท · 85 แอป</p>
+      <h2>ย่อขนาดให้เท่าองค์กรไทย</h2>
+    </div>
+    <div class="ex">
+      <div class="card exr k-out"><span class="ms" aria-hidden="true">delete</span><div><b>ระบบรายงาน 4 ตัวที่ทำงานซ้ำ</b><span class="rr">Retire 3</span><span class="d">ประหยัดเร็วที่สุด เสี่ยงต่ำ</span></div></div>
+      <div class="card exr k-tune"><span class="ms" aria-hidden="true">account_balance</span><div><b>SAP ECC</b><span class="rr">Refactor หรือ Replace</span><span class="d">ตัดสินด้วย TCO 5 ปี สู่ clean core</span></div></div>
+      <div class="card exr k-keep"><span class="ms" aria-hidden="true">warehouse</span><div><b>WMS</b><span class="rr">Retain</span><span class="d">ทำงานดี ค่ารันต่ำ</span></div></div>
+      <div class="card exr k-swap"><span class="ms" aria-hidden="true">groups</span><div><b>CRM เก่า</b><span class="rr">Replace</span><span class="d">เปลี่ยนเป็น SaaS</span></div></div>
+      <div class="card exr k-swap"><span class="ms" aria-hidden="true">table_view</span><div><b>โปรโมชันใน Excel</b><span class="rr">Replace</span><span class="d">workflow + semantic layer</span></div></div>
+      <div class="card exr k-move"><span class="ms" aria-hidden="true">checklist</span><div><b>เริ่มจากสเปรดชีต</b><span class="rr">8 คอลัมน์</span><span class="d">ชื่อ · เจ้าของ · capability · ผู้ใช้ · ค่าใช้จ่าย · ความเสี่ยง · คะแนน · R</span></div></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">เงินที่ประหยัดได้เร็วที่สุดมาจากการปลดแอป ไม่ใช่การย้ายขึ้น cloud</p>
+    <p class="src">ที่มา: โน้ต “Application Portfolio Assessment &amp; 7R” (13 พ.ย. 2026) จาก infographic #3 และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · ตรวจกับ AWS Prescriptive Guidance, Microsoft Cloud Adoption Framework และแหล่งรองเรื่อง TIME model (แกนของ TIME ต่างกันตามแหล่ง) · สยามฟู้ดส์เป็นตัวอย่างสมมติ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>วางแผนโครงการยุค AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: two planning timelines drawn on the same week scale — the classic plan (all six steps done in full before work starts) against the AI-era plan (steps 1–2 up front, then short rounds of 3·4·5 → work → gate 6) — followed by a six-step verdict ledger, when to plan in full, the new AI-vs-person question, a Thai example and cautions. */
+:root { --bg:#f5f6f7; --paper:#fff; --ink:#1f2328; --muted:#5f6670; --rule:#e1e4e8;
+  --a:#1f5fbf; --a-soft:#e3ecfa; --b:#2f8a4e; --b-soft:#e2f2e7; --c:#e07a1f; --c-soft:#fcebdc;
+  --d:#6b4fbf; --d-soft:#ece7fa; --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14171b; --paper:#1c2026; --ink:#e8ebee; --muted:#a2a9b2; --rule:#333a42;
+  --a:#7fa8ec; --a-soft:#1d2b40; --b:#7fcf9a; --b-soft:#1b3125; --c:#f0a764; --c-soft:#3a2a1b;
+  --d:#b3a2ee; --d-soft:#2a2440; --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#14171b; --paper:#1c2026; --ink:#e8ebee; --muted:#a2a9b2; --rule:#333a42;
+  --a:#7fa8ec; --a-soft:#1d2b40; --b:#7fcf9a; --b-soft:#1b3125; --c:#f0a764; --c-soft:#3a2a1b;
+  --d:#b3a2ee; --d-soft:#2a2440; --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+/* timelines */
+.tl{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin-top:18px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.row .lbl b{display:block;font-size:16px}.row .lbl span{font-size:13px;color:var(--muted)}
+.track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;height:44px}
+.seg{border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:#fff;overflow:hidden;white-space:nowrap}
+.p12{background:var(--a)} .p35{background:var(--c)} .work{background:var(--b)} .gate{background:var(--d)}
+.wait{background:repeating-linear-gradient(135deg,var(--rule) 0 6px,transparent 6px 12px);color:var(--muted)}
+.scale{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font-size:12px;color:var(--muted)}
+.scale .ticks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media (max-width:700px){.more{display:none}}
+.findnote{font-size:14px;color:var(--muted);margin:0}
+@media (max-width:700px){.row,.scale{grid-template-columns:1fr}.scale>span:first-child{display:none}.seg{font-size:10.5px}}
+/* ledger */
+.led{width:100%;border-collapse:collapse;font-size:15px}
+.led th{text-align:left;font-size:13px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--ink);padding:8px 6px}
+.led td{border-bottom:1px solid var(--rule);padding:11px 6px;vertical-align:top}
+.led td:first-child{white-space:nowrap;font-weight:600}
+.led .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;margin-right:8px}
+.v{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.up{background:var(--a-soft);color:var(--a)} .fast{background:var(--c-soft);color:var(--c)} .chg{background:var(--alert-soft);color:var(--alert)}
+@media (max-width:700px){.led thead{display:none}.led tr{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid var(--rule)}.led td{border:0;padding:0}}
+/* when */
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.when div{border-top:3px solid var(--rule);padding-top:10px}
+.when b{display:block;font-size:17px;margin:4px 0}
+.when p{margin:0;font-size:14.5px;color:var(--muted)}
+.when .w1{border-color:var(--a)} .when .w2{border-color:var(--c)} .when .w3{border-color:var(--d)}
+@media (max-width:700px){.when{grid-template-columns:1fr}}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
+.split>div{padding:16px 18px}
+.split>div+div{border-left:1px solid var(--rule)}
+.split h3{margin:0 0 8px;font-size:17px;display:flex;gap:8px;align-items:center}
+.split ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}
+@media (max-width:640px){.split{grid-template-columns:1fr}.split>div+div{border-left:0;border-top:1px solid var(--rule)}}
+.ex{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:grid;gap:10px;font-size:15px}
+.ex .pair{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px}
+.ex .pair b{color:var(--muted);font-weight:600}
+@media (max-width:560px){.ex .pair{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">ถอดบทเรียน · How to Plan a Project from Start to Finish</p>
+  <h1>หกขั้นวางแผนยังใช้ได้ แค่เปลี่ยนจังหวะ</h1>
+  <p class="lead">AI ทำให้การแตกงาน เรียงลำดับ และประเมินเวลาเร็วขึ้นมาก แต่ทำให้เป้าที่วัดได้ เกณฑ์รับงาน และจุดตัดสินใจ สำคัญกว่าเดิม จำสั้น ๆ ว่า <b>หัวแน่น กลางสั้น ท้ายถี่</b></p>
+
+  <div class="tl" role="img" aria-label="เทียบแผนแบบเดิมกับแผนยุค AI บนสเกล 12 สัปดาห์">
+    <div class="row">
+      <div class="lbl"><b>แผนแบบเดิม</b><span>ทำครบหกขั้นก่อนเริ่มงาน</span></div>
+      <div class="track">
+        <div class="seg p12" style="grid-column:span 2">1–2</div>
+        <div class="seg p35" style="grid-column:span 2">3–5</div>
+        <div class="seg gate" style="grid-column:span 1">6</div>
+        <div class="seg work" style="grid-column:span 7">ลงมือ<span class="more">&nbsp;· เพิ่งรู้ว่าข้อมูลไม่พร้อม</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="lbl"><b>แผนยุค AI</b><span>หัวแน่น แล้วเดินเป็นรอบ</span></div>
+      <div class="track">
+        <div class="seg p12" style="grid-column:span 1">1–2</div>
+        <div class="seg p35">3–5</div><div class="seg work" style="grid-column:span 2">รอบ 1</div><div class="seg gate">6</div>
+        <div class="seg p35">3–5</div><div class="seg work" style="grid-column:span 2">รอบ 2</div><div class="seg gate">6</div>
+        <div class="seg work" style="grid-column:span 2">รอบ 3</div><div class="seg gate">6</div>
+      </div>
+    </div>
+    <div class="scale"><span>สัปดาห์ที่</span><div class="ticks"><span>1</span><span></span><span></span><span>4</span><span></span><span></span><span></span><span>8</span><span></span><span></span><span></span><span>12</span></div></div>
+    <div class="legend"><span><i class="p12" aria-hidden="true"></i>1–2 เป้าและเกณฑ์รับงาน</span><span><i class="p35" aria-hidden="true"></i>3–5 แตกงาน ลำดับ ประเมิน</span><span><i class="work" aria-hidden="true"></i>ลงมือ</span><span><i class="gate" aria-hidden="true"></i>6 ติดตามและจุดตัดสินใจ</span></div>
+    <p class="findnote">แผนยุค AI เริ่มงานจริงในสัปดาห์ที่ 3 และเจอปัญหาตั้งแต่รอบแรก แผนแบบเดิมเริ่มงานในสัปดาห์ที่ 6 <span class="tag">ภาพตัวอย่าง</span></p>
+  </div>
+</section>
+
+<section>
+  <h2>หกขั้นในยุค AI</h2>
+  <table class="led">
+    <thead><tr><th>ขั้น</th><th>สถานะ</th><th>อะไรเปลี่ยน</th></tr></thead>
+    <tbody>
+      <tr><td><span class="n p12">1</span>Define the Goal</td><td><span class="v up">สำคัญขึ้น</span></td><td>AI สร้างของผิดได้เร็วพอ ๆ กับของถูก เป้าต้องวัดได้และมี baseline</td></tr>
+      <tr><td><span class="n p12">2</span>Define Deliverables</td><td><span class="v up">สำคัญขึ้น</span></td><td>เกณฑ์รับงานกลายเป็น spec ที่ agent ใช้ทำงาน และคนใช้ตรวจ</td></tr>
+      <tr><td><span class="n p35">3</span>Break Down the Work</td><td><span class="v fast">เร็วขึ้น</span></td><td>AI แตกงานได้ในไม่กี่นาที ที่ต้องเพิ่มคือแยกงาน agent กับงานคน</td></tr>
+      <tr><td><span class="n p35">4</span>Sequence Activities</td><td><span class="v fast">สั้นลง</span></td><td>งานขนานกันได้มากขึ้น คอขวดย้ายไปที่การรอคนอนุมัติ</td></tr>
+      <tr><td><span class="n p35">5</span>Estimate &amp; Schedule</td><td><span class="v chg">เปลี่ยนวิธี</span></td><td>ส่วนที่ AI ทำเร็วขึ้น แต่การตรวจและการยอมรับไม่ได้เร็วขึ้น ประเมินเป็นรอบ 2–4 สัปดาห์แล้ววัดจริง</td></tr>
+      <tr><td><span class="n gate">6</span>Approve &amp; Track</td><td><span class="v up">สำคัญขึ้นมาก</span></td><td>มีจุดตัดสินใจขยาย ปรับ หยุด และคุมการเปลี่ยนแปลงที่ agent ทำ</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>ไม่ใช่ทุกงานต้องเดินเป็นรอบ</h2>
+  <div class="when">
+    <div class="w1"><b>วางแผนละเอียดตั้งแต่ต้น</b><p>ผลลัพธ์แน่นอน และเปลี่ยนแผนแพง เช่น ก่อสร้าง ย้าย ERP ติดตั้งเครื่องจักร</p></div>
+    <div class="w2"><b>เดินเป็นรอบสั้น</b><p>ต้องลองถึงรู้ผล เช่น AI pilot แอปใหม่ ปรับกระบวนการ</p></div>
+    <div class="w3"><b>ผสม</b><p>โครงใหญ่และ milestone ละเอียด ส่วนที่เป็น AI เดินเป็นรอบ</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>คำถามที่ภาพต้นฉบับยังไม่มี</h2>
+  <p>ทุกชิ้นงานต้องตอบว่าใครทำ และใครรับผิดชอบเมื่อผิด <span class="tag">ความเห็น</span></p>
+  <div class="split">
+    <div><h3><span class="ms" aria-hidden="true">smart_toy</span>ให้ AI ทำ</h3><ul><li>ร่างแผนและแตกงาน</li><li>งานซ้ำที่ตรวจได้ด้วยเกณฑ์</li><li>สรุปความคืบหน้า</li><li>เสนอทางแก้</li></ul></div>
+    <div><h3><span class="ms" aria-hidden="true">person</span>คนต้องตัดสิน</h3><ul><li>เป้าและอะไรสำคัญกว่า</li><li>รับหรือไม่รับงาน</li><li>ขยาย ปรับ หรือหยุด</li><li>รับผิดชอบผลลัพธ์</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>ตัวอย่าง: AI ตอบคำถามสต็อกให้ฝ่ายขาย</h2>
+  <div class="ex">
+    <span>บริษัทจัดจำหน่ายอุปกรณ์ไฟฟ้า <span class="tag">ตัวอย่างสมมติ</span></span>
+    <div class="pair"><b>แบบเดิม</b><span>ใช้ 6 สัปดาห์ทำแผน 6 เดือน เดือนที่สองพบว่าข้อมูลสต็อกในระบบไม่ตรงจริง แผนต้องทำใหม่ทั้งหมด</span></div>
+    <div class="pair"><b>เป้า</b><span>ลดเวลาตอบลูกค้าจาก 1 ชั่วโมงเหลือ 10 นาที</span></div>
+    <div class="pair"><b>เกณฑ์รับงาน</b><span>ตอบถูก ≥ 95% ใน 50 คำถามตัวอย่าง</span></div>
+    <div class="pair"><b>แบบยุค AI</b><span>รอบแรก 3 สัปดาห์เจอปัญหาข้อมูลเร็ว รอบสองจึงเปลี่ยนไปแก้ข้อมูลก่อน มีจุดตัดสินใจทุก 3 สัปดาห์</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lightbulb</span>ต้นฉบับเป็นหลักทั่วไป</span><p>ไม่มีตัวเลขหรืองานวิจัย ส่วน "ยุค AI" เป็นการวิเคราะห์ของเรา</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">warning</span>รอบสั้นไม่ใช่ข้ออ้าง</span><p>ยังต้องมีกรอบงบรวมและ milestone ใหญ่ ให้ผู้บริหารเห็นภาพทั้งหมด</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">verified</span>มีตัวอย่างจริง</span><p>Atlassian ใช้ spec ที่คนตรวจแล้ว แตกเป็นงานให้ agent ทำ (AI-PDLC, 10 พ.ย. 2026)</p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">แผนโครงการที่คุณทำอยู่ ละเอียดไปกี่เดือนข้างหน้า และจุดตัดสินใจถัดไปคือวันไหน</p>
+  <p class="src">ที่มา: ภาพ "How to Plan a Project from Start to Finish" โดย Management Consulting Industrielle · <a href="https://www.atlassian.com/blog/how-we-build/3-lessons-from-rebuilding-atlassians-product-development-lifecycle-for-people-and-agents">Atlassian, 3 lessons from rebuilding its PDLC</a> (10 พ.ย. 2026) · การวิเคราะห์ยุค AI เป็นความเห็นของเรา · โน้ต 2026-11-30-project-planning-6-steps-ai-era</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

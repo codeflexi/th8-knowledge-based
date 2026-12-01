@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process to Business Model (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source ~1280x660): navy banner title with yellow highlight on "Business Model Change" + subtitle pill; four tinted columns (mint, blue, peach, lavender),
+   each: icon + acronym + full name, coloured pill verb, a small process glyph growing in complexity, a BMC heatmap (9 blocks, grey/yellow/orange/red), a caption box;
+   bottom legend bar: navy label "Potential Impact on Business Model (per BMC Block)" + N/L/M/H swatches with text. Bilingual EN + TH. Levels per block read by eye (inference). */
+:root { --navy:#132a55; --ink:#1b2133; --muted:#545c6e; --n:#e6e8ec;--l:#fbe38a;--m:#f5a64a;--h:#e0524c; color-scheme:light }
+html,body{background:#fff;color:var(--ink);margin:0}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.bmc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;gap:3px}
+.bmc .b{border-radius:4px;padding:4px 3px;display:grid;justify-items:center;align-content:center;gap:1px;text-align:center;font-size:10.5px;line-height:1.15;position:relative;min-height:34px;overflow-wrap:anywhere;min-width:0}
+.bmc .b .ms{font-size:16px}
+.bmc .b small{font-size:9.5px;opacity:.8}
+.bmc .b i{font-style:normal;font-size:10px;font-weight:800;position:absolute;right:3px;top:2px;opacity:.75}
+.bmc .kp{grid-column:1;grid-row:1/3}.bmc .ka{grid-column:2;grid-row:1}.bmc .kr{grid-column:2;grid-row:2}.bmc .vp{grid-column:3;grid-row:1/3}
+.bmc .cr{grid-column:4;grid-row:1}.bmc .chn{grid-column:4;grid-row:2}.bmc .cs{grid-column:5;grid-row:1/3}
+.bmc .co{grid-column:1/3;grid-row:3}.bmc .rv{grid-column:3/6;grid-row:3}
+.lvN{background:var(--n);color:var(--ink)} .lvL{background:var(--l);color:var(--ink)} .lvM{background:var(--m);color:#2a1606} .lvH{background:var(--h);color:#fff}
+.poster{max-width:1320px;margin:0 auto;padding:0 0 20px;display:grid;gap:12px}
+.banner{background:var(--navy);color:#fff;text-align:center;padding:16px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));border-radius:0 0 22px 22px}
+.banner h1{margin:0;font-size:clamp(22px,3.4vw,40px);font-weight:900;line-height:1.15}
+.banner h1 em{font-style:normal;color:#f6c23b}
+.banner .th{display:block;font-size:clamp(14px,1.7vw,19px);font-weight:700;opacity:.9}
+.banner .sub{display:inline-block;margin-top:8px;background:#eef3fb;color:var(--navy);border-radius:999px;padding:6px 18px;font-size:clamp(13px,1.5vw,17px)}
+.banner .sub b{font-style:italic}
+.banner .sub small{display:block;font-size:12.5px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.col{background:var(--bg2);border-radius:14px;padding:12px;display:grid;gap:10px;align-content:start}
+.ch{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center}
+.ch .big{font-size:46px;color:var(--acc)}
+.ch b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:900;color:var(--navy);line-height:1}
+.ch .en{display:block;font-size:13.5px;font-weight:700;color:var(--navy)}
+.ch .th{display:block;font-size:12.5px;color:var(--muted)}
+.pill{background:color-mix(in srgb,var(--acc) 30%,#fff);border-radius:999px;text-align:center;padding:7px 10px;font-weight:800;font-size:15px}
+.pill small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.flow{display:flex;align-items:center;justify-content:center;min-height:44px}
+.nd{border:2.5px solid var(--navy);background:color-mix(in srgb,var(--acc) 35%,#fff);flex:none}
+.nd.c{width:20px;height:20px;border-radius:50%} .nd.s{width:26px;height:20px;border-radius:4px} .nd.d{width:20px;height:20px;transform:rotate(45deg);background:var(--acc)}
+.ln{width:16px;height:2.5px;background:var(--navy)}
+.split{display:grid;gap:6px;margin:0 6px}
+.hub{display:grid;grid-template-columns:repeat(5,auto);gap:6px;align-items:center}
+.hub .ms{font-size:22px;color:var(--navy);border:2px solid var(--navy);border-radius:50%;padding:3px;background:#fff}
+.hub .core{width:22px;height:22px;border-radius:50%;background:var(--acc)}
+.col .bmc{background:#fff;padding:5px;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+.desc{margin:0;background:rgba(255,255,255,.7);border-radius:10px;padding:10px;font-size:13.5px;text-align:center;line-height:1.4}
+.desc span{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.legend{margin:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border:1.5px solid #cdd5e4;border-radius:12px;display:grid;grid-template-columns:240px repeat(4,minmax(0,1fr));gap:10px;align-items:center;padding:8px}
+.legend .lh{background:var(--navy);color:#fff;border-radius:8px;padding:10px 12px;font-weight:800;font-size:15px;line-height:1.2}
+.legend .lh small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.lv{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px}
+.lv .sw{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:17px}
+.lv b{display:block;font-size:14.5px}
+.lv small{display:block;color:var(--muted);font-size:11.5px}
+.credit{font-size:12px;color:var(--muted);text-align:center;margin:0;padding:0 16px}
+@media (max-width:1050px){.cols{grid-template-columns:1fr 1fr}.legend{grid-template-columns:1fr 1fr}.legend .lh{grid-column:1/-1}}
+@media (max-width:560px){.cols{grid-template-columns:1fr}.legend{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="banner"><h1>From Process Change to <em>Business Model Change</em></h1><span class="th">จากการเปลี่ยนกระบวนการ สู่การเปลี่ยนโมเดลธุรกิจ</span>
+    <span class="sub">How Different Process Changes <b>May Reconfigure</b> the Business Model<small>การเปลี่ยนกระบวนการแต่ละแบบอาจปรับโครงโมเดลธุรกิจอย่างไร</small></span></header>
+  <div class="cols"><section class="col" style="--bg2:#e3f6ef;--acc:#2fae8c">
+  <div class="ch"><span class="ms big" aria-hidden="true">settings</span><span><b>BPI</b><span class="en">Business Process Improvement</span><span class="th">ปรับปรุงกระบวนการ</span></span></div>
+  <div class="pill">Refine existing work<small>ปรับงานเดิม</small></div>
+  <div class="flow" aria-hidden="true"><span class="nd c"></span><span class="ln"></span><span class="nd s"></span><span class="ln"></span><span class="nd s"></span><span class="ln"></span><span class="nd c"></span></div>
+  <span class="bmc"><span class="b kp lvN" title="Key Partners: N"><span class="ms" aria-hidden="true">handshake</span><b>Key Partners</b><small>พันธมิตรหลัก</small><i>N</i></span><span class="b ka lvL" title="Key Activities: L"><span class="ms" aria-hidden="true">settings</span><b>Key Activities</b><small>กิจกรรมหลัก</small><i>L</i></span><span class="b kr lvL" title="Key Resources: L"><span class="ms" aria-hidden="true">deployed_code</span><b>Key Resources</b><small>ทรัพยากรหลัก</small><i>L</i></span><span class="b vp lvN" title="Value Propositions: N"><span class="ms" aria-hidden="true">redeem</span><b>Value Propositions</b><small>คุณค่าที่นำเสนอ</small><i>N</i></span><span class="b cr lvL" title="Customer Relationships: L"><span class="ms" aria-hidden="true">favorite</span><b>Customer Relationships</b><small>ความสัมพันธ์ลูกค้า</small><i>L</i></span><span class="b chn lvL" title="Channels: L"><span class="ms" aria-hidden="true">alt_route</span><b>Channels</b><small>ช่องทาง</small><i>L</i></span><span class="b cs lvN" title="Customer Segments: N"><span class="ms" aria-hidden="true">groups</span><b>Customer Segments</b><small>กลุ่มลูกค้า</small><i>N</i></span><span class="b co lvL" title="Cost Structure: L"><span class="ms" aria-hidden="true">database</span><b>Cost Structure</b><small>โครงสร้างต้นทุน</small><i>L</i></span><span class="b rv lvN" title="Revenue Streams: N"><span class="ms" aria-hidden="true">bar_chart</span><b>Revenue Streams</b><small>กระแสรายได้</small><i>N</i></span></span>
+  <p class="desc">Mostly performance improvements with limited business model impact.<span>ส่วนใหญ่ปรับผลการดำเนินงาน กระทบโมเดลธุรกิจน้อย</span></p>
+</section><section class="col" style="--bg2:#e6f0fb;--acc:#3d8de0">
+  <div class="ch"><span class="ms big" aria-hidden="true">autorenew</span><span><b>BPRd</b><span class="en">Business Process Redesign</span><span class="th">ออกแบบกระบวนการใหม่</span></span></div>
+  <div class="pill">Reconfigure the flow<small>จัดลำดับงานใหม่</small></div>
+  <div class="flow" aria-hidden="true"><span class="nd c"></span><span class="ln"></span><span class="nd s"></span><span class="ln"></span><span class="nd d"></span><span class="ln"></span><span class="nd s"></span><span class="ln"></span><span class="nd c"></span></div>
+  <span class="bmc"><span class="b kp lvN" title="Key Partners: N"><span class="ms" aria-hidden="true">handshake</span><b>Key Partners</b><small>พันธมิตรหลัก</small><i>N</i></span><span class="b ka lvL" title="Key Activities: L"><span class="ms" aria-hidden="true">settings</span><b>Key Activities</b><small>กิจกรรมหลัก</small><i>L</i></span><span class="b kr lvL" title="Key Resources: L"><span class="ms" aria-hidden="true">deployed_code</span><b>Key Resources</b><small>ทรัพยากรหลัก</small><i>L</i></span><span class="b vp lvL" title="Value Propositions: L"><span class="ms" aria-hidden="true">redeem</span><b>Value Propositions</b><small>คุณค่าที่นำเสนอ</small><i>L</i></span><span class="b cr lvL" title="Customer Relationships: L"><span class="ms" aria-hidden="true">favorite</span><b>Customer Relationships</b><small>ความสัมพันธ์ลูกค้า</small><i>L</i></span><span class="b chn lvL" title="Channels: L"><span class="ms" aria-hidden="true">alt_route</span><b>Channels</b><small>ช่องทาง</small><i>L</i></span><span class="b cs lvN" title="Customer Segments: N"><span class="ms" aria-hidden="true">groups</span><b>Customer Segments</b><small>กลุ่มลูกค้า</small><i>N</i></span><span class="b co lvL" title="Cost Structure: L"><span class="ms" aria-hidden="true">database</span><b>Cost Structure</b><small>โครงสร้างต้นทุน</small><i>L</i></span><span class="b rv lvN" title="Revenue Streams: N"><span class="ms" aria-hidden="true">bar_chart</span><b>Revenue Streams</b><small>กระแสรายได้</small><i>N</i></span></span>
+  <p class="desc">Redesigns the process, with selective changes in the business model (e.g., channels, relationships).<span>ออกแบบกระบวนการใหม่ เปลี่ยนโมเดลบางส่วน เช่น ช่องทาง ความสัมพันธ์</span></p>
+</section><section class="col" style="--bg2:#fdf1dc;--acc:#f0a030">
+  <div class="ch"><span class="ms big" aria-hidden="true">cached</span><span><b>BPR</b><span class="en">Business Process Reengineering</span><span class="th">รื้อสร้างกระบวนการ</span></span></div>
+  <div class="pill">Challenge core assumptions<small>ท้าทายสมมติฐานหลัก</small></div>
+  <div class="flow" aria-hidden="true"><span class="nd c"></span><span class="ln"></span><span class="nd d"></span><span class="split"><span class="nd s"></span><span class="nd s"></span></span><span class="ln"></span><span class="nd c"></span></div>
+  <span class="bmc"><span class="b kp lvL" title="Key Partners: L"><span class="ms" aria-hidden="true">handshake</span><b>Key Partners</b><small>พันธมิตรหลัก</small><i>L</i></span><span class="b ka lvM" title="Key Activities: M"><span class="ms" aria-hidden="true">settings</span><b>Key Activities</b><small>กิจกรรมหลัก</small><i>M</i></span><span class="b kr lvM" title="Key Resources: M"><span class="ms" aria-hidden="true">deployed_code</span><b>Key Resources</b><small>ทรัพยากรหลัก</small><i>M</i></span><span class="b vp lvM" title="Value Propositions: M"><span class="ms" aria-hidden="true">redeem</span><b>Value Propositions</b><small>คุณค่าที่นำเสนอ</small><i>M</i></span><span class="b cr lvM" title="Customer Relationships: M"><span class="ms" aria-hidden="true">favorite</span><b>Customer Relationships</b><small>ความสัมพันธ์ลูกค้า</small><i>M</i></span><span class="b chn lvM" title="Channels: M"><span class="ms" aria-hidden="true">alt_route</span><b>Channels</b><small>ช่องทาง</small><i>M</i></span><span class="b cs lvL" title="Customer Segments: L"><span class="ms" aria-hidden="true">groups</span><b>Customer Segments</b><small>กลุ่มลูกค้า</small><i>L</i></span><span class="b co lvM" title="Cost Structure: M"><span class="ms" aria-hidden="true">database</span><b>Cost Structure</b><small>โครงสร้างต้นทุน</small><i>M</i></span><span class="b rv lvL" title="Revenue Streams: L"><span class="ms" aria-hidden="true">bar_chart</span><b>Revenue Streams</b><small>กระแสรายได้</small><i>L</i></span></span>
+  <p class="desc">Fundamentally changes how value is created and delivered, often reshaping multiple business model elements.<span>เปลี่ยนวิธีสร้างและส่งมอบคุณค่าอย่างถึงราก มักเปลี่ยนหลายช่องของโมเดล</span></p>
+</section><section class="col" style="--bg2:#f1eafb;--acc:#9b6fe0">
+  <div class="ch"><span class="ms big" aria-hidden="true">rocket_launch</span><span><b>BPT</b><span class="en">Business Process Transformation</span><span class="th">แปลงรูปกระบวนการ</span></span></div>
+  <div class="pill">Reshape the operating model<small>เปลี่ยนรูปแบบการดำเนินงาน</small></div>
+  <div class="flow" aria-hidden="true"><span class="hub"><span class="ms">person</span><span class="ms">monitoring</span><span class="core"></span><span class="ms">settings</span><span class="ms">database</span></span></div>
+  <span class="bmc"><span class="b kp lvM" title="Key Partners: M"><span class="ms" aria-hidden="true">handshake</span><b>Key Partners</b><small>พันธมิตรหลัก</small><i>M</i></span><span class="b ka lvH" title="Key Activities: H"><span class="ms" aria-hidden="true">settings</span><b>Key Activities</b><small>กิจกรรมหลัก</small><i>H</i></span><span class="b kr lvH" title="Key Resources: H"><span class="ms" aria-hidden="true">deployed_code</span><b>Key Resources</b><small>ทรัพยากรหลัก</small><i>H</i></span><span class="b vp lvH" title="Value Propositions: H"><span class="ms" aria-hidden="true">redeem</span><b>Value Propositions</b><small>คุณค่าที่นำเสนอ</small><i>H</i></span><span class="b cr lvH" title="Customer Relationships: H"><span class="ms" aria-hidden="true">favorite</span><b>Customer Relationships</b><small>ความสัมพันธ์ลูกค้า</small><i>H</i></span><span class="b chn lvH" title="Channels: H"><span class="ms" aria-hidden="true">alt_route</span><b>Channels</b><small>ช่องทาง</small><i>H</i></span><span class="b cs lvM" title="Customer Segments: M"><span class="ms" aria-hidden="true">groups</span><b>Customer Segments</b><small>กลุ่มลูกค้า</small><i>M</i></span><span class="b co lvH" title="Cost Structure: H"><span class="ms" aria-hidden="true">database</span><b>Cost Structure</b><small>โครงสร้างต้นทุน</small><i>H</i></span><span class="b rv lvM" title="Revenue Streams: M"><span class="ms" aria-hidden="true">bar_chart</span><b>Revenue Streams</b><small>กระแสรายได้</small><i>M</i></span></span>
+  <p class="desc">A transformative change that can redefine the business model and its value logic (e.g., new revenue model).<span>การเปลี่ยนระดับแปลงรูป อาจนิยามโมเดลธุรกิจและตรรกะคุณค่าใหม่ เช่น โมเดลรายได้ใหม่</span></p>
+</section></div>
+  <div class="legend">
+    <div class="lh">Potential Impact on Business Model<small>(per BMC Block) · ผลที่อาจเกิดต่อโมเดลธุรกิจ รายช่อง</small></div>
+    <div class="lv"><span class="sw lvN">N</span><span><b>Negligible · แทบไม่เปลี่ยน</b>No meaningful change in the model element<small>ช่องนั้นไม่เปลี่ยนอย่างมีความหมาย</small></span></div>
+    <div class="lv"><span class="sw lvL">L</span><span><b>Low · ต่ำ</b>Minor adjustment (e.g., efficiency, service level)<small>ปรับเล็กน้อย เช่น ประสิทธิภาพ ระดับบริการ</small></span></div>
+    <div class="lv"><span class="sw lvM">M</span><span><b>Moderate · กลาง</b>Noticeable change (e.g., new channel, new partner)<small>เปลี่ยนชัด เช่น ช่องทางใหม่ พันธมิตรใหม่</small></span></div>
+    <div class="lv"><span class="sw lvH">H</span><span><b>High · สูง</b>Potential structural change (e.g., new value logic, revenue model)<small>อาจเปลี่ยนโครงสร้าง เช่น ตรรกะคุณค่าใหม่ โมเดลรายได้</small></span></div>
+  </div>
+  <p class="credit">ฉบับสองภาษาตามเลย์เอาต์และสีของภาพต้นฉบับ (ผู้เขียนไม่ระบุ · ไม่ได้ใช้โลโก้ต้นฉบับ) · ระดับสีแต่ละช่องอ่านจากภาพด้วยตา ช่องสีเขียวอ่อนในคอลัมน์ BPI ตีเป็น N · คำแปลไทยเป็นของเรา</p>
+</main>
+
+</body>
+</html>

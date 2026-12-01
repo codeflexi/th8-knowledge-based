@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise AgentOps (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: portrait poster ~800 px, light blue-grey canvas, white panels, numbered navy tab headers)
+   header: stacked-layers robot icon | title navy "Enterprise AgentOps" + blue subtitle + grey line | building + shield icon
+   §1 3 control pillars: 3 cards (blue / purple / amber) icon + title + 4 bullets
+   §2 reference architecture: 6 boxes in a row with arrows (white, green, purple, blue, purple, amber); dashed telemetry box below: label → OTel/OpenInference → OTel Collector → fan-out to Langfuse (green) / Grafana (orange) / SIEM (blue); info line
+   §3 security model (left): 4-row table with icons + yellow warning bar  |  §4 what to trace (right): 5 icon rows + sample trace tree
+   §5 KPI scorecard: 4 cards (green, blue, purple, amber) + release-gate strip with rocket and navy pill
+   footer: navy banner with shield and white closing line */
+:root { --bg:#eaf0f8; --panel:#ffffff; --line:#c9d6e8; --ink:#11213d; --muted:#4a5872; --navy:#0f2a5c; --blue:#1f62c4;
+  --green:#2f9a63; --purple:#6b45c4; --amber:#d98d12; --orange:#e2672a;
+  --t-blue:#e6effc; --t-green:#e2f4ea; --t-purple:#efe9fb; --t-amber:#fdf2dc; --t-orange:#fde9df; --warn:#fbe9b5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d1420; --panel:#162036; --line:#2b3a55; --ink:#e6ecf6; --muted:#a3afc6; --navy:#0b2148; --blue:#6aa2ec;
+  --green:#5fc08a; --purple:#a68ae8; --amber:#f0b04a; --orange:#f08a55;
+  --t-blue:#18273d; --t-green:#173224; --t-purple:#241d38; --t-amber:#33270f; --t-orange:#3a2216; --warn:#3a3011; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0d1420; --panel:#162036; --line:#2b3a55; --ink:#e6ecf6; --muted:#a3afc6; --navy:#0b2148; --blue:#6aa2ec;
+  --green:#5fc08a; --purple:#a68ae8; --amber:#f0b04a; --orange:#f08a55;
+  --t-blue:#18273d; --t-green:#173224; --t-purple:#241d38; --t-amber:#33270f; --t-orange:#3a2216; --warn:#3a3011; color-scheme: dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; }
+.ms { font-family:"Material Symbols Rounded"; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; font-feature-settings:"liga"; -webkit-font-smoothing:antialiased; }
+.poster { max-width:860px; margin:0 auto; padding-block:12px 16px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); display:grid; gap:12px; }
+header { display:grid; grid-template-columns:80px minmax(0,1fr) 90px; gap:14px; align-items:center; }
+header > .ms { font-size:64px; }
+header .l { color:var(--blue); } header .r { color:var(--blue); opacity:.7; }
+header h1 { margin:0; font-size:clamp(26px,5vw,40px); color:var(--navy); font-weight:800; line-height:1.1; border-left:3px solid var(--navy); padding-left:12px; }
+@dark { --hd:#cfe0ff; }
+:root { --hd:var(--navy); }
+header h1 { color:var(--hd); border-color:var(--hd); }
+header h2 { margin:4px 0 0; font-size:clamp(16px,2.6vw,22px); color:var(--blue); padding-left:15px; }
+header p { margin:2px 0 0; font-size:14px; color:var(--muted); padding-left:15px; }
+.sec { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:0 12px 12px; min-width:0; }
+.tab { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(90deg,var(--navy),#1b4a96); color:#fff; font-weight:700; font-size:17px; padding:6px 22px 6px 6px; border-radius:0 0 18px 0; margin:0 0 10px -12px; }
+.tab i { font-style:normal; width:26px; height:26px; border-radius:50%; background:#fff; color:var(--navy); display:grid; place-items:center; font-size:15px; font-weight:800; }
+.pillars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.pl { border:1.5px solid var(--pc); background:var(--pt); border-radius:10px; padding:10px 12px; }
+.pl h3 { margin:0 0 6px; display:flex; align-items:center; gap:10px; font-size:19px; }
+.pl h3 .ms { font-size:36px; color:var(--pc); border-right:2px solid var(--pc); padding-right:10px; }
+.pl ul { margin:0; padding-left:20px; font-size:14px; line-height:1.6; }
+.pl li::marker { color:var(--pc); }
+.arch { display:grid; grid-template-columns:repeat(11,auto); align-items:center; gap:4px; }
+.arch .bx { border:1.5px solid var(--bc); background:var(--bt); border-radius:8px; padding:6px 4px; text-align:center; font-size:12px; color:var(--muted); min-width:0; }
+.arch .bx .ms { font-size:28px; color:var(--bc); display:block; margin:0 auto 2px; }
+.arch .bx b { display:block; color:var(--ink); font-size:13px; line-height:1.25; }
+.arch .ar { color:var(--navy); font-weight:800; }
+@dark { --arc:#9fb8e6; }
+:root { --arc:var(--navy); }
+.arch .ar { color:var(--arc); }
+.tele { margin-top:10px; border:1.5px dashed var(--blue); border-radius:10px; padding:10px; display:grid; grid-template-columns:auto auto auto auto auto minmax(0,1fr); gap:8px; align-items:center; }
+.tele .lb { font-style:italic; font-size:13px; background:var(--t-blue); padding:6px 10px; border-radius:6px; }
+.tele .bx { border:1.5px solid var(--bc); background:var(--bt); border-radius:8px; padding:6px 10px; font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; }
+.tele .bx .ms { color:var(--bc); font-size:20px; }
+.fan { display:grid; gap:6px; border-left:2px solid var(--blue); padding-left:10px; }
+.fan .bx { justify-content:flex-start; }
+.info { margin:8px 0 0; font-size:12.5px; font-style:italic; color:var(--muted); display:flex; gap:6px; align-items:center; }
+.info .ms { color:var(--blue); font-size:18px; }
+.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:12px; }
+table.sm { width:100%; border-collapse:collapse; font-size:13.5px; }
+table.sm td { border:1px solid var(--line); padding:8px; vertical-align:middle; }
+table.sm td:first-child { font-weight:700; white-space:nowrap; }
+table.sm td:first-child .ms { color:var(--blue); font-size:20px; vertical-align:-4px; margin-right:6px; }
+.warn { margin-top:8px; background:var(--warn); border-radius:8px; padding:8px 10px; font-weight:700; font-style:italic; font-size:14px; display:flex; gap:8px; align-items:center; }
+.warn .ms { color:var(--amber); font-size:22px; }
+.wt { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.95fr); gap:10px; }
+.trl { display:grid; gap:6px; }
+.trl div { display:grid; grid-template-columns:28px minmax(0,1fr); gap:6px; align-items:center; border:1px solid var(--line); background:var(--t-blue); border-radius:6px; padding:5px 7px; font-size:12px; color:var(--muted); }
+.trl b { color:var(--ink); }
+.trl .ms { font-size:22px; color:var(--navy); }
+@dark { .trl .ms { color:var(--blue); } }
+.tree { border:1px solid var(--line); border-radius:8px; padding:8px; font-size:12.5px; display:grid; gap:4px; background:var(--panel); }
+.tree p { margin:0 0 4px; font-style:italic; font-weight:700; background:var(--t-blue); padding:3px 8px; border-radius:4px; width:fit-content; }
+.tree div { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:5px; padding:3px 6px; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; background:var(--nc, var(--panel)); min-width:0; overflow-wrap:anywhere; }
+.tree .ms { font-size:16px; color:var(--nic, var(--blue)); }
+.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.kp { border:1.5px solid var(--kc); background:var(--kt); border-radius:10px; padding:10px; display:grid; grid-template-columns:44px minmax(0,1fr); gap:8px; align-items:center; }
+.kp .ms { font-size:40px; color:var(--kc); }
+.kp b { display:block; font-size:16px; } .kp span { font-size:12.5px; color:var(--muted); }
+.gate { margin-top:10px; border:1px solid var(--line); border-radius:10px; background:var(--t-blue); padding:8px 12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:14px; }
+.gate .ms { color:var(--navy); font-size:26px; }
+@dark { .gate .ms { color:var(--blue); } }
+.gate .pill { background:var(--navy); color:#fff; font-weight:700; padding:5px 14px; border-radius:6px; }
+.gate .sep { width:1px; height:22px; background:var(--muted); }
+footer.banner { background:linear-gradient(90deg,#0b2550,#14408a); color:#fff; border-radius:12px; padding:12px 16px; display:flex; gap:12px; align-items:center; font-size:clamp(15px,2.4vw,19px); font-weight:700; }
+footer.banner .ms { font-size:32px; }
+.credit { font-size:12px; color:var(--muted); text-align:center; margin:0; }
+@media (max-width:760px) {
+  .pillars, .two, .wt, .kpis { grid-template-columns:1fr; }
+  .kpis { grid-template-columns:1fr 1fr; }
+  .arch { grid-template-columns:1fr; gap:8px; } .arch .ar { display:none; }
+  .tele { grid-template-columns:1fr; } .tele > .ms { transform:rotate(90deg); justify-self:center; }
+  header { grid-template-columns:1fr; } header > .ms { display:none; }
+}
+@media (max-width:440px) { .kpis { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <header><span class="ms l" aria-hidden="true">smart_toy</span><div><h1>Enterprise AgentOps</h1><h2>Security, Observability และ Governance</h2><p>สร้าง AI agent องค์กรที่ไว้ใจได้ วัดผลได้ และมีการกำกับ</p></div><span class="ms r" aria-hidden="true">verified_user</span></header>
+
+  <section class="sec"><div class="tab"><i>1</i>3 เสาควบคุม</div>
+    <div class="pillars">
+      <div class="pl" style="--pc:var(--blue);--pt:var(--t-blue)"><h3><span class="ms" aria-hidden="true">shield_lock</span>Security</h3><ul><li>ยืนยันตัวตน</li><li>Least privilege</li><li>อนุญาตระดับเครื่องมือ</li><li>อนุมัติงานเสี่ยงสูง</li></ul></div>
+      <div class="pl" style="--pc:var(--purple);--pt:var(--t-purple)"><h3><span class="ms" aria-hidden="true">visibility</span>Observability</h3><ul><li>Agent traces</li><li>มองเห็นโมเดล + เครื่องมือ</li><li>การตัดสินนโยบาย</li><li>ต้นทุนและ latency</li></ul></div>
+      <div class="pl" style="--pc:var(--amber);--pt:var(--t-amber)"><h3><span class="ms" aria-hidden="true">fact_check</span>Governance</h3><ul><li>Agent registry</li><li>Policy-as-code</li><li>Evaluation gates</li><li>Audit และ retention</li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="tab"><i>2</i>Reference Architecture</div>
+    <div class="scrollx"><div class="arch">
+      <div class="bx" style="--bc:var(--blue);--bt:var(--panel)"><span class="ms" aria-hidden="true">groups</span><b>User / CloudOps Portal</b></div><span class="ar">→</span>
+      <div class="bx" style="--bc:var(--green);--bt:var(--t-green)"><span class="ms" aria-hidden="true">admin_panel_settings</span><b>API Gateway + Enterprise Identity</b></div><span class="ar">→</span>
+      <div class="bx" style="--bc:var(--purple);--bt:var(--t-purple)"><span class="ms" aria-hidden="true">smart_toy</span><b>Agent Runtime</b>LangGraph / Google ADK / AgentCore</div><span class="ar">→</span>
+      <div class="bx" style="--bc:var(--blue);--bt:var(--t-blue)"><span class="ms" aria-hidden="true">cloud</span><b>AI Gateway</b>โมเดลที่อนุมัติ quota budget</div><span class="ar">→</span>
+      <div class="bx" style="--bc:var(--purple);--bt:var(--t-purple)"><span class="ms" aria-hidden="true">hub</span><b>MCP / Agent Gateway</b>ตัวตนเครื่องมือ + authorization</div><span class="ar">→</span>
+      <div class="bx" style="--bc:var(--amber);--bt:var(--t-amber)"><span class="ms" aria-hidden="true">construction</span><b>Enterprise Tools</b>Kubernetes • Terraform • ITSM • Cloud APIs</div>
+    </div></div>
+    <div class="tele">
+      <span class="lb">Telemetry / Tracing Flow</span>
+      <span class="bx" style="--bc:var(--blue);--bt:var(--t-blue)"><span class="ms" aria-hidden="true">layers</span>OpenTelemetry / OpenInference</span>
+      <span class="ms" aria-hidden="true" style="color:var(--blue)">arrow_forward</span>
+      <span class="bx" style="--bc:var(--purple);--bt:var(--t-purple)"><span class="ms" aria-hidden="true">filter_alt</span>OTel Collector</span>
+      <span class="ms" aria-hidden="true" style="color:var(--blue)">arrow_forward</span>
+      <div class="fan">
+        <span class="bx" style="--bc:var(--green);--bt:var(--t-green)"><span class="ms" aria-hidden="true">bar_chart</span>Langfuse</span>
+        <span class="bx" style="--bc:var(--orange);--bt:var(--t-orange)"><span class="ms" aria-hidden="true">monitoring</span>Grafana</span>
+        <span class="bx" style="--bc:var(--blue);--bt:var(--t-blue)"><span class="ms" aria-hidden="true">shield</span>SIEM / Audit</span>
+      </div>
+    </div>
+    <p class="info"><span class="ms" aria-hidden="true">info</span>ตัวคุมฝั่งระบบปลายทางที่เป็นอิสระ เช่น Kubernetes RBAC, IAM และ ITSM ACL ยังเป็นจุดบังคับสุดท้าย</p>
+  </section>
+
+  <div class="two">
+    <section class="sec"><div class="tab"><i>3</i>Security Model</div>
+      <table class="sm"><tbody>
+        <tr><td><span class="ms" aria-hidden="true">person</span>Identities</td><td>User • Application • Agent • Backend Service</td></tr>
+        <tr><td><span class="ms" aria-hidden="true">verified_user</span>Trust Rule</td><td>Deny by default</td></tr>
+        <tr><td><span class="ms" aria-hidden="true">layers</span>Risk Tiers</td><td>Observe → Analyze → Prepare → Change</td></tr>
+        <tr><td><span class="ms" aria-hidden="true">calculate</span>Core Formula</td><td>Allow = Identity + Scope + Tool + Resource + Context + Approval</td></tr>
+      </tbody></table>
+      <div class="warn"><span class="ms" aria-hidden="true">warning</span>trace พิสูจน์ความเชื่อมโยง ไม่ได้พิสูจน์สิทธิ์</div>
+    </section>
+    <section class="sec"><div class="tab"><i>4</i>อะไรต้อง trace</div>
+      <div class="wt">
+        <div class="trl">
+          <div><span class="ms" aria-hidden="true">work</span><span><b>คำขอธุรกิจ:</b> workflow ID, tenant, outcome</span></div>
+          <div><span class="ms" aria-hidden="true">smart_toy</span><span><b>Agent:</b> identity, version, decisions, handoffs</span></div>
+          <div><span class="ms" aria-hidden="true">memory</span><span><b>Model:</b> model ID, tokens, cost, latency</span></div>
+          <div><span class="ms" aria-hidden="true">construction</span><span><b>Tools:</b> tool name, resource, duration, status</span></div>
+          <div><span class="ms" aria-hidden="true">verified_user</span><span><b>Governance:</b> policy decision, approval reference, audit result</span></div>
+        </div>
+        <div class="tree"><p>ตัวอย่าง trace (tree)</p>
+          <div style="--nc:var(--t-blue)"><span class="ms" aria-hidden="true">terminal</span>POST /diagnose</div>
+          <div style="margin-left:10px"><span class="ms" aria-hidden="true">smart_toy</span>sre_supervisor</div>
+          <div style="margin-left:20px"><span class="ms" aria-hidden="true">smart_toy</span>diagnostic_agent</div>
+          <div style="margin-left:30px;--nic:var(--green)"><span class="ms" aria-hidden="true">settings</span>kubernetes.get_pod_events</div>
+          <div style="margin-left:30px;--nic:var(--purple);--nc:var(--t-purple)"><span class="ms" aria-hidden="true">bar_chart</span>root_cause_analysis</div>
+          <div style="margin-left:30px;--nic:var(--amber);--nc:var(--t-amber)"><span class="ms" aria-hidden="true">task_alt</span>remediation_eligibility</div>
+          <div style="margin-left:30px"><span class="ms" aria-hidden="true">description</span>recommendation_only</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec"><div class="tab"><i>5</i>AgentOps KPI Scorecard</div>
+    <div class="kpis">
+      <div class="kp" style="--kc:var(--green);--kt:var(--t-green)"><span class="ms" aria-hidden="true">trending_up</span><span><b>Task Success Rate</b><span>งานที่ตรวจแล้วว่าสำเร็จ</span></span></div>
+      <div class="kp" style="--kc:var(--blue);--kt:var(--t-blue)"><span class="ms" aria-hidden="true">verified_user</span><span><b>Policy Coverage</b><span>การใช้เครื่องมือที่มีนโยบายคุม</span></span></div>
+      <div class="kp" style="--kc:var(--purple);--kt:var(--t-purple)"><span class="ms" aria-hidden="true">database</span><span><b>Cost per Success</b><span>ค่าโมเดล + เครื่องมือ ÷ งานที่สำเร็จ</span></span></div>
+      <div class="kp" style="--kc:var(--amber);--kt:var(--t-amber)"><span class="ms" aria-hidden="true">share</span><span><b>Trace Coverage</b><span>การทำงานที่มี span ครบ</span></span></div>
+    </div>
+    <div class="gate"><span class="ms" aria-hidden="true">rocket_launch</span><span class="pill">Release Gate</span><span class="sep"></span>Owner • Approved tool scope • Golden evaluation dataset • Rollback • Incident runbook</div>
+  </section>
+
+  <footer class="banner"><span class="ms" aria-hidden="true">shield</span>agent คิดได้กว้าง แต่ลงมือได้เฉพาะในขอบเขตองค์กรที่ตรวจแล้ว</footer>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Enterprise AgentOps: Security, Observability and Governance" (ผู้เขียนไม่ระบุ)</p>
+</div>
+
+</body>
+</html>

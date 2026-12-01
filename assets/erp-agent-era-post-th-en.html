@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>ERP Agent Post</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#dbe2e0;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--agt:#2b5cad;--agt-s:#e1eafa;--alert:#b3261e;--alert-s:#f9e3e1}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:40px 60px 32px;height:1350px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.eb{font-size:20px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:4px 0 0;font-size:52px;line-height:1.12;font-weight:600}
+h1 .en{display:block;font-size:27px;margin-top:4px;font-weight:500}
+.desk{background:var(--paper);border:1px solid var(--rule);border-radius:22px;padding:18px 20px;display:grid;gap:12px}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.doc{background:var(--bg);border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.doc .h{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:600}
+.doc .h .ms{font-size:28px;color:var(--muted)}
+.doc .h .en{font-size:15px}
+.doc .amt{font-size:34px;font-weight:600;font-family:Inter;font-variant-numeric:tabular-nums}
+.doc.p .amt{color:var(--led)}
+.doc .d{font-size:15px;color:var(--muted)}
+.bar{display:flex;height:40px;border-radius:10px;overflow:hidden;font-size:18px;font-weight:600;color:#fff}
+.bar .a{background:var(--led);width:97.2%;display:flex;align-items:center;padding-left:16px}
+.bar .b{background:var(--wht);width:2.8%}
+.leg{display:flex;justify-content:space-between;font-size:17px;color:var(--muted)}
+.leg b{color:var(--wht)}
+.vd{display:flex;gap:12px;align-items:flex-start;background:var(--wht-s);border-radius:14px;padding:14px 16px;font-size:20px;font-weight:500}
+.vd .ms{font-size:30px;color:var(--wht)}
+.vd .en{display:block;font-size:16px;margin-top:2px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.l{border-radius:16px;padding:12px 14px;display:grid;gap:6px;align-content:start;background:var(--paper);border:1px solid var(--rule)}
+.l .top{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.l .top .ms{font-size:26px}
+.l b{font-size:20px;font-weight:600;line-height:1.25}
+.l .en{font-size:15px}
+.l .o{font-size:16px;border-radius:10px;padding:7px 10px;margin-top:4px}
+.bad .top{color:var(--alert)} .bad .o{background:var(--alert-s);color:var(--alert)}
+.mid .top{color:var(--wht)} .mid .o{background:var(--wht-s);color:var(--wht)}
+.good{border:3px solid var(--led)} .good .top{color:var(--led)} .good .o{background:var(--led-s);color:var(--led)}
+.fut{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fh{display:flex;justify-content:space-between;align-items:baseline}
+.fh h2{margin:0;font-size:26px;font-weight:600}.fh h2 .en{font-size:18px;margin-left:8px}
+.tag{font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--muted);background:var(--paper)}
+.f{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.f svg{width:96px;height:72px;background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+.f b{font-size:18px;font-weight:600;line-height:1.25;display:block}.f .en{font-size:14.5px;display:block}
+.c{fill:var(--led-s);stroke:var(--led);stroke-width:2}.g{fill:var(--agt-s);stroke:var(--agt);stroke-width:1.6}.k{stroke:#8a979c;stroke-width:1.6;fill:none}.ap{fill:#f3f5f4;stroke:#8a979c;stroke-width:1.6}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:12px}
+.ck div{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:start;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.ck .n{font-family:Inter;font-size:26px;font-weight:600;color:var(--led);line-height:1}
+.ck b{font-size:18px;font-weight:500;line-height:1.3;display:block}.ck .en{font-size:14.5px;display:block;margin-top:2px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:18px}
+.q{font-size:23px;font-weight:600;line-height:1.3;max-width:760px}.q .en{display:block;font-size:17px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:6px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">บัญชีลูกหนี้ยุค AI agent · ACCOUNTS RECEIVABLE IN THE AGENT ERA</div>
+    <h1>เงินเข้าแล้ว แต่เป็นเงินของใบไหน<span class="en">The money is in. Which invoice does it pay?</span></h1>
+  </div>
+
+  <div class="desk">
+    <div class="docs">
+      <div class="doc"><span class="h"><span class="ms">receipt_long</span>ใบแจ้งหนี้ <span class="en">Invoice</span></span><span class="amt">107,000</span><span class="d">ค่าบริการ 100,000 + VAT 7%</span></div>
+      <div class="doc p"><span class="h"><span class="ms">chat</span>สลิป LINE <span class="en">Slip</span></span><span class="amt">104,000</span><span class="d">โอนผ่านแอปธนาคาร ส่งสลิปให้เซลส์</span></div>
+      <div class="doc p"><span class="h"><span class="ms">account_balance</span>ธนาคาร <span class="en">Bank</span></span><span class="amt">104,000</span><span class="d">เงินเข้าจริง สลิปไม่ปลอม</span></div>
+    </div>
+    <div class="bar"><span class="a">เงินโอน · Paid 104,000</span><span class="b"></span></div>
+    <div class="leg"><span>ได้รับ · Received 104,000</span><span>ส่วนต่าง · Gap <b>3,000</b> = 3% ของค่าบริการ · of the fee</span></div>
+    <div class="vd"><span class="ms">fact_check</span><span>ส่วนต่างคือภาษีหัก ณ ที่จ่าย 3% ต้องมี 50 ทวิ ก่อนตัดหนี้ครบ<span class="en">It is 3% withholding tax. Close the invoice only with the 50 Tawi certificate.</span></span></div>
+  </div>
+
+  <div class="lv">
+    <div class="l bad"><span class="top"><span class="ms">schedule</span>ระบบเดิม · Manual</span><b>คนไล่จับคู่สลิปเอง</b><span class="en">Staff match slips by hand</span><span class="o">งานล้นก็หลุด · Slips through</span></div>
+    <div class="l mid"><span class="top"><span class="ms">warning</span>agent เก่งขึ้น · Clever</span><b>ตัดหนี้ให้เลย ปัดเป็นส่วนลด</b><span class="en">Closes it, books a discount</span><span class="o">บัญชีผิด · Wrong books</span></div>
+    <div class="l good"><span class="top"><span class="ms">task_alt</span>ออกแบบดี · Well-designed</span><b>เสนอ กติกาตรวจ คนยืนยัน</b><span class="en">Propose, check, confirm</span><span class="o">ค้างรับ 50 ทวิ · Pending</span></div>
+  </div>
+
+  <div>
+    <div class="fh"><h2>อนาคตของ ERP<span class="en">Where ERP may go</span></h2><span class="tag">คาดเดา · speculation</span></div>
+    <div class="fut" style="margin-top:12px">
+      <div class="f"><svg viewBox="0 0 96 72"><rect class="g" x="8" y="8" width="22" height="16" rx="4"/><rect class="g" x="37" y="8" width="22" height="16" rx="4"/><rect class="g" x="66" y="8" width="22" height="16" rx="4"/><path class="k" d="M19 24V40M48 24V40M77 24V40"/><rect class="c" x="12" y="40" width="72" height="24" rx="6"/></svg><span><b>แกน ERP มี agent อยู่บน</b><span class="en">Core below, agents on top</span></span></div>
+      <div class="f"><svg viewBox="0 0 96 72"><rect class="c" x="34" y="24" width="28" height="24" rx="6"/><path class="k" stroke-dasharray="3 3" d="M34 30L18 16M34 42L18 56M62 30L78 16M62 42L78 56"/><rect class="g" x="4" y="6" width="22" height="14" rx="4"/><rect class="ap" x="4" y="52" width="22" height="14" rx="4"/><rect class="g" x="70" y="6" width="22" height="14" rx="4"/><rect class="ap" x="70" y="52" width="22" height="14" rx="4"/></svg><span><b>ERP ไร้หน้าจอ</b><span class="en">Headless: ledger, rules, API</span></span></div>
+      <div class="f"><svg viewBox="0 0 96 72"><rect class="ap" x="8" y="6" width="80" height="60" rx="10"/><rect class="g" x="16" y="16" width="30" height="16" rx="4"/><rect class="c" x="50" y="40" width="30" height="18" rx="4"/><path class="k" d="M46 26L58 40"/></svg><span><b>เกิดมาพร้อม agent</b><span class="en">Agent-native, ledger hidden inside</span></span></div>
+    </div>
+    <div class="note">ทั้งสามภาพ ตัวที่ตัดสินว่าเงินขยับคือกติกาทางธุรกิจ ไม่ใช่หน้าจอ · In all three, business rules decide when money moves.</div>
+  </div>
+
+  <div>
+    <div class="fh"><h2>ก่อนให้ agent ตัดหนี้เอง เช็ก 4 เรื่อง<span class="en">Four checks first</span></h2></div>
+    <div class="ck">
+      <div><span class="n">1</span><span><b>กติกาจับคู่และภาษีหัก ณ ที่จ่าย เขียนไว้ที่ไหน</b><span class="en">Where are matching and WHT rules written?</span></span></div>
+      <div><span class="n">2</span><span><b>สลิปทุกใบตรวจกับ statement ธนาคารไหม</b><span class="en">Is every slip checked against the bank?</span></span></div>
+      <div><span class="n">3</span><span><b>อะไรตัดหนี้เองได้ อะไรรอคนอนุมัติ</b><span class="en">What can close alone, what waits for a person?</span></span></div>
+      <div><span class="n">4</span><span><b>ถ้าตัดผิด ย้อนดูได้ไหมว่าใช้สลิปและกติกาข้อไหน</b><span class="en">Can you trace the slip and rules used?</span></span></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="q">เงินโอนหนึ่งก้อน ใช้เวลากี่วันกว่าจะตัดหนี้ถูกใบ<span class="en">How many days until one transfer is matched to the right invoice?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ฉากและตัวเลขเป็นตัวอย่าง</small></span></div>
+  </div>
+</div>
+</body></html>

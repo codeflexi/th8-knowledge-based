@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Executives and Details (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — light card.
+   header: two-line navy headline ("context" underlined blue) + subtitle.
+   body grid: [underdosed card] [› chip on dashed divider] [heading + 5 arrow-shaped bands, staircase widening, colours blue/teal/green/orange/purple]
+   [dotted drill-down axis with rings ↓] [dashed executive card].
+   footer: pale blue banner with target icon. Phone ≤ 860: one column, axis hidden. */
+:root { --bg: #eef1f6; --paper: #ffffff; --ink: #141c3c; --muted: #4f5875; --line: #cfd8ec; --blue: #1f5fd6; --teal: #1b9aa3; --green: #3a9a3a; --orange: #ea6a1a; --purple: #6b3cc2; --pale: #eef3fd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --blue: #85a8f5; --teal: #6ad0d6; --green: #7dd07d; --orange: #f4a06a; --purple: #b99bf2; --pale: #1b2240; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --blue: #85a8f5; --teal: #6ad0d6; --green: #7dd07d; --orange: #f4a06a; --purple: #b99bf2; --pale: #1b2240; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3, p, ul { margin: 0; } ul { list-style: none; padding: 0; }
+.sheet { max-width: 1240px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 26px 40px 28px; }
+.ttl { text-align: center; }
+.ttl h1 { font-size: clamp(24px, 4vw, 50px); font-weight: 800; line-height: 1.15; color: var(--ink); }
+.ttl h1 u { text-decoration: none; border-bottom: 6px solid var(--blue); border-radius: 3px; }
+.ttl p { font-size: clamp(14px, 1.8vw, 22px); font-weight: 700; margin-top: 8px; }
+.g { display: grid; grid-template-columns: minmax(0,1.05fr) 40px minmax(0,2.95fr) 60px minmax(0,.75fr); gap: 0 10px; margin-top: 24px; align-items: center; }
+.ud { border: 1.5px solid var(--line); border-radius: 18px; padding: 22px 20px; text-align: center; background: var(--paper); }
+.pill { width: 110px; height: 110px; margin: 0 auto; border-radius: 50%; border: 5px solid var(--blue); border-left-style: dotted; display: grid; place-items: center; position: relative; }
+.pill .ms { font-size: 54px; color: var(--ink); } .pill .w { position: absolute; right: -2px; bottom: 6px; font-size: 34px; color: var(--orange); }
+.ud h2 { font-size: 26px; margin: 12px 0 10px; }
+.ud ul { border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); padding: 10px 0; text-align: left; display: grid; gap: 10px; }
+.ud li { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 600; } .ud li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
+.ud p { font-size: 15px; margin-top: 12px; }
+.mid { align-self: stretch; display: grid; place-items: center; border-left: 2px dashed var(--line); margin-left: 19px; width: 0; }
+.chip { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper); display: grid; place-items: center; color: var(--blue); transform: translateX(0); }
+.chip .ms { font-size: 28px; }
+.ctr h3 { text-align: center; font-size: clamp(16px, 2vw, 26px); margin-bottom: 12px; display: flex; justify-content: center; align-items: center; gap: 12px; }
+.ctr h3::before, .ctr h3::after { content: ""; flex: 0 1 60px; border-top: 2px dotted var(--blue); }
+.bands { display: grid; gap: 4px; }
+.bd { --w: 92%; width: var(--w); margin-left: calc(100% - var(--w) - 0px); background: var(--c); padding: 2.5px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); border-radius: 14px 0 0 14px; justify-self: end; }
+.bd > div { background: var(--paper); clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 50%, calc(100% - 25px) 100%, 0 100%); border-radius: 12px 0 0 12px; display: grid; grid-template-columns: 54px 92px 2px minmax(0,1fr); gap: 0 16px; align-items: center; padding: 10px 40px 10px 16px; }
+.num { width: 42px; height: 42px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+.ico { width: 86px; height: 86px; border-radius: 50%; border: 3px solid var(--c); display: grid; place-items: center; } .ico .ms { font-size: 46px; color: var(--ink); }
+.sep { width: 2px; height: 40px; background: var(--line); }
+.bd b { display: block; font-size: 23px; } .bd span.d { font-size: 16px; }
+.b1 { --c: var(--blue); --w: 90%; } .b2 { --c: var(--teal); --w: 91.5%; } .b3 { --c: var(--green); --w: 93.5%; } .b4 { --c: var(--orange); --w: 96%; } .b5 { --c: var(--purple); --w: 98.5%; }
+.ud li.c1 { --c: var(--blue); } .ud li.c2 { --c: var(--teal); } .ud li.c3 { --c: var(--green); } .ud li.c4 { --c: var(--orange); }
+.axis { align-self: stretch; position: relative; margin: 60px 0 30px; }
+.axis::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; border-left: 2px dotted var(--blue); transform: rotate(-4deg); transform-origin: top; }
+.axis i { position: absolute; left: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--blue); background: var(--paper); }
+.axis i:nth-child(1) { top: 4%; } .axis i:nth-child(2) { top: 28%; left: 8px; border-color: var(--muted); } .axis i:nth-child(3) { top: 52%; left: 14px; } .axis i:nth-child(4) { top: 72%; left: 18px; }
+.axis em { position: absolute; bottom: -6px; left: 22px; color: var(--blue); font-style: normal; font-size: 16px; }
+.ex { border: 2px dashed var(--line); border-radius: 18px; padding: 20px 14px; text-align: center; display: grid; gap: 12px; justify-items: center; font-size: 15px; }
+.ex .ci { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--blue); display: grid; place-items: center; } .ex .ms { font-size: 36px; color: var(--blue); }
+.ban { margin: 28px auto 0; max-width: 1000px; border: 1.5px solid var(--line); background: var(--pale); border-radius: 14px; display: grid; grid-template-columns: 140px 2px minmax(0,1fr); gap: 0 30px; align-items: center; padding: 16px 30px; }
+.ban .ms { font-size: 76px; color: var(--blue); justify-self: center; } .ban .sep { height: 80px; }
+.ban b { display: block; font-size: clamp(17px, 2.2vw, 28px); } .ban span { font-size: clamp(14px, 1.6vw, 20px); }
+.credit { margin-top: 12px; text-align: center; color: var(--muted); font-size: 12px; }
+@media (max-width: 860px) {
+  .sheet { padding: 20px 16px; }
+  .g { grid-template-columns: minmax(0,1fr); gap: 14px; } .mid, .axis { display: none; }
+  .bd { --w: 100% !important; margin-left: 0; }
+  .bd > div { grid-template-columns: 40px 56px minmax(0,1fr); gap: 0 10px; padding: 8px 32px 8px 10px; } .sep { display: none; }
+  .num { width: 34px; height: 34px; font-size: 17px; } .ico { width: 54px; height: 54px; } .ico .ms { font-size: 30px; }
+  .bd b { font-size: 18px; } .bd span.d { font-size: 14px; }
+  .ban { grid-template-columns: 60px minmax(0,1fr); gap: 12px; padding: 14px; } .ban .sep { display: none; } .ban .ms { font-size: 48px; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <header class="ttl"><h1>ผู้บริหารไม่ได้เกลียดรายละเอียด<br>แต่เกลียดรายละเอียดที่ไม่มี<u>บริบท</u></h1>
+    <p>ทำไม Enterprise Architect ไม่ควรให้ข้อมูลน้อยเกินขนาด</p></header>
+  <div class="g">
+    <section class="ud"><div class="pill"><span class="ms" aria-hidden="true">pill</span><span class="ms w" aria-hidden="true">warning</span></div>
+      <h2>คำแนะนำที่ให้ยา<br>ไม่ถึงขนาด</h2>
+      <ul><li class="c1">สูงลอยเกินไป</li><li class="c2">ไม่มี trade-off</li><li class="c3">ซ่อนสมมติฐาน</li><li class="c4">ความมั่นใจอ่อน</li></ul>
+      <p>หัวข้อที่ไม่มีเนื้อ<br>คือการขอให้เชื่อแบบมืดบอด</p></section>
+    <div class="mid"><span class="chip"><span class="ms" aria-hidden="true">chevron_right</span></span></div>
+    <section class="ctr"><h3>คำแนะนำสถาปัตยกรรมที่พร้อมตัดสินใจ</h3>
+      <div class="bands">
+        <div class="bd b1"><div><span class="num">1</span><span class="ico"><span class="ms" aria-hidden="true">help_center</span></span><span class="sep"></span><span><b>Decision</b><span class="d">ทำให้ชัดว่าต้องตัดสินอะไรตอนนี้</span></span></div></div>
+        <div class="bd b2"><div><span class="num">2</span><span class="ico"><span class="ms" aria-hidden="true">signpost</span></span><span class="sep"></span><span><b>Recommendation</b><span class="d">บอกสิ่งที่คุณเชื่อว่าควรเกิดขึ้น</span></span></div></div>
+        <div class="bd b3"><div><span class="num">3</span><span class="ico"><span class="ms" aria-hidden="true">trending_up</span></span><span class="sep"></span><span><b>Implications</b><span class="d">แปลผลกระทบเป็นต้นทุน ความเสี่ยง และเวลา</span></span></div></div>
+        <div class="bd b4"><div><span class="num">4</span><span class="ico"><span class="ms" aria-hidden="true">plagiarism</span></span><span class="sep"></span><span><b>Evidence</b><span class="d">แสดงสมมติฐาน การพึ่งพา และ trade-off</span></span></div></div>
+        <div class="bd b5"><div><span class="num">5</span><span class="ico"><span class="ms" aria-hidden="true">layers</span></span><span class="sep"></span><span><b>Drill-down</b><span class="d">ให้ผู้นำเจาะดูรายละเอียดเมื่อต้องการ</span></span></div></div>
+      </div></section>
+    <div class="axis" aria-hidden="true"><i></i><i></i><i></i><i></i><em>▼</em></div>
+    <aside class="ex"><span class="ci"><span class="ms" aria-hidden="true">groups</span></span><p>ผู้บริหารอาจไม่อ่าน<br>ทุกรายละเอียด<br>แต่อยากรู้ว่า<br>มันมีอยู่</p></aside>
+  </div>
+  <section class="ban"><span class="ms" aria-hidden="true">ads_click</span><span class="sep"></span><div><b>Enterprise Architecture ที่ดีไม่ใช่แค่หัวข้อ</b><span>แต่คือคำแนะนำที่ชัด หนุนด้วยหลักฐาน ผลกระทบ และบริบท</span></div></section>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Executives do not hate details. They hate details without context." (ผู้เขียนไม่ระบุ) · ชื่อชั้นทั้ง 5 คงเป็นภาษาอังกฤษตามต้นฉบับ</p>
+</main>
+
+</body>
+</html>

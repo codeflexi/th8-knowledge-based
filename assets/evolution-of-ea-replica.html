@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Evolution of Enterprise Architecture (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — layout spec from the attached source image "The Evolution of Enterprise Architecture"
+   canvas: landscape, white page; centred navy title, italic blue subtitle, one-line description
+   phase row: four labels with a rule under them (Origins 1980s–1990s | Interaction 1990s–2000s | Convergence 2000s onward | Expanding context 2000s onward)
+   main grid, 6 columns, 4 tradition rows:
+     c1  four tradition cards (tinted fill: blue, purple, teal, gold), round icon left, title + italic line, vertical year list on the right of each card
+     c2  four translucent ribbons (same colours) flowing right and narrowing into the centre; a contribution label on each ribbon;
+         a small bordered box at the top ("ideas … continuous cycles") with a cycle icon; dashed arrows between ribbons (curved, two-way)
+     c3  navy hexagon/arrow block "CONVERGENCE OF ARCHITECTURAL THINKING, METHODS & PRACTICE" + one line
+     c4  green-bordered panel "MODERN ENTERPRISE ARCHITECTURE PRACTICE" with 9 icon rows
+     c5  light chevron pointing right
+     c6  blue-bordered panel "EXPANDING ENTERPRISE CONTEXT" with 8 icon rows + italic closing line
+   bottom: three insight boxes in one bordered strip (Key insight · What converged? · What remains constant?), navy banner, final strip of 7 icon phrases
+   colours sampled by eye: navy #13235b, blue #2f6fd1, purple #6b4bc4, teal #1e8f8f, gold #b8860b, green #2e7d5b, tints of each */
+:root {
+  --bg: #ffffff; --ink: #14203f; --muted: #46516a; --line: #c9d3e6;
+  --navy: #13235b; --blue-t: #2a56c6; --on-strong: #ffffff;
+  --c1: #2f6fd1; --s1: #e8f0fc;
+  --c2: #6b4bc4; --s2: #f0ebfb;
+  --c3: #1e8f8f; --s3: #e4f4f3;
+  --c4: #b8860b; --s4: #fbf2dd;
+  --green: #2e7d5b; --green-s: #f2f9f5;
+  --hex: #1d3a8a;
+  --chev: #cfe3dc;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141d; --ink: #e8ecf4; --muted: #aeb7c8; --line: #2e3a4f; --navy: #9fb5ee; --blue-t: #8fb0f0; --on-strong: #ffffff;
+  --c1: #7ea9ec; --s1: #18263c; --c2: #a990e8; --s2: #221c38; --c3: #5cc2bf; --s3: #12302f; --c4: #e1b752; --s4: #33291a;
+  --green: #6cc39a; --green-s: #142a20; --hex: #2c4fa6; --chev: #22413a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f141d; --ink: #e8ecf4; --muted: #aeb7c8; --line: #2e3a4f; --navy: #9fb5ee; --blue-t: #8fb0f0; --on-strong: #ffffff;
+  --c1: #7ea9ec; --s1: #18263c; --c2: #a990e8; --s2: #221c38; --c3: #5cc2bf; --s3: #12302f; --c4: #e1b752; --s4: #33291a;
+  --green: #6cc39a; --green-s: #142a20; --hex: #2c4fa6; --chev: #22413a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.4;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 26px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 14px; }
+h1, h2, h3 { margin: 0; }
+
+.head { text-align: center; display: grid; gap: 4px; }
+.head h1 { font-size: clamp(26px, 3.8vw, 46px); font-weight: 700; color: var(--navy); letter-spacing: .01em; line-height: 1.1; }
+.head .s1 { font-size: clamp(16px, 2vw, 24px); color: var(--blue-t); font-style: italic; font-weight: 600; }
+.head .s2 { font-size: clamp(13px, 1.4vw, 16px); font-weight: 500; }
+
+/* phase row */
+.phases { display: grid; grid-template-columns: minmax(0,3.2fr) minmax(0,2.6fr) minmax(0,3.4fr) minmax(0,1.7fr); gap: 0 12px; }
+.ph { text-align: center; border-bottom: 2px solid var(--pc); padding-bottom: 4px; }
+.ph b { display: block; font-size: 13px; color: var(--pc); letter-spacing: .02em; }
+.ph span { font-size: 12.5px; color: var(--pc); }
+
+/* main grid */
+.main { display: grid; grid-template-columns: minmax(0,3.2fr) minmax(0,2.6fr) minmax(0,1.5fr) minmax(0,1.9fr) 22px minmax(0,1.7fr); grid-template-rows: repeat(4, minmax(118px, auto)); gap: 10px 0; align-items: stretch; }
+.trad { grid-column: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); background: var(--s); border-radius: 10px; border-left: 0; overflow: hidden; }
+.trad .who { display: grid; grid-template-columns: 54px minmax(0,1fr); gap: 10px; align-items: center; padding: 10px; }
+.trad .ic { width: 54px; height: 54px; border-radius: 50%; background: var(--c); color: var(--on-strong); display: grid; place-items: center; }
+.trad .ic .ms { font-size: 30px; }
+.trad h3 { font-size: 13.5px; color: var(--c); line-height: 1.25; text-transform: uppercase; }
+.trad i { display: block; font-size: 12px; margin-top: 4px; color: var(--ink); }
+.trad ul { margin: 0; padding: 10px 8px 10px 16px; list-style: none; border-left: 2px solid var(--c); display: grid; gap: 6px; align-content: center; font-size: 11.5px; background: var(--bg); }
+.trad li { display: grid; grid-template-columns: 38px minmax(0,1fr); gap: 4px; position: relative; }
+.trad li::before { content: ""; position: absolute; left: -21px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.trad li b { color: var(--c); }
+.r1 { grid-row: 1; --c: var(--c1); --s: var(--s1); } .r2 { grid-row: 2; --c: var(--c2); --s: var(--s2); }
+.r3 { grid-row: 3; --c: var(--c3); --s: var(--s3); } .r4 { grid-row: 4; --c: var(--c4); --s: var(--s4); }
+
+.flow { grid-column: 2; grid-row: 1 / 5; position: relative; }
+.flow svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.flow .rb { opacity: .5; }
+.flow .lab { position: absolute; left: 6%; width: 46%; font-size: 11.5px; line-height: 1.35; color: var(--ink); }
+.flow .lab.l1 { top: 11%; } .flow .lab.l2 { top: 36%; } .flow .lab.l3 { top: 61%; } .flow .lab.l4 { top: 86%; }
+.flow .lab { transform: translateY(-50%); }
+.cyc { position: absolute; right: 2%; top: 2%; width: 50%; border: 1.5px solid var(--line); background: var(--bg); border-radius: 8px; padding: 6px 8px; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 6px; align-items: center; font-size: 11px; }
+.cyc .ms { font-size: 30px; color: var(--c2); }
+
+.hex { grid-column: 3; grid-row: 1 / 5; align-self: center; background: var(--hex); color: var(--on-strong); clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%, 10% 50%); padding: 26px 18px 26px 22px; text-align: center; display: grid; gap: 10px; min-height: 260px; align-content: center; }
+.hex b { font-size: 14.5px; letter-spacing: .02em; line-height: 1.3; }
+.hex hr { border: 0; border-top: 1px solid rgba(255,255,255,.4); margin: 0 10px; }
+.hex span { font-size: 12.5px; }
+
+.panel { grid-row: 1 / 5; border: 2px solid var(--pc); border-radius: 10px; padding: 10px; display: grid; gap: 6px; align-content: start; background: var(--bg); }
+.panel h2 { text-align: center; font-size: 14px; color: var(--pc); line-height: 1.25; }
+.panel .lead { text-align: center; font-size: 12px; color: var(--pc); }
+.modern { grid-column: 4; --pc: var(--green); background: var(--green-s); margin-left: 10px; }
+.context { grid-column: 6; --pc: var(--blue-t); }
+.it { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; align-items: center; padding: 5px 4px; font-size: 12.5px; border-bottom: 1px solid var(--line); }
+.it:last-of-type { border-bottom: 0; }
+.it .bx { width: 30px; height: 30px; border-radius: 6px; background: var(--pc); color: var(--on-strong); display: grid; place-items: center; }
+.it .bx .ms { font-size: 18px; }
+.context .it .bx { border-radius: 50%; }
+.context .close { font-size: 12px; font-style: italic; color: var(--pc); text-align: center; margin-top: 4px; }
+.chev { grid-column: 5; grid-row: 1 / 5; align-self: center; height: 70px; background: var(--chev); clip-path: polygon(10% 0, 60% 0, 100% 50%, 60% 100%, 10% 100%, 50% 50%); }
+
+/* bottom */
+.insights { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1.5px solid var(--line); border-radius: 10px; }
+.ins { display: grid; grid-template-columns: 54px minmax(0,1fr); gap: 12px; padding: 12px 16px; align-items: center; }
+.ins + .ins { border-left: 1.5px solid var(--line); }
+.ins .ms { font-size: 42px; color: var(--ins); }
+.ins b { display: block; font-size: 13px; color: var(--navy); letter-spacing: .02em; }
+.ins p { margin: 2px 0 0; font-size: 12.5px; }
+.banner { background: var(--navy); color: var(--on-strong); text-align: center; font-weight: 700; letter-spacing: .04em; font-size: clamp(13px, 1.6vw, 18px); padding: 10px 12px; border-radius: 4px; }
+.strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 13px; color: var(--navy); }
+.strip span { display: flex; gap: 6px; align-items: center; }
+.strip span + span::before { content: "|"; color: var(--line); margin-right: 12px; }
+.strip .ms { font-size: 22px; color: var(--blue-t); }
+.credit { text-align: center; font-size: 11.5px; color: var(--muted); margin: 0; }
+
+@media (max-width: 1000px) {
+  .phases { display: none; }
+  .main { grid-template-columns: minmax(0,1fr); grid-template-rows: none; gap: 12px; }
+  .trad, .hex, .modern, .context, .flow, .chev { grid-column: 1; grid-row: auto; }
+  .flow { display: none; }
+  .chev { display: none; }
+  .modern { margin-left: 0; }
+  .hex { clip-path: none; border-radius: 10px; min-height: 0; padding: 18px; }
+  .main .trad .contrib { display: block; }
+  .insights { grid-template-columns: minmax(0,1fr); }
+  .ins + .ins { border-left: 0; border-top: 1.5px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .trad { grid-template-columns: minmax(0,1fr); }
+  .trad ul { border-left: 0; border-top: 2px solid var(--c); padding-left: 30px; }
+  .trad li::before { left: -18px; }
+  .strip span + span::before { display: none; }
+}
+.trad .contrib { display: none; grid-column: 1 / -1; font-size: 12px; padding: 8px 12px; border-top: 1px dashed var(--c); }
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="head">
+    <h1>THE EVOLUTION OF ENTERPRISE ARCHITECTURE</h1>
+    <div class="s1">ต้นทางต่างกัน · แลกเปลี่ยนกันต่อเนื่อง · หลอมรวมมากขึ้น</div>
+    <div class="s2">EA ไม่ได้แทนที่สาขาหนึ่งด้วยอีกสาขา แต่ผสานและขยายมุมมองสถาปัตยกรรมเมื่อองค์กรซับซ้อนขึ้น</div>
+  </header>
+
+  <div class="phases">
+    <div class="ph" style="--pc:var(--navy)"><b>ORIGINS &amp; EARLY DEVELOPMENT</b><span>1980s – 1990s</span></div>
+    <div class="ph" style="--pc:var(--c2)"><b>INTERACTION &amp; CROSS-POLLINATION</b><span>1990s – 2000s และต่อมา</span></div>
+    <div class="ph" style="--pc:var(--green)"><b>CONVERGENCE INTO MODERN EA PRACTICE</b><span>2000s เป็นต้นมา</span></div>
+    <div class="ph" style="--pc:var(--blue-t)"><b>EXPANDING ENTERPRISE CONTEXT</b><span>2000s เป็นต้นมา</span></div>
+  </div>
+
+  <div class="main">
+    <section class="trad r1">
+      <div class="who"><span class="ic"><span class="ms" aria-hidden="true">hub</span></span><div><h3>1. Enterprise Design &amp; Ontology Tradition</h3><i>องค์กรคือวัตถุของสถาปัตยกรรม</i></div></div>
+      <ul><li><b>1984</b>Zachman: แนวคิด framework ยุคแรกสำหรับ EA</li><li><b>1987</b>Information Systems Architecture (ชื่อบทความ)</li><li><b>1993</b>เรียกว่า Enterprise Architecture อย่างเป็นทางการ</li></ul>
+      <div class="contrib">ให้ฐานด้าน ontology ในการอธิบายองค์กร</div>
+    </section>
+    <section class="trad r2">
+      <div class="who"><span class="ic"><span class="ms" aria-hidden="true">account_tree</span></span><div><h3>2. EA Planning &amp; Methods Tradition</h3><i>สถาปัตยกรรมถูกวางแผน กำกับ และนำไปใช้อย่างไร</i></div></div>
+      <ul><li><b>1993</b>Spewak: Enterprise Architecture Planning (EAP)</li><li><b>1990s</b>วิธีวางแผน transition และ governance เติบโต</li></ul>
+      <div class="contrib">ให้แนวทางการวางแผน การกำกับ และการนำไปใช้</div>
+    </section>
+    <section class="trad r3">
+      <div class="who"><span class="ic"><span class="ms" aria-hidden="true">memory</span></span><div><h3>3. Technical / IT Architecture Tradition</h3><i>สถาปัตยกรรมของระบบ ข้อมูล แอป และเทคโนโลยี</i></div></div>
+      <ul><li><b>1980s</b>TAFIM: Technical Architecture for IS Management</li><li><b>1990s</b>TOGAF 1–7: เน้น technical architecture</li></ul>
+      <div class="contrib">ให้วิธีการ โมเดล และแนวปฏิบัติด้านเทคนิค</div>
+    </section>
+    <section class="trad r4">
+      <div class="who"><span class="ic"><span class="ms" aria-hidden="true">account_balance</span></span><div><h3>4. Government &amp; Defence Architecture Tradition</h3><i>สถาปัตยกรรมระดับองค์กรในภาครัฐ</i></div></div>
+      <ul><li><b>1999</b>FEAF: Federal Enterprise Architecture Framework</li><li><b>2003</b>DoDAF: Department of Defense Architecture Framework</li></ul>
+      <div class="contrib">ให้แนวปฏิบัติสถาปัตยกรรมขนาดใหญ่ที่มีพันธกิจ</div>
+    </section>
+
+    <div class="flow" aria-hidden="true">
+      <svg viewBox="0 0 100 400" preserveAspectRatio="none">
+        <path class="rb" fill="var(--c1)" d="M0 22 C40 22 55 150 100 172 L100 186 C55 175 40 78 0 78 Z"/>
+        <path class="rb" fill="var(--c2)" d="M0 122 C40 122 60 175 100 186 L100 198 C60 192 40 178 0 178 Z"/>
+        <path class="rb" fill="var(--c3)" d="M0 222 C40 222 60 210 100 200 L100 212 C60 222 40 278 0 278 Z"/>
+        <path class="rb" fill="var(--c4)" d="M0 322 C40 322 55 245 100 214 L100 228 C55 262 40 378 0 378 Z"/>
+        <path d="M55 70 C70 95 70 120 58 140" fill="none" stroke="var(--c2)" stroke-width=".8" stroke-dasharray="2 2"/>
+        <path d="M48 165 C62 190 62 215 50 240" fill="none" stroke="var(--c3)" stroke-width=".8" stroke-dasharray="2 2"/>
+        <path d="M52 265 C66 285 64 310 52 330" fill="none" stroke="var(--c4)" stroke-width=".8" stroke-dasharray="2 2"/>
+      </svg>
+      <div class="lab l1">ให้ฐานด้าน ontology ในการอธิบายองค์กร</div>
+      <div class="lab l2">ให้แนวทางการวางแผน การกำกับ และวิธีการนำไปใช้</div>
+      <div class="lab l3">ให้วิธีการ โมเดล และแนวปฏิบัติด้านเทคนิค</div>
+      <div class="lab l4">ให้แนวปฏิบัติสถาปัตยกรรมขนาดใหญ่ที่มีพันธกิจและเป็นสถาบัน</div>
+      <div class="cyc"><span class="ms">autorenew</span><span>ความคิด โมเดล วิธีการ และแนวปฏิบัติ มีอิทธิพลต่อกันเป็นวงต่อเนื่อง</span></div>
+    </div>
+
+    <div class="hex"><b>CONVERGENCE OF ARCHITECTURAL THINKING, METHODS &amp; PRACTICE</b><hr><span>ฐานร่วมสำหรับออกแบบและพัฒนาองค์กร</span></div>
+
+    <section class="panel modern">
+      <h2>MODERN ENTERPRISE ARCHITECTURE PRACTICE</h2>
+      <div class="lead">สถาปัตยกรรมทั่วทั้งองค์กรแบบบูรณาการ</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">domain</span></span>Business Architecture</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">database</span></span>Data Architecture</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">web</span></span>Application Architecture</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">memory</span></span>Technology Architecture</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">shield_lock</span></span>Security Architecture</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">groups</span></span>Capability Architecture</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">settings</span></span>Operating Model</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">description</span></span>Governance &amp; Standards</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">arrow_forward</span></span>Architecture Planning &amp; Transition</div>
+    </section>
+
+    <div class="chev" aria-hidden="true"></div>
+
+    <section class="panel context">
+      <h2>EXPANDING ENTERPRISE CONTEXT</h2>
+      <div class="lead">ความซับซ้อนขององค์กรยังเพิ่มขึ้นต่อเนื่อง</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">cloud_sync</span></span>Digital Transformation</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">cloud</span></span>Cloud &amp; Platform Technologies</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">bar_chart</span></span>Data &amp; Analytics</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">handshake</span></span>Ecosystems &amp; Partnerships</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">security</span></span>Cybersecurity &amp; Resilience</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">eco</span></span>Sustainability</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">psychology</span></span>Artificial Intelligence</div>
+      <div class="it"><span class="bx"><span class="ms" aria-hidden="true">smart_toy</span></span>Intelligent &amp; Agentic Systems</div>
+      <div class="close">โลกใหม่ทำให้โจทย์และทางออกของสถาปัตยกรรมเปลี่ยนไปเรื่อย ๆ</div>
+    </section>
+  </div>
+
+  <div class="insights">
+    <div class="ins" style="--ins:var(--navy)"><span class="ms" aria-hidden="true">lightbulb</span><div><b>KEY INSIGHT</b><p>EA ไม่ได้เป็นของ framework หรือต้นทางเดียว แต่เป็นผลของหลายกระแสความคิด ประสบการณ์ และการปฏิบัติที่มารวมกัน</p></div></div>
+    <div class="ins" style="--ins:var(--c2)"><span class="ms" aria-hidden="true">groups</span><div><b>WHAT CONVERGED?</b><p>ontology, methods, models, tools และแนวทาง governance หลอมรวมในการปฏิบัติจริง ให้สถาปนิกออกแบบและพัฒนาองค์กรได้รอบด้านขึ้น</p></div></div>
+    <div class="ins" style="--ins:var(--green)"><span class="ms" aria-hidden="true">track_changes</span><div><b>WHAT REMAINS CONSTANT?</b><p>วัตถุของ EA คือองค์กร สิ่งที่เปลี่ยนคือโดเมน วิธีการ และเทคโนโลยีที่ต้องใช้รับความซับซ้อนและเป้าหมายใหม่</p></div></div>
+  </div>
+
+  <div class="banner">EA ไม่ได้วิวัฒน์เป็นเส้นตรง แต่ผ่านการหลอมรวม การขยาย และการปรับปรุง</div>
+
+  <div class="strip">
+    <span><i class="ms" aria-hidden="true">public</i>ต้นทางต่างกัน</span><span><i class="ms" aria-hidden="true">join_inner</i>เป้าหมายต่างกัน</span><span><i class="ms" aria-hidden="true">diversity_3</i>วิสัยทัศน์ร่วม</span><span><i class="ms" aria-hidden="true">explore</i>ออกแบบองค์กร</span><span><i class="ms" aria-hidden="true">bar_chart</i>สร้างคุณค่า</span><span><i class="ms" aria-hidden="true">autorenew</i>บริหารการเปลี่ยนแปลง</span><span><i class="ms" aria-hidden="true">double_arrow</i>วิวัฒน์ต่อเนื่อง</span>
+  </div>
+
+  <p class="credit">ฉบับแปลภาษาไทย อ้างอิงโครงและสีจากภาพ "The Evolution of Enterprise Architecture" ของ Transform Partner · ปีตามภาพต้นฉบับ ซึ่งบางจุดคลาดเคลื่อน (เช่น Spewak 1992, TAFIM 1990s) ดูรายละเอียดในโน้ต</p>
+</main>
+
+</body>
+</html>

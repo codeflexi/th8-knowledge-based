@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI governance map (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: portrait poster ~800 px, white ground, pale yellow / pale green rounded boxes, line-icon illustrations)
+   header: big black title with "6 Layers" in red, grey subtitle; brand mark top-right (shown as text credit only)
+   01 full width yellow: pill label, line of text, 5 framework chips with radio circles
+   02 green | 03 yellow: guardrail flow (chat → shield → chip → shield → chat) + in/out lines | people/agents rows with dotted line to lock / tool icons
+   04 green | 05 yellow: document with masked bars + Tenant A / Tenant B dashed boxes + lines | 4 log rows joined by a bracket to a lock "tamper-proof trail"
+   06 full width green: three columns Assess (3 bars green/yellow/red) | Watch (gauge + toggle) | Attack (target) */
+:root { --bg:#ffffff; --ink:#151a14; --muted:#4f584b; --yel:#fff8cc; --yelb:#f0e15c; --yelp:#f5e663; --grn:#eef9e4; --grnb:#9fd36d; --grnp:#9be06a;
+  --dark:#1d6b26; --red:#e2312b; --inner:#f7fbf2; --inner2:#fffde8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121510; --ink:#ecefe8; --muted:#a6ae9f; --yel:#2e2a12; --yelb:#7a6c1c; --yelp:#c9b53a; --grn:#16261a; --grnb:#3d6b30; --grnp:#5fa83b;
+  --dark:#8fd99a; --red:#ff6a5e; --inner:#1c2a1d; --inner2:#2a2714; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121510; --ink:#ecefe8; --muted:#a6ae9f; --yel:#2e2a12; --yelb:#7a6c1c; --yelp:#c9b53a; --grn:#16261a; --grnb:#3d6b30; --grnp:#5fa83b;
+  --dark:#8fd99a; --red:#ff6a5e; --inner:#1c2a1d; --inner2:#2a2714; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Google Sans", "Prompt", system-ui, sans-serif; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.poster { max-width: 820px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+header h1 { margin: 0; font-size: clamp(28px, 5.6vw, 46px); font-weight: 800; line-height: 1.08; letter-spacing: -.01em; }
+header h1 em { font-style: normal; color: var(--red); }
+header p { margin: 8px 0 0; font-size: 15.5px; color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.box { border-radius: 14px; padding: 14px; border: 2px solid var(--bb); background: var(--bg2); display: grid; gap: 10px; align-content: start; }
+.y { --bb: var(--yelb); --bg2: var(--yel); --pill: var(--yelp); --in: var(--inner2); }
+.g { --bb: var(--grnb); --bg2: var(--grn); --pill: var(--grnp); --in: var(--inner); }
+.hd { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pill { background: var(--pill); border-radius: 6px; padding: 6px 12px; font-weight: 800; font-size: 17px; color: #151a14; }
+.pill span { font-weight: 600; margin-right: 8px; padding-right: 8px; border-right: 2px solid #151a14; }
+.hd p, .box > p { margin: 0; font-size: 14px; }
+.inner { background: var(--in); border-radius: 10px; padding: 12px; }
+.chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.chips div { border: 1.5px solid var(--yelb); background: var(--bg); border-radius: 8px; padding: 10px 6px; font-size: 13px; font-weight: 700; display: flex; gap: 8px; align-items: center; justify-content: center; text-align: center; }
+.chips i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--dark); flex: none; }
+.flow { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 10px; }
+.flow .ms { font-size: 30px; color: var(--ink); }
+.flow .sh { color: var(--dark); font-size: 34px; }
+.flow .chip { background: #151a14; color: #fff; border-radius: 6px; padding: 4px; font-size: 26px; }
+.flow .dash { flex: 1; border-top: 2px dashed var(--muted); min-width: 8px; }
+.io { font-size: 13px; line-height: 1.6; }
+.acc { display: grid; gap: 10px; }
+.acc div { display: grid; grid-template-columns: 30px minmax(30px, 1fr) auto minmax(0, 9em); gap: 8px; align-items: center; }
+.acc .ms { font-size: 26px; }
+.acc .dash { border-top: 2px dashed var(--muted); }
+.acc .tools { display: flex; gap: 4px; }
+.acc .tools .ms { font-size: 18px; border: 1.5px solid var(--ink); border-radius: 4px; padding: 2px; }
+.acc .tools .x { border-style: dashed; }
+.acc b { display: block; font-size: 13.5px; } .acc small { font-size: 12px; color: var(--muted); }
+.acc hr { border: 0; border-top: 1.5px solid var(--yelb); margin: 0; grid-column: 1 / -1; }
+.prot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; align-items: start; }
+.doc { background: var(--bg); border: 2px solid var(--ink); border-radius: 8px; padding: 10px; display: grid; gap: 6px; }
+.doc i { display: block; height: 7px; border-radius: 3px; background: var(--muted); opacity: .5; }
+.doc i.m { background: var(--dark); opacity: 1; height: 9px; }
+.ten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ten div { border: 2px dashed var(--dark); border-radius: 8px; padding: 8px; font-size: 12.5px; font-weight: 700; display: grid; gap: 6px; }
+.ten .ms { font-size: 20px; color: var(--dark); }
+.prot p { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); grid-column: 2; }
+.audit { display: grid; grid-template-columns: minmax(0, 1fr) 30px auto; gap: 8px; align-items: center; }
+.rows { display: grid; gap: 6px; }
+.rows span { background: var(--bg); border-radius: 6px; padding: 6px 10px; font-size: 12.5px; }
+.rows span:last-child { border-left: 3px solid var(--dark); }
+.brk { border: 2px solid var(--dark); border-left: 0; border-radius: 0 6px 6px 0; height: 80%; }
+.lock { display: grid; justify-items: center; font-size: 12px; font-weight: 700; text-align: center; }
+.lock .ms { font-size: 40px; }
+.risk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.risk > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 12px; border-right: 1.5px solid var(--grnb); }
+.risk > div:last-child { border-right: 0; }
+.risk .bars { display: flex; gap: 4px; align-items: flex-end; height: 54px; width: 54px; }
+.bars i { display: block; width: 14px; border: 2px solid #151a14; border-radius: 3px 3px 0 0; }
+.risk .gauge { display: block; width: 70px; height: 36px; border-radius: 70px 70px 0 0; border: 8px solid var(--grnp); border-bottom: 0; border-right-color: var(--red); position: relative; }
+.gauge::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 26px; height: 3px; background: #151a14; transform-origin: left; transform: rotate(205deg); }
+.risk .tgt { width: 48px; height: 48px; border-radius: 50%; border: 4px solid var(--dark); border-left-color: transparent; display: grid; place-items: center; position: relative; }
+.tgt::before { content: ""; position: absolute; left: -16px; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.tgt .ms { font-size: 20px; background: #151a14; color: #fff; border-radius: 4px; padding: 2px; }
+.risk b { display: block; font-size: 14px; }
+.risk span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.credit { font-size: 11.5px; color: var(--muted); text-align: center; }
+@media (max-width: 720px) {
+  .two { grid-template-columns: 1fr; }
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .risk { grid-template-columns: 1fr; } .risk > div { border-right: 0; border-bottom: 1.5px solid var(--grnb); }
+  .prot { grid-template-columns: 1fr; } .prot p { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <header><h1>แผนที่ AI Governance:<br><em>6 ชั้น</em>ที่องค์กรต้องมี</h1><p>จากกฎระดับโลกถึงการทดสอบแบบ red team คือ control ที่ทำให้ GenAI ปลอดภัย เป็นส่วนตัว และพร้อมตรวจสอบ</p></header>
+
+  <section class="box y">
+    <div class="hd"><span class="pill"><span>01</span>กฎและมาตรฐาน</span><p>แมปทุก AI use case กับกรอบที่ใช้</p></div>
+    <div class="inner chips"><div><i></i>EU AI Act</div><div><i></i>NIST AI RMF</div><div><i></i>ISO/IEC 42001</div><div><i></i>OECD AI Principles</div><div><i></i>GDPR</div></div>
+  </section>
+
+  <div class="two">
+    <section class="box g">
+      <div class="hd"><span class="pill"><span>02</span>Prompt Guardrails</span></div>
+      <p>คัดกรองสิ่งที่เข้าโมเดลและสิ่งที่ออกมา</p>
+      <div class="inner">
+        <div class="flow" aria-hidden="true"><span class="ms">chat</span><span class="dash"></span><span class="ms sh">verified_user</span><span class="dash"></span><span class="ms chip">memory</span><span class="dash"></span><span class="ms sh">verified_user</span><span class="dash"></span><span class="ms">chat</span></div>
+        <div class="io"><b>เข้า:</b> injection, jailbreak, หัวข้อต้องห้าม<br><b>ออก:</b> toxicity, grounding, PII</div>
+      </div>
+    </section>
+    <section class="box y">
+      <div class="hd"><span class="pill"><span>03</span>สิทธิ์ของคนและ agent</span></div>
+      <p>ให้คนและ agent มีสิทธิ์เท่าที่งานต้องใช้</p>
+      <div class="inner acc">
+        <div><span class="ms" aria-hidden="true">person</span><span class="dash"></span><span class="ms" aria-hidden="true">key</span><span><b>คน</b><small>SSO, MFA, ตามบทบาท</small></span></div>
+        <hr>
+        <div><span class="ms" aria-hidden="true">smart_toy</span><span class="dash"></span><span class="tools" aria-hidden="true"><span class="ms">key</span><span class="ms">build</span><span class="ms">check_box_outline_blank</span><span class="ms x">close</span></span><span><b>Agent</b><small>scoped key, จำกัดเครื่องมือ</small></span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="box g">
+      <div class="hd"><span class="pill"><span>04</span>ปกป้องข้อมูล</span></div>
+      <p>จำแนก ปิดบัง และเก็บข้อมูลอ่อนไหวไว้ในเขตของมัน</p>
+      <div class="inner prot">
+        <div class="doc" aria-hidden="true"><i class="m" style="width:40%"></i><i style="width:90%"></i><i class="m" style="width:60%;margin-left:30%"></i><i style="width:80%"></i><i class="m" style="width:70%"></i></div>
+        <div class="ten"><div>Tenant A<span class="ms" aria-hidden="true">database</span></div><div>Tenant B<span class="ms" aria-hidden="true">database</span></div></div>
+        <p>label, ปิดบังข้อมูล, ระยะเวลาเก็บ<br>เก็บในประเทศที่กำหนด, แยก tenant</p>
+      </div>
+    </section>
+    <section class="box y">
+      <div class="hd"><span class="pill"><span>05</span>ตรวจย้อนและ audit</span></div>
+      <p>บันทึกทุก prompt การเปลี่ยนโมเดล และการตัดสินใจไว้เป็นหลักฐาน</p>
+      <div class="inner audit">
+        <div class="rows"><span>บันทึก prompt และคำตอบ</span><span>การเปลี่ยนเวอร์ชันโมเดล</span><span>Data lineage</span><span>บันทึกการอนุมัติ</span></div>
+        <span class="brk" aria-hidden="true"></span>
+        <span class="lock"><span class="ms" aria-hidden="true">lock</span>หลักฐาน<br>ที่แก้ไม่ได้</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="box g">
+    <div class="hd"><span class="pill"><span>06</span>ควบคุมความเสี่ยงและทดสอบ</span><p>จัดระดับความเสี่ยง เฝ้าดูโมเดล และโจมตีทดสอบก่อนคนอื่น</p></div>
+    <div class="inner risk">
+      <div><span class="bars" aria-hidden="true"><i style="height:45%;background:var(--grnp)"></i><i style="height:70%;background:#f3dc4a"></i><i style="height:100%;background:var(--red)"></i></span><span><b>ประเมิน</b><span>จัดระดับความเสี่ยง<br>ตรวจความลำเอียง<br>ทบทวนผลกระทบ</span></span></div>
+      <div><span class="gauge" aria-hidden="true"></span><span><b>เฝ้าดู</b><span>แจ้งเตือน drift<br>คนอยู่ในวง<br>kill switch</span></span></div>
+      <div><span class="tgt" aria-hidden="true"><span class="ms">crop_square</span></span><span><b>โจมตีทดสอบ</b><span>Red-teaming<br>audit โดยบุคคลที่สาม<br>รับมือเหตุการณ์</span></span></div>
+    </div>
+  </section>
+
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "AI Governance Map: 6 Layers Enterprises Need" โดย QuantumEdgeX LLC · ไม่ได้ใส่โลโก้และลายน้ำ</p>
+</div>
+
+</body>
+</html>

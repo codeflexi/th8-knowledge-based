@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Agent Reference Architecture (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — layout spec from the attached source image "AI Agent Reference Architecture"
+   canvas: portrait, light blue-white page, one column ~1000px, sections stacked:
+   s1 header: title, subtitle between hairlines, description box
+   s2 flow: heading "Reasoning → … → Observability"; row of 6 rounded pills (blue, teal, blue, purple, teal, purple) joined by arrows;
+      edge observability → reasoning: blue loop under the row, label box "Closed Loop: Continuous Learning and Improvement"
+   s3 six capability cards in one row: coloured header band with icon + name, one-line purpose, 4 square-bullet items
+   s4 two panels (≈58% | 42%), navy header bars:
+      left "Reference Architecture Layers": left labels (User Requests · Data & Context Flow ↑↓ · Control Boundaries),
+        7 stacked layer boxes joined by ↕, right dashed labels (Data Flow · Agent Control Boundary · Execution Boundary)
+      right "End-to-End Agent Lifecycle": 8 rows, coloured number square + icon + bold step + text
+   s5 two panels (≈45% | 55%): "Autonomy by Risk" 3-row table with coloured level pills;
+      "Enterprise Use Case: Kubernetes SRE Agent" 6 boxes joined by arrows, first box red-tinted alert
+   s6 "Key Metrics" strip: navy label block + 6 icon items
+   s7 "Core Architecture Principles": navy header + 6 tinted pills (name + verb)
+   s8 closing banner: blue gradient, target icon, italic bold white text
+   colours sampled by eye: navy headers, blue / teal / purple capability groups, light blue page, red for the alert */
+:root {
+  --bg: #eef4fb;
+  --surface: #ffffff;
+  --ink: #142443;
+  --muted: #4a5a76;
+  --line: #c6d4e8;
+  --navy: #1e3a6e;
+  --on-strong: #ffffff;
+  --blue: #2f6bd0;
+  --blue-soft: #e3edfb;
+  --teal: #189a8a;
+  --teal-soft: #ddf3ef;
+  --purple: #6c4fc6;
+  --purple-soft: #ece6fb;
+  --red: #d2453a;
+  --red-soft: #fde7e4;
+  --green-pill: #bfe9d6;
+  --banner-a: #2457b8;
+  --banner-b: #5a7be0;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1726; --surface: #172236; --ink: #e6edf8; --muted: #a3b1c8; --line: #2c3b55; --navy: #24467f; --on-strong: #ffffff;
+  --blue: #4f88e6; --blue-soft: #1b2c4a; --teal: #2bb3a1; --teal-soft: #143633; --purple: #8d73e0; --purple-soft: #261f45;
+  --red: #e5675c; --red-soft: #3a1f22; --green-pill: #1f4a3a; --banner-a: #1f4aa0; --banner-b: #4565c4; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1726; --surface: #172236; --ink: #e6edf8; --muted: #a3b1c8; --line: #2c3b55; --navy: #24467f; --on-strong: #ffffff;
+  --blue: #4f88e6; --blue-soft: #1b2c4a; --teal: #2bb3a1; --teal-soft: #143633; --purple: #8d73e0; --purple-soft: #261f45;
+  --red: #e5675c; --red-soft: #3a1f22; --green-pill: #1f4a3a; --banner-a: #1f4aa0; --banner-b: #4565c4; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 36px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 22px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+.kb { --c: var(--blue); --s: var(--blue-soft); }
+.kt { --c: var(--teal); --s: var(--teal-soft); }
+.kp { --c: var(--purple); --s: var(--purple-soft); }
+
+/* s1 header */
+.head { text-align: center; display: grid; gap: 8px; justify-items: center; }
+.head h1 { font-size: clamp(30px, 5.2vw, 48px); font-weight: 700; color: var(--navy); line-height: 1.15; }
+.sub { display: flex; align-items: center; gap: 14px; font-size: clamp(16px, 2.2vw, 21px); font-weight: 500; width: 100%; justify-content: center; }
+.sub::before, .sub::after { content: ""; flex: 0 1 90px; border-top: 2px solid var(--teal); }
+.desc { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 18px; font-size: 15px; max-width: 900px; }
+
+/* s2 flow */
+.flowtitle { text-align: center; font-size: clamp(16px, 2.2vw, 20px); font-weight: 700; color: var(--navy); }
+.flow { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); column-gap: 28px; }
+.fp { grid-row: 1; position: relative; display: flex; gap: 6px; align-items: center; justify-content: center; padding: 14px 6px; border-radius: 12px; background: var(--c); color: var(--on-strong); font-weight: 700; font-size: 15.5px; min-width: 0; }
+.fp .ms { font-size: 24px; }
+.fp:nth-child(-n+5)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); color: var(--navy); font-size: 22px; font-weight: 700; }
+.loop { grid-row: 2; grid-column: 1 / 7; position: relative; height: 36px; }
+.loop::before { content: ""; position: absolute; left: calc((100% - 140px) / 12); right: calc((100% - 140px) / 12); top: 0; height: 22px; border: 3px solid var(--navy); border-top: 0; border-radius: 0 0 14px 14px; }
+.loop::after { content: ""; position: absolute; left: calc((100% - 140px) / 12 - 6.5px); top: -2px; border: 8px solid transparent; border-bottom-color: var(--navy); border-top: 0; }
+.loop span { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px 14px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.loop-mobile { display: none; }
+
+/* s3 cards */
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; }
+.card { background: var(--surface); border: 1.5px solid var(--c); border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; }
+.card h3 { background: var(--c); color: var(--on-strong); display: flex; gap: 6px; align-items: center; padding: 10px 10px; font-size: 15.5px; min-width: 0; }
+.card .ms { font-size: 24px; }
+.card p { margin: 0; padding: 10px 12px 4px; font-size: 14px; text-align: center; border-bottom: 1px solid var(--line); }
+.card ul { margin: 0; padding: 10px 12px 14px; list-style: none; display: grid; gap: 6px; align-content: start; font-size: 14px; }
+.card li { display: grid; grid-template-columns: 9px minmax(0,1fr); gap: 8px; align-items: baseline; }
+.card li::before { content: ""; width: 8px; height: 8px; background: var(--c); border-radius: 1px; }
+
+/* panels */
+.two { display: grid; gap: 16px; }
+.two.a { grid-template-columns: minmax(0,1.38fr) minmax(0,1fr); }
+.two.b { grid-template-columns: minmax(0,0.85fr) minmax(0,1fr); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.panel > h2 { background: var(--navy); color: var(--on-strong); display: flex; gap: 10px; align-items: center; padding: 10px 16px; font-size: 19px; }
+.pbody { padding: 14px; }
+
+/* s4 left: layers */
+.layers { display: grid; grid-template-columns: minmax(0,92px) minmax(0,1fr) minmax(0,104px); gap: 10px; align-items: stretch; }
+.lside { display: grid; align-content: space-around; gap: 14px; justify-items: center; text-align: center; font-size: 12.5px; font-weight: 600; }
+.lside small { display: block; font-weight: 400; color: var(--muted); }
+.lside .ms { color: var(--navy); }
+.rbox { border: 1.5px dashed var(--navy); border-radius: 8px; padding: 6px; }
+.stack { display: grid; gap: 0; }
+.ly { border: 1.5px solid var(--c); background: var(--s); border-radius: 8px; padding: 7px 10px; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; align-items: center; }
+.ly .ms { color: var(--c); font-size: 26px; }
+.ly b { display: block; font-size: 14.5px; }
+.ly span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.vv { justify-self: center; color: var(--navy); font-size: 14px; line-height: 1; padding-block: 3px; }
+
+/* s4 right: lifecycle */
+.life { display: grid; gap: 8px; }
+.lrow { display: grid; grid-template-columns: 30px 30px minmax(0,1fr); gap: 10px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.lrow:last-child { border-bottom: 0; padding-bottom: 0; }
+.num { width: 30px; height: 30px; border-radius: 6px; background: var(--c); color: var(--on-strong); display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lrow > .ms { color: var(--c); font-size: 26px; }
+.lrow p { margin: 0; font-size: 13.5px; line-height: 1.4; }
+.lrow p b { font-size: 14.5px; }
+
+/* s5 left: autonomy table */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 13px; padding: 8px; border-bottom: 1.5px solid var(--line); }
+td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td .ms { color: var(--navy); vertical-align: middle; margin-right: 6px; font-size: 20px; }
+.lvl { display: inline-block; padding: 3px 12px; border-radius: 6px; font-weight: 600; font-size: 13px; border: 1px solid var(--line); white-space: nowrap; }
+.lvl.g { background: var(--green-pill); }
+.lvl.b { background: var(--blue-soft); }
+.lvl.p { background: var(--purple-soft); }
+
+/* s5 right: use case */
+.uc { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; align-items: stretch; }
+.ub { position: relative; border: 1.5px solid var(--c); background: var(--s); border-radius: 8px; padding: 10px 6px; display: grid; gap: 6px; justify-items: center; align-content: start; text-align: center; font-size: 12.5px; line-height: 1.35; }
+.ub .ms { color: var(--c); font-size: 30px; }
+.ub:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--navy); font-weight: 700; }
+.kr { --c: var(--red); --s: var(--red-soft); }
+
+/* s6 metrics */
+.metrics { display: grid; grid-template-columns: minmax(0,170px) repeat(6, minmax(0,1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.mlab { background: var(--navy); color: var(--on-strong); display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-size: 20px; font-weight: 700; }
+.mi { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; align-items: center; padding: 12px 10px; font-size: 13.5px; border-left: 1px solid var(--line); }
+.mi .ms { color: var(--navy); font-size: 26px; }
+
+/* s7 principles */
+.prin { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.prin h2 { background: var(--navy); color: var(--on-strong); display: inline-flex; gap: 10px; align-items: center; padding: 8px 18px; font-size: 19px; border-radius: 0 0 10px 0; }
+.prow { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 10px; padding: 12px; }
+.pp { border: 1.5px solid var(--c); background: var(--s); border-radius: 8px; padding: 8px; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; align-items: center; }
+.pp .ms { color: var(--c); font-size: 28px; }
+.pp b { display: block; font-size: 14.5px; }
+.pp span { font-size: 13px; color: var(--muted); }
+
+/* s8 banner */
+.banner { background: linear-gradient(100deg, var(--banner-a), var(--banner-b)); color: var(--on-strong); border-radius: 10px; padding: 18px 22px; display: grid; grid-template-columns: 56px minmax(0,1fr); gap: 16px; align-items: center; }
+.banner .ms { font-size: 48px; }
+.banner p { margin: 0; font-style: italic; font-weight: 700; font-size: clamp(17px, 2.4vw, 23px); line-height: 1.4; text-align: center; }
+.credit { text-align: center; font-size: 12px; color: var(--muted); margin: 0; }
+
+@media (max-width: 960px) {
+  .cards { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .two.a, .two.b { grid-template-columns: minmax(0,1fr); }
+  .metrics { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .mlab { grid-column: 1 / -1; }
+  .mi { border-top: 1px solid var(--line); }
+  .prow { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .flow { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .fp { grid-row: auto; }
+  .fp::after { display: none; }
+  .loop { display: none; }
+  .loop-mobile { display: flex; gap: 6px; justify-content: center; align-items: center; color: var(--navy); font-weight: 700; font-size: 14px; text-align: center; }
+  .cards { grid-template-columns: minmax(0,1fr); }
+  .layers { grid-template-columns: minmax(0,1fr); }
+  .lside { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: start; }
+  .uc { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .ub { grid-template-columns: 34px minmax(0,1fr); justify-items: start; text-align: left; align-items: center; }
+  .ub::after { display: none; }
+  .metrics, .prow { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .banner { grid-template-columns: minmax(0,1fr); justify-items: center; }
+  .tbl { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="head">
+    <h1>AI Agent Reference Architecture</h1>
+    <div class="sub">ระบบ agent ระดับองค์กรที่มีการกำกับ มี state และสังเกตได้</div>
+    <div class="desc">AI agent ในองค์กรวางแผน ดึงบริบท เรียกเครื่องมือ ใช้ policy รันการกระทำที่อนุมัติแล้ว และเฝ้าดูผลอย่างต่อเนื่อง</div>
+  </header>
+
+  <div class="flowtitle">Reasoning → Memory → Tools → Policy → Execution → Observability</div>
+  <div class="flow">
+    <div class="fp kb"><span class="ms" aria-hidden="true">psychology</span>Reasoning</div>
+    <div class="fp kt"><span class="ms" aria-hidden="true">database</span>Memory</div>
+    <div class="fp kb"><span class="ms" aria-hidden="true">build</span>Tools</div>
+    <div class="fp kp"><span class="ms" aria-hidden="true">verified_user</span>Policy</div>
+    <div class="fp kt"><span class="ms" aria-hidden="true">settings</span>Execution</div>
+    <div class="fp kp"><span class="ms" aria-hidden="true">bar_chart</span>Observability</div>
+    <div class="loop" aria-hidden="true"><span>Closed Loop: เรียนรู้และปรับปรุงต่อเนื่อง</span></div>
+    <div class="loop-mobile" style="grid-column:1 / -1"><span class="ms" aria-hidden="true">sync</span>Closed Loop: Observability → กลับไปที่ Reasoning</div>
+  </div>
+
+  <div class="cards">
+    <div class="card kb"><h3><span class="ms" aria-hidden="true">psychology</span>Reasoning</h3><p>ตีความเป้าหมายและสร้างแผนที่มีขอบเขต</p><ul><li>ตีความเป้าหมาย</li><li>แตกงานย่อย</li><li>Model routing</li><li>วางแผนใหม่และตรวจสอบ</li></ul></div>
+    <div class="card kt"><h3><span class="ms" aria-hidden="true">database</span>Memory</h3><p>ให้บริบทระหว่างทำงานและความรู้ระยะยาว</p><ul><li>Session state</li><li>Checkpoints</li><li>RAG และการดึงความรู้</li><li>Persistent memory พร้อมแหล่งที่มา</li></ul></div>
+    <div class="card kb"><h3><span class="ms" aria-hidden="true">build</span>Tools</h3><p>เชื่อม agent กับระบบและการกระทำในองค์กร</p><ul><li>MCP และ API integration</li><li>ฐานข้อมูลและ cloud SDK</li><li>ITSM และเครื่องมือ automation</li><li>Structured tool contracts</li></ul></div>
+    <div class="card kp"><h3><span class="ms" aria-hidden="true">verified_user</span>Policy</h3><p>ตัดสินว่า agent ทำอะไรได้บ้าง</p><ul><li>Identity และ access control</li><li>Least privilege</li><li>Approval gates</li><li>Policy-as-code</li></ul></div>
+    <div class="card kt"><h3><span class="ms" aria-hidden="true">settings</span>Execution</h3><p>รันการกระทำที่อนุมัติผ่าน workflow ที่เชื่อถือได้</p><ul><li>Orchestration และ job queues</li><li>Idempotency และ retries</li><li>Rollback และ recovery</li><li>ส่งให้คนเมื่อจำเป็น</li></ul></div>
+    <div class="card kp"><h3><span class="ms" aria-hidden="true">bar_chart</span>Observability</h3><p>วัด ตรวจสอบ และปรับปรุง agent</p><ul><li>Logs, metrics, traces</li><li>ติดตามต้นทุนและ latency</li><li>ยืนยันผลลัพธ์</li><li>Evaluation และหลักฐาน audit</li></ul></div>
+  </div>
+
+  <div class="two a">
+    <section class="panel">
+      <h2><span class="ms" aria-hidden="true">layers</span>Reference Architecture Layers</h2>
+      <div class="pbody layers">
+        <div class="lside">
+          <div class="rbox"><span class="ms" aria-hidden="true">groups</span>User Requests<small>(เป้าหมาย งาน event)</small></div>
+          <div><span class="ms" aria-hidden="true">swap_vert</span>Data &amp; Context Flow<small>(↓/↑)</small></div>
+          <div class="rbox"><span class="ms" aria-hidden="true">verified_user</span>Control Boundaries<small>(Policy, Access, Approvals)</small></div>
+        </div>
+        <div class="stack">
+          <div class="ly kb"><span class="ms" aria-hidden="true">groups</span><div><b>Interaction Layer</b><span>ผู้ใช้, Chat/UI, APIs, ServiceNow, Events</span></div></div>
+          <span class="vv" aria-hidden="true">↕</span>
+          <div class="ly kb"><span class="ms" aria-hidden="true">psychology</span><div><b>Reasoning &amp; Orchestration Layer</b><span>เข้าใจเป้าหมาย วางแผน แตกงาน model routing</span></div></div>
+          <span class="vv" aria-hidden="true">↕</span>
+          <div class="ly kt"><span class="ms" aria-hidden="true">database</span><div><b>Context &amp; Memory Layer</b><span>session state, checkpoints, RAG, persistent memory (พร้อมแหล่งที่มา)</span></div></div>
+          <span class="vv" aria-hidden="true">↕</span>
+          <div class="ly kb"><span class="ms" aria-hidden="true">build</span><div><b>Tools &amp; Integration Layer</b><span>MCP, enterprise APIs, ฐานข้อมูล, cloud SDKs, ITSM, automation</span></div></div>
+          <span class="vv" aria-hidden="true">↕</span>
+          <div class="ly kp"><span class="ms" aria-hidden="true">verified_user</span><div><b>Policy Decision &amp; Enforcement Layer</b><span>authorization, least privilege, approval gates, policy-as-code</span></div></div>
+          <span class="vv" aria-hidden="true">↕</span>
+          <div class="ly kt"><span class="ms" aria-hidden="true">settings</span><div><b>Governed Execution Layer</b><span>workflow orchestration, job queues, retries, rollback, ส่งให้คน</span></div></div>
+          <span class="vv" aria-hidden="true">↕</span>
+          <div class="ly kp"><span class="ms" aria-hidden="true">bar_chart</span><div><b>Observability &amp; Evaluation Layer</b><span>logs, metrics, traces, ต้นทุน/latency, ยืนยันผล, หลักฐาน audit</span></div></div>
+        </div>
+        <div class="lside">
+          <div class="rbox"><span class="ms" aria-hidden="true">database</span>Data Flow<small>(Context, Memory, Tool I/O, Results)</small></div>
+          <div class="rbox"><span class="ms" aria-hidden="true">shield_lock</span>Agent Control Boundary<small>(บังคับ Policy และ Access)</small></div>
+          <div class="rbox"><span class="ms" aria-hidden="true">settings</span>Execution Boundary<small>(การกระทำในระบบองค์กร)</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="ms" aria-hidden="true">sync</span>End-to-End Agent Lifecycle</h2>
+      <div class="pbody life">
+        <div class="lrow kb"><span class="num">1</span><span class="ms" aria-hidden="true">track_changes</span><p><b>Receive goal</b> รับเป้าหมายจากผู้ใช้ ระบบ หรือ event (เช่น alert, request, task)</p></div>
+        <div class="lrow kt"><span class="num">2</span><span class="ms" aria-hidden="true">psychology</span><p><b>Reason and plan</b> ตีความเป้าหมาย สร้างแผนที่มีขอบเขตและทำได้</p></div>
+        <div class="lrow kt"><span class="num">3</span><span class="ms" aria-hidden="true">database</span><p><b>Retrieve memory</b> โหลดบริบท session state และความรู้ในอดีต</p></div>
+        <div class="lrow kb"><span class="num">4</span><span class="ms" aria-hidden="true">build</span><p><b>Select tools</b> เลือกเครื่องมือและ input ที่ผ่านการตรวจ (APIs, MCP, ITSM, databases)</p></div>
+        <div class="lrow kp"><span class="num">5</span><span class="ms" aria-hidden="true">verified_user</span><p><b>Evaluate policy</b> ตรวจสิทธิ์ ความเสี่ยง และเงื่อนไขการอนุมัติตาม policy</p></div>
+        <div class="lrow kt"><span class="num">6</span><span class="ms" aria-hidden="true">settings</span><p><b>Execute</b> รันการกระทำที่อนุมัติผ่าน workflow ที่เชื่อถือได้และมีการเฝ้าดู</p></div>
+        <div class="lrow kt"><span class="num">7</span><span class="ms" aria-hidden="true">check_circle</span><p><b>Verify outcome</b> ตรวจผล (state เปลี่ยน, service health) และรับมือเมื่อพังหรือต้องกู้คืน</p></div>
+        <div class="lrow kb"><span class="num">8</span><span class="ms" aria-hidden="true">bar_chart</span><p><b>Observe and improve</b> บันทึก telemetry หลักฐาน audit และ feedback เพื่อปรับปรุงครั้งต่อไป</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="two b">
+    <section class="panel">
+      <h2><span class="ms" aria-hidden="true">layers</span>Autonomy by Risk</h2>
+      <div class="pbody tbl">
+        <table>
+          <thead><tr><th>งาน</th><th>ระดับความอิสระ</th><th>การควบคุม / Guardrail</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ms" aria-hidden="true">description</span>อ่าน metrics และ log</td><td><span class="lvl g">Automatic</span></td><td>RBAC checks</td></tr>
+            <tr><td><span class="ms" aria-hidden="true">monitor_heart</span>รัน diagnostics</td><td><span class="lvl b">Bounded automatic</span></td><td>Allowlisted actions</td></tr>
+            <tr><td><span class="ms" aria-hidden="true">layers</span>เปลี่ยน production</td><td><span class="lvl p">Governed</span></td><td>ต้องผ่าน approval และ policy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="ms" aria-hidden="true">hub</span>Enterprise Use Case: Kubernetes SRE Agent</h2>
+      <div class="pbody uc">
+        <div class="ub kr"><span class="ms" aria-hidden="true">warning</span>CrashLoop BackOff alert</div>
+        <div class="ub kb"><span class="ms" aria-hidden="true">menu_book</span>ดึง runbook และประวัติ incident</div>
+        <div class="ub kb"><span class="ms" aria-hidden="true">hub</span>Query Kubernetes และ Prometheus</div>
+        <div class="ub kp"><span class="ms" aria-hidden="true">verified_user</span>ตรวจ policy สิทธิ์ production</div>
+        <div class="ub kt"><span class="ms" aria-hidden="true">settings</span>รัน diagnostics / แก้ไขที่อนุมัติ</div>
+        <div class="ub kb"><span class="ms" aria-hidden="true">check_circle</span>ยืนยันบริการกลับมา และบันทึกหลักฐาน</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="metrics">
+    <div class="mlab"><span class="ms" aria-hidden="true">bar_chart</span>Key Metrics</div>
+    <div class="mi"><span class="ms" aria-hidden="true">track_changes</span>Task success rate</div>
+    <div class="mi"><span class="ms" aria-hidden="true">build</span>Tool success rate</div>
+    <div class="mi"><span class="ms" aria-hidden="true">verified_user</span>Policy violations blocked</div>
+    <div class="mi"><span class="ms" aria-hidden="true">groups</span>Human escalation rate</div>
+    <div class="mi"><span class="ms" aria-hidden="true">sync</span>Recovery success rate</div>
+    <div class="mi"><span class="ms" aria-hidden="true">database</span>Cost per successful task</div>
+  </div>
+
+  <section class="prin">
+    <h2><span class="ms" aria-hidden="true">layers</span>Core Architecture Principles</h2>
+    <div class="prow">
+      <div class="pp kb"><span class="ms" aria-hidden="true">psychology</span><div><b>Reasoning</b><span>เสนอ</span></div></div>
+      <div class="pp kt"><span class="ms" aria-hidden="true">database</span><div><b>Memory</b><span>ให้บริบท</span></div></div>
+      <div class="pp kb"><span class="ms" aria-hidden="true">build</span><div><b>Tools</b><span>เชื่อม</span></div></div>
+      <div class="pp kp"><span class="ms" aria-hidden="true">verified_user</span><div><b>Policy</b><span>อนุญาต</span></div></div>
+      <div class="pp kt"><span class="ms" aria-hidden="true">settings</span><div><b>Execution</b><span>ลงมือ</span></div></div>
+      <div class="pp kp"><span class="ms" aria-hidden="true">bar_chart</span><div><b>Observability</b><span>ยืนยัน</span></div></div>
+    </div>
+  </section>
+
+  <div class="banner"><span class="ms" aria-hidden="true">ads_click</span><p>AI agent ในองค์กรไม่ได้เป็นแค่ LLM ที่มีเครื่องมือ แต่เป็นระบบซอฟต์แวร์ที่มีการกำกับ มี state กู้คืนได้ และสังเกตได้</p></div>
+
+  <p class="credit">ฉบับแปลภาษาไทย อ้างอิงโครงและสีจากภาพ "AI Agent Reference Architecture" (ผู้เขียนไม่ระบุ) · ไม่ได้เพิ่มเนื้อหาจากต้นฉบับ</p>
+</main>
+
+</body>
+</html>

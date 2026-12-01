@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supply Chain Agentic Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source 800x1000, cream canvas):
+   nodes — exp (dark-green card, top-left), act (orange-bordered group, top-centre), ent (dark-green card, top-right),
+   auto (card, mid-left), plat (orange group containing SCOR card above execution card), intg (card), gw (orange vertical bar), dat (card, mid-right),
+   gov (orange group full width: green control-plane bar + 5 dark chips with up arrows). Footer dark bar with author and orange button.
+   edges — exp↓auto, exp↓plat, act↓intg (label API/MCP connector), ent↓dat, auto⇄plat, plat⇄intg, gw⇄dat, dat↩plat, plat↕gov.
+   grid columns: auto | gap | plat | gap | intg | gw | gap | right. */
+:root{--bg:#f6efe7;--paper:#fffdf9;--ink:#1d2621;--muted:#5d665f;--rule:#e3d9cc;--green:#1f4d3a;--green2:#2e6b52;--orange:#d9785a;--orange-s:#fbe9e1;--chip:#efe9df;
+ --a:#1f4d3a;--a-soft:#dfece5;--b:#d9785a;--b-soft:#fbe9e1;--c:#3c5a78;--c-soft:#e2eaf3;--alert:#b3261e;--alert-soft:#f9e3e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14120f;--paper:#1e1b17;--ink:#ece6dd;--muted:#a8a095;--rule:#3a342c;--green:#2c6a51;--green2:#3d8a6a;--orange:#e89272;--orange-s:#3a2419;--chip:#2a2620;
+ --a:#86cfac;--a-soft:#18342a;--b:#f0a07c;--b-soft:#3b2519;--c:#9ab8d8;--c-soft:#1d2a38;--alert:#f08a80;--alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#14120f;--paper:#1e1b17;--ink:#ece6dd;--muted:#a8a095;--rule:#3a342c;--green:#2c6a51;--green2:#3d8a6a;--orange:#e89272;--orange-s:#3a2419;--chip:#2a2620;
+ --a:#86cfac;--a-soft:#18342a;--b:#f0a07c;--b-soft:#3b2519;--c:#9ab8d8;--c-soft:#1d2a38;--alert:#f08a80;--alert-soft:#3d2422; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:13px;line-height:1.35}
+.rp{max-width:1120px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;border-radius:999px;padding:6px 16px 6px 6px}
+.badge .ms{background:var(--orange);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:20px}
+.badge b{display:block;font-size:13.5px}.badge small{display:block;font-size:11px;color:#cfe3d8}
+.auth{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:7px 16px;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:15px}
+.auth .ms{color:var(--orange);font-size:18px}
+.ttl{margin:0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.15;border-left:4px solid var(--orange);border-right:4px solid var(--orange);padding:4px 10px}
+.ttl small{display:block;font-family:"Google Sans","Prompt",sans-serif;font-size:17px;font-weight:500;color:var(--muted);margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;font-style:normal}
+.lg1{background:var(--green)}.lg2{border:2px solid var(--orange)}.lg3{width:auto!important;height:auto!important;font-size:15px}.lg4{background:var(--orange)}
+.board{display:grid;grid-template-columns:170px 30px minmax(0,1.9fr) 30px 170px 46px 30px minmax(0,1.25fr);grid-template-rows:auto 44px auto 34px auto;align-items:start}
+.exp{grid-area:1/1/2/4}.act{grid-area:1/4/2/7;padding:0 10px}.ent{grid-area:1/7/2/9}
+.a1{grid-area:2/1/3/2}.a2{grid-area:2/3/3/4}.a3{grid-area:2/5/3/6}.a4{grid-area:2/8/3/9}
+.auto{grid-area:3/1/4/2}.h1x{grid-area:3/2/4/3}.plat{grid-area:3/3/4/4}.h2x{grid-area:3/4/4/5}.intg{grid-area:3/5/4/6}.gw{grid-area:3/6/4/7;align-self:stretch}.h3x{grid-area:3/7/4/8}.dat{grid-area:3/8/4/9}
+.a5{grid-area:4/3/5/4}.gov{grid-area:5/1/6/9}
+.dn{display:grid;place-items:center;color:var(--muted);font-size:20px;height:100%}
+.dn.lab small{font-size:11px;font-weight:600;color:var(--ink)}
+.hz{display:grid;place-items:center;color:var(--muted);font-size:20px;padding-top:60px}
+.card{background:var(--paper);border:1.5px solid var(--green);border-radius:10px;overflow:hidden;box-shadow:0 2px 0 var(--rule)}
+.card h3{margin:0;background:var(--green);color:#fff;font-size:14px;padding:8px 12px;text-align:center;line-height:1.2}
+.card h3 small{display:block;font-size:11px;font-weight:400;color:#cfe3d8}
+.group{border:1.8px solid var(--orange);border-radius:12px;background:var(--paper);padding:10px;display:grid;gap:10px}
+.gh{margin:0;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:16px}
+.gh small{display:block;font-family:"Google Sans","Prompt",sans-serif;font-size:11.5px;font-weight:400;color:var(--muted)}
+.plat .card h3{font-family:"Google Sans",sans-serif}
+.ud{text-align:center;color:var(--muted);font-size:18px;margin:-4px 0}
+.its{list-style:none;margin:0;padding:8px 10px;display:grid;gap:7px}
+.its.two{grid-template-columns:1fr 1fr;gap:8px 12px}
+.its li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px;align-items:start}
+.cd{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;font-weight:700;background:var(--chip);border:1px solid var(--rule);border-radius:4px;padding:3px 2px;text-align:center;color:var(--muted)}
+.cd.o{background:var(--orange);border-color:var(--orange);color:#fff}
+.its b{display:block;font-size:12.5px;font-weight:500}
+.its small{display:block;font-size:10.5px;color:var(--muted)}
+.gw{background:var(--orange);color:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;margin-top:20px;margin-bottom:20px}
+.gw span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;letter-spacing:.12em;font-size:14px}
+.gw small{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px}
+.back{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.cp{background:var(--green2);color:#fff;border-radius:8px;padding:9px;text-align:center;font-weight:700;font-size:14.5px;display:flex;justify-content:center;align-items:center;gap:6px}
+.cp .ms{font-size:17px}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:6px 0 30px}
+.gt{background:var(--green);color:#fff;border-radius:8px;padding:10px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start;position:relative}
+.gt b{display:block;font-size:12.5px}.gt small{display:block;font-size:10.5px;color:#cfe3d8}
+.gt i{position:absolute;left:50%;bottom:-24px;font-style:normal;color:var(--muted);font-size:16px}
+.foot{background:#1d1d1b;color:#fff;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px}
+.nt{width:36px;height:36px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-family:Georgia,serif;font-weight:700}
+.who b{font-family:Georgia,serif;font-size:15px}.who small{display:block;font-size:11px;color:#bdb6ab}
+.save{background:var(--orange);border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px}
+.credit{margin:0;font-size:11.5px;color:var(--muted)}
+@media (max-width:900px){
+ .board{grid-template-columns:1fr;grid-template-rows:none;gap:10px}
+ .board>*{grid-area:auto!important}
+ .dn,.hz{display:none}
+ .act{padding:0}
+ .gw{flex-direction:row;margin:0;padding:10px}
+ .gw span,.gw small{writing-mode:horizontal-tb;transform:none}
+ .its.two{grid-template-columns:1fr}
+ .gates{grid-template-columns:1fr;padding-bottom:4px}
+ .gt i{display:none}
+ .ttl{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<div class="topbar"><div class="badge"><span class="ms" aria-hidden="true">thumb_up</span><span><b>Enterprise S&amp;OP Blueprint</b><small>Audited Agentic Reference Architecture · สถาปัตยกรรมอ้างอิงที่ตรวจสอบได้</small></span></div><div class="auth"><span class="ms" aria-hidden="true">emergency</span>Nguyen Tran · Supply Chain AI</div></div>
+<h1 class="ttl">Supply-chain-centric agentic architecture<small>สถาปัตยกรรม agent ที่มีซัพพลายเชนเป็นแกน</small></h1>
+<div class="legend"><span><i class="lg1"></i>Core components · ส่วนหลัก</span><span><i class="lg2"></i>Logical grouping · กลุ่มเชิงตรรกะ</span><span><i class="lg3">→</i>Transactional &amp; data flow · การไหลของธุรกรรมและข้อมูล</span><span><i class="lg4"></i>Governance &amp; MCP gateway · การกำกับและ MCP gateway</span></div>
+<div class="board">
+<div class="exp"><div class="card "><h3>Agentic S&amp;OP experience layer<small>ชั้นประสบการณ์ S&amp;OP แบบ agent</small></h3><ul class="its"><li><span class="cd">UI</span><span><b>Control Tower &amp; planner workbenches</b><small>หอควบคุมและโต๊ะทำงานของ planner</small></span></li><li><span class="cd">SLK</span><span><b>Slack / Teams exception approval cards</b><small>การ์ดอนุมัติข้อยกเว้นใน Slack / Teams</small></span></li><li><span class="cd">COP</span><span><b>Embedded ERP &amp; MRP copilots</b><small>copilot ฝังใน ERP และ MRP</small></span></li><li><span class="cd">HTM</span><span><b>Self-contained interactive HTML briefs</b><small>brief HTML แบบโต้ตอบได้ในไฟล์เดียว</small></span></li></ul></div></div>
+<div class="act"><div class="group act-g"><h3 class="gh">Supply chain actors<small>ผู้เกี่ยวข้องในซัพพลายเชน</small></h3><ul class="its"><li><span class="cd">PLN</span><span><b>S&amp;OP &amp; demand planners</b><small>ผู้วางแผน S&amp;OP และ demand</small></span></li><li><span class="cd">BUY</span><span><b>Buyers &amp; 3PL partners</b><small>ฝ่ายจัดซื้อและพันธมิตร 3PL</small></span></li><li><span class="cd">AGT</span><span><b>External supplier AI agents</b><small>AI agent ของ supplier ภายนอก</small></span></li></ul></div></div>
+<div class="ent"><div class="card "><h3>Enterprise platforms<small>แพลตฟอร์มองค์กร</small></h3><ul class="its"><li><span class="cd">ERP</span><span><b>ERP (SAP S/4, Oracle, NetSuite)</b><small>ระบบ ERP</small></span></li><li><span class="cd">APS</span><span><b>APS / IBP (Kinaxis, o9, OMP)</b><small>ระบบวางแผนขั้นสูง</small></span></li><li><span class="cd">WMS</span><span><b>Warehouse management (WMS)</b><small>ระบบบริหารคลัง</small></span></li><li><span class="cd">TMS</span><span><b>Transportation &amp; freight (TMS)</b><small>ระบบขนส่ง</small></span></li><li><span class="cd">SRM</span><span><b>Supplier portals &amp; e-sourcing</b><small>พอร์ทัล supplier และจัดหาออนไลน์</small></span></li><li><span class="cd">FPA</span><span><b>Finance, COGS &amp; working capital</b><small>การเงิน ต้นทุนขาย เงินทุนหมุนเวียน</small></span></li><li><span class="cd">BI</span><span><b>Enterprise BI &amp; analytics</b><small>BI และ analytics องค์กร</small></span></li></ul></div></div>
+<div class="a1 dn">↓</div><div class="a2 dn">↓</div><div class="a3 dn lab">↓<small>API / MCP connector</small></div><div class="a4 dn">↓</div>
+<div class="auto"><div class="card "><h3>Automation services<small>บริการอัตโนมัติ</small></h3><ul class="its"><li><span class="cd">CRN</span><span><b>Scheduled S&amp;OP runs</b><small>รัน S&amp;OP ตามตาราง</small></span></li><li><span class="cd">BPA</span><span><b>PO &amp; transfer workflows</b><small>workflow PO และโอนสต็อก</small></span></li><li><span class="cd">EDI</span><span><b>EDI 850 / 856 ASN parsers</b><small>อ่าน EDI ใบสั่งซื้อและ ASN</small></span></li><li><span class="cd">RPA</span><span><b>Legacy portal bots</b><small>bot สำหรับพอร์ทัลเก่า</small></span></li><li><span class="cd">ALT</span><span><b>Threshold alert routers</b><small>ส่งแจ้งเตือนตามเกณฑ์</small></span></li></ul></div></div>
+<div class="h1x hz">⇄</div>
+<div class="plat group"><h3 class="gh">Agentic supply chain platform<small>แพลตฟอร์มซัพพลายเชนแบบ agent</small></h3><div class="card "><h3>Core SCOR operational domains<small>โดเมนปฏิบัติการหลักตาม SCOR</small></h3><ul class="its two"><li><span class="cd">INV</span><span><b>Inventory &amp; DIO roll-forward</b><small>สต็อกและ DIO ยกยอด</small></span></li><li><span class="cd">DMD</span><span><b>Demand plan &amp; bias bridge</b><small>แผน demand และความเอนเอียง</small></span></li><li><span class="cd">SRC</span><span><b>Strict supplier OTIF &amp; SLA</b><small>OTIF แบบเข้ม และ SLA ของ supplier</small></span></li><li><span class="cd">MRP</span><span><b>Pegged BOM &amp; capacity</b><small>BOM ที่ผูกความต้องการ และกำลังผลิต</small></span></li><li><span class="cd">LOG</span><span><b>3PL &amp; freight rate audit</b><small>ตรวจค่าขนส่งและ 3PL</small></span></li><li><span class="cd">SOP</span><span><b>Executive S&amp;OP pre-reads</b><small>เอกสารอ่านก่อนประชุม S&amp;OP</small></span></li></ul></div><div class="ud">↕</div><div class="card "><h3>Agentic execution framework<small>กรอบการทำงานของ agent</small></h3><ul class="its two"><li><span class="cd">SKL</span><span><b>Audited SKILL.md library</b><small>คลัง skill ที่ตรวจแล้ว</small></span></li><li><span class="cd">ORC</span><span><b>Multi-agent S&amp;OP orchestration</b><small>ประสาน agent หลายตัวใน S&amp;OP</small></span></li><li><span class="cd">RAG</span><span><b>Contract, SOP &amp; BOM grounding</b><small>อ้างอิงสัญญา SOP และ BOM</small></span></li><li><span class="cd">PY</span><span><b>Deterministic Python / SQL math</b><small>คิดเลขด้วย Python / SQL</small></span></li><li><span class="cd">MEM</span><span><b>Cycle-over-cycle state memory</b><small>ความจำข้ามรอบวางแผน</small></span></li><li><span class="cd">HIL</span><span><b>Human-in-the-loop sign-off</b><small>คนเซ็นอนุมัติ</small></span></li></ul></div></div>
+<div class="h2x hz">⇄</div>
+<div class="intg"><div class="card "><h3>Integration services<small>บริการเชื่อมต่อ</small></h3><ul class="its"><li><span class="cd">API</span><span><b>ERP / WMS REST APIs</b><small>API ของ ERP และ WMS</small></span></li><li><span class="cd">EVT</span><span><b>ASN &amp; IoT shipment events</b><small>event ASN และ IoT การขนส่ง</small></span></li><li><span class="cd">CON</span><span><b>Pre-built ERP connectors</b><small>connector ERP สำเร็จรูป</small></span></li><li><span class="cd">CAT</span><span><b>Verified tool catalogs</b><small>แคตตาล็อกเครื่องมือที่ตรวจแล้ว</small></span></li><li><span class="cd">MCP</span><span><b>Model Context Protocol</b><small>มาตรฐานต่อ agent กับเครื่องมือ</small></span></li><li><span class="cd">BUS</span><span><b>Enterprise iPaaS / ETL</b><small>iPaaS และ ETL องค์กร</small></span></li></ul></div></div>
+<div class="gw"><span>API / MCP GATEWAY</span><small>ประตู API / MCP</small></div>
+<div class="h3x hz">⇄</div>
+<div class="dat"><div class="card "><h3>Enterprise data sources<small>แหล่งข้อมูลองค์กร</small></h3><ul class="its"><li><span class="cd">LKH</span><span><b>Supply chain lakehouse (Snowflake/Databricks)</b><small>lakehouse ซัพพลายเชน</small></span></li><li><span class="cd">MDM</span><span><b>SKU, BOM &amp; lead-time MDM</b><small>ข้อมูลหลัก SKU BOM lead time</small></span></li><li><span class="cd">LED</span><span><b>Historical stock &amp; PO ledgers</b><small>ledger สต็อกและ PO ย้อนหลัง</small></span></li><li><span class="cd">DOC</span><span><b>Supplier MSAs, tariffs &amp; rate cards</b><small>สัญญา supplier ภาษีนำเข้า อัตราค่าขนส่ง</small></span></li></ul></div><p class="back">↩ ป้อนข้อมูลกลับเข้าแพลตฟอร์ม · feeds back to the platform</p></div>
+<div class="a5 dn">↕</div>
+<div class="gov group"><h3 class="gh">Agentic governance &amp; reconciliation guardrails<small>การกำกับ agent และด่านกระทบยอด</small></h3><div class="cp"><span class="ms" aria-hidden="true">settings</span>Supply Chain Agent Control Plane · ชั้นควบคุม agent ซัพพลายเชน</div><div class="gates">
+<div class="gt"><span class="cd o">IAM</span><span><b>Role &amp; DOA spend authorization</b><small>สิทธิ์ใช้เงินตาม role และอำนาจอนุมัติ</small></span><i>↑</i></div>
+<div class="gt"><span class="cd o">REG</span><span><b>Audited SKILL.md version registry</b><small>ทะเบียนเวอร์ชัน skill ที่ตรวจแล้ว</small></span><i>↑</i></div>
+<div class="gt"><span class="cd o">TIE</span><span><b>Zero-tolerance tie-out observability</b><small>เฝ้าดูการกระทบยอดแบบไม่ยอมคลาด</small></span><i>↑</i></div>
+<div class="gt"><span class="cd o">QRN</span><span><b>Missing-data quarantine engine</b><small>กักข้อมูลที่ขาด</small></span><i>↑</i></div>
+<div class="gt"><span class="cd o">GRD</span><span><b>Safety-stock &amp; PO spend guardrails</b><small>เพดาน safety stock และวงเงิน PO</small></span><i>↑</i></div>
+</div></div>
+</div>
+<footer class="foot"><div class="who"><span class="nt">NT</span><span><b>Nguyen Tran</b> · Supply Chain &amp; S&amp;OP AI Architecture<small>Adapted for Enterprise Supply Chain, S&amp;OP &amp; Procurement Operations (2026)</small></span></div><span class="save">Save &amp; Repost for Your S&amp;OP Team</span></footer>
+<p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "Supply-chain-centric agentic architecture" โดย Nguyen Tran · ชื่อผู้ขายในกล่องเป็นตัวอย่างตามต้นฉบับ · Thai–English rebuild of the original layout and colours</p>
+</main>
+
+</body>
+</html>

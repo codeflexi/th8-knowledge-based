@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: fct_daily_sales
+    description: "ยอดขายรายวันแยกช่องทาง (เฉพาะ order ที่ชำระแล้ว)"
+    columns:
+      - name: order_date
+        description: "วันที่สั่งซื้อ"
+        tests: [not_null]
+      - name: channel
+        description: "ช่องทาง: หน้าร้าน / ออนไลน์ / ค้าส่ง"
+        tests:
+          - accepted_values: {arguments: {values: ['หน้าร้าน', 'ออนไลน์', 'ค้าส่ง']}}
+      - name: revenue
+        description: "ยอดขาย (บาท) = จำนวน × ราคาต่อหน่วย"
+  - name: dim_customer
+    description: "ลูกค้าพร้อมยอดซื้อสะสม"
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: lifetime_revenue
+        description: "ยอดซื้อสะสมที่ชำระแล้ว (บาท)"

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minimum Viable Business Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: hero = a one-page pencil sketch sheet (graph paper, four rows × four columns) of CJ Express's MVBA with capability shades; then "how little" drawn to scale (24 boxes vs 135+ items in the full draft), the four questions, a one-day recipe, what the original leaves out, cautions and close. */
+:root { --bg:#f3f4f6; --paper:#fffdf7; --ink:#20232a; --muted:#5f6570; --rule:#dfe1e5; --grid:rgba(40,80,160,.07);
+  --s1:#d6ecfb; --s2:#9fd0f2; --s3:#4fa2e0; --s4:#1f5fb8; --vs:#23395d; --dt:#efe9fb; --dtb:#7b5cc4; --hr:#fbf2d6; --hrb:#c79a1d;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14161a; --paper:#1d1f23; --ink:#e8eaee; --muted:#a3a9b3; --rule:#363a42; --grid:rgba(160,190,240,.07);
+  --s1:#1e3346; --s2:#2c5a80; --s3:#3f86c0; --s4:#8fc0f0; --vs:#a8bfe6; --dt:#2b2440; --dtb:#b6a1f2; --hr:#352d17; --hrb:#eec36a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#14161a; --paper:#1d1f23; --ink:#e8eaee; --muted:#a3a9b3; --rule:#363a42; --grid:rgba(160,190,240,.07);
+  --s1:#1e3346; --s2:#2c5a80; --s3:#3f86c0; --s4:#8fc0f0; --vs:#a8bfe6; --dt:#2b2440; --dtb:#b6a1f2; --hr:#352d17; --hrb:#eec36a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+.sheet{margin-top:18px;background:var(--paper) repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 22px);border:1px solid var(--rule);border-radius:6px;padding:16px;box-shadow:0 2px 0 var(--rule);overflow-x:auto}
+.sh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+.sh b{color:var(--ink);font-size:15px}
+.mv{display:grid;grid-template-columns:120px repeat(4,minmax(120px,1fr));gap:6px;min-width:640px}
+.rh{font-size:13px;font-weight:700;display:flex;flex-direction:column;justify-content:center}
+.rh small{font-weight:400;color:var(--muted);font-size:11.5px}
+.vsc{background:var(--vs);color:var(--paper);font-weight:700;font-size:14px;padding:10px 18px 10px 12px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);text-align:center}
+.cap{display:grid;gap:4px}
+.cap span{border-radius:5px;padding:6px 6px;font-size:12.5px;text-align:center;line-height:1.25}
+.l1{background:var(--s1)} .l2{background:var(--s2)} .l3{background:var(--s3);color:#fff} .l4{background:var(--s4);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .l4{color:#0d1b2e}}
+:root[data-theme="dark"] .l4{color:#0d1b2e}
+.dt{background:var(--dt);border:1px solid var(--dtb);border-radius:6px;padding:6px;font-size:12.5px;text-align:center}
+.hr{background:var(--hr);border:1px solid var(--hrb);border-radius:6px;padding:6px;font-size:12.5px;text-align:center}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);margin-top:10px;align-items:center}
+.lg i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* scale */
+.scale{display:grid;gap:10px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px}
+.sb{display:grid;grid-template-columns:200px minmax(0,1fr) 70px;gap:12px;align-items:center}
+.sb .l b{display:block;font-size:15px}.sb .l span{font-size:12.5px;color:var(--muted)}
+.sb .t{height:26px;background:var(--rule);border-radius:6px;overflow:hidden}
+.sb .t i{display:block;height:100%;background:var(--s3)}
+.sb .v{font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}
+@media (max-width:600px){.sb{grid-template-columns:1fr auto}.sb .t{grid-column:1/-1;grid-row:2}}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qq{border-top:4px solid var(--c);padding-top:10px;display:grid;gap:4px}
+.qq b{font-size:17px}.qq span{font-size:13px;color:var(--muted)}.qq p{margin:0;font-size:14.5px}
+@media (max-width:760px){.qs{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.qs{grid-template-columns:1fr}}
+.day{display:grid;gap:0}
+.d{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.d b{font-variant-numeric:tabular-nums;color:var(--s4)}
+.miss{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.miss div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.miss .ms{color:var(--muted)}
+@media (max-width:700px){.miss{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">ถอดบทเรียน · Minimum Viable Business Architecture</p>
+  <h1>ร่างธุรกิจให้จบในกระดาษแผ่นเดียวก่อนคิดออกแบบใหม่</h1>
+  <p class="lead">สี่แถวที่เชื่อมกัน: คุณค่าไหลอย่างไร · ต้องทำอะไร · รู้อะไร · ใครทำ ไม่ใช่พิมพ์เขียวครบ แต่พอเอาไปคุยกับผู้บริหารได้ ลองร่างกับ CJ Express</p>
+  <div class="sheet" role="img" aria-label="ภาพร่าง MVBA ของ CJ Express สี่แถวสี่คอลัมน์">
+    <div class="sh"><b>MVBA · CJ Express (ร่างวันแรก)</b><span>ร่างจากข้อมูลสาธารณะ ไม่ใช่ข้อมูลของบริษัท · เฉดสีเป็นตัวอย่าง</span></div>
+    <div class="mv">
+      <span class="rh">Value streams<small>ไหลอย่างไร</small></span>
+      <span class="vsc">เปิดสาขา</span><span class="vsc">เติมสินค้า</span><span class="vsc">ขายหน้าร้าน</span><span class="vsc">ดูแลลูกค้า</span>
+      <span class="rh">Capabilities<small>ทำอะไร</small></span>
+      <span class="cap"><span class="l4">พัฒนาสาขาใหม่</span><span class="l2">วางแผนเครือข่าย</span><span class="l4">กำลังคน</span></span>
+      <span class="cap"><span class="l4">พยากรณ์และเติมสินค้า</span><span class="l2">ศูนย์กระจายสินค้า</span><span class="l3">บริหารสต็อก</span></span>
+      <span class="cap"><span class="l3">การดำเนินงานร้าน</span><span class="l2">category management</span><span class="l1">POS และชำระเงิน</span></span>
+      <span class="cap"><span class="l2">สมาชิก</span><span class="l1">บริการลูกค้า</span><span class="l2">โปรโมชัน</span></span>
+      <span class="rh">Data<small>รู้อะไร</small></span>
+      <span class="dt">ทำเลและประชากร</span><span class="dt">ยอดขายรายสาขา · สต็อก · ของเสีย</span><span class="dt">ตะกร้าสินค้า · ยอดต่อบิล</span><span class="dt">สมาชิก · ข้อร้องเรียน</span>
+      <span class="rh">ทีม<small>ใครทำ</small></span>
+      <span class="hr">พัฒนาสาขา · HR เขต</span><span class="hr">supply chain · DC</span><span class="hr">ผู้จัดการสาขาและเขต</span><span class="hr">การตลาด · บริการลูกค้า</span>
+    </div>
+    <div class="lg"><span>ความสำคัญต่อคุณค่า:</span><span><i style="background:var(--s1)"></i>ต่ำ</span><span><i style="background:var(--s2)"></i>กลาง</span><span><i style="background:var(--s3)"></i>สูง</span><span><i style="background:var(--s4)"></i>สูงมาก</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>น้อยแค่ไหนถึงพอ</h2>
+  <p>คำถามไม่ใช่ทำ architecture ได้มากแค่ไหน แต่ต้องมีน้อยแค่ไหนจึงเริ่มตัดสินใจได้</p>
+  <div class="scale" role="img" aria-label="MVBA 24 กล่อง เทียบกับร่างเต็ม 135 รายการขึ้นไป">
+    <div class="sb"><span class="l"><b>MVBA แผ่นเดียว</b>4 ช่วง + 12 capability + 4 data + 4 ทีม</span><span class="t"><i style="width:17.8%"></i></span><span class="v">24</span></div>
+    <div class="sb"><span class="l"><b>ร่าง CJ ฉบับเต็ม</b>25 L1 + L2 กว่า 100 + 10 value stream</span><span class="t"><i style="width:100%"></i></span><span class="v">135+</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สี่แถว สี่คำถาม</h2>
+  <div class="qs">
+    <div class="qq" style="--c:var(--vs)"><b>Value streams</b><span>How we deliver value</span><p>ส่งมอบคุณค่าอย่างไร แบ่ง 4–5 ช่วง</p></div>
+    <div class="qq" style="--c:var(--s3)"><b>Capabilities</b><span>What we do</span><p>ใต้แต่ละช่วงต้องเก่งเรื่องอะไร และสำคัญแค่ไหน</p></div>
+    <div class="qq" style="--c:var(--dtb)"><b>Data</b><span>What we collect, manage and analyse</span><p>แต่ละช่วงใช้ข้อมูลและรายงานอะไรตัดสินใจ</p></div>
+    <div class="qq" style="--c:var(--hrb)"><b>Human resources</b><span>Who does it</span><p>ทีมหรือหน่วยงานไหนรับผิดชอบ</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>ร่างให้เสร็จในหนึ่งวัน</h2>
+  <p><span class="tag">ลำดับและเวลาเป็นความเห็น</span></p>
+  <div class="day">
+    <div class="d"><b>09:00</b><span>อ่านรายงานประจำปี แผนกลยุทธ์ และผังองค์กร</span></div>
+    <div class="d"><b>10:30</b><span>วาด value stream 4–5 ช่วงจากมุมลูกค้า</span></div>
+    <div class="d"><b>11:30</b><span>ใส่ capability 3 ตัวใต้แต่ละช่วง แล้วระบายสีความสำคัญ</span></div>
+    <div class="d"><b>14:00</b><span>ใส่ข้อมูลและรายงานที่แต่ละช่วงใช้ ช่องไหนไม่มีให้เว้นไว้</span></div>
+    <div class="d"><b>15:00</b><span>ใส่ทีมที่รับผิดชอบ ช่วงไหนไม่มีเจ้าของให้วงไว้</span></div>
+    <div class="d"><b>16:00</b><span>เอาไปให้ผู้บริหารหนึ่งคนชี้ว่าผิดตรงไหน</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สิ่งที่ภาพต้นฉบับยังไม่มี</h2>
+  <div class="miss">
+    <div><span class="ms" aria-hidden="true">rule</span><span>เกณฑ์ว่าเฉดความสำคัญวัดอย่างไร ควรใช้ความสำคัญ × ความพร้อม</span></div>
+    <div><span class="ms" aria-hidden="true">apps</span><span>ชั้นระบบงาน ซึ่งผู้บริหาร IT มักถามเป็นอย่างแรก</span></div>
+    <div><span class="ms" aria-hidden="true">swap_horiz</span><span>value stream ต้องปรับตามธุรกิจ ค้าปลีกไม่ได้มีช่วง Produce</span></div>
+    <div><span class="ms" aria-hidden="true">badge</span><span>"Human Resources" ในภาพหมายถึงทีม ไม่ใช่ฝ่ายบุคคล</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lightbulb</span>เป็นกรอบคิด</span><p>ไม่มีตัวเลขหรือกรณีศึกษา ภาพเป็นธุรกิจผลิตและจัดส่งทั่วไป</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">edit</span>ร่างมีไว้ให้ถูกแก้</span><p>ร่างเร็วอาจผิด ต้องให้คนในองค์กรท้าทายภายในสัปดาห์แรก</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">store</span>ร่าง CJ เป็นของเรา</span><p>มาจากข้อมูลสาธารณะ เฉดความสำคัญเป็นตัวอย่าง</p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">ถ้าพรุ่งนี้ต้องร่างธุรกิจที่คุณดูแลในกระดาษแผ่นเดียว ช่องไหนที่คุณเติมไม่ได้</p>
+  <p class="src">ที่มา: ภาพ "Minimum Viable Business Architecture" และโพสต์ "Your First Sketch of a Business" (ผู้เขียนไม่ระบุ) · ร่าง CJ Express จากข้อมูลสาธารณะเป็นการวิเคราะห์ของเรา · โน้ต 2026-12-01-minimum-viable-business-architecture</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

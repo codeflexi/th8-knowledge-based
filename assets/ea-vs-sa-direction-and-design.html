@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA ให้ทิศ SA สร้างได้จริง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: a two-way flow diagram — EA band across the whole enterprise on top, three project lanes below, direction flowing down and constraints flowing up — then a ruled comparison, the two anti-patterns, one exception row with an expiry date */
+:root { --bg:#f6f6f5; --paper:#ffffff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#fbeeee; --b:#2f2f33; --b-soft:#f0f0f1; --c:#8c2f39; --c-soft:#f6eaeb;
+  --alert:#b3261e; --alert-soft:#fde9e7; --ea:#2f2f33; --ea-ink:#ffffff; --ea-line:rgba(255,255,255,.35); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --ea:#2a2a2e; --ea-ink:#ececee; --ea-line:#55555c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --ea:#2a2a2e; --ea-ink:#ececee; --ea-line:#55555c; color-scheme: dark; }
+.owl { width:22px; height:22px; flex:none; }
+.eyebrow { display:flex; align-items:center; gap:8px; }
+h1 em { font-style:normal; color:var(--a); }
+
+.flow { background:var(--paper); border:1px solid var(--rule); border-radius:14px; padding:20px; display:grid; gap:0; max-width:900px; }
+.ea { background:var(--ea); color:var(--ea-ink); border-radius:10px; padding:14px 16px; display:grid; gap:8px; }
+.ea .h { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.ea .h b { font-size:18px; } .ea .h span { font-size:13.5px; opacity:.8; }
+.ea .chips { display:flex; flex-wrap:wrap; gap:6px; }
+.ea .chips span { font-size:13.5px; border:1px solid var(--ea-line); border-radius:999px; padding:3px 10px; }
+.lanes2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; padding:12px 4px; }
+.dir { display:flex; align-items:center; gap:8px; font-size:14.5px; }
+.dir .ms { font-size:24px; }
+.dir.down { color:var(--ink); } .dir.up { color:var(--a); justify-content:flex-end; text-align:right; }
+.sa { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.sa div { border:1.5px solid var(--a); border-radius:10px; padding:10px 12px; background:var(--a-soft); display:grid; gap:2px; }
+.sa b { font-size:15.5px; } .sa span { font-size:13px; color:var(--muted); }
+.sa .lab { font-size:12.5px; color:var(--a); font-weight:600; letter-spacing:.02em; }
+.out { margin-top:12px; font-size:15px; display:flex; gap:8px; align-items:center; color:var(--muted); }
+.out b { color:var(--ink); }
+
+.cmp { overflow-x:auto; }
+.cmp table { border-collapse:collapse; width:100%; min-width:620px; font-size:15px; background:var(--paper); }
+.cmp th { text-align:left; font-size:13px; color:var(--muted); font-weight:600; padding:8px 12px; border-bottom:2px solid var(--ink); }
+.cmp th.e { color:var(--b); } .cmp th.s { color:var(--a); }
+.cmp td { padding:10px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+.cmp td:first-child { font-weight:600; width:130px; }
+.cmp tr.q td { font-size:16.5px; font-weight:600; }
+
+.anti { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 28px; max-width:900px; }
+.anti h3 { margin:0 0 6px; font-size:17px; display:flex; gap:8px; align-items:center; }
+.anti p { margin:0; padding:10px 0; border-top:1px solid var(--rule); font-size:15px; }
+.anti p b { display:block; font-size:13px; color:var(--muted); font-weight:600; }
+.result { margin-top:14px; border-left:3px solid var(--alert); background:var(--alert-soft); padding:10px 14px; border-radius:0 10px 10px 0; font-size:15px; max-width:860px; }
+.result b { color:var(--alert); }
+
+.exc { background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:16px 18px; max-width:860px; display:grid; gap:10px; }
+.exc dl { margin:0; display:grid; grid-template-columns:150px minmax(0,1fr); gap:0; }
+.exc dt, .exc dd { margin:0; padding:8px 0; border-top:1px solid var(--rule); font-size:15px; }
+.exc dt { color:var(--muted); font-size:13.5px; font-weight:600; }
+.exc dd.exp { color:var(--a); font-weight:600; }
+
+.steps { list-style:none; margin:0; padding:0; max-width:860px; counter-reset:s; }
+.steps li { display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; padding:10px 0; border-top:1px solid var(--rule); counter-increment:s; }
+.steps li::before { content:counter(s); font-weight:600; color:var(--a); font-size:17px; }
+.steps b { font-size:16.5px; display:block; } .steps span { font-size:14.5px; color:var(--muted); }
+
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+@media (max-width:760px) {
+  .sa { grid-template-columns:1fr; }
+  .lanes2 { grid-template-columns:1fr; gap:6px; }
+  .dir.up { justify-content:flex-start; text-align:left; }
+  .anti { grid-template-columns:1fr; gap:18px; }
+  .exc dl { grid-template-columns:1fr; } .exc dd { border-top:0; padding-top:0; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg>TH8 · Enterprise vs Solution Architecture</p>
+    <h1>EA ให้ทิศ · <em>SA ทำให้สร้างได้จริง</em></h1>
+    <p class="lead">สองบทบาทนี้ไม่ใช่ให้เลือกอย่างใดอย่างหนึ่ง ข้อมูลต้องไหลทั้งขาลงและขาขึ้น ตลอดการส่งมอบ ไม่ใช่แค่ตอนขออนุมัติแบบ</p>
+    <div class="flow" role="img" aria-label="EA ครอบทั้งองค์กร ส่งทิศ มาตรฐาน และของกลางลงไปที่สามโครงการ โครงการส่งข้อจำกัดและข้อยกเว้นกลับขึ้นไป">
+      <div class="ea">
+        <div class="h"><b>EA · ทั้งองค์กร</b><span>องค์กรไปถูกทางไหม</span></div>
+        <div class="chips"><span>Cloud-first</span><span>API-first</span><span>ข้อมูลลูกค้าเก็บในประเทศ</span><span>มาตรฐานความปลอดภัย</span><span>reference architecture</span><span>ของกลางที่ใช้ซ้ำได้</span></div>
+      </div>
+      <div class="lanes2">
+        <div class="dir down"><span class="ms" aria-hidden="true">south</span><span><b>ส่งลง:</b> ทิศ · มาตรฐาน · ของกลาง</span></div>
+        <div class="dir up"><span><b>ส่งขึ้น:</b> ข้อจำกัดหน้างาน · ข้อยกเว้น · ความเสี่ยง</span><span class="ms" aria-hidden="true">north</span></div>
+      </div>
+      <div class="sa">
+        <div><span class="lab">SA · โครงการ 1</span><b>พอร์ทัลลูกค้า</b><span>ออกแบบ end-to-end ในกรอบ EA</span></div>
+        <div><span class="lab">SA · โครงการ 2</span><b>ระบบจองที่จอดรถ</b><span>เลือก trade-off ให้พอดีโจทย์</span></div>
+        <div><span class="lab">SA · โครงการ 3</span><b>ระบบจัดการทรัพย์สิน</b><span>ดู security · performance · availability</span></div>
+      </div>
+      <p class="out"><span class="ms" aria-hidden="true">arrow_forward</span><span><b>ผลลัพธ์:</b> โซลูชันที่สอดคล้องกัน คงเส้นคงวา และมีคุณค่าทั้งองค์กร</span></p>
+    </div>
+    <p class="cap">ตัวอย่างสามโครงการมาจากภาพต้นฉบับ · ลูกศรขาขึ้นมาจากข้อความในโพสต์ ภาพต้นฉบับไม่ได้วาด</p>
+  </section>
+
+  <section>
+    <h2>คนละคำถาม คนละขอบเขต</h2>
+    <div class="cmp"><table>
+      <thead><tr><th></th><th class="e">Enterprise Architecture</th><th class="s">Solution Architecture</th></tr></thead>
+      <tbody>
+        <tr class="q"><td>คำถามหลัก</td><td>องค์กรไปถูกทางไหม</td><td>ออกแบบถูกตัว และถูกวิธีไหม</td></tr>
+        <tr><td>ขอบเขต</td><td>ทั้งองค์กร หลายระบบ หลายโดเมน</td><td>โซลูชัน โครงการ หรือ capability เดียว</td></tr>
+        <tr><td>ผลงาน</td><td>หลักการ มาตรฐาน target / reference architecture roadmap</td><td>แบบ end-to-end ทางเลือกเทคโนโลยี NFR แผน integration</td></tr>
+        <tr><td>ดูแล</td><td>พอร์ตเทคโนโลยี การใช้ซ้ำ ความเสี่ยงเชิงกลยุทธ์</td><td>ความเป็นไปได้ การทำตามมาตรฐาน การส่งมอบ</td></tr>
+        <tr><td>ส่งให้อีกฝ่าย</td><td>ทิศ มาตรฐาน ของกลาง</td><td>ข้อจำกัด ข้อยกเว้น ข้อเสนอปรับมาตรฐาน</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ขาดฝั่งไหนก็พัง</h2>
+    <div class="anti">
+      <div><h3><span class="ms" aria-hidden="true">domain</span>EA ที่ไม่ฟัง SA</h3>
+        <p><b>ทำอะไร</b>ตั้งมาตรฐานโดยไม่ดูว่าหน้างานทำได้แค่ไหน</p>
+        <p><b>เกิดอะไร</b>แผนลอยจากการส่งมอบ ทีมเลี่ยงกฎ</p></div>
+      <div><h3><span class="ms" aria-hidden="true">deployed_code</span>SA ที่ไม่ดู EA</h3>
+        <p><b>ทำอะไร</b>ตัดสินใจเฉพาะโครงการ ไม่ดูผลต่อทั้งองค์กร</p>
+        <p><b>เกิดอะไร</b>แต่ละระบบดี แต่ทั้งองค์กรแย่ลง</p></div>
+    </div>
+    <p class="result"><b>ผลรวม:</b> เทคโนโลยีแตกกระจาย ความสามารถซ้ำ ความซับซ้อนเกินจำเป็น และ technical debt ที่โตขึ้นทุกปี</p>
+  </section>
+
+  <section>
+    <h2>ข้อยกเว้นที่ดี มีวันหมดอายุ</h2>
+    <div class="exc">
+      <dl>
+        <dt>มาตรฐาน EA</dt><dd>ระบบใหม่ดึงข้อมูลผ่าน API</dd>
+        <dt>ข้อจำกัดที่ SA เจอ</dt><dd>core banking เก่ายังไม่มี API ยอดคงเหลือ</dd>
+        <dt>ข้อยกเว้น</dt><dd>พอร์ทัลลูกค้าใช้ batch ทุก 15 นาที</dd>
+        <dt>หมดอายุ</dt><dd class="exp">6 เดือน แล้วต้องย้ายไป API</dd>
+        <dt>ย้อนกลับไปที่ EA</dt><dd>อีก 2 โครงการขอข้อยกเว้นเดียวกัน จึงเพิ่ม core API layer เข้า roadmap ไตรมาสหน้า</dd>
+      </dl>
+    </div>
+    <p class="cap">ธนาคารขนาดกลาง <span class="tag">ตัวอย่าง</span></p>
+  </section>
+
+  <section>
+    <h2>เริ่มจาก 4 อย่างนี้</h2>
+    <ol class="steps">
+      <li><div><b>ให้ EA เข้าตั้งแต่ช่วงเลือกเทคโนโลยี</b><span>วัด % โครงการที่ EA เข้าก่อน solution design (ต้องวัด baseline ก่อน)</span></div></li>
+      <li><div><b>ทำ reference architecture 3–5 แบบที่ใช้บ่อย</b><span>EA ร่วมเขียนกับ SA อาวุโส ให้ตรงหน้างาน</span></div></li>
+      <li><div><b>ทะเบียนข้อยกเว้น พร้อมวันหมดอายุ</b><span>ทบทวนทุกไตรมาส ดูว่ามีกี่ข้อเลยกำหนด</span></div></li>
+      <li><div><b>ข้อยกเว้นซ้ำ 3 ครั้ง ให้ปรับมาตรฐาน</b><span>ข้อยกเว้นคือข้อมูลป้อนกลับ ไม่ใช่ความผิดของ SA</span></div></li>
+    </ol>
+    <p class="cap">องค์กรเล็กที่คนเดียวทำทั้งสองบทบาท ให้แยก "หมวก" ไม่ต้องแยกคน</p>
+  </section>
+
+  <section class="close">
+    <p class="q">ที่องค์กรคุณ EA กับ SA คุยกันตลอดการส่งมอบ หรือเจอกันแค่ตอนอนุมัติแบบ</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: โพสต์และ infographic "Enterprise Architecture vs Solution Architecture" (ผู้เขียนไม่ระบุ) · TOGAF Architecture Governance (The Open Group) · โน้ต 2026-11-23-ea-vs-sa-direction-and-design</p>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>th8 Product Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one fictional Thai group (กลุ่มไทยรุ่งเรือง, สมมติ) runs through every product, so each tab reads like a case:
+   A ปัญหาวันนี้ → B วิธีทำ (steps + real artefacts) → C ข้อมูลตัวอย่าง → D หน้าจอที่ลูกค้าเห็น → E ได้อะไร → F ทำไมต้องตอนนี้
+   → G ถ้าไม่ใช้ th8. Tabs switch products; #p1…#p6 deep-link. Screens are HTML mock-ups with sample numbers. */
+:root { --bg:#f2f4f7; --paper:#ffffff; --ink:#142030; --muted:#5a6676; --rule:#dbe1e8;
+  --a:#0d7a6f; --a-soft:#d9f0ec; --b:#2458a6; --b-soft:#e0e9f7; --c:#b8730f; --c-soft:#f8ecd6; --alert:#c0392b; --alert-soft:#f8e1de;
+  --scr:#f7f8fa; --code:#1d2733; --codefg:#dce6f2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1319; --paper:#17202a; --ink:#e6ebf2; --muted:#9aa5b4; --rule:#2b3542;
+  --a:#4fc7b6; --a-soft:#123430; --b:#78a3e6; --b-soft:#1a2942; --c:#e8ad55; --c-soft:#38290f; --alert:#f08273; --alert-soft:#41221e;
+  --scr:#121a23; --code:#0b1118; --codefg:#cfdbe8; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1319; --paper:#17202a; --ink:#e6ebf2; --muted:#9aa5b4; --rule:#2b3542;
+  --a:#4fc7b6; --a-soft:#123430; --b:#78a3e6; --b-soft:#1a2942; --c:#e8ad55; --c-soft:#38290f; --alert:#f08273; --alert-soft:#41221e;
+  --scr:#121a23; --code:#0b1118; --codefg:#cfdbe8; color-scheme: dark; }
+.tabs { display:flex; flex-wrap:wrap; gap:6px; position:sticky; top:env(safe-area-inset-top,0px); z-index:5; background:var(--bg); padding:8px 0; border-bottom:1px solid var(--rule); }
+.tabs button { font:inherit; font-size:14px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:999px; padding:6px 14px; cursor:pointer; }
+.tabs button[aria-selected="true"] { background:var(--a); border-color:var(--a); color:var(--paper); font-weight:700; }
+.tabs button:focus-visible { outline:2px solid var(--b); outline-offset:2px; }
+.co { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.co div { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:10px 12px; font-size:14px; min-width:0; }
+.co b { display:block; font-size:18px; }
+.pane { display:grid; gap:40px; }
+.blk { display:grid; gap:12px; }
+.k { font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--a); text-transform:uppercase; }
+.story { background:var(--paper); border-left:4px solid var(--alert); border-radius:0 10px 10px 0; padding:14px 16px; font-size:15.5px; line-height:1.65; }
+.steps { margin:0; padding:0; list-style:none; display:grid; gap:0; counter-reset:s; }
+.steps li { counter-increment:s; display:grid; grid-template-columns:34px minmax(0,1fr); gap:12px; padding:10px 0; border-top:1px solid var(--rule); font-size:15px; }
+.steps li::before { content:counter(s); width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--paper); display:grid; place-items:center; font-weight:700; font-size:13px; }
+.steps b { display:block; }
+.steps small { color:var(--muted); font-size:13px; }
+pre.code { background:var(--code); color:var(--codefg); border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.55; overflow-x:auto; margin:0; font-family:ui-monospace,Menlo,monospace; }
+.scr { background:var(--scr); border:1px solid var(--rule); border-radius:12px; overflow:hidden; min-width:0; }
+.scr > .bar { display:flex; gap:6px; align-items:center; padding:8px 12px; background:var(--paper); border-bottom:1px solid var(--rule); font-size:13px; font-weight:700; }
+.scr > .bar i { width:10px; height:10px; border-radius:50%; background:var(--rule); display:inline-block; }
+.scr > .bar span { margin-left:6px; } .scr > .bar em { margin-left:auto; font-style:normal; font-weight:400; color:var(--muted); font-size:12px; }
+.scr > .in { padding:12px; display:grid; gap:10px; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.kpis div { background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:8px 10px; font-size:12.5px; color:var(--muted); }
+.kpis b { display:block; font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums; }
+.kpis .bad b { color:var(--alert); } .kpis .ok b { color:var(--a); } .kpis .warn b { color:var(--c); }
+table.m { width:100%; border-collapse:collapse; font-size:13px; background:var(--paper); }
+table.m th { text-align:left; font-weight:700; color:var(--muted); font-size:12px; padding:6px 8px; border-bottom:1px solid var(--rule); }
+table.m td { padding:6px 8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+table.m td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.wrapx { overflow-x:auto; border-radius:8px; border:1px solid var(--rule); }
+@media (max-width:820px) { .wrapx table.m { min-width:560px; } }
+.pill { display:inline-block; font-size:11.5px; font-weight:700; border-radius:999px; padding:1px 8px; white-space:nowrap; }
+.pill.ok { background:var(--a-soft); color:var(--a); } .pill.bad { background:var(--alert-soft); color:var(--alert); } .pill.warn { background:var(--c-soft); color:var(--c); } .pill.na { background:var(--rule); color:var(--muted); }
+.grid6 { display:grid; grid-template-columns:120px repeat(4,minmax(0,1fr)); font-size:12.5px; background:var(--paper); border:1px solid var(--rule); border-radius:8px; overflow:hidden; }
+.grid6 > span { padding:6px 8px; border-bottom:1px solid var(--rule); text-align:center; }
+.grid6 > span.h { font-weight:700; color:var(--muted); } .grid6 > span.e { text-align:left; font-weight:600; }
+.chat { display:grid; gap:8px; background:#e8eef4; border-radius:10px; padding:12px; }
+@dark { .chat { background:#101820; } }
+.q { justify-self:end; background:#06c755; color:#fff; padding:8px 12px; border-radius:14px 14px 2px 14px; font-size:14px; max-width:85%; }
+.a { background:var(--paper); border:1px solid var(--rule); padding:10px 12px; border-radius:14px 14px 14px 2px; font-size:14px; max-width:92%; display:grid; gap:6px; }
+.a b.big { font-size:22px; }
+.a .meta { font-size:12px; color:var(--muted); display:grid; gap:2px; border-top:1px solid var(--rule); padding-top:6px; }
+.cash { display:grid; gap:6px; }
+.cbars { position:relative; display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:4px; align-items:end; height:180px; border-bottom:2px solid var(--ink); }
+.cbars i { display:block; background:var(--b); border-radius:3px 3px 0 0; position:relative; }
+.cbars i.tax { background:var(--c); } .cbars i.low { background:var(--alert); }
+.cbars i span { position:absolute; top:-17px; left:50%; transform:translateX(-50%); font-size:11px; font-style:normal; color:var(--muted); white-space:nowrap; }
+.cbars .th { position:absolute; left:0; right:0; border-top:2px dashed var(--alert); bottom:44.4%; }
+.cbars .th em { position:absolute; right:0; top:-17px; font-size:11px; font-style:normal; color:var(--alert); background:var(--scr); padding:0 4px; }
+.cweeks { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:4px; font-size:11px; color:var(--muted); text-align:center; }
+.note { background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--b); border-radius:0 8px 8px 0; padding:10px 12px; font-size:14px; line-height:1.6; }
+.wf { display:grid; gap:4px; }
+.wf .r { display:grid; grid-template-columns:200px minmax(0,1fr) 70px; gap:10px; align-items:center; font-size:13px; }
+.wf .t { height:18px; position:relative; }
+.wf .t i { position:absolute; top:0; bottom:0; border-radius:2px; }
+.wf b { text-align:right; font-variant-numeric:tabular-nums; }
+.ba { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.ba div { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px; display:grid; gap:4px; font-size:13.5px; }
+.ba .from { color:var(--muted); text-decoration:line-through; font-size:15px; } .ba .to { color:var(--a); font-size:22px; font-weight:700; }
+.alt { width:100%; }
+.alt td:first-child { font-weight:700; white-space:nowrap; }
+.alt tr.th8 td { background:var(--a-soft); }
+.why { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.why div { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px; font-size:14px; }
+.why b { display:block; font-size:15.5px; margin-bottom:2px; }
+.ov td:first-child { white-space:nowrap; font-weight:700; }
+.ov a { color:var(--b); }
+@media (max-width:820px) {
+  .co { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .two, .why, .ba { grid-template-columns:minmax(0,1fr); }
+  .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .grid6 { grid-template-columns:96px repeat(4,minmax(0,1fr)); }
+  .wf .r { grid-template-columns:120px minmax(0,1fr) 54px; font-size:12px; }
+  .cbars i span { display:none; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">th8.ai · product playbook</p>
+    <h1>6 product เห็นภาพทีละตัว</h1>
+    <p class="lead">ทุกแท็บเล่าด้วยบริษัทสมมติเดียวกัน: ปัญหาวันนี้ วิธีทำ ข้อมูลตัวอย่าง หน้าจอที่ลูกค้าเห็น สิ่งที่ได้ ทำไมต้องตอนนี้ และถ้าไม่ใช้ th8 จะเป็นอย่างไร</p>
+    <div class="co">
+      <div>บริษัทตัวอย่าง<b>กลุ่มไทยรุ่งเรือง</b>สมมติ ไม่มีอยู่จริง</div>
+      <div>รายได้ต่อปี<b>฿8,000 ล้าน</b>อาหารแปรรูป ขายเข้า modern trade</div>
+      <div>บริษัทในกลุ่ม<b>6 แห่ง</b>แม่ใช้ SAP ECC · ลูก 5 แห่งใช้ Express</div>
+      <div>ผู้ขาย<b>1,180 ราย</b>เป็น SME 712 ราย</div>
+    </div>
+    <p class="cap">ตัวเลขทุกตัวในหน้านี้เป็นข้อมูลตัวอย่าง <span class="tag">ตัวอย่าง</span> ยกเว้นข้อเท็จจริงด้านกฎและเส้นตายที่มาจากรายงานวิจัย ซึ่งระบุไว้ตรงจุด</p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="เลือก product">
+    <button role="tab" id="t-p0" aria-controls="p0" aria-selected="true">ภาพรวม</button>
+    <button role="tab" id="t-p1" aria-controls="p1" aria-selected="false">1 Data Hub</button>
+    <button role="tab" id="t-p2" aria-controls="p2" aria-selected="false">2 ถามตอบตัวเลข</button>
+    <button role="tab" id="t-p3" aria-controls="p3" aria-selected="false">3 เงินสด 13 สัปดาห์</button>
+    <button role="tab" id="t-p4" aria-controls="p4" aria-selected="false">4 จ่าย SME ตรงเวลา</button>
+    <button role="tab" id="t-p5" aria-controls="p5" aria-selected="false">5 ปิดงบ + ตรวจ JE</button>
+    <button role="tab" id="t-p6" aria-controls="p6" aria-selected="false">6 กำไรรายลูกค้า</button>
+  </nav>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section class="pane" id="p0" role="tabpanel" aria-labelledby="t-p0">
+    <div class="blk">
+      <h2>ภาพรวม: 6 product ในหนึ่งตาราง</h2>
+      <div class="panel scroll"><table class="t ov">
+        <thead><tr><th>Product</th><th>แก้ปัญหา</th><th>ลูกค้าเห็นอะไร</th><th>ได้อะไร (ตัวอย่าง)</th><th>คนซื้อ</th></tr></thead>
+        <tbody>
+          <tr><td>1 Data Hub</td><td>ข้อมูลการเงินกระจาย 2 ระบบ รวมงบด้วยมือ และทางดึงข้อมูล SAP แบบเดิมจะถูกปิด</td><td>หน้า Hub Health: ทุกบริษัททุกเดือน ตรงกับระบบบัญชีไหม</td><td>รวมงบจาก 4 วันเหลือ 1 วัน</td><td>Head of Data, CFO</td></tr>
+          <tr><td>2 ถามตอบตัวเลข</td><td>ถามตัวเลขเดียวกันได้ 3 คำตอบ AI ตอบผิดแบบเงียบ</td><td>ถามใน LINE ได้คำตอบพร้อมที่มาและเจ้าของ</td><td>ตอบคำถามผู้บริหารจาก 2 วันเหลือ 2 นาที</td><td>CFO, FP&amp;A</td></tr>
+          <tr><td>3 เงินสด 13 สัปดาห์</td><td>รู้ว่าเงินจะขาดก่อนแค่ 1–2 สัปดาห์</td><td>กราฟ 13 สัปดาห์ + สรุปภาษาไทยทุกวันจันทร์</td><td>เห็นช่องโหว่ล่วงหน้า 5 สัปดาห์</td><td>CFO, Treasurer</td></tr>
+          <tr><td>4 จ่าย SME ตรงเวลา</td><td>จ่าย SME เกินกรอบ credit term ของ กขค. โดยไม่รู้ตัว 50 ทวิ ไม่ครบ</td><td>รายชื่อผู้ขายที่ใกล้และเกินกรอบ</td><td>รายการเกินกรอบจาก 46 เหลือ 5 ต่อเดือน</td><td>Financial Controller, AP</td></tr>
+          <tr><td>5 ปิดงบ + ตรวจ JE</td><td>ปิดงบช้า ผู้สอบบัญชีเจอรายการผิดปกติทีหลัง</td><td>ปฏิทินปิดงบผูกเส้นตาย SET + รายการ JE ที่น่าสงสัย</td><td>ปิดงบจาก 9 วันเหลือ 5 วัน</td><td>Controller, Internal audit</td></tr>
+          <tr><td>6 กำไรรายลูกค้า</td><td>ลูกค้ารายใหญ่ดูกำไรดี แต่หลังหักค่าใช้จ่ายแฝงแทบไม่เหลือ</td><td>กราฟน้ำตกกำไรต่อลูกค้า × สินค้า</td><td>รู้ว่าลูกค้าและสินค้าไหนขาดทุนจริง</td><td>CFO, Commercial director</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="blk">
+      <h2>ทำไมต้องเป็น th8 และเมื่อไรไม่ต้อง</h2>
+      <div class="why">
+        <div><b>รู้ของไทย</b>ไฟล์จาก Express, ผังบัญชีไทย, e-Tax, 50 ทวิ, ปฏิทินภาษี, credit term ของ กขค. เครื่องมือต่างประเทศไม่มี</div>
+        <div><b>ลูกค้าเป็นเจ้าของ</b>โค้ด dbt และข้อมูลอยู่บนระบบของลูกค้า ทีมลูกค้าแก้ต่อเองได้ ไม่ติด license</div>
+        <div><b>วัดผลเทียบ baseline</b>ทุก product เริ่มจากวัดวันนี้ แล้ววัดซ้ำวันที่ 90 ตัวเลขผ่านการรับรองของฝ่ายการเงิน</div>
+        <div><b>ราคาอยู่ตรงกลาง</b>ถูกกว่าเครื่องมือระดับโลกรวมค่าติดตั้ง และเล็กกว่าโครงการ SI หลายล้าน</div>
+      </div>
+      <p class="cap"><b>เมื่อไรไม่ต้องใช้ th8:</b> ถ้าลูกค้ามีทีม data ที่รู้ทั้ง SAP และบัญชีอยู่แล้ว ทำเองได้ th8 ขายเฉพาะ package และชุดคำถามทดสอบ · ถ้าลูกค้ากำลังซื้อ BlackLine หรือ Anaplan กับ Big Four อยู่แล้ว th8 ไม่ควรแข่ง ให้ทำชั้นข้อมูลป้อนเครื่องมือนั้นแทน <span class="tag">ความเห็น</span></p>
+    </div>
+  </section>
+
+  <!-- ===== P1 DATA HUB ===== -->
+  <section class="pane" id="p1" role="tabpanel" aria-labelledby="t-p1" hidden>
+    <div class="blk"><p class="k">A · ปัญหาวันนี้</p>
+      <h2>SAP Extraction Rescue + Finance Data Hub</h2>
+      <p class="story">ทุกวันที่ 3 ของเดือน ทีม data ดึงบัญชีแยกประเภทจาก SAP ผ่าน connector ของ Azure Data Factory ส่วนบริษัทลูกอีก 5 แห่งส่งไฟล์ Excel ที่ export จาก Express มาทางอีเมล Financial Controller ใช้ 4 วันจับคู่ผังบัญชีด้วยมือก่อนรวมงบ ถ้ามีบัญชีใหม่ที่ไม่เคย map ตัวเลขก็หายไปเงียบ ๆ และ connector ตัวที่ใช้อยู่ดึงข้อมูลผ่าน ODP-RFC ซึ่ง SAP ประกาศห้ามใช้ ทางสำรองหมดราว ธ.ค. 2026 <span class="tag">วันที่จากแหล่งทุติยภูมิ ต้องยืนยัน</span></p></div>
+
+    <div class="blk"><p class="k">B · วิธีทำ</p>
+      <ol class="steps">
+        <li><span><b>สแกน pipeline ที่มีอยู่</b>รัน report ตาม SAP Note 3439624 ดูว่า pipeline ไหนใช้ ODP-RFC <small>สัปดาห์ 1</small></span></li>
+        <li><span><b>เลือกเส้นทางใหม่ทีละ pipeline</b>ODP-OData, SLT, BW Open Hub หรือ SAP BDC ตามงบและ license ที่ลูกค้ามี <small>สัปดาห์ 2–3</small></span></li>
+        <li><span><b>Bronze: เก็บข้อมูลดิบ</b>ACDOCA / BSEG จาก SAP และไฟล์ GL จาก Express เก็บตามงวด ไม่แก้อะไร <small>สัปดาห์ 4–5</small></span></li>
+        <li><span><b>Silver: ตารางจับคู่ผังบัญชี</b>บัญชีของแต่ละบริษัท → บัญชีกลางของกลุ่ม มีวันที่มีผลและผู้อนุมัติ แก้ผ่าน pull request <small>สัปดาห์ 5–7</small></span></li>
+        <li><span><b>Gold: งบทดลองกลุ่ม</b>ตามบริษัทและงวด แปลงสกุลเงิน ตัดรายการระหว่างกัน <small>สัปดาห์ 7–9</small></span></li>
+        <li><span><b>ด่านตรวจทุกครั้งที่โหลด</b>งบทดลองใน Hub ต้องเท่ากับระบบต้นทางทุกบาท ไม่มีบัญชีที่ยังไม่ map เดบิตเท่ากับเครดิต ถ้าไม่ผ่าน ไม่ปล่อยข้อมูลออก <small>สัปดาห์ 9–10</small></span></li>
+      </ol>
+      <pre class="code">models:
+  - name: gold_trial_balance          # งบทดลองกลุ่ม ตามบริษัท × งวด × บัญชีกลาง
+    tests:
+      - th8.tb_equals_source:         # ยอดรวมต้องเท่ากับ SAP / Express ทุกงวด
+          tolerance_thb: 0
+      - th8.no_unmapped_accounts      # มีบัญชีที่ยังไม่ map = หยุดโหลด
+      - th8.debit_equals_credit</pre>
+    </div>
+
+    <div class="blk"><p class="k">C · ข้อมูลตัวอย่าง</p>
+      <div class="two">
+        <div><h3>เข้า: ไฟล์ GL จาก Express (บริษัทลูก 2)</h3><div class="wrapx"><table class="m"><thead><tr><th>บัญชี</th><th>ชื่อบัญชี</th><th>งวด</th><th class="n">ยอด (บาท)</th></tr></thead><tbody>
+          <tr><td>4110-01</td><td>ขายสินค้า-ในประเทศ</td><td>10/2569</td><td class="n">12,450,000</td></tr>
+          <tr><td>4110-02</td><td>ขายสินค้า-ส่งออก</td><td>10/2569</td><td class="n">3,120,000</td></tr>
+          <tr><td>5110-00</td><td>ต้นทุนขาย</td><td>10/2569</td><td class="n">-11,030,000</td></tr>
+          <tr><td>1190-05</td><td>เงินทดรองจ่ายพนักงาน</td><td>10/2569</td><td class="n">12,400</td></tr></tbody></table></div></div>
+        <div><h3>ตารางจับคู่ผังบัญชี (silver)</h3><div class="wrapx"><table class="m"><thead><tr><th>บัญชีบริษัท</th><th>บัญชีกลาง</th><th>มีผล</th><th>อนุมัติ</th></tr></thead><tbody>
+          <tr><td>4110-01</td><td>400100 รายได้ขายในประเทศ</td><td>1/2569</td><td>Controller</td></tr>
+          <tr><td>4110-02</td><td>400200 รายได้ขายส่งออก</td><td>1/2569</td><td>Controller</td></tr>
+          <tr><td>5110-00</td><td>500100 ต้นทุนขาย</td><td>1/2569</td><td>Controller</td></tr>
+          <tr><td>1190-05</td><td><span class="pill bad">ยังไม่ map</span></td><td>—</td><td>—</td></tr></tbody></table></div></div>
+      </div></div>
+
+    <div class="blk"><p class="k">D · หน้าจอที่ลูกค้าเห็น</p>
+      <div class="scr"><div class="bar"><i></i><i></i><i></i><span>Hub Health · กลุ่มไทยรุ่งเรือง</span><em>อัปเดต 18 พ.ย. 2569 06:00</em></div>
+        <div class="in">
+          <div class="kpis"><div class="ok">งวดที่ตรงกับระบบบัญชี<b>23 / 24</b></div><div class="bad">บัญชีที่ยังไม่ map<b>1</b></div><div class="warn">pipeline เสี่ยงถูก SAP ปิด<b>3 / 7</b></div></div>
+          <div class="grid6" role="table" aria-label="สถานะการกระทบยอดรายบริษัทรายเดือน">
+            <span class="h e">บริษัท</span><span class="h">ก.ค.</span><span class="h">ส.ค.</span><span class="h">ก.ย.</span><span class="h">ต.ค.</span>
+            <span class="e">แม่ (SAP)</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
+            <span class="e">ลูก 1</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
+            <span class="e">ลูก 2</span><span>✓</span><span>✓</span><span>✓</span><span><span class="pill bad">ต่าง 12,400</span></span>
+            <span class="e">ลูก 3</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
+            <span class="e">ลูก 4</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
+            <span class="e">ลูก 5</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
+          </div>
+          <p class="note">ลูก 2 เดือน ต.ค.: ยอดใน Hub ต่างจาก Express 12,400 บาท เพราะบัญชี 1190-05 ยังไม่ได้จับคู่ · ส่งคำขอ map ให้ Controller แล้ว ตัวเลข ต.ค. ของกลุ่มยังไม่ปล่อยให้ dashboard จนกว่าจะอนุมัติ</p>
+        </div></div></div>
+
+    <div class="blk"><p class="k">E · ลูกค้าได้อะไร <span class="tag">เป้าตัวอย่าง</span></p>
+      <div class="ba"><div>รวมงบกลุ่ม<span class="from">4 วัน</span><span class="to">1 วัน</span></div><div>บัญชีที่หลุดโดยไม่รู้ตัว<span class="from">ไม่รู้ว่ามีกี่บัญชี</span><span class="to">0 (ถูกหยุดที่ด่าน)</span></div><div>หลักฐานให้ผู้สอบบัญชี<span class="from">ไฟล์ Excel</span><span class="to">lineage + ผลทดสอบทุกงวด</span></div></div></div>
+
+    <div class="blk"><p class="k">F · ทำไมต้องตอนนี้</p>
+      <p>ทางสำรองของ SAP หมดราว ธ.ค. 2026 · SAP ECC หมดการดูแลปี 2027 · มาตรฐานสอบบัญชีใหม่ (PCAOB มีผลแล้ว, IAASB กำลังรับฟังความเห็น) ถามว่าข้อมูลที่ใช้วิเคราะห์เชื่อได้ไหม · product อื่นทุกตัวต้องใช้ Hub นี้</p></div>
+
+    <div class="blk"><p class="k">G · ถ้าไม่ใช้ th8</p>
+      <div class="panel scroll"><table class="t alt"><thead><tr><th>ทางเลือก</th><th>เกิดอะไรขึ้น</th></tr></thead><tbody>
+        <tr><td>ไม่ทำอะไร</td><td>วันที่ทางสำรองหมด pipeline หยุด dashboard ผู้บริหารว่างในช่วงปิดงบ ต้องกลับไปใช้ Excel</td></tr>
+        <tr><td>ทีมลูกค้าทำเอง</td><td>ทำได้ถ้ามีคนที่รู้ทั้ง SAP extraction และบัญชีกลุ่ม ซึ่งหายาก ใช้เวลาประมาณ 4–6 เดือน</td></tr>
+        <tr><td>SAP BDC อย่างเดียว</td><td>แก้เรื่องดึงข้อมูล SAP ได้ แต่ไม่รวมไฟล์จาก Express และไม่มีตารางจับคู่ผังบัญชีของกลุ่ม</td></tr>
+        <tr><td>รวมในโครงการ SI / Big Four</td><td>ทำได้ครบ แต่มักมาเป็นส่วนหนึ่งของโครงการ S/4 หลายล้าน และต้องรอคิว</td></tr>
+        <tr class="th8"><td>th8</td><td>package ที่ทำไว้แล้ว ราคาคงที่ 10–13 สัปดาห์ โค้ดเป็นของลูกค้า และเป็นฐานให้ product 2–6</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <!-- ===== P2 Q&A ===== -->
+  <section class="pane" id="p2" role="tabpanel" aria-labelledby="t-p2" hidden>
+    <div class="blk"><p class="k">A · ปัญหาวันนี้</p>
+      <h2>Thai Finance Metric Catalog + ถามตอบที่คุมได้</h2>
+      <p class="story">CEO ถามในกลุ่ม LINE ว่า "กำไรขั้นต้นไตรมาส 3 เท่าไร" ได้สามคำตอบ ฝ่ายขายบอก 25.3% ฝ่ายบัญชีบอก 23.8% ทีม BI บอก 24.6% ทุกคนถูกตามนิยามของตัวเอง ฝ่ายขายไม่หัก rebate ฝ่ายบัญชีหักค่า listing ด้วย BI รวมรายได้อื่นเข้าไป พอลองให้ AI อ่าน Excel ตอบ ได้ 26% ซึ่งผิดแต่ดูน่าเชื่อ งานวิจัยปี 2026 พบว่า AI ที่เขียน SQL เองบนข้อมูลการเงินจริงตอบถูกไม่ถึง 50% แม้คำสั่งจะรันผ่านกว่า 99%</p></div>
+
+    <div class="blk"><p class="k">B · วิธีทำ</p>
+      <ol class="steps">
+        <li><span><b>Workshop ตกลงนิยาม</b>CFO, บัญชี, ขาย นั่งด้วยกัน 2 ครั้ง ได้นิยาม KPI 30–40 ตัว แต่ละตัวมีเจ้าของคนเดียว</span></li>
+        <li><span><b>เขียนนิยามเป็นโค้ด</b>ใช้ MetricFlow (open source ตั้งแต่ ต.ค. 2025) ผูกกับบัญชีกลางใน Hub</span></li>
+        <li><span><b>สร้างชุดคำถามทดสอบภาษาไทย 150 ข้อ</b>พร้อมคำตอบที่ถูก รวมคำถามที่ระบบต้องถามกลับหรือปฏิเสธ เช่น งวดที่ยังปิดไม่เสร็จ</span></li>
+        <li><span><b>ถามตอบผ่าน metric เท่านั้น</b>AI แปลคำถามเป็น "metric + บริษัท + งวด" ตรวจชื่อกับข้อมูลหลักก่อน แล้วให้ metric engine คำนวณ AI ไม่เขียน SQL เอง</span></li>
+        <li><span><b>ทดสอบทุกครั้งที่แก้</b>รันชุดคำถาม 150 ข้อก่อนปล่อย ถ้าความแม่นตก ไม่ปล่อย</span></li>
+      </ol>
+      <pre class="code">metric: gross_margin_pct
+label_th: อัตรากำไรขั้นต้น
+owner: Financial Controller
+formula: (รายได้สุทธิ - ต้นทุนขาย) / รายได้สุทธิ
+revenue: บัญชีกลาง 400000-449999 หัก rebate 460000-469999
+excludes: รายได้อื่น 480000+ , ค่า listing (เป็นค่าใช้จ่ายขาย)
+version: 3   # เปลี่ยนนิยามต้องผ่านการอนุมัติของเจ้าของ</pre>
+    </div>
+
+    <div class="blk"><p class="k">C · ข้อมูลตัวอย่าง: ชุดคำถามทดสอบ</p>
+      <div class="wrapx"><table class="m"><thead><tr><th>คำถาม</th><th>คำตอบที่ถูก</th><th>ระบบตอบ</th><th>ผล</th></tr></thead><tbody>
+        <tr><td>กำไรขั้นต้นไตรมาส 3 ปี 69 ของกลุ่ม</td><td>24.1%</td><td>24.1%</td><td><span class="pill ok">ผ่าน</span></td></tr>
+        <tr><td>ยอดขายส่งออกเดือน ต.ค. บริษัทลูก 2</td><td>3.12 ล้าน</td><td>3.12 ล้าน</td><td><span class="pill ok">ผ่าน</span></td></tr>
+        <tr><td>DSO ของห้าง A</td><td>52 วัน</td><td>52 วัน</td><td><span class="pill ok">ผ่าน</span></td></tr>
+        <tr><td>กำไรขั้นต้นปี 2026</td><td>ถามกลับ: ปีบัญชีหรือปีปฏิทิน</td><td>ถามกลับ</td><td><span class="pill ok">ผ่าน</span></td></tr>
+        <tr><td>EBITDA เดือนนี้</td><td>ปฏิเสธ: งวด พ.ย. ยังไม่ปิด</td><td>ปฏิเสธ</td><td><span class="pill ok">ผ่าน</span></td></tr>
+        <tr><td>ค่าขนส่งไตรมาสก่อน</td><td>8.4 ล้าน</td><td>11.2 ล้าน (รวมขนส่งขาเข้า)</td><td><span class="pill bad">ไม่ผ่าน</span></td></tr>
+      </tbody></table></div>
+      <p class="cap">ผลรวมเดือนนี้: ผ่าน 142 จาก 150 ข้อ (94.7%) · ข้อที่ไม่ผ่านถูกส่งให้เจ้าของ metric แก้นิยาม</p></div>
+
+    <div class="blk"><p class="k">D · หน้าจอที่ลูกค้าเห็น</p>
+      <div class="two">
+        <div class="scr"><div class="bar"><i></i><i></i><i></i><span>LINE · th8 Finance</span></div>
+          <div class="in chat">
+            <span class="q">กำไรขั้นต้นไตรมาส 3 ปี 69 ของกลุ่มเท่าไร</span>
+            <div class="a"><b class="big">24.1%</b><span>ลดลงจาก 25.0% ในไตรมาส 2 เพราะต้นทุนวัตถุดิบเพิ่ม 3.2%</span>
+              <span class="meta"><span>metric: อัตรากำไรขั้นต้น v3 · เจ้าของ: Financial Controller</span><span>งวด ก.ค.–ก.ย. 2569 · ทั้งกลุ่ม 6 บริษัท · บาท</span><span>✓ กระทบยอดกับงบทดลองแล้ว</span></span></div>
+            <span class="q">แล้วของฝ่ายขายที่บอก 25.3% ล่ะ</span>
+            <div class="a"><span>25.3% คือยังไม่หัก rebate 1.2% ตามนิยามที่ตกลงกัน ตัวเลขทางการคือ 24.1%</span></div>
+          </div></div>
+        <div class="scr"><div class="bar"><i></i><i></i><i></i><span>Metric catalog</span><em>38 metric</em></div>
+          <div class="in"><div class="wrapx"><table class="m"><thead><tr><th>Metric</th><th>เจ้าของ</th><th>สถานะ</th></tr></thead><tbody>
+            <tr><td>อัตรากำไรขั้นต้น</td><td>Controller</td><td><span class="pill ok">ใช้งาน v3</span></td></tr>
+            <tr><td>EBITDA</td><td>CFO</td><td><span class="pill ok">ใช้งาน v1</span></td></tr>
+            <tr><td>DSO</td><td>Credit manager</td><td><span class="pill ok">ใช้งาน v2</span></td></tr>
+            <tr><td>ค่าขนส่งขาออก</td><td>Logistics</td><td><span class="pill warn">รอแก้นิยาม</span></td></tr>
+            <tr><td>Cash conversion cycle</td><td>Treasurer</td><td><span class="pill ok">ใช้งาน v1</span></td></tr>
+          </tbody></table></div></div></div>
+      </div></div>
+
+    <div class="blk"><p class="k">E · ลูกค้าได้อะไร <span class="tag">เป้าตัวอย่าง</span></p>
+      <div class="ba"><div>ตอบคำถามผู้บริหาร<span class="from">1–2 วัน</span><span class="to">2 นาที</span></div><div>ตัวเลขเดียวกันมีกี่ค่า<span class="from">3 ค่า</span><span class="to">1 ค่า + เจ้าของ</span></div><div>รู้ว่า AI ตอบถูกแค่ไหน<span class="from">ไม่รู้</span><span class="to">รายงานทุกเดือน</span></div></div></div>
+
+    <div class="blk"><p class="k">F · ทำไมต้องตอนนี้</p><p>ผู้บริหารถูกถามเรื่อง AI ทุกเดือน และพนักงานเริ่มเอาไฟล์การเงินไปถาม AI เอง ถ้าไม่มีนิยามกลาง AI จะทำให้ตัวเลขขัดกันเร็วขึ้น · MetricFlow ฟรีแล้ว ต้นทุนเริ่มต่ำ</p></div>
+
+    <div class="blk"><p class="k">G · ถ้าไม่ใช้ th8</p>
+      <div class="panel scroll"><table class="t alt"><thead><tr><th>ทางเลือก</th><th>เกิดอะไรขึ้น</th></tr></thead><tbody>
+        <tr><td>ไม่ทำอะไร</td><td>ตัวเลขขัดกันต่อไป และพนักงานถาม AI กับ Excel เอง ได้คำตอบผิดที่ดูน่าเชื่อ</td></tr>
+        <tr><td>เปิดฟีเจอร์ AI ของ BI หรือ data platform</td><td>ได้เครื่องมือ แต่ไม่ได้นิยามที่ตกลงกัน ไม่มีชุดคำถามภาษาไทย ไม่รู้ว่าแม่นแค่ไหน</td></tr>
+        <tr><td>ทีมลูกค้าทำเอง</td><td>ทำได้ ส่วนที่ยากคือได้ข้อตกลงนิยามจากผู้บริหารและดูแลชุดทดสอบต่อเนื่อง</td></tr>
+        <tr class="th8"><td>th8</td><td>นิยาม KPI การเงินไทยที่ทำไว้แล้ว 30–40 ตัว + ชุดคำถามทดสอบภาษาไทย + วิธี workshop ให้ผู้บริหารตกลงได้ใน 2 ครั้ง</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <!-- ===== P3 CASH ===== -->
+  <section class="pane" id="p3" role="tabpanel" aria-labelledby="t-p3" hidden>
+    <div class="blk"><p class="k">A · ปัญหาวันนี้</p>
+      <h2>13-Week Cash Copilot ฉบับไทย</h2>
+      <p class="story">Treasurer ทำประมาณการเงินสดใน Excel เดือนละครั้ง ปลายปีที่แล้วรู้ตัวก่อนแค่ 9 วันว่าสัปดาห์ปีใหม่เงินจะไม่พอจ่ายเงินเดือนและโบนัส เพราะห้างสองรายจ่ายช้าช่วงหยุดยาว ต้องใช้วงเงิน O/D ดอกเบี้ยสูงกะทันหัน และคนที่ทำไฟล์นี้กำลังจะลาออก</p></div>
+
+    <div class="blk"><p class="k">B · วิธีทำ</p>
+      <ol class="steps">
+        <li><span><b>อ่าน statement ธนาคาร</b>เริ่มจากไฟล์ PDF/CSV ของธนาคารไทยหลัก 4–5 แห่ง จัดหมวดรายการเข้าออกอัตโนมัติ</span></li>
+        <li><span><b>คาดเงินเข้าจากลูกหนี้</b>ใช้ประวัติจริงของลูกค้าแต่ละราย เช่น ห้าง A จ่ายช้ากว่ากำหนดเฉลี่ย 7 วัน และช้ากว่านั้นช่วงสงกรานต์และปีใหม่</span></li>
+        <li><span><b>คาดเงินออก</b>เจ้าหนี้ตามวันครบกำหนด (แยก SME ที่ต้องจ่ายตามกรอบ), เงินเดือน, หนี้, capex</span></li>
+        <li><span><b>ใส่ปฏิทินภาษีไทย</b>นำส่งภาษีหัก ณ ที่จ่ายและประกันสังคมกลางเดือน, ภ.พ.30 ปลายเดือน (กรณียื่นออนไลน์)</span></li>
+        <li><span><b>เทียบของจริงทุกสัปดาห์</b>ส่วนต่างรายบรรทัด แล้วปรับพฤติกรรมการจ่ายของลูกค้า · AI เขียนสรุปภาษาไทย ตัวเลขมาจากโมเดล ไม่ใช่จาก AI</span></li>
+      </ol></div>
+
+    <div class="blk"><p class="k">C · ข้อมูลตัวอย่าง (ล้านบาท)</p>
+      <div class="wrapx"><table class="m"><thead><tr><th>สัปดาห์</th><th>ช่วงวันที่</th><th class="n">ยกมา</th><th class="n">เข้า</th><th class="n">ออก</th><th class="n">คงเหลือ</th><th>หมายเหตุ</th></tr></thead><tbody>
+        <tr><td>1</td><td>23–29 พ.ย.</td><td class="n">85</td><td class="n">38</td><td class="n">41</td><td class="n">82</td><td></td></tr>
+        <tr><td>4</td><td>14–20 ธ.ค.</td><td class="n">71</td><td class="n">34</td><td class="n">46</td><td class="n">59</td><td><span class="pill warn">WHT + ประกันสังคม</span></td></tr>
+        <tr><td>5</td><td>21–27 ธ.ค.</td><td class="n">59</td><td class="n">36</td><td class="n">52</td><td class="n">43</td><td><span class="pill warn">VAT</span></td></tr>
+        <tr><td>6</td><td>28 ธ.ค.–3 ม.ค.</td><td class="n">43</td><td class="n">24</td><td class="n">45</td><td class="n">22</td><td><span class="pill bad">ต่ำกว่าเกณฑ์ 40</span> เงินเดือน + โบนัส, เก็บเงินช้าช่วงปีใหม่</td></tr>
+        <tr><td>7</td><td>4–10 ม.ค.</td><td class="n">22</td><td class="n">52</td><td class="n">30</td><td class="n">44</td><td>เงินที่ค้างช่วงปีใหม่เข้า</td></tr>
+        <tr><td>13</td><td>15–21 ก.พ.</td><td class="n">54</td><td class="n">45</td><td class="n">40</td><td class="n">59</td><td></td></tr>
+      </tbody></table></div>
+      <p class="cap">แสดง 6 จาก 13 สัปดาห์ · ทุกแถว ยกมา + เข้า − ออก = คงเหลือ</p></div>
+
+    <div class="blk"><p class="k">D · หน้าจอที่ลูกค้าเห็น</p>
+      <div class="scr"><div class="bar"><i></i><i></i><i></i><span>เงินสด 13 สัปดาห์ · กลุ่มไทยรุ่งเรือง</span><em>จันทร์ 23 พ.ย. 2569</em></div>
+        <div class="in cash">
+          <div class="cbars" role="img" aria-label="เงินสดคงเหลือ 13 สัปดาห์ ต่ำสุด 22 ล้านในสัปดาห์ 6 เกณฑ์ขั้นต่ำ 40 ล้าน">
+            <span class="th"><em>เกณฑ์ 40</em></span>
+            <i style="height:91.1%"><span>82</span></i><i style="height:84.4%"><span>76</span></i><i style="height:78.9%"><span>71</span></i><i class="tax" style="height:65.6%"><span>59</span></i><i class="tax" style="height:47.8%"><span>43</span></i><i class="low" style="height:24.4%"><span>22</span></i><i style="height:48.9%"><span>44</span></i><i class="tax" style="height:53.3%"><span>48</span></i><i class="tax" style="height:45.6%"><span>41</span></i><i style="height:46.7%"><span>42</span></i><i style="height:55.6%"><span>50</span></i><i style="height:60%"><span>54</span></i><i style="height:65.6%"><span>59</span></i>
+          </div>
+          <div class="cweeks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span></div>
+          <p class="cap">ล้านบาท สเกล 0–90 · สีเหลือง = สัปดาห์นำส่งภาษี · สีแดง = ต่ำกว่าเกณฑ์</p>
+          <p class="note"><b>สรุปเช้าวันจันทร์:</b> สัปดาห์ 6 (28 ธ.ค.–3 ม.ค.) คาดว่าเงินสดเหลือ 22 ล้าน ต่ำกว่าเกณฑ์ 40 ล้าน เพราะจ่ายเงินเดือนและโบนัส 45 ล้าน ขณะที่ห้าง A และ B มักจ่ายช้า 6–9 วันช่วงปีใหม่ · ทางเลือก: เลื่อนจ่ายผู้ขายที่ไม่ใช่ SME 8 ล้านไปสัปดาห์ 7, ขอห้าง A จ่ายงวด ธ.ค. ก่อนวันหยุด, หรือเตรียมวงเงินระยะสั้น · ห้ามเลื่อนผู้ขาย SME เพราะจะเกินกรอบ credit term<br><b>สัปดาห์ที่แล้ว:</b> เงินเข้าน้อยกว่าคาด 2.1 ล้าน (−5.6%) เพราะห้าง B จ่ายช้า ปรับโมเดลแล้ว</p>
+        </div></div></div>
+
+    <div class="blk"><p class="k">E · ลูกค้าได้อะไร <span class="tag">เป้าตัวอย่าง</span></p>
+      <div class="ba"><div>รู้ว่าเงินจะขาด<span class="from">ก่อน 9 วัน</span><span class="to">ก่อน 5 สัปดาห์</span></div><div>ทำประมาณการ<span class="from">เดือนละครั้ง ใน Excel</span><span class="to">ทุกสัปดาห์ อัตโนมัติ</span></div><div>ส่วนต่างคาดการณ์กับจริง<span class="from">ไม่ได้วัด</span><span class="to">วัดทุกสัปดาห์ เป้าราว ±5%</span></div></div>
+      <p class="cap">±5% ที่สัปดาห์ 4–5 เป็นหลักคร่าว ๆ ของที่ปรึกษา ไม่ใช่มาตรฐานอุตสาหกรรม</p></div>
+
+    <div class="blk"><p class="k">F · ทำไมต้องตอนนี้</p><p>เศรษฐกิจชะลอ บริษัทจดทะเบียนรายงานผลประกอบการปี 2025 ซบเซา CFO ให้ความสำคัญกับเงินสด · เห็นผลภายใน 13 สัปดาห์ ตรงกับกรอบ 90 วันของ th8</p></div>
+
+    <div class="blk"><p class="k">G · ถ้าไม่ใช้ th8</p>
+      <div class="panel scroll"><table class="t alt"><thead><tr><th>ทางเลือก</th><th>เกิดอะไรขึ้น</th></tr></thead><tbody>
+        <tr><td>Excel ต่อไป</td><td>ขึ้นกับคนคนเดียว ทำเดือนละครั้ง ไม่รู้พฤติกรรมจ่ายเงินของลูกค้าแต่ละราย</td></tr>
+        <tr><td>เครื่องมือระดับโลก (HighRadius, Kyriba)</td><td>ราคาระดับองค์กร ไม่มีปฏิทินภาษีไทย ไม่อ่าน statement ธนาคารไทยโดยตรง</td></tr>
+        <tr><td>ระบบ cash management ของธนาคาร</td><td>เห็นยอดของธนาคารนั้น แต่ไม่รวมลูกหนี้ เจ้าหนี้ และธนาคารอื่น</td></tr>
+        <tr class="th8"><td>th8</td><td>ใช้ข้อมูลจาก Hub ที่มีอยู่ + ตัวอ่าน statement ธนาคารไทย + ปฏิทินภาษีไทย ราคาต่ำกว่าเครื่องมือระดับโลกมาก</td></tr>
+      </tbody></table></div>
+      <p class="cap">ยังไม่ได้ตรวจความพร้อมของ API ธนาคารไทยสำหรับลูกค้าองค์กร จึงเริ่มจากไฟล์ statement</p></div>
+  </section>
+
+  <!-- ===== P4 AP SME ===== -->
+  <section class="pane" id="p4" role="tabpanel" aria-labelledby="t-p4" hidden>
+    <div class="blk"><p class="k">A · ปัญหาวันนี้</p>
+      <h2>Thai AP Compliance: จ่าย SME ตรงกรอบ + 50 ทวิ ครบ</h2>
+      <p class="story">กลุ่มมีผู้ขาย 1,180 ราย เป็น SME 712 ราย ฝ่ายจ่ายเงินทำรอบจ่ายทุกวันศุกร์ตามวันครบกำหนดในระบบ แต่ไม่มีใครรู้ว่าผู้ขายรายไหนเป็น SME และนับวันอย่างไร บางรายได้เงินหลัง 60–90 วัน ขณะที่แนวทางของ กขค. ให้ธุรกิจใหญ่จ่าย SME ไม่เกิน 45 วัน (สินค้าเกษตร 30 วัน) และร่างปรับปรุงปี 2569 มุ่งปิดช่องโหว่ของผู้ซื้อรายใหญ่ อีกเรื่องคือหนังสือรับรองหัก ณ ที่จ่าย (50 ทวิ) ออกไม่ครบกับรายการที่หักจริง</p></div>
+
+    <div class="blk"><p class="k">B · วิธีทำ</p>
+      <ol class="steps">
+        <li><span><b>ติดป้ายผู้ขาย</b>SME หรือไม่ และเป็นสินค้าเกษตรหรือทั่วไป จากข้อมูลผู้ขาย + แบบยืนยันจากผู้ขาย</span></li>
+        <li><span><b>นับวันจากเหตุการณ์จริง</b>วันรับสินค้าครบพร้อมเอกสาร ถึงวันจ่าย ไม่ใช่วันครบกำหนดที่ตั้งไว้ในระบบ <small>วิธีนับต้องตรวจกับประกาศฉบับล่าสุด</small></span></li>
+        <li><span><b>เตือนก่อนเกิน</b>ทุกเช้า ส่งรายชื่อที่จะเกินกรอบใน 7 วันให้ฝ่ายจ่ายเงินดึงเข้ารอบจ่าย</span></li>
+        <li><span><b>กระทบยอด 50 ทวิ</b>รายการหักภาษีในบัญชี เทียบกับหนังสือรับรองที่ออก เทียบกับ ภ.ง.ด.53 ที่ยื่น</span></li>
+        <li><span><b>ระยะถัดไป</b>รับ e-Tax XML อ่านใบแจ้งหนี้ภาษาไทย ทำไฟล์จ่ายเงินให้ธนาคาร (ทำหลังจากส่วนเตือนใช้ได้แล้ว)</span></li>
+      </ol></div>
+
+    <div class="blk"><p class="k">C · ข้อมูลตัวอย่าง</p>
+      <div class="wrapx"><table class="m"><thead><tr><th>ผู้ขาย</th><th>ประเภท</th><th>กรอบ</th><th>รับของครบ</th><th>จ่าย / วันนี้</th><th class="n">วัน</th><th class="n">ยอด (บาท)</th><th>สถานะ</th></tr></thead><tbody>
+        <tr><td>ผู้ขาย ก</td><td>SME ทั่วไป</td><td>45</td><td>1 ต.ค.</td><td>จ่าย 28 พ.ย.</td><td class="n">58</td><td class="n">420,000</td><td><span class="pill bad">เกิน 13 วัน</span></td></tr>
+        <tr><td>ผู้ขาย ข</td><td>SME เกษตร</td><td>30</td><td>10 ต.ค.</td><td>ยังไม่จ่าย</td><td class="n">39</td><td class="n">185,000</td><td><span class="pill bad">เกิน 9 วัน</span></td></tr>
+        <tr><td>ผู้ขาย ค</td><td>SME ทั่วไป</td><td>45</td><td>20 ต.ค.</td><td>ยังไม่จ่าย</td><td class="n">29</td><td class="n">96,500</td><td><span class="pill warn">เหลือ 16 วัน</span></td></tr>
+        <tr><td>ผู้ขาย ง</td><td>SME ทั่วไป</td><td>45</td><td>5 พ.ย.</td><td>ยังไม่จ่าย</td><td class="n">13</td><td class="n">310,000</td><td><span class="pill ok">ปกติ</span></td></tr>
+        <tr><td>ผู้ขาย จ</td><td>ไม่ใช่ SME</td><td>ตามสัญญา 60</td><td>1 ต.ค.</td><td>ยังไม่จ่าย</td><td class="n">48</td><td class="n">2,400,000</td><td><span class="pill na">ไม่อยู่ในกรอบ</span></td></tr>
+      </tbody></table></div>
+      <p class="cap">วันนี้ = 18 พ.ย. 2569 · ชื่อผู้ขายสมมติ</p></div>
+
+    <div class="blk"><p class="k">D · หน้าจอที่ลูกค้าเห็น</p>
+      <div class="scr"><div class="bar"><i></i><i></i><i></i><span>SME Credit-Term Monitor</span><em>รอบจ่ายวันศุกร์ 20 พ.ย.</em></div>
+        <div class="in">
+          <div class="kpis"><div>ผู้ขาย SME<b>712</b>จาก 1,180 ราย</div><div class="bad">เกินกรอบเดือนนี้<b>46 รายการ</b>฿18.4 ล้าน</div><div class="warn">จะเกินใน 7 วัน<b>63 รายการ</b>ดึงเข้ารอบจ่ายศุกร์นี้</div></div>
+          <div class="kpis"><div class="ok">50 ทวิ ที่ออกแล้ว<b>1,231</b></div><div>รายการหักภาษีในบัญชี<b>1,245</b></div><div class="bad">ยังไม่ออกหนังสือรับรอง<b>14</b></div></div>
+          <p class="note">รายงานถึง audit committee รายไตรมาส: จำนวนและยอดที่เกินกรอบ แยกตามบริษัทในกลุ่ม พร้อมเหตุผล เช่น เอกสารไม่ครบ หรืออนุมัติช้า</p>
+        </div></div></div>
+
+    <div class="blk"><p class="k">E · ลูกค้าได้อะไร <span class="tag">เป้าตัวอย่าง</span></p>
+      <div class="ba"><div>รายการเกินกรอบต่อเดือน<span class="from">46</span><span class="to">5</span></div><div>50 ทวิ ที่ตกหล่น<span class="from">14 ต่อเดือน</span><span class="to">0</span></div><div>รู้ว่าผู้ขายรายไหนเป็น SME<span class="from">ไม่รู้</span><span class="to">ครบทุกราย</span></div></div></div>
+
+    <div class="blk"><p class="k">F · ทำไมต้องตอนนี้</p><p>แนวทาง credit term ของ กขค. ใช้มาตั้งแต่ ธ.ค. 2564 และร่างปรับปรุงเดือน ก.ย. 2569 มุ่งที่ผู้ซื้อรายใหญ่ <span class="tag">ร่าง ยังไม่ลงราชกิจจาฯ</span> · สิทธิหักค่าใช้จ่าย 200% สำหรับระบบ e-Tax และ e-WHT ถึงสิ้นปี 2027 ช่วยลดต้นทุนสุทธิ <span class="tag">รอยืนยัน</span></p></div>
+
+    <div class="blk"><p class="k">G · ถ้าไม่ใช้ th8</p>
+      <div class="panel scroll"><table class="t alt"><thead><tr><th>ทางเลือก</th><th>เกิดอะไรขึ้น</th></tr></thead><tbody>
+        <tr><td>ไม่ทำอะไร</td><td>เสี่ยงถูกร้องเรียนและเสียชื่อกับผู้ขาย SME · 50 ทวิ ที่ตกหล่นกลายเป็นปัญหาตอนผู้ขายยื่นภาษี</td></tr>
+        <tr><td>รายงานอายุเจ้าหนี้จาก ERP</td><td>ERP ไม่รู้ว่าใครเป็น SME และนับจากวันครบกำหนดที่ตั้งไว้ ไม่ใช่วันรับของครบ</td></tr>
+        <tr><td>เครื่องมือ AP ต่างประเทศ (Coupa, Basware)</td><td>เก่งเรื่องอนุมัติและจับคู่ใบแจ้งหนี้ แต่ไม่มีกฎ กขค., 50 ทวิ, ภ.ง.ด.53</td></tr>
+        <tr><td>ผู้ให้บริการ e-Tax</td><td>ส่งใบกำกับได้ แต่ไม่ดูวันจ่ายและสถานะ SME</td></tr>
+        <tr class="th8"><td>th8</td><td>เริ่มจากข้อมูลเจ้าหนี้ที่มีอยู่ ไม่ต้องเปลี่ยนระบบ ใช้ได้ภายใน 6–8 สัปดาห์ แล้วค่อยต่อ e-Tax และไฟล์ธนาคาร</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <!-- ===== P5 CLOSE ===== -->
+  <section class="pane" id="p5" role="tabpanel" aria-labelledby="t-p5" hidden>
+    <div class="blk"><p class="k">A · ปัญหาวันนี้</p>
+      <h2>Audit-Ready Close &amp; JE Analytics</h2>
+      <p class="story">ปิดงบรายเดือนใช้ 9 วัน (ค่ากลางของ APQC ราว 6 วัน) งบไตรมาสต้องส่ง SET ภายใน 45 วัน ทุกไตรมาสวิ่งกันวันสุดท้าย ผู้สอบบัญชีสุ่มตรวจรายการบันทึกบัญชี (JE) แล้วเจอรายการที่บันทึกวันเสาร์ตอนดึกโดยคนที่อนุมัติเอง ทีมต้องตามหาเอกสารย้อนหลังหลายสัปดาห์</p></div>
+
+    <div class="blk"><p class="k">B · วิธีทำ</p>
+      <ol class="steps">
+        <li><span><b>ปฏิทินปิดงบผูกเส้นตาย</b>งบไตรมาส 45 วัน งบปี 2–3 เดือน One Report และกำหนดยื่นภาษี แยกเป็นงานรายวันพร้อมเจ้าของ</span></li>
+        <li><span><b>กฎตรวจ JE 18 ข้อ</b>บันทึกวันหยุดหรือนอกเวลา, คนบันทึกอนุมัติเอง, ยอดกลม, บันทึกย้อนงวดหลังปิด, คู่บัญชีแปลก, รายการใกล้วงเงินอนุมัติ</span></li>
+        <li><span><b>ตรวจการแบ่งหน้าที่</b>จากตารางผู้ใช้และสิทธิ์ของ ERP เช่น คนเดียวสร้างผู้ขายและอนุมัติจ่ายได้</span></li>
+        <li><span><b>ชุดหลักฐานให้ผู้สอบบัญชี</b>ผลตรวจทุกงวด + lineage จาก Hub + คำอธิบายรายการที่ถูกทำเครื่องหมาย</span></li>
+      </ol></div>
+
+    <div class="blk"><p class="k">C · ข้อมูลตัวอย่าง: JE ที่ถูกทำเครื่องหมาย</p>
+      <div class="wrapx"><table class="m"><thead><tr><th>เลขที่</th><th>บันทึก</th><th>คนบันทึก / อนุมัติ</th><th>รายการ</th><th class="n">ยอด (บาท)</th><th>เหตุผล</th></tr></thead><tbody>
+        <tr><td>JE-0412</td><td>ส. 2 พ.ย. 23:14</td><td>ผู้ใช้ A / ผู้ใช้ A</td><td>Dr ค่าที่ปรึกษา</td><td class="n">1,000,000.00</td><td><span class="pill bad">วันหยุด</span> <span class="pill bad">อนุมัติเอง</span> <span class="pill warn">ยอดกลม</span></td></tr>
+        <tr><td>JE-0417</td><td>3 พ.ย. (งวด ต.ค.)</td><td>ผู้ใช้ C / ผู้ใช้ D</td><td>Dr ค่าใช้จ่ายค้างจ่าย</td><td class="n">640,500.00</td><td><span class="pill warn">ย้อนงวดหลังปิด</span></td></tr>
+        <tr><td>JE-0388</td><td>31 ต.ค. 22:50</td><td>ผู้ใช้ E / ผู้ใช้ F</td><td>Dr ลูกหนี้ · Cr รายได้อื่น</td><td class="n">2,350,000.00</td><td><span class="pill bad">คู่บัญชีแปลก</span> <span class="pill warn">สิ้นเดือน</span></td></tr>
+      </tbody></table></div>
+      <p class="cap">เดือน ต.ค.: JE ทั้งหมด 4,812 รายการ ถูกทำเครื่องหมาย 23 รายการ (0.5%) · พบผู้ใช้ 2 คนที่สร้างผู้ขายและอนุมัติจ่ายได้</p></div>
+
+    <div class="blk"><p class="k">D · หน้าจอที่ลูกค้าเห็น</p>
+      <div class="scr"><div class="bar"><i></i><i></i><i></i><span>Close cockpit · ไตรมาส 3/2569</span><em>เส้นตาย SET 14 พ.ย. 2569</em></div>
+        <div class="in">
+          <div class="kpis"><div class="warn">วันที่ใช้ปิดงบ<b>วันที่ 6 / เป้า 5</b></div><div class="ok">งานเสร็จ<b>31 / 38</b></div><div class="bad">งานล่าช้า<b>2</b>จับคู่ระหว่างบริษัท</div></div>
+          <div class="wrapx"><table class="m"><thead><tr><th>วัน</th><th>งาน</th><th>เจ้าของ</th><th>สถานะ</th></tr></thead><tbody>
+            <tr><td>D+1</td><td>กระทบยอดธนาคาร 14 บัญชี</td><td>บัญชีการเงิน</td><td><span class="pill ok">เสร็จ</span></td></tr>
+            <tr><td>D+2</td><td>ตั้งค้างจ่ายเจ้าหนี้</td><td>AP</td><td><span class="pill ok">เสร็จ</span></td></tr>
+            <tr><td>D+3</td><td>จับคู่รายการระหว่างบริษัท</td><td>Group accounting</td><td><span class="pill bad">ช้า 2 วัน</span></td></tr>
+            <tr><td>D+4</td><td>ตรวจ JE 18 กฎ ทบทวน 23 รายการ</td><td>Controller</td><td><span class="pill warn">กำลังทำ</span></td></tr>
+            <tr><td>D+5</td><td>รวมงบกลุ่ม ส่งผู้สอบบัญชี</td><td>Controller</td><td><span class="pill na">รอ</span></td></tr>
+          </tbody></table></div>
+        </div></div></div>
+
+    <div class="blk"><p class="k">E · ลูกค้าได้อะไร <span class="tag">เป้าตัวอย่าง</span></p>
+      <div class="ba"><div>ปิดงบรายเดือน<span class="from">9 วัน</span><span class="to">5 วัน</span></div><div>ข้อสังเกตจากผู้สอบบัญชี<span class="from">เจอตอนสอบ</span><span class="to">เจอและอธิบายก่อน</span></div><div>ส่งงบไตรมาส<span class="from">วันสุดท้าย</span><span class="to">ก่อนเส้นตาย 1 สัปดาห์</span></div></div></div>
+
+    <div class="blk"><p class="k">F · ทำไมต้องตอนนี้</p><p>มาตรฐานสอบบัญชีกำลังเน้นความน่าเชื่อถือของข้อมูลที่ใช้วิเคราะห์ (IAASB ISA 500 รับฟังความเห็นถึง 15 ธ.ค. 2026) และผู้สอบบัญชีใหญ่ใช้ AI ตรวจมากขึ้น บริษัทที่ตรวจตัวเองก่อนจะเจอข้อสังเกตน้อยลง</p></div>
+
+    <div class="blk"><p class="k">G · ถ้าไม่ใช้ th8</p>
+      <div class="panel scroll"><table class="t alt"><thead><tr><th>ทางเลือก</th><th>เกิดอะไรขึ้น</th></tr></thead><tbody>
+        <tr><td>ทำแบบเดิม</td><td>ปิดงบช้า ข้อสังเกตจากผู้สอบบัญชีโผล่ทุกปี ค่าสอบบัญชีและงานตามเอกสารเพิ่มขึ้น</td></tr>
+        <tr><td>BlackLine / FloQast ผ่าน Big Four</td><td>ครบกว่ามาก แต่ราคาราว USD 35K ต่อปีขึ้นไปบวกค่าติดตั้ง ยังไม่พบลูกค้าไทยที่เปิดเผยชื่อ</td></tr>
+        <tr><td>ระบบ GRC ที่ผูกกับ ERP</td><td>ป้องกันเรื่องสิทธิ์ได้ดีกว่า (ตรวจก่อนเกิด) แต่ไม่ช่วยเรื่องปฏิทินปิดงบและการตรวจ JE</td></tr>
+        <tr class="th8"><td>th8</td><td>ใช้ Hub เดิม ตรวจหลังเกิด (detective) ราคาต่อบริษัทในกลุ่ม ส่งชุดหลักฐานรายไตรมาส</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <!-- ===== P6 MARGIN ===== -->
+  <section class="pane" id="p6" role="tabpanel" aria-labelledby="t-p6" hidden>
+    <div class="blk"><p class="k">A · ปัญหาวันนี้</p>
+      <h2>Margin &amp; Cost-to-Serve: กำไรจริงต่อลูกค้า × สินค้า</h2>
+      <p class="story">รายงาน ERP บอกว่าห้าง A เป็นลูกค้าดีที่สุด ยอดขาย 120 ล้าน กำไรขั้นต้น 30% ฝ่ายขายจึงยอมเพิ่มส่วนลดและค่าวางสินค้าทุกปี แต่ไม่มีใครเอาค่า rebate, ค่า listing, ค่าธรรมเนียมศูนย์กระจายสินค้า, ค่าขนส่ง และสินค้าคืน มาหักต่อลูกค้า เพราะค่าใช้จ่ายเหล่านี้กระจายอยู่หลายบัญชี</p></div>
+
+    <div class="blk"><p class="k">B · วิธีทำ</p>
+      <ol class="steps">
+        <li><span><b>ตารางกฎการปันส่วน</b>ค่าใช้จ่ายแต่ละก้อน ใช้ตัวปันอะไร เช่น ค่าศูนย์กระจาย ปันตามจำนวนลังที่ส่ง ค่าขนส่ง ปันตามน้ำหนัก × ระยะทาง</span></li>
+        <li><span><b>ดึงตัวปันจากข้อมูลจริง</b>จำนวนลังจาก WMS, เที่ยวรถจาก TMS, สัญญากับห้างสำหรับ rebate และ listing</span></li>
+        <li><span><b>คำนวณกำไรต่อลูกค้า × สินค้า × ช่องทาง</b>บน semantic layer เดียวกับ product 2 ลูกค้าแก้กฎเองได้</span></li>
+        <li><span><b>ใช้ในการเจรจา</b>รายการลูกค้าและสินค้าที่ขาดทุนหลังหักทุกอย่าง ก่อนต่อสัญญาปีหน้า</span></li>
+      </ol></div>
+
+    <div class="blk"><p class="k">C + D · ข้อมูลตัวอย่างและหน้าจอ: น้ำตกกำไรของห้าง A (ล้านบาท)</p>
+      <div class="scr"><div class="bar"><i></i><i></i><i></i><span>Customer profitability · ห้าง A · ปี 2569</span></div>
+        <div class="in wf" role="img" aria-label="ยอดขาย 120 ล้าน หักต้นทุนและค่าใช้จ่ายแฝงแล้วเหลือกำไร 4.8 ล้าน">
+          <div class="r"><span>ยอดขายรวม</span><span class="t"><i style="left:0;width:100%;background:var(--b)"></i></span><b>120.0</b></div>
+          <div class="r"><span>ต้นทุนขาย</span><span class="t"><i style="left:30%;width:70%;background:var(--muted)"></i></span><b>−84.0</b></div>
+          <div class="r"><span><b>กำไรขั้นต้นที่ ERP เห็น</b></span><span class="t"><i style="left:0;width:30%;background:var(--a)"></i></span><b>36.0</b></div>
+          <div class="r"><span>ส่วนลดและ rebate</span><span class="t"><i style="left:18%;width:12%;background:var(--alert)"></i></span><b>−14.4</b></div>
+          <div class="r"><span>ค่า listing และโปรโมชัน</span><span class="t"><i style="left:13%;width:5%;background:var(--alert)"></i></span><b>−6.0</b></div>
+          <div class="r"><span>ค่าศูนย์กระจายสินค้า</span><span class="t"><i style="left:9%;width:4%;background:var(--alert)"></i></span><b>−4.8</b></div>
+          <div class="r"><span>ค่าขนส่ง</span><span class="t"><i style="left:6%;width:3%;background:var(--alert)"></i></span><b>−3.6</b></div>
+          <div class="r"><span>สินค้าคืน</span><span class="t"><i style="left:4%;width:2%;background:var(--alert)"></i></span><b>−2.4</b></div>
+          <div class="r"><span><b>กำไรจริงหลังค่าใช้จ่ายแฝง</b></span><span class="t"><i style="left:0;width:4%;background:var(--a)"></i></span><b>4.8</b></div>
+          <p class="cap">สเกล 0–120 ล้านบาท · 30% ที่ ERP เห็น เหลือ 4% เมื่อหักค่าใช้จ่ายที่เกิดเพราะลูกค้ารายนี้</p>
+        </div></div>
+      <div class="wrapx"><table class="m"><thead><tr><th>ลูกค้า</th><th class="n">ยอดขาย</th><th class="n">กำไรขั้นต้น ERP</th><th class="n">กำไรจริง</th><th>สินค้าที่ขาดทุน</th></tr></thead><tbody>
+        <tr><td>ห้าง A</td><td class="n">120.0</td><td class="n">30.0%</td><td class="n">4.0%</td><td><span class="pill bad">น้ำปลา 700 มล. −1.2 ล้าน</span></td></tr>
+        <tr><td>ห้าง B</td><td class="n">40.0</td><td class="n">30.0%</td><td class="n">18.0%</td><td>—</td></tr>
+        <tr><td>ร้านค้าส่ง C</td><td class="n">25.0</td><td class="n">26.0%</td><td class="n">17.2%</td><td>—</td></tr>
+      </tbody></table></div></div>
+
+    <div class="blk"><p class="k">E · ลูกค้าได้อะไร <span class="tag">เป้าตัวอย่าง</span></p>
+      <div class="ba"><div>รู้กำไรจริงต่อลูกค้า<span class="from">เห็นแค่ขั้นต้น</span><span class="to">เห็นหลังค่าใช้จ่ายแฝง</span></div><div>สินค้าขาดทุนที่ยังขายต่อ<span class="from">ไม่รู้</span><span class="to">มีรายชื่อก่อนต่อสัญญา</span></div><div>ข้อมูลเจรจากับห้าง<span class="from">ความรู้สึก</span><span class="to">ตัวเลขต่อรายการ</span></div></div>
+      <p class="cap">ยังไม่พบงานวิจัยอิสระว่ากำไรดีขึ้นเท่าไร ผลขึ้นกับว่าฝ่ายขายกล้าเจรจาใหม่แค่ไหน</p></div>
+
+    <div class="blk"><p class="k">F · ทำไมต้องตอนนี้</p><p>ตัวเร่งอ่อนกว่า product อื่น แต่แรงกดดันเรื่องกำไรจากเศรษฐกิจชะลอ และกติกา credit term ที่กระทบความสัมพันธ์กับห้าง ทำให้ต้องรู้ตัวเลขจริงก่อนเจรจารอบหน้า</p></div>
+
+    <div class="blk"><p class="k">G · ถ้าไม่ใช้ th8</p>
+      <div class="panel scroll"><table class="t alt"><thead><tr><th>ทางเลือก</th><th>เกิดอะไรขึ้น</th></tr></thead><tbody>
+        <tr><td>ไม่ทำอะไร</td><td>ยังให้ส่วนลดเพิ่มกับลูกค้าที่แทบไม่ทำกำไร</td></tr>
+        <tr><td>ที่ปรึกษาทำ Excel ครั้งเดียว</td><td>ได้คำตอบปีนี้ ปีหน้าต้องจ้างใหม่ และไม่มีใครดูแลกฎการปันส่วนต่อ</td></tr>
+        <tr><td>เครื่องมือ profitability ต่างประเทศ</td><td>เลือกผิดประเภทง่าย (ฝั่งบัญชีกับฝั่ง supply chain ต่างกัน) ไม่มีโครงสร้างค่าใช้จ่ายของห้างไทย</td></tr>
+        <tr class="th8"><td>th8</td><td>กฎการปันส่วนอยู่ในโค้ดที่ลูกค้าแก้เองได้ บน Hub และนิยาม KPI เดิม คำนวณใหม่ทุกเดือน</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้าให้ CFO เลือกแท็บเดียวที่อยากเห็นในบริษัทตัวเองภายใน 90 วัน จะเลือกแท็บไหน</p>
+    <p class="src">ที่มา: รายงาน "สถาปัตยกรรมระบบการเงิน ไอเดียสินค้า th8" (พ.ย. 2569) · บริษัท ตัวเลข หน้าจอ และผลลัพธ์ทั้งหมดเป็นตัวอย่างสมมติ · กฎและเส้นตาย (SAP Note, กขค., SET, ภาษี) ต้องตรวจฉบับล่าสุดก่อนใช้งานจริง</p>
+  </section>
+</main>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(id,push){
+    var ok=tabs.some(function(t){return t.getAttribute('aria-controls')===id;}); if(!ok) id='p0';
+    tabs.forEach(function(t){var on=t.getAttribute('aria-controls')===id; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});
+    if(push && location.hash!=='#'+id){ history.replaceState(null,'','#'+id); }
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ show(t.getAttribute('aria-controls'),true); window.scrollTo({top:document.querySelector('.tabs').offsetTop-4,behavior:'smooth'}); });
+    t.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return; var n=tabs[(i+d+tabs.length)%tabs.length]; n.focus(); n.click(); });
+  });
+  show((location.hash||'#p0').slice(1),false);
+  window.addEventListener('hashchange',function(){ show(location.hash.slice(1),false); });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+version: 2
+seeds:
+  - name: pos_receipt_lines
+    description: "(ตัวอย่าง Bronze) บรรทัดใบเสร็จ POS ที่ Data Factory แตกจาก JSON แล้ว — R1002 ถูกส่งมาซ้ำโดยตั้งใจ"
+  - name: ecom_orders
+    description: "(ตัวอย่าง Bronze) ออร์เดอร์เว็บ เวลาเป็น UTC แบบ ISO 8601"
+  - name: marketplace_orders
+    description: "(ตัวอย่าง Bronze) ออร์เดอร์ marketplace มีแค่ buyer_ref ไม่มีเบอร์หรืออีเมล"
+  - name: returns
+    description: "(ตัวอย่าง Bronze) การคืนสินค้า"
+  - name: sap_products
+    description: "(ตัวอย่าง Bronze) SAP material master"
+  - name: sap_stores
+    description: "(ตัวอย่าง Bronze) สาขาและช่องทาง"
+  - name: crm_members
+    description: "(ตัวอย่าง Bronze) สมาชิก CRM หนึ่งแถวต่อการเปลี่ยนระดับ"
+  - name: sap_gl_net_revenue_monthly
+    description: "รายได้สุทธิรายเดือนตามบัญชีแยกประเภท (SAP GL) ไม่รวม VAT ใช้กระทบยอดกับ Gold — บน Fabric ให้แทนด้วยตารางที่ดึงจาก SAP"
+    config:
+      column_types:
+        year_month: varchar
+        gl_net_revenue: decimal(12,2)

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise Context Fabric (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — "Enterprise Context Fabric". Landscape, white sheet.
+   grid: 230px | 1fr | 210px
+   areas: "prin real trust" / "prin c9 trust" / "prin fab trust" / "prin adm trust" / "msc lower out" / "msc da out" / "band band band"
+   nodes: title + subtitle + flow line · principles (navy panel, 11) · enterprise reality (12 icons + quote + relation chain) · context 9 boxes
+     · CONTEXT FABRIC (wide teal glowing band, 9 items, "one foundation" line) · CONTEXT ADMISSION (orange trapezoid, 5 checks,
+     "connected ≠ trusted", formula on the right, side labels Connected / Trusted) · trust/governance/observability (orange header, 14)
+     · minimum sufficient context (9-step chain) · lower row: decision diamond (YES→ intelligence, NO→ deterministic) · scenario-driven
+     intelligence (purple: 5 types, AI platform 10, models 5) · deterministic execution (blue: 8) · business outcomes (teal header, 10)
+     · DECISION / ACTION dark pill · bottom navy band: DATA → … → ACTION + 4 statements + "business architecture stays stable".
+   edges: flow arrows in title/band, chain arrows, diamond YES/NO arrows (text), dotted links implied by layout.
+   Phone ≤ 1000 px: one column, diamond becomes a text cue. */
+:root { --bg: #eceef2; --sheet: #ffffff; --ink: #18223a; --muted: #4f5a70; --line: #d5dae3;
+  --navy: #1b2d5c; --teal: #0d7c84; --orange: #e0821a; --orange-s: #fdf1e0; --purple: #5541ad; --purple-s: #f3f0fb; --blue: #3567b0; --blue-s: #eef3fb;
+  --tealh: #0e6d76; --chip: #f6f8fb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1218; --sheet: #161b24; --ink: #e5e9f0; --muted: #a0a9b9; --line: #2f3746;
+  --navy: #2a4486; --teal: #43c0c6; --orange: #f0a04a; --orange-s: #33240f; --purple: #a596ee; --purple-s: #221d40; --blue: #8fb3ea; --blue-s: #172338;
+  --tealh: #13808a; --chip: #1d2330; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0f1218; --sheet: #161b24; --ink: #e5e9f0; --muted: #a0a9b9; --line: #2f3746;
+  --navy: #2a4486; --teal: #43c0c6; --orange: #f0a04a; --orange-s: #33240f; --purple: #a596ee; --purple-s: #221d40; --blue: #8fb3ea; --blue-s: #172338;
+  --tealh: #13808a; --chip: #1d2330; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3, p, ul, blockquote { margin: 0; } ul { padding: 0; list-style: none; }
+.sheet { max-width: 1500px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px 14px; }
+.ttl { text-align: center; margin-bottom: 12px; }
+.ttl h1 { font-size: clamp(26px, 3.6vw, 52px); font-weight: 700; color: var(--navy); letter-spacing: .01em; line-height: 1.05; }
+.ttl .s1 { color: var(--teal); font-weight: 700; font-size: clamp(14px, 1.6vw, 22px); letter-spacing: .04em; }
+.ttl .s2 { font-size: clamp(13px, 1.3vw, 18px); font-weight: 500; } .ttl .s2 b { color: var(--orange); }
+.g { display: grid; grid-template-columns: 230px minmax(0,1fr) 210px; gap: 10px 14px;
+  grid-template-areas: "prin real trust" "prin c9 trust" "prin fab trust" "prin adm trust" "msc lower out" "msc da out" "band band band"; }
+.prin { grid-area: prin; background: var(--navy); color: #fff; border-radius: 6px; padding: 0 0 10px; align-self: start; }
+.prin h2 { text-align: center; font-size: 14px; padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,.25); }
+.pr { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 12px; font-weight: 500; }
+.pr .ms { font-size: 28px; color: #fff; }
+.prin .bar { display: block; height: 3px; background: var(--orange); margin: 10px 14px 0; }
+.real { grid-area: real; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px 8px; }
+.real h3, .c9 h3 { text-align: center; font-size: 12.5px; color: var(--navy); }
+.real h3 small, .c9 h3 small { font-weight: 500; color: var(--muted); }
+.rw { display: grid; grid-template-columns: minmax(0,1fr) 140px; gap: 10px; align-items: center; }
+.ent { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 4px; }
+.en { display: grid; justify-items: center; gap: 3px; text-align: center; font-size: 10.5px; font-weight: 500; }
+.en .ms { font-size: 22px; color: var(--navy); background: var(--chip); border: 1px solid var(--line); border-radius: 50%; width: 38px; height: 38px; display: grid; place-items: center; }
+blockquote { color: var(--teal); font-weight: 700; font-size: 11.5px; line-height: 1.35; }
+.chain { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin-top: 8px; border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; font-weight: 500; }
+.chain b { color: var(--muted); }
+.c9 { grid-area: c9; }
+.c9g { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 6px; margin-top: 4px; }
+.cx { border: 1px solid var(--line); border-radius: 4px; padding: 6px; background: var(--sheet); }
+.cx b { display: block; color: var(--navy); font-size: 10.5px; text-align: center; margin-bottom: 4px; }
+.cx li { font-size: 10px; color: var(--muted); } .cx li::before { content: "· "; }
+.fab { grid-area: fab; background: radial-gradient(ellipse at center, #17b3b5 0%, #0d7f88 45%, #0a4c5c 100%); color: #fff; border-radius: 50% / 22%; padding: 14px 30px 12px; text-align: center; }
+.fab h2 { font-size: clamp(18px, 2vw, 28px); letter-spacing: .06em; font-weight: 600; }
+.fg { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 6px; margin: 8px 0 6px; }
+.fi { display: grid; justify-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; }
+.fi .ms { font-size: 30px; color: #fff; }
+.fab .one { font-weight: 700; font-size: 12.5px; letter-spacing: .03em; }
+.fab .many { font-size: 11.5px; color: #d9f4f5; }
+.adm { grid-area: adm; display: grid; grid-template-columns: 70px minmax(0,1fr) 130px 70px; gap: 10px; align-items: center; }
+.side { color: var(--orange); font-weight: 700; font-size: 11px; text-align: center; }
+.side.l { color: var(--teal); }
+.trap { background: var(--orange-s); border: 2px solid var(--orange); clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); padding: 8px 40px 10px; text-align: center; }
+.trap h3 { color: var(--orange); font-size: 15px; letter-spacing: .08em; }
+.ck { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin: 6px 0; }
+.ck div { display: flex; gap: 6px; align-items: center; justify-content: center; font-weight: 600; font-size: 11.5px; }
+.ck .ms { color: var(--orange); font-size: 22px; } .ck small { display: block; font-weight: 400; color: var(--muted); font-size: 10px; }
+.neq { font-weight: 700; font-size: 11.5px; } .only { font-size: 10.5px; color: var(--orange); font-weight: 600; }
+.formula { color: var(--orange); font-weight: 700; font-size: 10.5px; text-align: center; line-height: 1.45; }
+.trust { grid-area: trust; border: 1.5px solid var(--orange); border-radius: 6px; align-self: start; padding-bottom: 6px; }
+.trust h2 { background: var(--orange); color: #fff; text-align: center; font-size: 12px; padding: 8px 6px; }
+.tr { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 8px; align-items: center; padding: 6px 12px; font-size: 11.5px; font-weight: 500; }
+.tr .ms { color: var(--ink); font-size: 20px; }
+.msc { grid-area: msc; border: 1px solid var(--line); border-radius: 6px; align-self: start; }
+.msc h2 { background: var(--tealh); color: #fff; text-align: center; font-size: 12px; padding: 6px; }
+.msc .gt { color: var(--purple); font-weight: 700; text-align: center; font-size: 10px; padding: 6px 4px 2px; }
+.mg { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px 2px; padding: 6px; }
+.mi { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; } .mi .ms { font-size: 20px; color: var(--navy); }
+.msc .use { text-align: center; font-weight: 600; font-size: 11px; padding: 4px 8px 8px; }
+.lower { grid-area: lower; display: grid; grid-template-columns: 130px minmax(0,1.5fr) minmax(0,1fr); gap: 10px; align-items: start; }
+.dec { display: grid; gap: 4px; justify-items: center; padding-top: 30px; }
+.dia { width: 82px; height: 82px; transform: rotate(45deg); border: 2px solid var(--ink); background: var(--sheet); display: grid; place-items: center; }
+.dia span { transform: rotate(-45deg); text-align: center; font-weight: 700; font-size: 10px; }
+.yes { color: var(--teal); font-weight: 700; margin-top: 16px; } .no { color: var(--orange); font-weight: 700; }
+.sdi { border: 1.5px solid #c9c0ec; background: var(--purple-s); border-radius: 8px; padding: 8px; display: grid; gap: 6px; }
+.sdi h3, .det h3 { text-align: center; color: var(--purple); font-size: 12.5px; }
+.ig { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+.ii, .pi, .mo, .di { display: grid; justify-items: center; gap: 3px; text-align: center; font-size: 10.5px; font-weight: 500; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 6px 2px; }
+.ii .ms, .pi .ms, .mo .ms { color: var(--purple); }
+.sub2, .rep { text-align: center; color: var(--purple); font-weight: 700; font-size: 10.5px; }
+.pg { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
+.pi { font-size: 10px; padding: 4px 2px; } .pi .ms { font-size: 17px; }
+.mg2 { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+.mo { grid-template-columns: auto auto; justify-content: center; align-items: center; font-size: 11.5px; font-weight: 600; }
+.det { border: 1.5px solid #b7c9e6; background: var(--blue-s); border-radius: 8px; padding: 8px; display: grid; gap: 8px; }
+.det h3 { color: var(--blue); }
+.dg { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.di .ms { color: var(--blue); font-size: 22px; }
+.dn { text-align: center; font-weight: 700; font-size: 10.5px; }
+.out { grid-area: out; border: 1.5px solid var(--tealh); border-radius: 6px; align-self: start; padding-bottom: 6px; }
+.out h2 { background: var(--tealh); color: #fff; text-align: center; font-size: 12px; padding: 7px; }
+.oi { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; align-items: center; padding: 4px 12px; font-size: 11px; font-weight: 500; }
+.oi .ms { color: var(--tealh); font-size: 18px; }
+.da { grid-area: da; display: grid; place-items: center; }
+.dab { background: var(--navy); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .04em; padding: 8px 26px; border-radius: 4px; display: inline-flex; gap: 10px; align-items: center; }
+.dab .ms { color: #fff; }
+.band { grid-area: band; background: var(--navy); color: #fff; border-radius: 6px; padding: 10px 16px 12px; }
+.flow { text-align: center; font-weight: 700; font-size: clamp(13px, 1.4vw, 18px); letter-spacing: .03em; } .flow b { color: var(--orange); }
+.bw { display: grid; grid-template-columns: minmax(0,1fr) 230px; gap: 12px; margin-top: 8px; align-items: center; }
+.bi { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; background: var(--sheet); color: var(--ink); border-radius: 4px; padding: 10px; }
+.bx { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 11.5px; } .bx .ms { color: var(--navy); font-size: 26px; }
+.stay { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 11.5px; border-left: 1px solid rgba(255,255,255,.3); padding-left: 12px; } .stay .ms { font-size: 30px; color: #fff; }
+.credit { margin-top: 12px; text-align: center; color: var(--muted); font-size: 11.5px; }
+@media (max-width: 1000px) {
+  body { font-size: 13px; }
+  .sheet { padding: 14px 12px; border-radius: 12px; }
+  .g { grid-template-columns: minmax(0,1fr); grid-template-areas: "real" "c9" "fab" "adm" "prin" "trust" "msc" "lower" "out" "da" "band"; }
+  .rw { grid-template-columns: minmax(0,1fr); } .ent { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .c9g, .fg { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .fab { border-radius: 18px; padding: 14px 10px; }
+  .adm { grid-template-columns: minmax(0,1fr); } .side { display: none; }
+  .trap { clip-path: none; padding: 10px; } .ck { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .lower { grid-template-columns: minmax(0,1fr); }
+  .dec { padding-top: 0; } .dia { transform: none; width: auto; height: auto; border-radius: 999px; padding: 6px 18px; } .dia span { transform: none; }
+  .yes, .no { margin: 0; }
+  .ig, .mg2 { grid-template-columns: repeat(3, minmax(0,1fr)); } .pg { grid-template-columns: repeat(3, minmax(0,1fr)); } .pi span { overflow-wrap: anywhere; } .dg { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .bw { grid-template-columns: minmax(0,1fr); } .bi { grid-template-columns: repeat(2, minmax(0,1fr)); } .stay { border-left: 0; padding-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <header class="ttl"><h1>ENTERPRISE CONTEXT FABRIC</h1><p class="s1">สถาปัตยกรรมสำหรับ AI องค์กรที่เชื่อถือได้</p>
+    <p class="s2">Enterprise Context <b>→</b> Trusted Intelligence <b>→</b> Decision <b>→</b> Action</p></header>
+  <div class="g">
+    <aside class="prin"><h2>หลักสถาปัตยกรรม</h2><div class="pr"><span class="ms" aria-hidden="true">track_changes</span><span>Context first,<br>model second</span></div><div class="pr"><span class="ms" aria-hidden="true">layers</span><span>Hybrid by design</span></div><div class="pr"><span class="ms" aria-hidden="true">hub</span><span>Model-agnostic</span></div><div class="pr"><span class="ms" aria-hidden="true">filter_alt</span><span>Minimum<br>sufficient context</span></div><div class="pr"><span class="ms" aria-hidden="true">settings</span><span>Deterministic<br>where possible</span></div><div class="pr"><span class="ms" aria-hidden="true">verified_user</span><span>Governance<br>by design</span></div><div class="pr"><span class="ms" aria-hidden="true">travel_explore</span><span>Explainability<br>by design</span></div><div class="pr"><span class="ms" aria-hidden="true">account_tree</span><span>Scenario-driven<br>intelligence</span></div><div class="pr"><span class="ms" aria-hidden="true">layers</span><span>Reusable<br>enterprise context</span></div><div class="pr"><span class="ms" aria-hidden="true">lock</span><span>Secure and<br>observable</span></div><div class="pr"><span class="ms" aria-hidden="true">bar_chart</span><span>Business<br>outcome first</span></div><i class="bar"></i></aside>
+
+    <section class="real"><h3>ENTERPRISE REALITY <small>ความจริงขององค์กร</small></h3>
+      <div class="rw"><div class="ent"><div class="en"><span class="ms" aria-hidden="true">groups</span><span>Customers</span></div><div class="en"><span class="ms" aria-hidden="true">account_balance</span><span>Accounts</span></div><div class="en"><span class="ms" aria-hidden="true">inventory_2</span><span>Products</span></div><div class="en"><span class="ms" aria-hidden="true">description</span><span>Contracts</span></div><div class="en"><span class="ms" aria-hidden="true">payments</span><span>Finance</span></div><div class="en"><span class="ms" aria-hidden="true">bar_chart</span><span>Sales</span></div><div class="en"><span class="ms" aria-hidden="true">person</span><span>HR</span></div><div class="en"><span class="ms" aria-hidden="true">settings</span><span>Operations</span></div><div class="en"><span class="ms" aria-hidden="true">local_shipping</span><span>Supply Chain</span></div><div class="en"><span class="ms" aria-hidden="true">shield</span><span>Risk</span></div><div class="en"><span class="ms" aria-hidden="true">computer</span><span>IT</span></div><div class="en"><span class="ms" aria-hidden="true">handshake</span><span>Partners</span></div></div>
+        <blockquote>“<br>ข้อมูลบอก AI<br>ว่ามีอะไร<br><br>บริบทบอก AI<br>ว่าหมายถึงอะไร</blockquote></div>
+      <div class="chain"><span>Customer</span> <b>→</b> <span>Account</span> <b>→</b> <span>Contract</span> <b>→</b> <span>Product</span> <b>→</b> <span>Transaction</span> <b>→</b> <span>Process</span> <b>→</b> <span>Owner</span> <b>→</b> <span>Policy</span> <b>→</b> <span>Current State</span></div></section>
+
+    <section class="c9"><h3>ENTERPRISE CONTEXT <small>บริบทองค์กร 9 ด้าน</small></h3>
+      <div class="c9g"><div class="cx"><b>BUSINESS</b><ul><li>สินค้า ลูกค้า</li><li>รายได้ KPI</li><li>สัญญา</li><li>capability</li></ul></div><div class="cx"><b>ORGANIZATION</b><ul><li>ทีม บทบาท</li><li>ความเป็นเจ้าของ</li><li>สิทธิ์ตัดสินใจ</li><li>ความรับผิดชอบ</li></ul></div><div class="cx"><b>DATA</b><ul><li>operational data</li><li>analytical data</li><li>metadata, lineage</li><li>คุณภาพ</li></ul></div><div class="cx"><b>PROCESS</b><ul><li>สถานะ workflow</li><li>event, การตัดสินใจ</li><li>lifecycle</li><li>ข้อยกเว้น</li></ul></div><div class="cx"><b>TECHNOLOGY</b><ul><li>แอปพลิเคชัน</li><li>platform, service</li><li>การพึ่งพากัน</li><li>capability</li></ul></div><div class="cx"><b>SEMANTICS</b><ul><li>ontology</li><li>taxonomy</li><li>glossary</li><li>นิยาม</li></ul></div><div class="cx"><b>KNOWLEDGE</b><ul><li>policy, เอกสาร</li><li>ความรู้ในองค์กร</li><li>ความเชี่ยวชาญ</li></ul></div><div class="cx"><b>REACHABILITY</b><ul><li>API, tools</li><li>service, คน</li><li>action</li><li>capability</li></ul></div><div class="cx"><b>GOVERNANCE</b><ul><li>identity, AuthZ</li><li>provenance</li><li>policy, audit</li><li>compliance</li></ul></div></div></section>
+
+    <section class="fab"><h2>CONTEXT FABRIC</h2><div class="fg"><div class="fi"><span class="ms" aria-hidden="true">layers</span><span>Semantic<br>Layer</span></div><div class="fi"><span class="ms" aria-hidden="true">hub</span><span>Knowledge<br>Graph</span></div><div class="fi"><span class="ms" aria-hidden="true">travel_explore</span><span>Vector /<br>Retrieval</span></div><div class="fi"><span class="ms" aria-hidden="true">database</span><span>Operational<br>Data</span></div><div class="fi"><span class="ms" aria-hidden="true">account_tree</span><span>Process<br>Context</span></div><div class="fi"><span class="ms" aria-hidden="true">psychology</span><span>Context<br>Memory</span></div><div class="fi"><span class="ms" aria-hidden="true">receipt_long</span><span>Metadata /<br>Lineage</span></div><div class="fi"><span class="ms" aria-hidden="true">public</span><span>Enterprise<br>Reachability</span></div><div class="fi"><span class="ms" aria-hidden="true">sync_alt</span><span>Context<br>Orchestration</span></div></div>
+      <p class="one">ONE ENTERPRISE CONTEXT FOUNDATION</p>
+      <p class="many">หลายโมเดล | หลาย agent | หลาย workflow | หลาย business scenario</p></section>
+
+    <section class="adm"><span class="side l">CONNECTED<br>CONTEXT</span>
+      <div class="trap"><h3>CONTEXT ADMISSION</h3>
+        <div class="ck"><div><span class="ms" aria-hidden="true">task_alt</span><span>Relevant<small>เกี่ยวข้อง</small></span></div><div><span class="ms" aria-hidden="true">task_alt</span><span>Fresh<small>สด</small></span></div><div><span class="ms" aria-hidden="true">task_alt</span><span>Authoritative<small>แหล่งที่ถูกต้อง</small></span></div><div><span class="ms" aria-hidden="true">task_alt</span><span>Authorized<small>มีสิทธิ์</small></span></div><div><span class="ms" aria-hidden="true">task_alt</span><span>Explainable<small>อธิบายได้</small></span></div></div>
+        <p class="neq">CONNECTED CONTEXT ≠ TRUSTED CONTEXT</p><p class="only">เฉพาะบริบทที่ผ่านด่านจึงถึง intelligence</p></div>
+      <p class="formula">TRUSTED CONTEXT =<br>RELEVANT × FRESH ×<br>AUTHORITATIVE ×<br>AUTHORIZED ×<br>EXPLAINABLE</p>
+      <span class="side r">TRUSTED<br>CONTEXT</span></section>
+
+    <aside class="trust"><h2>TRUST · GOVERNANCE ·<br>OBSERVABILITY</h2><div class="tr"><span class="ms" aria-hidden="true">person</span><span>Identity</span></div><div class="tr"><span class="ms" aria-hidden="true">lock</span><span>Access Control</span></div><div class="tr"><span class="ms" aria-hidden="true">database</span><span>Data Governance</span></div><div class="tr"><span class="ms" aria-hidden="true">shield</span><span>Security</span></div><div class="tr"><span class="ms" aria-hidden="true">gavel</span><span>Policy</span></div><div class="tr"><span class="ms" aria-hidden="true">timeline</span><span>Provenance</span></div><div class="tr"><span class="ms" aria-hidden="true">travel_explore</span><span>Explainability</span></div><div class="tr"><span class="ms" aria-hidden="true">receipt_long</span><span>Audit</span></div><div class="tr"><span class="ms" aria-hidden="true">monitoring</span><span>Model Evaluation</span></div><div class="tr"><span class="ms" aria-hidden="true">route</span><span>Decision Traceability</span></div><div class="tr"><span class="ms" aria-hidden="true">payments</span><span>Cost</span></div><div class="tr"><span class="ms" aria-hidden="true">schedule</span><span>Latency</span></div><div class="tr"><span class="ms" aria-hidden="true">verified</span><span>Quality</span></div><div class="tr"><span class="ms" aria-hidden="true">warning</span><span>Risk</span></div></aside>
+
+    <section class="msc"><h2>MINIMUM SUFFICIENT CONTEXT</h2><p class="gt">MINIMUM SUFFICIENT CONTEXT &gt; MAXIMUM CONTEXT</p>
+      <div class="mg"><div class="mi"><span class="ms" aria-hidden="true">database</span><span>Retrieve</span></div><div class="mi"><span class="ms" aria-hidden="true">verified</span><span>Validate</span></div><div class="mi"><span class="ms" aria-hidden="true">key</span><span>Authorize</span></div><div class="mi"><span class="ms" aria-hidden="true">filter_alt</span><span>Filter</span></div><div class="mi"><span class="ms" aria-hidden="true">sort</span><span>Rank</span></div><div class="mi"><span class="ms" aria-hidden="true">compress</span><span>Compress</span></div><div class="mi"><span class="ms" aria-hidden="true">psychology</span><span>Reason</span></div><div class="mi"><span class="ms" aria-hidden="true">lightbulb</span><span>Explain</span></div><div class="mi"><span class="ms" aria-hidden="true">bolt</span><span>Act</span></div></div><p class="use">ใช้เฉพาะบริบทที่ scenario นั้นต้องการ</p></section>
+
+    <div class="lower">
+      <div class="dec"><div class="dia"><span>งานนี้ต้องใช้<br>เหตุผลไหม?</span></div><span class="yes">YES →</span><span class="no">NO →</span></div>
+      <section class="sdi"><h3>SCENARIO-DRIVEN INTELLIGENCE</h3><div class="ig"><div class="ii"><span class="ms" aria-hidden="true">chat</span><span>LLM /<br>Reasoning</span></div><div class="ii"><span class="ms" aria-hidden="true">bar_chart</span><span>ML /<br>Prediction</span></div><div class="ii"><span class="ms" aria-hidden="true">smart_toy</span><span>Agentic AI /<br>Planning</span></div><div class="ii"><span class="ms" aria-hidden="true">hub</span><span>Specialized<br>Models</span></div><div class="ii"><span class="ms" aria-hidden="true">settings</span><span>Automation</span></div></div>
+        <p class="sub2">AI PLATFORM / MODEL ABSTRACTION</p><div class="pg"><div class="pi"><span class="ms" aria-hidden="true">route</span><span>Model<br>Routing</span></div><div class="pi"><span class="ms" aria-hidden="true">tune</span><span>Model<br>Selection</span></div><div class="pi"><span class="ms" aria-hidden="true">inventory_2</span><span>Capability<br>Registry</span></div><div class="pi"><span class="ms" aria-hidden="true">layers</span><span>Provider<br>Abstraction</span></div><div class="pi"><span class="ms" aria-hidden="true">construction</span><span>Tool<br>Orchestration</span></div><div class="pi"><span class="ms" aria-hidden="true">fact_check</span><span>Evaluation</span></div><div class="pi"><span class="ms" aria-hidden="true">monitoring</span><span>Observability</span></div><div class="pi"><span class="ms" aria-hidden="true">savings</span><span>Cost / Latency<br>Optimization</span></div><div class="pi"><span class="ms" aria-hidden="true">shield</span><span>Resilience /<br>Fallback</span></div><div class="pi"><span class="ms" aria-hidden="true">rule</span><span>Prompt / Policy<br>Management</span></div></div>
+        <p class="rep">MODEL IS A REPLACEABLE CAPABILITY · โมเดลเปลี่ยนได้</p><div class="mg2"><div class="mo"><span class="ms" aria-hidden="true">hub</span><span>GPT</span></div><div class="mo"><span class="ms" aria-hidden="true">auto_awesome</span><span>Claude</span></div><div class="mo"><span class="ms" aria-hidden="true">auto_awesome</span><span>Gemini</span></div><div class="mo"><span class="ms" aria-hidden="true">all_inclusive</span><span>Llama</span></div><div class="mo"><span class="ms" aria-hidden="true">grid_view</span><span>Specialized /<br>Internal Models</span></div></div></section>
+      <section class="det"><h3>DETERMINISTIC EXECUTION</h3><div class="dg"><div class="di"><span class="ms" aria-hidden="true">checklist</span><span>Rules<br>Engine</span></div><div class="di"><span class="ms" aria-hidden="true">database</span><span>SQL</span></div><div class="di"><span class="ms" aria-hidden="true">code</span><span>Code /<br>Services</span></div><div class="di"><span class="ms" aria-hidden="true">account_tree</span><span>Workflow<br>Engine</span></div><div class="di"><span class="ms" aria-hidden="true">settings</span><span>APIs</span></div><div class="di"><span class="ms" aria-hidden="true">receipt_long</span><span>Transactions</span></div><div class="di"><span class="ms" aria-hidden="true">apartment</span><span>Enterprise<br>Applications</span></div><div class="di"><span class="ms" aria-hidden="true">person</span><span>Human<br>Approval</span></div></div>
+        <p class="dn">ใช้ AI เมื่อต้องใช้เหตุผล<br>ใช้ซอฟต์แวร์เมื่อการทำงานที่แน่นอนเพียงพอ</p></section>
+    </div>
+
+    <aside class="out"><h2>BUSINESS OUTCOMES</h2><div class="oi"><span class="ms" aria-hidden="true">insights</span><span>ตัดสินใจได้ดีขึ้น</span></div><div class="oi"><span class="ms" aria-hidden="true">schedule</span><span>ตัดสินใจเร็วขึ้น</span></div><div class="oi"><span class="ms" aria-hidden="true">savings</span><span>ต้นทุนดำเนินงานลดลง</span></div><div class="oi"><span class="ms" aria-hidden="true">undo</span><span>งานแก้ซ้ำลดลง</span></div><div class="oi"><span class="ms" aria-hidden="true">trending_down</span><span>ข้อยกเว้นลดลง</span></div><div class="oi"><span class="ms" aria-hidden="true">sentiment_satisfied</span><span>ประสบการณ์ลูกค้าดีขึ้น</span></div><div class="oi"><span class="ms" aria-hidden="true">rule</span><span>การตัดสินใจอธิบายได้</span></div><div class="oi"><span class="ms" aria-hidden="true">shield</span><span>ควบคุมความเสี่ยง</span></div><div class="oi"><span class="ms" aria-hidden="true">layers</span><span>AI capability ใช้ซ้ำได้</span></div><div class="oi"><span class="ms" aria-hidden="true">apartment</span><span>ขยายระดับองค์กร</span></div></aside>
+    <div class="da"><span class="dab"><span class="ms" aria-hidden="true">track_changes</span> DECISION / ACTION</span></div>
+
+    <section class="band"><p class="flow">DATA <b>→</b> MEANING <b>→</b> CONTEXT <b>→</b> INTELLIGENCE <b>→</b> DECISION <b>→</b> ACTION</p>
+      <div class="bw"><div class="bi"><div class="bx"><span class="ms" aria-hidden="true">public</span><span>องค์กรเป็นเจ้าของบริบท</span></div><div class="bx"><span class="ms" aria-hidden="true">psychology</span><span>โมเดลให้ความฉลาด</span></div><div class="bx"><span class="ms" aria-hidden="true">shield</span><span>governance กำหนดขอบเขต</span></div><div class="bx"><span class="ms" aria-hidden="true">settings</span><span>ซอฟต์แวร์ลงมือ</span></div></div><div class="stay"><span class="ms" aria-hidden="true">apartment</span><span>สถาปัตยกรรมธุรกิจคงที่<br>แม้โมเดลจะเปลี่ยน</span></div></div></section>
+  </div>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Enterprise Context Fabric — Architecture for Trusted Enterprise AI" (ผู้เขียนไม่ระบุชื่อ มีลายเซ็นในภาพ) · ไม่ได้ทำ QR code และลายเซ็นซ้ำ · ชื่อโมเดลเป็นตัวอักษร ไม่ใช่โลโก้</p>
+</main>
+
+</body>
+</html>

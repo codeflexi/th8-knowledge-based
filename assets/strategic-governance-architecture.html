@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strategic governance architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: two 12-month strips — "approve once" vs "manage all year" — as the signature; then four levels as stacked bands, six questions → six outputs, a decision-rights example, weak vs strong */
+:root { --bg:#f5f5f1; --paper:#ffffff; --ink:#1a2230; --muted:#5b6470; --rule:#dadcd4;
+  --a:#1d4f93; --a-soft:#e1e9f6; --b:#2b8a5c; --b-soft:#e0f1e7; --c:#cf8e14; --c-soft:#fcefd2; --alert:#bd3a2e; --alert-soft:#f9e2de; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11151b; --paper:#19202a; --ink:#e5e9ef; --muted:#9ca6b2; --rule:#2d343e;
+  --a:#86abe8; --a-soft:#1b2a40; --b:#6cc69b; --b-soft:#163126; --c:#ecbd57; --c-soft:#372b10; --alert:#ee8176; --alert-soft:#3b1d1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#11151b; --paper:#19202a; --ink:#e5e9ef; --muted:#9ca6b2; --rule:#2d343e;
+  --a:#86abe8; --a-soft:#1b2a40; --b:#6cc69b; --b-soft:#163126; --c:#ecbd57; --c-soft:#372b10; --alert:#ee8176; --alert-soft:#3b1d1a; color-scheme: dark; }
+.yr { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 6px 16px; align-items: center; }
+.yr .lab b { display: block; font-weight: 600; }
+.yr .lab span { font-size: 13px; color: var(--muted); }
+.months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.months i { height: 34px; border-radius: 3px; background: var(--rule); position: relative; display: grid; place-items: center; font-style: normal; font-size: 10.5px; color: var(--paper); font-weight: 600; }
+.months i.ap { background: var(--muted); }
+.months i.q { background: var(--a); }
+.months i.s { background: var(--c); }
+.months i.drift { background: repeating-linear-gradient(45deg, var(--alert-soft) 0 4px, var(--rule) 4px 8px); }
+.mlab { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; font-size: 11px; color: var(--muted); text-align: center; }
+.yr-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.yr-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.levels { display: grid; gap: 0; }
+.lv { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 10em) minmax(0, 1fr); gap: 4px 18px; padding: 12px 14px; border-left: 6px solid var(--lc); background: var(--paper); border-bottom: 1px solid var(--rule); align-items: start; }
+.lv b { font-weight: 600; font-size: 16px; }
+.lv .role { color: var(--lc); font-weight: 600; font-size: 14px; }
+.lv span.t { font-size: 14px; color: var(--muted); }
+.qo { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.qo div { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15px; align-items: center; }
+.qo .ms { color: var(--muted); }
+.qo .o { color: var(--a); font-weight: 600; }
+.dr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+.dr div { border-top: 3px solid var(--dc); padding-top: 8px; }
+.dr b { display: block; font-size: 22px; font-weight: 600; color: var(--dc); }
+.dr span { font-size: 14px; color: var(--muted); }
+.ws { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+.ws h3 { font-size: 15px; margin-bottom: 4px; }
+.ws ul { margin: 0; padding: 0; list-style: none; }
+.ws li { padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 15px; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; }
+.ws .bad .ms { color: var(--alert); } .ws .good .ms { color: var(--b); }
+@media (max-width: 760px) {
+  .yr { grid-template-columns: 1fr; }
+  .months i { height: 26px; font-size: 0; }
+  .lv { grid-template-columns: 1fr; }
+  .qo div { grid-template-columns: 1fr; gap: 2px; } .qo .ms { display: none; }
+  .dr, .ws { grid-template-columns: 1fr; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Enterprise strategy management · ตอนที่ 10 จาก 20</span>
+    <h1>มีคนอนุมัติกลยุทธ์ แต่ไม่มีใครบริหารกลยุทธ์ทั้งปี</h1>
+    <p class="lead">องค์กรใช้แรงมากกับการเขียนกลยุทธ์ แต่ไม่ค่อยออกแบบวิธีกำกับกลยุทธ์หลังบอร์ดอนุมัติ ช่วงนี้แหละที่มูลค่าได้หรือเสีย เพราะกลยุทธ์ไม่ได้กำกับตัวเอง</p>
+    <div class="yr" role="img" aria-label="เทียบสองแบบตลอด 12 เดือน แบบอนุมัติปีละครั้ง กับแบบบริหารต่อเนื่องที่มีการทบทวนทุกไตรมาส">
+      <div class="lab"><b>อนุมัติปีละครั้ง</b><span>แผนเข้าลิ้นชัก กลยุทธ์ค่อย ๆ เบี่ยง</span></div>
+      <div class="months"><i class="ap">อนุมัติ</i><i></i><i></i><i class="drift"></i><i class="drift"></i><i class="drift"></i><i class="drift"></i><i class="drift"></i><i class="drift"></i><i class="drift"></i><i class="drift"></i><i class="ap">งบปีหน้า</i></div>
+      <div class="lab"><b>บริหารต่อเนื่อง</b><span>ทบทวนเป็นจังหวะ ปรับได้กลางปี</span></div>
+      <div class="months"><i class="ap">อนุมัติ</i><i></i><i class="q">QBR</i><i></i><i></i><i class="s">สมมติฐาน</i><i class="q">QBR</i><i></i><i class="q">QBR</i><i></i><i class="s">สมมติฐาน</i><i class="q">QBR</i></div>
+      <div></div>
+      <div class="mlab"><span>ม.ค.</span><span>ก.พ.</span><span>มี.ค.</span><span>เม.ย.</span><span>พ.ค.</span><span>มิ.ย.</span><span>ก.ค.</span><span>ส.ค.</span><span>ก.ย.</span><span>ต.ค.</span><span>พ.ย.</span><span>ธ.ค.</span></div>
+    </div>
+    <div class="yr-legend"><span><i style="background:var(--muted)"></i>อนุมัติ / ทำงบ</span><span><i style="background:var(--a)"></i>ทบทวนผลและปรับลำดับ (QBR)</span><span><i style="background:var(--c)"></i>ท้าทายสมมติฐาน</span><span><i style="background:var(--alert-soft)"></i>ช่วงที่ strategy drift ได้โดยไม่มีใครเห็น</span><span class="tag">ปฏิทินตัวอย่าง</span></div>
+  </section>
+
+  <section>
+    <h2>สี่ระดับ ทำคนละหน้าที่</h2>
+    <p class="sub">บอร์ดไม่ได้มีหน้าที่บริหารรายวัน และหน่วยธุรกิจไม่ได้มีหน้าที่ตั้งทิศ แต่ละระดับมีงานของตัวเอง</p>
+    <div class="levels">
+      <div class="lv" style="--lc:var(--c)"><b>บอร์ด / สภา</b><span class="role">Oversight</span><span class="t">อนุมัติเจตนากลยุทธ์ ดูผล ท้าทายสมมติฐาน ดูแลมูลค่าระยะยาว</span></div>
+      <div class="lv" style="--lc:var(--b)"><b>คณะกรรมการบริหารกลยุทธ์</b><span class="role">Direction</span><span class="t">แปลงเป็นลำดับความสำคัญ จัดสรรทรัพยากร แก้ปัญหาข้ามสายงาน</span></div>
+      <div class="lv" style="--lc:var(--alert)"><b>สำนักงานบริหารกลยุทธ์ (ESMO)</b><span class="role">Coordination</span><span class="t">ประสานระบบ จัดการทบทวน ติดตามผล ความเสี่ยง และการเรียนรู้ ส่งข้อมูลให้ผู้ตัดสิน</span></div>
+      <div class="lv" style="--lc:var(--a)"><b>หน่วยธุรกิจและสายงาน</b><span class="role">Delivery</span><span class="t">ทำโครงการ รายงานผล ชี้ความเสี่ยงและโอกาส ปรับปรุงต่อเนื่อง</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6 คำถาม → 6 สิ่งที่ต้องมีในมือ</h2>
+    <div class="qo">
+      <div><span>ใครอนุมัติเจตนากลยุทธ์ และใครกำกับผู้บริหาร</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="o">Strategic Governance Framework</span></div>
+      <div><span>ตัดสินใจเชิงกลยุทธ์อย่างไร ใครตัดสินอะไร</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="o">Decision Rights Matrix</span></div>
+      <div><span>ใครเป็นเจ้าของผลลัพธ์</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="o">Strategic Accountability Model</span></div>
+      <div><span>ทบทวนผลงาน ความเสี่ยง และโอกาสอย่างไร</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="o">Strategic Review Framework</span></div>
+      <div><span>ทบทวนเมื่อไร ใครเข้า</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="o">Governance Calendar</span></div>
+      <div><span>ใครดูแลระบบทั้งหมดและปรับเมื่อสถานการณ์เปลี่ยน</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="o">ESMO Charter</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Decision rights: โยกงบระหว่างโครงการกลยุทธ์</h2>
+    <p class="sub">เรื่องเล็กตัดสินใกล้หน้างาน เรื่องใหญ่ขึ้นข้างบน และกำหนดเส้นแบ่งไว้ล่วงหน้า <span class="tag">ตัวอย่างสมมติ</span></p>
+    <div class="dr">
+      <div style="--dc:var(--a)"><b>≤ 10%</b><span>คณะกรรมการบริหารกลยุทธ์อนุมัติได้เลย ภายในรอบ QBR</span></div>
+      <div style="--dc:var(--c)"><b>&gt; 10%</b><span>ต้องเข้าบอร์ด โดยมี ESMO เตรียมทางเลือกพร้อมผลกระทบ</span></div>
+      <div style="--dc:var(--b)"><b>ทุกครั้ง</b><span>บันทึกเหตุผลไว้ใน decision log และแจ้งเจ้าของผลลัพธ์</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>อ่อน vs แข็ง</h2>
+    <div class="ws">
+      <div class="bad"><h3>เมื่อ governance อ่อน</h3><ul>
+        <li><span class="ms" aria-hidden="true">close</span>ลำดับความสำคัญขัดกัน</li>
+        <li><span class="ms" aria-hidden="true">close</span>กลยุทธ์ค่อย ๆ เบี่ยงเป้า</li>
+        <li><span class="ms" aria-hidden="true">close</span>ลงทุนไม่ตรงกลยุทธ์</li>
+        <li><span class="ms" aria-hidden="true">close</span>ไม่มีใครรับผิด</li>
+        <li><span class="ms" aria-hidden="true">close</span>ต่างคนต่างตัดสิน</li>
+        <li><span class="ms" aria-hidden="true">close</span>พลาดโอกาส</li></ul></div>
+      <div class="good"><h3>เมื่อ governance แข็ง</h3><ul>
+        <li><span class="ms" aria-hidden="true">check</span>ทิศทางชัด</li>
+        <li><span class="ms" aria-hidden="true">check</span>ตัดสินใจไปทางเดียวกัน</li>
+        <li><span class="ms" aria-hidden="true">check</span>ลงมือได้ดีขึ้น</li>
+        <li><span class="ms" aria-hidden="true">check</span>รับผิดชัดเจน</li>
+        <li><span class="ms" aria-hidden="true">check</span>บริหารความเสี่ยงเชิงรุก</li>
+        <li><span class="ms" aria-hidden="true">check</span>เรียนรู้และปรับตัวต่อเนื่อง</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ข้อควรระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">schedule</span>หลายชั้นเกินไปจะช้า</span><p>ถ้าทุกเรื่องต้องขึ้นข้างบน governance จะกลายเป็นด่าน ผู้เขียนเองก็บอกว่าเป้าหมายไม่ใช่การควบคุม</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">difference</span>ภาพกับโพสต์ไม่ตรงกัน</span><p>โพสต์มี 4 ระดับ (รวมหน่วยธุรกิจ) แต่ภาพมี 3 หน่วยงาน และองค์ประกอบ 6 ข้อในโพสต์กับ 6 กลีบในภาพเป็นคนละชุด</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lightbulb</span>เป็นความเห็น</span><p>"governance อ่อนแทบรับประกันความล้มเหลว" ไม่มีข้อมูลรองรับ แนวคิด ESMO คล้าย Office of Strategy Management ของ Kaplan &amp; Norton (2005)</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้</h2>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เปิดปฏิทินประชุมผู้บริหารปีนี้</h3>
+      <div class="fields">
+        <div class="fd"><span>ทบทวนกลยุทธ์จริงกี่ครั้ง</span>ดูผล ท้าทายสมมติฐาน และปรับทิศ (ไม่นับประชุมงบ)</div>
+        <div class="fd"><span>ใครตัดสินเมื่อสองฝ่ายแย่งทรัพยากร</span>ใช้เวลากี่วัน</div>
+        <div class="fd"><span>ใครเป็นเจ้าภาพทั้งปี</span>ชื่อหน่วยงานและชื่อคน</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">องค์กรของคุณมีโครงสร้างไว้อนุมัติกลยุทธ์ หรือไว้บริหารกลยุทธ์ต่อเนื่องทั้งปี</p>
+    <p class="src">ที่มา: ภาพและโพสต์ "How Is Strategy Governed? — Strategic Governance Architecture" (Enterprise Strategy Management Series Post 10 of 20) โดย Gaitsewe Lenepa · Kaplan &amp; Norton, "The Office of Strategy Management", HBR ต.ค. 2005</p>
+  </section>
+</main>
+
+</body>
+</html>

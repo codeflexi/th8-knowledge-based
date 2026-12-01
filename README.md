@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 626)
-Total output lines: 28
-
 # TH8 Knowledge
 
 คลังความรู้ด้าน Enterprise Architecture, Data Platform, AI Adoption และ Agent Engineering สำหรับเจ้าของคลัง ทีมงาน และผู้ที่ต้องการทำความเข้าใจบริการของ TH8
@@ -11,7 +8,9 @@ Total output lines: 28
 - **[แผนที่คลังฉบับต้นฉบับ](index.md)** — ดัชนีโน้ตและ hub ทั้งหมด
 - **[หน้า TH8 สำหรับลูกค้า](portal/clients.md)** — บริการ, use cases และตัวอย่างที่ระบุสถานะหลักฐาน
 
-เว็บไซต์สร้างจากไฟล์ Markdown และ assets ใน repository นี้ด้วย Quartz และ GitHub Pages; ไฟล์ `content/` เป็…26 tokens truncated…งต้นฉบับ
+เว็บไซต์สร้างจากไฟล์ Markdown และ assets ใน repository นี้ด้วย Quartz และ GitHub Pages; ไฟล์ `content/` เป็น output ชั่วคราวที่สร้างตอน build
+
+## โครงสร้างต้นฉบับ
 
 - `hubs/` — หน้าเชื่อมความรู้ตามหัวข้อ
 - `notes/` — โน้ตหลักและกรณีศึกษา

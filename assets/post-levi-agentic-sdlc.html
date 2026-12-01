@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Levi Strauss agentic SDLC post</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,300,0,0&display=block">
+<style>
+/* 1080x1350 post image. Paper + ink like the approval form the user liked; denim chips = agents, copper rivets = human decisions,
+   green pills = the two longest waits. Story: before (12 steps) → after (agents, 2 human points) → time to scale → question. */
+:root { --paper: #fbfaf7; --ink: #1c2230; --muted: #646a74; --rule: #d6d4cc; --denim: #2b4a78; --copper: #b0651f; --copper-soft: #f6eadc; --wait: #2c7a4d;
+  --font: 'Google Sans', 'Prompt', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--font); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: 300; font-style: normal; line-height: 1; letter-spacing: normal; white-space: nowrap; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.page { height: 100%; padding: 56px 64px 46px; display: flex; flex-direction: column; gap: 38px; }
+.top { display: flex; justify-content: space-between; font-size: 18px; color: var(--muted); border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+h1 { margin: 0; font-size: 58px; line-height: 1.18; font-weight: 600; letter-spacing: -0.01em; }
+h1 span { color: var(--copper); }
+.sh { display: flex; align-items: baseline; gap: 12px; border-top: 3px solid var(--ink); padding-top: 8px; margin-bottom: 12px; }
+.sh .no { font-size: 15px; color: var(--muted); }
+.sh h2 { margin: 0; font-size: 24px; font-weight: 600; }
+.sh .r { margin-left: auto; font-size: 15px; color: var(--muted); }
+
+/* before */
+.csr { display: grid; grid-template-columns: 96px repeat(4, minmax(0,1fr)); gap: 8px; align-items: center; margin-bottom: 12px; }
+.csr > b { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.box { border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 8px; font-size: 14px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.box.hot { background: var(--wait); border-color: var(--wait); color: var(--paper); font-weight: 600; }
+.note { font-size: 15px; color: var(--muted); margin: 2px 0 0; }
+.note b { color: var(--wait); }
+
+/* after: seam */
+.row5 { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; position: relative; margin-bottom: 22px; }
+.row5::before { content: ""; position: absolute; left: 6%; right: 6%; top: 28px; border-top: 2px dashed var(--copper); }
+.st { position: relative; display: grid; gap: 4px; justify-items: center; text-align: center; align-content: start; }
+.chip, .rivet, .plain { width: 56px; height: 56px; display: grid; place-items: center; }
+.chip { border-radius: 12px; background: var(--denim); color: var(--paper); }
+.chip.opt { background: var(--paper); color: var(--denim); border: 2px dashed var(--denim); }
+.rivet { border-radius: 50%; background: var(--copper-soft); border: 4px solid var(--copper); color: var(--copper); box-shadow: inset 0 0 0 5px var(--paper); }
+.plain { border-radius: 12px; border: 2px solid var(--rule); background: var(--paper); color: var(--muted); }
+.chip .ms, .rivet .ms, .plain .ms { font-size: 30px; }
+.st b { font-size: 15px; line-height: 1.25; }
+.st.h b { color: var(--copper); }
+.st span.d { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.loop { display: flex; gap: 10px; align-items: center; border: 2px dashed var(--copper); border-radius: 12px; padding: 8px 14px; font-size: 15px; color: var(--muted); }
+.loop .ms { color: var(--copper); font-size: 26px; }
+.loop b { color: var(--copper); }
+
+/* time */
+.tr { display: grid; grid-template-columns: 110px minmax(0,1fr) 110px; gap: 12px; align-items: center; font-size: 17px; margin-bottom: 8px; }
+.tr i { display: block; height: 26px; border-radius: 6px; }
+.tr b { text-align: right; font-size: 20px; }
+
+.verdict { margin: 6px 0 0; font-size: 22px; font-weight: 600; }
+.verdict em { font-style: normal; color: var(--wait); }
+.end { margin-top: auto; display: flex; justify-content: space-between; align-items: end; border-top: 3px solid var(--ink); padding-top: 14px; gap: 20px; }
+.end p { margin: 0; font-size: 34px; font-weight: 600; line-height: 1.25; }
+.end small { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top"><span>Levi Strauss · GitHub Universe 2026</span><span>Agentic SDLC</span></div>
+  <h1>ได้ AI ช่วยเขียนโค้ดแล้ว<br><span>ทำไมของยังออกช้าเหมือนเดิม</span></h1>
+
+  <section>
+    <div class="sh"><span class="no">ก่อน</span><h2>12 ขั้น 12 จุดส่งต่องาน 6 บทบาท</h2></div>
+    <div class="csr"><b>PLAN</b><span class="box">Plan &amp; prioritize</span><span class="box hot">Write user story</span><span class="box">Break down story</span><span class="box">Size &amp; dependencies</span></div>
+    <div class="csr"><b>BUILD</b><span class="box">Write code &amp; test</span><span class="box">Open PR &amp; branch</span><span class="box">Review code</span><span class="box">Build &amp; merge</span></div>
+    <div class="csr"><b>VERIFY · RELEASE</b><span class="box hot">QA &amp; regression</span><span class="box">Build acceptance</span><span class="box">Retail pilot</span><span class="box">Retail rollout</span></div>
+    <p class="note"><b>สีเขียว</b> = จุดที่รอนานที่สุด · user story 2–4 สัปดาห์ · QA ~3 สัปดาห์ตอนท้าย</p>
+  </section>
+
+  <section>
+    <div class="sh"><span class="no">หลัง</span><h2>agent ลงมือ คนตัดสินแค่สองจุด</h2></div>
+    <div class="row5">
+      <div class="st"><span class="chip"><span class="ms">edit_note</span></span><b>Requirements</b><span class="d">ร่าง spec ถามเมื่อไม่ชัด</span></div>
+      <div class="st h"><span class="rivet"><span class="ms">how_to_reg</span></span><b>คนอนุมัติ spec</b></div>
+      <div class="st"><span class="chip"><span class="ms">code</span></span><b>Build</b><span class="d">เขียนโค้ดตามเทสต์</span></div>
+      <div class="st"><span class="chip"><span class="ms">groups</span></span><b>Specialists</b><span class="d">ตามไฟล์ที่เปลี่ยน</span></div>
+      <div class="st"><span class="chip"><span class="ms">checklist</span></span><b>Quality gates</b><span class="d">security ท้ายสุด</span></div>
+    </div>
+    <div class="row5">
+      <div class="st"><span class="chip"><span class="ms">monitoring</span></span><b>Observe</b><span class="d">ก่อน merge</span></div>
+      <div class="st"><span class="chip opt"><span class="ms">rocket_launch</span></span><b>Deploy</b><span class="d">แนะนำ (ไม่บังคับ)</span></div>
+      <div class="st h"><span class="rivet"><span class="ms">how_to_reg</span></span><b>คนรีวิวและ merge</b></div>
+      <div class="st"><span class="plain"><span class="ms">storefront</span></span><b>Production</b><span class="d">วัดผลต่อ</span></div>
+      <div class="st"><span class="plain"><span class="ms">smart_toy</span></span><b>17 agents</b><span class="d">บน engine เดียว</span></div>
+    </div>
+    <div class="loop"><span class="ms">u_turn_left</span><span><b>ข้อมูลจาก production</b> วนกลับไปเป็น requirement ถัดไป</span></div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="no">ผล</span><h2>เวลาส่งแอปให้พนักงานหน้าร้าน</h2><span class="r">ข้อมูลที่บริษัทรายงาน</span></div>
+    <div class="tr"><span>แอปเดิม</span><i style="width:100%;background:var(--rule)"></i><b>9 เดือน</b></div>
+    <div class="tr"><span>แอปใหม่</span><i style="width:27.8%;background:var(--denim)"></i><b>2.5 เดือน</b></div>
+    <p class="verdict">เร็วขึ้น <em>72%</em> · MVP ใหม่เทียบกับแอปเดิม</p>
+  </section>
+
+  <div class="end">
+    <p>เวลาของทีมคุณหายไปกับ<br>การทำงาน หรือการรอ?</p>
+    <small>ที่มา: Jenny Patchen, Levi Strauss &amp; Co.<br>"17 agents, one SDLC" · GitHub Universe 2026</small>
+  </div>
+</div>
+</body>
+</html>

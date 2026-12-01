@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Event-Driven Architecture (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: dark; }
+
+
+/* REPLICATE MODE — dark "Event-Driven Architecture" sheet. Single dark look (theme="dark").
+   grid 12 cols: row1 problem (1-3) | solution (4-10: flow business event → publisher → broker (green) → 5 consumers, reliability row below) | why (11-12)
+   row2 adoption stats (1-3) | brokers table (4-9) | industrial use case (10-12)
+   row3 considerations (1-12, 6 columns) · footer line. Phone ≤ 900: one column. */
+:root { --bg: #0b1424; --sheet: #0e1a2e; --panel: #12223a; --ink: #e8eef8; --muted: #a8b6cc; --line: #2b3f5f; --green: #6fd08c; --red: #ff7a6b; --orange: #f2a65a; --blue: #6cb2ff; --gold: #f5c84c; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12.5px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, p { margin: 0; }
+.sheet { max-width: 1160px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 20px 18px 14px; }
+.ttl { text-align: center; margin-bottom: 14px; }
+.ttl .k { color: var(--blue); letter-spacing: .08em; font-size: clamp(12px, 1.4vw, 17px); }
+.ttl h1 { font-size: clamp(26px, 4.4vw, 50px); font-weight: 800; letter-spacing: .02em; color: #fff; line-height: 1.05; margin: 4px 0; }
+.ttl .s { font-size: clamp(13px, 1.5vw, 18px); } .ttl u { color: var(--blue); text-decoration-color: var(--blue); }
+.g { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 10px; }
+.p { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px; min-width: 0; }
+.p > h2, .sol > h2 { font-size: 12.5px; letter-spacing: .03em; margin-bottom: 8px; text-align: center; }
+.red { color: var(--red); } .green { color: var(--green); } .orange { color: var(--orange); }
+.prob { grid-column: 1 / 4; } .sol { grid-column: 4 / 11; } .why { grid-column: 11 / 13; }
+.adopt { grid-column: 1 / 4; } .brk { grid-column: 4 / 10; } .ind { grid-column: 10 / 13; } .consid { grid-column: 1 / 13; }
+.prob h2 { text-align: left; } .tx { font-size: 11.5px; margin-bottom: 8px; }
+.ch { display: grid; gap: 6px; border-right: 2px dashed var(--red); padding-right: 10px; }
+.cn { display: flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font-size: 11.5px; background: #0f1d33; }
+.cn .ms { color: #c7d3e6; font-size: 18px; }
+.eq { display: grid; grid-template-columns: auto 14px auto; gap: 4px 6px; margin-top: 10px; font-size: 11px; color: var(--red); }
+.eq b { text-align: center; }
+.flow { display: grid; grid-template-columns: minmax(0,.8fr) 18px minmax(0,.8fr) 18px minmax(0,1fr) 18px minmax(0,1.2fr); align-items: stretch; }
+.flow .ar { display: grid; place-items: center; font-style: normal; color: #c7d3e6; font-size: 16px; }
+.col { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); display: grid; justify-items: center; align-content: start; gap: 10px; padding: 10px 6px; text-align: center; font-size: 11.5px; }
+.col > b { font-size: 11px; letter-spacing: .03em; } .col > .ms { font-size: 34px; color: #c7d3e6; margin-top: 18px; }
+.bk { border: 2px solid var(--green); } .bk > b { color: var(--green); }
+.bl { display: grid; gap: 12px; justify-items: start; } .bl span { display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: 12px; text-align: left; } .bl .ms { color: var(--orange); }
+.cs { gap: 6px; } .cs > b { color: var(--blue); }
+.cc { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; width: 100%; text-align: left; font-size: 11px; background: #0f1d33; }
+.cc .ms { color: var(--orange); }
+.rel { margin-top: 10px; border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.rh { text-align: center; font-weight: 700; font-size: 11.5px; margin-bottom: 6px; }
+.rg { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.rr { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; border: 1px solid var(--line); border-radius: 4px; padding: 6px; align-items: center; }
+.rr .ms { font-size: 26px; color: #c7d3e6; } .rr b { display: block; font-size: 10.5px; } .rr span { font-size: 10.5px; color: var(--muted); }
+.wy { display: flex; gap: 8px; align-items: center; padding: 6px 2px; font-size: 13px; } .wy .ms { color: var(--green); }
+.sg { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.st { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 4px; border-left: 1px solid var(--line); } .st:first-child { border-left: 0; }
+.st .ms { font-size: 40px; color: var(--green); } .st:nth-child(2) .ms { color: var(--blue); } .st:nth-child(3) .ms { color: var(--gold); }
+.st b { font-size: 26px; color: var(--green); } .st:nth-child(2) b { color: var(--blue); } .st:nth-child(3) b { color: var(--gold); }
+.st span { font-size: 10.5px; color: var(--muted); } .st small { font-size: 10px; color: var(--muted); }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 520px; }
+th, td { border: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: middle; }
+th { font-size: 10.5px; color: #c7d3e6; }
+td.stars { color: var(--gold); letter-spacing: 1px; white-space: nowrap; } td.stars .off { color: #3a4b66; }
+.ir { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; margin-bottom: 4px; font-size: 11.5px; background: #0f1d33; }
+.ir .ms { color: #c7d3e6; font-size: 22px; }
+.cg { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0; }
+.cd { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; padding: 4px 8px; border-left: 1px solid var(--line); } .cd:first-child { border-left: 0; }
+.cd .ms { font-size: 26px; color: #c7d3e6; } .cd b { display: block; color: var(--orange); font-size: 10.5px; } .cd span { font-size: 10.5px; color: var(--muted); }
+.foot { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: center; font-size: 13px; }
+.foot .ms { color: var(--green); } .foot span { color: var(--blue); }
+.credit { margin-top: 8px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 900px) {
+  body { font-size: 13px; }
+  .g { grid-template-columns: minmax(0,1fr); } .g > * { grid-column: auto !important; }
+  .flow { grid-template-columns: minmax(0,1fr); gap: 6px; } .flow .ar { transform: rotate(90deg); justify-self: center; width: 20px; height: 20px; }
+  .col > .ms { margin-top: 0; }
+  .rg { grid-template-columns: repeat(2, minmax(0,1fr)); } .cg { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; } .cd { border-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <header class="ttl"><p class="k">THINGS EVERY TECHNICAL LEAD SHOULD KNOW</p><h1>EVENT-DRIVEN ARCHITECTURE</h1>
+    <p class="s">ไม่ใช่เรื่องของ asynchronous messaging แต่เป็นเรื่องของการ<u>ลดการพึ่งพากัน</u></p></header>
+  <div class="g">
+    <section class="p prob"><h2 class="red">THE PROBLEM: TIGHT COUPLING</h2><p class="tx">ธุรกรรมเดียวสั่งให้เกิดการเรียกตรงต่อกันเป็นโซ่ ทุกการเชื่อมใหม่เพิ่มผลกระทบและความซับซ้อน</p>
+      <div class="ch"><div class="cn"><span class="ms" aria-hidden="true">inventory_2</span><span>Order Service</span></div><div class="cn"><span class="ms" aria-hidden="true">inventory_2</span><span>Inventory Service</span></div><div class="cn"><span class="ms" aria-hidden="true">payments</span><span>Payment Service</span></div><div class="cn"><span class="ms" aria-hidden="true">notification_important</span><span>Notification Service</span></div><div class="cn"><span class="ms" aria-hidden="true">analytics</span><span>Analytics Service</span></div><div class="cn"><span class="ms" aria-hidden="true">factory</span><span>ERP / MES / CRM</span></div></div>
+      <p class="eq"><span>More Integrations</span><b>=</b><span>More Dependencies</span><span>More Dependencies</span><b>=</b><span>More Impact</span><span>More Impact</span><b>=</b><span>Slower Change</span></p></section>
+    <section class="sol"><h2 class="green">THE SOLUTION: EVENT-DRIVEN ARCHITECTURE</h2>
+      <div class="flow">
+        <div class="col"><b>BUSINESS<br>EVENT</b><span class="ms" aria-hidden="true">shopping_cart</span><span>Order<br>Placed</span></div><i class="ar">→</i>
+        <div class="col"><b>EVENT<br>PUBLISHER</b><span class="ms" aria-hidden="true">dns</span><span>Order<br>Service</span></div><i class="ar">→</i>
+        <div class="col bk"><b>EVENT BROKER</b><div class="bl"><span><span class="ms" aria-hidden="true">hub</span>kafka</span><span><span class="ms" aria-hidden="true">bar_chart</span>RabbitMQ</span><span><span class="ms" aria-hidden="true">mail</span>Azure<br>Service Bus</span><span><span class="ms" aria-hidden="true">grid_view</span>Azure<br>Event Hubs</span></div></div><i class="ar">→</i>
+        <div class="col cs"><b>EVENT CONSUMERS</b><div class="cc"><span class="ms" aria-hidden="true">inventory_2</span><span>Inventory<br>Service</span></div><div class="cc"><span class="ms" aria-hidden="true">payments</span><span>Payment<br>Service</span></div><div class="cc"><span class="ms" aria-hidden="true">notification_important</span><span>Notification<br>Service</span></div><div class="cc"><span class="ms" aria-hidden="true">bar_chart</span><span>Analytics<br>Service</span></div><div class="cc"><span class="ms" aria-hidden="true">factory</span><span>ERP / MES / CRM</span></div></div>
+      </div>
+      <div class="rel"><p class="rh">RELIABILITY &amp; OPERABILITY</p><div class="rg"><div class="rr"><span class="ms" aria-hidden="true">sync</span><div><b>RETRIES</b><span>รับความผิดพลาดชั่วคราว<br>ด้วย exponential backoff</span></div></div><div class="rr"><span class="ms" aria-hidden="true">database</span><div><b>DEAD LETTER QUEUE</b><span>เก็บ event ที่ล้มเหลว<br>ไว้วิเคราะห์ภายหลัง</span></div></div><div class="rr"><span class="ms" aria-hidden="true">monitoring</span><div><b>MONITORING &amp; OBSERVABILITY</b><span>• Metrics • Logs<br>• Tracing • Alerts</span></div></div><div class="rr"><span class="ms" aria-hidden="true">sync</span><div><b>EVENT REPLAY</b><span>ประมวลผล event ซ้ำ<br>เพื่อกู้หรือกระทบยอด</span></div></div></div></div></section>
+    <section class="p why"><h2 class="green">WHY IT MATTERS</h2><div class="wy"><span class="ms" aria-hidden="true">check_circle</span><span>Loose Coupling</span></div><div class="wy"><span class="ms" aria-hidden="true">check_circle</span><span>Independent</span></div><div class="wy"><span class="ms" aria-hidden="true">check_circle</span><span>Scalability</span></div><div class="wy"><span class="ms" aria-hidden="true">check_circle</span><span>Resilience</span></div><div class="wy"><span class="ms" aria-hidden="true">check_circle</span><span>Fault Isolation</span></div><div class="wy"><span class="ms" aria-hidden="true">check_circle</span><span>Event Replay</span></div><div class="wy"><span class="ms" aria-hidden="true">check_circle</span><span>Faster Evolution</span></div></section>
+
+    <section class="p adopt"><h2>EDA ADOPTION IS GROWING</h2><div class="sg"><div class="st"><span class="ms" aria-hidden="true">bar_chart</span><b>67%</b><span>ขององค์กรวางแผนเพิ่มการลงทุน EDA ใน 2 ปี</span><small>— Gartner</small></div><div class="st"><span class="ms" aria-hidden="true">groups</span><b>45%</b><span>ของแอปองค์กรจะเป็น event-driven ภายใน 2027</span><small>— Forrester</small></div><div class="st"><span class="ms" aria-hidden="true">pie_chart</span><b>66%</b><span>ขององค์กรที่ใช้ EDA รายงาน agility และ time to market ดีขึ้น</span><small>— Confluent</small></div></div></section>
+    <section class="p brk"><h2>POPULAR EVENT BROKERS COMPARED</h2><div class="tw"><table>
+      <thead><tr><th>PLATFORM</th><th>BEST FOR</th><th>THROUGHPUT</th><th>DELIVERY MODEL</th><th>ECOSYSTEM</th></tr></thead>
+      <tbody><tr><td><b>Kafka</b></td><td>High-throughput streaming, real-time data pipelines</td><td class='stars'>★★★★★<span class="off"></span></td><td>At-least-once / Exactly-once</td><td>Strong (Big Data, Streaming, Cloud)</td></tr><tr><td><b>RabbitMQ</b></td><td>Reliable messaging, complex routing</td><td class='stars'>★★★<span class="off">★★</span></td><td>At-least-once</td><td>Mature, Flexible</td></tr><tr><td><b>Azure Service Bus</b></td><td>Enterprise integration, reliable messaging</td><td class='stars'>★★★<span class="off">★★</span></td><td>At-least-once</td><td>Azure Native Integration</td></tr><tr><td><b>Azure Event Hubs</b></td><td>High-volume event ingestion, telemetry</td><td class='stars'>★★★★<span class="off">★</span></td><td>At-least-once</td><td>Azure Native, Big Data Ready</td></tr></tbody></table></div></section>
+    <section class="p ind"><h2 class="orange">INDUSTRIAL USE CASE EXAMPLE</h2><div class="ir"><span class="ms" aria-hidden="true">precision_manufacturing</span><span>Machine / PLC<br>Event Occurs</span></div><div class="ir"><span class="ms" aria-hidden="true">sensors</span><span>Event Published<br>to Broker</span></div><div class="ir"><span class="ms" aria-hidden="true">factory</span><span>MES Updated</span></div><div class="ir"><span class="ms" aria-hidden="true">database</span><span>ERP Synchronized</span></div><div class="ir"><span class="ms" aria-hidden="true">construction</span><span>Maintenance Alerted</span></div><div class="ir"><span class="ms" aria-hidden="true">monitoring</span><span>Dashboards Refreshed</span></div><div class="ir"><span class="ms" aria-hidden="true">insights</span><span>Analytics Triggered</span></div></section>
+
+    <section class="p consid"><h2>ARCHITECTURAL CONSIDERATIONS THAT MATTER</h2><div class="cg"><div class="cd"><span class="ms" aria-hidden="true">description</span><div><b>EVENT DESIGN</b><span>ใช้ชื่อและ schema ที่ชัดและมีความหมาย</span></div></div><div class="cd"><span class="ms" aria-hidden="true">sell</span><div><b>EVENT VERSIONING</b><span>พัฒนา event โดยไม่ทำ consumer เดิมพัง</span></div></div><div class="cd"><span class="ms" aria-hidden="true">verified_user</span><div><b>IDEMPOTENT CONSUMERS</b><span>consumer ต้องรับ event ซ้ำได้อย่างปลอดภัย</span></div></div><div class="cd"><span class="ms" aria-hidden="true">format_list_numbered</span><div><b>ORDERING</b><span>พิจารณาลำดับที่ต้องการต่อ aggregate</span></div></div><div class="cd"><span class="ms" aria-hidden="true">code</span><div><b>SCHEMA EVOLUTION</b><span>วางแผนให้รองรับย้อนหลังและไปข้างหน้า</span></div></div><div class="cd"><span class="ms" aria-hidden="true">visibility</span><div><b>OBSERVABILITY</b><span>วัดสิ่งที่สำคัญ วัดไม่ได้ก็ปรับปรุงไม่ได้</span></div></div></div></section>
+  </div>
+  <p class="foot"><span class="ms" aria-hidden="true">track_changes</span> EDA ลดการพึ่งพากันเพื่อให้ระบบพัฒนาได้อิสระ <span>เทคโนโลยีทำให้เป็นไปได้ สถาปัตยกรรมเป็นตัวกำหนดคุณค่า</span></p>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Things Every Technical Lead Should Know: Event-Driven Architecture" (ผู้เขียนไม่ระบุ) · ชื่อ broker เป็นตัวอักษร ไม่ใช่โลโก้ · สถิติ 67/45/66% คงไว้ตามภาพแต่หาต้นทางไม่พบ</p>
+</main>
+
+</body>
+</html>

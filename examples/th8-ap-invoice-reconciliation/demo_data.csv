@@ -1,0 +1,12 @@
+demo_invoice_id,supplier_ref,invoice_no_ref,po_id,grn_id,invoice_amount,po_amount,invoice_qty,received_qty,demo_classification,demo_reason
+DEMO-001,SUP-A,INV-A-001,PO-001,GRN-001,10000,10000,10,10,match_candidate,all_demo_fields_equal
+DEMO-002,SUP-B,INV-B-002,PO-002,GRN-002,12500,12500,5,5,match_candidate,all_demo_fields_equal
+DEMO-003,SUP-C,INV-C-003,PO-003,GRN-003,7200,7200,12,12,match_candidate,all_demo_fields_equal
+DEMO-004,SUP-A,INV-A-004,PO-004,GRN-004,3000,3000,3,3,match_candidate,all_demo_fields_equal
+DEMO-005,SUP-D,INV-D-005,PO-005,GRN-005,8600,8600,2,2,match_candidate,all_demo_fields_equal
+DEMO-006,SUP-E,INV-E-006,PO-006,GRN-006,4950,4950,9,9,match_candidate,all_demo_fields_equal
+DEMO-007,SUP-F,INV-F-007,PO-007,GRN-007,4200,4200,8,6,quantity_mismatch,invoice_qty_exceeds_received_qty
+DEMO-008,SUP-G,INV-G-008,PO-008,GRN-008,5500,5500,5,4,quantity_mismatch,invoice_qty_exceeds_received_qty
+DEMO-009,SUP-H,INV-H-009,PO-009,GRN-009,2200,2200,2,2,duplicate_candidate,duplicate_invoice_no_demo_pair_DEMO-010
+DEMO-010,SUP-H,INV-H-009,PO-009,GRN-009,2200,2200,2,2,duplicate_candidate,duplicate_invoice_no_demo_pair_DEMO-009
+DEMO-011,SUP-I,INV-I-011,PO-010,,1600,1600,1,1,missing_grn,no_receipt_evidence_in_demo

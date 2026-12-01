@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI ที่พอดีกับองค์กร</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: PPT gate first, then the 5-layer stack drawn as a grid where per-use-case cells sit in four columns and shared layers span all four, flanked by two pillars; then a "can a Thai org use this today" status ledger */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --ok:#3d6b55; --ok-soft:#e3eee8; --warn:#9a6a12; --warn-soft:#f6ecd6; --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --warn:#d9aa55; --warn-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --warn:#d9aa55; --warn-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; }
+
+.owl { width:22px; height:22px; flex:none; }
+
+/* PPT gate */
+.gate { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); }
+.gate .g { padding:14px 16px 16px; border-right:1px solid var(--rule); display:grid; gap:6px; align-content:start; min-width:0; }
+.gate .g:last-child { border-right:0; }
+.gate .k { font-size:12px; color:var(--muted); letter-spacing:.06em; display:flex; gap:6px; align-items:center; }
+.gate .k .ms { font-size:18px; color:var(--a); }
+.gate b { font-size:18px; }
+.gate .n { font-size:13px; color:var(--a); font-weight:600; }
+
+/* signature stack */
+.stk { min-width:720px; display:grid; grid-template-columns:118px repeat(4,minmax(0,1fr)) 118px; gap:6px; }
+.stk .pil { grid-row:2 / 7; border-radius:12px; padding:12px 10px; display:grid; align-content:start; gap:6px; font-size:12.5px; background:var(--b-soft); }
+.stk .pil b { font-size:14px; }
+.stk .pil.l { grid-column:1; } .stk .pil.r { grid-column:6; }
+.stk .uc { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:10px; font-size:13px; }
+.stk .uc b { display:block; font-size:14.5px; }
+.stk .cell { border-radius:8px; padding:9px 10px; font-size:13px; min-width:0; }
+.stk .cell b { display:block; font-size:12px; letter-spacing:.04em; color:var(--muted); font-weight:600; }
+.stk .own { background:var(--paper); border:1.5px dashed var(--a); }
+.stk .shr { grid-column:2 / 6; background:var(--ink); color:var(--paper); display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+.stk .shr b { color:var(--paper); opacity:.7; }
+.stk .shr.hi { background:var(--a); }
+.stk .lab { grid-column:1 / -1; font-size:12px; color:var(--muted); }
+.key { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--muted); align-items:center; }
+.key i { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:6px; }
+.key i.o { border:1.5px dashed var(--a); background:var(--paper); }
+.key i.s { background:var(--ink); }
+.key i.h { background:var(--a); }
+
+/* status ledger */
+.st { display:grid; gap:0; }
+.st .r { display:grid; grid-template-columns:200px 150px minmax(0,1fr); gap:14px; padding:11px 0; border-bottom:1px solid var(--rule); align-items:start; }
+.st .r:last-child { border-bottom:0; }
+.st .svc b { display:block; }
+.st .svc small { color:var(--muted); font-size:12.5px; }
+.pill { display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; white-space:nowrap; }
+.pill .ms { font-size:16px; }
+.pill.ok { background:var(--ok-soft); color:var(--ok); }
+.pill.part { background:var(--warn-soft); color:var(--warn); }
+.pill.no { background:var(--alert-soft); color:var(--alert); }
+.st .why { min-width:0; color:var(--muted); font-size:14.5px; }
+
+/* specialised vs FM */
+.vs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.vs .side { padding:16px; border-radius:12px; display:grid; gap:8px; align-content:start; background:var(--paper); border:1px solid var(--rule); }
+.vs .side b { font-size:18px; }
+.vs ul { margin:0; padding-left:18px; display:grid; gap:4px; }
+
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+
+@media (max-width:760px) {
+  .gate { grid-template-columns:1fr; }
+  .gate .g { border-right:0; border-bottom:1px solid var(--rule); }
+  .st .r { grid-template-columns:minmax(0,1fr); gap:4px; }
+  .vs { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Enterprise AI Architecture · AWS multimodal</p>
+    <h1>สถาปัตยกรรม AI ที่ดี คือแบบที่ทำได้จริง</h1>
+    <p class="lead">Solution Architect คนหนึ่งแชร์ภาพอ้างอิง AWS สำหรับ AI หลายรูปแบบ (เอกสาร เสียง ภาพ การแพทย์) พร้อมหลักว่าให้เริ่มจากคนและกระบวนการก่อนเลือกเทคโนโลยี หน้านี้อธิบายรูปแบบในภาพ และตรวจว่าองค์กรไทยใช้ได้แค่ไหนวันนี้</p>
+  </section>
+
+  <section>
+    <h2>ถามสามข้อนี้ก่อนเลือกแพลตฟอร์ม</h2>
+    <p class="sub">เรียงตามลำดับในโพสต์ เทคโนโลยีมาเป็นข้อสุดท้าย</p>
+    <div class="gate">
+      <div class="g"><span class="k"><span class="ms" aria-hidden="true">groups</span>PEOPLE</span><b>คนพร้อมไหม</b><span>มีทักษะ ทรัพยากร และความสามารถด้าน AI พอหรือยัง</span><span class="n">ใครดูแล model lifecycle และ human review</span></div>
+      <div class="g"><span class="k"><span class="ms" aria-hidden="true">account_tree</span>PROCESS</span><b>กระบวนการนิ่งไหม</b><span>กระบวนการเดิม lean มีประสิทธิภาพ และเป็นมาตรฐานก่อนใส่ AI หรือยัง</span><span class="n">ทุกสาขาทำแบบเดียวกันไหม</span></div>
+      <div class="g"><span class="k"><span class="ms" aria-hidden="true">dashboard</span>TECHNOLOGY</span><b>แพลตฟอร์มไหนพอดี</b><span>เลือกจากความต้องการธุรกิจ ต้นทุน คนที่มี และกรอบเวลา</span><span class="n">ไม่ใช่จากรายชื่อบริการที่ยาวที่สุด</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>รูปแบบเดียว ใช้ได้ทุก use case</h2>
+    <p class="sub">ห้าชั้นจากภาพ เส้นประคือส่วนที่แต่ละ use case ต้องทำเอง ทึบคือของกลางที่ใช้ร่วมกัน use case ใหม่จึงเพิ่มงานแค่สองชั้น <span class="tag">ตีความจากภาพ</span></p>
+    <div class="panel scroll">
+      <div class="stk" role="img" aria-label="ผังห้าชั้น: ชั้น 1 และ 3 แยกต่อ use case, ชั้น 2, 4, 5 ใช้ร่วมกันทุก use case, ขนาบด้วยเสาความปลอดภัยและเสาปฏิบัติการและต้นทุน">
+        <span></span>
+        <div class="uc"><b>A เอกสาร</b>ธนาคาร ประกัน รัฐ</div>
+        <div class="uc"><b>B ลูกค้าและเสียง</b>โทรคมนาคม ค้าปลีก โรงแรม</div>
+        <div class="uc"><b>C ตรวจด้วยภาพ</b>โรงงาน พลังงาน ค้าปลีก</div>
+        <div class="uc"><b>D การแพทย์</b>สุขภาพ ชีววิทยาศาสตร์</div>
+        <span></span>
+
+        <div class="pil l"><b>Security &amp; Governance</b>IAM · Cognito · KMS · Secrets Manager · Macie · Audit Manager · Bedrock Guardrails</div>
+        <div class="cell own"><b>1 รับข้อมูล</b>PDF ฟอร์ม ใบแจ้งหนี้</div>
+        <div class="cell own"><b>1 รับข้อมูล</b>แชต อีเมล สายโทร</div>
+        <div class="cell own"><b>1 รับข้อมูล</b>รูป CCTV สแกน</div>
+        <div class="cell own"><b>1 รับข้อมูล</b>บันทึก บทสนทนาแพทย์</div>
+        <div class="pil r"><b>Operations &amp; Cost</b>CloudWatch · CloudTrail · Config · model drift · Cost Explorer · Budgets · Well-Architected</div>
+
+        <div class="cell shr" style="grid-row:3"><b>2 เข้าถึงและจัดเส้นทาง</b>API Gateway → S3 → EventBridge → Step Functions (มีจุดให้คนตรวจ)</div>
+
+        <div class="cell own" style="grid-row:4;grid-column:2"><b>3 AI เฉพาะทาง</b>Textract · Comprehend · Lambda</div>
+        <div class="cell own" style="grid-row:4;grid-column:3"><b>3 AI เฉพาะทาง</b>Transcribe · Lex · Polly · Comprehend</div>
+        <div class="cell own" style="grid-row:4;grid-column:4"><b>3 AI เฉพาะทาง</b>Rekognition · SageMaker AI · <s>Lookout for Vision</s></div>
+        <div class="cell own" style="grid-row:4;grid-column:5"><b>3 AI เฉพาะทาง</b>Comprehend Medical · HealthScribe</div>
+
+        <div class="cell shr hi" style="grid-row:5"><b>4 AI กลางและการตัดสินใจ</b>Bedrock · Knowledge Bases (RAG) · Agents · SageMaker AI · กฎธุรกิจและคนตรวจ</div>
+        <div class="cell shr" style="grid-row:6"><b>5 ข้อมูลและผลลัพธ์</b>S3 · Glue · Lake Formation · OpenSearch · Redshift → ERP · CRM · EHR · Analytics</div>
+      </div>
+    </div>
+    <div class="key"><span><i class="o"></i>ทำต่อ use case</span><span><i class="s"></i>ของกลาง</span><span><i class="h"></i>หัวใจของภาพ: ชั้น AI กลาง</span><span>ขีดฆ่า = บริการที่ปิดแล้ว</span></div>
+  </section>
+
+  <section>
+    <h2>องค์กรไทยใช้ภาพนี้ได้แค่ไหนวันนี้</h2>
+    <p class="sub">ตรวจกับเอกสาร AWS เมื่อ 2026-11-23 เฉพาะบริการที่มีผลต่อการตัดสินใจ</p>
+    <div class="panel">
+      <div class="st">
+        <div class="r"><span class="svc"><b>Amazon Lookout for Vision</b><small>ชั้น 3 · ตรวจด้วยภาพ</small></span><span><span class="pill no"><span class="ms" aria-hidden="true">block</span>ปิดบริการแล้ว</span></span><span class="why">ปิดเมื่อ 31 ต.ค. 2025 AWS แนะนำให้ใช้ SageMaker AI หรือ Bedrock แทน</span></div>
+        <div class="r"><span class="svc"><b>Amazon Comprehend</b><small>ชั้น 3 · ข้อความและเอกสาร</small></span><span><span class="pill part"><span class="ms" aria-hidden="true">warning</span>ไม่มีภาษาไทย</span></span><span class="why">รายการภาษาที่รองรับไม่มีภาษาไทย ฟีเจอร์ในภาพยังอยู่ แต่บางฟีเจอร์อื่นปิดรับลูกค้าใหม่ปี 2026</span></div>
+        <div class="r"><span class="svc"><b>Amazon Textract</b><small>ชั้น 3 · OCR</small></span><span><span class="pill part"><span class="ms" aria-hidden="true">warning</span>ไม่ระบุภาษาไทย</span></span><span class="why">ระบุว่ารองรับ 40+ ภาษา แต่ไม่ได้ระบุภาษาไทย การดึงฟอร์มแบบ key-value มีแค่ 6 ภาษายุโรป ต้องทดสอบกับเอกสารจริง</span></div>
+        <div class="r"><span class="svc"><b>Amazon Polly</b><small>ชั้น 3 · แปลงข้อความเป็นเสียง</small></span><span><span class="pill part"><span class="ms" aria-hidden="true">warning</span>ไม่พบภาษาไทย</span></span><span class="why">หน้ารายการภาษาไม่มีภาษาไทย</span></div>
+        <div class="r"><span class="svc"><b>Amazon Transcribe · Lex V2</b><small>ชั้น 3 · เสียงและแชตบอต</small></span><span><span class="pill ok"><span class="ms" aria-hidden="true">check</span>มีภาษาไทย</span></span><span class="why">ทั้งสองบริการมี th-TH</span></div>
+        <div class="r"><span class="svc"><b>Amazon SageMaker AI</b><small>ชั้น 3–4 และเสาขวา</small></span><span><span class="pill ok"><span class="ms" aria-hidden="true">check</span>ชื่อปัจจุบัน</span></span><span class="why">เปลี่ยนชื่อจาก SageMaker เมื่อ ธ.ค. 2024 ภาพจึงทำหลังจากนั้น</span></div>
+        <div class="r"><span class="svc"><b>Agents for Amazon Bedrock</b><small>ชั้น 4</small></span><span><span class="pill part"><span class="ms" aria-hidden="true">schedule</span>มีตัวใหม่เพิ่ม</span></span><span class="why">ยังใช้ได้ AWS เพิ่ม Bedrock AgentCore (GA 13 ต.ค. 2025) สำหรับ deploy และดูแล agent ซึ่งภาพไม่มี</span></div>
+      </div>
+    </div>
+    <p class="cap">สรุป: ภาพเป็นสถานะ ณ ช่วงปลายปี 2024 ถึงกลางปี 2025 (อนุมานจากชื่อบริการ) ชั้น 3 ต้องตรวจภาษาไทยก่อนเสมอ ส่วนชั้น 2, 4, 5 และสองเสาใช้ได้ตามรูปแบบ</p>
+  </section>
+
+  <section>
+    <h2>ชั้น 3: บริการเฉพาะทาง หรือ foundation model</h2>
+    <p class="sub">สองทางนี้ทำงานซ้อนกันมากขึ้น เลือกจากผลทดสอบกับข้อมูลจริง <span class="tag">ความเห็น</span></p>
+    <div class="vs">
+      <div class="side"><b>บริการเฉพาะทาง</b><span class="cap">เช่น Textract, Transcribe, Rekognition</span><ul><li>ผลคงที่ ราคาต่อหน่วยชัด</li><li>มี confidence score ต่อคำหรือฟิลด์</li><li>ภาษาที่รองรับจำกัด ภาษาไทยต้องตรวจทีละตัว</li></ul></div>
+      <div class="side"><b>Foundation model</b><span class="cap">เช่น โมเดลใน Bedrock ที่อ่านภาพและเอกสารได้</span><ul><li>งานเดียวทำได้หลายอย่าง อ่าน จำแนก สรุป</li><li>ภาษาไทยมักดีกว่า แต่ต้องวัดความแม่นยำเอง</li><li>ต้นทุนต่อเคสผันตามจำนวน token</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="form">
+      <h3><span class="ms" aria-hidden="true">assignment</span>ก่อนลอกภาพนี้ไปใช้ ตอบให้ได้ 4 ข้อ</h3>
+      <div class="fields">
+        <div class="fd"><span>use case แรก</span>เลือกหนึ่งเรื่อง เช่น อ่านใบเคลมประกัน</div>
+        <div class="fd"><span>คนและกระบวนการ</span>ใครดูแลชั้น 4 ขั้นตอนตรวจเอกสารเหมือนกันทุกสาขาหรือยัง</div>
+        <div class="fd"><span>ทดสอบภาษาไทย</span>เทียบบริการเฉพาะทางกับ FM บนเอกสารจริงอย่างน้อยหลักร้อยใบ</div>
+        <div class="fd"><span>ของกลาง</span>ชั้น 2, 4, 5 และสองเสา ใครเป็นเจ้าของ เพื่อให้ use case ที่สองเร็วขึ้น</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้าเลือกได้แค่สองบริการจากเกือบ 40 ตัวในภาพนี้ องค์กรของคุณจะเริ่มจากตัวไหน?</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: โพสต์ "Enterprise AI Architecture: It's Not Just About Technology" และภาพ AWS Enterprise Multimodal AI Reference Architecture ของผู้เขียน (Solution Architect ไม่ระบุชื่อ) · เอกสาร AWS: Lookout for Vision FAQ, SageMaker AI document history, Bedrock AgentCore GA, Comprehend supported languages, Transcribe, Lex V2, Polly, Textract FAQ (ตรวจ 2026-11-23) · โน้ต 2026-11-23-aws-enterprise-multimodal-ai-architecture</p>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCOR สู่การตัดสินใจ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* Layout: value stream strip mapped onto SCOR process codes, with the Orchestrate band underneath; then the value thread OKR → metric → baht, the 7-point status, and decision/EBITDA tools */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --ok:#3d6b55; --ok-soft:#e3eee8; --warn:#9a6a12; --warn-soft:#f6ecd6; --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --warn:#d9aa55; --warn-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --warn:#d9aa55; --warn-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; }
+
+.owl { width:22px; height:22px; flex:none; }
+.code { font-family:"Google Sans",ui-monospace,monospace; font-size:12.5px; font-weight:600; letter-spacing:.02em; }
+
+/* signature: stage strip */
+.strip { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
+.st { display:grid; grid-template-rows:auto 1fr auto; gap:8px; min-width:0; }
+.st .box { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:10px 10px 12px; min-height:92px; }
+.st .box small { display:block; color:var(--muted); font-size:12px; }
+.st .box b { display:block; font-size:15px; line-height:1.3; margin-top:2px; }
+.st.hot .box { border:2px solid var(--alert); }
+.st .flag { font-size:12px; color:var(--alert); font-weight:600; display:flex; align-items:center; gap:4px; }
+.st .flag .ms { font-size:16px; }
+.chips { display:flex; flex-wrap:wrap; gap:4px; align-content:flex-start; }
+.chip { background:var(--b-soft); color:var(--ink); border-radius:6px; padding:2px 7px; }
+.chip.l1 { background:var(--ink); color:var(--paper); }
+.st.out .box { background:var(--ok-soft); border-color:var(--ok); }
+.lvl { display:grid; grid-template-columns:120px 1fr; gap:10px; align-items:center; font-size:13px; color:var(--muted); }
+.orch { margin-top:4px; border:1.5px dashed var(--c); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:start; }
+.orch .h { color:var(--c); font-weight:600; display:flex; gap:6px; align-items:center; }
+.orch ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14.5px; }
+.orch li { display:flex; gap:6px; align-items:baseline; }
+.gapn { font-size:12px; color:var(--alert); font-weight:600; }
+
+/* value thread */
+.thread { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); }
+.tn { padding:12px 12px 14px; border-right:1px solid var(--rule); min-width:0; display:grid; gap:4px; align-content:start; }
+.tn:last-child { border-right:0; }
+.tn .k { font-size:12px; color:var(--muted); letter-spacing:.04em; }
+.tn b { font-size:16px; }
+.tn .ex { font-size:14px; color:var(--muted); }
+.tn .p { font-size:12px; color:var(--a); font-weight:600; }
+.tn.money { background:var(--a-soft); }
+
+/* status table */
+.pill { display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; white-space:nowrap; }
+.pill .ms { font-size:16px; }
+.pill.ok { background:var(--ok-soft); color:var(--ok); }
+.pill.part { background:var(--warn-soft); color:var(--warn); }
+.pill.no { background:var(--alert-soft); color:var(--alert); }
+.dots { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.dot { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:600; }
+.dot.part { background:var(--warn-soft); color:var(--warn); border:1.5px solid var(--warn); }
+.dot.no { background:var(--alert-soft); color:var(--alert); border:1.5px solid var(--alert); }
+@media (min-width:641px) { table.t td:first-child { white-space:nowrap; } }
+@media (max-width:640px) { table.t td:first-child { min-width:96px; } }
+
+/* options */
+.up { color:var(--ok); } .down { color:var(--alert); } .flat { color:var(--muted); }
+.dir { display:inline-flex; align-items:center; gap:2px; }
+.dir .ms { font-size:18px; }
+
+/* ebitda ledger */
+.eb { display:grid; gap:0; }
+.eb .r { display:grid; grid-template-columns:150px 1fr auto; gap:14px; align-items:center; padding:11px 0; border-bottom:1px solid var(--rule); }
+.eb .r:last-child { border-bottom:0; }
+.eb .m { min-width:0; }
+.eb .m small { display:block; color:var(--muted); font-size:13px; }
+.eb .r.cash { background:var(--alert-soft); padding-inline:12px; border-radius:10px; border-bottom:0; margin-top:6px; }
+
+.route { grid-template-columns:repeat(5,minmax(0,1fr)); }
+@media (max-width:900px) { .route { grid-template-columns:1fr; } }
+
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+
+@media (max-width:900px) {
+  .strip { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .thread { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tn:nth-child(3) { border-right:0; }
+  .tn:nth-child(-n+3) { border-bottom:1px solid var(--rule); }
+}
+@media (max-width:640px) {
+  .strip { grid-template-columns:1fr; }
+  .st { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto; }
+  .st .box { min-height:0; grid-row:span 2; }
+  .lvl { grid-template-columns:1fr; }
+  .orch { grid-template-columns:1fr; }
+  .thread { grid-template-columns:1fr; }
+  .tn { border-right:0; border-bottom:1px solid var(--rule); }
+  .eb .r { grid-template-columns:1fr; gap:4px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Demand to Delivery × SCOR Digital Standard</p>
+    <h1>ใช้ SCOR ให้ผู้บริหารตัดสินใจได้จริง</h1>
+    <p class="lead">แมป value stream ของผู้ผลิตสินค้าอุปโภคบริโภคไทย (สมมติ) เข้ากับกระบวนการและตัวชี้วัดของ SCOR แล้วเช็กกับ 7 ลักษณะของ EA ที่มีผลต่อการตัดสินใจ ตอนนี้ยังขาดเกือบทุกข้อ เพราะยังไม่มี OKR และ baseline การเงิน</p>
+  </section>
+
+  <section>
+    <h2>แต่ละช่วงอยู่ตรงไหนใน SCOR</h2>
+    <p class="sub">แถวบนคือ stage ของ value stream แถวล่างคือรหัสกระบวนการ SCOR Level 1 และ 2 กรอบแดงคือคอขวดจากการให้คะแนน <span class="tag">คะแนนตัวอย่าง</span></p>
+    <div class="strip">
+      <div class="st"><div class="box"><small>S1</small><b>Sense demand</b></div><div class="chips"><span class="chip l1 code">Plan</span><span class="chip code">P1</span><span class="chip code">P2</span></div><span></span></div>
+      <div class="st hot"><div class="box"><small>S2</small><b>Plan supply (S&amp;OP)</b></div><div class="chips"><span class="chip l1 code">Plan</span><span class="chip code">P1</span><span class="chip code">P3</span><span class="chip code">P4</span><span class="chip code">P5</span></div><span class="flag"><span class="ms" aria-hidden="true">warning</span>คอขวดอันดับ 1</span></div>
+      <div class="st"><div class="box"><small>S3</small><b>Source materials</b></div><div class="chips"><span class="chip l1 code">Source</span><span class="chip code">Direct Procure</span></div><span></span></div>
+      <div class="st"><div class="box"><small>S4</small><b>Make product</b></div><div class="chips"><span class="chip l1 code">Transform</span><span class="chip code">T1</span></div><span></span></div>
+      <div class="st hot"><div class="box"><small>S5</small><b>Promise order (ATP)</b></div><div class="chips"><span class="chip l1 code">Order</span><span class="chip code">O2 B2B</span></div><span class="flag"><span class="ms" aria-hidden="true">warning</span>คอขวดอันดับ 2</span></div>
+      <div class="st"><div class="box"><small>S6</small><b>Deliver order</b></div><div class="chips"><span class="chip l1 code">Fulfill</span><span class="chip code">F2 B2B</span><span class="chip l1 code">Return</span><span class="chip code">R1</span></div><span></span></div>
+      <div class="st out"><div class="box"><small>S7 ผลลัพธ์</small><b>ของครบ ตรงเวลา บิลถูก</b></div><div class="chips"><span class="chip l1 code">RL.1.1</span><span class="chip">Perfect Order</span></div><span></span></div>
+    </div>
+    <div class="orch">
+      <span class="h"><span class="ms" aria-hidden="true">layers</span>Orchestrate · Level 0</span>
+      <ul>
+        <li>Supply chain master data <span class="gapn">gap 10</span></li>
+        <li>Control tower / visibility <span class="gapn">gap 8</span></li>
+        <li>Supplier risk <span class="gapn">gap 8</span></li>
+      </ul>
+      <span></span>
+      <p class="cap" style="margin:0">อยู่ใต้ทุกช่วง ไม่ใช่ stage ของตัวเอง จึงต้องมีเจ้าของระดับองค์กร ไม่ควรฝากไว้กับฝ่ายวางแผน</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>เส้นด้ายเดียว จาก OKR ถึงเงินบาท</h2>
+    <p class="sub">ถ้าเส้นนี้ต่อครบ ทั้ง 7 ข้อจะมีที่ยืน ตัวเลขในแถวตัวอย่างยังเป็น [TBD] เพราะยังไม่มี baseline</p>
+    <div class="thread">
+      <div class="tn"><span class="k">OBJECTIVE</span><b>เป้ากลยุทธ์</b><span class="ex">เป็นซัพพลายเออร์ที่ modern trade ไว้ใจที่สุด</span><span class="p">ข้อ 1</span></div>
+      <div class="tn"><span class="k">ATTRIBUTE</span><b>Reliability</b><span class="ex">เลือกนำ 2–3 attribute ที่เหลือห้ามแย่ลง</span><span class="p">ข้อ 1–2</span></div>
+      <div class="tn"><span class="k">KR · SCOR L1</span><b class="code" style="font-size:16px">RL.1.1</b><span class="ex">Perfect Order จาก [TBD] เป็น [TBD] ใน 12 เดือน</span><span class="p">ข้อ 5–6</span></div>
+      <div class="tn"><span class="k">CAPABILITY</span><b>ATP · Master data</b><span class="ex">gap score 10 ทั้งคู่ <span class="tag">ตัวอย่าง</span></span><span class="p">ข้อ 3</span></div>
+      <div class="tn"><span class="k">INITIATIVE</span><b>ATP on ERP order</b><span class="ex">เข้าพอร์ตได้เมื่อมี metric + baseline + เป้า + เจ้าของ</span><span class="p">ข้อ 4</span></div>
+      <div class="tn money"><span class="k">VALUE</span><b>บาท / EBITDA</b><span class="ex">ยอดขายที่เสีย × margin + ค่าปรับที่ลดลง</span><span class="p">ข้อ 7</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7 ข้อ เคสนี้อยู่ตรงไหน</h2>
+    <div class="dots" role="img" aria-label="สถานะ 7 ข้อ: บางส่วน 2 ข้อ ขาด 5 ข้อ">
+      <span class="dot no">1</span><span class="dot part">2</span><span class="dot part">3</span><span class="dot no">4</span><span class="dot no">5</span><span class="dot no">6</span><span class="dot no">7</span>
+      <span class="cap" style="margin-left:8px">บางส่วน 2 · ขาด 5 · ครบ 0</span>
+    </div>
+    <div class="panel scroll">
+      <table class="t">
+        <thead><tr><th>ข้อ</th><th>ใช้ SCOR อย่างไร</th><th>สถานะ</th></tr></thead>
+        <tbody>
+          <tr><td>1 ผูกกับ OKR</td><td>KR เขียนด้วย SCOR Level 1 เช่น RL.1.1, AM.1.1</td><td><span class="pill no"><span class="ms" aria-hidden="true">block</span>ยังไม่มี OKR</span></td></tr>
+          <tr><td>2 รายได้ ต้นทุน ความเสี่ยง ลูกค้า</td><td>Reliability → ลูกค้าและรายได้ · Cost → ต้นทุน · Agility → ความเสี่ยง · Assets → เงินทุน</td><td><span class="pill part"><span class="ms" aria-hidden="true">schedule</span>มีโครง ไม่มี baseline</span></td></tr>
+          <tr><td>3 ทางเลือกพร้อมผลกระทบ</td><td>Executive S&amp;OP เลือก A/B/C พร้อมผลต่อ RL.1.1, CO.1.1, AM.1.1</td><td><span class="pill part"><span class="ms" aria-hidden="true">schedule</span>มีสิทธิ์ตัดสินใจ ไม่มีแบบฟอร์ม</span></td></tr>
+          <tr><td>4 ฝังในการลงทุน</td><td>เกณฑ์ ARB 5 ข้อจับคู่กับ attribute · ไม่มี metric = ไม่เข้าพอร์ต</td><td><span class="pill no"><span class="ms" aria-hidden="true">block</span>3 initiative ไม่มี baseline</span></td></tr>
+          <tr><td>5 ข้อมูล real-time</td><td>คำนวณ metric จาก event ใน ERP, TMS, WMS แล้วไล่กลับด้วย traceability</td><td><span class="pill no"><span class="ms" aria-hidden="true">block</span>point-to-point ไม่มี control tower</span></td></tr>
+          <tr><td>6 เจ้าของร่วม</td><td>metric ละ 3 เจ้าของ: ธุรกิจ เทคโนโลยี การเงิน</td><td><span class="pill no"><span class="ms" aria-hidden="true">block</span>ยังไม่กำหนด</span></td></tr>
+          <tr><td>7 ROI และ EBITDA</td><td>สูตรแปลง metric เป็นบาท แยกเงินสดออกจาก EBITDA</td><td><span class="pill no"><span class="ms" aria-hidden="true">block</span>ไม่มี baseline การเงิน</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>ข้อ 3: ทางเลือกที่ผู้บริหารเลือกได้ในห้อง S&amp;OP</h2>
+    <p class="sub">สถานการณ์: โปรโมชันเดือนหน้าเกินกำลังผลิต 15% <span class="tag">ตัวอย่าง</span> ตารางนี้บอกแค่ทิศทาง ของจริงต้องเป็นบาทหรือ % จาก baseline</p>
+    <div class="panel scroll">
+      <table class="t">
+        <thead><tr><th>ทางเลือก</th><th>RL.1.1</th><th>CO.1.1</th><th>AM.1.1</th><th>ความเสี่ยง</th></tr></thead>
+        <tbody>
+          <tr><td>A. เพิ่มกะล่วงเวลา</td><td><span class="dir up"><span class="ms" aria-hidden="true">trending_up</span>ดีขึ้น</span></td><td><span class="dir down">ต้นทุนเพิ่ม [TBD] บาท</span></td><td><span class="flat">เท่าเดิม</span></td><td>คนล้า คุณภาพตก</td></tr>
+          <tr><td>B. จัดสรรให้ลูกค้าหลักก่อน</td><td><span class="dir">หลักดีขึ้น รองแย่ลง</span></td><td><span class="flat">เท่าเดิม</span></td><td><span class="flat">เท่าเดิม</span></td><td>ลูกค้ารองไม่พอใจ</td></tr>
+          <tr><td>C. เลื่อนโปรโมชันบาง SKU</td><td><span class="flat">เท่าเดิม</span></td><td><span class="flat">เท่าเดิม</span></td><td><span class="dir up"><span class="ms" aria-hidden="true">trending_up</span>ดีขึ้น</span></td><td>เสียยอดขาย [TBD] บาท</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">ผู้ตัดสิน: Executive S&amp;OP ตาม decision-rights matrix ของเคส (ทางเลือก B ร่วมกับฝ่ายขาย ทางเลือก C ร่วมกับการตลาด)</p>
+  </section>
+
+  <section>
+    <h2>ข้อ 7: อะไรนับเป็น EBITDA ได้</h2>
+    <p class="sub">จุดที่ ROI มักเกินจริง คือเอาเงินสดที่ได้คืนจากสต็อกไปรวมกับกำไร</p>
+    <div class="panel">
+      <div class="eb">
+        <div class="r"><span class="code">RL.1.1</span><span class="m">ยอดขายที่เสียเพราะของขาด × gross margin<small>บรรทัดรายได้</small></span><span class="pill ok"><span class="ms" aria-hidden="true">check</span>EBITDA</span></div>
+        <div class="r"><span class="code">RL.1.1</span><span class="m">ค่าปรับส่งไม่ครบที่ลดลง<small>ค่าปรับ / ส่วนลดจากลูกค้า</small></span><span class="pill ok"><span class="ms" aria-hidden="true">check</span>EBITDA</span></div>
+        <div class="r"><span class="code">CO.1.1</span><span class="m">ค่าขนส่งด่วนและค่าล่วงเวลาที่ลดลง<small>ค่าใช้จ่ายดำเนินงาน</small></span><span class="pill ok"><span class="ms" aria-hidden="true">check</span>EBITDA</span></div>
+        <div class="r"><span class="code">AM.1.1</span><span class="m">ต้นทุนถือครองสต็อกและของเสื่อมที่ต้องตัดจำหน่าย<small>ค่าเก็บ ค่าประกัน write-off</small></span><span class="pill part"><span class="ms" aria-hidden="true">schedule</span>บางส่วน</span></div>
+        <div class="r cash"><span class="code">AM.1.1</span><span class="m">เงินที่ปลดออกจากสต็อก<small>เป็นเงินสดในงบดุล รายงานแยกเป็น cash impact</small></span><span class="pill no"><span class="ms" aria-hidden="true">block</span>ไม่ใช่ EBITDA</span></div>
+      </div>
+    </div>
+    <p class="cap">ROI ของ initiative = (EBITDA ที่เพิ่มต่อปี − ค่าดำเนินการต่อปี) ÷ เงินลงทุน · baseline ต้องให้ฝ่ายการเงินอนุมัติก่อนเริ่ม</p>
+  </section>
+
+  <section>
+    <h2>ข้อ 6: ตัวชี้วัดละ 3 เจ้าของ</h2>
+    <div class="panel scroll">
+      <table class="t">
+        <thead><tr><th>SCOR metric</th><th>ธุรกิจ</th><th>เทคโนโลยี</th><th>การเงิน</th></tr></thead>
+        <tbody>
+          <tr><td class="code">RL.1.1 Perfect Order</td><td>Customer Service + Logistics</td><td>เจ้าของ ERP / TMS</td><td>ยืนยันยอดขายที่เสียและค่าปรับ</td></tr>
+          <tr><td class="code">AM.1.1 Cash-to-Cash</td><td>Supply Planning</td><td>เจ้าของ ERP finance / WMS</td><td>ยืนยันสต็อก ลูกหนี้ เจ้าหนี้</td></tr>
+          <tr><td class="code">CO.1.1 SCM Cost</td><td>Logistics + Plant</td><td>เจ้าของ TMS</td><td>ยืนยันต้นทุนตามบรรทัดบัญชี</td></tr>
+          <tr><td class="code">AG.1.1 Agility</td><td>Executive S&amp;OP</td><td>เจ้าของแพลตฟอร์มวางแผน</td><td>ยืนยันผลของ scenario</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">ตำแหน่งทั้งหมดเป็นตำแหน่งสมมติ ต้องยืนยันกับลูกค้า การเงินมีหน้าที่ยืนยัน baseline ไม่ได้เป็นเจ้าของผลงาน</p>
+  </section>
+
+  <section>
+    <h2>เริ่มตามลำดับนี้</h2>
+    <p class="sub">ความเห็นของผู้วิเคราะห์ เรียงจากสิ่งที่ไม่ต้องลงทุนระบบก่อน</p>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">flag</span></span><b>เลือก attribute นำ</b><span class="d">2–3 ตัว แล้วเขียน KR ด้วย SCOR L1</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">account_balance</span></span><b>วัด baseline</b><span class="d">RL.1.1 · AM.1.1 · CO.1.1 ให้การเงินอนุมัติ</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">rule</span></span><b>ผูกกับ business case</b><span class="d">3 initiative ต้องมี metric + เป้า + เจ้าของ</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">gavel</span></span><b>ใช้แบบฟอร์มทางเลือก</b><span class="d">ใน Executive S&amp;OP รอบถัดไป</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">monitoring</span></span><b>ค่อยลงทุน control tower</b><span class="d">ให้ metric อัปเดตเอง เริ่มจาก RL.1.1</span></div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้าวันนี้ต้องเลือก attribute นำแค่ตัวเดียว องค์กรของคุณจะเลือก Reliability, Agility หรือ Assets?</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: SCOR Digital Standard, ASCM (scor.ascm.org, ตรวจ 2026-11-23, CC BY-NC-ND 4.0) · เคส Demand to Delivery (ผู้ผลิตสมมติ คะแนนเป็นตัวอย่าง) · 7 ลักษณะจาก infographic "Why Enterprise Architecture Fails to Influence Business Decisions" (ผู้เขียนไม่ระบุ)</p>
+  </section>
+</main>
+
+</body>
+</html>
