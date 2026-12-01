@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>พนักงานดิจิทัล</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: a 4:5 LinkedIn card — an HR roster of three "digital employees" with no manager and their cost on the P&L, then the five-step HR lifecycle for apps with the business term each step carries. */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.card{max-width:1080px;margin:0 auto;background:var(--paper);display:grid;gap:24px;padding:52px 58px 38px;box-sizing:border-box}
+.ey{font-size:17px;letter-spacing:.06em;color:var(--a);font-weight:600}
+.card h1{margin:8px 0 0;font-size:46px;line-height:1.2;text-wrap:balance}
+.card h1 em{font-style:normal;color:var(--a)}
+.sub{margin:10px 0 0;font-size:19px;color:var(--muted);line-height:1.5}
+.roster{border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.roster .hd{background:var(--b);color:var(--paper);font-size:14px;font-weight:600;padding:9px 14px;display:flex;justify-content:space-between;gap:10px}
+.roster .hd span:last-child{font-weight:400;opacity:.85}
+.emp{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1.4fr);gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--rule)}
+.emp .av{width:44px;height:44px;border-radius:50%;background:var(--b-soft);display:grid;place-items:center}
+.emp .av .ms{font-size:24px;color:var(--b)}
+.emp b{display:block;font-size:17px}
+.emp small{font-size:13.5px;color:var(--muted)}
+.mgr{font-size:15px;color:var(--alert);font-weight:700}
+.mgr small{display:block;font-weight:400;color:var(--muted)}
+.hit{font-size:14.5px;line-height:1.45;background:var(--alert-soft);border-radius:8px;padding:7px 10px}
+.hit b{color:var(--alert);font-size:13px;letter-spacing:.04em;display:block}
+.tco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-left:5px solid var(--a);padding-left:16px}
+.tco .z{font-size:44px;font-weight:700;line-height:1}
+.tco .z small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:4px}
+.tco p{margin:0;font-size:19px;line-height:1.45}
+.tco p b{color:var(--a)}
+.life{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.st{border-top:3px solid var(--a);padding-top:9px;display:grid;gap:3px;align-content:start}
+.st .n{font-size:13px;color:var(--a);font-weight:600}
+.st b{font-size:19px}
+.st .bt{font-size:13px;font-weight:600;color:var(--c);background:var(--c-soft);border-radius:999px;padding:2px 9px;justify-self:start}
+.st span.d{font-size:14px;color:var(--muted);line-height:1.4}
+.close2{font-size:21px;font-weight:600;line-height:1.45}
+.close2 small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:4px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid var(--rule);padding-top:14px}
+.src{font-size:13px;color:var(--muted);line-height:1.5}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand .owl{width:44px;height:44px}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+@media (min-width:1000px){
+  body{margin:0;padding:0}:root{padding:0}
+  .card{min-height:100vh;align-content:space-evenly;gap:0;padding:44px 58px 34px}
+  .card h1{font-size:52px}.sub{font-size:20px}
+  .emp{padding:15px 16px}.emp b{font-size:19px}.emp small{font-size:14.5px}.mgr{font-size:16px}.hit{font-size:16px}.hit b{font-size:14px}
+  .tco p{font-size:21px}
+  .st b{font-size:21px}.st span.d{font-size:15.5px}.st .bt{font-size:14px}
+  .close2{font-size:24px}.close2 small{font-size:17px}
+}
+@media (max-width:760px){
+  .card{padding:28px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));gap:20px}
+  .card h1{font-size:30px}.sub{font-size:16px}
+  .emp{grid-template-columns:44px minmax(0,1fr);}
+  .emp .mgr,.emp .hit{grid-column:2}
+  .tco{grid-template-columns:1fr}.tco p{font-size:17px}
+  .life{grid-template-columns:1fr 1fr}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:420px){.life{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div>
+    <span class="ey">AI ในองค์กรไทย · พนักงานดิจิทัล</span>
+    <h1>บริษัทรับ "พนักงานดิจิทัล" เข้ามา<br><em>แต่ไม่มีฝ่ายบุคคลดูแล</em></h1>
+    <p class="sub">แต่ละแผนกใช้ AI สร้างแอป bot และ agent เองได้ในไม่กี่วัน ปลายปีผลกระทบไปโผล่ในงบการเงิน</p>
+  </div>
+  <div class="roster" role="img" aria-label="ทะเบียนพนักงานดิจิทัลสามตัวที่ไม่มีหัวหน้า และผลกระทบต่องบ">
+    <div class="hd"><span>ทะเบียนพนักงานดิจิทัล · บริษัทค้าส่งวัสดุก่อสร้าง 7 สาขา</span><span>ตัวอย่างสมมติ</span></div>
+    <div class="emp"><span class="av"><span class="ms" aria-hidden="true">chat</span></span><span><b>Bot รับออเดอร์ใน LINE</b><small>สร้างโดยฝ่ายขาย</small></span><span class="mgr">หัวหน้า: ?<small>ไม่มี owner</small></span><span class="hit"><b>MARGIN รั่ว</b>ให้ราคาต่ำกว่าใบเสนอราคา ทีละบิลโดยไม่มีใครเห็น</span></div>
+    <div class="emp"><span class="av"><span class="ms" aria-hidden="true">local_shipping</span></span><span><b>แอปจัดคิวรถ</b><small>สร้างโดยฝ่ายจัดส่ง</small></span><span class="mgr">หัวหน้า: ?<small>ไม่เชื่อมสต็อกจริง</small></span><span class="hit"><b>COST TO SERVE สูงขึ้น</b>ส่งของที่ไม่มี ส่งไม่ครบ เสียเที่ยวรถ</span></div>
+    <div class="emp"><span class="av"><span class="ms" aria-hidden="true">receipt_long</span></span><span><b>Agent อ่านใบกำกับภาษี</b><small>สร้างโดยฝ่ายบัญชี · คนสร้างย้ายสาขา</small></span><span class="mgr">หัวหน้า: ?<small>ไม่มีใครอธิบายได้</small></span><span class="hit"><b>ภาษีซื้อกระทบยอดไม่ได้</b>ห่างจาก ERP หลายแสน เสี่ยงตอนสอบบัญชี</span></div>
+  </div>
+  <div class="tco"><div class="z">≈ 0<small>ต้นทุนการสร้าง</small></div><p>แต่ <b>ต้นทุนตลอดอายุ (TCO)</b> ไม่ได้เป็นศูนย์ตาม มันไปโผล่เป็น <b>opex</b> ในบรรทัดที่ไม่มีใครตั้งงบไว้</p></div>
+  <div class="life">
+    <div class="st"><span class="n">1 รับเข้า</span><b>ใบสมัครงาน</b><span class="bt">business case</span><span class="d">แก้ปัญหาอะไร วัดผลด้วยอะไร ใครเป็น owner</span></div>
+    <div class="st"><span class="n">2 สิทธิ์</span><b>บัตรพนักงาน</b><span class="bt">access</span><span class="d">เห็นข้อมูลอะไร ใช้สิทธิ์ของใคร ให้เท่าที่จำเป็น</span></div>
+    <div class="st"><span class="n">3 ทดลองงาน</span><b>ช่วงทดลองงาน</b><span class="bt">risk tier</span><span class="d">ไม่แตะเงินหรือลูกค้า ลองได้เลย ถ้าแตะต้องผ่านเกณฑ์</span></div>
+    <div class="st"><span class="n">4 ประเมิน</span><b>รายไตรมาส</b><span class="bt">ROI</span><span class="d">ยังคืนทุนอยู่ไหม หรือกลายเป็น sunk cost</span></div>
+    <div class="st"><span class="n">5 ลาออก</span><b>เลิกใช้</b><span class="bt">decommission</span><span class="d">ปิดสิทธิ์ ย้ายข้อมูลกลับ ERP แจ้งผู้ใช้</span></div>
+  </div>
+  <p class="close2">วัดแอปด้วยตัวเลขธุรกิจ ไม่ใช่จำนวนแอป<small>margin ที่รักษาไว้ได้ · วันเก็บหนี้ (DSO) ที่สั้นลง · ความแม่นยำของสต็อก</small></p>
+  <div class="foot">
+    <p class="src">บริษัทและเหตุการณ์ในภาพเป็นตัวอย่างสมมติ</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · th8.ai</b><span>วัดก่อน ค่อยขยาย</span></div></div>
+  </div>
+</div>
+
+</body>
+</html>

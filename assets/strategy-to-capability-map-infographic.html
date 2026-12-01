@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strategy to Capability Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: the page is itself a capability map — three-tier box map, then an 8-step track, then one company followed through goals → heat map → investment types, closing with a 2-week plan */
+:root {
+  --bg: #f3f4f7;
+  --surface: #ffffff;
+  --ink: #1b2130;
+  --muted: #5d6578;
+  --line: #d8dce5;
+  --dir: #3b4a8f;
+  --core: #0f7a6e;
+  --sup: #6b6f7f;
+  --dir-tint: #e8ebf7;
+  --core-tint: #e1f3f0;
+  --sup-tint: #eceef2;
+  --hot: #c2412d;
+  --warm: #c98a12;
+  --ok: #2f7d43;
+  --hot-tint: #fbe7e2;
+  --warm-tint: #fbf1dc;
+  --ok-tint: #e3f2e6;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10131a; --surface: #181d27; --ink: #e7eaf1; --muted: #a0a8ba; --line: #2a3140;
+    --dir: #9aa8ea; --core: #55c4b5; --sup: #a5aabb;
+    --dir-tint: #1c2240; --core-tint: #12302c; --sup-tint: #222734;
+    --hot: #f08b74; --warm: #e8b552; --ok: #72c486;
+    --hot-tint: #3a1f1a; --warm-tint: #36290f; --ok-tint: #17301e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181d27; --ink: #e7eaf1; --muted: #a0a8ba; --line: #2a3140;
+  --dir: #9aa8ea; --core: #55c4b5; --sup: #a5aabb;
+  --dir-tint: #1c2240; --core-tint: #12302c; --sup-tint: #222734;
+  --hot: #f08b74; --warm: #e8b552; --ok: #72c486;
+  --hot-tint: #3a1f1a; --warm-tint: #36290f; --ok-tint: #17301e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.mini { display: grid; grid-template-columns: repeat(6, 22px); gap: 4px; }
+.mini i { height: 14px; border-radius: 3px; display: block; }
+
+/* not */
+.nots { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.not { display: grid; gap: 6px; align-content: start; }
+.not .top { display: flex; gap: 8px; align-items: center; }
+.not .top .ms { color: var(--muted); }
+.not .top b { font-size: 17px; text-decoration: line-through; text-decoration-color: var(--hot); text-decoration-thickness: 2px; }
+.not p { font-size: 14px; color: var(--muted); }
+.def { margin-top: 12px; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--core-tint); }
+.def .ms { color: var(--core); }
+
+/* tier map */
+.tier { border-radius: 14px; padding: 14px; background: var(--t); display: grid; gap: 10px; }
+.tier + .tier { margin-top: 10px; }
+.tier .th { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.tier .th b { color: var(--c); font-size: 15px; display: flex; gap: 6px; align-items: center; }
+.tier .th b .ms { font-size: 20px; }
+.tier .th span { font-size: 13px; color: var(--muted); }
+.boxes { display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 8px; }
+.box { background: var(--surface); border-radius: 8px; padding: 10px 12px; border-left: 4px solid var(--c); display: grid; gap: 2px; position: relative; }
+.box b { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.box span { font-size: 12px; color: var(--muted); }
+.box .flag { position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 600; color: var(--hot); background: var(--hot-tint); border-radius: 999px; padding: 0 8px; }
+.t-dir { --c: var(--dir); --t: var(--dir-tint); }
+.t-core { --c: var(--core); --t: var(--core-tint); }
+.t-sup { --c: var(--sup); --t: var(--sup-tint); }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); position: relative; }
+.steps .line { position: absolute; top: 17px; left: 18px; right: 18px; height: 2px; background: var(--line); }
+.step { display: grid; gap: 6px; padding-right: 8px; align-content: start; }
+.step .dot { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-size: 14px; position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
+.step h3 { font-size: 14px; }
+.step p { font-size: 12px; color: var(--muted); }
+
+/* example: goals */
+.company { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.company b { color: var(--ink); }
+.goals { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.goal { display: grid; gap: 6px; align-content: start; }
+.goal .id { font-size: 12px; font-weight: 700; color: var(--dir); }
+.goal .ft { display: flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+.goal .ft .from { color: var(--muted); font-size: 18px; }
+.goal .ft .to { font-size: 24px; font-weight: 700; color: var(--core); }
+.goal p { font-size: 13px; color: var(--muted); }
+
+/* heat map */
+.heat { margin-top: 14px; overflow-x: auto; }
+.heat table { width: 100%; border-collapse: separate; border-spacing: 0 6px; min-width: 560px; }
+.heat th { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 10px; }
+.heat td { background: var(--surface); padding: 10px; font-size: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.heat td:first-child { border-left: 1px solid var(--line); border-radius: 10px 0 0 10px; font-weight: 600; }
+.heat td:last-child { border-right: 1px solid var(--line); border-radius: 0 10px 10px 0; color: var(--muted); font-size: 13px; }
+.lvl { display: inline-flex; gap: 3px; vertical-align: middle; }
+.lvl i { width: 12px; height: 12px; border-radius: 3px; background: var(--line); display: block; }
+.lvl i.on { background: var(--ink); }
+.lvl i.tg { background: transparent; outline: 2px solid var(--core); outline-offset: -2px; }
+.pill { display: inline-block; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 1px 10px; font-variant-numeric: tabular-nums; }
+.pill.h { background: var(--hot-tint); color: var(--hot); }
+.pill.w { background: var(--warm-tint); color: var(--warm); }
+.pill.o { background: var(--ok-tint); color: var(--ok); }
+.kind { font-size: 12px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 6px; align-items: center; }
+.legend .lvl i { width: 10px; height: 10px; }
+.insight { margin-top: 12px; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--warm-tint); }
+.insight .ms { color: var(--warm); }
+
+/* invest types */
+.invest { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.inv { display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--c); }
+.inv .ms { color: var(--c); font-size: 24px; }
+.inv b { font-size: 14px; }
+.inv p { font-size: 12px; color: var(--muted); }
+
+/* plan & mistakes */
+.two { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.plan { display: grid; gap: 8px; }
+.prow { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 12px; align-items: start; }
+.prow .d { font-size: 13px; font-weight: 600; color: var(--dir); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.prow b { display: block; font-size: 14px; font-weight: 600; }
+.prow span { display: block; font-size: 12px; color: var(--muted); }
+.mist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mist li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; font-size: 14px; }
+.mist li .ms { font-size: 20px; color: var(--hot); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .boxes { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .t-dir .boxes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .steps { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 18px; }
+  .steps .line { display: none; }
+  .goals { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .invest { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .two { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .nots { grid-template-columns: minmax(0,1fr); }
+  .boxes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .invest { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 440px) {
+  .boxes, .goals, .invest { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: grids with an implicit auto column grew to their widest child */
+.wrap, header.hero, .hero, .section-head, section { min-width: 0; }
+.wrap { grid-template-columns: minmax(0,1fr); }
+.wrap > *, .hero > *, .section-head > *, section > * { min-width: 0; }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="mini" aria-hidden="true">
+      <i style="background:var(--dir)"></i><i style="background:var(--core)"></i><i style="background:var(--core)"></i><i style="background:var(--hot)"></i><i style="background:var(--warm)"></i><i style="background:var(--ok)"></i>
+    </div>
+    <p class="eyebrow">Business architecture · องค์กร 5 พันล้านขึ้นไป</p>
+    <h1>จากกลยุทธ์ธุรกิจ<br>สู่ capability map</h1>
+    <p class="lead">ไล่จากเป้ากลยุทธ์ที่วัดได้ ไปหา capability ที่เกี่ยว แล้วลงเงินกับตัวที่สำคัญและยังห่างเป้ามากที่สุด</p>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Capability คืออะไร</p>
+      <h2>สิ่งที่องค์กรต้อง "ทำได้"</h2>
+    </div>
+    <div class="nots">
+      <div class="card not"><div class="top"><span class="ms" aria-hidden="true">account_tree</span><b>ผังองค์กร</b></div><p>ฝ่ายถูกยุบรวมได้ แต่องค์กรยังต้องบริหารราคาอยู่</p></div>
+      <div class="card not"><div class="top"><span class="ms" aria-hidden="true">route</span><b>Process</b></div><p>process คือ "ทำยังไง" capability คือ "ทำอะไร"</p></div>
+      <div class="card not"><div class="top"><span class="ms" aria-hidden="true">dns</span><b>ระบบ</b></div><p>SAP คือเครื่องมือที่ทำให้ทำ capability ได้</p></div>
+    </div>
+    <div class="def"><span class="ms" aria-hidden="true">lightbulb</span><p>Capability นิ่งกว่าผังองค์กร process และระบบ จึงใช้เป็นภาษากลางให้ CEO, CFO และ CIO ตัดสินว่าจะลงเงินตรงไหน</p></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Capability พื้นฐาน · การจัดกลุ่มของเรา</p>
+      <h2>สามชั้นที่องค์กรขนาดนี้มีคล้ายกัน</h2>
+    </div>
+    <div class="tier t-dir">
+      <div class="th"><b><span class="ms" aria-hidden="true">flag</span>ทิศทาง</b><span>ทุกองค์กรเหมือนกัน</span></div>
+      <div class="boxes" style="--n:2">
+        <div class="box"><b>กลยุทธ์และการกำกับองค์กร</b><span>กลยุทธ์ · งบลงทุน · portfolio · บอร์ด</span></div>
+        <div class="box"><b>บริหารผลการดำเนินงาน</b><span>KPI · งบประมาณ · value realization</span><em class="flag">มักขาด</em></div>
+      </div>
+    </div>
+    <div class="tier t-core">
+      <div class="th"><b><span class="ms" aria-hidden="true">workspace_premium</span>สร้างคุณค่า</b><span>ต่างตามอุตสาหกรรม เป็นจุดแข่ง · ลงทุนให้ต่าง</span></div>
+      <div class="boxes" style="--n:4">
+        <div class="box"><b>พัฒนาสินค้าและบริการ</b><span>วิจัยตลาด · สินค้าใหม่ · SKU</span></div>
+        <div class="box"><b>การตลาดและการขาย</b><span>แบรนด์ · ราคาและโปรโมชัน · ช่องทาง</span></div>
+        <div class="box"><b>บริหารลูกค้า</b><span>ลูกค้าเดียว · loyalty · บริการ</span></div>
+        <div class="box"><b>วางแผนและซัพพลายเชน</b><span>พยากรณ์ · S&amp;OP · สต็อก</span></div>
+        <div class="box"><b>จัดหาและจัดซื้อ</b><span>sourcing · จัดซื้อ · ผู้ขาย</span></div>
+        <div class="box"><b>ผลิตหรือให้บริการ</b><span>วางแผนผลิต · คุณภาพ · บำรุงรักษา</span></div>
+        <div class="box"><b>กระจายสินค้าและส่งมอบ</b><span>คลัง · ขนส่ง · OTIF</span></div>
+      </div>
+    </div>
+    <div class="tier t-sup">
+      <div class="th"><b><span class="ms" aria-hidden="true">build</span>สนับสนุน</b><span>เกือบเหมือนกันทุกองค์กร · ทำตามมาตรฐาน</span></div>
+      <div class="boxes" style="--n:3">
+        <div class="box"><b>การเงินและบัญชี</b><span>ปิดงบ · working capital · ภาษี · กำไรต่อสินค้า</span></div>
+        <div class="box"><b>บุคลากร</b><span>สรรหา · ทักษะ · สืบทอด · ถอดความรู้</span></div>
+        <div class="box"><b>ความเสี่ยงและกฎระเบียบ</b><span>ความเสี่ยง · PDPA · ควบคุมภายใน · BCP</span></div>
+        <div class="box"><b>ข้อมูลและ AI</b><span>governance · ข้อมูลหลัก · วิเคราะห์ · AI</span><em class="flag">มักขาด</em></div>
+        <div class="box"><b>เทคโนโลยีและความปลอดภัย</b><span>portfolio แอป · platform · cyber</span></div>
+        <div class="box"><b>สินทรัพย์และสถานที่</b><span>อาคาร · สาขา · ยานพาหนะ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">วิธีทำ</p>
+      <h2>แปดขั้นจากกลยุทธ์สู่การลงทุน</h2>
+    </div>
+    <div class="steps">
+      <div class="line" aria-hidden="true"></div>
+      <div class="step"><span class="dot">1</span><h3>เป้าที่วัดได้</h3><p>ตัวเลข + baseline</p></div>
+      <div class="step"><span class="dot">2</span><h3>Value stream</h3><p>เส้นทางที่กลยุทธ์จะเปลี่ยน</p></div>
+      <div class="step"><span class="dot">3</span><h3>แตก L1 → L2</h3><p>เฉพาะส่วนที่เกี่ยว</p></div>
+      <div class="step"><span class="dot">4</span><h3>โยงเป้า</h3><p>traceability</p></div>
+      <div class="step"><span class="dot">5</span><h3>Heat map</h3><p>สำคัญ × พร้อม → gap</p></div>
+      <div class="step"><span class="dot">6</span><h3>แบบลงทุน</h3><p>ต่าง · มาตรฐาน · รากฐาน</p></div>
+      <div class="step"><span class="dot">7</span><h3>เจ้าของ ข้อมูล ระบบ</h3><p>หนึ่ง A ต่อ capability</p></div>
+      <div class="step"><span class="dot">8</span><h3>แผน + KPI</h3><p>นำ/ตาม · 90/180/365</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตัวอย่างสมมติ · ขั้น 1</p>
+      <h2>"สยามฟู้ดส์" เขียนกลยุทธ์เป็นตัวเลข</h2>
+    </div>
+    <div class="company">
+      <span><b>อาหารบรรจุภัณฑ์</b> ผลิตและจัดจำหน่าย</span>
+      <span>รายได้ <b class="num">5,200</b> ล้านบาท</span>
+      <span>modern trade <b class="num">55%</b> · traditional <b class="num">35%</b> · e-commerce <b class="num">10%</b></span>
+      <span>SAP ECC · คลัง <b class="num">3</b> แห่ง</span>
+    </div>
+    <div class="goals">
+      <div class="card goal"><span class="id">O1 · โตช่องทางออนไลน์</span><div class="ft"><span class="from">10%</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="to">20%</span></div><p>สัดส่วนรายได้ e-commerce</p></div>
+      <div class="card goal"><span class="id">O2 · เพิ่มกำไรขั้นต้น</span><div class="ft"><span class="from">24%</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="to">26%</span></div><p>gross margin</p></div>
+      <div class="card goal"><span class="id">O3 · ลดเงินทุนจม</span><div class="ft"><span class="from">75</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="to">55 วัน</span></div><p>วันสต็อก (DIO)</p></div>
+      <div class="card goal"><span class="id">O4 · ลดของขาด</span><div class="ft"><span class="from">88%</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="to">96%</span></div><p>OTIF ลูกค้ารายใหญ่</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตัวอย่างสมมติ · ขั้น 5</p>
+      <h2>Heat map ชี้ว่าปัญหาไม่ได้อยู่ที่คลังหรือบัญชี</h2>
+    </div>
+    <div class="heat">
+      <table>
+        <thead><tr><th>Capability</th><th>ประเภท</th><th>พร้อมตอนนี้ → เป้า</th><th>Gap</th><th>สาเหตุหลัก</th></tr></thead>
+        <tbody>
+          <tr><td>พยากรณ์ความต้องการ</td><td class="kind">แข่งขัน</td><td><span class="lvl"><i class="on"></i><i class="tg"></i><i class="tg"></i><i class="tg"></i><i></i></span></td><td><span class="pill h">3</span></td><td>Excel ฝ่ายขาย, forecast error ~40%</td></tr>
+          <tr><td>S&amp;OP</td><td class="kind">แข่งขัน</td><td><span class="lvl"><i class="on"></i><i class="tg"></i><i class="tg"></i><i></i><i></i></span></td><td><span class="pill h">2</span></td><td>ไม่มีประชุมร่วม ตัวเลขคนละชุด</td></tr>
+          <tr><td>บริหารราคาและโปรโมชัน</td><td class="kind">แข่งขัน</td><td><span class="lvl"><i class="on"></i><i class="on"></i><i class="tg"></i><i class="tg"></i><i></i></span></td><td><span class="pill h">2</span></td><td>ไม่รู้กำไรต่อโปรโมชัน อนุมัติผ่าน LINE</td></tr>
+          <tr><td>วัดกำไรต่อสินค้า/ช่องทาง</td><td class="kind">แข่งขัน</td><td><span class="lvl"><i class="on"></i><i class="on"></i><i class="tg"></i><i class="tg"></i><i></i></span></td><td><span class="pill h">2</span></td><td>ปันส่วนต้นทุนด้วย Excel</td></tr>
+          <tr><td>ข้อมูลหลัก</td><td class="kind">พื้นฐาน</td><td><span class="lvl"><i class="on"></i><i class="on"></i><i class="tg"></i><i class="tg"></i><i></i></span></td><td><span class="pill h">2</span></td><td>รหัสสินค้าซ้ำ ลูกค้าหลายรหัส</td></tr>
+          <tr><td>บริหารช่องทาง e-commerce</td><td class="kind">แข่งขัน</td><td><span class="lvl"><i class="on"></i><i class="on"></i><i class="tg"></i><i></i><i></i></span></td><td><span class="pill w">1</span></td><td>ข้อมูล marketplace ไม่เข้า ERP</td></tr>
+          <tr><td>บริหารคลังสินค้า</td><td class="kind">พื้นฐาน</td><td><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="pill o">0</span></td><td>มี WMS แล้ว</td></tr>
+          <tr><td>บันทึกบัญชีและปิดงบ</td><td class="kind">พื้นฐาน</td><td><span class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="pill o">0</span></td><td>ปิดงบ 8 วัน ยอมรับได้</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><span class="lvl"><i class="on"></i></span> ระดับปัจจุบัน</span>
+      <span><span class="lvl"><i class="tg"></i></span> ระดับที่ต้องไปถึง</span>
+      <span>ระดับ 1–5 ให้คะแนนด้วยหลักฐาน 4 มิติ: คน · process · ข้อมูล · ระบบ</span>
+    </div>
+    <div class="insight"><span class="ms" aria-hidden="true">database</span><p>การวางแผนและการวัดกำไรอ่อนที่สุด และทั้งสองเรื่องพึ่งข้อมูลหลักที่ยังไม่สะอาด จึงต้องแก้ข้อมูลหลักก่อน</p></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตัวอย่างสมมติ · ขั้น 6</p>
+      <h2>แต่ละ capability ได้วิธีลงทุนไม่เหมือนกัน</h2>
+    </div>
+    <div class="invest">
+      <div class="card inv" style="--c: var(--core)"><span class="ms" aria-hidden="true">rocket_launch</span><b>ลงทุนให้ต่าง</b><p>พยากรณ์ · ราคาและโปรโมชัน</p></div>
+      <div class="card inv" style="--c: var(--dir)"><span class="ms" aria-hidden="true">groups</span><b>ปรับ process + เจ้าของ</b><p>S&amp;OP รายเดือน ตัวเลขชุดเดียว</p></div>
+      <div class="card inv" style="--c: var(--sup)"><span class="ms" aria-hidden="true">rule</span><b>ทำตามมาตรฐาน</b><p>บัญชี · คลังสินค้า</p></div>
+      <div class="card inv" style="--c: var(--hot)"><span class="ms" aria-hidden="true">foundation</span><b>แก้รากฐานก่อน</b><p>ข้อมูลหลักสินค้าและลูกค้า</p></div>
+      <div class="card inv" style="--c: var(--warm)"><span class="ms" aria-hidden="true">local_shipping</span><b>จ้างข้างนอก</b><p>ขนส่งบางเส้นทาง</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เริ่มจริง</p>
+      <h2>สองสัปดาห์แรก และสิ่งที่ไม่ควรทำ</h2>
+    </div>
+    <div class="two">
+      <div class="card plan">
+        <div class="prow"><span class="d">วัน 1–2</span><div><b>เขียนเป้า 3–5 ข้อพร้อม baseline</b><span>CEO · CFO · ผู้บริหารสายธุรกิจ</span></div></div>
+        <div class="prow"><span class="d">วัน 3–5</span><div><b>ร่าง capability map L1 ทั้งองค์กร</b><span>EA หรือทีมกลยุทธ์</span></div></div>
+        <div class="prow"><span class="d">วัน 6–8</span><div><b>Workshop โยงเป้า แตก L2 เฉพาะที่เกี่ยว</b><span>หัวหน้าฝ่ายที่เกี่ยวข้อง</span></div></div>
+        <div class="prow"><span class="d">วัน 9–11</span><div><b>ประเมินด้วยหลักฐาน ทำ heat map</b><span>เจ้าของแต่ละ capability</span></div></div>
+        <div class="prow"><span class="d">วัน 12–14</span><div><b>เลือก 3–5 capability ตั้งเจ้าของ ร่างแผน</b><span>คณะกรรมการบริหาร</span></div></div>
+      </div>
+      <ul class="card mist">
+        <li><span class="ms" aria-hidden="true">block</span><span>ทำทั้งองค์กรถึง L3–L4 ก่อนเริ่มอะไรเลย</span></li>
+        <li><span class="ms" aria-hidden="true">block</span><span>ตั้งชื่อ capability ตามฝ่ายหรือระบบ</span></li>
+        <li><span class="ms" aria-hidden="true">block</span><span>ให้คะแนนความพร้อมด้วยความรู้สึก</span></li>
+        <li><span class="ms" aria-hidden="true">block</span><span>heat map แดงทั้งแผ่น ไม่แยกจุดแข่งกับงานพื้นฐาน</span></li>
+        <li><span class="ms" aria-hidden="true">block</span><span>capability ไม่มีเจ้าของคนเดียว</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">ทุกบาทที่ลงทุนควรบอกได้ว่าเลื่อน capability ไหน จากระดับเท่าไรไปเท่าไร เพื่อเป้าข้อไหน</p>
+    <p class="src">ที่มา: โน้ต “จากกลยุทธ์ธุรกิจสู่ capability map” (13 พ.ย. 2026) · แนวคิดอ้างอิง BIZBOK, TOGAF business capabilities, APQC PCF v7.4 · รายการ capability สามชั้นเป็นการจัดกลุ่มของเรา ไม่ใช่มาตรฐาน · บริษัท "สยามฟู้ดส์" และตัวเลขทั้งหมดเป็นข้อมูลตัวอย่างสมมติ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

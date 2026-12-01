@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กลไกทีม EA (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source: Transform Partner, yellow poster ~943x629):
+   canvas: yellow ground, black ink, title block centred top (2 lines bold caps + italic subtitle).
+   row 2: [left box "How it drives enterprise value" 5 items w/ icons] [hollow arrow →] [ring diagram] [hollow arrow ←] [right box "Measurable impact" 5 check items].
+   ring: centre circle "Business outcomes" (people icon, values line); inner ring split by 5 spokes with verbs Decide·Enable·Operate·Improve·Evolve clockwise;
+         5 outer circles (white-ish fill on yellow, thick black stroke): 1 top, 2 right, 3 bottom-right, 4 bottom-left, 5 left; heavy black clockwise arcs with arrowheads 1→2→3→4→5→1;
+         each circle has icon, number, name, range; a short description beside each circle (1 right-top, 2 right, 3 right, 4 left, 5 left).
+   row 3: full-width box "Foundations of high-performing EA teams" 6 cells divided by dashed lines, icon + bold caps word + sub word. credit bottom-right.
+   colours: --y #f7e56a ground, --k #111 ink, white-ish circles. Single theme (poster). */
+:root { --y:#f7e56a; --k:#121212; --w:#fffbe0; --m:#3a3a2a; color-scheme:light }
+html,body{background:var(--y);color:var(--k);margin:0}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.poster{max-width:1340px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+.title{text-align:center}
+.title h1{margin:0;font-size:clamp(22px,3.2vw,38px);font-weight:800;letter-spacing:.01em;line-height:1.2}
+.title p{margin:6px 0 0;font-style:italic;font-size:clamp(14px,1.6vw,19px)}
+.mid{display:grid;grid-template-columns:230px 50px minmax(0,1fr) 50px 230px;gap:10px;align-items:center}
+.box{border:2px solid var(--k);border-radius:10px;padding:14px 14px 10px;display:grid;gap:10px;align-content:start;background:transparent}
+.box h2{margin:0;font-size:15px;font-weight:800;text-align:center;letter-spacing:.03em;line-height:1.3}
+.it{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;border-top:1px solid rgba(0,0,0,.25);padding-top:9px}
+.it .ms{font-size:32px}
+.it b{display:block;font-size:14.5px}
+.it span{font-size:12.5px;line-height:1.35}
+.chk{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;border-top:1px solid rgba(0,0,0,.25);padding:10px 0 4px;font-size:14px;font-weight:600}
+.chk .ms{font-size:26px}
+.arrow{display:grid;place-items:center}
+.arrow svg{width:46px;height:auto}
+.ring svg{width:100%;height:auto;display:block}
+.ring text{fill:var(--k);font-family:"Google Sans","Prompt",sans-serif}
+.ring .ms{font-family:"Material Symbols Rounded"}
+.found{border:2px solid var(--k);border-radius:10px;padding:12px 14px}
+.found h2{margin:0 0 10px;text-align:center;font-size:15px;font-weight:800;letter-spacing:.03em}
+.fgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.fc{display:grid;justify-items:center;gap:4px;text-align:center;padding:4px 8px}
+.fc+.fc{border-left:2px dashed rgba(0,0,0,.45)}
+.fc .ms{font-size:34px}
+.fc b{font-size:13.5px;letter-spacing:.03em}
+.fc span{font-size:12.5px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--m)}
+.foot b{color:var(--k)}
+.phone{display:none}
+@media (max-width:1000px){
+ .mid{grid-template-columns:1fr}
+ .arrow{display:none}
+ .ring{display:none}
+ .phone{display:grid;gap:10px;order:-1}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .fc+.fc{border-left:0}
+ .fc{border-top:2px dashed rgba(0,0,0,.35);padding:10px 4px}
+}
+.pd{border:2px solid var(--k);border-radius:12px;padding:12px 14px;background:var(--w);display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px}
+.pd .ms{font-size:30px}
+.pd b{display:block;font-size:15.5px}
+.pd .v{font-size:12px;font-weight:800;letter-spacing:.06em}
+.pd span{font-size:13.5px}
+.pc{border:2px solid var(--k);border-radius:50%;width:150px;height:150px;margin:0 auto;display:grid;place-content:center;text-align:center;gap:2px;background:var(--w)}
+.pc .ms{font-size:34px}
+.pc b{font-size:15px}
+.pc span{font-size:11.5px}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="title">
+    <h1>กลไกการทำงานของทีม<br>Enterprise Architecture ที่เก่ง</h1>
+    <p>50 กลไก ใน 5 โดเมน ที่ขับเคลื่อนผลลัพธ์ขององค์กร</p>
+  </header>
+
+  <div class="mid">
+    <aside class="box" aria-label="สร้างคุณค่าให้องค์กรอย่างไร">
+      <h2>สร้างคุณค่าให้องค์กร<br>อย่างไร</h2>
+      <div class="it"><span class="ms" aria-hidden="true">strategy</span><span><b>ตัดสินใจได้ดีขึ้น</b>ลงทุนถูก ความเสี่ยงต่ำ สอดคล้องกันมากขึ้น</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">speed</span><span><b>ส่งมอบเร็วขึ้น</b>ทำซ้ำน้อยลง ใช้ซ้ำมากขึ้น ทำงานราบรื่น</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">shield</span><span><b>ความเสี่ยงต่ำลง</b>เห็นล่วงหน้า คุมข้อยกเว้น สถาปัตยกรรมทนทาน</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">database</span><span><b>ประสิทธิภาพการดำเนินงาน</b>portfolio กระชับ ต้นทุนต่ำ ซับซ้อนน้อยลง</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">trending_up</span><span><b>พร้อมสำหรับอนาคต</b>แพลตฟอร์มทันสมัย เทคโนโลยีใหม่ เติบโตยั่งยืน</span></div>
+    </aside>
+
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 50 60"><path d="M4 18 H26 V6 L46 30 L26 54 V42 H4 Z" fill="var(--y)" stroke="var(--k)" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+
+    <div class="ring">
+      <svg viewBox="0 0 800 600" role="img" aria-label="วงรอบห้าโดเมนรอบผลลัพธ์ทางธุรกิจ">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--k)"/></marker>
+        <marker id="ah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--k)"/></marker></defs>
+        <!-- outer arcs 1→2→3→4→5→1 -->
+        <g fill="none" stroke="var(--k)" stroke-width="7" marker-end="url(#ah)">
+          <path d="M465 100 A210 210 0 0 1 566 172"/>
+          <path d="M610 300 A210 210 0 0 1 573 420"/>
+          <path d="M465 500 A210 210 0 0 1 340 502"/>
+          <path d="M230 423 A210 210 0 0 1 190 304"/>
+          <path d="M230 177 A210 210 0 0 1 330 102"/>
+        </g>
+        <!-- inner ring and spokes -->
+        <circle cx="400" cy="300" r="128" fill="none" stroke="var(--k)" stroke-width="2"/>
+        <circle cx="400" cy="300" r="84" fill="var(--y)" stroke="var(--k)" stroke-width="2"/>
+        <g stroke="var(--k)" stroke-width="1.6">
+          <line x1="400" y1="216" x2="400" y2="152"/><line x1="480" y1="274" x2="538" y2="255"/>
+          <line x1="449" y1="368" x2="485" y2="418"/><line x1="351" y1="368" x2="315" y2="418"/>
+          <line x1="320" y1="274" x2="262" y2="255"/>
+        </g>
+        <g font-size="16" font-weight="700" text-anchor="middle">
+          <text x="340" y="215" transform="rotate(-36 340 215)">ตัดสินใจ</text>
+          <text x="460" y="215" transform="rotate(36 460 215)">ช่วยทำ</text>
+          <text x="498" y="334" transform="rotate(72 498 334)">ดูแล</text>
+          <text x="400" y="414">ปรับปรุง</text>
+          <text x="302" y="334" transform="rotate(-72 302 334)">พัฒนา</text>
+        </g>
+        <g fill="none" stroke="var(--k)" stroke-width="1.5" marker-end="url(#ah2)">
+          <path d="M372 191 A112 112 0 0 1 428 191"/><path d="M503 245 A112 112 0 0 1 512 300"/>
+          <path d="M466 390 A112 112 0 0 1 430 408"/><path d="M314 371 A112 112 0 0 1 292 338"/>
+          <path d="M289 280 A112 112 0 0 1 314 230"/>
+        </g>
+        <!-- centre -->
+        <text class="ms" x="400" y="276" font-size="40" text-anchor="middle">groups</text>
+        <text x="400" y="304" font-size="17" font-weight="800" text-anchor="middle">ผลลัพธ์</text>
+        <text x="400" y="324" font-size="17" font-weight="800" text-anchor="middle">ทางธุรกิจ</text>
+        <text x="400" y="344" font-size="11" text-anchor="middle">มูลค่า | คล่องตัว | ทนทาน</text>
+        <text x="400" y="358" font-size="11" text-anchor="middle">ประสิทธิภาพ | เติบโต</text>
+        <!-- nodes -->
+        <g fill="var(--w)" stroke="var(--k)" stroke-width="3.5">
+          <circle cx="400" cy="90" r="64"/><circle cx="600" cy="235" r="64"/><circle cx="523" cy="470" r="64"/>
+          <circle cx="277" cy="470" r="64"/><circle cx="200" cy="235" r="64"/>
+        </g>
+        <g text-anchor="middle">
+          <text class="ms" x="400" y="62" font-size="30">balance</text>
+          <text x="400" y="86" font-size="20" font-weight="800">1</text>
+          <text x="400" y="104" font-size="11.5" font-weight="700">กำกับดูแล</text>
+          <text x="400" y="118" font-size="11.5" font-weight="700">และการตัดสินใจ</text>
+          <text x="400" y="133" font-size="10.5">(1–10)</text>
+
+          <text class="ms" x="600" y="207" font-size="30">menu_book</text>
+          <text x="600" y="231" font-size="20" font-weight="800">2</text>
+          <text x="600" y="249" font-size="11.5" font-weight="700">ช่วยทีมส่งมอบ</text>
+          <text x="600" y="263" font-size="11.5" font-weight="700">และจัดการความรู้</text>
+          <text x="600" y="278" font-size="10.5">(11–20)</text>
+
+          <text class="ms" x="523" y="442" font-size="30">settings</text>
+          <text x="523" y="466" font-size="20" font-weight="800">3</text>
+          <text x="523" y="484" font-size="11.5" font-weight="700">ดูแลสถาปัตยกรรม</text>
+          <text x="523" y="498" font-size="11.5" font-weight="700">ที่ใช้งานจริง</text>
+          <text x="523" y="513" font-size="10.5">(21–30)</text>
+
+          <text class="ms" x="277" y="442" font-size="30">monitoring</text>
+          <text x="277" y="466" font-size="20" font-weight="800">4</text>
+          <text x="277" y="484" font-size="11.5" font-weight="700">วัดผล วิเคราะห์</text>
+          <text x="277" y="498" font-size="11.5" font-weight="700">และปรับปรุงต่อเนื่อง</text>
+          <text x="277" y="513" font-size="10.5">(31–40)</text>
+
+          <text class="ms" x="200" y="207" font-size="30">biotech</text>
+          <text x="200" y="231" font-size="20" font-weight="800">5</text>
+          <text x="200" y="249" font-size="11.5" font-weight="700">ความสามารถ EA</text>
+          <text x="200" y="263" font-size="11.5" font-weight="700">และความพร้อมอนาคต</text>
+          <text x="200" y="278" font-size="10.5">(41–50)</text>
+        </g>
+        <!-- descriptions -->
+        <g font-size="12.5">
+          <text x="478" y="36"><tspan x="478">ให้การตัดสินใจถูกต้อง มองเห็นได้</tspan><tspan x="478" dy="16">และตรงกับลำดับความสำคัญ</tspan><tspan x="478" dy="16">ขององค์กร</tspan></text>
+          <text x="672" y="205"><tspan x="672">ให้ความรู้ คำแนะนำ</tspan><tspan x="672" dy="16">และบริบทที่ทีม</tspan><tspan x="672" dy="16">ส่งมอบต้องใช้</tspan><tspan x="672" dy="16">สร้างสิ่งที่ถูก</tspan></text>
+          <text x="596" y="460"><tspan x="596">ให้สถาปัตยกรรมที่อนุมัติ</tspan><tspan x="596" dy="16">ถูกนำไปใช้ สอดคล้อง</tspan><tspan x="596" dy="16">และได้ผลต่อเนื่อง</tspan></text>
+          <text x="204" y="440" text-anchor="end"><tspan x="204">ใช้ข้อมูลวัดผล</tspan><tspan x="204" dy="16">จัดการความซับซ้อน</tspan><tspan x="204" dy="16">และปรับปรุงต่อเนื่อง</tspan></text>
+          <text x="128" y="205" text-anchor="end"><tspan x="128">เสริม EA</tspan><tspan x="128" dy="16">เป็นความสามารถ</tspan><tspan x="128" dy="16">และเตรียมองค์กร</tspan><tspan x="128" dy="16">รับการเปลี่ยนแปลง</tspan></text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="phone" aria-label="ห้าโดเมน (มุมมองมือถือ)">
+      <div class="pc"><span class="ms" aria-hidden="true">groups</span><b>ผลลัพธ์ทางธุรกิจ</b><span>มูลค่า | คล่องตัว | ทนทาน<br>ประสิทธิภาพ | เติบโต</span></div>
+      <div class="pd"><span class="ms" aria-hidden="true">balance</span><span><span class="v">1 · ตัดสินใจ · (1–10)</span><b>กำกับดูแลและการตัดสินใจ</b>ให้การตัดสินใจถูกต้อง มองเห็นได้ และตรงกับลำดับความสำคัญขององค์กร</span></div>
+      <div class="pd"><span class="ms" aria-hidden="true">menu_book</span><span><span class="v">2 · ช่วยทำ · (11–20)</span><b>ช่วยทีมส่งมอบและจัดการความรู้</b>ให้ความรู้ คำแนะนำ และบริบทที่ทีมส่งมอบต้องใช้</span></div>
+      <div class="pd"><span class="ms" aria-hidden="true">settings</span><span><span class="v">3 · ดูแล · (21–30)</span><b>ดูแลสถาปัตยกรรมที่ใช้งานจริง</b>ให้สถาปัตยกรรมที่อนุมัติถูกนำไปใช้และได้ผลต่อเนื่อง</span></div>
+      <div class="pd"><span class="ms" aria-hidden="true">monitoring</span><span><span class="v">4 · ปรับปรุง · (31–40)</span><b>วัดผล วิเคราะห์ และปรับปรุงต่อเนื่อง</b>ใช้ข้อมูลวัดผลและจัดการความซับซ้อน</span></div>
+      <div class="pd"><span class="ms" aria-hidden="true">biotech</span><span><span class="v">5 · พัฒนา · (41–50)</span><b>ความสามารถ EA และความพร้อมอนาคต</b>เสริม EA และเตรียมองค์กรรับการเปลี่ยนแปลง</span></div>
+      <p style="margin:0;font-size:13px;text-align:center">วนตามลำดับ 1 → 2 → 3 → 4 → 5 → 1</p>
+    </div>
+
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 50 60"><path d="M46 18 H24 V6 L4 30 L24 54 V42 H46 Z" fill="var(--y)" stroke="var(--k)" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+
+    <aside class="box" aria-label="ผลที่วัดได้">
+      <h2>ผลที่วัดได้</h2>
+      <div class="chk"><span class="ms" aria-hidden="true">check_circle</span>องค์กรสอดคล้องกันมากขึ้น</div>
+      <div class="chk"><span class="ms" aria-hidden="true">check_circle</span>ผลการลงทุนดีขึ้น</div>
+      <div class="chk"><span class="ms" aria-hidden="true">check_circle</span>ความซับซ้อนและหนี้ลดลง</div>
+      <div class="chk"><span class="ms" aria-hidden="true">check_circle</span>ส่งมอบได้ดีขึ้น</div>
+      <div class="chk"><span class="ms" aria-hidden="true">check_circle</span>คล่องตัวและทนทานขึ้น</div>
+    </aside>
+  </div>
+
+  <section class="found" aria-label="รากฐานของทีม EA ที่เก่ง">
+    <h2>รากฐานของทีม EA ที่เก่ง</h2>
+    <div class="fgrid">
+      <div class="fc"><span class="ms" aria-hidden="true">account_balance</span><b>ธุรกิจนำ</b><span>Mindset</span></div>
+      <div class="fc"><span class="ms" aria-hidden="true">my_location</span><b>มุ่งผลลัพธ์</b><span>Execution</span></div>
+      <div class="fc"><span class="ms" aria-hidden="true">account_tree</span><b>ฝังในทีม</b><span>Partnership</span></div>
+      <div class="fc"><span class="ms" aria-hidden="true">bar_chart</span><b>ใช้หลักฐาน</b><span>Decisions</span></div>
+      <div class="fc"><span class="ms" aria-hidden="true">autorenew</span><b>วัดต่อเนื่อง</b><span>Measured</span></div>
+      <div class="fc"><span class="ms" aria-hidden="true">eco</span><b>พัฒนาตลอด</b><span>Evolving</span></div>
+    </div>
+  </section>
+
+  <footer class="foot"><span>ฉบับภาษาไทยตามเลย์เอาต์และสีของ "Operational Mechanisms of High-Performing Enterprise Architecture Teams" โดย <b>Transform Partner</b> · ทำสำเนาโดยคงเครดิตผู้ออกแบบ</span><span>© Transform Partner (ต้นฉบับ)</span></footer>
+</main>
+
+</body>
+</html>

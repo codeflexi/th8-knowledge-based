@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Governance TOM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature is a governance swimlane — three lines as lanes, five gates as columns, one use case walked through, with an evidence row at the bottom; then risk-tiered authority, the RACI check, escalation route and framework mapping */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --l1:#2f4f8f; --l1-soft:#e7edf8; --l2:#9a6a12; --l2-soft:#f6ecd6; --l3:#3d6b55; --l3-soft:#e3eee8;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --l1:#8fb0ea; --l1-soft:#1f2838; --l2:#d9aa55; --l2-soft:#3a2f1a; --l3:#7fb89b; --l3-soft:#1f3329;
+  --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --l1:#8fb0ea; --l1-soft:#1f2838; --l2:#d9aa55; --l2-soft:#3a2f1a; --l3:#7fb89b; --l3-soft:#1f3329;
+  --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; }
+
+.owl { width:22px; height:22px; flex:none; }
+
+/* swimlane */
+.lane { min-width:900px; display:grid; grid-template-columns:150px repeat(5,minmax(0,1fr)); font-size:13px; line-height:1.4; }
+.lane > div { padding:9px 10px; border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); min-width:0; }
+.lane .gh { background:var(--ink); color:var(--paper); font-weight:600; font-size:13px; border-right-color:var(--muted); }
+.lane .gh small { display:block; font-weight:400; opacity:.75; font-size:11.5px; }
+.lane .ln { font-weight:600; font-size:13.5px; }
+.lane .ln small { display:block; font-weight:400; color:var(--muted); font-size:11.5px; }
+.lane .l1 { background:var(--l1-soft); } .lane .ln.l1 { color:var(--l1); border-left:4px solid var(--l1); }
+.lane .l2 { background:var(--l2-soft); } .lane .ln.l2 { color:var(--l2); border-left:4px solid var(--l2); }
+.lane .l3 { background:var(--l3-soft); } .lane .ln.l3 { color:var(--l3); border-left:4px solid var(--l3); }
+.lane .ev { background:var(--paper); font-size:12.5px; }
+.lane .ln.ev { color:var(--a); border-left:4px solid var(--a); }
+.lane .ev b { color:var(--a); font-weight:600; }
+.lane .empty { color:var(--muted); }
+.lane .own { font-weight:600; }
+
+/* tiers */
+.tier { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); }
+.tier .t { padding:14px; border-right:1px solid var(--rule); display:grid; gap:6px; align-content:start; }
+.tier .t:last-child { border-right:0; }
+.tier .k { font-size:12px; font-weight:600; letter-spacing:.04em; }
+.tier .lo .k { color:var(--l3); } .tier .md .k { color:var(--l2); } .tier .hi .k { color:var(--alert); }
+.tier b { font-size:17px; }
+.tier small { color:var(--muted); font-size:13px; }
+
+/* raci check */
+.rc td.bad { color:var(--alert); font-weight:600; }
+.rc td.fix { color:var(--l3); font-weight:600; }
+
+.route { grid-template-columns:repeat(5,minmax(0,1fr)); }
+
+.fm { display:grid; gap:0; }
+.fm .r { display:grid; grid-template-columns:150px minmax(0,1fr) minmax(0,1fr); gap:14px; padding:10px 0; border-bottom:1px solid var(--rule); }
+.fm .r:last-child { border-bottom:0; }
+.fm .n { font-weight:600; }
+.fm .chk { font-size:13.5px; color:var(--muted); }
+
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+
+@media (max-width:900px) { .route { grid-template-columns:1fr; } }
+@media (max-width:760px) {
+  .tier { grid-template-columns:1fr; }
+  .tier .t { border-right:0; border-bottom:1px solid var(--rule); }
+  .fm .r { grid-template-columns:1fr; gap:4px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">AI Governance in Practice · Series 30</p>
+    <h1>ใครเป็นเจ้าของ ใครตัดสิน ใครพิสูจน์</h1>
+    <p class="lead">นโยบายกับคณะกรรมการยังไม่ใช่ AI governance ต้องมี operating model ที่บอกว่าแต่ละแนวทำอะไรในแต่ละประตูของวงจรชีวิต AI และทิ้งหลักฐานอะไรไว้ให้ตรวจ</p>
+  </section>
+
+  <section>
+    <h2>use case หนึ่งตัว ผ่าน 5 ประตู ด้วยสามแนว</h2>
+    <p class="sub">agent กระทบยอดระหว่างกันในเครือ ERP (จากโน้ตคำถามบอร์ด) แถวล่างสุดคือหลักฐานที่แต่ละประตูต้องทิ้งไว้ <span class="tag">ตัวอย่างสมมติ</span></p>
+    <div class="panel scroll">
+      <div class="lane" role="table" aria-label="swimlane สามแนว ห้าประตู ของ agent กระทบยอด">
+        <div class="gh"></div>
+        <div class="gh">G1 รับเรื่อง<small>Intake &amp; Assessment</small></div>
+        <div class="gh">G2 ออกแบบ<small>Design &amp; Readiness</small></div>
+        <div class="gh">G3 ตรวจรับ<small>Validation &amp; Approval</small></div>
+        <div class="gh">G4 ใช้งาน<small>Deploy &amp; Operate</small></div>
+        <div class="gh">G5 ทบทวน<small>Review &amp; Renew</small></div>
+
+        <div class="ln l1">แนว 1 · ธุรกิจ<small>Group Financial Controller</small></div>
+        <div class="l1 own">ลงทะเบียน use case เป็นเจ้าของความเสี่ยง จัดระดับเบื้องต้น: ปานกลาง</div>
+        <div class="l1">กำหนดวงเงินที่ต้องให้คนอนุมัติ (เช่น เกิน 100,000 บาท)</div>
+        <div class="l1 own">ดูผล shadow 2 รอบปิดงบ ยอมรับความเสี่ยงที่เหลือ</div>
+        <div class="l1 own">อนุมัติปล่อยแบบ "ช่วยคน"</div>
+        <div class="l1 own">ตัดสินว่าจะใช้ต่อ ขยายสิทธิ์ หรือเลิก</div>
+
+        <div class="ln l1">แนว 1 · เทคโนโลยี<small>ทีม ERP และ AI platform</small></div>
+        <div class="l1">ระบุระบบที่ต้องต่อ 4 ERP</div>
+        <div class="l1">ออกแบบสิทธิ์อ่านอย่างเดียว AI gateway และ log กลาง</div>
+        <div class="l1">รัน eval กับรายการไม่ตรง 6 เดือนย้อนหลัง</div>
+        <div class="l1">เฝ้าดู แจ้งเตือน คุมการเปลี่ยน prompt</div>
+        <div class="l1">รายงานความแม่นยำและ drift</div>
+
+        <div class="ln l2">แนว 2 · กำกับ ท้วงติง<small>AI Governance · Risk · Privacy</small></div>
+        <div class="l2">ท้วงระดับความเสี่ยง: ข้อมูลการเงินข้ามประเทศ</div>
+        <div class="l2">ท้วงการออกแบบ control และ DPIA ข้อมูลเวียดนาม</div>
+        <div class="l2">ให้ความเห็นต่อผลทดสอบก่อนอนุมัติ</div>
+        <div class="l2">เฝ้าดูตัวชี้วัดความเสี่ยง</div>
+        <div class="l2">ท้วงการขยายสิทธิ์</div>
+
+        <div class="ln l3">แนว 3 · ตรวจอิสระ<small>Internal Audit</small></div>
+        <div class="l3 empty">รับทราบ</div>
+        <div class="l3 empty">รับทราบ</div>
+        <div class="l3 empty">รับทราบ</div>
+        <div class="l3 empty">รับทราบ</div>
+        <div class="l3">สุ่มรายการที่ agent จับคู่ เทียบกับหลักฐาน ทดสอบ control</div>
+
+        <div class="ln ev">หลักฐาน<small>ต้องเกิดระหว่างทำงาน</small></div>
+        <div class="ev"><b>ทะเบียน use case</b> ชื่อเจ้าของ ระดับความเสี่ยง</div>
+        <div class="ev"><b>เอกสาร control</b> DPIA ตารางสิทธิ์</div>
+        <div class="ev"><b>ผล shadow · eval</b> บันทึกยอมรับความเสี่ยง</div>
+        <div class="ev"><b>บันทึกอนุมัติ</b> log การทำงาน change record</div>
+        <div class="ev"><b>บันทึกทบทวน</b> รายงานผลตรวจ</div>
+      </div>
+    </div>
+    <p class="cap">แนว 2 ท้วงในทุกประตูแต่ไม่ได้เป็นคนอนุมัติ ความเป็นเจ้าของความเสี่ยงอยู่ที่แนว 1 ตลอดทาง ตามที่โพสต์ต้นฉบับบอก</p>
+  </section>
+
+  <section>
+    <h2>อำนาจอนุมัติตามระดับความเสี่ยง</h2>
+    <p class="sub">โพสต์: เรื่องทั่วไปให้เจ้าของธุรกิจอนุมัติได้ ส่วนความเสี่ยงสูง ข้อยกเว้น และการเปลี่ยนแปลงสำคัญต้องยกระดับ</p>
+    <div class="tier">
+      <div class="t lo"><span class="k">ความเสี่ยงต่ำ</span><b>เจ้าของธุรกิจอนุมัติ</b><small>แนว 2 ให้ความเห็น · ใช้ประตูแบบย่อ</small></div>
+      <div class="t md"><span class="k">ปานกลาง</span><b>เจ้าของธุรกิจอนุมัติ หลังแนว 2 ท้วงแล้ว</b><small>ครบ 5 ประตู · หลักฐานทุกประตู</small></div>
+      <div class="t hi"><span class="k">สูง · ข้อยกเว้น · เปลี่ยนสำคัญ</span><b>ยกระดับไป AI Council</b><small>Council ตัดสินในอำนาจของตน แต่เจ้าของความเสี่ยงยังเป็นแนว 1</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>RACI ในภาพขัดกับหลักของตัวเอง</h2>
+    <p class="sub">หลักทั่วไปของ RACI: ทุกแถวมี A (ผู้รับผิดชอบสุดท้าย) หนึ่งคน · คอลัมน์ขวาคือข้อเสนอของเรา <span class="tag">ความเห็น</span></p>
+    <div class="panel scroll">
+      <table class="t rc">
+        <thead><tr><th>ตาราง · กิจกรรม</th><th>ในภาพ</th><th>ปัญหา</th><th>A ที่เสนอ</th></tr></thead>
+        <tbody>
+          <tr><td>Decision Rights · เสนอ use case ใหม่</td><td>R C C I</td><td class="bad">ไม่มี A</td><td class="fix">เจ้าของธุรกิจ</td></tr>
+          <tr><td>Decision Rights · ระงับหรือเลิกใช้</td><td>R C A A</td><td class="bad">A สองคน</td><td class="fix">Council (Risk ให้ความเห็น)</td></tr>
+          <tr><td>RACI · รับเรื่องและคัดกรอง</td><td>BIZ R · GRC A</td><td class="bad">แนว 2 เป็นเจ้าของ</td><td class="fix">BIZ (GRC ให้ความเห็น)</td></tr>
+          <tr><td>RACI · อนุมัติการใช้งาน</td><td>BIZ R · GRC A</td><td class="bad">ขัดกับตาราง Decision Rights</td><td class="fix">BIZ หรือ Council ตามระดับความเสี่ยง</td></tr>
+          <tr><td>RACI · เฝ้าดูและรายงาน</td><td>R R C I</td><td class="bad">ไม่มี A</td><td class="fix">BIZ</td></tr>
+          <tr><td>RACI · ทดสอบ control เป็นรอบ</td><td>C C R A</td><td>สอดคล้อง</td><td>IA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>เมื่อมีเหตุผิดปกติ</h2>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">warning</span></span><b>Trigger</b><span class="d">control พัง ข้อมูลรั่ว ปัญหาสำคัญ ข้อกังวลด้านกฎหมาย</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">fact_check</span></span><b>Assess</b><span class="d">ผลกระทบ ความรุนแรง กักไว้ก่อน</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">groups</span></span><b>Escalate</b><span class="d">ไปผู้มีอำนาจ เช่น AI Council พร้อมบทวิเคราะห์</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">gavel</span></span><b>Decide</b><span class="d">อนุมัติ ลดความเสี่ยง จำกัด หรือระงับ</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">sync_alt</span></span><b>Close &amp; Learn</b><span class="d">ปรับ control บันทึก แบ่งปันบทเรียน</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Framework mapping ในภาพ ตรวจแล้ว</h2>
+    <div class="panel">
+      <div class="fm">
+        <div class="r"><span class="n">IIA Three Lines</span><span>แนวคิดสามแนว</span><span class="chk">✓ IIA ปรับจาก Three Lines of Defense เป็น Three Lines Model ปี 2020</span></div>
+        <div class="r"><span class="n">NIST AI RMF</span><span>ฟังก์ชัน Govern</span><span class="chk">✓ AI RMF 1.0 (ม.ค. 2023) มี Govern, Map, Measure, Manage</span></div>
+        <div class="r"><span class="n">EU AI Act</span><span>มาตรา 9, 14, 17</span><span class="chk">⚠ 9 บริหารความเสี่ยง · 14 human oversight · 17 คือระบบบริหารคุณภาพ ไม่ใช่ monitoring (monitoring คือมาตรา 72) · ใช้กับผู้ให้บริการระบบ high-risk</span></div>
+        <div class="r"><span class="n">ISO/IEC 42001</span><span>ข้อ 5, 6, 8, 9</span><span class="chk">⚠ ตรงกับโครง management system ทั่วไป ยังไม่ได้เปิดตัวมาตรฐาน</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="form">
+      <h3><span class="ms" aria-hidden="true">assignment</span>เริ่มจาก use case เดียว</h3>
+      <div class="fields">
+        <div class="fd"><span>เจ้าของความเสี่ยง</span>ชื่อคนในแนว 1 ไม่ใช่ชื่อหน่วยงาน</div>
+        <div class="fd"><span>ผู้ท้วงติง</span>ชื่อคนในแนว 2 ที่ดู use case นี้</div>
+        <div class="fd"><span>ผู้ตรวจอิสระ</span>Internal Audit หรือผู้ตรวจภายนอก</div>
+        <div class="fd"><span>หลักฐาน G1</span>ทะเบียน use case พร้อมระดับความเสี่ยง</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้า AI ขององค์กรคุณตอบลูกค้าผิดพรุ่งนี้ ใครเป็นคนตอบบอร์ดว่าเกิดอะไรขึ้น?</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: "AI Governance Target Operating Model (TOM)" ซีรีส์ AI Governance in Practice ตอนที่ 30 และโพสต์ LinkedIn (ผู้เขียนไม่ระบุ) · IIA Three Lines Model (2020) · NIST AI RMF · EU AI Act มาตรา 14, 17, 72 · ตัวอย่าง agent ในเครือ ERP เป็นกรณีสมมติ · โน้ต 2026-11-23-ai-governance-target-operating-model</p>
+  </section>
+</main>
+
+</body>
+</html>

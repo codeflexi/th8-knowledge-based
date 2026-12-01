@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BOAT (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* REPLICATE MODE. Layout spec from the source (light blue-grey, 1280x720):
+   - header: big navy "Gartner's BOAT" (BOAT in blue) | two-line full name; tagline under; right tinted quote box with bar-chart icon
+   - main row: Business Inputs column → centre stack (Experience Layer bar · Orchestration & Execution box with a BPMN mini-flow and 5 coloured capability cards · Platform Services bar) → Business Outcomes column → Key Takeaways column + name box
+   - BPMN mini-flow: green start circle → Ingest SOP → Analyze with AI Agent → yellow X gateway "Business Decision (DMN)" → Yes: Execute Automation (API/RPA) / No: Human Approval → red end circle
+   - cards: Process Intelligence (blue) · Business Process Orchestration (light blue) · Decision Intelligence (lilac) · Agentic AI (violet) · Governance (green)
+   - bottom: navy banner with the two-line message
+   No Gartner logo reproduced: the name box at bottom right is plain text. */
+:root { color-scheme: light;
+  --page:#f3f6fb; --ink:#0e1d3d; --muted:#45506a; --navy:#0f2a5c; --blue:#1f5ad6; --pale:#e8effa; --line:#b7c7e3; --white:#fff;
+  --c1:#dbe8fb; --c2:#d6ecf7; --c3:#e9e0f8; --c4:#e2dcf6; --c5:#dcf1e4; --yel:#f5d85a; --grnc:#2f9e5b; --redc:#d63b3b; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; font-size:12.5px; line-height:1.3; }
+.wrap { max-width:1320px; margin:0 auto; padding-block:16px 0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; color:var(--navy); }
+
+.hdr { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:16px; align-items:start; }
+.tt { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.tt h1 { margin:0; font-size:44px; font-weight:800; color:var(--navy); letter-spacing:-.01em; }
+.tt h1 span { color:var(--blue); }
+.tt .full { border-left:2px solid var(--navy); padding-left:14px; font-size:19px; font-weight:600; line-height:1.2; }
+.tag { font-size:17px; margin:6px 0 0; color:var(--ink); }
+.tag::after { content:""; display:block; width:80px; height:3px; background:var(--blue); margin-top:8px; }
+.quote { background:var(--pale); border-radius:8px; padding:14px 16px; display:flex; gap:12px; align-items:center; font-style:italic; font-size:15.5px; }
+.quote .ms { font-size:38px; color:var(--blue); }
+
+.main { margin-top:14px; display:grid; grid-template-columns:120px 20px minmax(0,1fr) 20px 110px 260px; gap:0 0; align-items:stretch; }
+.col { background:#fff; border:1.5px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+.col .ch { background:var(--pale); font-weight:800; font-size:15px; padding:10px; line-height:1.15; }
+.col .ci { display:flex; gap:8px; align-items:center; padding:9px 8px; font-size:12px; border-top:1px solid var(--pale); }
+.col .ci .ms { font-size:24px; }
+.chev { display:flex; align-items:center; justify-content:center; color:#b9a7f0; font-size:20px; }
+.center { display:grid; gap:10px; }
+.bar { background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:8px 14px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+.bar .bt { display:flex; gap:10px; align-items:center; font-weight:800; font-size:16px; padding-right:16px; border-right:1px solid var(--line); }
+.bar .bi { display:flex; gap:6px; align-items:center; font-size:12px; }
+.bar .bi .ms { font-size:20px; }
+.core { background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px 12px; display:grid; gap:10px; }
+.core .ct { display:flex; gap:10px; align-items:center; font-weight:800; font-size:16px; }
+.bpmn { border:1.5px solid var(--line); border-radius:8px; padding:8px 12px 10px; }
+.bpmn .bh { display:inline-block; background:var(--pale); color:var(--blue); font-weight:700; padding:3px 10px; border-radius:4px; font-size:13px; margin-bottom:8px; }
+.flow { display:grid; grid-template-columns:40px 16px 90px 16px 110px 16px 80px 16px minmax(0,1fr) 16px 40px; grid-template-rows:auto auto; align-items:center; gap:6px 0; }
+.ev { width:30px; height:30px; border-radius:50%; justify-self:center; }
+.ev.s { border:2.5px solid var(--grnc); } .ev.e { border:4px solid var(--redc); }
+.ar { text-align:center; color:var(--navy); font-weight:700; }
+.tk { border:1.5px solid var(--navy); border-radius:8px; background:var(--pale); padding:5px 6px; text-align:center; font-weight:600; font-size:11.5px; display:flex; align-items:center; gap:4px; justify-content:center; }
+.tk .ms { font-size:18px; }
+.gw { justify-self:center; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10.5px; text-align:center; font-weight:600; }
+.gw i { width:28px; height:28px; transform:rotate(45deg); background:var(--yel); border:1.5px solid #b89a1a; display:grid; place-items:center; font-style:normal; }
+.gw i span { transform:rotate(-45deg); font-weight:800; }
+.br { display:grid; gap:8px; }
+.br .row { display:flex; gap:6px; align-items:center; }
+.br .row small { font-weight:700; font-size:11px; color:var(--muted); width:26px; }
+.cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.cd { border-radius:8px; padding:10px 8px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); }
+.cd .ms { font-size:28px; }
+.cd b { color:var(--ink); font-size:13px; line-height:1.2; }
+.cd hr { width:100%; border:0; border-top:1px solid rgba(0,0,0,.08); margin:2px 0; }
+.k1 { background:var(--c1); } .k2 { background:var(--c2); } .k3 { background:var(--c3); } .k4 { background:var(--c4); } .k5 { background:var(--c5); }
+.kt { display:grid; gap:10px; margin-left:16px; }
+.kt .box { background:#fff; border:1.5px solid var(--line); border-radius:10px; overflow:hidden; }
+.kt .kh { background:var(--navy); color:#fff; font-weight:800; font-size:17px; padding:8px 12px; }
+.kt .ki { display:flex; gap:10px; align-items:center; padding:10px 12px; border-top:1px solid var(--pale); font-size:12.5px; }
+.kt .ki .ms { font-size:26px; flex:none; }
+.kt .name { background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:14px; text-align:center; }
+.kt .name b { display:block; font-size:28px; color:var(--blue); font-weight:800; }
+.kt .name small { display:block; font-size:12.5px; color:var(--muted); }
+.banner { margin:14px auto 0; max-width:980px; background:var(--navy); color:#fff; border-radius:8px; padding:12px 18px; text-align:center; font-size:18px; font-weight:600; line-height:1.45; }
+.banner b { font-weight:800; }
+.credit { font-size:12px; color:var(--muted); padding:12px 0 26px; line-height:1.6; font-family:"Prompt",sans-serif; }
+
+@media (max-width:1100px) {
+  .hdr, .main { grid-template-columns:minmax(0,1fr); }
+  .chev { display:none; }
+  .main > * { margin-bottom:10px; }
+  .kt { margin-left:0; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bpmnw { overflow-x:auto; } .flow { min-width:720px; }
+  .tt h1 { font-size:34px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="hdr">
+    <div>
+      <div class="tt"><h1>Gartner's <span>BOAT</span></h1><span class="full">Business Orchestration and<br>Automation Technologies</span></div>
+      <p class="tag">สถาปัตยกรรมเดียวที่ประสานคน กระบวนการ การตัดสินใจ ระบบ และ AI agent</p>
+    </div>
+    <div class="quote"><span class="ms" aria-hidden="true">bar_chart</span>จาก automation ที่กระจัดกระจาย สู่ระบบ automation ขององค์กรที่รวมกัน ฉลาด และปรับตัวได้</div>
+  </div>
+
+  <div class="main">
+    <div class="col"><span class="ch">Business<br>Inputs</span>
+      <div class="ci"><span class="ms" aria-hidden="true">description</span>SOP / นโยบาย</div>
+      <div class="ci"><span class="ms" aria-hidden="true">database</span>ข้อมูลธุรกิจ</div>
+      <div class="ci"><span class="ms" aria-hidden="true">groups</span>กฎธุรกิจ</div>
+      <div class="ci"><span class="ms" aria-hidden="true">description</span>ข้อกำหนดกระบวนการ</div>
+    </div>
+    <span class="chev" aria-hidden="true">❯</span>
+
+    <div class="center">
+      <div class="bar"><span class="bt"><span class="ms" aria-hidden="true">groups</span>Experience Layer</span><span class="bi"><span class="ms" aria-hidden="true">computer</span>ผู้ใช้ธุรกิจ</span><span class="bi"><span class="ms" aria-hidden="true">settings</span>ผู้ดูแลกระบวนการ</span><span class="bi"><span class="ms" aria-hidden="true">code</span>นักพัฒนา / ผู้เชื่อมระบบ</span></div>
+      <div class="core"><span class="ct"><span class="ms" aria-hidden="true">database</span>Orchestration &amp; Execution (BOAT Core)</span>
+        <div class="bpmn bpmnw"><span class="bh">BPMN – Business Process Orchestration</span>
+          <div class="flow" role="img" aria-label="BPMN: เริ่ม รับ SOP วิเคราะห์ด้วย AI agent ตัดสินด้วย DMN ใช่ไปทำ automation ไม่ใช่ไปให้คนอนุมัติ แล้วจบ">
+            <span class="ev s" style="grid-row:1/3" aria-hidden="true"></span>
+            <span class="ar" style="grid-row:1/3">→</span>
+            <span class="tk" style="grid-row:1/3"><span class="ms" aria-hidden="true">description</span>รับ SOP</span>
+            <span class="ar" style="grid-row:1/3">→</span>
+            <span class="tk" style="grid-row:1/3"><span class="ms" aria-hidden="true">memory</span>วิเคราะห์ด้วย AI Agent</span>
+            <span class="ar" style="grid-row:1/3">→</span>
+            <span class="gw" style="grid-row:1/3"><i><span>×</span></i>ตัดสินใจทางธุรกิจ (DMN)</span>
+            <span class="ar" style="grid-row:1/3">→</span>
+            <div class="br" style="grid-row:1/3"><span class="row"><small>ใช่</small><span class="tk"><span class="ms" aria-hidden="true">settings</span>ทำ Automation (API / RPA)</span></span><span class="row"><small>ไม่</small><span class="tk"><span class="ms" aria-hidden="true">person</span>คนอนุมัติ</span></span></div>
+            <span class="ar" style="grid-row:1/3">→</span>
+            <span class="ev e" style="grid-row:1/3" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="cards">
+          <div class="cd k1"><span class="ms" aria-hidden="true">search</span><b>Process Intelligence &amp; Discovery</b><hr>ค้น วิเคราะห์ และแปลง SOP เป็น workflow</div>
+          <div class="cd k2"><span class="ms" aria-hidden="true">account_tree</span><b>Business Process Orchestration</b><hr>workflow แบบ BPMN มีคนในวงจร และกระบวนการที่รอนาน</div>
+          <div class="cd k3"><span class="ms" aria-hidden="true">diamond</span><b>Decision Intelligence</b><hr>การตัดสินแบบ DMN กฎธุรกิจ และการจัดการนโยบาย</div>
+          <div class="cd k4"><span class="ms" aria-hidden="true">smart_toy</span><b>Agentic AI &amp; Intelligent Automation</b><hr>agent ที่ใช้ LLM หลาย agent ทำงานร่วมกัน และเชื่อมเครื่องมือองค์กร</div>
+          <div class="cd k5"><span class="ms" aria-hidden="true">verified_user</span><b>Governance &amp; Observability</b><hr>ติดตาม audit trail, RBAC, compliance และอธิบายได้</div>
+        </div>
+      </div>
+      <div class="bar"><span class="bt"><span class="ms" aria-hidden="true">layers</span>Platform Services</span><span class="bi"><span class="ms" aria-hidden="true">api</span>API และการเชื่อมระบบ</span><span class="bi"><span class="ms" aria-hidden="true">database</span>ข้อมูลและความรู้</span><span class="bi"><span class="ms" aria-hidden="true">deployed_code</span>Microservices</span><span class="bi"><span class="ms" aria-hidden="true">hub</span>LLM และ Agent Frameworks</span><span class="bi"><span class="ms" aria-hidden="true">cloud</span>Cloud (AWS / Azure / GCP)</span></div>
+    </div>
+
+    <span class="chev" aria-hidden="true">❯</span>
+    <div class="col"><span class="ch">Business<br>Outcomes</span>
+      <div class="ci"><span class="ms" aria-hidden="true">speed</span>ทำงานเร็วขึ้น</div>
+      <div class="ci"><span class="ms" aria-hidden="true">bar_chart</span>ผลิตภาพสูงขึ้น</div>
+      <div class="ci"><span class="ms" aria-hidden="true">layers</span>ดำเนินงานมีประสิทธิภาพ</div>
+      <div class="ci"><span class="ms" aria-hidden="true">shield</span>compliance และการควบคุม</div>
+      <div class="ci"><span class="ms" aria-hidden="true">diamond</span>ผลลัพธ์ธุรกิจดีขึ้น</div>
+    </div>
+
+    <div class="kt">
+      <div class="box"><span class="kh">Key Takeaways</span>
+        <div class="ki"><span class="ms" aria-hidden="true">layers</span>รวม BPM, RPA, iPaaS, Low-Code และ AI Agent</div>
+        <div class="ki"><span class="ms" aria-hidden="true">account_tree</span>ประสานคน กระบวนการ ระบบ และข้อมูล</div>
+        <div class="ki"><span class="ms" aria-hidden="true">memory</span>รวม BPMN (กระบวนการ) DMN (การตัดสินใจ) และ AI agent (การคิด)</div>
+        <div class="ki"><span class="ms" aria-hidden="true">all_inclusive</span>รองรับ automation ที่รอนาน จำสถานะ และปรับตัวได้</div>
+        <div class="ki"><span class="ms" aria-hidden="true">shield</span>มี governance และการควบคุมระดับองค์กร</div>
+      </div>
+      <div class="name"><b>BOAT</b><small>Business Orchestration and Automation Technologies · ชื่อหมวดของ Gartner</small></div>
+    </div>
+  </div>
+
+  <div class="banner"><b>BPMN</b> กำหนดกระบวนการ <b>DMN</b> คุมการตัดสินใจทางธุรกิจ <b>AI agent</b> ทำงานที่ต้องคิด<br><b>BOAT ประสานทั้งองค์กร</b></div>
+  <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของภาพ "Gartner's BOAT: Business Orchestration and Automation Technologies" (ผู้เขียนไม่ระบุ) · ไม่ใช้โลโก้ Gartner กล่องชื่อด้านขวาล่างเป็นข้อความธรรมดา · BPMN ตัวอย่างคงตามต้นฉบับ (ตามสเปก การตัดสินด้วย DMN ควรเป็น business rule task ตามด้วย gateway ดูหน้าอธิบาย) · ใช้ไอคอน Material Symbols แทนไอคอนต้นฉบับ · ใกล้เคียงแต่ไม่เหมือนทุกพิกเซล · โน้ต 2026-11-23-gartner-boat-orchestration</p>
+</main>
+
+</body>
+</html>

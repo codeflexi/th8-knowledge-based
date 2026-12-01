@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Value Stream Mapping องค์กรไทย</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: drawn like a value stream map on a wall. The hero is a mini map (process boxes, inventory triangles, timeline ladder);
+   sections follow the method: why (waiting) → how leaders own it → metrics → Thai culture → five industries → cautions → first step.
+   Colours from VSM notation: process blue boxes, amber inventory triangles (waiting), green value-added time, red kaizen bursts. */
+:root {
+  --bg: #f4f3ee;
+  --paper: #ffffff;
+  --ink: #1f242c;
+  --muted: #5c6370;
+  --rule: #d9d6cc;
+  --proc: #2c5f8f;       /* process box */
+  --proc-soft: #e3ecf5;
+  --wait: #c98a12;       /* inventory triangle / waiting */
+  --wait-soft: #fbf0d9;
+  --va: #2f7d4f;         /* value-added time */
+  --va-soft: #e1f1e7;
+  --burst: #c0392b;      /* kaizen burst / caution */
+  --burst-soft: #f8e3df;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161c; --paper: #1a2029; --ink: #e8ebef; --muted: #9ea7b4; --rule: #2d3541;
+  --proc: #7eabd8; --proc-soft: #1b2a3c; --wait: #e5b14f; --wait-soft: #35291a; --va: #6cc394; --va-soft: #16301f;
+  --burst: #ec8070; --burst-soft: #3a201d; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161c; --paper: #1a2029; --ink: #e8ebef; --muted: #9ea7b4; --rule: #2d3541;
+  --proc: #7eabd8; --proc-soft: #1b2a3c; --wait: #e5b14f; --wait-soft: #35291a; --va: #6cc394; --va-soft: #16301f;
+  --burst: #ec8070; --burst-soft: #3a201d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+section { display: grid; gap: 18px; }
+h2 { font-size: 26px; font-weight: 600; }
+.sub { margin: -8px 0 0; color: var(--muted); max-width: 66ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.15; font-weight: 600; }
+.hero h1 span { color: var(--proc); }
+.hero p { margin: 0; font-size: 19px; color: var(--muted); max-width: 62ch; }
+.mini { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 22px 20px 16px; overflow-x: auto; }
+.mrow { display: grid; grid-template-columns: repeat(4, minmax(110px,1fr) 56px) ; grid-template-columns: minmax(110px,1fr) 56px minmax(110px,1fr) 56px minmax(110px,1fr) 56px minmax(110px,1fr); align-items: center; min-width: 640px; }
+.pbox { border: 2px solid var(--proc); background: var(--proc-soft); border-radius: 6px; text-align: center; padding: 10px 6px; font-size: 14px; font-weight: 500; }
+.pbox small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.tri { justify-self: center; width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 28px solid var(--wait); position: relative; }
+.tri::after { content: "I"; position: absolute; left: -4px; top: 11px; font-size: 12px; font-weight: 700; color: var(--paper); }
+.ladder { display: grid; grid-template-columns: minmax(110px,1fr) 56px minmax(110px,1fr) 56px minmax(110px,1fr) 56px minmax(110px,1fr); min-width: 640px; margin-top: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ladder span { padding: 4px 0; text-align: center; }
+.ladder .up { border-top: 3px solid var(--wait); color: var(--wait); font-weight: 600; }
+.ladder .dn { border-bottom: 3px solid var(--va); color: var(--va); font-weight: 600; margin-top: 24px; }
+.mini .cap { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+/* bar */
+.barbox { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.bar { height: 34px; border-radius: 8px; background: var(--wait-soft); border: 1.5px solid var(--wait); position: relative; overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; width: 6.8%; background: var(--va); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+.legend b { font-variant-numeric: tabular-nums; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.big { font-size: 22px; font-weight: 600; margin: 0; }
+.big em { font-style: normal; color: var(--wait); }
+
+/* mechanisms */
+.mech { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; counter-reset: m; }
+.mc { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--proc); border-radius: 0 0 12px 12px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.mc .h { display: flex; gap: 10px; align-items: center; }
+.mc .ms { color: var(--proc); font-size: 28px; }
+.mc b { font-size: 18px; }
+.mc p { margin: 0; font-size: 15px; color: var(--muted); }
+.mc .who { font-size: 13px; color: var(--proc); font-weight: 500; }
+
+/* metrics */
+.mets { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.mtab { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.mtab div { display: grid; grid-template-columns: minmax(0,130px) minmax(0,1fr); gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 15px; }
+.mtab div:first-child { border-top: 0; }
+.mtab b { font-size: 15px; }
+.mtab code { font-family: inherit; background: var(--proc-soft); color: var(--proc); padding: 0 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.roll { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
+.roll h3 { font-size: 17px; }
+.rr { display: grid; grid-template-columns: 74px minmax(0,1fr) 52px; gap: 10px; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rr .t { height: 16px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.rr .t i { display: block; height: 100%; background: var(--proc); }
+.rr.last .t i { background: var(--burst); }
+.rr.last b { color: var(--burst); }
+.roll p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+/* thai culture */
+.thai { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.tc { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.tc .when { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.tc .when .ms { font-size: 22px; color: var(--proc); }
+.tc ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+.silence { display: flex; gap: 14px; align-items: center; background: var(--wait-soft); border: 1.5px solid var(--wait); border-radius: 12px; padding: 14px 18px; }
+.silence .ms { color: var(--wait); font-size: 30px; }
+.silence p { margin: 0; }
+.silence b { font-size: 18px; }
+
+/* industries */
+.ind { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+.ic { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+.ic .ms { color: var(--proc); font-size: 30px; }
+.ic b { font-size: 17px; }
+.ic .vs { font-size: 14px; font-weight: 500; }
+.ic .km { font-size: 13px; color: var(--muted); }
+.ic .gap { font-size: 12px; color: var(--burst); background: var(--burst-soft); border-radius: 6px; padding: 4px 8px; }
+
+/* cautions */
+.cau { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.cc { border: 1.5px solid var(--burst); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; background: var(--paper); }
+.cc .h { display: flex; gap: 8px; align-items: center; color: var(--burst); font-weight: 600; }
+.cc p { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* charter */
+.charter { background: var(--paper); border: 2px dashed var(--proc); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.charter h3 { display: flex; gap: 10px; align-items: center; font-size: 19px; }
+.charter h3 .ms { color: var(--proc); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+
+.closing p { margin: 0; font-size: clamp(22px, 3.2vw, 28px); font-weight: 500; line-height: 1.45; max-width: 42ch; }
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 900px) {
+  .mech { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ind { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .mets { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .mech, .thai, .ind, .cau, .fields { grid-template-columns: minmax(0,1fr); }
+  .mtab div { grid-template-columns: minmax(0,1fr); gap: 2px; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Value Stream Mapping · Martin &amp; Osterling</div>
+    <h1>เห็นงานเส้นเดียวกัน<br><span>แล้วผู้บริหารลงชื่อเปลี่ยนด้วยกัน</span></h1>
+    <p>VSM คือวิธีให้ผู้บริหารหลายฝ่ายเดินดูงานจริง วัดด้วยตัวเลขชุดเดียวกัน และรับผิดชอบแผนร่วมกัน แผนที่เป็นแค่หลักฐานกลาง</p>
+    <div class="mini" aria-label="ตัวอย่างแผนที่ value stream แบบย่อ">
+      <div class="mrow">
+        <div class="pbox">รับ order<small>ฝ่ายขาย</small></div><span class="tri" aria-hidden="true"></span>
+        <div class="pbox">อนุมัติ<small>การเงิน</small></div><span class="tri" aria-hidden="true"></span>
+        <div class="pbox">วางแผนผลิต<small>PPC</small></div><span class="tri" aria-hidden="true"></span>
+        <div class="pbox">ผลิตและส่ง<small>โรงงาน + คลัง</small></div>
+      </div>
+      <div class="ladder" aria-hidden="true">
+        <span class="dn">PT</span><span class="up">รอ</span><span class="dn">PT</span><span class="up">รอ</span><span class="dn">PT</span><span class="up">รอ</span><span class="dn">PT</span>
+      </div>
+      <p class="cap">กล่องสีน้ำเงิน = ขั้นที่ทำงานจริง · สามเหลี่ยม = งานที่กองรอ · เส้นล่างคือเวลาทำงาน (PT) เส้นบนคือเวลารอ (ตัวอย่างประกอบ)</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>งานไม่ได้ช้าเพราะคนไม่พอ แต่เพราะงานรอ</h2>
+    <div class="barbox">
+      <p class="big">ทำงานจริง 5.9 ชม. จาก lead time 86.2 ชม. = <em>6.8%</em></p>
+      <div class="bar" role="img" aria-label="แถบสัดส่วน: เวลาทำงานจริง 6.8% เวลารอ 93.2%"><i></i></div>
+      <div class="legend"><span><span class="sw" style="background:var(--va)"></span>Process time <b>5.9 ชม.</b></span><span><span class="sw" style="background:var(--wait-soft);border:1.5px solid var(--wait)"></span>รอ <b>80.3 ชม.</b></span><span class="tag">ตัวอย่างสอนของ TKMG ไม่ใช่ benchmark</span></div>
+    </div>
+    <p class="sub">คำถามจึงเปลี่ยนจาก "ต้องเพิ่มคนกี่คน" เป็น "งานไปรออยู่ที่ไหน" · กรณีโรงงานล้อรถยนต์ไทยรายงาน lead time 120 วันเทียบเวลาทำงานจริง 54 นาที <span class="tag">จากบทคัดย่อ ยังไม่ยืนยัน</span></p>
+  </section>
+
+  <section>
+    <h2>สี่กลไกที่ทำให้ผู้บริหารเป็นเจ้าของ</h2>
+    <div class="mech">
+      <div class="mc"><div class="h"><span class="ms" aria-hidden="true">draw</span><b>Charter</b></div><p>เป้า "จาก X เป็น Y" ขอบเขต สิ่งที่ห้ามเปลี่ยน กรอบ 3–6 เดือน</p><span class="who">sponsor · champion · facilitator ลงนาม</span></div>
+      <div class="mc"><div class="h"><span class="ms" aria-hidden="true">directions_walk</span><b>Workshop ~3 วัน</b></div><p>เดินดูงานจริง 2 รอบ ห้ามแก้ปัญหาระหว่างเดิน วาดสิ่งที่เกิด 80% ของเวลา</p><span class="who">ทีมข้ามสายงาน หนักฝั่งผู้นำ</span></div>
+      <div class="mc"><div class="h"><span class="ms" aria-hidden="true">forum</span><b>Briefing 3 รอบ</b></div><p>ลดแรงต้าน → สร้างฉันทามติ → ได้ commitment จากผู้นำที่ไม่ได้อยู่ในห้อง</p><span class="who">ระหว่าง workshop</span></div>
+      <div class="mc"><div class="h"><span class="ms" aria-hidden="true">push_pin</span><b>แผนติดผนัง</b></div><p>ทุกบรรทัดมีเจ้าของคนเดียวและวันที่ แยกเป็น just-do-it / kaizen / project</p><span class="who">champion ทบทวนเป็นรอบ</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ตัวเลขที่ใช้คุยกัน</h2>
+    <div class="mets">
+      <div class="mtab">
+        <div><b>Lead time</b><span>เวลาจริงตั้งแต่งานเข้าจนงานออก รวมเวลารอ</span></div>
+        <div><b>Process time</b><span>เวลาที่ลงมือทำจริง</span></div>
+        <div><b>Activity ratio</b><span><code>PT ÷ LT × 100</code></span></div>
+        <div><b>%C&amp;A</b><span>% ที่ขั้นถัดไปได้งานใช้ได้ทันที ถามจาก<b>ผู้รับงาน</b></span></div>
+        <div><b>Rolled %C&amp;A</b><span><code>%C&amp;A ขั้น 1 × ขั้น 2 × …</code></span></div>
+      </div>
+      <div class="roll">
+        <h3>ห้าขั้นที่ดูดีขั้นละ 90%</h3>
+        <div class="rr"><span>ขั้น 1</span><span class="t"><i style="width:90%"></i></span><span>90%</span></div>
+        <div class="rr"><span>ถึงขั้น 2</span><span class="t"><i style="width:81%"></i></span><span>81%</span></div>
+        <div class="rr"><span>ถึงขั้น 3</span><span class="t"><i style="width:72.9%"></i></span><span>72.9%</span></div>
+        <div class="rr"><span>ถึงขั้น 4</span><span class="t"><i style="width:65.6%"></i></span><span>65.6%</span></div>
+        <div class="rr last"><span>ทั้งเส้น</span><span class="t"><i style="width:59%"></i></span><b>59%</b></div>
+        <p>rework ข้ามแผนกที่ไม่มีใครเป็นเจ้าของจะปรากฏบนผนัง</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ทำให้คนกล้าพูด ในวัฒนธรรมเกรงใจ</h2>
+    <div class="silence"><span class="ms" aria-hidden="true">volume_off</span><p><b>ความเงียบในห้องไม่ได้แปลว่าเห็นด้วย</b><br><span style="color:var(--muted)">ไทยมี power distance 64 (Hofstede) และงานของ Hogan พบว่าผู้นำไทยภายใต้ความกดดันมักเก็บความเห็นไว้</span></p></div>
+    <div class="thai">
+      <div class="tc"><span class="when"><span class="ms" aria-hidden="true">event_upcoming</span>ก่อน workshop</span><ul><li>คุยกับหัวหน้าแต่ละแผนกรายคน (nemawashi)</li><li>เขียนสิ่งที่ห้ามเปลี่ยนให้ชัด ไม่มีใครรู้สึกถูกรุกพื้นที่</li><li>ผู้บริหารรับรองเป้าไว้ก่อน</li></ul></div>
+      <div class="tc"><span class="when"><span class="ms" aria-hidden="true">groups</span>ระหว่าง workshop</span><ul><li>ใช้ข้อมูลจริงแทนความเห็น: timestamp คิว stock</li><li>เก็บ %C&amp;A แบบไม่ระบุชื่อ</li><li>พูดว่า "กระบวนการทำให้รอ" ไม่ใช่ "แผนก X ช้า"</li></ul></div>
+      <div class="tc"><span class="when"><span class="ms" aria-hidden="true">record_voice_over</span>บทบาท sponsor</span><ul><li>เดินดูงานด้วยตัวเอง</li><li>ขอข่าวร้าย ขอบคุณคนที่ชี้ปัญหา</li><li>พูดเป็นคนสุดท้าย</li></ul></div>
+    </div>
+    <p class="sub">ยังไม่มีงานวิจัยที่ศึกษาเกรงใจใน VSM workshop โดยตรง แนวทางนี้สังเคราะห์จากงานด้านวัฒนธรรมองค์กรและแนวปฏิบัติ lean</p>
+  </section>
+
+  <section>
+    <h2>ห้าอุตสาหกรรม เริ่มที่เส้นไหน</h2>
+    <div class="ind">
+      <div class="ic"><span class="ms" aria-hidden="true">storefront</span><b>ค้าปลีก</b><span class="vs">สั่งของ → DC → ขึ้นชั้น (ของสด)</span><span class="km">OSA · order-to-shelf · %C&amp;A ของ order</span><span class="gap">ไม่มีข้อมูล OOS ของไทย</span></div>
+      <div class="ic"><span class="ms" aria-hidden="true">sell</span><b>FMCG</b><span class="vs">promotion / ลงสินค้าใหม่ กับ key account</span><span class="km">เวลารออนุมัติ · %C&amp;A ของ brief · อายุ deduction</span><span class="gap">ไม่มีกรณีที่มีตัวเลขเลย</span></div>
+      <div class="ic"><span class="ms" aria-hidden="true">restaurant</span><b>F&amp;B</b><span class="vs">ครัวกลาง → สาขา · CIP เป็น changeover</span><span class="km">อายุสินค้าที่เหลือ · ของทิ้ง · order-to-serve</span><span class="gap">ไม่มี VSM ครัวกลางไทย</span></div>
+      <div class="ic"><span class="ms" aria-hidden="true">factory</span><b>การผลิต</b><span class="vs">รับ PO → ส่งของ ของ product family หลัก</span><span class="km">LT/PT · OTD · inventory · takt</span><span class="gap">แทบไม่มีผลระยะยาว</span></div>
+      <div class="ic"><span class="ms" aria-hidden="true">local_shipping</span><b>โลจิสติกส์</b><span class="vs">extended stream ส่งออกหนึ่งเส้นทาง</span><span class="km">dwell time ต่อจุด · %C&amp;A เอกสาร · อุณหภูมิหลุด</span><span class="gap">ต้นทุนถือครองสินค้า 6.4% ของ GDP</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>สามเรื่องที่ห้ามพูดเกินหลักฐาน</h2>
+    <div class="cau">
+      <div class="cc"><span class="h"><span class="ms" aria-hidden="true">block</span>"lean ล้มเหลว 70–90%"</span><p>สืบที่มาแล้วไม่มีหลักฐาน อัตราขึ้นกับนิยามของความสำเร็จ ปัญหาที่พบบ่อยคือรักษาผลไม่ได้</p></div>
+      <div class="cc"><span class="h"><span class="ms" aria-hidden="true">schedule</span>ผลที่ "คาดว่า"</span><p>งานไทยหลายชิ้นรายงาน future state หรือมาจากบทคัดย่อ ห้ามใช้เป็นเป้ากับผู้บริหาร</p></div>
+      <div class="cc"><span class="h"><span class="ms" aria-hidden="true">straighten</span>ไม่มี benchmark</span><p>activity ratio และ %C&amp;A ไม่มีช่วงอ้างอิงตามอุตสาหกรรม ต้องวัด baseline ของตัวเอง</p></div>
+    </div>
+  </section>
+
+  <div class="charter">
+    <h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้: ร่าง charter หน้าเดียว แล้วนัดคุยกับ sponsor</h3>
+    <div class="fields">
+      <div class="fd"><span>VALUE STREAM</span>เริ่มที่ … จบที่ …</div>
+      <div class="fd"><span>เป้า</span>ลด … จาก X เป็น Y</div>
+      <div class="fd"><span>ห้ามเปลี่ยน</span>เช่น ไม่ซื้อระบบใหม่ ไม่เพิ่มคน</div>
+      <div class="fd"><span>กรอบเวลา</span>3–6 เดือน</div>
+      <div class="fd"><span>SPONSOR / CHAMPION</span>ชื่อ … / ชื่อ …</div>
+      <div class="fd"><span>ทีม</span>ทุกฝ่ายที่อยู่บนเส้นนี้</div>
+    </div>
+  </div>
+
+  <div class="closing"><p>องค์กรที่ได้ประโยชน์คือองค์กรที่ผู้บริหารเปลี่ยนวิธีบริหาร value stream หลัง workshop จบ</p></div>
+
+  <footer>
+    <span>ที่มา: โน้ต "Value stream mapping สำหรับองค์กรไทย" (2026-11-16) จากรายงาน deep research · Martin &amp; Osterling (2013), TKMG, LEI, Hofstede, Hogan Assessments, สศช./สสช.</span>
+    <span>ตัวเลข 5.9/86.2 ชม. และ 90% × 5 ขั้น เป็นตัวอย่างประกอบ · แผนที่ย่อด้านบนเป็นภาพสมมติ</span>
+  </footer>
+</main>
+
+</body>
+</html>

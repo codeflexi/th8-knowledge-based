@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transition to Enterprise Architect (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<style>
+/* REPLICATE MODE — layout spec from the attached source image "Transition to Enterprise Architect"
+   canvas: landscape, white page; header (title, subtitle) with a right-hand word list behind a vertical rule
+   row A, 5 columns: current state (red header, 6 label/text rows) | left funnel ("build on existing strengths") |
+     journey (navy arrow banner, "EXPAND | CONNECT | INFLUENCE | LEAD" in a light trapezoid, 6 stacked navy bars) |
+     right funnel ("develop new enterprise capabilities") | target state (yellow header, 6 rows)
+   row B: navy title bar "key enablers" + 6 bordered cells
+   row C: light chevron pointing down, then black "outcomes" bar + 5 red cells
+   edges: funnels widen from the side panels and narrow into the journey column; journey arrow points right
+   colours sampled by eye: red #e1121b, navy #0f2d5c, bar blue #1d4a8f, yellow #f5c518, funnel grey-blue #dfe6ef, black bar */
+:root {
+  --bg: #ffffff;
+  --ink: #111a2b;
+  --muted: #364055;
+  --line: #c9d1dc;
+  --red: #e1121b;
+  --navy: #0f2d5c;
+  --bar: #1d4a8f;
+  --bar-line: #6f8fc2;
+  --yellow: #f5c518;
+  --on-yellow: #111a2b;
+  --funnel: #dde5ef;
+  --cell: #f6f8fb;
+  --black: #0b0b0b;
+  --on-strong: #ffffff;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141d; --ink: #e9edf4; --muted: #b3bccb; --line: #2f3a4d; --red: #d8323a; --navy: #18386c; --bar: #24519a; --bar-line: #4d6fa8;
+  --yellow: #e6b81a; --on-yellow: #111a2b; --funnel: #1b2535; --cell: #161d29; --black: #000000; --on-strong: #ffffff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f141d; --ink: #e9edf4; --muted: #b3bccb; --line: #2f3a4d; --red: #d8323a; --navy: #18386c; --bar: #24519a; --bar-line: #4d6fa8;
+  --yellow: #e6b81a; --on-yellow: #111a2b; --funnel: #1b2535; --cell: #161d29; --black: #000000; --on-strong: #ffffff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 26px 32px; }
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+h1, h2 { margin: 0; }
+
+/* header */
+.head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: start; }
+.head h1 { font-size: clamp(28px, 4.2vw, 46px); font-weight: 700; color: var(--navy); line-height: 1.1; }
+.head p { margin: 6px 0 0; font-size: clamp(17px, 2.2vw, 25px); color: var(--navy); }
+.words { border-left: 2px solid var(--ink); padding-left: 14px; font-size: 14px; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+
+/* row A */
+.main { display: grid; grid-template-columns: minmax(0,27fr) minmax(0,7fr) minmax(0,30fr) minmax(0,7fr) minmax(0,27fr); align-items: stretch; }
+.state { border: 1px solid var(--line); background: var(--bg); display: grid; grid-template-rows: auto repeat(6, 1fr); }
+.state h2 { padding: 12px 10px; text-align: center; font-size: clamp(17px, 1.9vw, 22px); letter-spacing: .06em; line-height: 1.2; }
+.state h2 small { display: block; font-size: 13px; letter-spacing: .08em; }
+.cur h2 { background: var(--red); color: var(--on-strong); }
+.tgt h2 { background: var(--yellow); color: var(--on-yellow); }
+.state .r { border-top: 1px solid var(--line); padding: 10px 20px; display: grid; align-content: center; }
+.state .r b { font-size: 13.5px; letter-spacing: .05em; }
+.state .r span { font-size: 15px; color: var(--muted); }
+
+.funnel { position: relative; display: grid; place-items: center; }
+.funnel::before { content: ""; position: absolute; inset: 14% 0 4% 0; background: var(--funnel); }
+.funnel.l::before { clip-path: polygon(0 0, 100% 22%, 100% 88%, 0 100%); }
+.funnel.r::before { clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 88%); }
+.funnel span { position: relative; font-size: 11.5px; letter-spacing: .12em; text-align: center; line-height: 2; font-weight: 600; color: var(--muted); padding-inline: 4px; }
+
+.journey { display: grid; grid-template-rows: auto auto 1fr; gap: 0; }
+.banner { position: relative; background: var(--navy); color: var(--on-strong); text-align: center; font-weight: 600; font-size: clamp(14px, 1.6vw, 19px); letter-spacing: .22em; padding: 14px 40px 14px 12px; clip-path: polygon(0 0, 93% 0, 100% 50%, 93% 100%, 0 100%); }
+.verbs { background: var(--funnel); clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%); text-align: center; font-size: clamp(10px, 1.05vw, 13px); letter-spacing: .1em; font-weight: 600; padding: 16px 9% 18px; }
+.bars { display: grid; gap: 3px; padding: 6px 7% 0; }
+.bar { background: var(--bar); color: var(--on-strong); text-align: center; padding: 8px 8px; border-bottom: 1px solid var(--bar-line); display: grid; align-content: center; }
+.bar b { font-size: 14px; letter-spacing: .06em; }
+.bar span { font-size: 13px; opacity: .92; }
+
+/* row B */
+.enablers { border: 1px solid var(--line); }
+.enablers h2, .outcomes h2 { color: var(--on-strong); text-align: center; letter-spacing: .2em; font-size: clamp(14px, 1.6vw, 19px); padding: 9px 10px; }
+.enablers h2 { background: var(--navy); }
+.erow { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); }
+.ec { padding: 14px 10px; text-align: center; border-left: 1px solid var(--line); }
+.ec:first-child { border-left: 0; }
+.ec b { display: block; font-size: 13.5px; letter-spacing: .04em; margin-bottom: 4px; }
+.ec span { font-size: 14px; color: var(--muted); }
+.chev { height: 26px; background: var(--funnel); clip-path: polygon(34% 0, 66% 0, 52% 100%, 48% 100%); }
+.credit-mark { justify-self: end; color: var(--red); font-size: 14px; margin-top: -40px; }
+
+/* row C */
+.outcomes h2 { background: var(--black); }
+.orow { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 2px; background: var(--bg); }
+.oc { background: var(--red); color: var(--on-strong); text-align: center; font-weight: 700; font-size: 14.5px; letter-spacing: .04em; padding: 14px 10px; display: grid; place-items: center; }
+.credit { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .funnel { display: none; }
+  .journey { order: 2; }
+  .tgt { order: 3; }
+  .banner { clip-path: none; padding-right: 12px; }
+  .verbs { margin-inline: 0; clip-path: none; }
+  .bars { padding: 6px 0 0; }
+  .erow { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ec:nth-child(odd) { border-left: 0; }
+  .ec { border-top: 1px solid var(--line); }
+  .orow { grid-template-columns: minmax(0,1fr); }
+  .chev, .credit-mark { display: none; }
+}
+@media (max-width: 560px) {
+  .head { grid-template-columns: minmax(0,1fr); }
+  .words { border-left: 0; border-top: 2px solid var(--ink); padding: 8px 0 0; }
+  .erow { grid-template-columns: minmax(0,1fr); }
+  .ec { border-left: 0; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="head">
+    <div>
+      <h1>Transition to Enterprise Architect</h1>
+      <p>มุมมองกว้างขึ้น อิทธิพลมากขึ้น ผลต่อธุรกิจจริง</p>
+    </div>
+    <div class="words">People<br>Perspective<br>Priorities<br>Possibilities</div>
+  </header>
+
+  <div class="main">
+    <section class="state cur">
+      <h2>CURRENT STATE<small>DOMAIN / SOLUTION ARCHITECT</small></h2>
+      <div class="r"><b>FOCUS</b><span>โดเมนหรือโซลูชันเฉพาะ</span></div>
+      <div class="r"><b>SCOPE</b><span>แอปพลิเคชันและโครงการเดี่ยว</span></div>
+      <div class="r"><b>PERSPECTIVE</b><span>เทคโนโลยีเป็นศูนย์กลาง</span></div>
+      <div class="r"><b>ACCOUNTABILITY</b><span>ออกแบบและส่งมอบโซลูชัน</span></div>
+      <div class="r"><b>STAKEHOLDERS</b><span>ทีมเทคนิคและทีมโครงการ</span></div>
+      <div class="r"><b>OUTCOMES</b><span>ความสำเร็จของโครงการและโซลูชัน</span></div>
+    </section>
+
+    <div class="funnel l" aria-hidden="true"><span>ต่อยอด<br>จาก<br>จุดแข็ง<br>เดิม</span></div>
+
+    <section class="journey">
+      <div class="banner">THE TRANSITION JOURNEY</div>
+      <div class="verbs">EXPAND &nbsp;|&nbsp; CONNECT &nbsp;|&nbsp; INFLUENCE &nbsp;|&nbsp; LEAD</div>
+      <div class="bars">
+        <div class="bar"><b>ENTERPRISE PERSPECTIVE</b><span>เข้าใจภาพใหญ่</span></div>
+        <div class="bar"><b>BUSINESS CONTEXT</b><span>ผูกกลยุทธ์ capability และมูลค่า</span></div>
+        <div class="bar"><b>ARCHITECTURE LEADERSHIP</b><span>ช่วยตัดสินใจและผลักดันให้ไปทางเดียวกัน</span></div>
+        <div class="bar"><b>GOVERNANCE AND STANDARDS</b><span>ทำให้สอดคล้องและใช้ซ้ำได้</span></div>
+        <div class="bar"><b>DATA AND AI ADVANTAGE</b><span>ใช้ความรู้โดเมนในระดับองค์กร</span></div>
+        <div class="bar"><b>EXECUTIVE INFLUENCE</b><span>สื่อสารและมีส่วนร่วมในระดับผู้บริหาร</span></div>
+      </div>
+    </section>
+
+    <div class="funnel r" aria-hidden="true"><span>สร้าง<br>ความสามารถ<br>ระดับ<br>องค์กร<br>ใหม่</span></div>
+
+    <section class="state tgt">
+      <h2>TARGET STATE<small>ENTERPRISE ARCHITECT</small></h2>
+      <div class="r"><b>FOCUS</b><span>มุมมองทั้งองค์กร</span></div>
+      <div class="r"><b>SCOPE</b><span>business, data, applications และ technology</span></div>
+      <div class="r"><b>PERSPECTIVE</b><span>ธุรกิจและเทคโนโลยีสอดคล้องกัน</span></div>
+      <div class="r"><b>ACCOUNTABILITY</b><span>ช่วยตัดสินใจและส่งมอบมูลค่า</span></div>
+      <div class="r"><b>STAKEHOLDERS</b><span>ผู้บริหารและทีมทั้งองค์กร</span></div>
+      <div class="r"><b>OUTCOMES</b><span>ผลต่อธุรกิจและความคล่องตัวขององค์กร</span></div>
+    </section>
+  </div>
+
+  <section class="enablers">
+    <h2>KEY ENABLERS FOR A SUCCESSFUL TRANSITION</h2>
+    <div class="erow">
+      <div class="ec"><b>MINDSET SHIFT</b><span>จากการส่งมอบ สู่มูลค่าระดับองค์กร</span></div>
+      <div class="ec"><b>BUSINESS ACUMEN</b><span>เข้าใจอุตสาหกรรมและลำดับความสำคัญขององค์กร</span></div>
+      <div class="ec"><b>ARCHITECTURE PRACTICE</b><span>ใช้ framework ในสถานการณ์จริง</span></div>
+      <div class="ec"><b>STAKEHOLDER ENGAGEMENT</b><span>สร้างความน่าเชื่อถือและอิทธิพล</span></div>
+      <div class="ec"><b>CONTINUOUS LEARNING</b><span>ทันสมัยและปรับตัว</span></div>
+      <div class="ec"><b>PRACTICAL EXPERIENCE</b><span>ใช้ความรู้ผ่านตัวอย่างจริง</span></div>
+    </div>
+  </section>
+
+  <div class="chev" aria-hidden="true"></div>
+
+  <section class="outcomes">
+    <h2>OUTCOMES</h2>
+    <div class="orow">
+      <div class="oc">เปลี่ยนบทบาทได้สำเร็จ</div>
+      <div class="oc">อิทธิพลระดับองค์กรมากขึ้น</div>
+      <div class="oc">ตำแหน่งในสายอาชีพแข็งแรงขึ้น</div>
+      <div class="oc">มีส่วนต่อผลธุรกิจจริง</div>
+      <div class="oc">ฐานสำหรับการเติบโตระยะยาว</div>
+    </div>
+  </section>
+
+  <p class="credit">ฉบับแปลภาษาไทย อ้างอิงโครงและสีจากภาพ "Transition to Enterprise Architect" ของ Transform Partner · ไม่ได้เพิ่มเนื้อหาจากต้นฉบับ</p>
+</main>
+
+</body>
+</html>

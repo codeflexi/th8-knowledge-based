@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Governance Stack (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec: near-square white canvas ~1000px.
+   Header: centred black bold title "The Governance Stack", grey subtitle "Behind Reliable AI Agents" between thin rules; brand logo/url (not reproduced → credit).
+   Top grid [1fr 170px 1fr]:
+     L panel pale blue, rounded, navy pill header "Data Governance" (db icon) overlapping top edge; "Controls the inputs" sub-box; 4 rows (icon + text) beside a 5-step chip column Raw → Validated → Trusted → Accessible → Certified (dashed connectors); footer row with shield.
+     C cylinder: gold top half "Shared Controls" (share icon), purple bottom half "Data Privacy & Third-Party Risk" (shield), elliptical caps; arrows to both panels.
+     R panel lavender, purple pill header "AI Governance" (chip icon); mirror with chips Audit Log · Policy Check · Confidence Score · Explanation · Execute or Reject / Rollback.
+   Navy banner "The Governance Stack Architecture".
+   Mid grid [25% 1fr 24%]: L orange-header panel "Input Side / Data Governance" bullet list; C 5 stacked bars (blue policy, orange runtime, purple AI gov, teal data gov, blue-teal infra) each icon + title + sub; R teal-header panel "Output Side / AI Governance" bullet list; small connectors from panels to purple bar.
+   Navy banner "The 5 Governance Controls Every AI Agents Needs".
+   Bottom 5 pastel cards: big icon, bold title, short text. */
+:root { --ink:#101828; --muted:#3d4555; --navy:#1d3363; --navy2:#13264d;
+  --bl:#2c5fb3; --blp:#eef4fd; --blb:#93b6ea; --pu:#5a2ea0; --pup:#f4effd; --pub:#b9a1e8;
+  --gold:#e9a62e; --gold2:#c98417; --or:#e5832a; --orp:#fff4e6; --orb:#f0b77a;
+  --te:#1f7d78; --tep:#e6f5f3; --teb:#7cc4bc; --tb:#2f86a8; --tbp:#e5f2f8; --tbb:#86c0d8; }
+* { box-sizing:border-box; }
+body { margin:0; background:#eef0f3; color:var(--ink); font-family:"Google Sans","Prompt",sans-serif; }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+.canvas { max-width:1000px; margin:0 auto; background:#fff; padding:20px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px)); display:grid; gap:18px; }
+.head { text-align:center; display:grid; gap:4px; }
+.head h1 { margin:0; font-size:40px; font-weight:800; letter-spacing:-.01em; }
+.head p { margin:0; font-size:24px; color:#444; display:flex; align-items:center; gap:14px; justify-content:center; }
+.head p::before, .head p::after { content:""; width:90px; height:2px; background:#d8a24a; }
+
+.top { display:grid; grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr); gap:14px; align-items:center; }
+.pan { border:2px solid var(--blb); background:var(--blp); border-radius:14px; padding:30px 12px 12px; position:relative; display:grid; gap:10px; }
+.pan.ai { border-color:var(--pub); background:var(--pup); }
+.hdpill { position:absolute; top:-20px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; border-radius:12px; padding:8px 20px; font-size:21px; font-weight:700; display:flex; gap:10px; align-items:center; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.15); }
+.pan.ai .hdpill { background:var(--pu); }
+.hdpill .ms { font-size:26px; }
+.ctl { background:rgba(255,255,255,.7); border:1px solid var(--blb); border-radius:8px; text-align:center; padding:6px 10px; }
+.pan.ai .ctl { border-color:var(--pub); }
+.ctl b { display:block; font-size:17px; } .ctl span { font-size:13px; color:var(--muted); }
+.cols { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:10px; align-items:start; }
+.pan.ai .cols { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
+.rows { display:grid; gap:6px; }
+.r { display:grid; grid-template-columns:34px minmax(0,1fr); gap:8px; align-items:center; font-size:14px; line-height:1.25; background:#fff; border-radius:8px; padding:6px; }
+.r .ic { width:34px; height:34px; border-radius:8px; display:grid; place-items:center; color:#fff; background:var(--navy); }
+.pan.ai .r .ic { background:var(--pu); }
+.r .ic .ms { font-size:20px; }
+.chipcol { display:grid; gap:7px; }
+.ch { border:1.5px solid var(--blb); background:#fff; border-radius:8px; text-align:center; font-size:13px; padding:6px 4px; position:relative; }
+.pan.ai .ch { border-color:var(--pub); }
+.ch::before { content:""; position:absolute; left:-12px; top:50%; width:10px; border-top:1.5px dashed var(--muted); }
+.prot { display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; align-items:center; background:#fff; border-radius:8px; padding:8px; font-size:13.5px; }
+.prot .ms { font-size:30px; color:var(--navy); } .pan.ai .prot .ms { color:var(--pu); }
+
+.cyl { display:grid; justify-items:center; position:relative; }
+.cyl .cap { width:150px; height:34px; border-radius:50%; background:#f3c35d; border:2px solid var(--gold2); margin-bottom:-17px; z-index:2; }
+.cyl .gold, .cyl .purp { width:150px; color:#fff; text-align:center; display:grid; justify-items:center; gap:6px; padding:26px 8px 18px; font-weight:700; font-size:16px; line-height:1.2; }
+.cyl .gold { background:linear-gradient(90deg,#c98417,#f1b545 45%,#d9921f); }
+.cyl .purp { background:linear-gradient(90deg,#4a2391,#7c4ad6 45%,#5a2ea0); padding-top:20px; }
+.cyl .ms { font-size:38px; }
+.cyl .base { width:150px; height:34px; border-radius:50%; background:#5a2ea0; margin-top:-17px; }
+.cyl .ring { width:166px; height:20px; border-radius:50%; border:3px solid var(--gold2); background:#f7d58d; margin:-10px 0; z-index:3; }
+.cyl::before, .cyl::after { content:"\2194"; position:absolute; top:42%; font-size:22px; color:var(--muted); }
+.cyl::before { left:-14px; } .cyl::after { right:-14px; }
+
+.banner { justify-self:center; background:var(--navy2); color:#fff; font-weight:800; font-size:21px; padding:8px 30px; border-radius:12px; text-align:center; }
+.mid { display:grid; grid-template-columns:25% minmax(0,1fr) 24%; gap:16px; align-items:center; }
+.side { border:2px solid var(--orb); background:var(--orp); border-radius:12px; overflow:hidden; }
+.side.out { border-color:var(--teb); background:var(--tep); }
+.side .sh { background:var(--or); color:#fff; display:flex; gap:10px; align-items:center; padding:10px 12px; }
+.side.out .sh { background:var(--te); }
+.side .sh .ms { font-size:34px; }
+.side .sh b { display:block; font-size:20px; } .side .sh small { display:block; font-size:14px; }
+.side ul { margin:0; padding:12px 14px 14px 30px; display:grid; gap:6px; font-size:14.5px; }
+.side li::marker { color:var(--or); } .side.out li::marker { color:var(--te); }
+.layers { display:grid; gap:8px; }
+.lay { display:grid; grid-template-columns:44px minmax(0,1fr); gap:10px; align-items:center; border:2px solid var(--blb); background:var(--blp); border-radius:10px; padding:6px 12px; text-align:center; }
+.lay .ms { font-size:28px; color:var(--navy); }
+.lay b { display:block; font-size:16px; } .lay span { font-size:12.5px; color:var(--muted); }
+.lay.o { border-color:var(--orb); background:var(--orp); } .lay.o .ms { color:var(--or); }
+.lay.p { border-color:var(--pub); background:var(--pup); } .lay.p .ms { color:var(--pu); }
+.lay.t { border-color:var(--teb); background:var(--tep); } .lay.t .ms { color:var(--te); }
+.lay.tb { border-color:var(--tbb); background:var(--tbp); } .lay.tb .ms { color:var(--navy); }
+
+.cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.card { border:2px solid var(--blb); background:var(--blp); border-radius:12px; padding:14px 10px; text-align:center; display:grid; gap:6px; align-content:start; }
+.card .ms { font-size:46px; color:var(--navy); }
+.card b { font-size:17px; line-height:1.15; } .card span { font-size:13px; color:var(--muted); line-height:1.35; }
+.card.o { border-color:var(--orb); background:var(--orp); } .card.o .ms, .card.o b { color:#c65f12; }
+.card.p { border-color:var(--pub); background:var(--pup); } .card.p .ms { color:var(--pu); }
+.card.t { border-color:var(--teb); background:var(--tep); } .card.t .ms { color:var(--te); }
+.card.y { border-color:#f2c98a; background:#fff7ec; } .card.y .ms { color:#b85c12; }
+.credit { margin:0; text-align:center; font-size:12px; color:#666; }
+
+@media (max-width:860px) {
+  .head h1 { font-size:30px; } .head p { font-size:18px; } .head p::before, .head p::after { width:30px; }
+  .top { grid-template-columns:1fr; gap:34px; } .cyl { order:-1; } .cyl::before, .cyl::after { display:none; }
+  .mid { grid-template-columns:1fr; }
+  .cards { grid-template-columns:1fr 1fr; }
+  .banner { font-size:17px; padding:8px 16px; }
+}
+@media (max-width:480px) { .cols, .pan.ai .cols { grid-template-columns:1fr; } .ch::before { display:none; } .hdpill { font-size:18px; } }
+</style>
+</head>
+<body>
+
+<main class="canvas">
+  <div class="head"><h1>The Governance Stack</h1><p>Behind Reliable AI Agents</p></div>
+
+  <div class="top">
+    <section class="pan" aria-label="Data Governance">
+      <span class="hdpill"><span class="ms" aria-hidden="true">database</span>Data Governance</span>
+      <div class="ctl"><b>Controls the inputs</b><span>ขาเข้าต้องแม่นยำ ปลอดภัย ตามรอยได้ และถูกกำกับอย่างเหมาะสม</span></div>
+      <div class="cols">
+        <div class="rows">
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">track_changes</span></span>ความแม่นยำและคุณภาพข้อมูล</div>
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">lock</span></span>เข้าถึงและใช้อย่างปลอดภัย</div>
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">hub</span></span>ที่มาและการตามรอยข้อมูล</div>
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">verified_user</span></span>ทำตามนโยบายและมาตรฐาน</div>
+        </div>
+        <div class="chipcol"><span class="ch">Raw Data</span><span class="ch">Validated Data</span><span class="ch">Trusted Data</span><span class="ch">Accessible Data</span><span class="ch">Certified Data</span></div>
+      </div>
+      <div class="prot"><span class="ms" aria-hidden="true">shield</span>ปกป้ององค์กรจากข้อมูลคุณภาพต่ำ หรือข้อมูลที่ไม่ได้รับอนุญาตเข้าสู่ระบบ</div>
+    </section>
+
+    <div class="cyl" aria-label="แกนกลางร่วม">
+      <span class="cap"></span>
+      <div class="gold"><span class="ms" aria-hidden="true">share</span>Shared<br>Controls</div>
+      <span class="ring"></span>
+      <div class="purp"><span class="ms" aria-hidden="true">verified_user</span>Data Privacy &amp; Third-Party Risk</div>
+      <span class="base"></span>
+    </div>
+
+    <section class="pan ai" aria-label="AI Governance">
+      <span class="hdpill"><span class="ms" aria-hidden="true">memory</span>AI Governance</span>
+      <div class="ctl"><b>Controls the output</b><span>ขาออกต้องอธิบายได้ ตรวจสอบได้ ตรงข้อกำหนด และมีคนรับผิด</span></div>
+      <div class="cols">
+        <div class="rows">
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">search</span></span>อธิบายได้และโปร่งใส</div>
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">balance</span></span>เป็นธรรม ลดอคติ ปลอดภัย</div>
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">assignment</span></span>มีคนรับผิดและตรวจสอบได้</div>
+          <div class="r"><span class="ic"><span class="ms" aria-hidden="true">policy</span></span>ตรงตามข้อกำหนดและนโยบาย</div>
+        </div>
+        <div class="chipcol"><span class="ch">Audit Log</span><span class="ch">Policy Check</span><span class="ch">Confidence Score</span><span class="ch">Explanation</span><span class="ch">Execute or Reject / Rollback</span></div>
+      </div>
+      <div class="prot"><span class="ms" aria-hidden="true">shield</span>ปกป้ององค์กรจากการตัดสินใจที่มองไม่เห็น อคติ และ automation ที่ไม่มีใครคุม</div>
+    </section>
+  </div>
+
+  <div class="banner">The Governance Stack Architecture</div>
+  <div class="mid">
+    <section class="side" aria-label="Input side">
+      <div class="sh"><span class="ms" aria-hidden="true">database</span><div><b>Input Side</b><small>Data Governance</small></div></div>
+      <ul><li>Data Sources</li><li>Ingestion &amp; Integration</li><li>Data Quality Checks</li><li>Metadata &amp; Lineage</li><li>Access &amp; Permissions</li><li>Policies &amp; Standards</li></ul>
+    </section>
+    <div class="layers">
+      <div class="lay"><span class="ms" aria-hidden="true">stars</span><span><b>Policy &amp; Standard Layer</b><span>นโยบายองค์กร มาตรฐานกำกับ ระดับความเสี่ยงที่รับได้</span></span></div>
+      <div class="lay o"><span class="ms" aria-hidden="true">sync</span><span><b>Runtime Governance Layer</b><span>บังคับใช้แบบ real-time · escalation · audit · คุมการกระทำ</span></span></div>
+      <div class="lay p"><span class="ms" aria-hidden="true">psychology</span><span><b>AI Governance Layer</b><span>guardrail ของโมเดล · fairness · explainability · safety</span></span></div>
+      <div class="lay t"><span class="ms" aria-hidden="true">database</span><span><b>Data Governance Layer</b><span>คุณภาพ · lineage · จัดชั้นความลับ · การเข้าถึง</span></span></div>
+      <div class="lay tb"><span class="ms" aria-hidden="true">lock</span><span><b>Infrastructure &amp; Security Layer</b><span>identity · network · encryption · secrets · compliance</span></span></div>
+    </div>
+    <section class="side out" aria-label="Output side">
+      <div class="sh"><span class="ms" aria-hidden="true">bar_chart</span><div><b>Output Side</b><small>AI Governance</small></div></div>
+      <ul><li>Model Output</li><li>Explanation &amp; Rationale</li><li>Confidence &amp; Scores</li><li>Policy &amp; Safety Check</li><li>Rejection / Rollback</li><li>Audit Logs &amp; Reports</li><li>Feedback &amp; Improvement</li></ul>
+    </section>
+  </div>
+
+  <div class="banner">The 5 Governance Controls Every AI Agents Needs</div>
+  <div class="cards">
+    <div class="card"><span class="ms" aria-hidden="true">database</span><b>Trusted Data Pipelines</b><span>ที่มา เจ้าของ และวงจรชีวิตข้อมูลชัดเจน จากต้นทางถึงจุดใช้</span></div>
+    <div class="card o"><span class="ms" aria-hidden="true">lock</span><b>Access Controls</b><span>สิทธิ์น้อยที่สุด ตามนโยบายธุรกิจและข้อกำหนด</span></div>
+    <div class="card p"><span class="ms" aria-hidden="true">settings</span><b>Model Guardrails</b><span>โปร่งใส ลดอคติ กรองบริบท และคุมการตัดสินใจทุกขั้น</span></div>
+    <div class="card t"><span class="ms" aria-hidden="true">groups</span><b>Human Escalation</b><span>คนร่วมตัดสินงานผลกระทบสูง ข้อมูลอ่อนไหว หรือกรณียกเว้น</span></div>
+    <div class="card y"><span class="ms" aria-hidden="true">monitoring</span><b>Continuous Monitoring</b><span>ดูพฤติกรรมขาเข้าและผลลัพธ์ขาออกแบบ real-time</span></div>
+  </div>
+  <p class="credit">ฉบับภาษาไทย ตามเลย์เอาต์และสีของ "The Governance Stack Behind Reliable AI Agents" โดย LuMay AI · ไม่ได้ใส่โลโก้และ URL ของแบรนด์</p>
+</main>
+
+</body>
+</html>

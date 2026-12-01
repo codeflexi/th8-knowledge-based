@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Value Stream ใน EA (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: landscape poster ~1536 px, pale blue ground, white rounded panels, navy numbered badges)
+   header: big title (navy "Value Stream" + blue "in Enterprise Architecture"), subtitle; right: summary text after a vertical rule
+   row 1 (4 panels): 1 What is (text + person → blue arrow "Value Stream" → gift) | 2 Key characteristics (7 icon rows) | 3 Types (3 sub-cards with icon) | 4 comparison table (Value Stream column header highlighted blue)
+   row 2 (2 panels): 5 example — 6 chevron cards with icon, title, text | 6 mapping — chevron header row of 5 stages × 3 rows (capabilities, services, applications)
+   row 3 (4 panels): 7 build steps (8 numbered) | 8 EA chain (7 icon rows, alternating shade) | 9 assessment table (dots green/red/yellow, gap pills) | 10 benefits (7 icon rows) */
+:root { --bg:#eaf2fb; --panel:#ffffff; --pale:#f1f6fc; --line:#d5e2f0; --ink:#13233f; --muted:#4b5a73;
+  --navy:#0f3a7d; --blue:#1d6fd1; --sky:#d7e8fb; --green:#3d9b52; --red:#e0412f; --yellow:#f2c230;
+  --lowbg:#dff3e2; --medbg:#fdf0c9; --hibg:#fde0dc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1622; --panel:#16202f; --pale:#1b2738; --line:#2a3a52; --ink:#e5ecf5; --muted:#a1aec2;
+  --navy:#6fa3ec; --blue:#5b9cf0; --sky:#1f3350; --green:#5dbb72; --red:#f0705f; --yellow:#f2c94c;
+  --lowbg:#173322; --medbg:#3a3013; --hibg:#3e1f1b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1622; --panel:#16202f; --pale:#1b2738; --line:#2a3a52; --ink:#e5ecf5; --muted:#a1aec2;
+  --navy:#6fa3ec; --blue:#5b9cf0; --sky:#1f3350; --green:#5dbb72; --red:#f0705f; --yellow:#f2c94c;
+  --lowbg:#173322; --medbg:#3a3013; --hibg:#3e1f1b; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Google Sans", "Prompt", system-ui, sans-serif; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.poster { max-width: 1540px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+header { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: center; background: linear-gradient(90deg, #f6faff, var(--bg)); border-radius: 10px; padding: 10px 14px; }
+header h1 { margin: 0; font-size: clamp(28px, 4vw, 52px); font-weight: 800; color: var(--navy); line-height: 1.1; }
+header h1 em { font-style: normal; color: var(--blue); }
+header p.s { margin: 4px 0 0; font-size: 20px; color: var(--muted); }
+header p.sum { margin: 0; border-left: 2px solid var(--navy); padding-left: 14px; font-size: 15px; color: var(--muted); }
+.row { display: grid; gap: 14px; }
+.r1 { grid-template-columns: 1fr 1.05fr 0.95fr 1.5fr; }
+.r2 { grid-template-columns: 1.4fr 1.6fr; }
+.r3 { grid-template-columns: 1fr 1.1fr 1.05fr 0.85fr; }
+.pn { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: 0 2px 6px rgba(15,58,125,.06); min-width: 0; }
+.pn h2 { display: flex; gap: 12px; align-items: center; margin: 0 0 10px; font-size: 19px; font-weight: 700; color: var(--navy); }
+.pn h2 .b { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 700; }
+.pn p.sub { margin: -6px 0 8px; font-size: 13px; color: var(--muted); }
+/* 1 */
+.what p { font-size: 18px; line-height: 1.5; margin: 0 0 12px; }
+.flow1 { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; background: var(--sky); border-radius: 8px; padding: 14px 10px; text-align: center; }
+.flow1 .ic { display: grid; justify-items: center; gap: 4px; font-size: 13px; font-weight: 600; }
+.flow1 .ic .ms { font-size: 48px; color: var(--blue); }
+.flow1 .arr { background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; padding: 10px 22px 10px 10px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+/* lists */
+.ilist { display: grid; gap: 0; }
+.ilist div { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.ilist div:last-child { border-bottom: 0; }
+.ilist .ms { font-size: 24px; color: var(--navy); }
+/* 3 */
+.types { display: grid; gap: 8px; }
+.types > div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; background: var(--pale); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.types .ms { font-size: 38px; color: var(--blue); align-self: center; }
+.types b { font-size: 13.5px; }
+.types ul { margin: 2px 0 0; padding-left: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+/* 4 */
+table.cmp { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 13.5px; }
+table.cmp th, table.cmp td { padding: 8px; text-align: center; background: var(--pale); }
+table.cmp th { background: var(--sky); color: var(--navy); font-weight: 700; }
+table.cmp th.vs { background: var(--blue); color: #fff; }
+table.cmp td:first-child, table.cmp th:first-child { text-align: left; font-weight: 700; background: var(--panel); }
+table.cmp td { color: var(--muted); }
+/* 5 */
+.chev6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
+.cv { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 10px 14px 12px 18px; background: var(--pale); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+.cv:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-left: 10px; }
+.cv .ms { font-size: 40px; color: var(--blue); }
+.cv b { font-size: 16px; color: var(--navy); }
+.cv span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+/* 6 */
+.map { display: grid; grid-template-columns: 140px repeat(5, minmax(0, 1fr)); gap: 4px; align-items: stretch; font-size: 12.5px; }
+.map .hd { background: var(--sky); color: var(--navy); font-weight: 700; text-align: center; padding: 8px 14px 8px 18px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%); }
+.map .rl { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 13px; }
+.map .rl .ms { font-size: 24px; color: var(--navy); }
+.map .c { background: var(--pale); border-radius: 6px; padding: 8px 6px; text-align: center; color: var(--muted); display: grid; place-items: center; }
+/* 7 */
+.steps { display: grid; gap: 0; }
+.steps div { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 0; font-size: 13.5px; }
+.steps i { width: 24px; height: 24px; border-radius: 50%; background: var(--sky); color: var(--navy); font-style: normal; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+/* 8 */
+.chain div { display: grid; grid-template-columns: 30px 120px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 6px; font-size: 13.5px; border-radius: 4px; }
+.chain div:nth-child(even) { background: var(--pale); }
+.chain b { color: var(--navy); }
+.chain span.d { color: var(--muted); font-size: 12.5px; }
+.chain .ms { font-size: 24px; }
+/* 9 */
+table.as { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.as th { background: var(--sky); color: var(--navy); padding: 6px; font-size: 12px; }
+table.as td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+table.as td:first-child, table.as th:first-child { text-align: left; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.low { background: var(--lowbg); color: var(--green); } .med { background: var(--medbg); color: #9a6a00; } .hi { background: var(--hibg); color: var(--red); }
+@media (max-width: 1200px) {
+  .r1 { grid-template-columns: 1fr 1fr; }
+  .r2 { grid-template-columns: 1fr; }
+  .r3 { grid-template-columns: 1fr 1fr; }
+  header { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .r1, .r3 { grid-template-columns: 1fr; }
+  .chev6 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .cv, .cv:first-child { clip-path: none; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+  .wide { overflow-x: auto; }
+  .map { min-width: 640px; }
+  table.cmp { font-size: 12px; }
+  .chain div { grid-template-columns: 28px 100px minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <header>
+    <div><h1>Value Stream <em>ใน Enterprise Architecture</em></h1><p class="s">จากความต้องการของลูกค้า สู่มูลค่าทางธุรกิจ</p></div>
+    <p class="sum">value stream อธิบายว่าคุณค่าไหลจากความต้องการเริ่มแรกของผู้มีส่วนได้เสียไปถึงผลลัพธ์ที่มีค่าอย่างไร โดยเชื่อมกลยุทธ์ capability กระบวนการ บริการ แอปพลิเคชัน ข้อมูล และเทคโนโลยีเข้าด้วยกัน</p>
+  </header>
+
+  <div class="row r1">
+    <div class="pn what">
+      <h2><span class="b">1</span>Value Stream คืออะไร</h2>
+      <p>value stream อธิบายว่าคุณค่าไหลจากความต้องการเริ่มแรกของผู้มีส่วนได้เสีย ไปถึงผลลัพธ์ที่มีค่าอย่างไร</p>
+      <div class="flow1"><span class="ic"><span class="ms" aria-hidden="true">person</span>ความต้องการ<br>ของผู้มีส่วนได้เสีย</span><span class="arr">Value Stream</span><span class="ic"><span class="ms" aria-hidden="true">redeem</span>ผลลัพธ์<br>ที่มีค่า</span></div>
+    </div>
+    <div class="pn">
+      <h2><span class="b">2</span>ลักษณะสำคัญ</h2>
+      <div class="ilist">
+        <div><span class="ms" aria-hidden="true">diamond</span>มองตั้งแต่ต้นจนจบ</div>
+        <div><span class="ms" aria-hidden="true">groups</span>ยึดคุณค่าของผู้มีส่วนได้เสีย</div>
+        <div><span class="ms" aria-hidden="true">share</span>ข้ามฝ่าย</div>
+        <div><span class="ms" aria-hidden="true">diamond</span>แสดงช่วงที่เกิดคุณค่า</div>
+        <div><span class="ms" aria-hidden="true">track_changes</span>ไม่ผูกกับผังองค์กร</div>
+        <div><span class="ms" aria-hidden="true">sync</span>ใช้หาโอกาสปรับปรุง</div>
+        <div><span class="ms" aria-hidden="true">bar_chart</span>เชื่อมกลยุทธ์กับการลงมือทำ</div>
+      </div>
+    </div>
+    <div class="pn">
+      <h2><span class="b">3</span>ประเภทของ Value Stream</h2>
+      <div class="types">
+        <div><span class="ms" aria-hidden="true">groups</span><div><b>ลูกค้า (customer-facing)</b><ul><li>เปิดบัญชีธนาคาร</li><li>ชำระเงิน</li><li>ขอสินเชื่อ</li><li>ดูแลบัตรเครดิต</li><li>แก้ปัญหาลูกค้า</li></ul></div></div>
+        <div><span class="ms" aria-hidden="true">settings</span><div><b>ภายใน / ปฏิบัติการ</b><ul><li>บริหารซัพพลายเออร์</li><li>ดูแลพนักงาน</li><li>รายงานการเงิน</li><li>ดูแลบริการเทคโนโลยี</li></ul></div></div>
+        <div><span class="ms" aria-hidden="true">shield</span><div><b>กำกับดูแล / compliance</b><ul><li>ทำ KYC</li><li>รายงานต่อหน่วยงานกำกับ</li><li>ตอบคำขอของ regulator</li><li>สอบสวนทุจริต</li></ul></div></div>
+      </div>
+    </div>
+    <div class="pn">
+      <h2><span class="b">4</span>Value Stream vs. Process vs. Capability</h2>
+      <div class="wide"><table class="cmp">
+        <thead><tr><th>มิติ</th><th class="vs">Value Stream</th><th>Business Process</th><th>Business Capability</th></tr></thead>
+        <tbody>
+          <tr><td>โฟกัส</td><td>คุณค่าของลูกค้า end-to-end</td><td>งานทำอย่างไร</td><td>องค์กรต้องทำอะไรได้</td></tr>
+          <tr><td>มุมมอง</td><td>ภายนอก (ผู้มีส่วนได้เสีย)</td><td>ภายใน (ปฏิบัติการ)</td><td>องค์กร (กลยุทธ์)</td></tr>
+          <tr><td>ขอบเขต</td><td>เส้นทาง end-to-end</td><td>ชุดกิจกรรม</td><td>ความสามารถ / ศักยภาพ</td></tr>
+          <tr><td>คำถาม</td><td>คุณค่าอะไรไหล</td><td>งานทำอย่างไร</td><td>ต้องทำอะไรได้</td></tr>
+          <tr><td>ตัวอย่าง (ธนาคาร)</td><td>เปิดบัญชี</td><td>ตรวจใบสมัคร อนุมัติบัญชี</td><td>Customer Management</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="row r2">
+    <div class="pn">
+      <h2><span class="b">5</span>ตัวอย่าง: Value Stream เปิดบัญชีธนาคาร</h2>
+      <div class="chev6">
+        <div class="cv"><span class="ms" aria-hidden="true">travel_explore</span><b>1. Discover</b><span>ลูกค้าดูตัวเลือกบัญชี</span></div>
+        <div class="cv"><span class="ms" aria-hidden="true">description</span><b>2. Apply</b><span>ลูกค้ายื่นใบสมัคร</span></div>
+        <div class="cv"><span class="ms" aria-hidden="true">badge</span><b>3. Verify</b><span>ตรวจตัวตนและเอกสาร (KYC)</span></div>
+        <div class="cv"><span class="ms" aria-hidden="true">settings</span><b>4. Open</b><span>สร้างและอนุมัติบัญชี</span></div>
+        <div class="cv"><span class="ms" aria-hidden="true">smartphone</span><b>5. Activate</b><span>เปิดใช้งานและตั้งค่าการเข้าถึง</span></div>
+        <div class="cv"><span class="ms" aria-hidden="true">check_circle</span><b>6. Value</b><span>บัญชีพร้อมใช้งาน</span></div>
+      </div>
+    </div>
+    <div class="pn">
+      <h2><span class="b">6</span>การแมปกับ Capability, Application และ Technology</h2>
+      <div class="wide"><div class="map">
+        <span class="rl">ช่วงของ value stream</span><span class="hd">Discover</span><span class="hd">Apply</span><span class="hd">Verify</span><span class="hd">Open</span><span class="hd">Activate</span>
+        <span class="rl"><span class="ms" aria-hidden="true">settings</span>Key Capabilities</span><span class="c">Product Management</span><span class="c">Customer Management</span><span class="c">KYC Management</span><span class="c">Account Management</span><span class="c">Digital Banking</span>
+        <span class="rl"><span class="ms" aria-hidden="true">grid_view</span>Business Services</span><span class="c">Account Information</span><span class="c">Application Submission</span><span class="c">Identity Verification</span><span class="c">Account Creation</span><span class="c">Account Activation</span>
+        <span class="rl"><span class="ms" aria-hidden="true">computer</span>Applications</span><span class="c">Website/App</span><span class="c">Mobile App</span><span class="c">KYC Platform</span><span class="c">Core Banking</span><span class="c">Digital Channels</span>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="row r3">
+    <div class="pn">
+      <h2><span class="b">7</span>วิธีสร้าง Value Stream</h2>
+      <div class="steps">
+        <div><i>1</i>กำหนดขอบเขตและผู้มีส่วนได้เสียหลัก</div>
+        <div><i>2</i>ระบุ value stream หลัก</div>
+        <div><i>3</i>กำหนดช่วงของ value stream (จากความต้องการถึงผลลัพธ์)</div>
+        <div><i>4</i>แมป capability ที่รองรับ</div>
+        <div><i>5</i>ยืนยันกับผู้มีส่วนได้เสียฝั่งธุรกิจ</div>
+        <div><i>6</i>ประเมินสถานะปัจจุบันและเป้าหมาย</div>
+        <div><i>7</i>หา gap และโอกาสปรับปรุง</div>
+        <div><i>8</i>ผูกกับโครงการและ roadmap</div>
+      </div>
+    </div>
+    <div class="pn">
+      <h2><span class="b">8</span>ใช้ Value Stream ใน Enterprise Architecture</h2>
+      <p class="sub">value stream เชื่อมกลยุทธ์กับการนำไปทำ และช่วยสร้าง ปรับปรุง และรักษาคุณค่าทางธุรกิจ</p>
+      <div class="chain">
+        <div><span class="ms" aria-hidden="true" style="color:var(--red)">track_changes</span><b>Strategy</b><span class="d">เป้าหมายและวัตถุประสงค์</span></div>
+        <div><span class="ms" aria-hidden="true" style="color:var(--blue)">sync_alt</span><b>Value Streams</b><span class="d">คุณค่าเกิดที่ไหน</span></div>
+        <div><span class="ms" aria-hidden="true" style="color:var(--green)">settings</span><b>Capabilities</b><span class="d">ต้องทำอะไรได้</span></div>
+        <div><span class="ms" aria-hidden="true" style="color:var(--blue)">grid_view</span><b>Business Services</b><span class="d">ให้บริการอะไร</span></div>
+        <div><span class="ms" aria-hidden="true" style="color:var(--blue)">computer</span><b>Applications</b><span class="d">ระบบไหนรองรับ</span></div>
+        <div><span class="ms" aria-hidden="true" style="color:var(--navy)">database</span><b>Data</b><span class="d">ใช้ข้อมูลอะไร</span></div>
+        <div><span class="ms" aria-hidden="true" style="color:var(--navy)">cloud</span><b>Technology</b><span class="d">รันบนเทคโนโลยีอะไร</span></div>
+      </div>
+    </div>
+    <div class="pn">
+      <h2><span class="b">9</span>ประเมิน Capability (ตัวอย่าง)</h2>
+      <div class="wide"><table class="as">
+        <thead><tr><th>Capability</th><th>รองรับ value stream</th><th>ปัจจุบัน</th><th>เป้าหมาย</th><th>Gap</th></tr></thead>
+        <tbody>
+          <tr><td>Product Management</td><td><span class="dot" style="background:var(--green)"></span></td><td>3</td><td>4</td><td><span class="pill med">กลาง</span></td></tr>
+          <tr><td>Customer Management</td><td><span class="dot" style="background:var(--green)"></span></td><td>4</td><td>5</td><td><span class="pill low">ต่ำ</span></td></tr>
+          <tr><td>KYC Management</td><td><span class="dot" style="background:var(--red)"></span></td><td>2</td><td>5</td><td><span class="pill hi">สูง</span></td></tr>
+          <tr><td>Account Management</td><td><span class="dot" style="background:var(--green)"></span></td><td>3</td><td>5</td><td><span class="pill med">กลาง</span></td></tr>
+          <tr><td>Digital Banking</td><td><span class="dot" style="background:var(--yellow)"></span></td><td>3</td><td>5</td><td><span class="pill med">กลาง</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="pn">
+      <h2><span class="b">10</span>ประโยชน์</h2>
+      <div class="ilist">
+        <div><span class="ms" aria-hidden="true">track_changes</span>ธุรกิจและ IT เดินตามกลยุทธ์เดียวกัน</div>
+        <div><span class="ms" aria-hidden="true">groups</span>โฟกัสคุณค่าของลูกค้าและผู้มีส่วนได้เสีย</div>
+        <div><span class="ms" aria-hidden="true">sync_alt</span>เห็นการสร้างคุณค่าทั้งเส้นทาง</div>
+        <div><span class="ms" aria-hidden="true">bar_chart</span>ช่วยจัดลำดับการลงทุน</div>
+        <div><span class="ms" aria-hidden="true">lightbulb</span>เห็นช่องว่างของ capability และเทคโนโลยี</div>
+        <div><span class="ms" aria-hidden="true">settings</span>วางแผน transformation ได้ดีขึ้น</div>
+        <div><span class="ms" aria-hidden="true">shield</span>รองรับความทนทานและการส่งมอบคุณค่าต่อเนื่อง</div>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0;text-align:center;font-size:12px;color:var(--muted)">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Value Stream in Enterprise Architecture" (ผู้เขียนไม่ระบุ)</p>
+</div>
+
+</body>
+</html>

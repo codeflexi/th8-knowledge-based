@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA to EBITDA Dashboard (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — layout spec from the attached source image "Connecting Enterprise Architecture Investments Directly to EBITDA"
+   canvas: landscape dashboard, white page; navy title band (title white with the last words in yellow, subtitle, a small flow box at right)
+   panels: rounded light-blue borders, each with a navy header strip "N. Title"
+     row 1 (5 equal): 1 context (6 icon stats) · 2 objectives (green check list) · 3 value leakages (red warning list) · 4 investment themes (icon list) · 5 target outcomes (green checks)
+     row 2: 6 value creation framework (7 coloured icon tiles) · 7 value flow (5 chevron headers blue/purple/green/orange/navy, 6 rows of 4 cells joined by arrows, EBITDA outcome box spanning the rows) · 8 EBITDA driver model (EBITDA box, green ↑ column, red ↓ column)
+     row 3: 9 roadmap (5 coloured chevron phases + bullets) · 10 financial summary table (navy header, yellow total row) · 11 KPI dashboard (8 tiles)
+   footer: yellow disclaimer bar with warning icon
+   colours sampled by eye: navy #13306b, panel border #9db5df, blue #2a63c9, purple #6a45b8, green #2e8b3e, orange #e07b14, red #d33a2c, yellow #f6c21c */
+:root {
+  --bg: #ffffff; --ink: #14203b; --muted: #4a5670; --line: #c7d4ea; --pb: #9db5df;
+  --navy: #13306b; --on: #ffffff; --yel: #f6c21c; --yel-s: #fff4cc;
+  --blue: #2a63c9; --blue-s: #e8f0fc; --purple: #6a45b8; --purple-s: #efe9fa;
+  --green: #2e8b3e; --green-s: #e6f4e8; --orange: #e07b14; --orange-s: #fdf0e1;
+  --red: #d33a2c; --red-s: #fbe6e3; --teal: #1e8f95;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141d; --ink: #e8ecf4; --muted: #aeb7c8; --line: #2e3a4f; --pb: #3a5180;
+  --navy: #1d3f80; --on: #ffffff; --yel: #f2c43a; --yel-s: #3a3116;
+  --blue: #7ea9ec; --blue-s: #18263c; --purple: #a990e8; --purple-s: #221c38;
+  --green: #6cc37a; --green-s: #14291a; --orange: #f0a050; --orange-s: #35261a;
+  --red: #ef7b6e; --red-s: #3a1f1d; --teal: #5cc2c6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f141d; --ink: #e8ecf4; --muted: #aeb7c8; --line: #2e3a4f; --pb: #3a5180;
+  --navy: #1d3f80; --on: #ffffff; --yel: #f2c43a; --yel-s: #3a3116;
+  --blue: #7ea9ec; --blue-s: #18263c; --purple: #a990e8; --purple-s: #221c38;
+  --green: #6cc37a; --green-s: #14291a; --orange: #f0a050; --orange-s: #35261a;
+  --red: #ef7b6e; --red-s: #3a1f1d; --teal: #5cc2c6; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 12.5px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 16px 22px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.wrap { max-width: 1300px; margin: 0 auto; display: grid; gap: 8px; }
+h1, h2, h3, p { margin: 0; }
+
+/* title band */
+.band { background: var(--navy); color: var(--on); border-radius: 6px; padding: 10px 16px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 16px; align-items: center; }
+.band h1 { grid-column: 1 / -1; text-align: center; font-size: clamp(20px, 2.8vw, 34px); font-weight: 700; line-height: 1.15; }
+.band h1 em { font-style: normal; color: var(--yel); }
+.band .sub { text-align: center; font-size: clamp(13px, 1.5vw, 17px); font-weight: 600; }
+.band .fl { border: 1px solid rgba(255,255,255,.6); border-radius: 6px; padding: 3px 8px; font-size: 11.5px; white-space: nowrap; }
+
+.row { display: grid; gap: 8px; }
+.r1 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.r2 { grid-template-columns: minmax(0,1.05fr) minmax(0,2.65fr) minmax(0,1.2fr); }
+.r3 { grid-template-columns: minmax(0,1.2fr) minmax(0,1.45fr) minmax(0,1.2fr); }
+.p { border: 1.5px solid var(--pb); border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; background: var(--bg); min-width: 0; }
+.p > h2 { background: var(--navy); color: var(--on); font-size: 13.5px; font-weight: 700; padding: 5px 10px; }
+.pb { padding: 8px 10px; min-width: 0; }
+
+/* 1 context */
+.ctx { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 4px; text-align: center; align-content: center; }
+.ctx div { display: grid; gap: 2px; justify-items: center; border-left: 1px solid var(--line); padding: 0 2px; }
+.ctx div:nth-child(3n+1) { border-left: 0; }
+.ctx .ms { color: var(--blue); font-size: 26px; }
+.ctx b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.ctx span { font-size: 10.5px; color: var(--muted); }
+/* lists */
+.lst { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.lst li { display: grid; grid-template-columns: 18px minmax(0,1fr); gap: 6px; align-items: start; }
+.lst .ms { font-size: 17px; }
+.ok .ms { color: var(--green); }
+.bad .ms { color: var(--red); }
+.thm .ms { color: var(--blue); }
+/* 6 framework */
+.fw { display: grid; gap: 5px; }
+.fw div { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 8px; align-items: center; }
+.fw .bx { width: 36px; height: 36px; border-radius: 6px; background: var(--c); color: var(--on); display: grid; place-items: center; }
+.fw b { font-size: 12.5px; display: block; }
+.fw span span { font-size: 10.5px; color: var(--muted); }
+.fw .bx .ms { font-size: 20px; color: var(--on); }
+/* 7 value flow */
+.vf { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr) minmax(0,.95fr); gap: 5px 8px; align-items: center; }
+.ch { color: var(--on); background: var(--c); text-align: center; padding: 4px 14px 4px 8px; font-weight: 700; font-size: 13px; line-height: 1.15; clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 6% 50%); }
+.ch:first-child { clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%); }
+.ch small { display: block; font-weight: 500; font-size: 10.5px; }
+.ch.last { clip-path: none; border-radius: 4px; }
+.cell { border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 6px; align-items: center; font-size: 11px; position: relative; background: var(--bg); min-height: 44px; }
+.cell.noic { grid-template-columns: minmax(0,1fr); }
+.cell .ms { font-size: 22px; color: var(--c); }
+.cell b { font-size: 11.5px; display: block; }
+.cell + .cell::before, .cell.ar::before { content: "→"; position: absolute; left: -9px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 700; }
+.c-inv { --c: var(--blue); background: var(--blue-s); }
+.vf .c-inv::before { display: none; }
+.c-op { --c: var(--purple); }
+.c-bo { --c: var(--green); }
+.c-fi { --c: var(--orange); }
+.c-fi b { color: var(--ink); }
+.ebit { grid-column: 5; grid-row: 2 / 8; align-self: stretch; border: 2px solid var(--green); border-radius: 8px; display: grid; gap: 6px; align-content: center; justify-items: center; text-align: center; padding: 8px 6px; background: var(--green-s); }
+.ebit .ms { font-size: 34px; color: var(--green); }
+.ebit .t { color: var(--navy); font-weight: 700; font-size: 14px; }
+.ebit .big { font-size: 22px; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ebit .roi { background: var(--green); color: var(--on); border-radius: 6px; padding: 6px 8px; font-weight: 700; font-size: 18px; width: 100%; }
+.ebit .roi small { display: block; font-size: 10.5px; font-weight: 500; }
+/* 8 driver */
+.drv { display: grid; gap: 8px; align-content: start; }
+.drv .top { justify-self: center; background: var(--navy); color: var(--on); border-radius: 6px; padding: 5px 14px; text-align: center; font-weight: 700; }
+.drv .top small { display: block; font-weight: 500; font-size: 10.5px; }
+.drv .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.drv .col h3 { color: var(--on); background: var(--c); text-align: center; border-radius: 5px; padding: 3px; font-size: 13px; }
+.drv .col h3 small { display: block; font-size: 10px; font-weight: 500; }
+.drv .col ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.drv .col li { display: grid; grid-template-columns: 16px minmax(0,1fr); gap: 4px; font-size: 11.5px; }
+.drv .col li .ms { font-size: 16px; color: var(--c); }
+.drv .col li span { color: var(--muted); display: block; font-size: 10.5px; }
+.up { --c: var(--green); } .dn { --c: var(--red); }
+/* 9 roadmap */
+.rm { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; }
+.rm .ph { color: var(--on); background: var(--c); text-align: center; font-weight: 700; font-size: 12px; padding: 4px 10px 4px 6px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 8% 50%); line-height: 1.15; }
+.rm .ph:first-child { clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
+.rm .ph small { display: block; font-weight: 500; font-size: 10px; }
+.rm ul { margin: 0; padding: 4px 0 0 12px; display: grid; gap: 3px; font-size: 10.5px; }
+/* 10 table */
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+th { background: var(--navy); color: var(--on); padding: 4px 6px; font-size: 11px; text-align: center; }
+th:first-child { text-align: left; }
+td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+td:first-child { text-align: left; }
+tr.tot td { background: var(--yel-s); font-weight: 700; border-top: 1.5px solid var(--yel); }
+/* 11 KPI */
+.kpi { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px 4px; }
+.kpi div { display: grid; gap: 1px; justify-items: center; text-align: center; padding: 2px; }
+.kpi .ms { font-size: 24px; color: var(--navy); }
+.kpi b { font-size: 11.5px; }
+.kpi span { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.kpi em { font-style: normal; color: var(--green); font-size: 10.5px; }
+.disc { background: var(--yel-s); border: 1.5px solid var(--yel); border-radius: 6px; padding: 6px 12px; display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 8px; align-items: center; font-size: 12px; }
+.disc .ms { color: var(--orange); }
+.credit { text-align: center; font-size: 11.5px; color: var(--muted); }
+
+@media (max-width: 1100px) {
+  .r1 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .r1 .p:first-child { grid-column: 1 / -1; }
+  .r2, .r3 { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  .r1 { grid-template-columns: minmax(0,1fr); }
+  .band { grid-template-columns: minmax(0,1fr); }
+  .band .fl { justify-self: center; white-space: normal; text-align: center; }
+  .vfw { overflow-x: auto; }
+  .vf { min-width: 720px; }
+  .rmw { overflow-x: auto; }
+  .rm { min-width: 600px; }
+  .kpi { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  table { min-width: 520px; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="band">
+    <h1>Connecting Enterprise Architecture Investments <em>Directly to EBITDA</em></h1>
+    <p class="sub">EA operating model ที่ขับด้วยมูลค่า แปลงการตัดสินใจด้านสถาปัตยกรรมเป็นผลต่อ EBITDA ที่วัดได้</p>
+    <span class="fl">Strategy → EA Investments → Business Outcomes → EBITDA</span>
+  </header>
+
+  <div class="row r1">
+    <section class="p"><h2>1. บริบทองค์กร (ตัวอย่าง)</h2><div class="pb ctx">
+      <div><span class="ms" aria-hidden="true">bar_chart</span><b>$3.8B</b><span>รายได้ต่อปี</span></div>
+      <div><span class="ms" aria-hidden="true">groups</span><b>52,000</b><span>พนักงาน</span></div>
+      <div><span class="ms" aria-hidden="true">layers</span><b>1,240</b><span>แอปพลิเคชัน</span></div>
+      <div><span class="ms" aria-hidden="true">cloud</span><b>$300M</b><span>งบ IT ต่อปี</span></div>
+      <div><span class="ms" aria-hidden="true">public</span><b>18</b><span>ประเทศ</span></div>
+      <div><span class="ms" aria-hidden="true">trending_up</span><b>12%</b><span>EBITDA (ปัจจุบัน)</span></div>
+    </div></section>
+    <section class="p"><h2>2. เป้าหมายธุรกิจ</h2><div class="pb"><ul class="lst ok">
+      <li><span class="ms">check_circle</span>เพิ่ม EBITDA 3–6 pp</li><li><span class="ms">check_circle</span>ลดต้นทุนการดำเนินงานรวม 20–30%</li><li><span class="ms">check_circle</span>เพิ่มรายได้และ margin 5–10%</li><li><span class="ms">check_circle</span>เพิ่ม productivity 30–50%</li><li><span class="ms">check_circle</span>ทำ technology landscape ให้ง่ายและทันสมัย</li><li><span class="ms">check_circle</span>ให้การลงทุน EA รับผิดชอบทางการเงินได้</li>
+    </ul></div></section>
+    <section class="p"><h2>3. Value leakage ที่พบบ่อย (EBITDA impact)</h2><div class="pb"><ul class="lst bad">
+      <li><span class="ms">warning</span>แอปซ้ำซ้อน (1–3% ของรายได้)</li><li><span class="ms">warning</span>ค่า run และ support สูง (3–6%)</li><li><span class="ms">warning</span>หนี้เทคนิคและความไม่มีประสิทธิภาพ (1–2%)</li><li><span class="ms">warning</span>กระบวนการทำมือและกระจัดกระจาย (1–2%)</li><li><span class="ms">warning</span>cloud และ infra เกินความจำเป็น (1–3%)</li><li><span class="ms">warning</span>time-to-market ช้าและรอบเปลี่ยนแปลงเสียเปล่า (1–2%)</li>
+    </ul></div></section>
+    <section class="p"><h2>4. ธีมการลงทุน EA</h2><div class="pb"><ul class="lst thm">
+      <li><span class="ms">apps</span>Application rationalization &amp; modernization</li><li><span class="ms">dns</span>Platform consolidation &amp; standardization</li><li><span class="ms">database</span>Data, AI และ analytics architecture</li><li><span class="ms">account_tree</span>Process &amp; value stream reengineering</li><li><span class="ms">cloud</span>Cloud &amp; infrastructure optimization</li><li><span class="ms">shield</span>Security, risk &amp; compliance architecture</li>
+    </ul></div></section>
+    <section class="p"><h2>5. ผลการเงินเป้าหมาย (12–24 เดือน)</h2><div class="pb"><ul class="lst ok">
+      <li><span class="ms">check_circle</span>EBITDA เพิ่ม +3–6 pp</li><li><span class="ms">check_circle</span>ลดงบเทคโนโลยี 20–30%</li><li><span class="ms">check_circle</span>ลด cost-to-serve 15–25%</li><li><span class="ms">check_circle</span>รายได้เพิ่ม (ความเร็ว ประสบการณ์ นวัตกรรม) 5–10%</li><li><span class="ms">check_circle</span>working capital ดีขึ้น 10–20%</li><li><span class="ms">check_circle</span>ROI การลงทุนสถาปัตยกรรม 2.5–4.0x</li>
+    </ul></div></section>
+  </div>
+
+  <div class="row r2">
+    <section class="p"><h2>6. EA Value Creation Framework</h2><div class="pb fw">
+      <div style="--c:var(--green)"><span class="bx"><span class="ms">hub</span></span><span><b>Business value alignment</b><span>กลยุทธ์ EBITDA drivers OKRs</span></span></div>
+      <div style="--c:var(--blue)"><span class="bx"><span class="ms">tune</span></span><span><b>Capability &amp; process optimization</b><span>value streams ตัวขับต้นทุนและรายได้</span></span></div>
+      <div style="--c:var(--purple)"><span class="bx"><span class="ms">apps</span></span><span><b>Application &amp; platform rationalization</b><span>รวม ทำให้ทันสมัย ทำให้ง่าย</span></span></div>
+      <div style="--c:var(--teal)"><span class="bx"><span class="ms">database</span></span><span><b>Data &amp; AI enablement</b><span>รวม automate insight เพิ่มรายได้</span></span></div>
+      <div style="--c:var(--orange)"><span class="bx"><span class="ms">settings</span></span><span><b>Technology cost optimization</b><span>cloud infra licensing operations</span></span></div>
+      <div style="--c:var(--red)"><span class="bx"><span class="ms">verified_user</span></span><span><b>Risk, security &amp; compliance</b><span>ลดความเสี่ยง เลี่ยงค่าปรับ resilience</span></span></div>
+      <div style="--c:var(--purple)"><span class="bx"><span class="ms">savings</span></span><span><b>Investment &amp; value realization</b><span>business case ติดตามผลประโยชน์ EBITDA</span></span></div>
+    </div></section>
+
+    <section class="p"><h2>7. EA-to-EBITDA Value Flow (End-to-End)</h2><div class="pb vfw"><div class="vf">
+      <div class="ch" style="--c:var(--blue)">EA Investments<small>(ลงทุนอะไร)</small></div>
+      <div class="ch" style="--c:var(--purple)">Operational Impact<small>(อะไรดีขึ้น)</small></div>
+      <div class="ch" style="--c:var(--green)">Business Outcomes<small>(ได้อะไร)</small></div>
+      <div class="ch" style="--c:var(--orange)">Financial Impact<small>(EBITDA drivers)</small></div>
+      <div class="ch last" style="--c:var(--navy)">EBITDA Outcome<small>(วัดได้)</small></div>
+
+      <div class="cell c-inv"><span class="ms">apps</span><span><b>Application rationalization &amp; modernization</b>(400 → 280 แอป, −30%)</span></div>
+      <div class="cell c-op noic">run cost ต่ำลง defect น้อยลง เชื่อถือได้มากขึ้น</div>
+      <div class="cell c-bo"><span class="ms">settings</span><span>ต้นทุนแอป ↓25–40%<br>support effort ↓30%</span></div>
+      <div class="cell c-fi"><span class="ms">database</span><span>ลดต้นทุน:<br><b>$15M–$25M</b></span></div>
+
+      <div class="cell c-inv"><span class="ms">cloud</span><span><b>Platform consolidation &amp; cloud optimization</b>(−20–30% infra cost)</span></div>
+      <div class="cell c-op noic">utilization สูงขึ้น operations ง่ายขึ้น TCO ต่ำลง</div>
+      <div class="cell c-bo"><span class="ms">dns</span><span>infra &amp; platform cost ↓20–30%<br>availability ↑99.95%</span></div>
+      <div class="cell c-fi"><span class="ms">database</span><span>ลดต้นทุน:<br><b>$12M–$18M</b></span></div>
+
+      <div class="cell c-inv"><span class="ms">account_tree</span><span><b>Process &amp; automation</b>(BPM, RPA, GenAI) (30–50% automation)</span></div>
+      <div class="cell c-op noic">cycle time เร็วขึ้น งานมือน้อยลง productivity สูงขึ้น</div>
+      <div class="cell c-bo"><span class="ms">smart_toy</span><span>process cost ↓30–50%<br>cycle time ↓40–60%</span></div>
+      <div class="cell c-fi"><span class="ms">database</span><span>ลดต้นทุนปฏิบัติการ:<br><b>$8M–$15M</b></span></div>
+
+      <div class="cell c-inv"><span class="ms">database</span><span><b>Data &amp; analytics architecture</b>(MDM, lakehouse, AI) (5–10% revenue uplift)</span></div>
+      <div class="cell c-op noic">ตัดสินใจเรื่องลูกค้า ราคา และ demand ดีขึ้น</div>
+      <div class="cell c-bo"><span class="ms">bar_chart</span><span>รายได้ ↑5–10%<br>margin ↑1–2 pp</span></div>
+      <div class="cell c-fi"><span class="ms">database</span><span>gross profit ดีขึ้น:<br><b>$20M–$35M</b></span></div>
+
+      <div class="cell c-inv"><span class="ms">shield</span><span><b>Security, risk &amp; compliance</b>(Zero Trust, GRC) (−40% risk exposure)</span></div>
+      <div class="cell c-op noic">incident ค่า compliance และค่าปรับต่ำลง</div>
+      <div class="cell c-bo"><span class="ms">verified_user</span><span>risk cost ↓40%<br>compliance coverage ↑95%</span></div>
+      <div class="cell c-fi"><span class="ms">database</span><span>หลีกเลี่ยงความเสี่ยง/ค่าปรับ:<br><b>$5M–$10M</b></span></div>
+
+      <div class="cell c-inv"><span class="ms">groups</span><span><b>Operating model &amp; org enablement</b>(product, platform, shared svc.)</span></div>
+      <div class="cell c-op noic">ส่งมอบเร็วขึ้น ใช้ทรัพยากรคุ้มขึ้น</div>
+      <div class="cell c-bo"><span class="ms">groups</span><span>productivity ↑30–50%<br>time-to-market ↓30–50%</span></div>
+      <div class="cell c-fi"><span class="ms">database</span><span>ประสิทธิภาพและ capacity:<br><b>$5M–$12M</b></span></div>
+
+      <div class="ebit"><span class="ms">trending_up</span><span class="t">EBITDA Impact<br><small>(ตัวอย่าง)</small></span><span class="big">+3 – 6</span><span>percentage points</span><span class="big">$65M – $115M</span><span>EBITDA ดีขึ้น (12–24 เดือน)</span><span>จาก 12% → 15–18% EBITDA margin</span><span class="roi">2.5x – 4.0x<small>EA investment ROI</small></span></div>
+    </div></div></section>
+
+    <section class="p"><h2>8. EBITDA Driver Model</h2><div class="pb drv">
+      <div class="top">EBITDA<small>(รายได้ − ต้นทุนดำเนินงาน)</small></div>
+      <div class="two">
+        <div class="col up"><h3>EBITDA ↑<small>(เพิ่ม)</small></h3><ul><li><span class="ms">arrow_upward</span><span>Revenue growth<span>(+5–10%)</span></span></li><li><span class="ms">arrow_upward</span><span>Gross margin<span>(+1–2 pp)</span></span></li><li><span class="ms">arrow_upward</span><span>Asset utilization<span>(+20–40%)</span></span></li><li><span class="ms">arrow_upward</span><span>Productivity<span>(+30–50%)</span></span></li><li><span class="ms">arrow_upward</span><span>Time-to-market<span>(−30–50%)</span></span></li></ul></div>
+        <div class="col dn"><h3>EBITDA ↓<small>(ลด)</small></h3><ul><li><span class="ms">arrow_downward</span><span>Run &amp; support cost<span>(−20–30%)</span></span></li><li><span class="ms">arrow_downward</span><span>Technology TCO<span>(−20–30%)</span></span></li><li><span class="ms">arrow_downward</span><span>Process cost<span>(−30–50%)</span></span></li><li><span class="ms">arrow_downward</span><span>Risk &amp; penalty<span>(−40%)</span></span></li><li><span class="ms">arrow_downward</span><span>Technical debt<span>(−30–50%)</span></span></li></ul></div>
+      </div>
+    </div></section>
+  </div>
+
+  <div class="row r3">
+    <section class="p"><h2>9. Roadmap 12–24 เดือน</h2><div class="pb rmw"><div class="rm">
+      <div><div class="ph" style="--c:var(--blue)">Phase 0<small>(0–1M) Mobilize</small></div><ul><li>ให้ stakeholder เห็นตรงกัน</li><li>กำหนดเป้า EBITDA</li><li>ตั้ง EA control tower</li></ul></div>
+      <div><div class="ph" style="--c:var(--teal)">Phase 1<small>(1–3M) Assess &amp; Baseline</small></div><ul><li>baseline แอป ต้นทุน capability</li><li>หา value levers</li><li>จัดลำดับการลงทุน EA</li></ul></div>
+      <div><div class="ph" style="--c:var(--green)">Phase 2<small>(3–9M) Design &amp; Build</small></div><ul><li>Target architecture</li><li>แผน modernization</li><li>ออกแบบ platform และ data</li><li>Business case &amp; ROI</li></ul></div>
+      <div><div class="ph" style="--c:var(--orange)">Phase 3<small>(9–18M) Execute &amp; Realize</small></div><ul><li>Rationalize &amp; modernize</li><li>Automate &amp; optimize</li><li>Migrate &amp; consolidate</li><li>ติดตามผล EBITDA</li></ul></div>
+      <div><div class="ph" style="--c:var(--purple)">Phase 4<small>(18–24M) Scale &amp; Sustain</small></div><ul><li>ขยายทั้งองค์กร</li><li>ทำ EA ให้เป็นระบบ</li><li>ติดตามมูลค่าต่อเนื่อง</li><li>ได้ EBITDA +3–6 pp</li></ul></div>
+    </div></div></section>
+
+    <section class="p"><h2>10. สรุปการลงทุนและการเงิน (ตัวอย่าง)</h2><div class="pb tw"><table>
+      <thead><tr><th>ด้านการลงทุน EA</th><th>Investment<br>(12–24M)</th><th>Annual Benefit</th><th>EBITDA Impact</th><th>ROI</th></tr></thead>
+      <tbody>
+        <tr><td>Application modernization</td><td>$20M – $30M</td><td>$15M – $25M</td><td>+0.8 – 1.3 pp</td><td>2.5x – 3.0x</td></tr>
+        <tr><td>Platform &amp; cloud optimization</td><td>$10M – $18M</td><td>$12M – $18M</td><td>+0.6 – 1.0 pp</td><td>2.2x – 3.6x</td></tr>
+        <tr><td>Process &amp; automation (AI/GenAI)</td><td>$8M – $15M</td><td>$8M – $15M</td><td>+0.4 – 0.8 pp</td><td>2.0x – 3.5x</td></tr>
+        <tr><td>Data &amp; analytics</td><td>$12M – $20M</td><td>$20M – $35M</td><td>+1.0 – 1.8 pp</td><td>2.5x – 4.0x</td></tr>
+        <tr><td>Security &amp; compliance</td><td>$5M – $10M</td><td>$5M – $10M</td><td>+0.2 – 0.5 pp</td><td>2.0x – 3.0x</td></tr>
+        <tr><td>Operating model &amp; enablers</td><td>$5M – $10M</td><td>$5M – $12M</td><td>+0.3 – 0.6 pp</td><td>2.0x – 3.5x</td></tr>
+        <tr class="tot"><td>Total EA Investment</td><td>$60M – $103M</td><td>$65M – $115M</td><td>+3.0 – 6.0 pp</td><td>2.5x – 4.0x</td></tr>
+      </tbody>
+    </table></div></section>
+
+    <section class="p"><h2>11. Key KPI Dashboard (Baseline → Target)</h2><div class="pb kpi">
+      <div><span class="ms">bar_chart</span><b>EBITDA margin</b><span>12% → 15–18%</span><em>(+3–6 pp)</em></div>
+      <div><span class="ms">database</span><b>Tech cost / revenue</b><span>7.9% → 5.5–6.5%</span><em>(−20–30%)</em></div>
+      <div><span class="ms">code</span><b>Apps in portfolio</b><span>1,240 → ≤870</span><em>(−30–50%)</em></div>
+      <div><span class="ms">speed</span><b>Time-to-market</b><span>12 wks → 6–8 wks</span><em>(−30–50%)</em></div>
+      <div><span class="ms">settings</span><b>Process automation</b><span>20% → 50–70%</span><em>(+30–50 pp)</em></div>
+      <div><span class="ms">verified_user</span><b>Compliance coverage</b><span>82% → ≥95%</span><em>(+13 pp)</em></div>
+      <div><span class="ms">bar_chart</span><b>Investment ROI</b><span>1.0x → 2.5–4.0x</span><em>(≥150–300%)</em></div>
+      <div><span class="ms">target</span><b>Benefit realization</b><span>0% → ≥90%</span><em>(12–24 months)</em></div>
+    </div></section>
+  </div>
+
+  <div class="disc"><span class="ms" aria-hidden="true">warning</span><span><b>Disclaimer:</b> ตัวเลขการเงิน เปอร์เซ็นต์ ROI และผลต่อ EBITDA ทั้งหมดเป็นสมมติฐานจาก benchmark ทั่วไป ผลจริงขึ้นกับอุตสาหกรรม โมเดลธุรกิจ ตลาด เทคโนโลยี และขอบเขตการดำเนินงาน</span></div>
+  <p class="credit">ฉบับแปลภาษาไทย อ้างอิงโครงและสีจากภาพ "Connecting Enterprise Architecture Investments Directly to EBITDA" (ผู้เขียนไม่ระบุ) · ตัวเลขตามภาพต้นฉบับ ซึ่งบางจุดขัดกันเอง เช่น $65–115M คิดเป็น 1.7–3.0 pp ไม่ใช่ 3–6 pp ดูรายละเอียดในโน้ต</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>First 30 Days Diagnosis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: a doctor's 30-day chart — a strip of 30 day-cells coloured by phase, then principles, 8 dimensions, symptom vs root cause, deliverables, warning signs, who to talk to, and speed by situation */
+:root {
+  --bg: #f1f4f6;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --muted: #59657a;
+  --line: #d5dce4;
+  --p1: #6b7a90;
+  --p2: #2a64b0;
+  --p3: #0f7c78;
+  --p4: #6a46a8;
+  --p5: #b26b12;
+  --p6: #2d7d45;
+  --sym: #b4442c;
+  --sym-tint: #fae7e2;
+  --root-tint: #e2f0ec;
+  --warn: #b98112;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1318; --surface: #171d25; --ink: #e6ebf1; --muted: #a0abbb; --line: #2a3340;
+    --p1: #a2afc2; --p2: #86ade8; --p3: #52c2bd; --p4: #b99be3; --p5: #e2ad5f; --p6: #70c487;
+    --sym: #ef8a70; --sym-tint: #3a1f1a; --root-tint: #13302b; --warn: #e5b955; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1318; --surface: #171d25; --ink: #e6ebf1; --muted: #a0abbb; --line: #2a3340;
+  --p1: #a2afc2; --p2: #86ade8; --p3: #52c2bd; --p4: #b99be3; --p5: #e2ad5f; --p6: #70c487;
+  --sym: #ef8a70; --sym-tint: #3a1f1a; --root-tint: #13302b; --warn: #e5b955; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.bigq { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; max-width: 720px; }
+.bigq .ms { color: var(--p3); font-size: 26px; }
+.bigq b { font-size: 18px; display: block; }
+.bigq span { font-size: 13px; color: var(--muted); }
+
+/* day strip */
+.strip { display: grid; grid-template-columns: repeat(30, minmax(0,1fr)); gap: 3px; }
+.d { height: 34px; border-radius: 4px; background: var(--c); display: grid; place-items: center; font-size: 10px; color: var(--surface); font-weight: 600; font-variant-numeric: tabular-nums; position: relative; }
+.d.mark::after { content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.phases { margin-top: 12px; display: grid; grid-template-columns: 3fr 7fr 5fr 5fr 5fr 5fr; gap: 6px; }
+.ph { border-top: 4px solid var(--c); padding-top: 8px; display: grid; gap: 2px; align-content: start; min-width: 0; }
+.ph b { font-size: 14px; color: var(--c); }
+.ph .dd { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ph p { font-size: 12px; color: var(--ink); }
+.c1 { --c: var(--p1); } .c2 { --c: var(--p2); } .c3 { --c: var(--p3); } .c4 { --c: var(--p4); } .c5 { --c: var(--p5); } .c6 { --c: var(--p6); }
+.rhythm { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
+.rhythm span { display: inline-flex; gap: 6px; align-items: center; }
+.rhythm .ms { font-size: 18px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); display: inline-block; }
+
+/* principles */
+.prin { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.pr { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 8px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.pr .ms { font-size: 22px; color: var(--p2); }
+
+/* dimensions */
+.dims { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.dim { display: grid; gap: 6px; align-content: start; }
+.dim .ms { font-size: 26px; color: var(--p3); }
+.dim p { font-size: 12px; color: var(--muted); }
+.dim .out { font-size: 12px; font-weight: 600; color: var(--p3); border-top: 1px dashed var(--line); padding-top: 6px; }
+
+/* symptom vs root */
+.sr { display: grid; gap: 10px; }
+.srow { display: grid; grid-template-columns: minmax(0,1fr) 36px minmax(0,1fr); gap: 8px; align-items: stretch; }
+.sy, .rc { border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; }
+.sy { background: var(--sym-tint); }
+.sy .lab { color: var(--sym); }
+.rc { background: var(--root-tint); }
+.rc .lab { color: var(--p3); }
+.sr .lab { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.sr b { font-size: 15px; }
+.srow .arrow { display: grid; place-items: center; color: var(--muted); }
+.srnote { font-size: 13px; color: var(--muted); }
+
+/* deliverables + warnings */
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.list li { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 8px; font-size: 14px; }
+.list.del .ms { color: var(--p6); font-size: 20px; }
+.list.warnl .ms { color: var(--warn); font-size: 20px; }
+.two h3 { margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+.two h3 .ms { font-size: 22px; }
+
+/* stakeholders */
+.rings { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.ring { display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--c); }
+.ring ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+
+/* stars */
+.stars { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.st { display: grid; gap: 6px; align-content: start; }
+.st b { font-size: 14px; }
+.st p { font-size: 12px; color: var(--muted); }
+.speed { display: flex; gap: 3px; }
+.speed i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); display: block; }
+.speed i.on { background: var(--p5); }
+.starnote { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .phases { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 12px; }
+  .prin, .dims, .rings { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .two { grid-template-columns: minmax(0,1fr); }
+  .stars { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .d { font-size: 0; height: 26px; }
+}
+@media (max-width: 640px) {
+  .strip { grid-template-columns: repeat(15, minmax(0,1fr)); }
+  .phases { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .srow { grid-template-columns: minmax(0,1fr); }
+  .srow .arrow { transform: rotate(90deg); height: 24px; }
+  .stars { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 440px) {
+  .prin, .dims, .rings, .stars, .phases { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">ผู้นำใหม่ · องค์กร 500+ คน · กรณียานยนต์</p>
+    <h1>30 วันแรก<br>วินิจฉัยก่อนเปลี่ยน</h1>
+    <p class="lead">ปัญหาที่ทุกคนพูดถึงมักเป็นแค่อาการ ถ้าปรับโครงสร้างก่อนเข้าใจ ปัญหาเดิมก็แค่ย้ายไปอยู่ที่อื่น</p>
+    <div class="bigq"><span class="ms" aria-hidden="true">quiz</span><div><b>คุณค่าถูกสร้างที่ไหน ถูกทำลายที่ไหน และทำไม</b><span>คำถามเดียวที่ใช้ถามทุกคน แทน "ควรเปลี่ยนอะไร"</span></div></div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">หกช่วงใน 30 วัน</p>
+      <h2>ฟัง เดินดู ทำแผนที่ วัด วิเคราะห์ สรุป</h2>
+    </div>
+    <div class="strip" role="img" aria-label="30 วันแบ่งเป็นหกช่วง">
+      <span class="d c1">1</span><span class="d c1">2</span><span class="d c1">3</span>
+      <span class="d c2">4</span><span class="d c2">5</span><span class="d c2">6</span><span class="d c2">7</span><span class="d c2">8</span><span class="d c2">9</span><span class="d c2 mark">10</span>
+      <span class="d c3">11</span><span class="d c3">12</span><span class="d c3">13</span><span class="d c3">14</span><span class="d c3">15</span>
+      <span class="d c4">16</span><span class="d c4">17</span><span class="d c4">18</span><span class="d c4">19</span><span class="d c4 mark">20</span>
+      <span class="d c5">21</span><span class="d c5">22</span><span class="d c5">23</span><span class="d c5">24</span><span class="d c5">25</span>
+      <span class="d c6">26</span><span class="d c6">27</span><span class="d c6">28</span><span class="d c6">29</span><span class="d c6 mark">30</span>
+    </div>
+    <div class="phases">
+      <div class="ph c1"><b>Prepare</b><span class="dd">วัน 1–3</span><p>mandate · รายงานเดิม · วางแผนคุย</p></div>
+      <div class="ph c2"><b>Discover</b><span class="dd">วัน 4–10</span><p>คุยผู้นำและทีม · เดินดูหน้างาน · pain point</p></div>
+      <div class="ph c3"><b>Map</b><span class="dd">วัน 11–15</span><p>value stream · capability · ระบบ · ข้อมูล · ซัพพลายเออร์</p></div>
+      <div class="ph c4"><b>Measure</b><span class="dd">วัน 16–20</span><p>baseline KPI · ต้นทุนและคุณค่า · maturity</p></div>
+      <div class="ph c5"><b>Analyse</b><span class="dd">วัน 21–25</span><p>ต้นเหตุ · ความเสี่ยง · quick wins · gap</p></div>
+      <div class="ph c6"><b>Synthesise</b><span class="dd">วัน 26–30</span><p>reality map · แผน 90 วัน · ตกลงกับผู้นำ</p></div>
+    </div>
+    <div class="rhythm">
+      <span><span class="ms" aria-hidden="true">today</span>ทุกวัน: ฟัง สังเกต จด</span>
+      <span><span class="ms" aria-hidden="true">date_range</span>ทุกสัปดาห์: สังเคราะห์และยืนยัน</span>
+      <span><span class="dot"></span>ทุก 10 วัน: แชร์ข้อสังเกตระหว่างทาง</span>
+      <span><span class="ms" aria-hidden="true">flag</span>วันที่ 30: นำเสนอและตกลงแผน 90 วัน</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">หลักคิดในการวินิจฉัย</p>
+      <h2>แปดข้อที่ทำให้คนยอมเล่าความจริง</h2>
+    </div>
+    <div class="prin">
+      <div class="pr"><span class="ms" aria-hidden="true">pan_tool</span><span>ไม่ fix ตั้งแต่วันแรก</span></div>
+      <div class="pr"><span class="ms" aria-hidden="true">account_tree</span><span>เข้าใจทั้งระบบ ไม่ใช่แค่ฝ่ายที่ถูกบ่น</span></div>
+      <div class="pr"><span class="ms" aria-hidden="true">groups</span><span>คุยกับคนทุกระดับ</span></div>
+      <div class="pr"><span class="ms" aria-hidden="true">analytics</span><span>ตามข้อมูล ไม่ใช่ความเห็น</span></div>
+      <div class="pr"><span class="ms" aria-hidden="true">route</span><span>ดูคุณค่าตลอดเส้นทาง</span></div>
+      <div class="pr"><span class="ms" aria-hidden="true">warning</span><span>หาความเสี่ยงก่อนโอกาส</span></div>
+      <div class="pr"><span class="ms" aria-hidden="true">hearing</span><span>สร้างความไว้ใจด้วยการฟัง</span></div>
+      <div class="pr"><span class="ms" aria-hidden="true">balance</span><span>พูดตามข้อเท็จจริง ไม่ใช่การเมือง</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">สิ่งที่ต้องเข้าใจ</p>
+      <h2>แปดมิติ แต่ละมิติได้ผลงานหนึ่งชิ้น</h2>
+    </div>
+    <div class="dims">
+      <article class="card dim"><span class="ms" aria-hidden="true">groups</span><h3>คนและองค์กร</h3><p>ทักษะ คนที่ขาดไม่ได้ attrition ผู้สืบทอด</p><span class="out">people heatmap</span></article>
+      <article class="card dim"><span class="ms" aria-hidden="true">flag</span><h3>ธุรกิจและกลยุทธ์</h3><p>ตัวขับมูลค่า ลูกค้า แรงกดดันต้นทุน กฎหมาย</p><span class="out">business context map</span></article>
+      <article class="card dim"><span class="ms" aria-hidden="true">directions_car</span><h3>ผลิตภัณฑ์และโปรแกรม</h3><p>รุ่นรถ software platform roadmap R&amp;D</p><span class="out">programme landscape</span></article>
+      <article class="card dim"><span class="ms" aria-hidden="true">dns</span><h3>เทคโนโลยี</h3><p>portfolio แอป integration หนี้เทคนิค</p><span class="out">technology map</span></article>
+      <article class="card dim"><span class="ms" aria-hidden="true">database</span><h3>ข้อมูลและ analytics</h3><p>เจ้าของ คุณภาพ governance AI/ML</p><span class="out">data map</span></article>
+      <article class="card dim"><span class="ms" aria-hidden="true">factory</span><h3>การผลิตและซัพพลายเชน</h3><p>โรงงาน MES/SCADA คุณภาพ ซัพพลายเออร์</p><span class="out">manufacturing &amp; SC map</span></article>
+      <article class="card dim"><span class="ms" aria-hidden="true">shield_lock</span><h3>ความเสี่ยงและ compliance</h3><p>cyber functional safety PDPA ความต่อเนื่อง</p><span class="out">risk heatmap</span></article>
+      <article class="card dim"><span class="ms" aria-hidden="true">payments</span><h3>การเงิน</h3><p>tech spend ต้นทุนต่อคัน cloud ROI โปรแกรม</p><span class="out">financial baseline</span></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">อาการ กับ ต้นเหตุ · ตัวอย่างประกอบ</p>
+      <h2>สิ่งที่ทุกคนบ่น มักไม่ใช่สิ่งที่ต้องแก้</h2>
+    </div>
+    <div class="sr">
+      <div class="srow">
+        <div class="sy"><span class="lab">อาการ</span><b>ทีมซอฟต์แวร์ส่งงานช้า</b></div>
+        <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="rc"><span class="lab">ต้นเหตุที่วัดได้</span><b>โค้ดเสร็จเร็ว แต่รอทดสอบบนรถจริงสองสัปดาห์</b></div>
+      </div>
+      <div class="srow">
+        <div class="sy"><span class="lab">อาการ</span><b>ระบบ MES ช้า ทุกกะต้องแก้มือ</b></div>
+        <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="rc"><span class="lab">ต้นเหตุที่วัดได้</span><b>ข้อมูลหลักชิ้นส่วนใน ERP กับ MES ไม่ตรงกัน</b></div>
+      </div>
+      <p class="srnote">ถ้าแก้ที่อาการ จะได้ทีมทดสอบเพิ่มหรือ MES ตัวใหม่ แต่ปัญหาเดิมยังอยู่ (ตัวอย่างสมมติ)</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="card">
+        <h3><span class="ms" aria-hidden="true">inventory</span>ส่งมอบวันที่ 30</h3>
+        <ul class="list del">
+          <li><span class="ms" aria-hidden="true">task_alt</span>Enterprise reality map</li>
+          <li><span class="ms" aria-hidden="true">task_alt</span>Baseline KPI ที่เจ้าของรับรอง</li>
+          <li><span class="ms" aria-hidden="true">task_alt</span>ปัญหาหลัก 10 ข้อพร้อมต้นเหตุ</li>
+          <li><span class="ms" aria-hidden="true">task_alt</span>Risk heat map</li>
+          <li><span class="ms" aria-hidden="true">task_alt</span>Capability gap</li>
+          <li><span class="ms" aria-hidden="true">task_alt</span>สุขภาพ portfolio เทคโนโลยี</li>
+          <li><span class="ms" aria-hidden="true">task_alt</span>แผน 90 วัน</li>
+          <li><span class="ms" aria-hidden="true">task_alt</span>ผู้นำเห็นตรงกันเรื่องลำดับความสำคัญ</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ms" aria-hidden="true">notification_important</span>สัญญาณเตือนที่มองหา</h3>
+        <ul class="list warnl">
+          <li><span class="ms" aria-hidden="true">error</span>คนเก่งลาออกจากตำแหน่งสำคัญ</li>
+          <li><span class="ms" aria-hidden="true">error</span>โปรเจกต์เยอะ priority ไม่ชัด</li>
+          <li><span class="ms" aria-hidden="true">error</span>test automation ต่ำ defect หลุดเยอะ</li>
+          <li><span class="ms" aria-hidden="true">error</span>หลายระบบทำงานซ้ำกัน</li>
+          <li><span class="ms" aria-hidden="true">error</span>ข้อมูลเป็นไซโล คุณภาพต่ำ</li>
+          <li><span class="ms" aria-hidden="true">error</span>ตัดสินใจช้า escalate บ่อย</li>
+          <li><span class="ms" aria-hidden="true">error</span>งานพึ่งคนไม่กี่คน</li>
+          <li><span class="ms" aria-hidden="true">error</span>ช่องโหว่ cyber · cloud ใช้เปล่าประโยชน์</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">คุยกับใคร</p>
+      <h2>ทุกระดับ ตั้งแต่บอร์ดถึงหน้างานและนอกองค์กร</h2>
+    </div>
+    <div class="rings">
+      <article class="card ring" style="--c: var(--p2)"><h3>ผู้บริหาร</h3><ul><li>บอร์ด CXO</li><li>ผู้นำหน่วยธุรกิจ</li><li>การเงิน จัดซื้อ</li></ul></article>
+      <article class="card ring" style="--c: var(--p3)"><h3>ผู้นำงาน</h3><ul><li>engineering และ architecture</li><li>product และ programme</li><li>โรงงานและปฏิบัติการ</li></ul></article>
+      <article class="card ring" style="--c: var(--p4)"><h3>หน้างาน</h3><ul><li>วิศวกร supervisor</li><li>IT data security</li></ul></article>
+      <article class="card ring" style="--c: var(--p5)"><h3>นอกองค์กร</h3><ul><li>ซัพพลายเออร์</li><li>พาร์ตเนอร์</li><li>ลูกค้า ดีลเลอร์</li></ul></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ปรับความเร็วตามสถานการณ์ (STARS · Watkins)</p>
+      <h2>30 วันไม่ใช่สูตรตายตัว</h2>
+    </div>
+    <div class="stars">
+      <article class="card st"><b>Startup</b><div class="speed"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>เริ่มจากศูนย์ วางคนและระบบใหม่</p></article>
+      <article class="card st"><b>Turnaround</b><div class="speed"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><p>วิกฤต ต้องย่นเวลาและตัดสินใจเร็ว</p></article>
+      <article class="card st"><b>Accelerated growth</b><div class="speed"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><p>โตเร็ว ต้องวางระบบให้ทัน</p></article>
+      <article class="card st"><b>Realignment</b><div class="speed"><i class="on"></i><i class="on"></i><i></i><i></i></div><p>ยังดีอยู่แต่กำลังไถล ต้องทำให้คนเห็นปัญหา</p></article>
+      <article class="card st"><b>Sustaining success</b><div class="speed"><i class="on"></i><i></i><i></i><i></i></div><p>ไปได้ดี ระวังอย่าทำลายสิ่งที่ดีอยู่</p></article>
+    </div>
+    <p class="starnote">แถบสีบอกความเร่งในการลงมือ (การตีความของเรา) · ห้าสถานการณ์มาจาก The First 90 Days ผ่านบทสรุป ไม่ได้อ่านจากหนังสือโดยตรง</p>
+  </section>
+
+  <footer class="close">
+    <p class="quote">ความน่าเชื่อถือของผู้นำใหม่มาจากความเข้าใจที่ทุกคนยอมรับ ไม่ได้มาจากความเร็วในการเปลี่ยน</p>
+    <p class="src">ที่มา: โน้ต “30 วันแรก — วินิจฉัยองค์กร 500+ คนก่อนเปลี่ยนอะไร” (13 พ.ย. 2026) จาก infographic และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · STARS ของ Watkins ผ่านบทสรุป (Shortform, ClickUp) · ตัวอย่างอาการกับต้นเหตุเป็นเคสสมมติ · แถบความเร็วใน STARS เป็นการตีความ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

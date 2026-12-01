@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field CTO ถือทั้งเส้น</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: the signature is the deal line itself — 8 steps from client intelligence to value, with brackets showing
+   who usually owns which stretch and that the Field CTO holds the whole line. Then gates, numbers drawn to scale, scorecard. */
+:root { --bg:#f4f5f7; --paper:#ffffff; --ink:#18202b; --muted:#5b6573; --rule:#dde1e7;
+  --a:#1f4e8c; --a-soft:#e3ecf8; --b:#127a6b; --b-soft:#dcf1ec; --c:#b7791f; --c-soft:#f7ecd7; --alert:#c0392b; --alert-soft:#f8e1de; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11151b; --paper:#1a2029; --ink:#e8ecf2; --muted:#9aa5b4; --rule:#2c3440;
+  --a:#7fa8e0; --a-soft:#1d2b40; --b:#5cc4b0; --b-soft:#163a34; --c:#e0b25c; --c-soft:#3a2f1a; --alert:#f08273; --alert-soft:#41221e; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#11151b; --paper:#1a2029; --ink:#e8ecf2; --muted:#9aa5b4; --rule:#2c3440;
+  --a:#7fa8e0; --a-soft:#1d2b40; --b:#5cc4b0; --b-soft:#163a34; --c:#e0b25c; --c-soft:#3a2f1a; --alert:#f08273; --alert-soft:#41221e; color-scheme: dark; }
+.line { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px 6px; }
+.st { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:10px 10px 12px; font-size:14px; line-height:1.35; min-width:0; }
+.st b { display:block; font-size:15px; margin-bottom:4px; }
+.st .n { font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.st.dl { border-color:var(--b); background:var(--b-soft); }
+.br { grid-row:2; border-top:3px solid currentColor; padding-top:6px; font-size:14px; font-weight:600; }
+.br small { font-weight:400; color:var(--muted); }
+.br.sell { grid-column:1 / 8; color:var(--a); }
+.br.del { grid-column:8 / 9; color:var(--b); }
+.br.all { grid-row:3; grid-column:1 / -1; color:var(--c); border-top-width:5px; font-size:16px; }
+.gates { display:grid; }
+.gate { display:grid; grid-template-columns:64px minmax(0,1fr) minmax(0,1.3fr); gap:16px; align-items:baseline; padding:14px 0; border-top:1px solid var(--rule); }
+.gate:first-child { border-top:0; }
+.gate .k { font-size:26px; font-weight:700; color:var(--a); }
+.gate b { font-size:17px; }
+.gate span { color:var(--muted); font-size:15px; }
+.stack { display:flex; height:34px; border-radius:6px; overflow:hidden; }
+.stack i { display:block; border-right:2px solid var(--paper); }
+.ws { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px 18px; font-size:14px; margin-top:10px; }
+.ws span { display:flex; gap:8px; align-items:center; }
+.ws i { width:12px; height:12px; border-radius:3px; flex:none; }
+.bars { display:grid; gap:12px; margin-top:6px; }
+.bars .row { display:grid; grid-template-columns:170px minmax(0,1fr); gap:14px; align-items:center; font-size:15px; }
+.bars .t { height:26px; background:transparent; }
+.bars .t i { display:block; height:100%; border-radius:4px; }
+.roi { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:8px; }
+.roi div { border-top:3px solid var(--b); padding-top:8px; font-size:15px; }
+.roi div.bad { border-color:var(--alert); }
+.roi b { display:block; font-size:24px; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.two h3 { display:flex; gap:8px; align-items:center; }
+.two ul { margin:0; padding:0; list-style:none; }
+.two li { padding:9px 0; border-top:1px solid var(--rule); font-size:15px; display:flex; justify-content:space-between; gap:12px; }
+.two li em { font-style:normal; color:var(--muted); white-space:nowrap; }
+.route { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media (max-width:760px) {
+  .line { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .br, .br.sell, .br.del, .br.all { grid-row:auto; grid-column:1 / -1; }
+  .gate { grid-template-columns:52px minmax(0,1fr); }
+  .gate > span:last-child { grid-column:2; }
+  .ws, .two, .roi { grid-template-columns:minmax(0,1fr); }
+  .bars .row { grid-template-columns:minmax(0,1fr); gap:4px; }
+  .route { grid-template-columns:minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Field CTO operating model</p>
+    <h1>ปัญหาก่อน · ตัวเลขยืนได้ · ขายเท่าที่ส่งได้</h1>
+    <p class="lead">Field CTO คือคนที่พาโจทย์ธุรกิจของลูกค้าไปจนถึงมูลค่าที่วัดได้ คุยกับผู้บริหาร ออกแบบ คิดราคา และยังรับผิดชอบว่าทีมส่งมอบทำได้ตามที่สัญญาไว้</p>
+    <div class="line" role="img" aria-label="8 ขั้นจาก client intelligence ถึง delivery โดย Field CTO ดูแลทั้งเส้น">
+      <div class="st"><span class="n">1</span><b>Client intelligence</b>ตลาด บัญชีลูกค้า เทคโนโลยี</div>
+      <div class="st"><span class="n">2</span><b>Executive discovery</b>ปัญหา โอกาส มูลค่า</div>
+      <div class="st"><span class="n">3</span><b>Qualification</b>fit งบ ทำได้จริง จุดต่าง</div>
+      <div class="st"><span class="n">4</span><b>Solution architecture</b>platform, AI, data, integration</div>
+      <div class="st"><span class="n">5</span><b>Commercial engineering</b>ต้นทุน margin ROI ราคา</div>
+      <div class="st"><span class="n">6</span><b>Partner co-create</b>solution ร่วม co-sell</div>
+      <div class="st"><span class="n">7</span><b>Pursuit &amp; proposal</b>workshop, PoV, นำเสนอ</div>
+      <div class="st dl"><span class="n">8</span><b>Delivery &amp; value</b>ทำ ขยาย ใช้จริง วัดผล</div>
+      <p class="br sell">ทีมขายและ presales มักดูแลถึงตรงนี้ <small>(ความเห็น)</small></p>
+      <p class="br del">ทีมส่งมอบ</p>
+      <p class="br all">Field CTO ถือทั้งเส้น ตั้งแต่ฟังปัญหาจนวัดผลหลัง go-live</p>
+    </div>
+    <p class="cap">ลำดับ 8 ขั้นตามภาพต้นฉบับ · ถ้าคนที่ประมาณการไม่อยู่ตอนส่งมอบ ตัวเลขในข้อเสนอจะไม่มีใครรับผิดชอบ</p>
+  </section>
+
+  <section>
+    <h2>5 มิติที่คนคนเดียวต้องถือ</h2>
+    <p class="sub">ปกติแยกกันอยู่หลายตำแหน่ง Field CTO ต่อให้เป็นเส้นเดียว</p>
+    <div class="panel scroll"><table class="t">
+      <thead><tr><th>มิติ</th><th>ทำอะไร</th><th>ผลที่จับต้องได้</th></tr></thead>
+      <tbody>
+        <tr><td><b>Client advisory</b></td><td>ฟังและตีตัวเลขให้ปัญหาของผู้บริหาร</td><td>roadmap และ business case</td></tr>
+        <tr><td><b>Strategic pursuits</b></td><td>วางแผนบัญชีลูกค้า สร้างจุดต่าง นำ workshop และ proposal</td><td>ดีลที่ชนะ</td></tr>
+        <tr><td><b>Solution architecture</b></td><td>ออกแบบ data, AI, cloud และคุมมาตรฐานการออกแบบ</td><td>reference architecture</td></tr>
+        <tr><td><b>Partner ecosystem</b></td><td>ทำ solution ร่วมกับ hyperscaler และ ISV, co-sell</td><td>pipeline ร่วมกับ partner</td></tr>
+        <tr><td><b>Delivery leadership</b></td><td>ส่งต่อจากขายสู่ส่งมอบ คุมความเสี่ยงและ margin ติดตามผลประโยชน์</td><td>โครงการที่ตรงเวลาและงบ</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>5 ประตูก่อนลงแรงกับดีล</h2>
+    <p class="sub">ตอบประตูไหนไม่ได้ ให้กลับไปทำ discovery ก่อนออกแบบ</p>
+    <div class="panel"><div class="gates">
+      <div class="gate"><span class="k">G1</span><b>Relevance</b><span>ตรงกลยุทธ์ไหม มีผลธุรกิจ มี executive sponsor</span></div>
+      <div class="gate"><span class="k">G2</span><b>Commercial</b><span>มีงบ รู้ว่าใครตัดสินใจ รู้ไทม์ไลน์จัดซื้อ</span></div>
+      <div class="gate"><span class="k">G3</span><b>Technical</b><span>ข้อมูลพร้อมไหม integration ทำได้ไหม platform เหมาะไหม</span></div>
+      <div class="gate"><span class="k">G4</span><b>Differentiation</b><span>จุดต่าง accelerator, IP หรือแรงหนุนจาก partner</span></div>
+      <div class="gate"><span class="k">G5</span><b>Delivery</b><span>แรงคน ความสามารถ margin ความเสี่ยง พร้อมส่งมอบไหม</span></div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>ตัวเลขต้องยืนได้ <span class="tag">ตัวอย่างจากภาพ</span></h2>
+    <p class="sub">ดีลตัวอย่าง $10M แยก 9 workstream วาดตามสัดส่วนจริง</p>
+    <div class="panel">
+      <div class="stack" role="img" aria-label="ต้นทุน 9 workstream รวม 10 ล้านดอลลาร์">
+        <i style="width:7.5%;background:var(--a)"></i><i style="width:20%;background:#3f6fb0"></i><i style="width:12.5%;background:#6d93c8"></i><i style="width:20%;background:var(--b)"></i><i style="width:10%;background:#4fa293"></i><i style="width:10%;background:#86c2b6"></i><i style="width:7.5%;background:var(--c)"></i><i style="width:7.5%;background:#d1a55a"></i><i style="width:5%;background:var(--muted)"></i>
+      </div>
+      <div class="ws">
+        <span><i style="background:var(--a)"></i>Data assessment $0.75M</span>
+        <span><i style="background:#3f6fb0"></i>Data platform $2.00M</span>
+        <span><i style="background:#6d93c8"></i>Cloud engineering $1.25M</span>
+        <span><i style="background:var(--b)"></i>AI &amp; GenAI platform $2.00M</span>
+        <span><i style="background:#4fa293"></i>Integration $1.00M</span>
+        <span><i style="background:#86c2b6"></i>MLOps/LLMOps $1.00M</span>
+        <span><i style="background:var(--c)"></i>Security &amp; governance $0.75M</span>
+        <span><i style="background:#d1a55a"></i>PMO &amp; testing $0.75M</span>
+        <span><i style="background:var(--muted)"></i>Contingency $0.50M</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Business case ของลูกค้า: ลงทุนเทียบผลประโยชน์</h3>
+      <div class="bars" role="img" aria-label="ลงทุน 10 ล้าน ประโยชน์ 12 ล้านต่อปี 36 ล้านใน 3 ปี">
+        <div class="row"><span>ลงทุน $10M</span><span class="t"><i style="width:27.8%;background:var(--alert)"></i></span></div>
+        <div class="row"><span>ประโยชน์ต่อปี $12M</span><span class="t"><i style="width:33.3%;background:var(--b)"></i></span></div>
+        <div class="row"><span>ประโยชน์ 3 ปี $36M</span><span class="t"><i style="width:100%;background:var(--b)"></i></span></div>
+      </div>
+      <div class="roi">
+        <div><b>คืนทุนราว 10 เดือน</b>10 ÷ 12 × 12 ตรงกับ 9–12 เดือนในภาพ</div>
+        <div class="bad"><b>ROI 3 ปี 260% ไม่ใช่ 120%</b>(36 − 10) ÷ 10 · จะได้ 120% ต้องมีค่าดำเนินการราว $14M ที่ภาพไม่แสดง</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>วัดทั้งปลายขายและปลายส่งมอบ <span class="tag">เป้าตัวอย่าง</span></h2>
+    <div class="two">
+      <div><h3><span class="ms" aria-hidden="true">trending_up</span>ฝั่งชนะดีล</h3><ul>
+        <li>Strategic pipeline<em>$20–40M</em></li><li>Technical win rate<em>40–50%</em></li><li>Workshop conversion<em>30–40%</em></li><li>Joint pipeline กับ partner<em>$10–20M</em></li><li>ความสัมพันธ์ระดับ C-suite<em>15–25</em></li></ul></div>
+      <div><h3><span class="ms" aria-hidden="true">task_alt</span>ฝั่งส่งมอบได้จริง</h3><ul>
+        <li>Estimation variance<em>&lt; 10–15%</em></li><li>Gross margin<em>25–35%</em></li><li>Delivery predictability<em>90–95%</em></li><li>Benefits realization<em>ตรวจรายไตรมาส</em></li><li>Account expansion<em>โต 10–30%</em></li></ul></div>
+    </div>
+    <p class="cap">ถ้าวัดแค่คอลัมน์ซ้าย จะได้ดีลที่ทำไม่ได้</p>
+  </section>
+
+  <section>
+    <h2>90 วันแรกของ Field CTO</h2>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">travel_explore</span></span><b>วัน 1–30 · เข้าใจ</b><span class="d">map บัญชีลูกค้า ทบทวนดีล ประเมิน offering</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">construction</span></span><b>วัน 31–60 · สร้าง asset</b><span class="d">industry blueprint, reference architecture, commercial model, workshop</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">flag</span></span><b>วัน 61–90 · สร้างแรงขับ</b><span class="d">คุยผู้บริหาร ทำ proposal สร้าง qualified pipeline</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>อ่านอย่างระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">calculate</span>ตัวเลขในภาพไม่ลงกัน</span><p>ROI 3 ปีเขียนไว้ 120% แต่คิดจากตัวเลขในภาพได้ 260% ก่อนเอาไปใช้ ต้องคิดใหม่เอง</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>เป็นโมเดลฝั่งผู้ขาย</span><p>KPI หลักคือ pipeline และ margin ลูกค้าดูว่าเขายอมตัดดีลที่ไม่พร้อมไหม</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">groups</span>คนเดียวทำครบยาก</span><p>ทางที่เป็นจริงคือทีมเล็กที่มีคนหนึ่งถือภาพรวมทั้งเส้น <span class="tag">ความเห็น</span></p></div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ข้อเสนอล่าสุดที่คุณส่งลูกค้า ใครจะรับผิดชอบตัวเลขนั้นหลังเซ็นสัญญา</p>
+    <p class="src">ที่มา: infographic "The Field CTO Operating Model" และโพสต์ประกอบ (ผู้เขียนไม่ระบุ) · ตัวเลขทั้งหมดเป็นตัวอย่างตามที่ผู้เขียนระบุ · การคำนวณ ROI ตรวจเอง</p>
+  </section>
+</main>
+
+</body>
+</html>

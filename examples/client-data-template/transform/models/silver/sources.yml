@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: bronze
+    description: "ข้อมูลดิบที่ dlt โหลดมา (pipelines/) ห้ามแก้ตรง"
+    tables:
+      - name: orders
+      - name: customers

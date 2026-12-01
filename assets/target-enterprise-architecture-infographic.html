@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Target Enterprise Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: city-plan stack — seven horizontal layers (business on top, foundation at the bottom) with a cross-cutting rail, then the contract idea, value streams, availability tiers, the missing path, checks and a cut-down example */
+:root {
+  --bg: #f2f3f6;
+  --surface: #ffffff;
+  --ink: #1a2030;
+  --muted: #5b6377;
+  --line: #d7dbe4;
+  --biz: #6a3fa0;
+  --app: #2457a6;
+  --data: #0d7a72;
+  --plat: #4b5d78;
+  --found: #8a5512;
+  --biz-tint: #efe8f8;
+  --app-tint: #e6eef9;
+  --data-tint: #e0f2f0;
+  --plat-tint: #e9edf3;
+  --found-tint: #f7ecdb;
+  --good: #2e7d40;
+  --gap: #b4442c;
+  --warn: #b98112;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f121a; --surface: #171c27; --ink: #e6e9f1; --muted: #a0a8bb; --line: #2a3141;
+    --biz: #b99ae6; --app: #86aeea; --data: #55c3b8; --plat: #a5b4cc; --found: #e2ac5f;
+    --biz-tint: #251c36; --app-tint: #172438; --data-tint: #12302d; --plat-tint: #1e2532; --found-tint: #33261a;
+    --good: #6cc27d; --gap: #ef8a70; --warn: #e5b955; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f121a; --surface: #171c27; --ink: #e6e9f1; --muted: #a0a8bb; --line: #2a3141;
+  --biz: #b99ae6; --app: #86aeea; --data: #55c3b8; --plat: #a5b4cc; --found: #e2ac5f;
+  --biz-tint: #251c36; --app-tint: #172438; --data-tint: #12302d; --plat-tint: #1e2532; --found-tint: #33261a;
+  --good: #6cc27d; --gap: #ef8a70; --warn: #e5b955; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.traits { display: flex; flex-wrap: wrap; gap: 6px; }
+.traits span { font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+
+/* problem */
+.problem { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.pcard { display: grid; gap: 8px; align-content: start; }
+.pcard .ms { color: var(--gap); font-size: 28px; }
+.pcard b { font-size: 17px; }
+.pcard p { font-size: 14px; color: var(--muted); }
+
+/* stack */
+.stackwrap { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 14px; align-items: stretch; }
+.stack { display: grid; gap: 6px; }
+.layer { display: grid; grid-template-columns: 150px minmax(0,1fr); border-radius: 10px; overflow: hidden; background: var(--t); }
+.layer .name { background: var(--c); color: var(--surface); padding: 10px 12px; display: grid; align-content: center; gap: 2px; }
+.layer .name b { font-size: 14px; line-height: 1.3; }
+.layer .name span { font-size: 11px; opacity: .9; }
+.layer .body { padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-content: center; }
+.chip { font-size: 12px; background: var(--surface); border-radius: 6px; padding: 2px 8px; border: 1px solid var(--line); }
+.chip.key { border-color: var(--c); color: var(--c); font-weight: 600; }
+.l-biz { --c: var(--biz); --t: var(--biz-tint); }
+.l-app { --c: var(--app); --t: var(--app-tint); }
+.l-data { --c: var(--data); --t: var(--data-tint); }
+.l-plat { --c: var(--plat); --t: var(--plat-tint); }
+.l-found { --c: var(--found); --t: var(--found-tint); }
+.contract { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--app); border: 2px dashed var(--app); border-radius: 10px; padding: 6px 10px; text-align: center; }
+.contract .ms { font-size: 20px; }
+.rail { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 12px; align-content: start; }
+.rail h3 { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.rail h3 .ms { font-size: 20px; color: var(--muted); }
+.rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rail li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; font-size: 13px; }
+.rail li .ms { font-size: 20px; color: var(--muted); }
+.rail li b { display: block; font-size: 13px; }
+.rail li span.d { color: var(--muted); font-size: 12px; }
+.dir { margin-top: 8px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.dir .ms { font-size: 18px; }
+
+/* point-to-point vs contract */
+.ptp { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.ptp .card { display: grid; gap: 10px; align-content: start; }
+.ptp svg { width: 100%; max-width: 260px; height: auto; justify-self: center; }
+.ptp .stat { display: flex; align-items: baseline; gap: 8px; }
+.ptp .stat b { font-size: 32px; font-variant-numeric: tabular-nums; }
+.ptp .bad b { color: var(--gap); }
+.ptp .ok b { color: var(--good); }
+.ptp p { font-size: 14px; color: var(--muted); }
+
+/* value streams */
+.vs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.v { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--biz); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
+.v b { font-size: 14px; }
+.v span { font-size: 12px; color: var(--muted); }
+
+/* availability */
+.avail { display: grid; gap: 12px; }
+.arow { display: grid; grid-template-columns: 90px minmax(0,1fr) 120px; gap: 12px; align-items: center; }
+.arow .pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+.arow .bar { height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+.arow .bar i { display: block; height: 100%; background: var(--c); border-radius: 7px; min-width: 4px; }
+.arow .dt { font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+.arow .who { grid-column: 2 / 4; font-size: 12px; color: var(--muted); margin-top: -8px; }
+.anote { font-size: 13px; color: var(--muted); }
+
+/* path */
+.path { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.pstep { display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--c); }
+.pstep .ms { font-size: 24px; color: var(--c); }
+.pstep p { font-size: 13px; color: var(--muted); }
+.pstep .tag { font-size: 11px; font-weight: 600; color: var(--gap); }
+
+/* checks */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.chk { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.chk .ms { font-size: 24px; }
+.chk.bad .ms { color: var(--gap); } .chk.warn .ms { color: var(--warn); } .chk.ok .ms { color: var(--good); }
+.chk b { display: block; font-size: 15px; font-weight: 600; }
+.chk span { display: block; font-size: 13px; color: var(--muted); }
+
+/* cut */
+.cut { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.cut ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cut li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; font-size: 14px; }
+.cut .keep .ms { color: var(--good); font-size: 20px; }
+.cut .skip .ms { color: var(--muted); font-size: 20px; }
+.cut h3 { margin-bottom: 8px; }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .stackwrap { grid-template-columns: minmax(0,1fr); }
+  .rail ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .path { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .problem, .ptp, .checks, .cut { grid-template-columns: minmax(0,1fr); }
+  .layer { grid-template-columns: minmax(0,1fr); }
+  .rail ul { grid-template-columns: minmax(0,1fr); }
+  .arow { grid-template-columns: 70px minmax(0,1fr) 96px; }
+}
+@media (max-width: 440px) {
+  .path { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Target Enterprise Architecture</p>
+    <h1>เจ็ดชั้นที่ธุรกิจนำ<br>และต่อกันด้วยสัญญา</h1>
+    <p class="lead">ภาพเดียวที่โยงช่องทางลูกค้าไปจนถึงความปลอดภัยและการกำกับดูแล ให้แต่ละชั้นเปลี่ยนได้โดยไม่ต้องรื้อชั้นอื่น</p>
+    <div class="traits"><span>composable</span><span>API-first</span><span>event-driven</span><span>cloud-native</span><span>secure-by-design</span><span>AI-enabled</span></div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ทำไมต้องมีภาพเป้าหมาย</p>
+      <h2>Modernize ทีละส่วนแล้วยังติด</h2>
+    </div>
+    <div class="problem">
+      <article class="card pcard"><span class="ms" aria-hidden="true">account_tree</span><b>พัฒนาแยกกัน</b><p>แอป ข้อมูล integration และความปลอดภัยเดินคนละทาง</p></article>
+      <article class="card pcard"><span class="ms" aria-hidden="true">sync_alt</span><b>ต่อสายตรง</b><p>เปลี่ยนระบบเดียว กระทบทุกระบบที่ต่อไว้</p></article>
+      <article class="card pcard"><span class="ms" aria-hidden="true">smart_toy</span><b>AI ทำงานข้ามระบบไม่ได้</b><p>ไม่มี API ไม่มีสิทธิ์ ไม่มีข้อมูลที่ความหมายตรงกัน</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ภาพรวม</p>
+      <h2>เจ็ดชั้น และสิ่งที่ครอบทุกชั้น</h2>
+    </div>
+    <div class="stackwrap">
+      <div class="stack">
+        <div class="layer l-biz"><div class="name"><b>Experience</b><span>omnichannel</span></div><div class="body"><span class="chip">เว็บ</span><span class="chip">แอปมือถือ</span><span class="chip">partner portal</span><span class="chip">contact center</span><span class="chip">POS</span><span class="chip key">API สำหรับนักพัฒนา</span></div></div>
+        <div class="layer l-biz"><div class="name"><b>Business capability</b><span>composable</span></div><div class="body"><span class="chip">ลูกค้า</span><span class="chip">ขายและคำสั่งซื้อ</span><span class="chip">fulfillment</span><span class="chip">การเงิน</span><span class="chip">จัดซื้อ</span><span class="chip">คน</span><span class="chip key">master data · audit · policy</span></div></div>
+        <div class="layer l-biz"><div class="name"><b>Value stream</b><span>end-to-end</span></div><div class="body"><span class="chip">Lead to Cash</span><span class="chip">Order to Fulfill</span><span class="chip">Record to Report</span><span class="chip">+4 เส้น</span></div></div>
+        <div class="layer l-app"><div class="name"><b>Application</b><span>cloud-native</span></div><div class="body"><span class="chip">CRM · ERP · SCM · HCM</span><span class="chip">digital commerce</span><span class="chip">AI assistants</span><span class="chip key">API gateway</span><span class="chip key">integration hub · iPaaS</span></div></div>
+        <div class="contract"><span class="ms" aria-hidden="true">sync_alt</span>API-first &amp; event-driven: REST · async API · events · webhooks · streaming</div>
+        <div class="layer l-data"><div class="name"><b>Data &amp; AI</b><span>trusted</span></div><div class="body"><span class="chip">lake · warehouse · marts</span><span class="chip">feature store</span><span class="chip">MLOps / LLMOps</span><span class="chip key">catalog · lineage · glossary</span><span class="chip key">AI governance</span></div></div>
+        <div class="layer l-plat"><div class="name"><b>Platform</b><span>elastic · automated</span></div><div class="body"><span class="chip">public / hybrid cloud</span><span class="chip">Kubernetes · serverless</span><span class="chip">CI/CD · GitOps · IaC</span><span class="chip key">observability</span></div></div>
+        <div class="layer l-found"><div class="name"><b>Foundation</b><span>secure · governed</span></div><div class="body"><span class="chip key">IAM · SSO/MFA · PAM</span><span class="chip key">Zero Trust</span><span class="chip">governance</span><span class="chip">risk &amp; compliance</span><span class="chip key">FinOps</span></div></div>
+        <div class="dir"><span class="ms" aria-hidden="true">south</span>ชั้นบนกำหนดว่าต้องการอะไร ชั้นล่างให้บริการกับชั้นบน</div>
+      </div>
+      <aside class="rail">
+        <h3><span class="ms" aria-hidden="true">layers</span>ครอบทุกชั้น</h3>
+        <ul>
+          <li><span class="ms" aria-hidden="true">rule</span><div><b>หลักการ</b><span class="d">business outcome · security by design · reusable</span></div></li>
+          <li><span class="ms" aria-hidden="true">speed</span><div><b>Quality attributes</b><span class="d">availability · scalability · interoperability</span></div></li>
+          <li><span class="ms" aria-hidden="true">eco</span><div><b>Sustainability</b><span class="d">green IT · ใช้ทรัพยากรพอดี</span></div></li>
+          <li><span class="ms" aria-hidden="true">groups</span><div><b>Enablement</b><span class="d">self-service platform · CoE · training</span></div></li>
+          <li><span class="ms" aria-hidden="true">insights</span><div><b>วัดผล</b><span class="d">availability · deploy frequency · business KPI</span></div></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ต่อด้วยสัญญา · ตัวอย่างคำนวณ</p>
+      <h2>หกระบบ ต่อสายตรงกับต่อผ่านแกนกลาง</h2>
+    </div>
+    <div class="ptp">
+      <div class="card">
+        <svg viewBox="0 0 220 180" role="img" aria-label="หกระบบต่อกันทุกคู่ 15 เส้น">
+          <g stroke="var(--gap)" stroke-width="1.4" opacity=".7" fill="none">
+            <line x1="110" y1="20" x2="190" y2="65"/><line x1="110" y1="20" x2="190" y2="135"/><line x1="110" y1="20" x2="110" y2="160"/><line x1="110" y1="20" x2="30" y2="135"/><line x1="110" y1="20" x2="30" y2="65"/>
+            <line x1="190" y1="65" x2="190" y2="135"/><line x1="190" y1="65" x2="110" y2="160"/><line x1="190" y1="65" x2="30" y2="135"/><line x1="190" y1="65" x2="30" y2="65"/>
+            <line x1="190" y1="135" x2="110" y2="160"/><line x1="190" y1="135" x2="30" y2="135"/><line x1="190" y1="135" x2="30" y2="65"/>
+            <line x1="110" y1="160" x2="30" y2="135"/><line x1="110" y1="160" x2="30" y2="65"/>
+            <line x1="30" y1="135" x2="30" y2="65"/>
+          </g>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5">
+            <circle cx="110" cy="20" r="11"/><circle cx="190" cy="65" r="11"/><circle cx="190" cy="135" r="11"/><circle cx="110" cy="160" r="11"/><circle cx="30" cy="135" r="11"/><circle cx="30" cy="65" r="11"/>
+          </g>
+        </svg>
+        <div class="stat bad"><b>15</b><span>เส้นเชื่อม ที่ต้องดูแล</span></div>
+        <p>ต่อตรงทุกคู่ = n(n−1)/2 เปลี่ยนระบบเดียว ต้องแก้ทุกเส้นที่ต่อกับมัน</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 180" role="img" aria-label="หกระบบต่อผ่านแกนกลาง 6 เส้น">
+          <g stroke="var(--good)" stroke-width="1.6" fill="none">
+            <line x1="110" y1="90" x2="110" y2="20"/><line x1="110" y1="90" x2="190" y2="65"/><line x1="110" y1="90" x2="190" y2="135"/><line x1="110" y1="90" x2="110" y2="160"/><line x1="110" y1="90" x2="30" y2="135"/><line x1="110" y1="90" x2="30" y2="65"/>
+          </g>
+          <rect x="88" y="77" width="44" height="26" rx="6" fill="var(--app)"/>
+          <text x="110" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="var(--surface)" font-family="Google Sans, sans-serif">API/event</text>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5">
+            <circle cx="110" cy="20" r="11"/><circle cx="190" cy="65" r="11"/><circle cx="190" cy="135" r="11"/><circle cx="110" cy="160" r="11"/><circle cx="30" cy="135" r="11"/><circle cx="30" cy="65" r="11"/>
+          </g>
+        </svg>
+        <div class="stat ok"><b>6</b><span>เส้นเชื่อม</span></div>
+        <p>ต่อผ่าน API และ event = n เส้น เปลี่ยนระบบเดียว แก้แค่เส้นของมัน ระบบอื่นยังเห็นสัญญาเดิม</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Value stream ในภาพ</p>
+      <h2>เจ็ดเส้นทางสร้างคุณค่าตั้งแต่ต้นจนจบ</h2>
+    </div>
+    <div class="vs">
+      <div class="v"><b>Lead to Cash</b><span>หาลูกค้า → ขาย → วางบิล → เก็บเงิน</span></div>
+      <div class="v"><b>Source to Pay</b><span>จัดหา → ซื้อ → จ่าย</span></div>
+      <div class="v"><b>Order to Fulfill</b><span>รับออเดอร์ → จัดของ → ส่ง</span></div>
+      <div class="v"><b>Request to Service</b><span>รับเรื่อง → แก้ → ปรับปรุง</span></div>
+      <div class="v"><b>Hire to Retire</b><span>สรรหา → รับเข้า → เกษียณ</span></div>
+      <div class="v"><b>Record to Report</b><span>บันทึก → ปิดงบ → รายงาน</span></div>
+      <div class="v"><b>Idea to Market</b><span>คิด → สร้าง → ออกตลาด</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Quality attributes · คำนวณจาก 8,760 ชั่วโมงต่อปี</p>
+      <h2>99.99% ไม่จำเป็นต้องเป็นเป้าของทุกระบบ</h2>
+    </div>
+    <div class="card avail">
+      <div class="arow" style="--c: var(--gap)"><span class="pct">99.99%</span><div class="bar"><i style="width:2%"></i></div><span class="dt">≈ 53 นาที/ปี</span><span class="who">ระบบชำระเงิน ระบบที่ลูกค้าใช้ตลอดเวลา</span></div>
+      <div class="arow" style="--c: var(--warn)"><span class="pct">99.9%</span><div class="bar"><i style="width:20%"></i></div><span class="dt">≈ 8.8 ชม./ปี</span><span class="who">ระบบขายและคำสั่งซื้อทั่วไป</span></div>
+      <div class="arow" style="--c: var(--good)"><span class="pct">99.5%</span><div class="bar"><i style="width:100%"></i></div><span class="dt">≈ 43.8 ชม./ปี</span><span class="who">รายงานภายใน ระบบที่รอได้</span></div>
+      <p class="anote">แท่งยาวตามเวลาที่ระบบหยุดได้ต่อปี ยิ่งสั้นยิ่งแพง ตั้งเป้าตามความสำคัญของระบบ (ตัวอย่างการจัดระดับเป็นความเห็น)</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">สิ่งที่ภาพต้นฉบับไม่มี</p>
+      <h2>ภาพปลายทางอย่างเดียวยังเดินไปไม่ถึง</h2>
+    </div>
+    <div class="path">
+      <article class="card pstep" style="--c: var(--muted)"><span class="ms" aria-hidden="true">flag</span><h3>Current state</h3><p>วันนี้มีระบบอะไร ต่อกันยังไง</p><span class="tag">ภาพไม่มี</span></article>
+      <article class="card pstep" style="--c: var(--warn)"><span class="ms" aria-hidden="true">difference</span><h3>Gap</h3><p>ห่างจากเป้าตรงไหน อะไรสำคัญที่สุด</p><span class="tag">ภาพไม่มี</span></article>
+      <article class="card pstep" style="--c: var(--app)"><span class="ms" aria-hidden="true">route</span><h3>Transition</h3><p>ไปทีละช่วง 2–3 ช่วง แต่ละช่วงใช้งานได้จริง</p><span class="tag">ภาพไม่มี</span></article>
+      <article class="card pstep" style="--c: var(--good)"><span class="ms" aria-hidden="true">task_alt</span><h3>Target</h3><p>ภาพเจ็ดชั้นที่ตัดตามกลยุทธ์แล้ว</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตรวจก่อนเอาไปอ้าง</p>
+      <h2>ส่วนไหนเชื่อได้ ส่วนไหนต้องระวัง</h2>
+    </div>
+    <div class="checks">
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>Zero Trust เป็นชุดหลักการ</b><span>ตาม NIST SP 800-207 ไม่ใช่ผลิตภัณฑ์ที่ซื้อแล้วจบ</span></div></div>
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>Composable มาจาก Gartner</b><span>ประกอบระบบจากชิ้นตาม business capability (PBC)</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">warning</span><div><b>ตัวเลขผลลัพธ์ไม่มีแหล่ง</b><span>ลดต้นทุน 20–40%, deploy เร็วขึ้น 5–10x, ROI 3–5x</span></div></div>
+      <div class="card chk bad"><span class="ms" aria-hidden="true">layers_clear</span><div><b>เป็น reference ไม่ใช่ target</b><span>ใส่ทุกอย่างที่องค์กรใหญ่อาจมี ต้องตัดตามกลยุทธ์</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตัวอย่างสมมติ · สยามฟู้ดส์ รายได้ 5,200 ล้านบาท</p>
+      <h2>ตัด reference ให้เหลือ target</h2>
+    </div>
+    <div class="cut">
+      <div class="card keep">
+        <h3>เก็บไว้</h3>
+        <ul>
+          <li><span class="ms" aria-hidden="true">task_alt</span><span>B2B portal · marketplace · แอปพนักงานขาย</span></li>
+          <li><span class="ms" aria-hidden="true">task_alt</span><span>Capability ที่เลือก: พยากรณ์ · ราคา · ข้อมูลหลัก</span></li>
+          <li><span class="ms" aria-hidden="true">task_alt</span><span>Order to Fulfill · Record to Report</span></li>
+          <li><span class="ms" aria-hidden="true">task_alt</span><span>ERP clean core + integration hub + event "OrderPlaced"</span></li>
+          <li><span class="ms" aria-hidden="true">task_alt</span><span>Data platform + semantic layer · identity กลาง · FinOps showback</span></li>
+        </ul>
+      </div>
+      <div class="card skip">
+        <h3>ยังไม่ต้องมี</h3>
+        <ul>
+          <li><span class="ms" aria-hidden="true">block</span><span>Service mesh</span></li>
+          <li><span class="ms" aria-hidden="true">block</span><span>Sovereign cloud และหลาย cloud พร้อมกัน</span></li>
+          <li><span class="ms" aria-hidden="true">block</span><span>Wearables และ IoT</span></li>
+          <li><span class="ms" aria-hidden="true">block</span><span>99.99% ทุกระบบ</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">Target architecture ใช้เป็นแผนที่ ส่วนเส้นทางและงบลงทุนต้องจัดตามช่วงเปลี่ยนผ่านและ capability ที่เลือก</p>
+    <p class="src">ที่มา: โน้ต “Target Enterprise Architecture — สถาปัตยกรรมองค์กรเป้าหมายที่พร้อม AI ใน 7 ชั้น” (13 พ.ย. 2026) จาก infographic #4 และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · ตรวจกับ NIST SP 800-207 (ผ่านแหล่งรอง) และนิยาม PBC ของ Gartner (ผ่านแหล่งรอง) · ตัวอย่างหกระบบ การจัดระดับ availability และสยามฟู้ดส์เป็นตัวอย่างประกอบ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

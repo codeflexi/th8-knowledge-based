@@ -1,0 +1,9 @@
+client_data:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH') }}"
+      threads: 4
+    # SME that outgrows a local file: point the same models at MotherDuck by setting DUCKDB_PATH=md:<db>
+    # (and MOTHERDUCK_TOKEN), or add a postgres / bigquery output here and switch `target`.

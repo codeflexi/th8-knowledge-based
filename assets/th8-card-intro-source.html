@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#232326;--muted:#66666c;--rule:#e4e4e6;--red:#c23b3f;--red-soft:#fbeeee;--bg:#f6f6f5;--paper:#fff;--black:#141416}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+body{font-family:Prompt,sans-serif;color:var(--ink);padding:64px 72px;display:flex;flex-direction:column;gap:34px}
+.top{display:flex;align-items:center;gap:14px;font-size:22px;letter-spacing:.08em;color:var(--red);font-weight:600}
+.top svg{width:44px;height:44px}
+h1{font-size:64px;line-height:1.22;font-weight:700;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.sub{font-size:26px;color:var(--muted);margin-top:-14px}
+.flow{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:30px 34px;display:grid;grid-template-columns:230px 60px 1fr;row-gap:18px;align-items:center}
+.node{border:2px solid var(--ink);border-radius:14px;padding:16px 18px;font-size:22px;font-weight:600;line-height:1.3}
+.node small{display:block;font-size:17px;font-weight:400;color:var(--muted);margin-top:4px}
+.agent{background:var(--black);color:#fff;border-color:var(--black)}
+.agent small{color:#c9c9cf}
+.arr{font-size:34px;color:var(--muted);text-align:center}
+.ok{display:flex;align-items:center;gap:12px;font-size:22px;color:var(--muted)}
+.ok b{color:var(--ink);font-weight:600}
+.ok i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--muted) 0 10px,transparent 10px 16px)}
+.q{display:grid;grid-template-columns:1fr 210px;gap:18px;align-items:end}
+.pile{display:grid;gap:7px}
+.pile div{background:var(--red-soft);border:1.5px solid var(--red);border-radius:8px;padding:8px 14px;font-size:19px}
+.pile div:nth-child(1){margin-left:24px}.pile div:nth-child(2){margin-left:10px}
+.human{border:2px dashed var(--red);border-radius:14px;padding:14px;text-align:center;font-size:20px;font-weight:600;color:var(--red);line-height:1.35}
+.human small{display:block;font-weight:400;color:var(--ink);font-size:16px;margin-top:6px}
+.effect{grid-column:1 / -1;border-top:1px solid var(--rule);padding-top:16px;font-size:22px;display:flex;gap:10px;align-items:center}
+.effect b{color:var(--red)}
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fix div{border-top:4px solid var(--ink);padding-top:14px;display:grid;gap:6px}
+.fix .n{font-size:18px;color:var(--red);font-weight:600;letter-spacing:.06em}
+.fix b{font-size:25px;line-height:1.3}
+.fix span{font-size:19px;color:var(--muted);line-height:1.45}
+.metric{background:var(--black);color:#fff;border-radius:16px;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.metric span{font-size:20px;color:#c9c9cf}
+.metric b{font-size:30px;font-weight:600}
+.metric b em{font-style:normal;color:#f08a8c}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding-top:20px}
+.foot p{font-size:22px;font-weight:500}
+.foot .b{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--muted)}
+.foot .b svg{width:38px;height:38px}
+.foot .b strong{color:var(--ink);font-size:24px;letter-spacing:.04em}.foot .b strong i{font-style:normal;color:var(--red)}
+</style></head><body>
+<style>
+body{gap:62px;padding-top:84px}
+.hero{display:grid;grid-template-columns:190px 1fr;gap:34px;align-items:center}
+.hero svg{width:190px;height:190px}
+.hero .hi{font-size:24px;color:var(--muted);margin-bottom:6px}
+h1{font-size:62px}
+.vs{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:30px 28px;display:grid;gap:20px}
+.vs .lbl{font-size:23px;line-height:1.4}
+.vs .lbl b{color:var(--red)}
+.strip{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;align-items:center}
+.st{border:2px solid var(--ink);border-radius:12px;padding:12px 8px;text-align:center;font-size:19px;font-weight:600;line-height:1.3;min-height:92px;display:grid;place-items:center}
+.w{height:26px;display:grid;place-items:center}
+.w i{width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px var(--red-soft)}
+.legend{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--muted)}
+.legend i{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-soft)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.steps3 div{border-top:4px solid var(--ink);padding-top:12px;display:grid;gap:6px;align-content:start}
+.steps3 .n{font-size:17px;color:var(--red);font-weight:600;letter-spacing:.06em}
+.steps3 b{font-size:25px;line-height:1.3}
+.steps3 span{font-size:18.5px;color:var(--muted);line-height:1.45}
+.steps3 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;border-top:0;padding-top:0}
+.chips em{font-style:normal;font-size:16px;border-radius:999px;padding:2px 12px;border:1.5px solid var(--ink)}
+.chips em.r{border-color:var(--red);color:var(--red)}
+.owlmean{display:flex;align-items:center;gap:18px;font-size:21px;color:var(--muted);line-height:1.45}
+.owlmean svg{width:64px;height:64px;flex:none}
+.owlmean b{color:var(--ink)}
+.metric b{font-size:30px}
+.metric{padding:26px 30px}
+</style></head><body>
+<div class="hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="200" fill="#D7262E"/>
+  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>
+  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <circle cx="157" cy="214" r="12" fill="#D7262E"/>
+  <circle cx="243" cy="214" r="12" fill="#D7262E"/>
+  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/>
+</svg><div><p class="hi">สวัสดีครับ นี่คือ TH8</p><h1>AI ที่วัดผลได้<br><span>สำหรับองค์กรไทย</span></h1></div></div>
+
+<div class="vs">
+  <p class="lbl">AI ช่วยให้แต่ละฝ่ายเร็วขึ้น <b>แต่งานยังช้าตอนส่งต่อกัน</b></p>
+  <div class="strip">
+    <div class="st">ลูกค้าสนใจ<br>และขาย</div><div class="w"><i></i></div>
+    <div class="st">วางแผน<br>และจัดซื้อ</div><div class="w"><i></i></div>
+    <div class="st">ผลิต<br>และส่งมอบ</div><div class="w"><i></i></div>
+    <div class="st">วางบิล<br>เก็บเงิน</div><div class="w"><i></i></div>
+    <div class="st">บริการ<br>หลังขาย</div>
+  </div>
+  <p class="legend"><i></i>จุดที่งานรอระหว่างฝ่าย ซึ่งยังไม่ค่อยมีใครดู</p>
+</div>
+
+<div class="steps3">
+  <div><span class="n">เริ่มที่ 1</span><b>คุยฟรี 45 นาที</b><span>งานช่วงไหนเหมาะกับ AI และช่วงไหนยังไม่เหมาะ</span></div>
+  <div><span class="n">2</span><b>วาดเส้นงานทั้งองค์กร</b><span>ตั้งแต่ลูกค้าสนใจจนเก็บเงินได้ แล้วหาว่าติดตรงไหน</span></div>
+  <div><span class="n">3</span><b>ลองจุดเดียว 4 สัปดาห์</b><span>วัดก่อนและหลัง แล้วค่อยตัดสินใจ</span><div class="chips"><em>ขยาย</em><em>ปรับ</em><em class="r">หยุด</em></div></div>
+</div>
+
+<div class="owlmean"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="200" fill="#D7262E"/>
+  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>
+  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <circle cx="157" cy="214" r="12" fill="#D7262E"/>
+  <circle cx="243" cy="214" r="12" fill="#D7262E"/>
+  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/>
+</svg><p><b>ตาสองวงของนกฮูกคือเลข 8</b> และเป็นเลนส์ที่คอยมองว่างานในองค์กรไปติดอยู่ตรงไหน</p></div>
+
+<div class="metric"><span>หลักของเรา</span><b>วัดก่อน <em>ค่อยขยาย</em></b></div>
+
+<div class="foot"><p>ทักข้อความที่เพจ · facebook.com/th8ai.th</p><div class="b"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="200" fill="#D7262E"/>
+  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>
+  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <circle cx="157" cy="214" r="12" fill="#D7262E"/>
+  <circle cx="243" cy="214" r="12" fill="#D7262E"/>
+  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/>
+</svg><div><strong>TH<i>8</i></strong><br>th8.ai</div></div></div>
+</body></html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>บริการ TH8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: a service page in the TH8 identity — owl + tagline hero, then the one picture that explains the business (time spent working vs waiting), the do-it-yourself vs TH8 ledger, the four-step ladder drawn as a measured staircase, three entry offers, what TH8 does not sell, and a plain contact close */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --wait:#c9c9cf; --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --wait:#4a4a52; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --wait:#4a4a52; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; }
+
+.owl { width:22px; height:22px; flex:none; }
+.hero2 { display:grid; grid-template-columns:auto minmax(0,1fr); gap:20px; align-items:center; }
+.hero2 .owl { width:84px; height:84px; }
+.hero2 .tl { font-size:15px; color:var(--a); font-weight:600; letter-spacing:.02em; }
+.cta { display:inline-flex; gap:8px; align-items:center; background:var(--a); color:#fff; border-radius:999px; padding:8px 16px; font-weight:600; font-size:15px; width:fit-content; }
+.cta .ms { color:#fff; font-size:20px; }
+
+/* work vs wait */
+.ww { display:grid; gap:12px; }
+.ww .row { display:grid; grid-template-columns:150px minmax(0,1fr) 70px; gap:12px; align-items:center; }
+.ww .lbl b { display:block; font-size:15px; }
+.ww .lbl small { color:var(--muted); font-size:12.5px; }
+.ww .track { height:26px; border-radius:6px; background:var(--b-soft); display:flex; overflow:hidden; }
+.ww .w { background:var(--a); min-width:3px; }
+.ww .x { background:repeating-linear-gradient(135deg, var(--wait) 0 6px, transparent 6px 12px); }
+.ww .t { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+.ww .row.g .t { color:var(--a); }
+.stat { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); margin-top:6px; }
+.stat div { padding:12px 14px; border-right:1px solid var(--rule); }
+.stat div:last-child { border-right:0; }
+.stat b { font-size:30px; font-variant-numeric:tabular-nums; display:block; }
+.stat small { color:var(--muted); font-size:13px; }
+
+/* diy vs th8 */
+.dv { display:grid; gap:0; }
+.dv .r { display:grid; grid-template-columns:minmax(0,1fr) 28px minmax(0,1.3fr); gap:12px; padding:12px 0; border-bottom:1px solid var(--rule); align-items:center; }
+.dv .r:last-child { border-bottom:0; }
+.dv .me { color:var(--muted); }
+.dv .ar { color:var(--a); font-family:"Material Symbols Rounded"; font-size:22px; }
+.dv .th b { display:block; }
+.dv .th small { color:var(--muted); font-size:13px; }
+.dv .hd { font-size:12.5px; font-weight:600; color:var(--muted); }
+
+/* ladder */
+.lad { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; align-items:end; }
+.st { background:var(--paper); border:1px solid var(--rule); border-top:4px solid var(--a); border-radius:12px; padding:14px; display:grid; gap:8px; align-content:start; }
+.st:nth-child(1) { margin-top:90px; border-top-color:var(--b); }
+.st:nth-child(2) { margin-top:60px; }
+.st:nth-child(3) { margin-top:30px; }
+.st .k { font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--muted); }
+.st b { font-size:19px; }
+.st .free { display:inline-block; background:var(--b-soft); border-radius:999px; padding:1px 8px; font-size:12px; font-weight:600; width:fit-content; }
+.st ul { margin:0; padding-left:18px; display:grid; gap:4px; font-size:14px; }
+.st .m { border-top:1px dashed var(--rule); padding-top:8px; font-size:13px; }
+.st .m::before { content:"วัดอะไร: "; color:var(--a); font-weight:600; }
+
+/* offers */
+.of { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.of .o { background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:16px; display:grid; gap:8px; align-content:start; }
+.of .q { font-size:18px; font-weight:600; line-height:1.35; }
+.of .who { font-size:13px; color:var(--a); font-weight:600; }
+.of .get { font-size:14px; }
+.of .get::before { content:"ได้รับ: "; font-weight:600; }
+
+/* not sold */
+.no { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); }
+.no div { padding:12px 14px; border-right:1px solid var(--rule); display:grid; gap:4px; }
+.no div:last-child { border-right:0; }
+.no b { display:flex; gap:6px; align-items:center; }
+.no .ms { color:var(--alert); font-size:20px; }
+.no small { color:var(--muted); font-size:13px; }
+
+.pr { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.pr div { display:grid; gap:4px; }
+.pr .ms { color:var(--a); font-size:26px; }
+.pr b { font-size:16px; }
+.pr small { color:var(--muted); font-size:13px; }
+
+.contact { display:flex; flex-wrap:wrap; gap:10px 24px; font-size:16px; }
+.contact span { display:flex; gap:6px; align-items:center; user-select:all; }
+.contact .ms { color:var(--a); }
+
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+
+@media (max-width:900px) {
+  .lad { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .st:nth-child(n) { margin-top:0; }
+  .of, .pr { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:640px) {
+  .hero2 { grid-template-columns:1fr; }
+  .hero2 .owl { width:64px; height:64px; }
+  .ww .row { grid-template-columns:minmax(0,1fr) 60px; }
+  .ww .row .lbl { grid-column:1 / -1; }
+  .dv .r { grid-template-columns:1fr; gap:4px; }
+  .dv .ar { transform:rotate(90deg); width:fit-content; }
+  .dv .hd { display:none; }
+  .lad, .of, .pr, .no { grid-template-columns:1fr; }
+  .no div { border-right:0; border-bottom:1px solid var(--rule); }
+  .stat { grid-template-columns:1fr; }
+  .stat div { border-right:0; border-bottom:1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="hero2">
+      <svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg>
+      <div style="display:grid;gap:10px">
+        <span class="tl">TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</span>
+        <h1>วันนี้ใครก็สร้าง AI agent ได้ TH8 ช่วยให้มันได้ผล และองค์กรไว้ใจได้</h1>
+        <p class="lead" style="margin:0">TH8 หาว่า AI ช่วยตรงไหนตลอดสายงาน ทดลองกับงานจริง แล้ววัดผลเป็นเงินก่อนขยาย ไม่ขายเครื่องมือของผู้ขายรายใด</p>
+        <span class="cta"><span class="ms" aria-hidden="true">arrow_forward</span>เริ่มจาก Workflow Check ฟรี หนึ่งงาน</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>AI ทำงานเร็วขึ้น แต่ลูกค้ายังรอเท่าเดิม</h2>
+    <p class="sub">เวลารวมของเคลมหนึ่งเคส วาดตามสเกลวัน สีแดงคือเวลาทำงานจริง ลายเส้นคือเวลารอคน <span class="tag">ตัวอย่างสมมติ</span></p>
+    <div class="ww" role="img" aria-label="เวลารวม: งานเดิม 7 วัน ใส่ AI ยังเกือบ 7 วัน ออกแบบงานใหม่ 1 วัน">
+      <div class="row"><span class="lbl"><b>งานเดิม</b><small>สรุปเอกสาร 30 นาที แล้วรออนุมัติ</small></span><div class="track"><span class="w" style="width:.3%"></span><span class="x" style="width:99.7%"></span></div><span class="t">7 วัน</span></div>
+      <div class="row"><span class="lbl"><b>ใส่ AI</b><small>AI สรุปใน 5 นาที คิวอนุมัติเดิม</small></span><div class="track"><span class="w" style="width:.1%"></span><span class="x" style="width:99.7%"></span></div><span class="t">~7 วัน</span></div>
+      <div class="row g"><span class="lbl"><b>ออกแบบงานใหม่</b><small>ย้ายกฎอนุมัติลงเกณฑ์ คนตรวจเฉพาะเคสเสี่ยง</small></span><div class="track"><span class="w" style="width:.1%"></span><span class="x" style="width:14.2%"></span></div><span class="t">1 วัน</span></div>
+    </div>
+    <div class="stat">
+      <div><b>88%</b><small>ขององค์กรใช้ AI เป็นประจำอย่างน้อยหนึ่งฝ่าย</small></div>
+      <div><b>39%</b><small>บอกว่า AI มีผลต่อ EBIT บ้าง ส่วนใหญ่ต่ำกว่า 5%</small></div>
+    </div>
+    <p class="cap">ที่มา: McKinsey, The State of AI 2025 (แบบสำรวจ ผู้ตอบรายงานเอง) · กลุ่มที่เห็นผลมากมีโอกาสออกแบบ workflow ใหม่ทั้งหมดเกือบสามเท่าของกลุ่มอื่น</p>
+  </section>
+
+  <section>
+    <h2>สิ่งที่องค์กรทำเองได้ กับสิ่งที่ TH8 ทำ</h2>
+    <div class="panel">
+      <div class="dv">
+        <div class="r hd"><span>ทีมทำเองได้</span><span></span><span>TH8 ช่วยเรื่องนี้</span></div>
+        <div class="r"><span class="me">ใส่ AI ให้งานเร็วขึ้น</span><span class="ar" aria-hidden="true">arrow_forward</span><span class="th"><b>หาว่าเวลารออยู่ตรงไหน แล้วออกแบบงานใหม่</b><small>ดูทั้งสายงาน ไม่ใช่ขั้นเดียว</small></span></div>
+        <div class="r"><span class="me">สร้าง agent ต่อกับ ERP</span><span class="ar" aria-hidden="true">arrow_forward</span><span class="th"><b>ตัดสินว่าใครอนุมัติอะไร และ agent ทำอะไรได้เอง</b><small>กฎอยู่ในตารางตัดสินใจ ไม่ซ่อนใน prompt</small></span></div>
+        <div class="r"><span class="me">บอกว่าประหยัดได้กี่ชั่วโมง</span><span class="ar" aria-hidden="true">arrow_forward</span><span class="th"><b>พิสูจน์ผลเป็นเงินบาท ด้วย baseline ที่การเงินรับรอง</b><small>แยกเงินสดออกจาก EBITDA ไม่นับซ้ำ</small></span></div>
+        <div class="r"><span class="me">เปิดใช้ agent</span><span class="ar" aria-hidden="true">arrow_forward</span><span class="th"><b>ตอบผู้ตรวจและบอร์ดได้ว่า agent ใช้สิทธิ์ใคร ข้อมูลมาจากไหน ใครอนุมัติ</b><small>สิทธิ์ต่ำสุด log กลาง และหลักฐานที่เกิดระหว่างทำงาน</small></span></div>
+        <div class="r"><span class="me">เลือกเครื่องมือตามที่ผู้ขายเสนอ</span><span class="ar" aria-hidden="true">arrow_forward</span><span class="th"><b>ตรวจสถานะเครื่องมือ ภาษาไทย และต้นทุนต่องานจริง</b><small>เป็นกลาง ไม่รับค่าแนะนำจากผู้ขาย</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>สี่ขั้นของ TH8</h2>
+    <p class="sub">เริ่มเล็ก วัดผลทุกขั้น ขึ้นขั้นต่อไปเมื่อมีตัวเลขยืนยัน</p>
+    <div class="lad">
+      <div class="st"><span class="k">ขั้น 1</span><b>Workflow Check</b><span class="free">ฟรี</span><ul><li>งานหนึ่งเรื่อง</li><li>แยกเวลาทำงานกับเวลารอ</li><li>บอกว่า AI ช่วยได้แค่ไหน</li></ul><span class="m">เวลารวมและสัดส่วนเวลารอ</span></div>
+      <div class="st"><span class="k">ขั้น 2</span><b>Diagnostic</b><ul><li>value stream หนึ่งสาย</li><li>คอขวดและ baseline</li><li>จุดที่ควรออกแบบใหม่ และสิ่งที่ควรเป็นของกลาง</li></ul><span class="m">baseline ที่การเงินรับรอง</span></div>
+      <div class="st"><span class="k">ขั้น 3</span><b>Pilot Sprint</b><ul><li>งานจริงหนึ่งเรื่อง</li><li>เริ่มแบบ shadow แล้วค่อยให้ช่วยคน</li><li>สิทธิ์ ตารางตัดสินใจ และ log พร้อมตรวจ</li></ul><span class="m">ผลเทียบ baseline เป็นเงินบาท</span></div>
+      <div class="st"><span class="k">ขั้น 4</span><b>Adoption Coach</b><ul><li>ขยายผลไปงานถัดไป</li><li>บทบาทสามแนว และประตูอนุมัติ</li><li>ทีมใช้แม่แบบต่อเองได้</li></ul><span class="m">การใช้งานจริงและผลต่อเนื่อง</span></div>
+    </div>
+    <p class="cap">ใน Pilot TH8 ใช้เครื่องมือของตัวเองเมื่อเหมาะกับงานเท่านั้น ไม่ได้ขายแยก</p>
+  </section>
+
+  <section>
+    <h2>สามเรื่องที่องค์กรมักเริ่มคุยกับ TH8</h2>
+    <div class="of">
+      <div class="o"><span class="who">COO · CFO</span><span class="q">"ใช้ AI แล้ว แต่ยังไม่เห็นผลในงบ"</span><span class="get">วัดเวลารอ ทำ baseline และข้อเสนอออกแบบงานใหม่หนึ่งเรื่อง</span></div>
+      <div class="o"><span class="who">CIO · CISO · Risk</span><span class="q">"กำลังจะปล่อย agent แตะ ERP และเงิน"</span><span class="get">ตรวจ 6 ด่านของ agent สิทธิ์ตัดสินใจ และ 9 คำถามก่อนซื้อ</span></div>
+      <div class="o"><span class="who">CFO กลุ่มบริษัท</span><span class="q">"เครือหลายบริษัท หลาย ERP ปิดงบช้า"</span><span class="get">Pilot รายการระหว่างกัน แก้การเชื่อมระบบก่อน แล้วค่อยใช้ agent</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>สิ่งที่ TH8 ไม่ขาย</h2>
+    <div class="no">
+      <div><b><span class="ms" aria-hidden="true">block</span>สร้าง chatbot ทั่วไป</b><small>ทีมทำเองได้ และตลาดแข่งด้วยราคา</small></div>
+      <div><b><span class="ms" aria-hidden="true">block</span>เอกสารกลยุทธ์ที่ไม่มีตัวเลข</b><small>ทุกข้อเสนอต้องมี baseline และตัวชี้วัด</small></div>
+      <div><b><span class="ms" aria-hidden="true">block</span>ขายต่อเครื่องมือของผู้ขาย</b><small>คำแนะนำต้องเป็นกลาง</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>วิธีทำงาน</h2>
+    <div class="pr">
+      <div><span class="ms" aria-hidden="true">straighten</span><b>วัดก่อน ค่อยขยาย</b><small>ไม่มี baseline ไม่เริ่ม pilot</small></div>
+      <div><span class="ms" aria-hidden="true">balance</span><b>เป็นกลาง</b><small>เลือกเครื่องมือตามงาน ไม่ตามผู้ขาย</small></div>
+      <div><span class="ms" aria-hidden="true">public</span><b>บริบทไทย</b><small>ภาษาไทย PDPA LINE และเครือหลายบริษัท</small></div>
+      <div><span class="ms" aria-hidden="true">assignment</span><b>ทีมใช้ต่อเองได้</b><small>ส่งมอบเป็นแม่แบบและแบบฟอร์ม</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="form">
+      <h3><span class="ms" aria-hidden="true">assignment</span>เตรียมไว้ก่อนคุยเรื่อง Workflow Check</h3>
+      <div class="fields">
+        <div class="fd"><span>งานหนึ่งเรื่อง</span>งานที่ใส่ AI ไปแล้ว หรือกำลังจะใส่</div>
+        <div class="fd"><span>เวลาโดยประมาณ</span>ตั้งแต่เริ่มถึงเสร็จ และรอใครบ้าง</div>
+        <div class="fd"><span>เจ้าของงาน</span>คนที่ตัดสินใจเรื่องนี้ได้</div>
+        <div class="fd"><span>ระบบที่เกี่ยว</span>ERP, CRM, อีเมล, LINE หรือ Excel</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">งานไหนในองค์กรของคุณ ที่ AI ทำเสร็จแล้ว แต่ยังต้องรออนุมัติอีกหลายวัน?</p>
+    <div class="contact"><span><span class="ms" aria-hidden="true">language</span>th8.ai</span><span><span class="ms" aria-hidden="true">forum</span>facebook.com/th8ai.th</span></div>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · วัดก่อน ค่อยขยาย</span></div></div>
+    <p class="src">ตัวเลข McKinsey: The State of AI 2025 · ตัวอย่างเวลาเคลมเป็นกรณีสมมติเพื่ออธิบาย ไม่ใช่ผลงานลูกค้า · #th8ai</p>
+  </section>
+</main>
+
+</body>
+</html>

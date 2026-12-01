@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vibe vs Agentic Coding</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: two working loops side by side — a tight 3-step circle vs a 5-step track with human checkpoints — then a task ruler from "ร่างเร็ว" to "สร้างจริง". */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.lp{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px;display:grid;gap:12px;align-content:start}
+.lp h3{margin:0;font-size:19px}.lp .sub{margin:0;font-size:14px;color:var(--muted)}
+.ring{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 0}
+.st{border:1.5px solid var(--b);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--paper)}
+.ar{color:var(--muted);font-size:18px}
+.loopback{font-size:12.5px;color:var(--muted);text-align:center}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-top:22px}
+.tk{position:relative;border:1.5px solid var(--b);border-radius:8px;padding:8px 6px;text-align:center;font-size:13.5px;background:var(--paper)}
+.tk small{display:block;font-size:11.5px;color:var(--muted)}
+.tk.h{border-color:var(--a);background:var(--a-soft)}
+.tk.h::before{content:"คน";position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:600;color:var(--a)}
+.sa{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:10px}
+.sa .ms{font-size:18px;color:var(--c)}
+@media (max-width:520px){.track{grid-template-columns:1fr;padding-top:0}.tk.h::before{position:static;transform:none;display:block}}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:3px 10px;color:var(--muted)}
+
+.ruler{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.scale{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--b-soft),var(--a));margin:8px 0 6px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:14px}
+.tasks .col h4{margin:0 0 6px;font-size:15px}
+.tasks ul{margin:0;padding:0;list-style:none}
+.tasks li{padding:7px 0;border-bottom:1px solid var(--rule);font-size:14.5px;display:flex;gap:8px}
+.tasks li .ms{font-size:18px;color:var(--muted)}
+.tasks .col.ag li .ms{color:var(--a)}
+@media (max-width:600px){.tasks{grid-template-columns:1fr;gap:14px}}
+.q4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.q4 div{border-top:2px solid var(--b);padding-top:8px;font-size:14px}
+.q4 b{display:block;font-size:15px}
+@media (max-width:700px){.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ctl{display:grid}
+.ctl .r{display:grid;grid-template-columns:28px 150px minmax(0,1fr) minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:start;font-size:14.5px}
+.ctl .r .ms{color:var(--a)}
+.ctl .hd{font-size:12px;color:var(--muted);font-weight:600}
+@media (max-width:640px){.ctl .r{grid-template-columns:28px 1fr}.ctl .r span:nth-child(n+3){grid-column:2}.ctl .hd{display:none}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">AI ช่วยเขียนโค้ด · IBM Technology</p>
+  <h1>เลือกวิธีตามงาน ไม่ต้องเลือกข้าง</h1>
+  <p class="lead">vibe coding เร็วและเหมาะกับงานร่าง ส่วน agentic coding มีโครงและเหมาะกับงานจริง ทั้งสองแบบใช้ AI เหมือนกัน ต่างกันที่คนต้องเข้ามาตรงไหน</p>
+  <div class="two">
+    <div class="lp">
+      <h3>Vibe coding</h3><p class="sub">เน้นเร็ว มักไม่อ่านโค้ด</p>
+      <div class="ring" role="img" aria-label="prompt ไป generate ไป iterate แล้ววนกลับ"><span class="st">prompt</span><span class="ar">→</span><span class="st">generate</span><span class="ar">→</span><span class="st">iterate</span></div>
+      <p class="loopback">↺ วนจนได้ผลที่พอใจ</p>
+      <div class="tags"><span>prototype</span><span>demo</span><span>ลองไอเดีย</span><span>งานทดลองช่วงสุดสัปดาห์</span></div>
+    </div>
+    <div class="lp">
+      <h3>Agentic coding</h3><p class="sub">AI ทำงานคู่กับนักพัฒนา และคนคุมขั้นที่สำคัญ</p>
+      <div class="track" role="img" aria-label="understand, plan, execute, test, validate โดยคนอยู่ที่ understand และ validate">
+        <div class="tk h">understand<small>เข้าใจโค้ดเดิม</small></div>
+        <div class="tk">plan<small>วางแผน</small></div>
+        <div class="tk">execute<small>แก้โค้ด</small></div>
+        <div class="tk">test<small>รันเทสต์</small></div>
+        <div class="tk h">validate<small>ยืนยันผล</small></div>
+      </div>
+      <div class="sa"><span class="ms" aria-hidden="true">account_tree</span>งานใหญ่แบ่งให้ subagent ที่มีสิทธิ์เฉพาะงาน เช่น agent ที่รันเทสต์เข้า GitHub ไม่ได้</div>
+    </div>
+  </div>
+  <p class="cap">ช่องที่ติดป้าย "คน" คือขั้นที่คลิปบอกว่าต้องใช้สมองคนมากที่สุด</p>
+</section>
+
+<section>
+  <h2>ถามสี่ข้อก่อนเลือก</h2>
+  <p class="sub">คลิปบอกว่า "แบบไหนดีกว่า" เป็นคำถามที่ผิด คำถามที่ถูกคืองานนี้ต้องการแต่ละเรื่องมากแค่ไหน</p>
+  <div class="ruler">
+    <div class="ends"><span>น้อย → vibe ได้</span><span>มาก → agentic และคนคุม</span></div>
+    <div class="scale" role="img" aria-label="แถบจากน้อยไปมาก"></div>
+    <div class="q4">
+      <div><b>บริบท</b>ต้องเข้าใจโค้ดเดิมแค่ไหน</div>
+      <div><b>แผน</b>ต้องคิดก่อนแก้แค่ไหน</div>
+      <div><b>การตรวจ</b>ถ้าพลาด เสียหายแค่ไหน</div>
+      <div><b>ความอิสระ</b>ให้ AI ทำเองได้แค่ไหน</div>
+    </div>
+    <div class="tasks">
+      <div class="col"><h4>Vibe ได้</h4><ul>
+        <li><span class="ms" aria-hidden="true">bolt</span>แก้ bug เล็ก ๆ</li>
+        <li><span class="ms" aria-hidden="true">bolt</span>ลองดีไซน์ใหม่</li>
+        <li><span class="ms" aria-hidden="true">bolt</span>เปลี่ยนชื่อตัวแปร</li>
+        <li><span class="ms" aria-hidden="true">bolt</span>prototype และ demo</li></ul></div>
+      <div class="col ag"><h4>ต้อง agentic และคนคุมพวงมาลัย</h4><ul>
+        <li><span class="ms" aria-hidden="true">shield</span>feature ใหม่ขึ้น production</li>
+        <li><span class="ms" aria-hidden="true">shield</span>แตะ database</li>
+        <li><span class="ms" aria-hidden="true">shield</span>ระบบชำระเงิน</li>
+        <li><span class="ms" aria-hidden="true">shield</span>refactor ขนาดใหญ่</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>ทำไมคนต้องอยู่ในวง</h2>
+  <p class="sub">โมเดลตอบจากบริบท เช่นไฟล์ เทสต์ เอกสาร และ prompt แต่ความสนใจของโมเดลมีจำกัด บริบทยิ่งเยอะ ยิ่งหาสิ่งสำคัญยาก</p>
+  <table class="t panel">
+    <thead><tr><th>ปัญหา</th><th>ที่คลิปเสนอ</th></tr></thead>
+    <tbody>
+      <tr><td>AI ให้สิ่งที่ขอได้ดี แต่ไม่มีวิจารณญาณเรื่องโค้ด</td><td>คนอยู่ที่ขั้นเข้าใจและขั้นยืนยันผล</td></tr>
+      <tr><td>codebase ใหญ่ agent ตาม dependency ไม่ทัน</td><td>ให้ subagent ไปสำรวจส่วนลึก แล้วส่งแค่สรุปกลับมา</td></tr>
+      <tr><td>repo ที่ AI เขียนเอง: ฟังก์ชันซ้ำ ไฟล์จัดแปลก วิธีแก้ที่ซับซ้อนเกินจำเป็น</td><td>รีวิวและตรวจก่อนขึ้น production</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">ตรงกับแนวทาง context engineering ของ Anthropic ที่เรียกว่า "attention budget" และ "context rot"</p>
+</section>
+
+<section>
+  <h2>อำนาจมาก ต้องคุมมาก</h2>
+  <p class="sub">agent ที่อ่าน เขียน รันคำสั่ง และใช้เครื่องมือได้ ถ้าพลาดก็พลาดได้ไกล</p>
+  <div class="ctl">
+    <div class="r hd"><span></span><span>การควบคุม</span><span>กันอะไร</span><span>เห็นได้ในเครื่องมือ</span></div>
+    <div class="r"><span class="ms" aria-hidden="true">checklist</span><b>Testing</b><span>การแก้ที่ไม่ได้ทำงานจริง</span><span>รันเทสต์ก่อนบอกว่าเสร็จ</span></div>
+    <div class="r"><span class="ms" aria-hidden="true">gavel</span><b>Governance</b><span>การตัดสินใจที่ย้อนไม่ได้หรือแพง</span><span>คนอนุมัติก่อน</span></div>
+    <div class="r"><span class="ms" aria-hidden="true">insights</span><b>Observability</b><span>ไม่รู้ว่า agent ทำอะไร และทำไม</span><span>log ทุกการกระทำ</span></div>
+    <div class="r"><span class="ms" aria-hidden="true">undo</span><b>Rollback</b><span>ความผิดพลาดที่แก้คืนไม่ได้</span><span>ย้อนการเปลี่ยนแปลงได้</span></div>
+    <div class="r"><span class="ms" aria-hidden="true">rule</span><b>Guardrails</b><span>agent ออกนอกกติกา</span><span>ขออนุญาตก่อนรันคำสั่ง และเชื่อมเครื่องมือแบบระบุชัด</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>ข้อควรระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">science</span>ไม่มีตัวเลขวัดผล</span><p>คลิปเป็นการอธิบายแนวคิด ไม่ได้วัดว่าแบบไหนเร็วกว่าหรือคุณภาพดีกว่าเท่าไร ทีมต้องวัดเอง</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync_alt</span>prototype มักกลายเป็นของจริง</span><p>ควรตั้งจุดบังคับเปลี่ยนวิธี เช่นก่อน deploy ครั้งแรก ต้องผ่านวงจร agentic และรีวิว <span class="tag">ความเห็น</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">account_balance</span>งานที่มีการกำกับ</span><p>ระบบธนาคารหรือระบบชำระเงินต้องผูกกับ change approval ขององค์กรด้วย ไม่ใช่แค่การตั้งค่าใน agent <span class="tag">ความเห็น</span></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>นโยบายทีมหนึ่งหน้า (ติดไว้ใน README)</h3>
+    <div class="fields">
+      <div class="fd"><span>Vibe ได้</span>prototype · demo · rename · ลองดีไซน์</div>
+      <div class="fd"><span>ต้อง agentic + รีวิว</span>production feature · database · payment · refactor</div>
+      <div class="fd"><span>คนอนุมัติก่อน</span>migration · ลบข้อมูล · deploy</div>
+      <div class="fd"><span>สิทธิ์ agent</span>test / repo / deploy แยกกัน</div>
+      <div class="fd"><span>กติการีวิว</span>คนเปิด PR ต้องอธิบายโค้ดได้</div>
+    </div>
+    <p class="cap">แม่แบบสำหรับปรับใช้ <span class="tag">ตัวอย่าง</span></p>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">งานไหนของทีมคุณที่ใช้ vibe coding อยู่ แต่ควรเป็น agentic แล้ว</p>
+  <p class="src">ที่มา: <a href="https://www.youtube.com/watch?v=h4tHDFCPmQE">IBM Technology, "Vibe Coding vs. Agentic Coding: Which Should You Use?" (23 พ.ย. 2026)</a> · <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering for AI agents</a> · โน้ต 2026-11-24-vibe-coding-vs-agentic-coding</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

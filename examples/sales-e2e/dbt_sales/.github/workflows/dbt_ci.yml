@@ -1,0 +1,24 @@
+# ตรวจทุก pull request: build บน DuckDB ในเครื่อง CI แล้วรันตัวตรวจความพร้อม
+# (ไม่แตะ Fabric จริง จึงไม่ต้องใช้ secret — deploy ขึ้น Fabric เป็นอีก job หลัง merge)
+name: dbt-ci
+on: [pull_request]
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dbt_sales
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: dbt build (DuckDB)
+        run: uv run --no-project --with dbt-duckdb dbt build --profiles-dir .
+      - name: dbt docs generate
+        run: uv run --no-project --with dbt-duckdb dbt docs generate --profiles-dir .
+      - name: Readiness gate
+        run: uv run --no-project --with pyyaml python scripts/check_readiness.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readiness-report
+          path: dbt_sales/target/readiness_report.md

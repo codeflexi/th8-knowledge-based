@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Replayability (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — light portrait card.
+   row: [without (red, dashed-ish card)] [1 runtime (blue)] ➜ [2 replay engine (purple)] ➜ [3 verification (green)] [with (green card)]
+   then ↑ arrows, replay package (10 icons), ↓ REPLAY ENGINE pill, ↑ arrows, trust strip (8), ↓ outcome (5 with arrows),
+   cream bottom box (logging vs replayability + quote), navy footer. Phone ≤ 800: one column, arrows hidden. */
+:root { --bg: #eef1f6; --paper: #ffffff; --ink: #172045; --muted: #57607e; --line: #d4dbea; --navy: #172a6b; --blue: #2156c8; --purple: #6b3cc2; --green: #1f7f5c; --red: #c9302c; --gold: #b9811b; --cream: #fff8ea; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --navy: #a3b4f2; --blue: #86a8f5; --purple: #b99bf2; --green: #6fcfa8; --red: #f2857c; --gold: #f0c25e; --cream: #2a2416; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --navy: #a3b4f2; --blue: #86a8f5; --purple: #b99bf2; --green: #6fcfa8; --red: #f2857c; --gold: #f0c25e; --cream: #2a2416; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.3;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3, h4, p, ul, blockquote { margin: 0; } ul { list-style: none; padding: 0; }
+.sheet { max-width: 860px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 14px; }
+.ttl { text-align: center; } .ttl h1 { color: var(--navy); font-size: clamp(18px, 3vw, 28px); font-weight: 800; } .ttl .s { color: var(--blue); font-weight: 700; font-size: clamp(12px, 1.8vw, 16px); margin-top: 6px; } .ttl .i { font-style: italic; font-size: 13px; margin-top: 6px; }
+.g { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) minmax(0,.7fr); gap: 0 6px; margin-top: 14px; align-items: start; }
+.sd { border: 1.5px solid; border-radius: 10px; padding: 10px 8px; display: grid; gap: 22px; margin-top: 28px; }
+.sd.neg { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); } .sd.pos { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.sd .hd { display: grid; justify-items: center; text-align: center; gap: 4px; } .sd .hd .ms { font-size: 30px; } .sd .hd b { font-size: 11px; }
+.neg .hd { color: var(--red); } .pos .hd { color: var(--green); }
+.sd > div { display: grid; justify-items: center; text-align: center; gap: 4px; font-size: 10px; min-width: 0; overflow-wrap: anywhere; } .neg > div .ms { color: var(--red); } .pos > div .ms { color: var(--green); }
+.cl { border: 1.5px solid; border-radius: 6px; padding: 0 0 10px; display: grid; gap: 8px; min-width: 0; }
+.cl h2 { color: #fff; font-size: 11px; padding: 8px 6px; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.cl h2 b { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #fff; display: grid; place-items: center; font-size: 11px; flex: none; }
+.c1 { border-color: var(--blue); } .c1 h2 { background: #2156c8; } .c2 { border-color: var(--purple); } .c2 h2 { background: #6b3cc2; } .c3 { border-color: var(--green); } .c3 h2 { background: #1f7f5c; }
+.c2 { background: color-mix(in srgb, var(--purple) 4%, var(--paper)); } .c3 { background: color-mix(in srgb, var(--green) 4%, var(--paper)); }
+.fl { display: grid; justify-items: start; padding: 0 14px; } .fl div { display: flex; gap: 8px; align-items: center; font-size: 11.5px; } .fl .ms { width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--blue) 12%, var(--paper)); display: grid; place-items: center; color: var(--blue); font-size: 20px; }
+.fl i { font-style: normal; color: var(--blue); padding-left: 12px; }
+.snap { margin: 0 6px; border: 1.5px solid var(--blue); border-radius: 6px; padding: 6px 8px; } .snap h3 { color: var(--blue); font-size: 11px; text-align: center; margin-bottom: 4px; }
+.snap li { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 4px; align-items: center; font-size: 10.5px; padding: 1.5px 0; } .snap .ms { font-size: 15px; color: var(--navy); }
+.snap p { font-style: italic; font-size: 10px; text-align: center; margin-top: 6px; }
+.q { text-align: center; font-size: 11px; font-weight: 600; padding: 0 6px; } .c2 .q { color: var(--navy); } .c3 .q { color: var(--green); }
+.bx { margin: 0 8px; border: 1.5px solid var(--line); border-radius: 6px; padding: 8px; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; background: var(--paper); }
+.c2 .bx { border-color: color-mix(in srgb, var(--purple) 45%, var(--line)); } .c3 .bx { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.bx .ms { font-size: 28px; } .c2 .bx .ms, .c2 .bx h4 { color: var(--purple); } .c3 .bx .ms, .c3 .bx h4 { color: var(--green); }
+.bx h4 { font-size: 11px; margin-bottom: 2px; } .bx ul { list-style: disc; padding-left: 12px; font-size: 10px; line-height: 1.5; }
+.dn { font-style: normal; text-align: center; color: var(--purple); line-height: .6; }
+.cyc { justify-self: center; width: 54px; height: 54px; border-radius: 50%; background: #6b3cc2; color: #fff; display: grid; place-items: center; } .cyc .ms { font-size: 34px; }
+.ok { justify-self: center; background: #1f7f5c; color: #fff; padding: 8px 12px; border-radius: 4px; font-weight: 700; font-size: 11px; display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+.arr { font-style: normal; align-self: start; margin-top: 160px; font-size: 14px; } .a1 { color: var(--blue); } .a2 { color: var(--green); }
+.ups { display: flex; justify-content: space-around; padding: 4px 22%; color: var(--blue); } .ups.many { padding: 4px 8%; } .ups i { font-style: normal; font-size: 12px; }
+.pk, .tr, .oc { border: 1.5px solid var(--blue); border-radius: 6px; padding: 6px 10px; } .pk h3, .tr h3, .oc h3 { text-align: center; color: var(--navy); font-size: 12.5px; margin-bottom: 6px; }
+.pk > div { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 4px; } .pk > div > div { display: grid; justify-items: center; text-align: center; gap: 3px; font-size: 9.5px; } .pk .ms { font-size: 26px; color: var(--blue); }
+.dn2 { text-align: center; color: var(--navy); line-height: 1.2; }
+.re { margin: 0 auto; width: max-content; background: color-mix(in srgb, var(--purple) 12%, var(--paper)); border: 1.5px solid var(--purple); color: var(--navy); font-weight: 700; padding: 4px 26px; border-radius: 4px; font-size: 12px; }
+.tr > div { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 4px; } .tr > div > div { display: flex; gap: 4px; align-items: center; font-size: 9.5px; } .tr .ms { color: var(--navy); font-size: 22px; }
+.oc > div { display: grid; grid-template-columns: repeat(9, auto); justify-content: space-between; align-items: center; } .oc > div > div { display: grid; justify-items: center; text-align: center; gap: 3px; font-size: 10px; } .oc .ms { font-size: 30px; color: var(--blue); } .oc i { font-style: normal; font-size: 16px; }
+.bt { margin-top: 10px; border: 1.5px solid color-mix(in srgb, var(--gold) 50%, var(--line)); background: var(--cream); border-radius: 8px; padding: 10px 14px; display: grid; grid-template-columns: 54px minmax(0,1.3fr) minmax(0,1fr); gap: 12px; align-items: center; }
+.bulb { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; } .bulb .ms { color: var(--gold); font-size: 30px; }
+.lg p { font-size: 12px; padding: 1px 0; } .b1 { color: var(--blue); } .b2 { color: var(--green); } .b3 { color: var(--gold); }
+blockquote { border-left: 1px solid var(--line); padding-left: 14px; font-size: 12px; color: var(--navy); text-align: center; }
+.ft { margin-top: 10px; background: #172a6b; color: #fff; text-align: center; padding: 9px; border-radius: 4px; font-weight: 700; font-size: 11.5px; display: flex; gap: 10px; justify-content: center; align-items: center; } .ft span { opacity: .6; } .ft .ms { font-size: 18px; }
+.credit { margin-top: 8px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 800px) {
+  body { font-size: 13px; }
+  .g { grid-template-columns: minmax(0,1fr); gap: 10px; } .arr, .ups { display: none; } .sd { margin-top: 0; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } .sd .hd { grid-column: 1 / -1; }
+  .pk > div { grid-template-columns: repeat(5, minmax(0,1fr)); row-gap: 8px; } .tr > div { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 6px; }
+  .oc > div { grid-template-columns: minmax(0,1fr); gap: 6px; } .oc i { display: none; }
+  .bt { grid-template-columns: 54px minmax(0,1fr); } blockquote { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 8px 0 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<header class="ttl"><h1>REPLAYABILITY: THE MISSING LAYER IN ENTERPRISE AI</h1><p class="s">ENTERPRISE AI TRUST ARCHITECTURE — PART 3</p><p class="i">AI ที่ใช้งานจริงไม่ได้มีแค่การบันทึกการตัดสินใจ แต่ต้องสร้างมันขึ้นใหม่ได้</p></header>
+<div class="g">
+  <aside class="sd neg"><p class="hd"><span class="ms" aria-hidden="true">cancel</span><b>WITHOUT<br>REPLAYABILITY</b></p><div><span class="ms" aria-hidden="true">description</span><span>Only Logs</span></div><div><span class="ms" aria-hidden="true">help</span><span>Difficult<br>Investigation</span></div><div><span class="ms" aria-hidden="true">share</span><span>Unknown<br>Decision Path</span></div><div><span class="ms" aria-hidden="true">cancel</span><span>Weak Audit</span></div><div><span class="ms" aria-hidden="true">handshake</span><span>Limited Trust</span></div></aside>
+  <section class="cl c1"><h2><b>1</b>ORIGINAL AI RUNTIME</h2>
+    <div class="fl"><div><span class="ms" aria-hidden="true">person</span><span>Business Request</span></div><i>↓</i><div><span class="ms" aria-hidden="true">deployed_code</span><span>Context Builder</span></div><i>↓</i><div><span class="ms" aria-hidden="true">neurology</span><span>LLM</span></div><i>↓</i><div><span class="ms" aria-hidden="true">build</span><span>Tool Calls</span></div><i>↓</i><div><span class="ms" aria-hidden="true">track_changes</span><span>AI Decision</span></div></div>
+    <div class="snap"><h3>RUNTIME SNAPSHOT</h3><ul><li><span class="ms" aria-hidden="true">person</span><span>User Request</span></li><li><span class="ms" aria-hidden="true">description</span><span>Retrieved Documents</span></li><li><span class="ms" aria-hidden="true">code</span><span>Prompt Version</span></li><li><span class="ms" aria-hidden="true">deployed_code</span><span>Model Version</span></li><li><span class="ms" aria-hidden="true">show_chart</span><span>Context Window</span></li><li><span class="ms" aria-hidden="true">build</span><span>Tool Calls</span></li><li><span class="ms" aria-hidden="true">person</span><span>User Identity</span></li><li><span class="ms" aria-hidden="true">lock</span><span>Permissions</span></li><li><span class="ms" aria-hidden="true">verified_user</span><span>Policy Version</span></li><li><span class="ms" aria-hidden="true">schedule</span><span>Timestamp</span></li></ul><p>เก็บทุกอย่างที่จำเป็น<br>เพื่อ reproduce การตัดสินใจ</p></div></section>
+  <i class="arr a1">➜</i>
+  <section class="cl c2"><h2><b>2</b>REPLAY ENGINE</h2><p class="q">reproduce การตัดสินใจนี้<br>ได้ไหม หกเดือนต่อมา?</p>
+    <div class="bx"><span class="ms" aria-hidden="true">download</span><div><h4>RESTORE</h4><ul><li>Prompt</li><li>Context</li><li>Model</li><li>Policies</li><li>User Permissions</li></ul></div></div><i class='dn'>↓</i><div class="bx"><span class="ms" aria-hidden="true">play_circle</span><div><h4>REPLAY</h4><ul><li>Execute same workflow</li><li>Rebuild reasoning path</li><li>Compare outputs</li></ul></div></div><i class='dn'>↓</i><div class="bx"><span class="ms" aria-hidden="true">verified</span><div><h4>VERIFY</h4><ul><li>Evidence Match</li><li>Policy Match</li><li>Decision Match</li></ul></div></div>
+    <span class="cyc"><span class="ms" aria-hidden="true">sync</span></span></section>
+  <i class="arr a2">➜</i>
+  <section class="cl c3"><h2><b>3</b>INDEPENDENT VERIFICATION</h2><p class="q">ผู้ตรวจอีกคน<br>จะได้ข้อสรุปเดียวกันไหม?</p>
+    <div class="bx"><span class="ms" aria-hidden="true">plagiarism</span><div><h4>EVIDENCE</h4><ul><li>Retrieved Sources</li><li>Citations</li><li>Tool Outputs</li></ul></div></div><div class="bx"><span class="ms" aria-hidden="true">share</span><div><h4>TRACEABILITY</h4><ul><li>Prompt Version</li><li>Model Version</li><li>Workflow Trace</li></ul></div></div><div class="bx"><span class="ms" aria-hidden="true">account_balance</span><div><h4>GOVERNANCE</h4><ul><li>Policy Validation</li><li>Authorization</li><li>Compliance Review</li></ul></div></div>
+    <p class="ok"><span class="ms" aria-hidden="true">check_circle</span> REPLAY SUCCESSFUL</p></section>
+  <aside class="sd pos"><p class="hd"><span class="ms" aria-hidden="true">check_circle</span><b>WITH<br>REPLAYABILITY</b></p><div><span class="ms" aria-hidden="true">verified_user</span><span>Reproducible<br>Decisions</span></div><div><span class="ms" aria-hidden="true">group</span><span>Independent<br>Review</span></div><div><span class="ms" aria-hidden="true">list_alt</span><span>Full Evidence</span></div><div><span class="ms" aria-hidden="true">schedule</span><span>Faster Audits</span></div><div><span class="ms" aria-hidden="true">bar_chart</span><span>Higher Trust</span></div></aside>
+</div>
+<p class="ups" aria-hidden="true"><i>↑</i><i>↑</i><i>↑</i></p>
+<section class="pk"><h3>ENTERPRISE REPLAY PACKAGE</h3><div><div><span class="ms" aria-hidden="true">person</span><span>Request</span></div><div><span class="ms" aria-hidden="true">database</span><span>Context</span></div><div><span class="ms" aria-hidden="true">code</span><span>Prompt</span></div><div><span class="ms" aria-hidden="true">neurology</span><span>Model</span></div><div><span class="ms" aria-hidden="true">description</span><span>Retrieved<br>Data</span></div><div><span class="ms" aria-hidden="true">build</span><span>Tool<br>Calls</span></div><div><span class="ms" aria-hidden="true">policy</span><span>Policies</span></div><div><span class="ms" aria-hidden="true">person_check</span><span>Permissions</span></div><div><span class="ms" aria-hidden="true">chat</span><span>Response</span></div><div><span class="ms" aria-hidden="true">track_changes</span><span>Decision</span></div></div></section>
+<p class="dn2">↓</p><p class="re">REPLAY ENGINE</p>
+<p class="ups many" aria-hidden="true"><i>↑</i><i>↑</i><i>↑</i><i>↑</i><i>↑</i><i>↑</i><i>↑</i><i>↑</i></p>
+<section class="tr"><h3>TRUST • GOVERNANCE • REPLAY</h3><div><div><span class="ms" aria-hidden="true">assignment</span><span>Audit<br>Trail</span></div><div><span class="ms" aria-hidden="true">database</span><span>Evidence<br>Store</span></div><div><span class="ms" aria-hidden="true">call_split</span><span>Version<br>Control</span></div><div><span class="ms" aria-hidden="true">history</span><span>Policy<br>History</span></div><div><span class="ms" aria-hidden="true">show_chart</span><span>Monitoring</span></div><div><span class="ms" aria-hidden="true">verified_user</span><span>Verification</span></div><div><span class="ms" aria-hidden="true">fact_check</span><span>Compliance</span></div><div><span class="ms" aria-hidden="true">autorenew</span><span>Continuous<br>Improvement</span></div></div></section>
+<p class="dn2">↓</p>
+<section class="oc"><h3>ENTERPRISE OUTCOME</h3><div><div><span class="ms" aria-hidden="true">chat</span><span>AI Response</span></div><i>→</i><div><span class="ms" aria-hidden="true">bar_chart</span><span>Business<br>Recommendation</span></div><i>→</i><div><span class="ms" aria-hidden="true">settings</span><span>Workflow<br>Automation</span></div><i>→</i><div><span class="ms" aria-hidden="true">description</span><span>Official Business<br>Record</span></div><i>→</i><div><span class="ms" aria-hidden="true">account_balance</span><span>Enterprise<br>Action</span></div></div></section>
+<section class="bt"><span class="bulb"><span class="ms" aria-hidden="true">lightbulb</span></span><div class="lg"><p><b class="b1">LOGGING</b> บอกว่าเกิดอะไรขึ้น</p><p><b class="b2">REPLAYABILITY</b> ทำให้พิสูจน์ได้ว่าทำไมจึงเกิด</p><p><b class="b3">ENTERPRISE AI ต้องมีทั้งสองอย่าง</b></p></div>
+  <blockquote>“ถ้าการตัดสินใจสำคัญของ AI<br>reproduce ไม่ได้<br>ก็เชื่อถือได้ไม่เต็มที่”</blockquote></section>
+<footer class="ft"><span class="ms" aria-hidden="true">bar_chart</span> AI ARCHITECTURE INSIGHTS <span>|</span> Created by Sudarshan Reddy Gurampatti</footer>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Replayability: The Missing Layer in Enterprise AI" โดย Sudarshan Reddy Gurampatti · คำศัพท์ในกล่องคงเป็นภาษาอังกฤษตามต้นฉบับ</p>
+</main>
+
+</body>
+</html>

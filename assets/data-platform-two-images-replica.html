@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Platform สองภาพ (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — two source images, one page, each in its own sheet.
+   IMAGE 1 "Modern Self-Service Data Platform Architecture (AI-Ready)": landscape, white sheet.
+   - grid 4 cols: sources 190 | ingest 160 | main 1fr | right 250
+   - areas: ". gov gov gov" / "src dom dom cons" / "src mkt mkt cons" / "src ing plat aiml" / "fnd fnd fnd leg" / "out out out leg"
+   - nodes: 1 governance (navy header bar, 6 items) + data culture (right, 3 items) · 2 domains (blue outline, 4 coloured tiles + "more")
+     · 3 marketplace (orange outline, cream: 5-step flow + cart + checklist) · ingest (5 items) · 4 platform (green outline:
+     land & store with bronze/silver/gold, prepare, modeling & semantic, serve; metadata band) · consumption (lavender, 6) · AI/ML (5)
+     · 5 cloud foundation (7) · 6 outcomes (7) · legend (6 swatches)
+   - edges: sources → ingest (navy arrow), ingest → platform, platform → consumption
+   IMAGE 2 "End-to-End Enterprise Data Architecture with AI Agents": landscape, white sheet.
+   - grid 3 cols: main 1fr | 215 | 215; areas "agl crt cmm" / "rt crt cmm" / "pipe rcol rcol" / "f7 rcol rcol" / "cfd cfd cfd" / "band band band"
+   - nodes: agent layer (purple header, 6 agents, common capabilities strip) · runtime (purple outline, 6 cells) · agent creation (4) · communication (4)
+     · pipeline: sources (navy) → 1 ingestion (blue) → 2 real-time (teal, ODS) → 3 lakehouse (green: lake → curated → warehouse + data products) → 4 consumption (purple)
+     · right: 5 data governance (green, 7) · 6 AI governance (purple, 5) · outcomes (green, 5)
+     · 7 foundation & operations (navy, 5 columns) · cloud foundation (8 items) · dark closing band
+   - edges: sources → 1 → 2 → 3 → 4 → 5 (arrows), zones raw → curated → serving (down)
+   Phone (≤ 1000 px): one column, arrows hidden. */
+:root {
+  --bg: #eef0f4;
+  --sheet: #ffffff;
+  --ink: #1b2440;
+  --muted: #56607a;
+  --line: #cfd6e4;
+  --navy: #1d3478;   --navy-s: #e8edf8;
+  --blue: #2a55b8;   --blue-s: #eaf0fc;
+  --green: #2c8a45;  --green-s: #ecf7ee;
+  --teal: #0f8a88;   --teal-s: #e4f5f4;
+  --purple: #5a3eb4; --purple-s: #f1edfb;
+  --orange: #d4651b; --orange-s: #fff6e8; --orange-l: #f1c27a;
+  --red: #c8401f;
+  --hr: #6d3cb8; --hr-s: #f3edfb;
+  --bronze: #a8561b; --bronze-s: #f6e7d6;
+  --silver: #6e7884; --silver-s: #eceff2;
+  --gold: #c99a06;   --gold-s: #fbf1cf;
+  --dark: #121a3a;   --dark-ink: #ffffff;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1218; --sheet: #171c25; --ink: #e6eaf2; --muted: #9ea8ba; --line: #2f3747;
+  --navy: #8fa8ec; --navy-s: #1b2440; --blue: #86a8f0; --blue-s: #172340; --green: #6ccb85; --green-s: #142b1c;
+  --teal: #5cc9c4; --teal-s: #112b2b; --purple: #b1a0f2; --purple-s: #231d3e; --orange: #f0a066; --orange-s: #2e2114; --orange-l: #7a5526;
+  --red: #f08a70; --hr: #c3a3f0; --hr-s: #261c38; --bronze: #e09a62; --bronze-s: #33231a; --silver: #b3bcc6; --silver-s: #252b33;
+  --gold: #e8c252; --gold-s: #332a10; --dark: #0a0e1f; --dark-ink: #ffffff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1218; --sheet: #171c25; --ink: #e6eaf2; --muted: #9ea8ba; --line: #2f3747;
+  --navy: #8fa8ec; --navy-s: #1b2440; --blue: #86a8f0; --blue-s: #172340; --green: #6ccb85; --green-s: #142b1c;
+  --teal: #5cc9c4; --teal-s: #112b2b; --purple: #b1a0f2; --purple-s: #231d3e; --orange: #f0a066; --orange-s: #2e2114; --orange-l: #7a5526;
+  --red: #f08a70; --hr: #c3a3f0; --hr-s: #261c38; --bronze: #e09a62; --bronze-s: #33231a; --silver: #b3bcc6; --silver-s: #252b33;
+  --gold: #e8c252; --gold-s: #332a10; --dark: #0a0e1f; --dark-ink: #ffffff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 13px; line-height: 1.4;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.wrap { max-width: 1440px; margin: 0 auto; display: grid; gap: 28px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: center; }
+.nav a { color: var(--navy); text-decoration: none; border: 1px solid var(--line); background: var(--sheet); border-radius: 999px; padding: 4px 14px; font-weight: 500; }
+.nav a:hover, .nav a:focus-visible { border-color: var(--navy); }
+.sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px 16px; min-width: 0; }
+.credit { margin: 14px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+h2 { margin: 0; text-wrap: balance; }
+small { font-size: .85em; font-weight: 400; }
+b { font-weight: 600; }
+.nw { white-space: nowrap; }
+
+/* shared */
+.hd { color: #fff; font-weight: 600; text-align: center; padding: 6px 10px; font-size: 13.5px; letter-spacing: .02em; }
+.hd.navy, .hd.nv { background: var(--navy); } .hd.pu { background: var(--purple); } .hd.bl { background: var(--blue); }
+.hd.tl { background: var(--teal); } .hd.gr { background: var(--green); }
+:root:not([data-theme="light"]) .hd { color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hd { color: #0f1218; } }
+:root[data-theme="dark"] .hd { color: #0f1218; }
+.arr { position: absolute; right: -15px; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 11px solid var(--navy); border-top: 8px solid transparent; border-bottom: 8px solid transparent; z-index: 2; }
+
+/* ═════ IMAGE 1 ═════ */
+.t1 { text-align: center; margin-bottom: 14px; }
+.t1 h2 { font-size: clamp(22px, 2.9vw, 38px); font-weight: 700; color: var(--navy); letter-spacing: -.01em; line-height: 1.15; }
+.tags1 { margin: 4px 0 0; font-weight: 600; font-size: clamp(13px, 1.4vw, 18px); letter-spacing: .04em; color: var(--muted); }
+.c-or { color: var(--red); } .c-bl { color: var(--blue); } .c-nv { color: var(--navy); } .c-gr { color: var(--green); } .c-pu { color: var(--purple); }
+.g1 { display: grid; grid-template-columns: 190px 165px minmax(0,1fr) 250px; gap: 12px 14px;
+  grid-template-areas: ". gov gov gov" "src dom dom cons" "src mkt mkt cons" "src ing plat aiml" "fnd fnd fnd leg" "out out out leg"; }
+.b1 { position: relative; border: 1.5px solid var(--line); border-radius: 6px; min-width: 0; }
+.gov { grid-area: gov; display: grid; grid-template-columns: minmax(0,1fr) 250px; border-color: var(--navy); border-radius: 4px; }
+.gv { border-right: 1.5px solid var(--navy); }
+.row6 { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; padding: 10px 10px 12px; }
+.row3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; padding: 6px 8px 12px; }
+.hi { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
+.hi .ms { font-size: 28px; color: var(--navy); }
+.hd2 { color: var(--navy); font-weight: 700; text-align: center; padding: 7px 4px 2px; font-size: 14px; background: var(--navy-s); }
+.src { grid-area: src; border-color: var(--navy); background: var(--navy-s); padding-bottom: 8px; align-self: start; }
+.hd3 { color: var(--navy); font-weight: 700; text-align: center; padding: 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.grp { padding: 8px 12px 2px; display: grid; gap: 3px; }
+.grp > b { color: var(--navy); font-size: 12.5px; border-bottom: 1px solid var(--line); padding-bottom: 3px; margin-bottom: 2px; }
+.li { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.li .ms { font-size: 18px; color: var(--navy); }
+.src .arr { top: 52%; }
+.ttl { text-align: center; font-weight: 700; color: var(--navy); font-size: 15px; padding: 8px 8px 4px; }
+.ttl small { font-weight: 500; font-size: 12px; }
+.ttl.or { color: var(--orange); } .ttl.gr { color: var(--green); } .ttl.nv { color: var(--navy); }
+.dom { grid-area: dom; border-color: #93a7d8; padding-bottom: 10px; }
+.doms { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)) 110px; gap: 10px; padding: 4px 10px 0; }
+.dm { border: 1.5px solid var(--c); background: var(--cs); border-radius: 6px; padding: 6px 8px; color: var(--c); }
+.dm > b { display: block; text-align: center; font-size: 13px; }
+.dm.sales { --c: var(--blue); --cs: var(--blue-s); } .dm.fin { --c: var(--green); --cs: var(--green-s); }
+.dm.hr { --c: var(--hr); --cs: var(--hr-s); } .dm.sc { --c: var(--orange); --cs: var(--orange-s); }
+.dm.more { --c: var(--muted); --cs: var(--sheet); border-color: var(--line); text-align: center; font-weight: 500; display: grid; place-content: center; color: var(--ink); }
+.dmr { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink); margin-top: 4px; }
+.dmr .big { font-size: 34px; color: var(--c); }
+.dp { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-left: auto; justify-content: center; max-width: 90px; }
+.dp small { width: 100%; text-align: center; font-size: 10px; }
+.dp .ms { font-size: 19px; color: var(--c); }
+.mkt { grid-area: mkt; border-color: var(--orange-l); background: var(--orange-s); padding-bottom: 10px; }
+.mkr { display: grid; grid-template-columns: minmax(0,1fr) 230px; gap: 12px; align-items: center; padding: 2px 14px 0; }
+.mkf { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.mi { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; }
+.mi .ms { font-size: 30px; color: var(--ink); }
+.mkf .ar { color: var(--ink); font-size: 20px; }
+.cart { font-size: 30px; color: var(--orange); border: 1.5px solid var(--orange-l); border-radius: 6px; padding: 4px; }
+.chk { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 11.5px; }
+.chk li::before { content: "✔"; margin-right: 6px; color: var(--ink); font-size: 10px; }
+.ing { grid-area: ing; border-color: var(--line); padding: 0 0 8px; }
+.hd4 { color: var(--blue); font-weight: 700; text-align: center; padding: 10px 6px 8px; font-size: 13px; }
+.inb { border: 1px solid var(--line); border-radius: 6px; margin: 0 8px; padding: 8px 6px; display: grid; gap: 14px; }
+.li2 { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; }
+.li2 .ms { font-size: 22px; color: var(--navy); }
+.plat { grid-area: plat; border-color: #9ccfa6; background: var(--green-s); padding: 0 8px 8px; }
+.pcols { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1fr; gap: 8px; }
+.pc { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 8px; display: grid; gap: 8px; align-content: start; text-align: center; }
+.pc > b { color: var(--navy); font-size: 12.5px; } .pc.sem { background: var(--teal-s); }
+.pc > small { margin-top: -6px; font-size: 11px; color: var(--muted); }
+.li3 { display: flex; align-items: center; gap: 8px; font-size: 11.5px; text-align: left; font-weight: 500; }
+.li3 .ms { font-size: 21px; color: var(--navy); flex: none; }
+.med { display: grid; grid-template-columns: 1fr 18px 1fr 18px 1fr 18px; align-items: center; gap: 0; }
+.md { border-radius: 4px; padding: 6px 4px; background: var(--cs); display: grid; gap: 2px; justify-items: center; }
+.md b { font-size: 12px; color: var(--ink); } .md small { font-size: 9.5px; color: var(--muted); line-height: 1.2; }
+.md .ms { font-size: 30px; color: #fff; background: var(--c); border-radius: 6px; width: 100%; padding: 12px 0; margin-top: 4px; }
+.md.br { --c: var(--bronze); --cs: var(--bronze-s); } .md.sv { --c: var(--silver); --cs: var(--silver-s); } .md.gd { --c: var(--gold); --cs: var(--gold-s); }
+.mar { font-size: 16px; color: var(--ink); text-align: center; }
+.med3, .logos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); font-size: 11px; color: var(--navy); font-weight: 500; }
+.logos { color: var(--blue); }
+.metab { margin-top: 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px 8px; text-align: center; }
+.metab > b { color: var(--navy); font-size: 13px; }
+.row5 { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-top: 6px; }
+.mi2 { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 500; }
+.mi2 .ms { font-size: 22px; color: var(--navy); }
+.cons { grid-area: cons; border-color: #c3b5ea; background: var(--purple-s); padding-bottom: 8px; }
+.aiml { grid-area: aiml; border-color: #c3b5ea; background: var(--purple-s); padding-bottom: 8px; align-self: start; }
+.hd5 { color: var(--navy); font-weight: 700; text-align: center; padding: 10px 6px; font-size: 14px; border-bottom: 1px solid #c3b5ea; margin-bottom: 4px; }
+.ci, .ci2 { display: flex; align-items: center; gap: 12px; padding: 9px 16px; font-size: 12.5px; font-weight: 500; color: var(--navy); }
+.ci .ms { font-size: 28px; color: var(--purple); } .ci2 { padding: 7px 16px; } .ci2 .ms { font-size: 22px; color: var(--navy); }
+.fnd { grid-area: fnd; border-color: var(--navy); padding-bottom: 10px; }
+.out { grid-area: out; border-color: var(--navy); padding-bottom: 10px; }
+.row7 { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); padding: 0 10px; }
+.fi { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 500; padding: 2px 6px; border-left: 1px solid var(--line); }
+.fi:first-child { border-left: 0; }
+.fi .ms { font-size: 34px; color: var(--navy); flex: none; }
+.fi small { color: var(--muted); font-size: 10.5px; }
+.out .fi .ms { color: var(--blue); }
+.leg { grid-area: leg; display: grid; gap: 10px; align-content: start; font-size: 11.5px; }
+.lgb { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; display: grid; gap: 4px; }
+.lgb div { display: flex; align-items: center; gap: 10px; }
+.sw { width: 22px; height: 13px; border-radius: 2px; border: 1px solid var(--line); flex: none; }
+.sw.gov { background: var(--navy-s); border-color: var(--navy); } .sw.own { background: var(--orange-s); border-color: var(--orange-l); }
+.sw.core { background: var(--green-s); border-color: #9ccfa6; } .sw.sem { background: var(--teal-s); border-color: var(--teal); }
+.sw.con { background: var(--purple-s); border-color: #c3b5ea; } .sw.fnd { background: var(--silver-s); }
+.leg p { margin: 0; color: var(--muted); }
+
+/* ═════ IMAGE 2 ═════ */
+.t2 { display: grid; grid-template-columns: 90px minmax(0,1fr) 90px; align-items: center; margin-bottom: 10px; text-align: center; }
+.t2 .bot { font-size: 64px; color: var(--navy); }
+.t2 h2 { font-size: clamp(20px, 2.7vw, 36px); font-weight: 700; color: var(--ink); line-height: 1.15; }
+.tags2 { margin: 4px 0 0; color: var(--green); font-weight: 600; font-size: clamp(13px, 1.4vw, 18px); }
+.g2 { display: grid; grid-template-columns: minmax(0,1fr) 215px 215px; gap: 12px 14px;
+  grid-template-areas: "agl crt cmm" "rt crt cmm" "pipe rcol rcol" "f7 rcol rcol" "cfd cfd cfd" "band band band"; }
+.b2 { border: 1.5px solid var(--line); border-radius: 6px; min-width: 0; position: relative; background: var(--sheet); }
+.agl { grid-area: agl; border-color: var(--purple); }
+.ags { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); padding: 10px 8px; }
+.ag { display: flex; gap: 6px; padding: 0 6px; border-left: 1px solid var(--line); font-size: 10.5px; }
+.ag:first-child { border-left: 0; }
+.ag .ms { font-size: 30px; color: var(--navy); flex: none; }
+.ag b { display: block; font-size: 11.5px; }
+.ag span { color: var(--muted); }
+.caps { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: 6px 14px; margin: 0 14px 10px; padding: 6px 12px; border: 1.5px solid #c3b5ea; border-radius: 6px; background: var(--purple-s); font-size: 12px; }
+.caps > b { color: var(--purple); font-size: 13px; }
+.cp { display: flex; align-items: center; gap: 5px; font-weight: 500; }
+.cp .ms { color: var(--purple); font-size: 18px; }
+.cp small { color: var(--muted); }
+.rt { grid-area: rt; border-color: var(--purple); }
+.ttl2 { text-align: center; color: var(--purple); font-weight: 700; font-size: 13.5px; padding: 6px; background: var(--purple-s); border-bottom: 1px solid #c3b5ea; }
+.rts { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); padding: 8px; }
+.r, .r2, .r3 { display: flex; gap: 6px; font-size: 10.5px; }
+.r { padding: 0 6px; border-left: 1px solid var(--line); } .r:first-child { border-left: 0; }
+.r .ms, .r2 .ms { font-size: 24px; color: var(--navy); flex: none; }
+.r b, .r2 b, .r3 b { display: block; font-size: 11px; color: var(--navy); }
+.r span, .r2 span, .r3 span { color: var(--muted); }
+.crt { grid-area: crt; border-color: var(--purple); } .cmm { grid-area: cmm; border-color: var(--purple); }
+.r2 { padding: 8px 10px; } .r2 b { color: var(--purple); }
+.pipe { grid-area: pipe; display: grid; grid-template-columns: 112px minmax(0,1fr) minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr); gap: 14px; align-items: start; }
+.pipe > .b2::after { content: ""; position: absolute; right: -14px; top: 140px; border-left: 10px solid var(--navy); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.s2src { border-color: var(--navy); background: var(--navy-s); }
+.pp { border-color: #aebfe3; background: var(--blue-s); }
+.pp.lh { border-color: #9ccfa6; background: var(--green-s); }
+.sb { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; margin: 8px; padding: 6px 8px; display: grid; gap: 4px; font-size: 11px; }
+.s2src .sb { background: transparent; border: 0; margin: 4px 6px; padding: 2px; }
+.sb > b { color: var(--blue); font-size: 11.5px; text-align: center; }
+.s2src .sb > b { color: var(--navy); }
+.sl { display: flex; align-items: center; gap: 8px; }
+.sl i { width: 8px; height: 8px; border-radius: 2px; background: var(--blue); flex: none; }
+.ods { margin: 8px; border: 1px solid var(--line); background: var(--sheet); border-radius: 6px; padding: 10px; display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--teal); font-size: 12px; }
+.ods .ms { font-size: 36px; color: var(--teal); }
+.lhg { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 4px; }
+.zones { display: grid; justify-items: stretch; gap: 0; margin: 8px 0 8px 8px; }
+.zn { background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; padding: 8px 8px 0; text-align: center; font-size: 10.5px; overflow: hidden; }
+.zn b { display: block; color: var(--navy); font-size: 11.5px; }
+.zn span { color: var(--muted); }
+.wave { display: block; height: 34px; margin: 8px -8px 0; background: linear-gradient(180deg, transparent 0 10%, var(--teal) 10% 100%); border-radius: 50% 50% 0 0 / 18px 18px 0 0; opacity: .8; }
+.wave.g { background: linear-gradient(180deg, transparent 0 10%, var(--green) 10% 100%); }
+.wave.b { background: linear-gradient(180deg, transparent 0 10%, var(--blue) 10% 100%); }
+.zd { justify-self: center; color: var(--ink); font-size: 18px; }
+.dps { margin: 8px 8px 8px 0; } .dps > b { color: var(--green); }
+.dps .sl i { background: var(--green); }
+.rcol { grid-area: rcol; display: grid; gap: 12px; align-content: start; }
+.gv5 { border-color: var(--green); } .gv6 { border-color: var(--purple); } .oc { border-color: var(--green); }
+.r3 { padding: 5px 10px; } .r3 .ms { font-size: 20px; color: var(--green); flex: none; } .gv6 .r3 .ms { color: var(--purple); }
+.hl { color: var(--purple) !important; display: inline !important; }
+.ocs { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); padding: 8px 4px; }
+.oi { display: grid; justify-items: center; text-align: center; gap: 4px; font-size: 10.5px; font-weight: 500; }
+.oi .ms { font-size: 26px; color: var(--blue); }
+.f7 { grid-area: f7; border-color: var(--navy); }
+.f7s { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); padding: 10px 8px; }
+.fc { display: flex; gap: 8px; padding: 0 8px; border-left: 1px solid var(--line); font-size: 10.5px; }
+.fc:first-child { border-left: 0; }
+.fc .ms { font-size: 34px; color: var(--blue); flex: none; }
+.fc b { color: var(--blue); font-size: 11.5px; }
+.fc ul { margin: 2px 0 0; padding-left: 12px; color: var(--muted); }
+.cfd { grid-area: cfd; border-color: var(--line); }
+.ttl3 { text-align: center; color: var(--blue); font-weight: 700; font-size: 13px; padding: 6px; }
+.cfs { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); padding: 2px 10px 10px; }
+.cf { display: flex; align-items: center; gap: 8px; font-size: 10.5px; }
+.cf .ms { font-size: 28px; color: var(--navy); flex: none; }
+.cf b { display: block; font-size: 11.5px; } .cf span { color: var(--muted); }
+.band { grid-area: band; background: var(--dark); color: var(--dark-ink); border-radius: 6px; padding: 10px 18px; display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 14px; }
+.band .ms { font-size: 26px; }
+.band .sig { margin-left: auto; font-style: italic; font-weight: 400; opacity: .8; font-size: 13px; }
+
+/* phone / narrow */
+@media (max-width: 1000px) {
+  .sheet { padding: 16px 12px 12px; border-radius: 14px; }
+  .g1, .g2 { grid-template-columns: minmax(0,1fr); grid-template-areas: none; }
+  .g1 > *, .g2 > *, .pipe > * { grid-area: auto; grid-column: auto; grid-row: auto; }
+  .gov { grid-template-columns: minmax(0,1fr); } .gv { border-right: 0; border-bottom: 1.5px solid var(--navy); }
+  .row6 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .doms { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .mkr { grid-template-columns: minmax(0,1fr); } .mkf { flex-wrap: wrap; justify-content: flex-start; }
+  .pcols, .row5, .row7, .ags, .rts, .f7s, .cfs, .pipe, .lhg { grid-template-columns: minmax(0,1fr); }
+  .row7 .fi, .ag, .r, .fc { border-left: 0; border-top: 1px solid var(--line); padding: 6px 4px; }
+  .ocs { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+  .arr, .pipe > .b2::after { display: none; }
+  .zones, .dps { margin: 8px; }
+  .t2 { grid-template-columns: minmax(0,1fr); } .t2 .bot { font-size: 44px; } .t2 > span:last-child { display: none; }
+  .band { flex-wrap: wrap; }
+}
+/* fix pass */
+.dom, .mkt { display: grid; align-content: center; }
+.cu .hi { flex-direction: column; text-align: center; gap: 3px; font-size: 11px; }
+.cu .hi .ms { font-size: 24px; }
+.pipe { grid-template-columns: 104px minmax(0,1fr) minmax(0,1fr) minmax(0,1.85fr) minmax(0,1fr); }
+@media (max-width: 1000px) { .pipe { grid-template-columns: minmax(0,1fr); } }
+
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <nav class="nav"><a href="#image-1">ภาพ 1 · Self-Service Data Platform</a><a href="#image-2">ภาพ 2 · Data Architecture + AI Agents</a></nav>
+  
+<section class="sheet s1" id="image-1" aria-label="ภาพที่ 1">
+  <header class="t1">
+    <h2>MODERN SELF-SERVICE DATA PLATFORM ARCHITECTURE <span class="nw">(AI-READY)</span></h2>
+    <p class="tags1"><span class="c-or">DOMAIN-DRIVEN</span> • <span class="c-bl">FEDERATED GOVERNANCE</span> • <span class="c-nv">SELF-SERVICE</span> • <span class="c-gr">TRUSTED</span> • <span class="c-bl">SCALABLE</span> • <span class="c-pu">AI-FIRST</span></p>
+  </header>
+  <div class="g1">
+    <div class="b1 gov">
+      <div class="gv"><div class="hd navy">1. FEDERATED GOVERNANCE &amp; DATA MANAGEMENT <small>(Platform owned)</small></div><div class="row6"><div class="hi"><span class="ms" aria-hidden="true">description</span><span>นโยบายและ<br>มาตรฐาน</span></div><div class="hi"><span class="ms" aria-hidden="true">verified_user</span><span>Data Quality &amp;<br>Observability</span></div><div class="hi"><span class="ms" aria-hidden="true">menu_book</span><span>Metadata<br>Catalog</span></div><div class="hi"><span class="ms" aria-hidden="true">account_tree</span><span>Lineage &amp;<br>Impact Analysis</span></div><div class="hi"><span class="ms" aria-hidden="true">hub</span><span>Master &amp; Reference<br>Data Management</span></div><div class="hi"><span class="ms" aria-hidden="true">lock</span><span>Privacy &amp;<br>Security</span></div></div></div>
+      <div class="cu"><div class="hd2">DATA CULTURE &amp; ENABLEMENT</div><div class="row3"><div class="hi"><span class="ms" aria-hidden="true">school</span><span>Training &amp;<br>Enablement</span></div><div class="hi"><span class="ms" aria-hidden="true">groups</span><span>Community &amp;<br>Best Practices</span></div><div class="hi"><span class="ms" aria-hidden="true">support_agent</span><span>Support &amp;<br>CoE</span></div></div></div>
+    </div>
+
+    <div class="b1 src">
+      <div class="hd3">DATA SOURCES</div>
+      <div class="grp"><b>Operational Systems</b><div class="li"><span class="ms" aria-hidden="true">database</span><span>ERP</span></div><div class="li"><span class="ms" aria-hidden="true">database</span><span>CRM</span></div><div class="li"><span class="ms" aria-hidden="true">database</span><span>HRIS</span></div><div class="li"><span class="ms" aria-hidden="true">database</span><span>Finance</span></div><div class="li"><span class="ms" aria-hidden="true">database</span><span>Supply Chain</span></div><div class="li"><span class="ms" aria-hidden="true">database</span><span>…</span></div></div><div class="grp"><b>Applications &amp; Logs</b><div class="li"><span class="ms" aria-hidden="true">smartphone</span><span>Web / Mobile Apps</span></div><div class="li"><span class="ms" aria-hidden="true">receipt_long</span><span>Logs</span></div><div class="li"><span class="ms" aria-hidden="true">event</span><span>Events</span></div><div class="li"><span class="ms" aria-hidden="true">sensors</span><span>IoT Telemetry</span></div></div><div class="grp"><b>ข้อมูลภายนอก</b><div class="li"><span class="ms" aria-hidden="true">handshake</span><span>Partners</span></div><div class="li"><span class="ms" aria-hidden="true">shopping_cart</span><span>Market Data</span></div><div class="li"><span class="ms" aria-hidden="true">public</span><span>Open Data</span></div><div class="li"><span class="ms" aria-hidden="true">inventory_2</span><span>Third-party</span></div></div>
+      <span class="arr ar-r" aria-hidden="true"></span>
+    </div>
+
+    <div class="b1 dom">
+      <div class="ttl">2. DOMAIN-ORIENTED DATA OWNERSHIP <small>(Data Mesh Principle)</small></div>
+      <div class="doms"><div class="dm sales"><b>SALES DOMAIN</b><div class="dmr"><span class="ms big" aria-hidden="true">groups</span><span>Domain<br>Team</span><span class="dp"><small>Data Products</small><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span></span></div></div><div class="dm fin"><b>FINANCE DOMAIN</b><div class="dmr"><span class="ms big" aria-hidden="true">groups</span><span>Domain<br>Team</span><span class="dp"><small>Data Products</small><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span></span></div></div><div class="dm hr"><b>HR DOMAIN</b><div class="dmr"><span class="ms big" aria-hidden="true">groups</span><span>Domain<br>Team</span><span class="dp"><small>Data Products</small><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span></span></div></div><div class="dm sc"><b>SUPPLY CHAIN DOMAIN</b><div class="dmr"><span class="ms big" aria-hidden="true">groups</span><span>Domain<br>Team</span><span class="dp"><small>Data Products</small><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span><span class="ms" aria-hidden="true">deployed_code</span></span></div></div><div class="dm more"><b>…</b>domain<br>อื่น ๆ</div></div>
+    </div>
+
+    <div class="b1 mkt">
+      <div class="ttl or">3. DATA PRODUCTS &amp; MARKETPLACE <small>(ค้นเจอได้ • เชื่อถือได้ • ใช้ได้จริง)</small></div>
+      <div class="mkr">
+        <div class="mkf"><div class="mi"><span class="ms" aria-hidden="true">search</span><span>ค้นหา<br>Discover</span></div><span class="ms ar" aria-hidden="true">arrow_forward</span><div class="mi"><span class="ms" aria-hidden="true">menu_book</span><span>ทำความเข้าใจ<br>Understand</span></div><span class="ms ar" aria-hidden="true">arrow_forward</span><div class="mi"><span class="ms" aria-hidden="true">touch_app</span><span>ขอสิทธิ์<br>Request / Access</span></div><span class="ms ar" aria-hidden="true">arrow_forward</span><div class="mi"><span class="ms" aria-hidden="true">bar_chart</span><span>ใช้งาน<br>Use</span></div><span class="ms ar" aria-hidden="true">arrow_forward</span><div class="mi"><span class="ms" aria-hidden="true">share</span><span>แชร์ / ใช้ซ้ำ<br>Share / Reuse</span></div><span class="ms cart" aria-hidden="true">shopping_cart</span></div>
+        <ul class="chk"><li>Data product ที่ domain เป็นเจ้าของ</li><li>Data contract (schema, SLA, terms)</li><li>Rating, รีวิว และสถิติการใช้</li><li>Versioning &amp; deprecation</li></ul>
+      </div>
+    </div>
+
+    <div class="b1 ing">
+      <div class="hd4">INGEST &amp; INTEGRATE</div>
+      <div class="inb"><div class="li2"><span class="ms" aria-hidden="true">database</span><span>Batch Ingestion</span></div><div class="li2"><span class="ms" aria-hidden="true">stream</span><span>Streaming Ingestion</span></div><div class="li2"><span class="ms" aria-hidden="true">sync_alt</span><span>Change Data Capture (CDC)</span></div><div class="li2"><span class="ms" aria-hidden="true">cloud_upload</span><span>API / File Ingestion</span></div><div class="li2"><span class="ms" aria-hidden="true">swap_calls</span><span>Event Streaming</span></div></div>
+      <span class="arr ar-r" aria-hidden="true"></span>
+    </div>
+
+    <div class="b1 plat">
+      <div class="ttl gr">4. SELF-SERVICE DATA PLATFORM</div>
+      <div class="pcols">
+        <div class="pc land"><b>LAND &amp; STORE</b><small>Data Lakehouse (Medallion Architecture)</small>
+          <div class="med">
+            <div class="md br"><b>BRONZE</b><small>ข้อมูลดิบ</small><span class="ms" aria-hidden="true">database</span></div><span class="ms mar" aria-hidden="true">arrow_forward</span>
+            <div class="md sv"><b>SILVER</b><small>สะอาดและเชื่อมกัน</small><span class="ms" aria-hidden="true">database</span></div><span class="ms mar" aria-hidden="true">arrow_forward</span>
+            <div class="md gd"><b>GOLD</b><small>เชื่อถือได้ พร้อมใช้ทางธุรกิจ</small><span class="ms" aria-hidden="true">database</span></div><span class="ms mar" aria-hidden="true">arrow_forward</span>
+          </div>
+          <div class="med3"><span>Open Format</span><span>Scalable Storage</span><span>Cost Efficient</span></div>
+          <div class="logos"><span>△ Delta Lake</span><span>◉ Apache Iceberg</span><span>▱ Parquet</span></div>
+        </div>
+        <div class="pc"><b>PREPARE &amp; TRANSFORM</b><small>Processing &amp; Orchestration</small><div class="li3"><span class="ms" aria-hidden="true">settings</span><span>ETL / ELT</span></div><div class="li3"><span class="ms" aria-hidden="true">transform</span><span>Data Modeling (dbt)</span></div><div class="li3"><span class="ms" aria-hidden="true">verified</span><span>Data Quality Rules</span></div><div class="li3"><span class="ms" aria-hidden="true">calendar_month</span><span>Orchestration &amp;<br>Scheduling</span></div></div>
+        <div class="pc sem"><b>DATA MODELING &amp;<br>SEMANTIC LAYER</b><div class="li3"><span class="ms" aria-hidden="true">account_tree</span><span>Business Modeling</span></div><div class="li3"><span class="ms" aria-hidden="true">layers</span><span>Semantic Layer<br>(metrics &amp; definitions)</span></div><div class="li3"><span class="ms" aria-hidden="true">deployed_code</span><span>Canonical Models</span></div><div class="li3"><span class="ms" aria-hidden="true">lan</span><span>Hierarchies &amp;<br>Dimensions</span></div><div class="li3"><span class="ms" aria-hidden="true">calculate</span><span>Calculation Groups</span></div></div>
+        <div class="pc"><b>SERVE &amp; ACCESS</b><small>Unified Data Access Layer</small><div class="li3"><span class="ms" aria-hidden="true">dataset</span><span>Semantic Layer</span></div><div class="li3"><span class="ms" aria-hidden="true">database</span><span>Data Marts</span></div><div class="li3"><span class="ms" aria-hidden="true">tune</span><span>Feature Store<br>(ML / AI ready)</span></div><div class="li3"><span class="ms" aria-hidden="true">terminal</span><span>SQL / API Access</span></div></div>
+      </div>
+      <div class="metab"><b>METADATA &amp; DISCOVERABILITY LAYER</b><div class="row5"><div class="mi2"><span class="ms" aria-hidden="true">menu_book</span><span>Business Glossary</span></div><div class="mi2"><span class="ms" aria-hidden="true">grid_view</span><span>Data Catalog</span></div><div class="mi2"><span class="ms" aria-hidden="true">account_tree</span><span>Data Lineage</span></div><div class="mi2"><span class="ms" aria-hidden="true">difference</span><span>Impact Analysis</span></div><div class="mi2"><span class="ms" aria-hidden="true">search</span><span>Search &amp; Discovery</span></div></div></div>
+      <span class="arr ar-r" aria-hidden="true"></span>
+    </div>
+
+    <div class="b1 cons"><div class="hd5">DATA CONSUMPTION</div><div class="ci"><span class="ms" aria-hidden="true">bar_chart</span><span>BI &amp; Dashboards</span></div><div class="ci"><span class="ms" aria-hidden="true">person</span><span>Self-Service Analytics</span></div><div class="ci"><span class="ms" aria-hidden="true">psychology</span><span>Data Science &amp; ML</span></div><div class="ci"><span class="ms" aria-hidden="true">auto_awesome</span><span>AI Applications<br>(GenAI / LLM)</span></div><div class="ci"><span class="ms" aria-hidden="true">api</span><span>Operational Apps<br>&amp; APIs</span></div><div class="ci"><span class="ms" aria-hidden="true">shopping_cart</span><span>Data Products<br>(Marketplace)</span></div></div>
+    <div class="b1 aiml"><div class="hd5">AI / ML ENABLEMENT</div><div class="ci2"><span class="ms" aria-hidden="true">tune</span><span>Feature Engineering</span></div><div class="ci2"><span class="ms" aria-hidden="true">model_training</span><span>Model Training</span></div><div class="ci2"><span class="ms" aria-hidden="true">smart_toy</span><span>Model Serving</span></div><div class="ci2"><span class="ms" aria-hidden="true">database</span><span>Vector Store</span></div><div class="ci2"><span class="ms" aria-hidden="true">auto_awesome</span><span>LLM / GenAI Integration</span></div></div>
+
+    <div class="b1 fnd"><div class="ttl nv">5. CLOUD-NATIVE FOUNDATION</div><div class="row7"><div class="fi"><span class="ms" aria-hidden="true">cloud</span><span>Cloud<br><small>(AWS / Azure / GCP)</small></span></div><div class="fi"><span class="ms" aria-hidden="true">memory</span><span>Compute<br><small>(Serverless / Containers)</small></span></div><div class="fi"><span class="ms" aria-hidden="true">storage</span><span>Storage<br><small>(Object / Distributed)</small></span></div><div class="fi"><span class="ms" aria-hidden="true">lan</span><span>Network<br><small>(VPC / PrivateLink)</small></span></div><div class="fi"><span class="ms" aria-hidden="true">shield</span><span>Security<br><small>(IAM / KMS / Secrets)</small></span></div><div class="fi"><span class="ms" aria-hidden="true">backup</span><span>Backup &amp; DR<br><small>(HA / Multi-Region)</small></span></div><div class="fi"><span class="ms" aria-hidden="true">monitoring</span><span>Monitoring &amp;<br>Observability</span></div></div></div>
+    <div class="b1 out"><div class="ttl nv">6. BUSINESS OUTCOMES</div><div class="row7"><div class="fi"><span class="ms" aria-hidden="true">verified_user</span><span>แหล่งความจริง<br>เดียวที่เชื่อถือได้</span></div><div class="fi"><span class="ms" aria-hidden="true">speed</span><span>Insight และการ<br>ตัดสินใจเร็วขึ้น</span></div><div class="fi"><span class="ms" aria-hidden="true">hub</span><span>ขยายได้<br>ข้าม domain</span></div><div class="fi"><span class="ms" aria-hidden="true">groups</span><span>ทุกคนใช้<br>ได้เอง</span></div><div class="fi"><span class="ms" aria-hidden="true">smart_toy</span><span>ฐานข้อมูล<br>พร้อมสำหรับ AI</span></div><div class="fi"><span class="ms" aria-hidden="true">savings</span><span>ต้นทุนต่ำลง<br>ประสิทธิภาพสูงขึ้น</span></div><div class="fi"><span class="ms" aria-hidden="true">gavel</span><span>กำกับดูแล<br>และ compliant</span></div></div></div>
+    <div class="leg"><div class="lgb"><div><i class="sw gov"></i>Governance &amp; Enablement</div><div><i class="sw own"></i>Domain Ownership &amp; Products</div><div><i class="sw core"></i>Platform Core</div><div><i class="sw sem"></i>Modeling &amp; Semantic</div><div><i class="sw con"></i>Consumption &amp; AI</div><div><i class="sw fnd"></i>Foundation</div></div><p>ปรับใช้ได้กับทุกองค์กร<br>เริ่มเล็ก แล้วขยายอย่างตั้งใจ</p></div>
+  </div>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Modern Self-Service Data Platform Architecture (AI-Ready)" · ผู้เขียนไม่ระบุ</p>
+</section>
+  
+<section class="sheet s2" id="image-2" aria-label="ภาพที่ 2">
+  <header class="t2">
+    <span class="ms bot" aria-hidden="true">smart_toy</span>
+    <div><h2>END-TO-END ENTERPRISE DATA ARCHITECTURE WITH AI AGENTS</h2>
+    <p class="tags2">Intelligent • Governed • R[อ่านไม่ออก]l-time • Scala[อ่านไม่ออก]le • Secure</p></div>
+  </header>
+  <div class="g2">
+    <div class="b2 agl">
+      <div class="hd pu">AI AGENT LAYER – ระบบอัตโนมัติอัจฉริยะตลอดวงจรข้อมูล</div>
+      <div class="ags"><div class="ag"><span class="ms" aria-hidden="true">smart_toy</span><div><b>Ingestion Agent</b><span>ต่อแหล่งข้อมูล<br>ดึงและตรวจข้อมูล</span></div></div><div class="ag"><span class="ms" aria-hidden="true">smart_toy</span><div><b>Data Quality Agent</b><span>ตรวจคุณภาพ<br>หาปัญหา เสนอทางแก้</span></div></div><div class="ag"><span class="ms" aria-hidden="true">smart_toy</span><div><b>Integration Agent</b><span>ออกแบบและจัดการ<br>ETL/ELT อัตโนมัติ</span></div></div><div class="ag"><span class="ms" aria-hidden="true">smart_toy</span><div><b>Metadata &amp; Lineage Agent</b><span>เก็บ metadata<br>lineage และผลกระทบ</span></div></div><div class="ag"><span class="ms" aria-hidden="true">smart_toy</span><div><b>Analytics &amp; Insight Agent</b><span>สร้าง insight, dashboard<br>ตอบคำถามภาษาธรรมดา</span></div></div><div class="ag"><span class="ms" aria-hidden="true">smart_toy</span><div><b>Governance &amp; Compliance Agent</b><span>ตรวจ policy สิทธิ์<br>ความเป็นส่วนตัว และกฎ</span></div></div></div>
+      <div class="caps"><b>COMMON CAPABILITIES</b><div class="cp"><span class="ms" aria-hidden="true">memory</span><span>Memory</span></div><div class="cp"><span class="ms" aria-hidden="true">construction</span><span>Tools / Skills</span></div><div class="cp"><span class="ms" aria-hidden="true">travel_explore</span><span>RAG <small>(Retrieval-Augmented Generation)</small></span></div><div class="cp"><span class="ms" aria-hidden="true">cable</span><span>MCP <small>(Model Context Protocol)</small></span></div><div class="cp"><span class="ms" aria-hidden="true">account_tree</span><span>Multi-Agent Orchestration</span></div></div>
+    </div>
+    <div class="b2 rt">
+      <div class="ttl2">AGENT RUNTIME &amp; ORCHESTRATION (Enterprise Grade)</div>
+      <div class="rts"><div class="r"><span class="ms" aria-hidden="true">settings</span><div><b>Agent Orchestration</b><span>Kubernetes | Docker | Ray<br>Serverless | VM | Bare Metal</span></div></div><div class="r"><span class="ms" aria-hidden="true">database</span><div><b>Memory &amp; Vector Stores</b><span>Pinecone | Milvus | Weaviate<br>Chroma | pgvector | Qdrant</span></div></div><div class="r"><span class="ms" aria-hidden="true">hub</span><div><b>Tool Connectivity</b><span>APIs | Databases | Files | Search<br>ERP | CRM | SaaS | Legacy</span></div></div><div class="r"><span class="ms" aria-hidden="true">swap_calls</span><div><b>Event &amp; Message Bus</b><span>Kafka | RabbitMQ | Pulsar<br>Event Hubs | Pub/Sub | SNS</span></div></div><div class="r"><span class="ms" aria-hidden="true">monitoring</span><div><b>Observability for Agents</b><span>OpenTelemetry | Langfuse<br>LangSmith | Prometheus | Grafana</span></div></div><div class="r"><span class="ms" aria-hidden="true">cable</span><div><b>MCP Server</b><span>แชร์ context อย่างปลอดภัยระหว่าง<br>agent, tools และระบบองค์กร</span></div></div></div>
+    </div>
+    <div class="b2 crt"><div class="hd pu">AI AGENT CREATION &amp; ENABLEMENT</div><div class="r2"><span class="ms" aria-hidden="true">code</span><div><b>Agent Development Frameworks</b><span>LangGraph | CrewAI | AutoGen<br>Semantic Kernel | LlamaIndex</span></div></div><div class="r2"><span class="ms" aria-hidden="true">smart_toy</span><div><b>LLM / Model Providers</b><span>OpenAI | Azure OpenAI | Anthropic<br>Google Gemini | Meta Llama | Mistral | Others</span></div></div><div class="r2"><span class="ms" aria-hidden="true">construction</span><div><b>Agent Tools &amp; Skills</b><span>APIs | SQL | Functions | Code Exec<br>Search | Calculators | Connectors</span></div></div><div class="r2"><span class="ms" aria-hidden="true">menu_book</span><div><b>Knowledge &amp; Context</b><span>Enterprise Data | Documents | APIs<br>Vector Stores | Graph DB | Web</span></div></div></div>
+    <div class="b2 cmm"><div class="hd pu">AGENT COMMUNICATION &amp; PROTOCOLS</div><div class="r2"><span class="ms" aria-hidden="true">forum</span><div><b>Communication</b><span>REST / HTTPS | gRPC | WebSockets<br>Kafka | RabbitMQ | Service Bus</span></div></div><div class="r2"><span class="ms" aria-hidden="true">rule</span><div><b>Protocols</b><span>MCP (Model Context Protocol)<br>A2A (Agent-to-Agent)<br>OpenAPI | GraphQL | JSON-RPC</span></div></div><div class="r2"><span class="ms" aria-hidden="true">sync_alt</span><div><b>Data &amp; Context Exchange</b><span>JSON | Avro | Protobuf | Parquet</span></div></div><div class="r2"><span class="ms" aria-hidden="true">lock</span><div><b>Security</b><span>OAuth2 / OIDC | mTLS | API Keys<br>RBAC / ABAC | Secrets Management</span></div></div></div>
+
+    <div class="pipe">
+      <div class="b2 s2src"><div class="hd nv">SOURCES</div><div class="sb"><b>Structured</b><div class="sl"><i></i>ERP</div><div class="sl"><i></i>CRM</div><div class="sl"><i></i>HR / Finance</div><div class="sl"><i></i>Applications</div><div class="sl"><i></i>Databases</div></div><div class="sb"><b>Semi-Structured</b><div class="sl"><i></i>JSON / XML</div><div class="sl"><i></i>Logs</div><div class="sl"><i></i>Files</div></div><div class="sb"><b>Unstructured</b><div class="sl"><i></i>Documents</div><div class="sl"><i></i>Emails</div><div class="sl"><i></i>Images / Videos</div></div><div class="sb"><b>Streaming / IoT</b><div class="sl"><i></i>IoT Devices</div><div class="sl"><i></i>Sensors</div><div class="sl"><i></i>Clickstream</div><div class="sl"><i></i>Social Media</div></div></div>
+      <div class="b2 pp"><div class="hd bl">1. DATA INTEGRATION &amp; INGESTION</div><div class="sb"><b>Batch Ingestion</b><div class="sl"><i></i>Informatica</div><div class="sl"><i></i>Talend</div><div class="sl"><i></i>AWS Glue</div><div class="sl"><i></i>PurpleCube</div></div><div class="sb"><b>Real-time Ingestion</b><div class="sl"><i></i>Kafka</div><div class="sl"><i></i>AWS Kinesis</div><div class="sl"><i></i>Event Hubs</div></div><div class="sb"><b>CDC / Replication</b><div class="sl"><i></i>Debezium</div><div class="sl"><i></i>Striim</div><div class="sl"><i></i>AWS DMS</div></div></div>
+      <div class="b2 pp"><div class="hd tl">2. REAL-TIME PROCESSING LAYER</div><div class="sb"><b>Stream Processing</b><div class="sl"><i></i>Apache Flink</div><div class="sl"><i></i>Spark Structured Streaming</div><div class="sl"><i></i>Apache Storm</div></div><div class="sb"><b>Complex Event Processing</b><div class="sl"><i></i>Real-time Rules</div><div class="sl"><i></i>Pattern Detection</div><div class="sl"><i></i>Alerts &amp; Actions</div></div><div class="ods"><span class="ms" aria-hidden="true">database</span>Operational<br>Data Store<br>(ODS)</div></div>
+      <div class="b2 pp lh"><div class="hd gr">3. DATA PLATFORM (LAKEHOUSE ARCHITECTURE)</div>
+        <div class="lhg">
+          <div class="zones">
+            <div class="zn"><b>Data Lake (Raw Zone)</b><span>Amazon S3 / ADLS / GCS</span><i class="wave"></i></div>
+            <span class="ms zd" aria-hidden="true">south</span>
+            <div class="zn"><b>Curated / Conformed Zone</b><span>Delta Lake / Apache Iceberg / Hudi</span><i class="wave g"></i></div>
+            <span class="ms zd" aria-hidden="true">south</span>
+            <div class="zn"><b>Data Warehouse (Serving Zone)</b><span>Snowflake / BigQuery / Redshift / Synapse</span><i class="wave b"></i></div>
+          </div>
+          <div class="sb dps"><b>Data Products</b><div class="sl"><i></i>Customer 360</div><div class="sl"><i></i>Sales Analytics</div><div class="sl"><i></i>Financial Reporting</div><div class="sl"><i></i>Supply Chain Insights</div><div class="sl"><i></i>Risk &amp; Compliance</div><div class="sl"><i></i>Operational Metrics</div><div class="sl"><i></i>Data APIs / Sharing</div></div>
+        </div>
+      </div>
+      <div class="b2 pp"><div class="hd pu">4. CONSUMPTION &amp; ANALYTICS</div><div class="sb"><b>BI / Visualization</b><div class="sl"><i></i>Power BI</div><div class="sl"><i></i>Tableau</div><div class="sl"><i></i>Qlik</div><div class="sl"><i></i>Looker</div></div><div class="sb"><b>Data Science / ML</b><div class="sl"><i></i>Databricks</div><div class="sl"><i></i>Azure ML</div><div class="sl"><i></i>SageMaker</div><div class="sl"><i></i>Vertex AI</div></div><div class="sb"><b>GenAI / NLP Apps</b><div class="sl"><i></i>Chatbots</div><div class="sl"><i></i>Document Q&amp;A</div><div class="sl"><i></i>Summarization</div><div class="sl"><i></i>Co-pilot Apps</div></div></div>
+    </div>
+
+    <div class="rcol">
+      <div class="b2 gv5"><div class="hd gr">5. DATA GOVERNANCE &amp; INTELLIGENCE</div><div class="r3"><span class="ms" aria-hidden="true">verified</span><div><b>Metadata Management</b><span>Alation / Collibra / AWS Glue Data Catalog</span></div></div><div class="r3"><span class="ms" aria-hidden="true">verified</span><div><b>Data Lineage &amp; Impact Analysis</b><span>Collibra / OpenLineage / DataHub</span></div></div><div class="r3"><span class="ms" aria-hidden="true">verified</span><div><b>Data Quality Management</b><span>Informatica DQ / Great Expectations /<br>Deequ / <b class='hl'>PurpleCube</b></span></div></div><div class="r3"><span class="ms" aria-hidden="true">verified</span><div><b>Master Data Management (MDM)</b><span>Semarchy / Informatica MDM</span></div></div><div class="r3"><span class="ms" aria-hidden="true">verified</span><div><b>Business Glossary &amp; Catalog</b><span>Collibra / Alation</span></div></div><div class="r3"><span class="ms" aria-hidden="true">verified</span><div><b>Data Classification &amp; Tagging</b><span>อัตโนมัติ + กำหนดเอง</span></div></div><div class="r3"><span class="ms" aria-hidden="true">verified</span><div><b>Data Lifecycle &amp; Retention</b><span>จัดการด้วย policy</span></div></div></div>
+      <div class="b2 gv6"><div class="hd pu">6. AI GOVERNANCE &amp; TRUST</div><div class="r3"><span class="ms" aria-hidden="true">shield</span><div><b>AI Risk &amp; Compliance</b><span>Credo AI / IBM watsonx.governance</span></div></div><div class="r3"><span class="ms" aria-hidden="true">shield</span><div><b>Model Inventory &amp; Monitoring</b><span>Fiddler AI / Arize / MLflow</span></div></div><div class="r3"><span class="ms" aria-hidden="true">shield</span><div><b>Bias, Fairness &amp; Explainability</b><span>Holistic AI / Fiddler / IBM</span></div></div><div class="r3"><span class="ms" aria-hidden="true">shield</span><div><b>AI Policy &amp; Guardrails</b><span>บังคับใช้ policy และการควบคุม</span></div></div><div class="r3"><span class="ms" aria-hidden="true">shield</span><div><b>Audit Trails &amp; Reporting</b><span>log การตรวจสอบของ AI และโมเดล</span></div></div></div>
+      <div class="b2 oc"><div class="hd gr">OUTCOMES</div><div class="ocs"><div class="oi"><span class="ms" aria-hidden="true">monitoring</span><span>ข้อมูลที่เชื่อถือได้<br>สำหรับการตัดสินใจ</span></div><div class="oi"><span class="ms" aria-hidden="true">bolt</span><span>Insight<br>แบบ real-time</span></div><div class="oi"><span class="ms" aria-hidden="true">settings</span><span>ความเป็นเลิศ<br>ในการปฏิบัติงาน</span></div><div class="oi"><span class="ms" aria-hidden="true">shield</span><span>มั่นใจด้านความเสี่ยง<br>และ compliance</span></div><div class="oi"><span class="ms" aria-hidden="true">trending_up</span><span>รองรับการเติบโต<br>ในอนาคต</span></div></div></div>
+    </div>
+
+    <div class="b2 f7"><div class="hd nv">7. FOUNDATION &amp; OPERATIONS (CROSS-CUTTING)</div>
+      <div class="f7s"><div class="fc"><span class="ms" aria-hidden="true">lock</span><div><b>Security</b><ul><li>IAM / RBAC / ABAC</li><li>Data Encryption (in transit &amp; at rest)</li><li>Secrets Management</li><li>DLP &amp; Data Masking</li><li>Network Security</li></ul></div></div><div class="fc"><span class="ms" aria-hidden="true">desktop_windows</span><div><b>Administration &amp; Monitoring</b><ul><li>Workflow Monitoring</li><li>Data / Pipeline Monitoring</li><li>Alerting &amp; Notifications</li><li>SLA Management</li><li>Cost &amp; Resource Monitoring</li></ul></div></div><div class="fc"><span class="ms" aria-hidden="true">settings</span><div><b>Scalability &amp; Performance</b><ul><li>Auto Scaling</li><li>Elastic Compute &amp; Storage</li><li>Partitioning / Clustering</li><li>Caching &amp; Indexing</li><li>High Availability &amp; DR</li></ul></div></div><div class="fc"><span class="ms" aria-hidden="true">all_inclusive</span><div><b>DevOps &amp; Automation</b><ul><li>CI/CD for Data Pipelines</li><li>Infrastructure as Code</li><li>Automated Testing</li><li>Version Control (Git)</li><li>Observability</li></ul></div></div><div class="fc"><span class="ms" aria-hidden="true">attach_money</span><div><b>Cost Optimization</b><ul><li>Right-sizing Resources</li><li>Tiered Storage</li><li>Query Optimization</li><li>Data Lifecycle Policies</li><li>Usage Analytics</li></ul></div></div></div>
+    </div>
+    <div class="b2 cfd"><div class="ttl3">CLOUD / PLATFORM FOUNDATION (ANY HYBRID ENVIRONMENT)</div>
+      <div class="cfs"><div class="cf"><span class="ms" aria-hidden="true">cloud</span><div><b>Cloud Agnostic</b><span>(AWS / Azure / GCP / Others)</span></div></div><div class="cf"><span class="ms" aria-hidden="true">storage</span><div><b>Scalable Storage</b><span>(Object / Block / File)</span></div></div><div class="cf"><span class="ms" aria-hidden="true">settings</span><div><b>High Availability</b><span>Multi-AZ / Multi-Region</span></div></div><div class="cf"><span class="ms" aria-hidden="true">backup</span><div><b>Disaster Recovery</b><span>Backup / Restore</span></div></div><div class="cf"><span class="ms" aria-hidden="true">cloud_sync</span><div><b>Elastic Services</b><span>Compute / Containers / Serverless</span></div></div><div class="cf"><span class="ms" aria-hidden="true">public</span><div><b>Global Scale</b><span></span></div></div><div class="cf"><span class="ms" aria-hidden="true">attach_money</span><div><b>[อ่านไม่ออก]</b><span></span></div></div><div class="cf"><span class="ms" aria-hidden="true">attach_money</span><div><b>Pay-as-you-go</b><span>Optimize Costs</span></div></div></div>
+    </div>
+    <div class="band"><span class="ms" aria-hidden="true">lightbulb</span>สถาปัตยกรรมเดียว ข้อมูลที่เชื่อถือได้ agent ที่ฉลาด ผลลัพธ์ทางธุรกิจจริง<span class="sig">ลายเซ็นผู้เขียน</span></div>
+  </div>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "End-to-End Enterprise Data Architecture with AI Agents" · ลายเซ็นผู้เขียน "CJ Gill" · ข้อความที่เพี้ยนในต้นฉบับใส่ [อ่านไม่ออก] · ชื่อเต็ม RAG ในต้นฉบับเขียนผิด ฉบับนี้แก้เป็นชื่อที่ถูก · ไม่ได้ทำโลโก้เครื่องมือซ้ำ</p>
+</section>
+</main>
+
+</body>
+</html>

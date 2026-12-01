@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capability & Value Stream (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — "Business Capability & Value Stream Architecture" (#2). Landscape, cream sheet, navy panel headers.
+   grid: 210px | 1fr | 290px
+   areas: "ctx jour out" / "cap cap side" / "vs vs real" / "bot bot real"
+   nodes: number badge "2" + title · strategic context (6) · customer journey 8 steps with → arrows + principles strip (7)
+     · outcomes (8, dark-green header) · capability framework: Level label column + 10 coloured L1 headers × L2 × L3
+     · side: heat map 4×3 (red/amber/green) + maturity model 1–5 · value streams 7 boxes joined by › chevrons (tab header)
+     · value realization (6) · bottom: process pyramid · operating model · business rules · information flows · KPI 5 groups
+   edges: journey arrows, value-stream chevrons. Phone ≤ 1000 px: one column; capability table scrolls sideways. */
+:root { --bg: #efeee6; --sheet: #f6f5ec; --paper: #fbfaf3; --ink: #1d2433; --muted: #535b6b; --line: #cfcdbf;
+  --navy: #1f2b5e; --green-h: #22432f; --purple: #4b2a7b; --accent: #2f6a3f; --chip: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111317; --sheet: #171a20; --paper: #1d2129; --ink: #e6e8ec; --muted: #9ea5b1; --line: #343a45;
+  --navy: #2c3d80; --green-h: #2c5a3e; --purple: #5d3a99; --accent: #6cc28a; --chip: #232832; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #111317; --sheet: #171a20; --paper: #1d2129; --ink: #e6e8ec; --muted: #9ea5b1; --line: #343a45;
+  --navy: #2c3d80; --green-h: #2c5a3e; --purple: #5d3a99; --accent: #6cc28a; --chip: #232832; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.sheet { max-width: 1500px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px 14px; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+.ttl { display: grid; grid-template-columns: 54px minmax(0,1fr); gap: 14px; align-items: center; margin-bottom: 12px; }
+.num { width: 50px; height: 50px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 32px; font-weight: 700; border-radius: 6px; }
+.ttl h1 { font-size: clamp(20px, 2.5vw, 36px); font-weight: 700; letter-spacing: -.01em; text-align: center; color: var(--ink); line-height: 1.1; }
+.ttl p { text-align: center; font-size: clamp(13px, 1.2vw, 16px); color: var(--muted); margin-top: 4px; }
+.g { display: grid; grid-template-columns: 210px minmax(0,1fr) 290px; gap: 10px 12px;
+  grid-template-areas: "ctx jour out" "cap cap side" "vs vs real" "bot bot real"; }
+.p { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; min-width: 0; }
+.p > h2, .p > h3 { background: var(--navy); color: #fff; text-align: center; font-size: 12.5px; font-weight: 600; padding: 5px 8px; letter-spacing: .03em; }
+.p > h2.gr { background: var(--green-h); }
+.ctx { grid-area: ctx; } .jour { grid-area: jour; } .out { grid-area: out; } .cap { grid-area: cap; } .side { grid-area: side; display: grid; gap: 10px; align-content: start; }
+.vs { grid-area: vs; } .real { grid-area: real; } .bot { grid-area: bot; display: grid; grid-template-columns: 1.1fr 1fr .8fr .9fr 2.1fr; gap: 10px; }
+.cr { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 0 8px; padding: 6px 10px; align-items: center; }
+.cr .ms { grid-row: 1 / 3; font-size: 22px; color: var(--navy); }
+.cr b { font-size: 12.5px; } .cr small { color: var(--muted); font-size: 11px; }
+.jr { display: grid; grid-template-columns: repeat(8, minmax(0,1fr) 16px); grid-template-columns: minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr); align-items: center; padding: 12px 8px 6px; }
+.js { display: grid; justify-items: center; text-align: center; gap: 2px; }
+.js .ms { font-size: 30px; color: var(--navy); }
+.js b { font-size: 12.5px; } .js small { color: var(--muted); font-size: 10.5px; }
+.ar { color: var(--navy); font-size: 18px; text-align: center; }
+.pr { padding: 4px 10px 10px; display: grid; gap: 6px; justify-items: center; }
+.prh { background: var(--purple); color: #fff; font-weight: 600; font-size: 11px; padding: 3px 14px; border-radius: 4px; }
+.pp { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; width: 100%; }
+.pp span { background: var(--chip); border: 1px solid var(--line); border-radius: 3px; text-align: center; padding: 5px 2px; font-weight: 500; }
+.or { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 4px 10px; border-bottom: 1px solid var(--line); }
+.or:last-child { border-bottom: 0; }
+.or .ms { color: var(--green-h); font-size: 20px; } .or b { font-weight: 500; } .or em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cap { overflow-x: auto; }
+.cf { display: grid; grid-template-columns: 96px repeat(10, minmax(0,1fr)); min-width: 1000px; }
+.lv { padding: 10px 6px; border-top: 1px solid var(--line); display: grid; align-content: center; text-align: center; }
+.lv b { font-size: 13px; } .lv small { color: var(--muted); font-size: 10.5px; }
+.l1 { background: var(--cc); color: #fff; display: grid; justify-items: center; align-content: center; gap: 4px; padding: 8px 4px; text-align: center; font-weight: 600; font-size: 10.5px; line-height: 1.2; border-left: 1px solid rgba(255,255,255,.25); }
+.l1 .ms { font-size: 26px; }
+.l2 { padding: 8px 6px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); font-size: 10.5px; display: grid; gap: 3px; align-content: start; }
+.l2 li::before { content: "· "; color: var(--muted); }
+.heat .hm { display: grid; grid-template-columns: 34px minmax(0,1fr); grid-template-rows: repeat(3, 26px) 18px 16px; padding: 10px 14px 8px; gap: 0 6px; }
+.hm .ya { grid-column: 1; font-size: 11px; display: grid; align-items: center; }
+.hm .cells { grid-column: 2; grid-row: 1 / 4; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+.hm .cells i { display: block; border-radius: 2px; }
+.hm .xa { grid-row: 4; font-size: 11px; text-align: center; }
+.hm .xa:nth-of-type(4) { grid-column: 2; justify-self: start; } .hm .xa:nth-of-type(5) { grid-column: 2; justify-self: center; } .hm .xa:nth-of-type(6) { grid-column: 2; justify-self: end; }
+.hm .xl { grid-row: 5; grid-column: 2; text-align: center; font-weight: 600; font-size: 11px; }
+.hm .yl { display: none; }
+.heat h3 { background: transparent !important; color: var(--ink) !important; font-size: 13px !important; padding-top: 8px !important; }
+.heat h3 small { font-size: 11px; font-weight: 500; }
+.mr { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 0 6px; padding: 5px 10px; }
+.mr span { grid-row: 1 / 3; font-weight: 700; color: var(--navy); font-size: 14px; }
+.mr b { font-size: 12px; } .mr small { color: var(--muted); font-size: 10.5px; }
+.vs { display: grid; gap: 0; }
+.tab { justify-self: center; background: var(--navy); color: #fff; font-size: 12.5px; padding: 5px 30px; border-radius: 6px 6px 0 0; font-weight: 600; }
+.vr { display: grid; grid-template-columns: minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr); align-items: stretch; }
+.v { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 8px; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 6px; }
+.v .ms { color: var(--navy); font-size: 22px; }
+.v b { font-size: 11.5px; display: block; margin-bottom: 4px; }
+.v li { font-size: 10.5px; color: var(--muted); } .v li::before { content: "• "; }
+.chev { align-self: center; text-align: center; font-size: 26px; font-weight: 700; color: var(--ink); }
+.real { display: grid; align-content: start; }
+.rr { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; align-items: center; padding: 10px 14px; }
+.rr .ms { font-size: 26px; color: var(--navy); } .rr b { font-size: 13.5px; color: var(--navy); }
+.pyr { display: grid; grid-template-columns: 70px minmax(0,1fr); gap: 8px; padding: 10px; align-items: center; }
+.tri { display: grid; gap: 3px; justify-items: center; }
+.tri i { display: block; height: 0; border-left: solid transparent; border-right: solid transparent; }
+.tri .t1 { border-width: 0 16px 26px; border-bottom: 26px solid #2f8a4a; border-left-width: 16px; border-right-width: 16px; }
+.tri .t2 { width: 50px; height: 26px; background: #2f63b3; clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%); }
+.tri .t3 { width: 68px; height: 26px; background: #5b2e86; clip-path: polygon(13% 0, 87% 0, 100% 100%, 0 100%); }
+.pl { display: grid; gap: 8px; } .pl b { display: block; font-size: 11px; } .pl small { color: var(--muted); font-size: 10.5px; }
+.c1 { color: #2f8a4a; } .c2 { color: #2f63b3; } .c3 { color: #7a46ad; }
+.ic { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 8px; padding: 10px; align-items: center; }
+.ic .ms { font-size: 38px; color: var(--navy); }
+.ic li { font-size: 11px; } .ic li::before { content: "• "; color: var(--muted); }
+.kg { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); padding: 8px; gap: 6px; }
+.kg div { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.kg b { color: var(--accent); font-size: 11px; } .kg .ms { font-size: 26px; color: var(--accent); }
+.kg li { font-size: 10.5px; } .kg li::before { content: "• "; color: var(--muted); }
+.credit { margin-top: 12px; font-size: 11.5px; color: var(--muted); text-align: center; }
+@media (max-width: 1000px) {
+  body { font-size: 13px; }
+  .sheet { padding: 14px 12px; border-radius: 12px; }
+  .g { grid-template-columns: minmax(0,1fr); grid-template-areas: "ctx" "jour" "out" "cap" "side" "vs" "real" "bot"; }
+  .bot { grid-template-columns: minmax(0,1fr); }
+  .jr { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } .ar { display: none; }
+  .pp { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .vr { grid-template-columns: minmax(0,1fr); gap: 8px; } .chev { display: none; }
+  .kg { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ttl h1 { text-align: left; } .ttl p { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <header class="ttl"><span class="num">2</span><div><h1>BUSINESS CAPABILITY &amp; VALUE STREAM ARCHITECTURE</h1>
+  <p>จากกลยุทธ์สู่ capability · จาก capability สู่คุณค่า · จากคุณค่าสู่ผลลัพธ์ทางธุรกิจ</p></div></header>
+  <div class="g">
+    <section class="p ctx"><h2>STRATEGIC CONTEXT</h2><div class="cr"><span class="ms" aria-hidden="true">visibility</span><b>Vision</b><small>เป้าหมายระยะยาว</small></div><div class="cr"><span class="ms" aria-hidden="true">flag</span><b>Mission</b><small>เราอยู่เพื่ออะไร</small></div><div class="cr"><span class="ms" aria-hidden="true">track_changes</span><b>Strategic Objectives</b><small>สิ่งที่จะทำให้สำเร็จ</small></div><div class="cr"><span class="ms" aria-hidden="true">business_center</span><b>Business Model</b><small>สร้าง ส่งมอบ และเก็บคุณค่าอย่างไร</small></div><div class="cr"><span class="ms" aria-hidden="true">bar_chart</span><b>Market Position</b><small>แข่งขันที่ไหน</small></div><div class="cr"><span class="ms" aria-hidden="true">favorite</span><b>Core Values</b><small>เรายึดถืออะไร</small></div></section>
+    <section class="p jour"><h2>CUSTOMER JOURNEYS (ตัวอย่าง)</h2>
+      <div class="jr"><div class="js"><span class="ms" aria-hidden="true">search</span><b>Discover</b><small>หาความต้องการ<br>และสำรวจ</small></div><span class="ar">→</span><div class="js"><span class="ms" aria-hidden="true">balance</span><b>Evaluate</b><small>เปรียบเทียบ<br>และประเมิน</small></div><span class="ar">→</span><div class="js"><span class="ms" aria-hidden="true">assignment</span><b>Onboard</b><small>ลงทะเบียน<br>และตั้งค่า</small></div><span class="ar">→</span><div class="js"><span class="ms" aria-hidden="true">shopping_cart</span><b>Purchase</b><small>ซื้อ<br>และชำระ</small></div><span class="ar">→</span><div class="js"><span class="ms" aria-hidden="true">volunteer_activism</span><b>Use / Consume</b><small>ใช้สินค้า<br>หรือบริการ</small></div><span class="ar">→</span><div class="js"><span class="ms" aria-hidden="true">headset_mic</span><b>Support</b><small>ขอความช่วยเหลือ<br>และแก้ปัญหา</small></div><span class="ar">→</span><div class="js"><span class="ms" aria-hidden="true">bar_chart</span><b>Retain / Grow</b><small>อยู่ต่อ<br>และซื้อเพิ่ม</small></div><span class="ar">→</span><div class="js"><span class="ms" aria-hidden="true">groups</span><b>Advocate</b><small>แนะนำ<br>และบอกต่อ</small></div></div>
+      <div class="pr"><span class="prh">CUSTOMER EXPERIENCE PRINCIPLES</span><div class="pp"><span>Simple</span><span>Seamless</span><span>Personalized</span><span>Consistent</span><span>Proactive</span><span>Reliable</span><span>Trustworthy</span></div></div></section>
+    <section class="p out"><h2 class="gr">BUSINESS OUTCOMES (ตัวอย่าง)</h2><div class="or"><span class="ms" aria-hidden="true">payments</span><b>Revenue Growth</b><em>↑ 10–20%</em></div><div class="or"><span class="ms" aria-hidden="true">sentiment_satisfied</span><b>Customer Satisfaction (NPS)</b><em>↑ 20–40 pts</em></div><div class="or"><span class="ms" aria-hidden="true">pie_chart</span><b>Market Share</b><em>↑ 5–15%</em></div><div class="or"><span class="ms" aria-hidden="true">savings</span><b>Cost to Serve</b><em>↓ 15–30%</em></div><div class="or"><span class="ms" aria-hidden="true">settings</span><b>Operational Efficiency</b><em>↑ 20–40%</em></div><div class="or"><span class="ms" aria-hidden="true">person</span><b>Employee Productivity</b><em>↑ 20–40%</em></div><div class="or"><span class="ms" aria-hidden="true">lightbulb</span><b>Innovation Rate</b><em>↑ 2–3x</em></div><div class="or"><span class="ms" aria-hidden="true">verified_user</span><b>Compliance & Risk</b><em>ปรับปรุงและรักษา</em></div></section>
+
+    <section class="p cap"><h2>BUSINESS CAPABILITY FRAMEWORK</h2>
+      <div class="cf">
+        <div class="lv"><b>LEVEL 1</b><small>(10 กลุ่ม capability)</small></div>
+        <div class="l1" style="--cc:#1f3d7a"><span class="ms" aria-hidden="true">groups</span><span>1. CUSTOMER<br>MANAGEMENT</span></div><div class="l1" style="--cc:#21508f"><span class="ms" aria-hidden="true">deployed_code</span><span>2. PRODUCT &amp; SERVICE<br>MANAGEMENT</span></div><div class="l1" style="--cc:#1d6f78"><span class="ms" aria-hidden="true">campaign</span><span>3. MARKETING &amp;<br>SALES</span></div><div class="l1" style="--cc:#2a7a3a"><span class="ms" aria-hidden="true">receipt_long</span><span>4. ORDER &amp; CUSTOMER<br>FULFILLMENT</span></div><div class="l1" style="--cc:#d9741c"><span class="ms" aria-hidden="true">settings</span><span>5. OPERATIONS &amp;<br>SERVICE DELIVERY</span></div><div class="l1" style="--cc:#c4382c"><span class="ms" aria-hidden="true">local_shipping</span><span>6. SUPPLY CHAIN<br>MANAGEMENT</span></div><div class="l1" style="--cc:#5b2e86"><span class="ms" aria-hidden="true">account_balance</span><span>7. FINANCIAL<br>MANAGEMENT</span></div><div class="l1" style="--cc:#4a2f7c"><span class="ms" aria-hidden="true">person</span><span>8. PEOPLE &amp;<br>WORKFORCE MANAGEMENT</span></div><div class="l1" style="--cc:#2c5aa0"><span class="ms" aria-hidden="true">cloud</span><span>9. TECHNOLOGY<br>MANAGEMENT</span></div><div class="l1" style="--cc:#287c8a"><span class="ms" aria-hidden="true">account_tree</span><span>10. ENTERPRISE<br>MANAGEMENT</span></div>
+        <div class="lv"><b>LEVEL 2</b><small>(ตัวอย่าง sub-capability)</small></div>
+        <ul class="l2"><li>Customer Insight</li><li>Customer Segmentation</li><li>Customer Lifecycle Management</li><li>Loyalty & Retention</li><li>Customer Support</li></ul><ul class="l2"><li>Product Strategy</li><li>Product Portfolio</li><li>Pricing Management</li><li>Product Development</li><li>Service Management</li></ul><ul class="l2"><li>Market Strategy</li><li>Campaign Management</li><li>Lead Management</li><li>Sales Management</li><li>Channel Management</li></ul><ul class="l2"><li>Order Management</li><li>Credit Management</li><li>Pricing & Discounting</li><li>Returns Management</li><li>Customer Delivery Management</li></ul><ul class="l2"><li>Service Design</li><li>Service Delivery</li><li>Quality Management</li><li>Asset Management</li><li>Continuous Improvement</li></ul><ul class="l2"><li>Demand Planning</li><li>Procurement</li><li>Inventory Management</li><li>Logistics Management</li><li>Supplier Management</li></ul><ul class="l2"><li>Financial Planning</li><li>Accounting & Reporting</li><li>Revenue Management</li><li>Treasury Management</li><li>Tax Management</li></ul><ul class="l2"><li>Workforce Planning</li><li>Talent Acquisition</li><li>Learning & Development</li><li>Performance Management</li><li>Compensation & Benefits</li></ul><ul class="l2"><li>Application Management</li><li>Data Management</li><li>Infrastructure Management</li><li>IT Service Management</li><li>Cybersecurity</li></ul><ul class="l2"><li>Strategy Management</li><li>Governance & Risk Management</li><li>Compliance Management</li><li>Performance Management</li><li>Enterprise Architecture</li></ul>
+        <div class="lv"><b>LEVEL 3</b><small>(ตัวอย่าง capability ละเอียด)</small></div>
+        <ul class="l2"><li>Customer 360</li><li>Customer Onboarding</li><li>Customer Profiling</li><li>Feedback Management</li><li>Complaint Handling</li></ul><ul class="l2"><li>Product Research</li><li>Product Roadmap</li><li>Packaging Management</li><li>Product Launch</li><li>Service Catalog</li></ul><ul class="l2"><li>Market Research</li><li>Campaign Execution</li><li>Lead Qualification</li><li>Opportunity Management</li><li>Sales Forecasting</li></ul><ul class="l2"><li>Order Capture</li><li>Order Orchestration</li><li>Invoice Management</li><li>Returns Processing</li><li>Delivery Tracking</li></ul><ul class="l2"><li>Capacity Planning</li><li>Resource Scheduling</li><li>Service Monitoring</li><li>SLA Management</li><li>Process Optimization</li></ul><ul class="l2"><li>Forecasting</li><li>Purchase Management</li><li>Warehouse Management</li><li>Transportation Management</li><li>Supplier Performance</li></ul><ul class="l2"><li>Budgeting</li><li>General Ledger</li><li>Accounts Payable</li><li>Accounts Receivable</li><li>Financial Close</li></ul><ul class="l2"><li>Succession Planning</li><li>Learning Programs</li><li>Performance Review</li><li>Rewards & Recognition</li><li>Workforce Analytics</li></ul><ul class="l2"><li>Application Delivery</li><li>Data Governance</li><li>Cloud Management</li><li>Network Management</li><li>Identity Management</li></ul><ul class="l2"><li>Enterprise Planning</li><li>Policy Management</li><li>Risk Assessment</li><li>Audit Management</li><li>Business Continuity</li></ul>
+      </div></section>
+    <aside class="side">
+      <section class="p heat"><h3>CAPABILITY HEAT MAP<br><small>(ตาม MATURITY &amp; IMPACT)</small></h3>
+        <div class="hm"><span class="ya">High</span><span class="ya">Med</span><span class="ya">Low</span><div class="cells"><i style="background:#f2c14e"></i><i style="background:#e8833a"></i><i style="background:#d9452f"></i><i style="background:#c43a2f"></i><i style="background:#9cc65a"></i><i style="background:#f2c14e"></i><i style="background:#e8833a"></i><i style="background:#d9452f"></i><i style="background:#3f9b4a"></i><i style="background:#9cc65a"></i><i style="background:#f2c14e"></i><i style="background:#e8833a"></i></div>
+        <span class="xa">Low</span><span class="xa">Med</span><span class="xa">High</span><span class="xl">Maturity</span><span class="yl">Impact</span></div></section>
+      <section class="p mat"><h2>CAPABILITY MATURITY MODEL</h2><div class="mr"><span>1</span><b>Initial</b><small>ทำตามสถานการณ์ ไม่มีเอกสาร</small></div><div class="mr"><span>2</span><b>Developing</b><small>ทำซ้ำได้ มีกระบวนการพื้นฐาน</small></div><div class="mr"><span>3</span><b>Defined</b><small>เป็นมาตรฐาน มีเอกสาร</small></div><div class="mr"><span>4</span><b>Managed</b><small>วัดผลและควบคุมได้</small></div><div class="mr"><span>5</span><b>Optimized</b><small>ปรับปรุงต่อเนื่อง มีนวัตกรรม</small></div></section>
+    </aside>
+
+    <section class="vs"><h2 class="tab">VALUE STREAMS (END-TO-END)</h2>
+      <div class="vr"><div class="v"><span class="ms" aria-hidden="true">payments</span><div><b>LEAD TO CASH</b><ul><li>เปลี่ยน lead เป็นรายได้</li><li>Order accuracy ≥ 98%</li><li>Revenue growth</li><li>Cash collection efficiency</li></ul></div></div><span class="chev">›</span><div class="v"><span class="ms" aria-hidden="true">favorite</span><div><b>SERVE TO SATISFY</b><ul><li>ส่งมอบและดูแลลูกค้า</li><li>NPS improvement</li><li>First contact resolution</li><li>Customer retention</li></ul></div></div><span class="chev">›</span><div class="v"><span class="ms" aria-hidden="true">shopping_cart</span><div><b>SOURCE TO PAY</b><ul><li>จัดซื้อสินค้าและบริการ</li><li>Spend under management</li><li>Supplier performance</li><li>Cost savings</li></ul></div></div><span class="chev">›</span><div class="v"><span class="ms" aria-hidden="true">factory</span><div><b>PLAN TO PRODUCE /<br>DELIVER</b><ul><li>วางแผนและส่งมอบสินค้า/บริการ</li><li>Plan accuracy</li><li>On-time delivery</li><li>Quality performance</li></ul></div></div><span class="chev">›</span><div class="v"><span class="ms" aria-hidden="true">badge</span><div><b>RECRUIT TO RETIRE</b><ul><li>ดูแลวงจรชีวิตพนักงาน</li><li>Time to hire</li><li>Employee engagement</li><li>Retention rate</li></ul></div></div><span class="chev">›</span><div class="v"><span class="ms" aria-hidden="true">bar_chart</span><div><b>RECORD TO REPORT</b><ul><li>ปิดบัญชีและรายงาน</li><li>Close cycle time</li><li>Report accuracy</li><li>Compliance</li></ul></div></div><span class="chev">›</span><div class="v"><span class="ms" aria-hidden="true">lightbulb</span><div><b>IDEA TO INNOVATION</b><ul><li>สร้างนวัตกรรมและออกขาย</li><li>Time to market</li><li>Innovation pipeline</li><li>Product success rate</li></ul></div></div></div></section>
+    <section class="p real"><h2>VALUE REALIZATION</h2><div class="rr"><span class="ms" aria-hidden="true">trending_up</span><b>Grow Revenue</b></div><div class="rr"><span class="ms" aria-hidden="true">sentiment_satisfied</span><b>Delight Customers</b></div><div class="rr"><span class="ms" aria-hidden="true">savings</span><b>Optimize Costs</b></div><div class="rr"><span class="ms" aria-hidden="true">speed</span><b>Increase Agility</b></div><div class="rr"><span class="ms" aria-hidden="true">shield</span><b>Manage Risk</b></div><div class="rr"><span class="ms" aria-hidden="true">lightbulb</span><b>Drive Innovation</b></div></section>
+
+    <div class="bot">
+      <section class="p"><h2>BUSINESS PROCESS LAYERS</h2><div class="pyr">
+        <div class="tri" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+        <div class="pl"><div><b class="c1">STRATEGIC PROCESSES</b><small>ทิศทาง กำกับดูแล วางแผน</small></div><div><b class="c2">CORE PROCESSES</b><small>ส่งมอบคุณค่าให้ลูกค้า</small></div><div><b class="c3">SUPPORTING PROCESSES</b><small>เกื้อหนุนธุรกิจ</small></div></div></div></section>
+      <section class="p"><h2>ORGANIZATION &amp; OPERATING MODEL</h2><div class="ic"><span class="ms" aria-hidden="true">groups</span><ul><li>โครงสร้างยึดลูกค้า</li><li>ทำงานข้ามสายงาน</li><li>ทีมมีอำนาจตัดสินใจ</li><li>Agile operating model</li><li>บทบาทและความรับผิดชอบชัด</li><li>วัฒนธรรมมุ่งผลงาน</li></ul></div></section>
+      <section class="p"><h2>BUSINESS RULES</h2><div class="ic"><span class="ms" aria-hidden="true">checklist</span><ul><li>Policy driven</li><li>Consistent</li><li>Compliant</li><li>Transparent</li><li>Automated</li><li>Governed</li></ul></div></section>
+      <section class="p"><h2>INFORMATION FLOWS</h2><div class="ic"><span class="ms" aria-hidden="true">database</span><ul><li>ตัดสินใจด้วยข้อมูล</li><li>ข้อมูลเชื่อถือได้และเข้าถึงได้</li><li>ข้อมูล real-time</li><li>ระบบเชื่อมกัน</li><li>Master data ตรงกัน</li></ul></div></section>
+      <section class="p kpi"><h2>KEY PERFORMANCE INDICATORS (ตัวอย่าง)</h2><div class="kg"><div><b>FINANCIAL</b><span class="ms" aria-hidden="true">savings</span><ul><li>Revenue Growth</li><li>EBITDA Margin</li><li>Cost to Serve</li><li>Cash Conversion</li></ul></div><div><b>CUSTOMER</b><span class="ms" aria-hidden="true">groups</span><ul><li>NPS Score</li><li>Customer Retention</li><li>Customer Effort Score</li><li>Share of Wallet</li></ul></div><div><b>PROCESS</b><span class="ms" aria-hidden="true">settings</span><ul><li>Cycle Time</li><li>First Time Right</li><li>SLA Achievement</li><li>Process Cost</li></ul></div><div><b>PEOPLE</b><span class="ms" aria-hidden="true">person</span><ul><li>Engagement Score</li><li>Productivity</li><li>Turnover Rate</li><li>Training Hours</li></ul></div><div><b>INNOVATION</b><span class="ms" aria-hidden="true">verified</span><ul><li>New Revenue %</li><li>Time to Market</li><li>Idea Conversion</li><li>Pipeline Health</li></ul></div></div></section>
+    </div>
+  </div>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Business Capability &amp; Value Stream Architecture" (#2 ในซีรีส์ ผู้เขียนไม่ระบุ) · ตัวเลข business outcomes เป็นตัวอย่างของภาพต้นฉบับ ไม่มีแหล่งอ้างอิง · heat map วาดตามสีโดยประมาณ</p>
+</main>
+
+</body>
+</html>

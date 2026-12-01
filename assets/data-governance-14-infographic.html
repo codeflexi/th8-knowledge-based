@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Governance 14 เรื่อง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: a building — 6 AI-era floors stacked on an 8-part foundation, with literacy and metrics as the two side columns that run the full height */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#161618; --paper:#202023; --ink:#ececee; --muted:#a3a3aa; --rule:#36363b;
+  --a:#e5676a; --a-soft:#3a2224; --b:#d4d4d8; --b-soft:#2c2c30; --c:#d98a93; --c-soft:#36252a;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.owl{flex:none}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+
+/* building */
+.bld{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr)) 44px;gap:8px;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:18px}
+.fl{border-radius:8px;padding:10px 12px;min-width:0;display:grid;gap:2px}
+.fl .k{font-size:12px;font-weight:600;letter-spacing:.06em;opacity:.8}
+.fl b{font-size:16px;line-height:1.3}
+.fl span{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.fl .dep{font-size:12px;color:var(--muted)}
+.ai{background:var(--a-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--a) 35%,transparent)}
+.ai .k{color:var(--a)}
+.core{background:var(--a);color:#fff}
+.core .k,.core .dep{color:#fff;opacity:.85}
+.base{background:var(--b-soft);border:1px solid var(--rule)}
+.base .k{color:var(--muted)}
+.s6{grid-column:2 / span 6}.l3{grid-column:2 / span 3}.r3{grid-column:5 / span 3}
+.c1{grid-column:2 / span 2}.c2{grid-column:4 / span 2}.c3{grid-column:6 / span 2}
+.rail{grid-row:1 / span 8;border-radius:8px;background:var(--c-soft);color:var(--c);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:600;letter-spacing:.04em;text-align:center;padding:8px 0}
+.rail.L{grid-column:1}.rail.R{grid-column:8}
+.ground{grid-column:2 / span 6;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.ground::before,.ground::after{content:"";flex:1;border-top:1px dashed var(--muted)}
+@media (max-width:720px){
+  .bld{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+  .s6,.l3,.r3,.c1,.c2,.c3,.ground{grid-column:auto / span 2}
+  .c1,.c2,.c3{grid-column:auto / span 1}
+  .rail.L,.rail.R{grid-row:auto;grid-column:auto / span 2;writing-mode:horizontal-tb;transform:none;padding:8px}
+  .rail.L{order:-1}.rail.R{order:99}
+}
+
+/* dependency matrix */
+.dm{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+.dm th,.dm td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:center}
+.dm th{font-size:12px;color:var(--muted);font-weight:600}
+.dm td:first-child,.dm th:first-child{text-align:left;white-space:nowrap}
+.dm td.last,.dm th.last{text-align:left;color:var(--muted);font-size:13px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--a)}
+.dm tfoot td{font-weight:600;border-bottom:0}
+.dm tfoot .hi{color:var(--a)}
+.cnt{display:inline-block;min-width:22px}
+
+.route{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.route{grid-template-columns:1fr}}
+
+table.t{min-width:760px}
+table.t td{vertical-align:top;font-size:14px;line-height:1.5}
+table.t td:first-child{white-space:nowrap;font-weight:600}
+table.t td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.trail{display:grid;gap:0}
+.trail .st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.trail .st b{color:var(--a);font-size:14px}
+@media (max-width:520px){.trail .st{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Data governance · ยุค AI</p>
+  <h1>ชั้นใหม่ของยุค AI วางอยู่บนฐานเดิม</h1>
+  <p class="lead">14 เรื่องแบ่งเป็นสองกลุ่ม คือฐานเดิม 8 เรื่อง กับชั้นใหม่อีก 6 เรื่องที่วางทับขึ้นไป ชั้นใหม่ทุกเรื่องพึ่งฐานเดิมอย่างน้อย 2 เรื่อง ถ้าไล่ดูว่าพึ่งอะไรบ้าง ก็จะรู้ลำดับที่ต้องทำ</p>
+
+  <div class="bld" role="img" aria-label="แผนผังตึก: ชั้น AI 6 เรื่องอยู่บน certified core ซึ่งตั้งอยู่บนฐาน 6 เรื่อง โดยมี literacy และ metrics เป็นเสาสองข้าง">
+    <div class="rail L">A8 · Data literacy — คนอ่านเป็น ถามเป็น</div>
+    <div class="rail R">A6 · Maturity &amp; metrics — วัดว่าดีขึ้นไหม</div>
+
+    <div class="fl ai s6"><span class="k">B6 · AI GOVERNANCE</span><b>คุมการใช้ AI ตลอดอายุ</b><span>มีทะเบียน AI ระดับความเสี่ยง gate ก่อนขึ้นระบบจริง และใช้ council ชุดเดียวกับ data governance</span><span class="dep">พึ่ง A1 · A3 · B4 · B5</span></div>
+    <div class="fl ai s6"><span class="k">B5 · AI READINESS</span><b>พร้อมสำหรับ use case นี้หรือยัง</b><span>ประเมินเป็นราย use case ผลมี 3 แบบ คือ ผ่าน / ผ่านแบบมีเงื่อนไข / ยังไม่พร้อม</span><span class="dep">พึ่ง A2 · A6 · B1–B4</span></div>
+    <div class="fl ai s6"><span class="k">B4 · CONTEXT GOVERNANCE</span><b>ใครส่งบริบทอะไรให้ agent ได้</b><span>มีแหล่งที่อนุญาต ระดับข้อมูลที่ห้ามส่ง อายุของความจำ และ log ที่ย้อนดูได้ว่าแต่ละคำตอบใช้บริบทใด</span><span class="dep">พึ่ง A3 · A4 · B1–B3</span></div>
+    <div class="fl ai l3"><span class="k">B2 · SEMANTIC LAYER</span><b>นิยามสูตรไว้ที่เดียว</b><span>dashboard, Excel และ AI เรียก metric ตัวเดียวกัน</span><span class="dep">พึ่ง A3 · A4 · B1</span></div>
+    <div class="fl ai r3"><span class="k">B3 · LLM KNOWLEDGE BASE</span><b>คลังเอกสารที่ AI อ่าน</b><span>ทุกเอกสารมีเจ้าของ เวอร์ชัน วันตรวจ และสิทธิ์</span><span class="dep">พึ่ง A3 · A4 · A5</span></div>
+    <div class="fl core s6"><span class="k">B1 · CERTIFIED CORE LAYER</span><b>ตารางกลางที่รับรองแล้ว คนและ AI ใช้ชุดเดียวกัน</b><span>ต้องมีเจ้าของ ผ่าน DQ มี lineage และกระทบยอดได้ สถานะหมดอายุเองถ้า DQ ไม่ผ่าน</span><span class="dep">พึ่ง A3 · A4 · A5 · A7</span></div>
+
+    <div class="ground">ฐานเดิม</div>
+
+    <div class="fl base c1"><span class="k">A4 · DATA CATALOG</span><b>หาเจอ รู้ที่มา</b><span>glossary ผูกกับตารางจริง มี lineage</span></div>
+    <div class="fl base c2"><span class="k">A5 · DATA QUALITY</span><b>ผ่านเกณฑ์เมื่อไร</b><span>6 มิติ + quarantine + คนรับ issue</span></div>
+    <div class="fl base c3"><span class="k">A7 · DOMAINS / MESH</span><b>เจ้าของอยู่ใกล้ข้อมูล</b><span>data product มีสัญญา</span></div>
+    <div class="fl base c1"><span class="k">A3 · OPERATING MODEL</span><b>ใครตัดสิน ใครทำ</b><span>owner · steward · custodian · council</span></div>
+    <div class="fl base c2"><span class="k">A1 · FRAMEWORKS</span><b>ภาษากลาง</b><span>DMBOK · DCAM · Data Mesh</span></div>
+    <div class="fl base c3"><span class="k">A2 · ROADMAP</span><b>ลำดับงานที่พึ่งกัน</b><span>ผูกกับ use case</span></div>
+  </div>
+  <p class="cap">ตำแหน่งในผัง: ชั้นบนพึ่งชั้นล่าง ส่วน literacy และ metrics อยู่ด้านข้างเพราะใช้ตลอดทุกชั้น <span class="tag">เรียบเรียงจากคลังโน้ต</span></p>
+</section>
+
+<section>
+  <h2>ฐานไหนถูกพึ่งมากที่สุด</h2>
+  <p class="sub">นับจากแผนผังข้างบน ฐานที่ชั้นใหม่พึ่งมากที่สุดคือ operating model และ catalog สองเรื่องนี้จึงควรเริ่มก่อน</p>
+  <div class="panel scroll">
+    <table class="dm">
+      <thead><tr><th>ชั้นใหม่</th><th>A1<br>Framework</th><th>A2<br>Roadmap</th><th>A3<br>Op model</th><th>A4<br>Catalog</th><th>A5<br>Quality</th><th>A6<br>Metrics</th><th>A7<br>Domain</th><th class="last">พึ่งชั้นใหม่ด้วย</th></tr></thead>
+      <tbody>
+        <tr><td>B1 Certified core</td><td></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td><i class="dot"></i></td><td class="last">—</td></tr>
+        <tr><td>B2 Semantic layer</td><td></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td></td><td></td><td class="last">B1</td></tr>
+        <tr><td>B3 Knowledge base</td><td></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td></td><td class="last">—</td></tr>
+        <tr><td>B4 Context gov.</td><td></td><td></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td></td><td></td><td></td><td class="last">B1 · B2 · B3</td></tr>
+        <tr><td>B5 AI readiness</td><td></td><td><i class="dot"></i></td><td></td><td></td><td></td><td><i class="dot"></i></td><td></td><td class="last">B1 – B4</td></tr>
+        <tr><td>B6 AI governance</td><td><i class="dot"></i></td><td></td><td><i class="dot"></i></td><td></td><td></td><td></td><td></td><td class="last">B4 · B5</td></tr>
+      </tbody>
+      <tfoot><tr><td>ถูกพึ่ง (ครั้ง)</td><td class="num">1</td><td class="num">1</td><td class="num hi">5</td><td class="num hi">4</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="last">A8 literacy ใช้ทุกแถว</td></tr></tfoot>
+    </table>
+  </div>
+  <p class="cap">การแมปเป็นการวิเคราะห์ของเราเอง ไม่ได้มาจากมาตรฐานใด <span class="tag">ความเห็น</span></p>
+</section>
+
+<section>
+  <h2>ฐานเดิม 8 เรื่อง</h2>
+  <p class="sub">แต่ละเรื่องต้องตอบได้ 3 อย่าง คือต้องได้อะไร วัดด้วยอะไร และกับดักที่ต้องระวัง</p>
+  <div class="panel scroll">
+    <table class="t">
+      <thead><tr><th>เรื่อง</th><th>ของที่ต้องได้</th><th>วัดด้วย</th><th>กับดัก</th></tr></thead>
+      <tbody>
+        <tr><td>A1 Frameworks<small>ภาษากลาง</small></td><td>หน้าเดียวที่แมปงานขององค์กรเข้ากับ DMBOK หรือ DCAM ว่าทำอะไรอยู่และยังไม่ทำอะไร</td><td>จำนวน knowledge area ที่มีเจ้าของและมีแผน</td><td>เอา DMBOK ทั้งเล่มมาทำ จนได้ 11 โครงการพร้อมกัน</td></tr>
+        <tr><td>A2 Roadmap<small>ลำดับงาน</small></td><td>แผน 3 ระยะที่ผูกกับ use case</td><td>จำนวน use case ที่ใช้ข้อมูล certified</td><td>ติดตั้งเครื่องมือก่อน แล้วค่อยหา use case</td></tr>
+        <tr><td>A3 Operating model<small>คนและบทบาท</small></td><td>RACI ของข้อมูลสำคัญ 10 ตัว และปฏิทินประชุม council</td><td>% CDE ที่มี owner และ steward ระบุชื่อ</td><td>ให้ IT เป็นเจ้าของ และ steward ที่ไม่มีเวลาให้จริง</td></tr>
+        <tr><td>A4 Data catalog<small>หาเจอ รู้ที่มา</small></td><td>glossary ผูกกับตาราง และ lineage จาก source ถึง dashboard</td><td>% ตารางที่ใช้จริงที่มีเจ้าของ และเวลาหาข้อมูล</td><td>เติมข้อมูลด้วยมือ ซึ่งเก่าภายใน 3 เดือน</td></tr>
+        <tr><td>A5 Data quality<small>ผ่านเมื่อไร</small></td><td>DQ rule ต่อ CDE ตาม 6 มิติ, quarantine และคนรับ issue</td><td>DQ score ต่อมิติ และเวลาแก้ incident</td><td>ตรวจที่ dashboard ปลายทาง และทิ้งแถวเสียเงียบ ๆ</td></tr>
+        <tr><td>A6 Maturity &amp; metrics<small>ดีขึ้นไหม</small></td><td>baseline ระดับ 1–5 และประเมินซ้ำทุก 6 เดือน</td><td>ตัวชี้วัดผลลัพธ์ ไม่ใช่คะแนนระดับอย่างเดียว</td><td>ไล่ให้ทุกเรื่องถึงระดับ 5</td></tr>
+        <tr><td>A7 Domains / Mesh<small>เจ้าของใกล้ข้อมูล</small></td><td>แผนที่ domain และ data product ตัวแรกที่มีสัญญา</td><td>data product ที่มีคนใช้นอก domain</td><td>เปลี่ยนชื่อทีมเป็น domain แต่ไม่มี platform กลาง</td></tr>
+        <tr><td>A8 Data literacy<small>อ่านเป็น ถามเป็น</small></td><td>หลักสูตรสั้นตามบทบาท สอนบนตัวเลขของหน่วยนั้นเอง</td><td>% คนที่ใช้ self-service จริงหลังอบรม 30 วัน</td><td>อบรมครั้งเดียวทั้งองค์กร</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">Data Mesh มี 4 หลักการ ได้แก่ domain ownership · data as a product · self-serve platform · federated computational governance ส่วน 6 มิติคุณภาพของ DAMA UK ได้แก่ accuracy · completeness · consistency · timeliness · uniqueness · validity</p>
+</section>
+
+<section>
+  <h2>ชั้นใหม่ยุค AI 6 เรื่อง</h2>
+  <p class="sub">เรียงจากล่างขึ้นบน ชั้นที่อยู่สูงกว่าต้องรอชั้นที่อยู่ต่ำกว่า</p>
+  <div class="panel scroll">
+    <table class="t">
+      <thead><tr><th>เรื่อง</th><th>ของที่ต้องได้</th><th>วัดด้วย</th><th>กับดัก</th></tr></thead>
+      <tbody>
+        <tr><td>B1 Certified core<small>ตารางที่รับรอง</small></td><td>รายการตาราง certified ของ domain แรก พร้อมเกณฑ์ที่เขียนเป็นข้อ ๆ ว่าผ่านเมื่อใด</td><td>% คำถามผู้บริหารที่ตอบจากตาราง certified</td><td>certify ครั้งเดียวแล้วไม่ตรวจซ้ำ</td></tr>
+        <tr><td>B2 Semantic layer<small>สูตรที่เดียว</small></td><td>metric 10 ตัวเขียนเป็นโค้ด และ CI ล้มเมื่อ metric ไม่มีเจ้าของ</td><td>% dashboard ที่ใช้ semantic metric</td><td>มี semantic layer หลายชั้นในหลายเครื่องมือ</td></tr>
+        <tr><td>B3 LLM knowledge base<small>เอกสารที่ AI อ่าน</small></td><td>RAG source inventory ที่มีเจ้าของ เวอร์ชัน วันตรวจ และสิทธิ์</td><td>% คำตอบที่อ้างเอกสารฉบับปัจจุบัน</td><td>โยนทั้ง SharePoint เข้า vector store</td></tr>
+        <tr><td>B4 Context governance<small>บริบทของ agent</small></td><td>context policy ต่อ agent และ log ว่าแต่ละคำตอบใช้บริบทใด</td><td>% คำตอบที่ trace ถึงแหล่งได้</td><td>คิดว่ากติกาใน prompt คือ governance</td></tr>
+        <tr><td>B5 AI readiness<small>พร้อมไหม</small></td><td>checklist 6 ข้อต่อ use case</td><td>% pilot ที่ไปถึง production</td><td>ใช้ readiness เป็นเหตุผลไม่เริ่ม</td></tr>
+        <tr><td>B6 AI governance<small>คุมตลอดอายุ</small></td><td>AI register, ระดับความเสี่ยง, gate G1–G5 และ decision rights</td><td>% AI ในทะเบียนที่มีเจ้าของและผ่าน gate</td><td>แยก council กับทะเบียนออกจาก data governance</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">Gartner (ก.พ. 2025) คาดว่าจนถึงปี 2026 องค์กรจะทิ้งโครงการ AI 60% ที่ไม่มีข้อมูลพร้อมใช้กับ AI รองรับ ข้อนี้คือเหตุผลที่ต้องประเมิน B5 ก่อนเริ่ม pilot</p>
+</section>
+
+<section>
+  <h2>ตามตัวเลขเดียวผ่านทุกชั้น</h2>
+  <p class="sub">ร้านค้าปลีก 120 สาขา ผู้บริหารถาม AI ว่า "ยอดขายสุทธิเดือนนี้ของภาคเหนือเทียบเป้าเป็นอย่างไร" <span class="tag">ตัวอย่างสมมติ</span></p>
+  <div class="trail">
+    <div class="st"><b>A3 คน</b><span>ผู้อำนวยการฝ่ายขายเป็น owner ของ net_sales และนักวิเคราะห์ฝ่ายขายเป็น steward</span></div>
+    <div class="st"><b>A4 + A5 ฐาน</b><span>sales_daily มีหน้าใน catalog และ DQ rule 4 ข้อ คือไม่ซ้ำ ครบทุกสาขา ทันภายใน 06:00 และกระทบยอดกับ GL</span></div>
+    <div class="st"><b>B1 Certified</b><span>ได้ป้าย certified หลังกระทบยอดผ่าน 3 เดือนติดต่อกัน</span></div>
+    <div class="st"><b>B2 Semantic</b><span>net_sales และ target_attainment นิยามไว้ที่เดียว</span></div>
+    <div class="st"><b>B3 Knowledge</b><span>นโยบายการนับยอดคืนสินค้ามีเวอร์ชันและวันตรวจ</span></div>
+    <div class="st"><b>B4 Context</b><span>agent ฝ่ายขายอ่านได้เฉพาะ metric กับนโยบาย อ่านตารางเงินเดือนไม่ได้</span></div>
+    <div class="st"><b>B5 Readiness</b><span>ผ่านแบบมีเงื่อนไข เพราะยังขาด baseline เวลาตอบคำถาม</span></div>
+    <div class="st"><b>B6 Governance</b><span>ความเสี่ยงต่ำ ใช้แบบ Recommend-Only และทบทวนทุกไตรมาส</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Roadmap ทีละ domain</h2>
+  <p class="sub">ทำ domain เดียวให้ครบทั้ง 14 เรื่องแบบบาง ๆ ก่อน แล้วค่อยขยายไป domain ถัดไป <span class="tag">ตัวอย่าง</span></p>
+  <div class="route">
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">flag</span></span><b>0–90 วัน · ฐาน</b><span class="d">เลือก 1 domain และ 10 ตัวเลข ตั้ง owner และ steward เขียน DQ rule ทำหน้า catalog และวัด maturity baseline</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">verified</span></span><b>3–6 เดือน · ชั้นแรก</b><span class="d">ทำ certified core และ semantic metric ทำ knowledge base 1 ชุด และ AI use case แรกบนข้อมูลที่ certified แล้ว</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">trending_up</span></span><b>6–12 เดือน · ขยาย</b><span class="d">ขยายไป domain ที่สอง ทำ data contract, context policy และ AI gate แล้วเริ่มโปรแกรม literacy ตามบทบาท</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>ข้อควรระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">menu_book</span>DMBOK 3.0 ยังไม่ออก</span><p>ฉบับที่ใช้อยู่คือ DMBOK 2 Revised (2024) ส่วนข่าวว่าจะออกปี 2027 มาจากแหล่งภายนอก DAMA ยังไม่ได้ประกาศ</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">help</span>คำใหม่ยังไม่มีนิยามกลาง</span><p>certified core, context governance และ LLM knowledge base แต่ละเจ้าใช้ความหมายต่างกัน จึงควรตกลงนิยามกับลูกค้าก่อน</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">groups</span>อย่าแยก AI governance ออกไป</span><p>ถ้ามี 2 council และ 2 ทะเบียน ข้อมูลจะไม่ตรงกัน ควรใช้ owner และ council ชุดเดิมแล้วเพิ่มวาระ AI <span class="tag">ความเห็น</span></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้: ตาราง 10 ตัวเลข</h3>
+    <div class="fields">
+      <div class="fd"><span>ตัวเลข</span>ยอดขายสุทธิ (net_sales)</div>
+      <div class="fd"><span>เจ้าของ</span>ผู้อำนวยการฝ่ายขาย</div>
+      <div class="fd"><span>สูตร</span>ยอดขาย − คืนสินค้า − ส่วนลด</div>
+      <div class="fd"><span>ตารางต้นทาง</span>sales_daily</div>
+      <div class="fd"><span>ตรวจล่าสุด</span>[วันที่]</div>
+      <div class="fd"><span>Certified?</span>ยังไม่ / ใช่</div>
+    </div>
+    <p class="cap">ตารางนี้ตารางเดียวเป็นจุดเริ่มของ A3, A4, A5, B1 และ B2 ไปพร้อมกัน <span class="tag">ตัวอย่าง</span></p>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">ตัวเลข 10 ตัวที่ผู้บริหารของคุณถามบ่อยที่สุด มีกี่ตัวที่ระบุชื่อเจ้าของได้วันนี้</p>
+  <p class="src">แหล่ง: <a href="https://dama.org/dama-dmbok-3-0-project/">DAMA-DMBOK 3.0 project</a> · <a href="https://edmcouncil.org/?p=5791">EDM Council DCAM</a> · <a href="https://martinfowler.com/articles/data-mesh-principles.html">Dehghani, Data Mesh Principles</a> · <a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">UK Government Data Quality Framework</a> · <a href="https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk">Gartner, ก.พ. 2025</a> · โน้ต 2026-11-24-data-governance-14-topics-ai-era · ตรวจ 24 พ.ย. 2026</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

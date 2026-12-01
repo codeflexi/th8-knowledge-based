@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6 ชั้น AI Governance (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: portrait poster, aged paper, crayon drawing)
+   canvas: ~800 px wide, title bar on top in heavy black sans
+   nodes: 6 stacked discs (top → bottom): L1 lavender AI Inventory (big doc icon above title),
+          L2 pink Data Foundation, L3 peach Data Security & Access, L4 lime Model Assurance,
+          L5 mint Human Oversight, L6 periwinkle Compliance & Audit
+          each disc: centred title with icon, then 5 rounded label boxes with a small icon above each
+   edges: small down arrow in the centre between each disc
+   wrappers: none; discs overlap so each lower rim shows under the disc above */
+:root { --paper:#efe4cc; --paper-2:#e6d8b8; --ink:#1b1b1b; --muted:#5a5248; --box:#f6efdf;
+  --l1:#c9b8e6; --l1d:#8d76b8; --l2:#ecb3cf; --l2d:#b56f93; --l3:#f3c0a1; --l3d:#c47e57;
+  --l4:#c8dd98; --l4d:#7f9a48; --l5:#a9dcc8; --l5d:#4f9a80; --l6:#b6bde6; --l6d:#6670ad; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#2a2620; --paper-2:#211e19; --ink:#f1ece2; --muted:#b9ae9c; --box:#3a342b;
+  --l1:#5b4f78; --l1d:#b9a6e6; --l2:#74485e; --l2d:#e9a2c4; --l3:#7a5340; --l3d:#efae86;
+  --l4:#55663a; --l4d:#bcd88a; --l5:#3f6a5c; --l5d:#8fd6bc; --l6:#4a5180; --l6d:#aab3ec; color-scheme: dark; } }
+:root[data-theme="dark"] { --paper:#2a2620; --paper-2:#211e19; --ink:#f1ece2; --muted:#b9ae9c; --box:#3a342b;
+  --l1:#5b4f78; --l1d:#b9a6e6; --l2:#74485e; --l2d:#e9a2c4; --l3:#7a5340; --l3d:#efae86;
+  --l4:#55663a; --l4d:#bcd88a; --l5:#3f6a5c; --l5d:#8fd6bc; --l6:#4a5180; --l6d:#aab3ec; color-scheme: dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Google Sans", "Prompt", system-ui, sans-serif; }
+.poster { max-width: 820px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 36px max(16px, env(safe-area-inset-left, 0px));
+  background: radial-gradient(ellipse at 50% 40%, var(--paper) 55%, var(--paper-2) 100%); }
+h1 { margin: 0 0 18px; text-align: center; font-size: clamp(28px, 5.4vw, 46px); font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+.top-ic { display: flex; justify-content: center; margin-bottom: -26px; position: relative; z-index: 10; }
+.top-ic .ms { font-size: 54px; color: var(--ink); opacity: .8; }
+.disc { position: relative; background: var(--c);
+  background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.18) 0 2px, transparent 2px 6px);
+  border: 2px solid var(--d); border-radius: 50% / 46px; padding: 30px 6% 30px; margin-top: -18px;
+  box-shadow: 0 10px 0 -2px var(--c), 0 10px 0 0 var(--d); }
+.disc:first-of-type { margin-top: 0; padding-top: 40px; }
+.l1 { --c: var(--l1); --d: var(--l1d); z-index: 6; } .l2 { --c: var(--l2); --d: var(--l2d); z-index: 5; }
+.l3 { --c: var(--l3); --d: var(--l3d); z-index: 4; } .l4 { --c: var(--l4); --d: var(--l4d); z-index: 3; }
+.l5 { --c: var(--l5); --d: var(--l5d); z-index: 2; } .l6 { --c: var(--l6); --d: var(--l6d); z-index: 1; }
+.disc h2 { margin: 0 0 12px; text-align: center; font-size: clamp(19px, 3.2vw, 26px); font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.disc h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.disc h2 .ms { font-size: 26px; }
+.labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.lb { background: var(--box); border: 1.5px solid var(--ink); border-radius: 10px; padding: 6px 4px 7px; text-align: center; font-size: 13.5px; line-height: 1.3; display: grid; justify-items: center; gap: 2px; }
+.lb:nth-child(1) { transform: rotate(-4deg); } .lb:nth-child(2) { transform: rotate(-1.5deg); }
+.lb:nth-child(4) { transform: rotate(1.5deg); } .lb:nth-child(5) { transform: rotate(4deg); }
+.lb .ms { font-size: 20px; opacity: .85; }
+.lb small { font-size: 11px; color: var(--muted); }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.arrow { position: relative; z-index: 20; display: flex; justify-content: center; height: 0; }
+.arrow .ms { transform: translateY(-14px); }
+.arrow .ms { font-size: 18px; color: var(--ink); }
+footer { margin-top: 30px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.6; }
+@media (max-width: 680px) {
+  .labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lb { transform: none !important; }
+  .disc { border-radius: 28px; padding: 22px 14px; }
+  .disc:first-of-type { padding-top: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <h1>6 ชั้นของ AI Governance</h1>
+  <div class="top-ic"><span class="ms" aria-hidden="true">hub</span></div>
+
+  <section class="disc l1">
+    <h2><span class="ms" aria-hidden="true">inventory_2</span>AI Inventory</h2>
+    <div class="labels">
+      <div class="lb"><span class="ms" aria-hidden="true">travel_explore</span>ตรวจหา Shadow AI</div>
+      <div class="lb"><span class="ms" aria-hidden="true">account_tree</span>จัดประเภทระบบ</div>
+      <div class="lb"><span class="ms" aria-hidden="true">bar_chart</span>จัดระดับความเสี่ยง</div>
+      <div class="lb"><span class="ms" aria-hidden="true">badge</span>กำหนดเจ้าของ</div>
+      <div class="lb"><span class="ms" aria-hidden="true">menu_book</span>Model Registry</div>
+    </div>
+  </section>
+  <div class="arrow"><span class="ms" aria-hidden="true">south</span></div>
+
+  <section class="disc l2">
+    <h2><span class="ms" aria-hidden="true">database</span>Data Foundation</h2>
+    <div class="labels">
+      <div class="lb"><span class="ms" aria-hidden="true">input</span>ติดตามแหล่งข้อมูล</div>
+      <div class="lb"><span class="ms" aria-hidden="true">account_tree</span>ทำแผนที่ Lineage</div>
+      <div class="lb"><span class="ms" aria-hidden="true">fact_check</span>ตรวจคุณภาพ</div>
+      <div class="lb"><span class="ms" aria-hidden="true">schedule</span>เฝ้าดูความสดของข้อมูล</div>
+      <div class="lb"><span class="ms" aria-hidden="true">balance</span>คัดกรอง Data Bias</div>
+    </div>
+  </section>
+  <div class="arrow"><span class="ms" aria-hidden="true">south</span></div>
+
+  <section class="disc l3">
+    <h2><span class="ms" aria-hidden="true">shield_lock</span>Data Security &amp; Access</h2>
+    <div class="labels">
+      <div class="lb"><span class="ms" aria-hidden="true">lock</span>เข้ารหัส (Encryption)</div>
+      <div class="lb"><span class="ms" aria-hidden="true">shield</span>ทำข้อมูลนิรนาม</div>
+      <div class="lb"><span class="ms" aria-hidden="true">badge</span>สิทธิ์ตามบทบาท</div>
+      <div class="lb"><span class="ms" aria-hidden="true">admin_panel_settings</span>Least Privilege</div>
+      <div class="lb"><span class="ms" aria-hidden="true">key</span>จัดการกุญแจ</div>
+    </div>
+  </section>
+  <div class="arrow"><span class="ms" aria-hidden="true">south</span></div>
+
+  <section class="disc l4">
+    <h2><span class="ms" aria-hidden="true">workspace_premium</span>Model Assurance</h2>
+    <div class="labels">
+      <div class="lb"><span class="ms" aria-hidden="true">description</span>Model Cards</div>
+      <div class="lb"><span class="ms" aria-hidden="true">bar_chart</span>วัดผลเทียบมาตรฐาน</div>
+      <div class="lb"><span class="ms" aria-hidden="true">balance</span>ทดสอบความเป็นธรรม</div>
+      <div class="lb"><span class="ms" aria-hidden="true">shield</span>Red-Teaming</div>
+      <div class="lb"><span class="ms" aria-hidden="true">trending_up</span>ตรวจจับ Drift</div>
+    </div>
+  </section>
+  <div class="arrow"><span class="ms" aria-hidden="true">south</span></div>
+
+  <section class="disc l5">
+    <h2><span class="ms" aria-hidden="true">person</span>Human Oversight</h2>
+    <div class="labels">
+      <div class="lb"><span class="ms" aria-hidden="true">gavel</span>ทบทวนการตัดสินใจ</div>
+      <div class="lb"><span class="ms" aria-hidden="true">route</span>เส้นทางยกระดับเรื่อง</div>
+      <div class="lb"><span class="ms" aria-hidden="true">block</span>อำนาจ Override</div>
+      <div class="lb"><span class="ms" aria-hidden="true">query_stats</span>ตรวจผลลัพธ์</div>
+      <div class="lb"><span class="ms" aria-hidden="true">groups</span>ผังความรับผิดชอบ</div>
+    </div>
+  </section>
+  <div class="arrow"><span class="ms" aria-hidden="true">south</span></div>
+
+  <section class="disc l6">
+    <h2><span class="ms" aria-hidden="true">verified_user</span>Compliance &amp; Audit</h2>
+    <div class="labels">
+      <div class="lb"><span class="ms" aria-hidden="true">menu_book</span>NIST AI Risk Management Framework</div>
+      <div class="lb"><span class="ms" aria-hidden="true">shield_lock</span>สอดคล้อง GDPR</div>
+      <div class="lb"><span class="ms" aria-hidden="true">rule</span>บังคับใช้นโยบาย</div>
+      <div class="lb"><span class="ms" aria-hidden="true">warning</span>รายงานเหตุผิดปกติ</div>
+      <div class="lb"><span class="ms" aria-hidden="true">receipt_long</span>Audit Trails</div>
+    </div>
+  </section>
+
+  <footer>ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "6 Layers for AI Governance" (ผู้วาดไม่ระบุ · โพสต์ให้เครดิต Ashley Nicholson)<br>องค์กรไทยใช้ PDPA เป็นหลักแทน GDPR</footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 คำถามก่อนอนุมัติ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: investment-committee memo — approval stamp hero, old vs new question, 10 questions in 3 coloured groups, post go-live review track, 4-way decision strip, evidence checks, first moves */
+:root {
+  --bg: #f2f4f1;
+  --surface: #ffffff;
+  --ink: #18221d;
+  --muted: #5b6961;
+  --line: #d6ddd8;
+  --value: #1f5a8a;
+  --risk: #a3591a;
+  --measure: #1d7a5c;
+  --value-tint: #e6eef6;
+  --risk-tint: #f8ece0;
+  --measure-tint: #e3f2eb;
+  --go: #2e7d40;
+  --cond: #6d8a1f;
+  --reassess: #c08a12;
+  --stop: #b4442c;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1512; --surface: #18201c; --ink: #e6ede9; --muted: #9db0a5; --line: #2a3530;
+    --value: #86b4e0; --risk: #e0a061; --measure: #5fc79f;
+    --value-tint: #17253a; --risk-tint: #33231a; --measure-tint: #13302a;
+    --go: #6cc27d; --cond: #b4cf62; --reassess: #e7bb4f; --stop: #ef8a70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1512; --surface: #18201c; --ink: #e6ede9; --muted: #9db0a5; --line: #2a3530;
+  --value: #86b4e0; --risk: #e0a061; --measure: #5fc79f;
+  --value-tint: #17253a; --risk-tint: #33231a; --measure-tint: #13302a;
+  --go: #6cc27d; --cond: #b4cf62; --reassess: #e7bb4f; --stop: #ef8a70; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: center; }
+.hero .txt { display: grid; gap: 12px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 58ch; }
+.stamp { width: 168px; height: 168px; border-radius: 50%; border: 3px solid var(--stop); color: var(--stop); display: grid; place-items: center; text-align: center; transform: rotate(-8deg); padding: 18px; }
+.stamp .ms { font-size: 30px; }
+.stamp b { display: block; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
+.stamp span { display: block; font-size: 12px; }
+
+/* shift */
+.shift { display: grid; grid-template-columns: minmax(0,1fr) 40px minmax(0,1fr); gap: 12px; align-items: stretch; }
+.shift .card { display: grid; gap: 8px; align-content: start; }
+.shift .old { color: var(--muted); }
+.shift .old .q { text-decoration: line-through; text-decoration-color: var(--stop); }
+.shift .q { font-size: 20px; font-weight: 600; color: var(--ink); }
+.shift .new { border: 2px solid var(--measure); }
+.shift .arrow { display: grid; place-items: center; color: var(--muted); }
+.shift p { font-size: 14px; }
+
+/* questions */
+.groups { display: grid; gap: 14px; }
+.group { border-radius: 14px; padding: 14px; background: var(--t); display: grid; gap: 10px; }
+.group .gh { display: flex; gap: 8px; align-items: center; color: var(--c); font-weight: 600; }
+.qs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.q { background: var(--surface); border-radius: 10px; padding: 12px; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; align-items: start; }
+.q .no { width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: var(--surface); display: grid; place-items: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.q h3 { font-size: 14px; }
+.q p { font-size: 13px; color: var(--muted); }
+.g-value { --c: var(--value); --t: var(--value-tint); }
+.g-risk { --c: var(--risk); --t: var(--risk-tint); }
+.g-measure { --c: var(--measure); --t: var(--measure-tint); }
+.postnote { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+.postnote .ms { font-size: 18px; color: var(--risk); }
+
+/* review track */
+.track { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); position: relative; }
+.track .line { position: absolute; top: 19px; left: 20px; right: 20px; height: 2px; background: var(--line); }
+.stop { display: grid; gap: 6px; padding-right: 12px; align-content: start; }
+.dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c, var(--ink)); color: var(--surface); position: relative; z-index: 1; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stop h3 { font-size: 15px; }
+.stop p { font-size: 13px; color: var(--muted); }
+
+/* decision strip */
+.decide { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.dec { border-radius: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--c); display: grid; gap: 6px; align-content: start; }
+.dec .ms { color: var(--c); font-size: 26px; }
+.dec b { font-size: 15px; }
+.dec span { font-size: 13px; color: var(--muted); }
+.d-go { --c: var(--go); } .d-cond { --c: var(--cond); } .d-re { --c: var(--reassess); } .d-stop { --c: var(--stop); }
+.dims { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--muted); align-items: center; }
+.dims span.tag { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--ink); }
+
+/* checks */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.chk { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.chk .ms { font-size: 24px; }
+.chk.bad .ms { color: var(--stop); } .chk.warn .ms { color: var(--reassess); } .chk.ok .ms { color: var(--go); }
+.chk b { display: block; font-size: 15px; font-weight: 600; }
+.chk span { display: block; font-size: 13px; color: var(--muted); }
+
+/* moves */
+.moves { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.move { display: grid; gap: 8px; align-content: start; }
+.move .ms { font-size: 26px; color: var(--measure); }
+.move p { font-size: 14px; color: var(--muted); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .qs, .decide { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .track { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 20px; }
+  .track .line { display: none; }
+}
+@media (max-width: 640px) {
+  .hero { grid-template-columns: minmax(0,1fr); }
+  .stamp { width: 130px; height: 130px; }
+  .shift { grid-template-columns: minmax(0,1fr); }
+  .shift .arrow { transform: rotate(90deg); height: 28px; }
+  .checks, .moves { grid-template-columns: minmax(0,1fr); }
+  .track { grid-template-columns: minmax(0,1fr); }
+  .stop { grid-template-columns: 40px minmax(0,1fr); column-gap: 12px; padding-right: 0; }
+  .stop .dot { grid-row: span 2; }
+}
+@media (max-width: 440px) {
+  .qs, .decide { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* fix 2026-11-17: the generic .q card grid (30px + 1fr) was also hitting the old/new question text, so it broke one word per line */
+.shift .q { display: block; padding: 0; background: none; border-radius: 0; }
+.stamp b { font-size: 13px; letter-spacing: .02em; line-height: 1.25; } .stamp { gap: 2px; align-content: center; }
+@media (max-width: 760px) { .arrow { justify-self: center; align-self: center; width: 28px; height: 28px; display: grid; place-items: center; flex: none; } .stamp { width: 150px; height: 150px; } }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="txt">
+      <p class="eyebrow">ก่อนอนุมัติ transformation ก้อนใหญ่</p>
+      <h1>10 คำถามก่อนเซ็นอนุมัติ</h1>
+      <p class="lead">ถามว่าโครงการจะสร้างมูลค่าอะไร วัดผลยังไง และสมมติฐานไหนที่ถ้าผิดแล้วต้องหยุด แล้วตอบด้วยหลักฐาน ไม่ใช่สมมติฐาน</p>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <div><span class="ms">verified</span><b>อนุมัติ<br>แบบมีเงื่อนไข</b><span>ปล่อยเงินตามผล</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">คำถามของบอร์ดเปลี่ยนไป</p>
+      <h2>จากส่งมอบได้ไหม เป็นสร้างมูลค่าได้ไหม</h2>
+    </div>
+    <div class="shift">
+      <div class="card old">
+        <span class="eyebrow">ที่ผ่านมา</span>
+        <span class="q">ส่งมอบโครงการได้ไหม</span>
+        <p>ดู platform ไทม์ไลน์ และงบประมาณ ปิดโครงการที่วัน go-live</p>
+      </div>
+      <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="card new">
+        <span class="eyebrow">ต่อจากนี้</span>
+        <span class="q">สร้างมูลค่าที่วัดได้ไหม</span>
+        <p>ดูผลต่อรายได้ ต้นทุน เงินทุน และการตัดสินใจ ปิดโครงการเมื่อผลถึงเป้า</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">10 คำถาม · จัดเป็นสามกลุ่ม</p>
+      <h2>มูลค่า · ความเสี่ยง · การวัดผล</h2>
+    </div>
+    <div class="groups">
+      <div class="group g-value">
+        <div class="gh"><span class="ms" aria-hidden="true">payments</span>มูลค่า: เงินลงไปแล้วได้อะไร</div>
+        <div class="qs">
+          <div class="q"><span class="no">1</span><div><h3>Capability ไหนดีขึ้นอย่างมีนัย</h3><p>maturity · automation · time-to-market</p></div></div>
+          <div class="q"><span class="no">2</span><div><h3>ผลการเงินคืออะไร</h3><p>EBITDA · margin · working capital</p></div></div>
+          <div class="q"><span class="no">3</span><div><h3>มูลค่ารั่วอยู่ตรงไหนวันนี้</h3><p>รายได้ที่หลุด · สต็อกค้าง · กระทบยอดมือ</p></div></div>
+          <div class="q"><span class="no">5</span><div><h3>การตัดสินใจไหนเร็วและดีขึ้น</h3><p>decision latency · forecast accuracy</p></div></div>
+        </div>
+      </div>
+      <div class="group g-risk">
+        <div class="gh"><span class="ms" aria-hidden="true">warning</span>ความเสี่ยง: อะไรทำให้ business case พัง</div>
+        <div class="qs">
+          <div class="q"><span class="no">4</span><div><h3>ลดหรือเพิ่มความซับซ้อน</h3><p>จำนวนแอป · API · vendor · หนี้เทคนิค</p></div></div>
+          <div class="q"><span class="no">6</span><div><h3>ข้อมูลพร้อมให้ AI ตัดสินใจไหม</h3><p>data quality · lineage · explainability</p></div></div>
+          <div class="q"><span class="no">7</span><div><h3>ทนการหยุดชะงักได้ไหม</h3><p>availability · recovery time · cyber</p></div></div>
+          <div class="q"><span class="no">9</span><div><h3>กำกับดูแลและติดตามยังไง</h3><p>risk exposure · compliance · audit</p></div></div>
+        </div>
+      </div>
+      <div class="group g-measure">
+        <div class="gh"><span class="ms" aria-hidden="true">insights</span>การวัดผลและอนาคต</div>
+        <div class="qs" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+          <div class="q"><span class="no">8</span><div><h3>จะรับรู้และรักษามูลค่ายังไง</h3><p>benefits realization · adoption · payback</p></div></div>
+          <div class="q"><span class="no">10</span><div><h3>รับธุรกิจโต 2 เท่าได้ไหม</h3><p>2x ลูกค้า · 2x ธุรกรรม · 2x AI agent</p></div></div>
+        </div>
+      </div>
+      <p class="postnote"><span class="ms" aria-hidden="true">lightbulb</span><span>ในโพสต์มีอีกสองคำถามที่ภาพไม่ได้แยกไว้: สมมติฐานไหนทำให้ business case ล้ม และ KPI นำตัวไหนเตือนก่อนหลุดทาง สองข้อนี้ช่วยกันโครงการพังได้มาก</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">หลังอนุมัติ</p>
+      <h2>นัดวัดผลไว้ตั้งแต่วันเซ็น</h2>
+    </div>
+    <div class="track">
+      <div class="line" aria-hidden="true"></div>
+      <div class="stop"><span class="dot"><span class="ms" aria-hidden="true">verified</span></span><div><h3>อนุมัติ</h3><p>เขียนสมมติฐานที่ฆ่าได้ + KPI นำ</p></div></div>
+      <div class="stop"><span class="dot"><span class="ms" aria-hidden="true">flag</span></span><div><h3>Go-live</h3><p>ทีมยังไม่ปิดงาน มีเจ้าของผลต่อ</p></div></div>
+      <div class="stop"><span class="dot" style="--c: var(--measure)">90</span><div><h3>90 วัน</h3><p>คนใช้จริงไหม KPI นำเป็นยังไง</p></div></div>
+      <div class="stop"><span class="dot" style="--c: var(--measure)">180</span><div><h3>180 วัน</h3><p>process เปลี่ยนตามที่สัญญาไหม</p></div></div>
+      <div class="stop"><span class="dot" style="--c: var(--measure)">365</span><div><h3>365 วัน</h3><p>ผลการเงินเทียบ business case</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Board investment scorecard</p>
+      <h2>ทุกคำถามจบที่คำตัดสินหนึ่งในสี่แบบ</h2>
+    </div>
+    <div class="decide">
+      <div class="dec d-go"><span class="ms" aria-hidden="true">task_alt</span><b>Proceed</b><span>ไปต่อได้ หลักฐานครบ</span></div>
+      <div class="dec d-cond"><span class="ms" aria-hidden="true">checklist</span><b>Proceed with conditions</b><span>ไปต่อ ปล่อยเงินเป็นงวดตามผล</span></div>
+      <div class="dec d-re"><span class="ms" aria-hidden="true">sync_alt</span><b>Reassess</b><span>กลับไปทำ business case ใหม่</span></div>
+      <div class="dec d-stop"><span class="ms" aria-hidden="true">block</span><b>Do not proceed</b><span>ไม่ไปต่อ</span></div>
+    </div>
+    <div class="dims"><span>แต่ละคำถามดูสี่มิติ:</span><span class="tag">Business KPI</span><span class="tag">Financial KPI</span><span class="tag">Technology KPI</span><span class="tag">ความเสี่ยงถ้าไม่ถาม</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตรวจก่อนเอาไปอ้าง</p>
+      <h2>ตัวเลขในภาพต้นฉบับ เชื่อได้แค่ไหน</h2>
+    </div>
+    <div class="checks">
+      <div class="card chk bad"><span class="ms" aria-hidden="true">help</span><div><b>"70% ของ transformation ล้มเหลว"</b><span>ไม่มีงานที่วัดจริง ตัวเลขถูกอ้างต่อกันมาจากการประมาณในหนังสือยุค 1990s</span></div></div>
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>อ้างแบบนี้แทน: BCG 2020</b><span>ราว 70% ของ digital transformation ไม่ถึงเป้า (สำรวจผู้บริหาร 825 คน) ซึ่งไม่เท่ากับล้มเหลว</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">smart_toy</span><div><b>"AI ล้มเหลวถึง 80%"</b><span>RAND 2024 อ้างตัวเลขประมาณนี้ต่อมา สาเหตุหลักที่ RAND พบคือนิยามปัญหาไม่ชัด</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">calculate</span><div><b>ช่วงผลลัพธ์ไม่มีแหล่งเฉพาะ</b><span>รายได้ +5–12%, EBITDA +2–5% และ 48 ชม. → 2 ชม. (≈96%) แต่ภาพเขียน +70%</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เริ่มกับโครงการถัดไป</p>
+      <h2>สามอย่างที่ทำได้ก่อนประชุมอนุมัติครั้งหน้า</h2>
+    </div>
+    <div class="moves">
+      <article class="card move"><span class="ms" aria-hidden="true">rule</span><h3>เขียน 3 สมมติฐานที่ฆ่าได้</h3><p>ข้อไหนผิดแล้วต้องหยุด และ KPI นำตัวไหนจะเห็นก่อน</p></article>
+      <article class="card move"><span class="ms" aria-hidden="true">schedule</span><h3>ลงวันทบทวน 90/180/365</h3><p>ในปฏิทินตั้งแต่วันอนุมัติ พร้อมชื่อเจ้าของผล</p></article>
+      <article class="card move"><span class="ms" aria-hidden="true">shield_lock</span><h3>ให้ฝ่ายอิสระตรวจคำตอบ</h3><p>risk หรือ internal audit ไม่ใช่ทีมที่ขอเงินตรวจตัวเอง</p></article>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">เทคโนโลยีไม่ได้สร้างมูลค่าด้วยตัวเอง การตัดสินใจลงทุนที่ดีกว่าต่างหากที่สร้าง</p>
+    <p class="src">ที่มา: โน้ต “10 คำถามที่ CIO ต้องถามก่อนอนุมัติโครงการ transformation มูลค่า $100M” (13 พ.ย. 2026) จาก infographic และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · ตรวจกับ BCG (2020), RAND (2024) และงานสืบที่มาของตัวเลข 70% · การจัดกลุ่มสามกลุ่ม ตัวชี้วัดในแต่ละนัดวัดผล และ "เริ่มกับโครงการถัดไป" เป็นการตีความจากการวิเคราะห์</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance กับ Security ของ AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: one agent action (a 3,200-baht refund, sample) runs left→right through the five execution steps; the governance question sits above each step and the security question below, so the two mandates meet on the same line. Then the two sides as a ruled table, the six layers with "where the real fence is", the shared base + loop, gaps from comments, three questions to start. */
+:root { --bg:#f6f6f5; --paper:#ffffff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#fbeeee; --b:#2f2f33; --b-soft:#efeff1; --c:#8c2f39; --c-soft:#f6eaeb;
+  --alert:#b3261e; --alert-soft:#fde9e7; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; color-scheme: dark; }
+.owl { width:22px; height:22px; flex:none; }
+.eyebrow { display:flex; align-items:center; gap:8px; }
+h1 em { font-style:normal; color:var(--a); }
+.run { background:var(--paper); border:1px solid var(--rule); border-radius:14px; padding:18px; max-width:1000px; display:grid; gap:12px; }
+.run .ask { font-size:15px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.run .ask b { font-weight:600; }
+.lane { display:grid; grid-template-columns:96px repeat(5,minmax(0,1fr)); gap:8px; align-items:stretch; }
+.lane .side { font-size:13px; font-weight:600; align-self:center; line-height:1.3; }
+.lane .side small { display:block; font-weight:400; color:var(--muted); font-size:12px; }
+.g .side { color:var(--b); } .s .side { color:var(--a); }
+.cq { font-size:13.5px; line-height:1.4; padding:8px 10px; border-radius:8px; }
+.g .cq { background:var(--b-soft); } .s .cq { background:var(--a-soft); }
+.steps { display:grid; grid-template-columns:96px repeat(5,minmax(0,1fr)); gap:8px; align-items:center; }
+.st { position:relative; border:2px solid var(--ink); border-radius:8px; padding:8px 10px; font-size:14px; font-weight:600; text-align:center; background:var(--paper); }
+.st small { display:block; font-weight:400; font-size:12px; color:var(--muted); }
+.st:not(:last-child)::after { content:"\2192"; position:absolute; right:-14px; top:50%; transform:translateY(-50%); font-size:16px; color:var(--muted); font-weight:400; }
+.run .foot { font-size:14px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; }
+.run .foot b { color:var(--ink); }
+.two { overflow-x:auto; max-width:1000px; }
+.two table { border-collapse:collapse; width:100%; min-width:620px; font-size:15px; background:var(--paper); }
+.two th { text-align:left; font-size:14px; padding:10px 12px; border-bottom:2px solid var(--ink); }
+.two th.gv { color:var(--b); } .two th.sc { color:var(--a); }
+.two th small { display:block; font-weight:400; color:var(--muted); font-size:12.5px; }
+.two td { padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+.two td:first-child { color:var(--muted); font-size:13.5px; white-space:nowrap; }
+.layers { max-width:860px; display:grid; gap:0; }
+.ly { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:12px; align-items:baseline; padding:10px 0; border-top:1px solid var(--rule); }
+.ly .n { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.ly b { font-size:17px; font-weight:600; } .ly span.d { display:block; font-size:14px; color:var(--muted); }
+.ly .mk { font-size:13px; white-space:nowrap; }
+.ly.fence { background:var(--a-soft); border-top-color:transparent; padding-left:8px; padding-right:8px; border-radius:6px; margin-top:2px; }
+.ly.fence .mk { color:var(--a); font-weight:600; }
+.ly.model .mk { color:var(--muted); }
+.base { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0 14px; max-width:1000px; }
+.base div { border-top:2px solid var(--ink); padding-top:8px; font-size:15px; display:flex; gap:6px; align-items:center; }
+.base .ms { font-size:20px; color:var(--muted); }
+.loop { display:flex; flex-wrap:wrap; gap:6px 4px; align-items:center; max-width:1000px; font-size:15px; }
+.loop span.k { border:1px solid var(--rule); background:var(--paper); border-radius:999px; padding:5px 12px; }
+.loop span.k b { color:var(--a); font-weight:600; margin-right:4px; }
+.loop .ar { color:var(--muted); }
+.loop .back { color:var(--a); font-size:14px; display:flex; align-items:center; gap:4px; }
+.gap { max-width:860px; display:grid; gap:0; }
+.gap p { margin:0; padding:10px 0; border-top:1px solid var(--rule); font-size:15.5px; display:grid; gap:2px; }
+.gap p b { font-weight:600; }
+.start { max-width:860px; margin:0; padding-left:22px; display:grid; gap:8px; font-size:16.5px; }
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+@media (max-width:820px) {
+  .lane, .steps { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .lane .side, .steps .sp { display:none; }
+  .cq { font-size:12px; padding:6px; } .st { font-size:12px; padding:6px 4px; } .st small { display:none; }
+  .st:not(:last-child)::after { right:-11px; font-size:13px; }
+  .base { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .legend { display:flex !important; }
+}
+@media (max-width:560px) {
+  .run .flow { display:grid; grid-template-columns:1fr; gap:6px; }
+  .lane, .steps { display:contents; }
+  .st { text-align:left; margin-top:8px; font-size:14px; } .st::after { display:none; }
+  .cq { font-size:13.5px; padding:7px 10px; }
+  .g .cq::before { content:"ควรทำไหม: "; font-weight:600; } .s .cq::before { content:"ถูกทำให้ทำได้ไหม: "; font-weight:600; color:var(--a); }
+  .legend { display:none !important; }
+.steps .st:nth-child(2){order:10} .g .cq:nth-child(2){order:11} .s .cq:nth-child(2){order:12}
+.steps .st:nth-child(3){order:20} .g .cq:nth-child(3){order:21} .s .cq:nth-child(3){order:22}
+.steps .st:nth-child(4){order:30} .g .cq:nth-child(4){order:31} .s .cq:nth-child(4){order:32}
+.steps .st:nth-child(5){order:40} .g .cq:nth-child(5){order:41} .s .cq:nth-child(5){order:42}
+.steps .st:nth-child(6){order:50} .g .cq:nth-child(6){order:51} .s .cq:nth-child(6){order:52}
+
+  .ly { grid-template-columns:32px minmax(0,1fr); } .ly .mk { grid-column:2; }
+  .base { grid-template-columns:1fr 1fr; }
+}
+.legend { display:none; gap:14px; font-size:12.5px; flex-wrap:wrap; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg> TH8 · AI governance &amp; security</p>
+    <h1>อนุมัติแล้ว ไม่ได้แปลว่าปลอดภัย · <em>agent ต้องผ่านทั้งสองด่าน</em></h1>
+    <p class="lead">Governance ถามว่า AI <b>ควร</b>ทำอะไร และใครรับผิด Security ถามว่าคนอื่น<b>ทำให้</b> AI ทำอะไรได้บ้าง ทั้งสองคำถามต้องถูกตอบในจังหวะที่ agent ลงมือจริง</p>
+    <div class="run" role="img" aria-label="คำสั่งคืนเงินหนึ่งรายการ วิ่งผ่าน 5 ขั้นตอน แต่ละขั้นมีคำถามฝั่ง governance ด้านบนและฝั่ง security ด้านล่าง">
+      <p class="ask"><span class="ms" aria-hidden="true">smart_toy</span><span>agent ได้รับคำขอ <b>"คืนเงินบิล A-1042 จำนวน 3,200 บาท"</b></span><span class="tag">ตัวอย่าง</span></p>
+      <div class="legend"><span><i style="background:var(--b)"></i>บน: governance ถาม</span><span><i style="background:var(--a)"></i>ล่าง: security ถาม</span></div>
+      <div class="flow">
+      <div class="lane g">
+        <span class="side">Governance<small>ควรทำไหม</small></span>
+        <span class="cq">งานคืนเงินอยู่ในขอบเขตที่อนุมัติไว้ไหม</span>
+        <span class="cq">นโยบายไหนอนุญาต เพดานเท่าไร</span>
+        <span class="cq">agent ทำในนามใคร ใครมอบอำนาจ</span>
+        <span class="cq">เกินเพดานต้องให้คนอนุมัติ</span>
+        <span class="cq">หลักฐานพอให้ audit ย้อนดูได้ไหม</span>
+      </div>
+      <div class="steps">
+        <span class="sp"></span>
+        <span class="st">Request<small>คำขอ</small></span>
+        <span class="st">Policy check<small>ตรวจนโยบาย</small></span>
+        <span class="st">Authorise tool<small>อนุญาตเครื่องมือ</small></span>
+        <span class="st">Execute<small>ทำงาน</small></span>
+        <span class="st">Log<small>บันทึก</small></span>
+      </div>
+      <div class="lane s">
+        <span class="side">Security<small>ถูกทำให้ทำได้ไหม</small></span>
+        <span class="cq">มาจากลูกค้าจริง หรือข้อความแฝงในเอกสารแนบ</span>
+        <span class="cq">ตรวจนอกโมเดล ไม่ใช่เขียนไว้ใน prompt</span>
+        <span class="cq">token เฉพาะงานนี้ อายุสั้น</span>
+        <span class="cq">จำกัดวง ถ้าผิดต้องย้อนกลับได้</span>
+        <span class="cq">ตรวจจับพฤติกรรมผิดปกติ</span>
+      </div>
+      </div>
+      <p class="foot">ห้าขั้นนี้มาจากเส้นใต้ภาพต้นฉบับ ส่วนคำถามในแต่ละช่องเป็นการตีความของเรา <b>ถ้าตอบได้ครบทั้งบนและล่าง</b> agent ก็อยู่ในขอบเขตที่อนุญาตและเลี่ยงไม่ได้</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>สองคำถาม สองเจ้าของ</h2>
+    <div class="two"><table>
+      <thead><tr><th></th><th class="gv">Governance<small>AI ควรทำอะไร</small></th><th class="sc">Security<small>คนอื่นทำให้ AI ทำอะไรได้</small></th></tr></thead>
+      <tbody>
+        <tr><td>เป้าหมาย</td><td>การใช้งานที่ยอมรับได้ ระดับความเสี่ยงที่รับได้ ข้อผูกพัน</td><td>กันไม่ให้ถูกเจาะหรือถูกใช้ผิด</td></tr>
+        <tr><td>เจ้าของ</td><td>Legal · Risk · Privacy · Compliance · Business</td><td>CISO · AppSec · SOC · Red Team · MLOps</td></tr>
+        <tr><td>เมื่อไร</td><td>ออกแบบ อนุมัติ ทบทวน เปลี่ยนแปลง</td><td>build, deploy และทุกการกระทำตอน runtime</td></tr>
+        <tr><td>วิธี / ภัย</td><td>impact assessment · risk tier · human oversight</td><td>injection · exfiltration · poisoning · model theft</td></tr>
+        <tr><td>Control</td><td>policy · risk register · decision rights · audit trail</td><td>least privilege · tool isolation · detection · secrets</td></tr>
+        <tr><td>ผลลัพธ์</td><td>AI ที่รับผิดได้และไว้ใจได้</td><td>Confidentiality · Integrity · Availability</td></tr>
+        <tr><td>กรอบอ้างอิง</td><td>EU AI Act · ISO/IEC 42001 · NIST AI RMF</td><td>OWASP LLM Top 10 · MITRE ATLAS · NIST AI 100-2</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>รั้วจริงอยู่นอกโมเดล</h2>
+    <p class="lead">หกชั้นที่ agent ทำงานผ่าน ตามภาพต้นฉบับ โมเดลถูกหลอกด้วยข้อความได้ จึงต้องบังคับใช้กฎที่ชั้นตัวตน เครื่องมือ และข้อมูล</p>
+    <div class="layers">
+      <div class="ly"><span class="n">01</span><span><b>Intent &amp; policy</b><span class="d">เป้าหมาย · ข้อจำกัด · การใช้งานที่ยอมรับได้</span></span><span class="mk">กติกาตั้งต้น</span></div>
+      <div class="ly model"><span class="n">02</span><span><b>Model &amp; reasoning</b><span class="d">LLM · วางแผน · เลือกเครื่องมือ</span></span><span class="mk">ถูกหลอกด้วยข้อความได้</span></div>
+      <div class="ly fence"><span class="n">03</span><span><b>Identity &amp; authorisation</b><span class="d">ผู้ใช้ · agent · บทบาท · สิทธิ์</span></span><span class="mk">รั้วจริง</span></div>
+      <div class="ly fence"><span class="n">04</span><span><b>Tools &amp; data access</b><span class="d">API · ระบบ · ข้อมูล · การกระทำ</span></span><span class="mk">รั้วจริง</span></div>
+      <div class="ly fence"><span class="n">05</span><span><b>Runtime guardrails</b><span class="d">บังคับนโยบาย · ตรวจ · บล็อก</span></span><span class="mk">รั้วจริง</span></div>
+      <div class="ly"><span class="n">06</span><span><b>Traces, audit &amp; evidence</b><span class="d">log · การตัดสินใจ · data lineage · การทบทวน</span></span><span class="mk">หลักฐาน</span></div>
+    </div>
+    <p class="src">OWASP LLM07:2025 ระบุว่า system prompt ไม่ควรใช้เป็น security control</p>
+  </section>
+
+  <section>
+    <h2>ฐานร่วม และวงจรที่ไม่จบหลัง deploy</h2>
+    <div class="base">
+      <div><span class="ms" aria-hidden="true">inventory_2</span>AI inventory</div>
+      <div><span class="ms" aria-hidden="true">monitoring</span>Monitoring</div>
+      <div><span class="ms" aria-hidden="true">lock</span>Data protection</div>
+      <div><span class="ms" aria-hidden="true">emergency</span>Incident response</div>
+      <div><span class="ms" aria-hidden="true">handshake</span>Vendor assurance</div>
+      <div><span class="ms" aria-hidden="true">person</span>Ownership</div>
+    </div>
+    <div class="loop">
+      <span class="k"><b>1</b>Assess</span><span class="ar">→</span>
+      <span class="k"><b>2</b>Design</span><span class="ar">→</span>
+      <span class="k"><b>3</b>Deploy</span><span class="ar">→</span>
+      <span class="k"><b>4</b>Operate</span><span class="ar">→</span>
+      <span class="k"><b>5</b>Review</span>
+      <span class="back"><span class="ms" aria-hidden="true">replay</span>กลับไปข้อ 1 เมื่อโมเดล เครื่องมือ หรือข้อมูลเปลี่ยน</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>สิ่งที่ภาพยังไม่ได้บอก <span class="tag">จากคอมเมนต์</span></h2>
+    <div class="gap">
+      <p><b>ใครตัดสินเมื่อสองฝั่งเห็นต่าง</b><span>ตอนลงมือ นโยบายกับ control คือสิ่งเดียวกัน ถ้าไม่มีคนตัดสิน จะได้กฎที่บังคับไม่ได้ หรือการบังคับที่ไม่มีใครอนุมัติ</span></p>
+      <p><b>Injection ผ่านการเรียกที่ได้รับอนุญาต</b><span>agent ที่มีสิทธิ์ส่งอีเมลหาลูกค้า ยังถูกเอกสารที่ถูกวางยาสั่งให้ส่งเนื้อหาผิดถึงคนที่ถูกต้องได้ จึงต้องตรวจข้อมูลที่ไหลเข้าด้วย</span></p>
+      <p><b>Segregation of duties</b><span>สิทธิ์ที่อนุมัติทีละข้อ อาจรวมกันจน agent สร้างผู้ขายเองและอนุมัติจ่ายเองได้</span></p>
+      <p><b>เพดานอิสระจากการย้อนกลับ</b><span>ให้ agent ทำได้ไม่เกินจำนวนรายการที่ทีมย้อนกลับได้จริงในหนึ่งเหตุการณ์</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้ด้วย 3 คำถาม</h2>
+    <ol class="start">
+      <li>agent ตัวที่ลงมือกับระบบจริง ใช้ตัวตนของใครเรียกระบบ</li>
+      <li>กฎข้อไหนที่อยู่แค่ใน system prompt และยังไม่มีที่บังคับนอกโมเดล</li>
+      <li>ถ้ามันทำผิด 500 รายการ เราหาเจอและย้อนกลับได้ภายในกี่ชั่วโมง</li>
+    </ol>
+  </section>
+
+  <section class="close">
+    <p class="q">agent ที่ทำตามที่สั่ง อาจไม่ได้ทำในสิ่งที่อนุญาต องค์กรคุณมีคนตอบทั้งสองคำถามหรือยัง</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: infographic "AI Governance vs AI Security" และโพสต์ LinkedIn ของ George Karsas · OWASP GenAI (LLM07:2025) · NIST AI 100-2 E2025 · European Commission (AI Act) · โน้ต 2026-11-23-ai-governance-vs-ai-security-agents</p>
+  </section>
+</main>
+
+</body>
+</html>

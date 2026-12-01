@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Replayability</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = the same claim decision seen two ways side by side: what an ordinary log line holds (one row)
+   vs the sealed replay package (ten frozen fields, hash, timestamp) — the flight-recorder idea. Then three levels of replay
+   (reconstruct, re-execute, independent review), the 80-of-1000 nondeterminism result drawn to scale, a ledger of what drifts
+   after the decision and how to freeze it, which decisions need replay, cautions.
+   Colours: recorder orange, archive slate, verify green, alert red. */
+:root { --bg: #f4f3f0; --paper: #ffffff; --ink: #1b1d24; --muted: #5d6170; --rule: #dbd9d2;
+  --a: #c45a12; --a-soft: #f8e5d6; --b: #3e5368; --b-soft: #e3e9ef; --c: #1f7a4f; --c-soft: #dcf0e5; --alert: #bd3a2e; --alert-soft: #f7dfdb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111216; --paper: #1a1b22; --ink: #e7e8ec; --muted: #a1a4b0; --rule: #2f313a;
+  --a: #f19a5c; --a-soft: #3a2414; --b: #a7bacf; --b-soft: #232b34; --c: #6fcf9e; --c-soft: #143023; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #111216; --paper: #1a1b22; --ink: #e7e8ec; --muted: #a1a4b0; --rule: #2f313a;
+  --a: #f19a5c; --a-soft: #3a2414; --b: #a7bacf; --b-soft: #232b34; --c: #6fcf9e; --c-soft: #143023; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; }
+.two { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.4fr); gap: 18px; align-items: start; }
+.two h3 { font-size: 15px; margin-bottom: 8px; color: var(--muted); letter-spacing: .02em; }
+.logline { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.logline + p { margin-top: 10px; font-size: 14px; color: var(--alert); }
+.pkg { border: 2px solid var(--a); border-radius: 8px; background: var(--paper); overflow: hidden; }
+.pkg .ph { background: var(--a); color: var(--paper); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+.pkg .ph small { font-weight: 400; opacity: .9; font-family: ui-monospace, Menlo, monospace; }
+.pkg dl { margin: 0; display: grid; grid-template-columns: minmax(0,140px) minmax(0,1fr); }
+.pkg dt, .pkg dd { margin: 0; padding: 6px 12px; border-top: 1px solid var(--rule); font-size: 14px; }
+.pkg dt { color: var(--muted); font-size: 13px; } .pkg dl > dt:first-child, .pkg dl > dt:first-child + dd { border-top: 0; }
+.pkg .pf { padding: 8px 12px; border-top: 2px solid var(--a); font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; } .pkg .pf .ms { color: var(--a); font-size: 18px; }
+@media (max-width: 720px) { .two { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 460px) { .pkg dl { grid-template-columns: minmax(0,1fr); } .pkg dd { border-top: 0; padding-top: 0; } }
+/* levels */
+.lv { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: var(--paper); }
+.lv > div { padding: 14px; display: grid; gap: 6px; align-content: start; } .lv > div + div { border-left: 1px solid var(--rule); }
+.lv b { font-size: 12.5px; color: var(--muted); letter-spacing: .04em; } .lv h3 { font-size: 17px; } .lv p { font-size: 14.5px; line-height: 1.5; }
+.lv .pr { font-size: 13.5px; padding: 6px 8px; border-radius: 4px; }
+.lv .s1 .pr { background: var(--c-soft); color: var(--c); } .lv .s2 .pr { background: var(--a-soft); color: var(--a); } .lv .s3 .pr { background: var(--b-soft); color: var(--b); }
+@media (max-width: 720px) { .lv { grid-template-columns: minmax(0,1fr); } .lv > div + div { border-left: 0; border-top: 1px solid var(--rule); } }
+/* nondeterminism to scale */
+.nd { display: grid; gap: 10px; }
+.ndr { display: grid; grid-template-columns: minmax(0,220px) minmax(0,1fr) 70px; gap: 12px; align-items: center; font-size: 14.5px; }
+.trk { height: 16px; background: var(--rule); border-radius: 3px; overflow: hidden; } .fl { height: 100%; background: var(--a); } .fl.k { background: var(--b); }
+.ndr b { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .ndr { grid-template-columns: minmax(0,1fr) 60px; } .ndr .trk { grid-column: 1 / -1; grid-row: 2; } }
+.ledger .r { grid-template-columns: minmax(0,1fr) 36px minmax(0,1.3fr); }
+.ledger .from { color: var(--alert); } .ledger .to { color: var(--c); }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ถอดจาก infographic "Replayability: The Missing Layer in Enterprise AI" โดย Sudarshan Reddy Gurampatti · 17 พ.ย. 2026</div>
+    <h1>log บอกว่าเกิดอะไร แต่ replay พิสูจน์ว่าทำไม</h1>
+    <p class="lead">เหมือนกล่องดำเครื่องบิน: เก็บทุกอย่างที่ใช้ตัดสินใจ ณ วินาทีนั้น เพื่อให้ทีมอื่นสร้างเส้นทางขึ้นใหม่และตรวจได้ แม้ผ่านไปหกเดือน</p>
+    <div class="panel two">
+      <div><h3>LOG ทั่วไปเก็บ</h3>
+        <p class="logline">2026-05-14 10:22:07 claim=CL-48210 user=u_2291 model=llm decision=REJECT latency=2.4s</p>
+        <p>หกเดือนต่อมา: เอกสารถูกแก้ prompt เปลี่ยนสามรอบ โมเดลถูกปลด ไม่มีใครบอกได้ว่าทำไม</p></div>
+      <div class="pkg">
+        <div class="ph"><span>Replay package · เคลม CL-48210</span><small>sha256 9f3c…a71e</small></div>
+        <dl>
+          <dt>Request</dt><dd>เคลมค่ารักษาผู้ป่วยนอก 8,400 บาท</dd>
+          <dt>Context</dt><dd>สรุปประวัติแชท + ข้อมูลกรมธรรม์ที่ใส่ใน context window</dd>
+          <dt>Retrieved data</dt><dd>สำเนาเงื่อนไขกรมธรรม์ ข้อ 7.2 · ใบรับรองแพทย์</dd>
+          <dt>Prompt</dt><dd>claims-triage v9</dd>
+          <dt>Model</dt><dd>model ID ที่ระบุวันที่ ไม่ใช่ "latest"</dd>
+          <dt>Tool calls</dt><dd>ประวัติเคลม 3 ปี · ตรวจรหัสโรงพยาบาล</dd>
+          <dt>Policy</dt><dd>นโยบายคัดกรอง v14</dd>
+          <dt>Permissions</dt><dd>สิทธิ์ของผู้ใช้ ณ 14 พ.ค. 2026</dd>
+          <dt>Response</dt><dd>ไม่อยู่ในความคุ้มครอง ข้อ 7.2 พร้อมอ้างอิง</dd>
+          <dt>Decision</dt><dd>REJECT · ส่งเจ้าหน้าที่ทบทวน</dd>
+        </dl>
+        <p class="pf"><span class="ms" aria-hidden="true">lock</span>เก็บแบบแก้ไม่ได้ · ตัวอย่างสมมติ</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>replay มีสามระดับ พิสูจน์ต่างกัน</h2>
+    <p class="sub">ภาพรวมไว้ใน replay engine และ independent verification แยกให้เห็นว่าแต่ละระดับให้อะไร (ความเห็น)</p>
+    <div class="lv">
+      <div class="s1"><b>ระดับ 1</b><h3>สร้างเส้นทางจากที่บันทึก</h3><p>เปิด package ดูว่า AI เห็นอะไร ใช้กฎไหน ได้ผลอะไร</p><span class="pr">พิสูจน์: ตัดสินใจจากข้อมูลอะไร แม่นเสมอ</span></div>
+      <div class="s2"><b>ระดับ 2</b><h3>รันซ้ำแล้วเทียบ</h3><p>คืนสภาพ prompt บริบท โมเดล นโยบาย แล้วรัน workflow เดิม</p><span class="pr">พิสูจน์: ระบบยังได้การตัดสินใจเดิมไหม เทียบที่ความหมาย</span></div>
+      <div class="s3"><b>ระดับ 3</b><h3>ผู้ตรวจอิสระ</h3><p>คนที่ไม่ได้สร้างระบบ ดูหลักฐานชุดเดียวกัน</p><span class="pr">พิสูจน์: คนอื่นได้ข้อสรุปเดียวกันไหม</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>รันซ้ำแล้วไม่ได้คำตอบเดิมเสมอไป</h2>
+    <p class="sub">Thinking Machines (ก.ย. 2025): โมเดลเดียวกัน temperature 0 รัน 1,000 ครั้ง</p>
+    <div class="panel nd">
+      <div class="ndr"><span>คำตอบแบบที่พบบ่อยที่สุด</span><div class="trk"><div class="fl" style="width:7.8%"></div></div><b>78</b></div>
+      <div class="ndr"><span>คำตอบแบบอื่นอีก 79 แบบ</span><div class="trk"><div class="fl k" style="width:92.2%"></div></div><b>922</b></div>
+    </div>
+    <p class="cap">ทั้ง 1,000 ครั้งเหมือนกัน 102 token แรก แล้วแยกกันที่ token ที่ 103 สาเหตุคือผลคำนวณขึ้นกับขนาด batch บนเซิร์ฟเวอร์ ใช้ kernel ที่ batch-invariant แล้วได้ผลเหมือนกันทั้งหมด · ดังนั้นหลักฐานหลักคือผลที่เก็บไว้ การรันซ้ำเป็นการตรวจ</p>
+  </section>
+
+  <section>
+    <h2>สิ่งที่เปลี่ยนหลังวันตัดสินใจ</h2>
+    <p class="sub">ทุกอย่างทางซ้ายต้องถูกแช่แข็งไว้ ณ ตอนนั้น</p>
+    <div class="ledger">
+      <div class="r"><span class="from">เอกสารที่ RAG ดึงมาถูกแก้ทับ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เก็บสำเนาหรืออ้างเวอร์ชันที่ดึงจริง</span></div>
+      <div class="r"><span class="from">Prompt ถูกปรับหลายรอบ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">prompt อยู่ใน Git ทุก decision อ้างเวอร์ชัน</span></div>
+      <div class="r"><span class="from">ผู้ให้บริการปลดเวอร์ชันโมเดล</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ใช้ model ID ระบุวันที่ และเก็บผลจริงไว้เป็นหลักฐาน</span></div>
+      <div class="r"><span class="from">สิทธิ์ผู้ใช้เปลี่ยน</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">บันทึกสิทธิ์ ณ เวลาที่ตัดสินใจ</span></div>
+      <div class="r"><span class="from">นโยบายธุรกิจปรับ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">policy history ที่ย้อนดูได้ทุกเวอร์ชัน</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ไม่ต้อง replay ทุกคำขอ</h2>
+    <div class="panel scroll"><table class="t" style="min-width:600px">
+      <thead><tr><th>ประเภทการตัดสินใจ</th><th>เก็บอะไร</th><th>ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td>มีผลทางเงิน กฎหมาย หรือต่อคน</td><td>package ครบ 10 รายการ เก็บแบบแก้ไม่ได้</td><td>อนุมัติสินเชื่อ ปฏิเสธเคลม คัดกรองผู้สมัคร</td></tr>
+        <tr><td>แนะนำให้คนตัดสินใจต่อ</td><td>คำขอ เอกสารที่ดึง เวอร์ชัน คำตอบ</td><td>สรุปสัญญาให้ฝ่ายกฎหมาย</td></tr>
+        <tr><td>ตอบคำถามทั่วไป</td><td>log และตัวชี้วัด</td><td>FAQ วันลา ค้นหาเอกสาร</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ก่อนนำไปใช้</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">privacy_tip</span>package เต็มไปด้วยข้อมูลส่วนบุคคล</span><p>กำหนดระยะเก็บ สิทธิ์เปิดดู และการลบให้สอดคล้อง PDPA ไม่ใช่เก็บทุกอย่างตลอดไป</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">gavel</span>กฎหมายบังคับ log ไม่ได้บังคับ replay</span><p>EU AI Act มาตรา 12 ให้ระบบเสี่ยงสูงบันทึก log อัตโนมัติ replay เป็นมาตรฐานที่สูงกว่า ใช้เมื่อคุ้ม</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">savings</span>ต้นทุนเก็บและดูแลสูง</span><p>เลือกประเภทการตัดสินใจที่ต้อง replay ก่อน และซ้อมเปิดใช้ทุกไตรมาส ไม่งั้นมีระบบแต่ใช้จริงไม่ได้</p></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="q">ถ้าวันนี้มีคนถามถึงการตัดสินใจของ AI เมื่อเดือนที่แล้ว ทีมคุณตอบได้แค่ไหน?</p>
+    <p class="src">ที่มา: โน้ต "Replayability" (2026-11-17) ถอดจาก infographic "Replayability: The Missing Layer in Enterprise AI" (Sudarshan Reddy Gurampatti) · Horace He et al., Defeating Nondeterminism in LLM Inference, Thinking Machines (2025) · EU AI Act Article 12 · package เคลมเป็นตัวอย่างสมมติ</p>
+  </footer>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strategy to Pilots (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source ~1150x670, white): navy title + italic blue subtitle; 6 numbered circles over 6 chevron arrows (green, royal blue, sky blue, navy, pale blue, orange);
+   bracket rules: steps 1–3 "Strategic conversations" (green), steps 4–6 "Solutioning, pilots, and delivery" (navy);
+   6 columns: round outlined icon, description with coloured keywords, EXAMPLE box, Output box (tinted per step);
+   bottom: rounded box with 3 phases joined by arrows; yellow "WHY IT MATTERS" strip with trophy + 4 check items; credit line right.
+   Bilingual: English line + Thai line for every text. Phone: columns stack, chevrons become a vertical list. */
+:root { --navy:#13235b; --c1:#1f7a3a; --c2:#1d4fb8; --c3:#2a9be0; --c4:#142c6e; --c5:#b9d3f2; --c6:#f2a21b; --ink:#1b2233; --muted:#5a6275; --rule:#d9dee8; --y:#fdf3d6; --yb:#f2c14e; color-scheme:light }
+html,body{background:#fff;color:var(--ink);margin:0}
+body{font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga"}
+.poster{max-width:1240px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.ttl{text-align:center}
+.ttl h1{margin:0;color:var(--navy);font-size:clamp(22px,3.2vw,36px);font-weight:900;line-height:1.15}
+.ttl .th{display:block;font-size:clamp(15px,1.9vw,20px);font-weight:700;color:var(--navy);margin-top:4px}
+.ttl p{margin:6px 0 0;color:var(--c2);font-style:italic;font-weight:600;font-size:clamp(13px,1.5vw,16px)}
+.ttl p span{display:block;font-style:normal;font-weight:500;color:var(--muted);font-size:13.5px}
+.six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.num{display:grid;justify-items:center;margin-bottom:6px}
+.num span{width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+.chev{height:82px;display:grid;place-content:center;text-align:center;color:#fff;padding:0 26px 0 30px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%,22px 50%);margin-right:-14px}
+.col:last-child .chev{margin-right:0}
+.col:first-child .chev{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);padding-left:14px}
+.chev b{font-size:clamp(14px,1.5vw,18px);line-height:1.15}
+.chev small{display:block;font-size:12px;opacity:.95;margin-top:3px}
+.k1{--k:var(--c1)} .k2{--k:var(--c2)} .k3{--k:var(--c3)} .k4{--k:var(--c4)} .k5{--k:var(--c5)} .k6{--k:var(--c6)}
+.col .num span,.col .chev{background:var(--k)}
+.k5 .chev{color:var(--navy)}
+.brk{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:4px 0}
+.brk div{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-align:center;justify-content:center}
+.brk div::before,.brk div::after{content:"";flex:1;height:2px;background:currentColor}
+.brk .a{color:var(--c1)} .brk .b{color:var(--c4)}
+.brk small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.body{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.cb{padding:6px 10px;display:grid;gap:8px;align-content:start;border-left:1px solid var(--rule)}
+.cb:first-child{border-left:0}
+.ic{width:64px;height:64px;border-radius:50%;border:3px solid var(--k);display:grid;place-items:center;justify-self:center}
+.ic .ms{font-size:34px;color:var(--k)}
+.k5 .ic{border-color:#7aa7df}.k5 .ic .ms{color:var(--navy)}
+.desc{text-align:center;font-size:13.5px;line-height:1.4}
+.desc em{font-style:normal;color:var(--k);font-weight:700}
+.k5 .desc em{color:var(--c2)}
+.desc span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.ex{font-size:12px;font-weight:800;color:var(--c2);letter-spacing:.03em}
+.box{border-radius:6px;padding:8px 9px;font-size:12.5px;line-height:1.4;background:color-mix(in srgb,var(--k) 8%,#fff);border:1px solid color-mix(in srgb,var(--k) 25%,#fff)}
+.box span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.out b{color:var(--k)}
+.k5 .out b{color:var(--c2)}
+.phase{border:2px solid var(--c2);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
+.ph .ms{font-size:36px;color:var(--navy)}
+.ph b{display:block;color:var(--c2);font-size:14.5px;font-weight:800;letter-spacing:.02em}
+.ph span{font-size:13px}.ph span small{display:block;color:var(--muted);font-size:12px}
+.phase .ar{font-size:26px;color:var(--navy);font-weight:700}
+.why{background:var(--y);border:1.5px solid var(--yb);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:10px;align-items:center}
+.why .wt{display:flex;gap:10px;align-items:center;font-weight:900;font-size:15px}
+.why .wt .ms{width:40px;height:40px;border-radius:50%;background:var(--c6);color:#fff;display:grid;place-items:center;font-size:24px}
+.why .wt small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.wi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:center;font-size:13px;border-left:1px solid var(--yb);padding-left:10px}
+.wi .ms{color:var(--c6);font-size:24px}
+.wi small{display:block;color:var(--muted);font-size:12px}
+.credit{text-align:right;font-weight:700;font-style:italic;color:var(--navy);font-size:13px;margin:0}
+.credit span{display:block;font-weight:500;font-style:normal;color:var(--muted);font-size:12px}
+@media (max-width:980px){
+ .six,.brk{display:none}
+ .body{grid-template-columns:1fr 1fr;gap:12px}
+ .cb{border-left:0;border:1px solid var(--rule);border-radius:10px;padding:10px}
+ .cb .mobh{display:flex}
+ .phase{grid-template-columns:1fr}.phase .ar{transform:rotate(90deg);justify-self:center}
+ .why{grid-template-columns:1fr 1fr}.why .wt{grid-column:1/-1}
+}
+@media (max-width:560px){.body{grid-template-columns:1fr}.why{grid-template-columns:1fr}.wi{border-left:0;padding-left:0}}
+.mobh{display:none;gap:8px;align-items:center;color:#fff;background:var(--k);border-radius:6px;padding:6px 10px;font-weight:700;font-size:14px}
+.k5 .mobh{color:var(--navy)}
+.mobh small{font-weight:500;opacity:.95}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="ttl">
+    <h1>From Strategy to Pilots Using Capabilities and Value Streams</h1>
+    <span class="th">จากกลยุทธ์สู่ Pilot ด้วย Capability และ Value Stream</span>
+    <p>Business Capability Models drive the strategic conversation; Value Streams drive solutioning, workflow analysis and pilots.<span>Capability model ขับเคลื่อนการคุยกลยุทธ์ ส่วน value stream ขับเคลื่อนการออกแบบทางแก้ การวิเคราะห์ workflow และ pilot</span></p>
+  </header>
+
+  <div class="six" aria-hidden="true">
+    <div class="col k1"><div class="num"><span>1</span></div><div class="chev"><b>Understand Business Strategy</b><small>เข้าใจกลยุทธ์ธุรกิจ</small></div></div>
+    <div class="col k2"><div class="num"><span>2</span></div><div class="chev"><b>Frame capabilities</b><small>วางโครง capability</small></div></div>
+    <div class="col k3"><div class="num"><span>3</span></div><div class="chev"><b>Prioritize – heat map</b><small>จัดลำดับด้วย heat map</small></div></div>
+    <div class="col k4"><div class="num"><span>4</span></div><div class="chev"><b>Map solutions</b><small>จับคู่ทางแก้</small></div></div>
+    <div class="col k5"><div class="num"><span>5</span></div><div class="chev"><b>Select value streams</b><small>เลือก value stream</small></div></div>
+    <div class="col k6"><div class="num"><span>6</span></div><div class="chev"><b>Scope pilots and delivery</b><small>กำหนด pilot และการส่งมอบ</small></div></div>
+  </div>
+  <div class="brk"><div class="a"><span>Strategic conversations<small>การคุยเชิงกลยุทธ์</small></span></div><div class="b"><span>Solutioning, pilots, and delivery<small>ออกแบบทางแก้ pilot และการส่งมอบ</small></span></div></div>
+
+  <div class="body">
+    <div class="cb k1"><span class="mobh">1 · Understand Business Strategy <small>เข้าใจกลยุทธ์</small></span><span class="ic"><span class="ms" aria-hidden="true">target</span></span>
+      <p class="desc">Clarify <em>goals</em>, <em>outcomes</em> and <em>priorities</em> that guide enterprise investments and change.<span>ทำให้ชัดว่าเป้าหมาย ผลลัพธ์ และลำดับความสำคัญคืออะไร เพื่อนำการลงทุนและการเปลี่ยนแปลง</span></p>
+      <span class="ex">EXAMPLE · ตัวอย่าง</span><div class="box">Grow revenue · Improve customer experience · Reduce cost · Increase agility<span>เพิ่มรายได้ · ปรับประสบการณ์ลูกค้า · ลดต้นทุน · คล่องตัวขึ้น</span></div>
+      <div class="box out"><b>Output:</b> Clear strategic priorities and desired outcomes.<span>ลำดับความสำคัญเชิงกลยุทธ์และผลลัพธ์ที่ต้องการชัดเจน</span></div></div>
+    <div class="cb k2"><span class="mobh">2 · Frame capabilities <small>วางโครง capability</small></span><span class="ic"><span class="ms" aria-hidden="true">account_tree</span></span>
+      <p class="desc">Define and structure <em>what</em> the business must excel at using Business Capability Models.<span>กำหนดและจัดโครงว่าธุรกิจต้องเก่งเรื่องอะไร ด้วย business capability model</span></p>
+      <span class="ex">EXAMPLE · ตัวอย่าง</span><div class="box">Demand Planning · Inventory Mgmt · Order Mgmt · Pricing · Customer Management<span>วางแผนความต้องการ · บริหารสต็อก · บริหารคำสั่งซื้อ · ราคา · บริหารลูกค้า</span></div>
+      <div class="box out"><b>Output:</b> A capability framework aligned to strategy.<span>กรอบ capability ที่สอดคล้องกับกลยุทธ์</span></div></div>
+    <div class="cb k3"><span class="mobh">3 · Prioritize – heat map <small>จัดลำดับ</small></span><span class="ic"><span class="ms" aria-hidden="true">grid_view</span></span>
+      <p class="desc">Assess capabilities and <em>prioritize</em> investments based on value and maturity.<span>ประเมิน capability และจัดลำดับการลงทุนตามคุณค่าและความพร้อม</span></p>
+      <span class="ex">EXAMPLE · ตัวอย่าง</span><div class="box">Heat map highlights high-value, low-maturity capabilities and gap areas.<span>heat map ชี้ capability ที่มีคุณค่าสูงแต่พร้อมต่ำ และจุดที่เป็นช่องว่าง</span></div>
+      <div class="box out"><b>Output:</b> Prioritized capability investments and focus areas.<span>การลงทุนใน capability และจุดเน้นที่จัดลำดับแล้ว</span></div></div>
+    <div class="cb k4"><span class="mobh">4 · Map solutions <small>จับคู่ทางแก้</small></span><span class="ic"><span class="ms" aria-hidden="true">lightbulb</span></span>
+      <p class="desc">Identify and design <em>solutions</em> that close <em>gaps</em> and enable capabilities.<span>หาและออกแบบทางแก้ที่ปิดช่องว่างและเสริม capability</span></p>
+      <span class="ex">EXAMPLE · ตัวอย่าง</span><div class="box">ERP upgrade · AI forecasting · Data platform · Process automation<span>อัปเกรด ERP · AI พยากรณ์ · แพลตฟอร์มข้อมูล · automation กระบวนการ</span></div>
+      <div class="box out"><b>Output:</b> Solution options with benefits, effort and risks.<span>ทางเลือกพร้อมประโยชน์ แรงที่ต้องใช้ และความเสี่ยง</span></div></div>
+    <div class="cb k5"><span class="mobh">5 · Select value streams <small>เลือก value stream</small></span><span class="ic"><span class="ms" aria-hidden="true">conversion_path</span></span>
+      <p class="desc">Choose the right <em>value streams</em> to deliver end-to-end business outcomes.<span>เลือก value stream ที่เหมาะ เพื่อส่งผลลัพธ์ธุรกิจตั้งแต่ต้นจนจบ</span></p>
+      <span class="ex">EXAMPLE · ตัวอย่าง</span><div class="box">Capture → Validate &amp; price → Allocate → Ship → Invoice<span>รับคำสั่งซื้อ → ตรวจและตั้งราคา → จัดสรรสินค้า → ส่ง → ออกใบแจ้งหนี้</span></div>
+      <div class="box out"><b>Output:</b> Selected value streams with outcomes and KPIs.<span>value stream ที่เลือก พร้อมผลลัพธ์และ KPI</span></div></div>
+    <div class="cb k6"><span class="mobh">6 · Scope pilots and delivery <small>กำหนด pilot</small></span><span class="ic"><span class="ms" aria-hidden="true">rocket_launch</span></span>
+      <p class="desc">Run focused <em>pilots</em> and <em>delivery</em> to validate value, learn fast, and <em>scale</em> what works.<span>ทำ pilot ที่โฟกัส เพื่อพิสูจน์คุณค่า เรียนรู้เร็ว และขยายสิ่งที่ได้ผล</span></p>
+      <span class="ex">EXAMPLE · ตัวอย่าง</span><div class="box">AI inventory optimization — fewer oversells, faster promise.<span>AI ปรับสต็อก: ขายเกินสต็อกน้อยลง ยืนยันวันส่งได้เร็วขึ้น</span></div>
+      <div class="box out"><b>Pilots:</b> Scoped, measurable proof points that scale into programs.<span>pilot ที่ขอบเขตชัด วัดผลได้ และขยายเป็นโปรแกรม</span></div></div>
+  </div>
+
+  <section class="phase" aria-label="สามช่วง">
+    <div class="ph"><span class="ms" aria-hidden="true">forum</span><span><b>STRATEGIC CONVERSATION</b>Align on what matters most.<small>ตกลงว่าอะไรสำคัญที่สุด</small></span></div>
+    <span class="ar" aria-hidden="true">→</span>
+    <div class="ph"><span class="ms" aria-hidden="true">settings</span><span><b>SOLUTIONING &amp; PLANNING</b>Design solutions and plan delivery.<small>ออกแบบทางแก้และวางแผนส่งมอบ</small></span></div>
+    <span class="ar" aria-hidden="true">→</span>
+    <div class="ph"><span class="ms" aria-hidden="true">trending_up</span><span><b>EXECUTION &amp; VALUE DELIVERY</b>Deliver outcomes and scale impact.<small>ส่งมอบผลลัพธ์และขยายผล</small></span></div>
+  </section>
+
+  <section class="why" aria-label="ทำไมสำคัญ">
+    <div class="wt"><span class="ms" aria-hidden="true">emoji_events</span><span>WHY IT MATTERS<small>ทำไมสำคัญ</small></span></div>
+    <div class="wi"><span class="ms" aria-hidden="true">check_circle</span><span>Common language across business and IT<small>ภาษากลางระหว่างธุรกิจกับ IT</small></span></div>
+    <div class="wi"><span class="ms" aria-hidden="true">check_circle</span><span>Full traceability from strategy to pilot<small>ตามรอยได้ตั้งแต่กลยุทธ์ถึง pilot</small></span></div>
+    <div class="wi"><span class="ms" aria-hidden="true">check_circle</span><span>Faster, more confident investment decisions<small>ตัดสินใจลงทุนเร็วและมั่นใจขึ้น</small></span></div>
+    <div class="wi"><span class="ms" aria-hidden="true">check_circle</span><span>Measurable business impact at every step<small>ผลทางธุรกิจที่วัดได้ทุกขั้น</small></span></div>
+  </section>
+
+  <p class="credit">Content made by Business Architecture Info – 2026 – All Rights Reserved<span>ฉบับสองภาษาตามเลย์เอาต์และสีของต้นฉบับ · คำแปลไทยเป็นของเรา · ไอคอนเลือกใหม่ให้ใกล้เคียง</span></p>
+</main>
+
+</body>
+</html>

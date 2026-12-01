@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA Operating System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: an OS stack — boardroom bar on top, five decision layers each with its KPI chips, outcomes at the base, a "shared services" rail on the side, then the feedback loop, TOGAF mapping and a small-org example */
+:root {
+  --bg: #f1f3f7;
+  --surface: #ffffff;
+  --ink: #161d2b;
+  --muted: #5a6479;
+  --line: #d6dbe5;
+  --navy: #1f3a6e;
+  --l1: #2f5bb5;
+  --l2: #2e8a4c;
+  --l3: #0f7f8c;
+  --l4: #6f45ad;
+  --l5: #c06a12;
+  --rail-tint: #e9edf6;
+  --good: #2e7d40;
+  --warn: #b98112;
+  --gap: #b4442c;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1218; --surface: #171d27; --ink: #e6eaf2; --muted: #a1abbe; --line: #2a3242;
+    --navy: #8fb0ee; --l1: #8aaef0; --l2: #6dc485; --l3: #54c5d0; --l4: #b99be5; --l5: #e6aa63;
+    --rail-tint: #1b2232; --good: #6cc27d; --warn: #e5b955; --gap: #ef8a70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1218; --surface: #171d27; --ink: #e6eaf2; --muted: #a1abbe; --line: #2a3242;
+  --navy: #8fb0ee; --l1: #8aaef0; --l2: #6dc485; --l3: #54c5d0; --l4: #b99be5; --l5: #e6aa63;
+  --rail-tint: #1b2232; --good: #6cc27d; --warn: #e5b955; --gap: #ef8a70; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 20px; align-items: center; }
+.hero .txt { display: grid; gap: 12px; }
+.phone { justify-self: center; width: 220px; border-radius: 30px; border: 3px solid var(--ink); padding: 18px 14px; background: var(--surface); display: grid; gap: 10px; }
+.phone .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.phone .apps span { aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center; background: var(--rail-tint); }
+.phone .apps .ms { font-size: 22px; color: var(--navy); }
+.phone .os { text-align: center; font-size: 12px; font-weight: 700; color: var(--surface); background: var(--navy); border-radius: 8px; padding: 6px; letter-spacing: .04em; }
+.phone .cap { text-align: center; font-size: 11px; color: var(--muted); }
+
+/* stack */
+.stackwrap { display: grid; grid-template-columns: minmax(0,1fr) 230px; gap: 14px; align-items: stretch; }
+.stack { display: grid; gap: 6px; }
+.board { background: var(--navy); color: var(--surface); border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
+.board .who { display: flex; gap: 10px; font-weight: 700; }
+.board .ms { font-size: 20px; }
+.layer { display: grid; grid-template-columns: 42px minmax(0,1.2fr) minmax(0,1fr); gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 12px 14px; }
+.layer .n { width: 42px; height: 42px; border-radius: 50%; background: var(--c); color: var(--surface); display: grid; place-items: center; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.layer b { display: block; font-size: 15px; color: var(--c); }
+.layer .what { font-size: 13px; color: var(--muted); }
+.kpis { display: flex; flex-wrap: wrap; gap: 4px; }
+.kpis span { font-size: 11px; border: 1px solid var(--c); color: var(--c); border-radius: 999px; padding: 1px 8px; }
+.k1 { --c: var(--l1); } .k2 { --c: var(--l2); } .k3 { --c: var(--l3); } .k4 { --c: var(--l4); } .k5 { --c: var(--l5); }
+.down { justify-self: center; color: var(--muted); font-size: 18px; line-height: 1; }
+.outcomes { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 16px; display: grid; gap: 6px; }
+.outcomes b { font-size: 14px; }
+.outcomes .list { display: flex; flex-wrap: wrap; gap: 6px; }
+.outcomes .list span { font-size: 12px; border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; opacity: .9; }
+.rail { background: var(--rail-tint); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.rail h3 { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.rail h3 .ms { font-size: 20px; color: var(--navy); }
+.rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rail li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; font-size: 13px; }
+.rail li .ms { font-size: 20px; color: var(--navy); }
+.rail li b { display: block; font-size: 13px; }
+.rail li span.d { font-size: 11px; color: var(--muted); }
+
+/* loop */
+.loop { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; position: relative; }
+.ls { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; }
+.ls .ms { font-size: 22px; color: var(--l3); }
+.ls b { font-size: 13px; }
+.ls span { font-size: 12px; color: var(--muted); }
+.back { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.back .bar { flex: 1; height: 2px; background: var(--line); position: relative; }
+.back .ms { font-size: 18px; }
+.gov { margin-top: 10px; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 8px; padding: 12px 14px; border-radius: 10px; background: var(--rail-tint); font-size: 14px; }
+.gov .ms { color: var(--navy); font-size: 22px; }
+
+/* togaf */
+.tg { overflow-x: auto; }
+.tg table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+.tg th, .tg td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tg th { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tg td:first-child { font-weight: 600; }
+.tg .no { color: var(--warn); }
+.tgnote { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+/* small org */
+.small { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.who2 { display: grid; gap: 8px; align-content: start; }
+.who2 .top { display: flex; gap: 10px; align-items: center; }
+.who2 .top .ms { font-size: 28px; color: var(--navy); }
+.who2 b { font-size: 15px; }
+.who2 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.who2 .tags span { font-size: 12px; border-radius: 999px; padding: 1px 8px; color: var(--surface); background: var(--c); }
+.who2 p { font-size: 13px; color: var(--muted); }
+.smallnote { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* checks */
+.checks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.chk { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.chk .ms { font-size: 24px; }
+.chk.ok .ms { color: var(--good); } .chk.warn .ms { color: var(--warn); }
+.chk b { display: block; font-size: 15px; font-weight: 600; }
+.chk span { display: block; font-size: 13px; color: var(--muted); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .hero, .stackwrap { grid-template-columns: minmax(0,1fr); }
+  .rail ul { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .loop { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .checks, .small { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .layer { grid-template-columns: 42px minmax(0,1fr); }
+  .layer .kpis { grid-column: 1 / 3; }
+  .loop { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rail ul { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: grids with an implicit auto column grew to their widest child */
+.wrap, header.hero, .hero, .section-head, section { min-width: 0; }
+.wrap { grid-template-columns: minmax(0,1fr); }
+.wrap > *, .hero > *, .section-head > *, section > * { min-width: 0; }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="txt">
+      <p class="eyebrow">Enterprise architecture</p>
+      <h1>EA คือระบบปฏิบัติการ<br>ขององค์กร</h1>
+      <p class="lead">ผู้ใช้ไม่เห็นมัน แต่มันทำให้ทุกระบบใช้ของกลางร่วมกันได้อย่างปลอดภัย และคอยบอกว่าตรงไหนผิดปกติ EA ไม่ได้วัดด้วยจำนวนไดอะแกรม แต่วัดด้วยผลธุรกิจที่ส่งถึงจริง</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="apps">
+        <span><span class="ms">shopping_cart</span></span><span><span class="ms">local_shipping</span></span><span><span class="ms">payments</span></span>
+        <span><span class="ms">support_agent</span></span><span><span class="ms">smart_toy</span></span><span><span class="ms">factory</span></span>
+      </div>
+      <div class="os">ENTERPRISE ARCHITECTURE</div>
+      <div class="cap">identity · data · integration · security</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ห้าระดับของการตัดสินใจ</p>
+      <h2>จากบอร์ดถึงโค้ด ทุกชั้นมี KPI ของตัวเอง</h2>
+    </div>
+    <div class="stackwrap">
+      <div class="stack">
+        <div class="board"><span class="who"><span class="ms" aria-hidden="true">account_balance</span>บอร์ด · CEO · CFO · CIO</span><span>กลยุทธ์ → การตัดสินใจลงทุน (portfolio · funding · value)</span></div>
+        <span class="down" aria-hidden="true"><span class="ms">south</span></span>
+        <div class="layer k1"><span class="n">1</span><div><b>Enterprise architect</b><span class="what">มุมมองทั้งองค์กร · roadmap · capability · มาตรฐาน · portfolio</span></div><div class="kpis"><span>strategy alignment</span><span>portfolio ROI</span><span>value realization</span></div></div>
+        <div class="layer k2"><span class="n">2</span><div><b>Domain architect</b><span class="what">เจ้าของ domain · แอป · API · data product · AI use case</span></div><div class="kpis"><span>API reuse</span><span>data quality</span><span>time-to-market</span><span>tech debt</span></div></div>
+        <div class="layer k3"><span class="n">3</span><div><b>Platform / transversal architect</b><span class="what">ของกลาง · cloud · data · integration · AI/ML · identity</span></div><div class="kpis"><span>platform adoption</span><span>availability</span><span>security posture</span><span>cloud cost</span></div></div>
+        <div class="layer k4"><span class="n">4</span><div><b>Solution architect</b><span class="what">แปลงความต้องการเป็นแบบ · API · data · integration design</span></div><div class="kpis"><span>delivery predictability</span><span>reusability</span><span>compliance</span></div></div>
+        <div class="layer k5"><span class="n">5</span><div><b>Engineering teams</b><span class="what">สร้าง ทดสอบ deploy ดูแล · CI/CD · IaC · SRE</span></div><div class="kpis"><span>lead time</span><span>change failure rate</span><span>time to recover</span></div></div>
+        <span class="down" aria-hidden="true"><span class="ms">south</span></span>
+        <div class="outcomes"><b>ผลธุรกิจที่ทุกชั้นต้องโยงถึง</b><div class="list"><span>รายได้</span><span>ประสบการณ์ลูกค้า</span><span>ต้นทุน</span><span>ความเป็นเลิศในการดำเนินงาน</span><span>ความเสี่ยงลด</span><span>AI ที่ใช้ได้จริง</span><span>ความเร็ว</span></div></div>
+      </div>
+      <aside class="rail">
+        <h3><span class="ms" aria-hidden="true">layers</span>ของกลางที่ครอบทุกชั้น</h3>
+        <ul>
+          <li><span class="ms" aria-hidden="true">policy</span><div><b>AI governance</b><span class="d">responsible AI · model risk</span></div></li>
+          <li><span class="ms" aria-hidden="true">database</span><div><b>Data products</b><span class="d">เจ้าของ · คุณภาพ · lineage</span></div></li>
+          <li><span class="ms" aria-hidden="true">hub</span><div><b>Knowledge graph</b><span class="d">บริบทและความสัมพันธ์</span></div></li>
+          <li><span class="ms" aria-hidden="true">sync_alt</span><div><b>Integration fabric</b><span class="d">API · events · streaming</span></div></li>
+          <li><span class="ms" aria-hidden="true">shield_lock</span><div><b>Security</b><span class="d">Zero Trust · IAM · privacy</span></div></li>
+          <li><span class="ms" aria-hidden="true">monitoring</span><div><b>Observability</b><span class="d">logs · metrics · traces</span></div></li>
+          <li><span class="ms" aria-hidden="true">savings</span><div><b>FinOps</b><span class="d">cost visibility · unit economics</span></div></li>
+          <li><span class="ms" aria-hidden="true">smart_toy</span><div><b>Agentic AI</b><span class="d">agents · orchestration</span></div></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">วงตัดสินใจต่อเนื่อง</p>
+      <h2>ข้อมูลจริงไหลกลับไปปรับการลงทุน</h2>
+    </div>
+    <div class="loop">
+      <div class="ls"><span class="ms" aria-hidden="true">sensors</span><b>Telemetry</b><span>จากแอป แพลตฟอร์ม ผู้ใช้ ธุรกิจ</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">insights</span><b>Insight</b><span>pattern · anomaly · โอกาส</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">auto_awesome</span><b>AI insight</b><span>คำแนะนำ · พยากรณ์ · จำลอง</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">gavel</span><b>Governance</b><span>ตัดสิน · มาตรฐาน · ข้อยกเว้น</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">account_balance_wallet</span><b>Investment</b><span>ลำดับ · เงิน · ปรับพอร์ต</span></div>
+      <div class="ls"><span class="ms" aria-hidden="true">rocket_launch</span><b>Delivery</b><span>ส่งมอบต่อเนื่อง · ผลที่วัดได้</span></div>
+    </div>
+    <div class="back"><span class="ms" aria-hidden="true">u_turn_left</span><span class="bar"></span><span>ผลจากการส่งมอบกลายเป็น telemetry รอบถัดไป</span></div>
+    <div class="gov"><span class="ms" aria-hidden="true">swap_horiz</span><span>Governance อยู่ในวงนี้ ไม่ได้ตั้งเป็นด่านก่อนโครงการ ตัดสินจากข้อมูลการใช้งานจริง และมีทางขอข้อยกเว้นที่เร็ว</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เทียบกับ TOGAF</p>
+      <h2>ห้าชั้นในภาพ กับมาตรฐานที่ใช้กันอยู่</h2>
+    </div>
+    <div class="card tg">
+      <table>
+        <thead><tr><th>ในภาพ</th><th>ระดับใน TOGAF</th><th>บทบาทใน TOGAF</th></tr></thead>
+        <tbody>
+          <tr><td>Enterprise architect</td><td>Strategic architecture</td><td>Enterprise Architect</td></tr>
+          <tr><td>Domain architect</td><td>Segment architecture</td><td>Segment Architect</td></tr>
+          <tr><td>Solution architect</td><td>Capability architecture</td><td>Solution Architect</td></tr>
+          <tr><td>Platform / transversal architect</td><td class="no">ไม่มีระดับแยก</td><td class="no">ไม่มีบทบาทแยก</td></tr>
+          <tr><td>Engineering teams</td><td class="no">นอกขอบเขต architecture</td><td class="no">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tgnote">การจับคู่เป็นการตีความของเรา · ถ้าใช้ "transversal architect" ในองค์กร ต้องเขียนนิยามบทบาทเอง</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">องค์กรขนาดกลาง · ตัวอย่างสมมติ</p>
+      <h2>ห้าชั้นคือระดับการตัดสินใจ ไม่ใช่ห้าตำแหน่ง</h2>
+    </div>
+    <div class="small">
+      <article class="card who2"><div class="top"><span class="ms" aria-hidden="true">person</span><b>EA หนึ่งคน</b></div><div class="tags"><span style="--c: var(--l1)">ชั้น 1</span><span style="--c: var(--l4)">ชั้น 4 บางโครงการ</span></div><p>ถือ roadmap portfolio และตรวจแบบโครงการใหญ่</p></article>
+      <article class="card who2"><div class="top"><span class="ms" aria-hidden="true">groups</span><b>Domain lead</b></div><div class="tags"><span style="--c: var(--l2)">ชั้น 2</span></div><p>คนจากฝ่ายธุรกิจคู่กับ IT ต่อหนึ่ง domain เช่น การขาย ซัพพลายเชน</p></article>
+      <article class="card who2"><div class="top"><span class="ms" aria-hidden="true">handshake</span><b>พาร์ตเนอร์ cloud</b></div><div class="tags"><span style="--c: var(--l3)">ชั้น 3</span></div><p>ดูแล integration hub และ identity กลางที่ทุกทีมใช้</p></article>
+    </div>
+    <p class="smallnote">ก่อนเปิดให้ฝ่ายไหนใช้ AI agent ต้องผ่าน identity กลาง และลงทะเบียน use case ไว้ก่อน</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตรวจก่อนเอาไปอ้าง</p>
+      <h2>ส่วนไหนอิงมาตรฐาน ส่วนไหนเป็นของผู้เขียน</h2>
+    </div>
+    <div class="checks">
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>TOGAF สามระดับ</b><span>strategic · segment · capability architecture</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">help</span><div><b>Transversal architect</b><span>ไม่ใช่บทบาทใน TOGAF เป็นชื่อที่ผู้เขียนตั้ง</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">warning</span><div><b>Availability 99.99%</b><span>หยุดได้ราว 53 นาทีต่อปี ไม่ควรเป็นเป้าของทุกระบบ</span></div></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">EA ที่ดีไม่ได้ถูกจำจากจำนวน framework แต่จากการที่ทุกทีมสร้างได้เร็วขึ้นบนของกลางเดียวกัน</p>
+    <p class="src">ที่มา: โน้ต “Enterprise Architecture คือระบบปฏิบัติการขององค์กร” (13 พ.ย. 2026) จาก infographic และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · TOGAF 9 บทที่ 19–20 · การจับคู่กับ TOGAF และตัวอย่างองค์กรขนาดกลางเป็นการตีความ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

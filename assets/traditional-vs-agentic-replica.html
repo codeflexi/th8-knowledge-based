@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Traditional vs Agentic (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — light poster, 24-col grid of 10 numbered boxes.
+   row1: 1 Paradigm (1-12) | 2 Architecture + transformation panel (13-24)
+   row2: 3 SDLC (1-8) | 4 Team (9-15) | 5 Data & knowledge (16-24)
+   row3: 6 Stack (1-6) | 7 Testing (7-11) | 8 Infra (12-14) | 9 Security (15-18) | 10 Ops (19-24)
+   row4: Enterprise of the future (1-10) | Great transformation (11-17) | quote panel (18-24) · outcome strip.
+   Blue = traditional, purple = agentic, navy headers with blue number badges. Phone ≤ 1000: one column. */
+:root { --bg: #eef1f7; --paper: #ffffff; --tint: #f6f8fc; --ink: #17204a; --muted: #5a6382; --line: #d6dcea; --navy: #16245c; --blue: #1d4fb8; --purple: #6a2fc0; --teal: #11807a; --cyan: #1aa6d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1122; --paper: #161a2e; --tint: #1b2036; --ink: #e5e8f4; --muted: #a0a7c2; --line: #2d3350; --navy: #a8b8f0; --blue: #85a8f4; --purple: #bb98f2; --teal: #6fd0c8; --cyan: #6ccbec; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1122; --paper: #161a2e; --tint: #1b2036; --ink: #e5e8f4; --muted: #a0a7c2; --line: #2d3350; --navy: #a8b8f0; --blue: #85a8f4; --purple: #bb98f2; --teal: #6fd0c8; --cyan: #6ccbec; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; line-height: 1.3;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 18px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, p, ul { margin: 0; } ul { list-style: none; padding: 0; }
+.sheet { max-width: 1540px; margin: 0 auto; background: var(--paper); border-radius: 10px; padding: 16px 16px 12px; border: 1px solid var(--line); }
+.ttl { text-align: center; margin-bottom: 10px; }
+.ttl h1 { font-size: clamp(20px, 2.6vw, 40px); font-weight: 800; letter-spacing: .01em; line-height: 1.1; }
+.t1 { color: var(--navy); } .t2 { color: var(--purple); } .ttl small { color: var(--navy); font-size: .7em; }
+.ttl p { color: var(--navy); font-size: clamp(12px, 1.3vw, 19px); letter-spacing: .04em; margin-top: 4px; }
+.g { display: grid; grid-template-columns: repeat(24, minmax(0,1fr)); gap: 0; border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; }
+.bx { border: 1px solid var(--line); padding: 8px 10px 10px; min-width: 0; background: var(--paper); }
+.bx > h2 { display: flex; gap: 8px; align-items: center; color: var(--navy); font-size: 13.5px; margin-bottom: 8px; }
+.bx > h2 b { background: var(--blue); color: #fff; border-radius: 4px; min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 12px; }
+.ht, .ha { font-weight: 700; font-size: 11.5px; margin-bottom: 6px; } .ht { color: var(--blue); } .ha { color: var(--purple); } .c { text-align: center; }
+.chev { color: #9aa3bd; font-size: 30px; align-self: center; justify-self: center; } .chev.big { font-size: 46px; font-weight: 200; }
+/* vertical flow */
+.vf { display: grid; gap: 2px; } .vf div { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 10.5px; } .vf i { font-style: normal; color: var(--muted); padding-left: 30px; line-height: 1; }
+.vf .ms { font-size: 22px; } .vf.blue .ms { color: var(--blue); } .vf.purple .ms { color: var(--purple); }
+.note { background: var(--tint); border-radius: 6px; padding: 8px 10px; align-self: center; }
+.bl { list-style: disc; padding-left: 14px; font-size: 10.5px; line-height: 1.9; }
+.p1 { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,.9fr) minmax(0,1fr); gap: 8px; align-items: center; }
+.ks { display: grid; justify-items: center; text-align: center; gap: 4px; border: 1.5px solid var(--line); border-radius: 50%; aspect-ratio: 1; align-content: center; padding: 8px; }
+.ks .ms { font-size: 36px; color: var(--blue); } .ks b { font-size: 10px; } .ks span { font-size: 11px; font-weight: 600; }
+/* stacked boxes */
+.stk { display: grid; gap: 6px; } .stk div { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 4px; padding: 6px 10px; font-weight: 600; font-size: 11px; position: relative; }
+.stk div + div::before { content: "↓"; position: absolute; top: -9px; left: 50%; font-size: 9px; color: var(--muted); line-height: 1; }
+.stk.blue .ms { color: var(--blue); } .stk.purple .ms { color: var(--purple); } .stk.purple div { color: var(--navy); }
+.p2 { display: grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) minmax(0,.85fr); gap: 8px; align-items: start; }
+.tf, .nc, .add, .loop { border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--tint); }
+.tfh { color: var(--teal); font-weight: 700; text-align: center; font-size: 11px; margin-bottom: 6px; }
+.tr { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 6px; align-items: center; padding: 6px 0; font-size: 10.5px; font-weight: 600; }
+.tr .ms { font-size: 32px; color: var(--teal); }
+/* icon lists */
+.il { display: grid; gap: 0; } .il li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 6px; align-items: center; padding: 4px 0; font-size: 10px; font-weight: 600; }
+.il.blue .ms { color: var(--blue); } .il.purple .ms { color: var(--purple); } .il.teal .ms { color: var(--teal); font-size: 24px; } .il.teal li { padding: 6px 0; font-size: 10.5px; }
+.card { background: var(--tint); border-radius: 6px; padding: 6px 8px; }
+.p3 { display: grid; grid-template-columns: minmax(0,1fr) 40px minmax(0,1.1fr) minmax(0,.85fr); gap: 6px; align-items: center; }
+.cyc { border: 2px solid var(--line); border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center; } .cyc .ms { color: var(--navy); }
+.md { border: 1px solid var(--line); border-radius: 6px; padding: 6px; display: grid; gap: 6px; text-align: center; font-weight: 600; font-size: 10px; }
+.mdh { font-weight: 700; font-size: 10px; } .m1 { color: var(--blue); background: var(--tint); padding: 6px; border-radius: 4px; } .m2 { color: var(--purple); background: var(--tint); padding: 6px; border-radius: 4px; }
+.vs { justify-self: center; width: 26px; height: 26px; border-radius: 50%; background: var(--purple); color: #fff; display: grid; place-items: center; font-size: 10px; }
+.p4 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.7fr) minmax(0,1fr); gap: 6px; align-items: center; }
+.wf { display: grid; justify-items: center; text-align: center; gap: 4px; font-size: 9.5px; } .wf .ms { font-size: 44px; color: var(--teal); } .wf b { font-size: 10px; } .wf em { font-style: normal; color: var(--teal); font-weight: 800; font-size: 15px; }
+.p5 { display: grid; grid-template-columns: minmax(0,.85fr) 26px minmax(0,1fr) minmax(0,1.05fr); gap: 6px; align-items: center; }
+.p5 .vf div { padding: 8px 0; }
+.p6 { display: grid; grid-template-columns: minmax(0,.9fr) 18px minmax(0,1fr) minmax(0,1fr); gap: 6px; align-items: center; }
+.cb li { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 4px; align-items: center; padding: 4px 0; font-size: 10px; } .cb .ms { color: var(--teal); font-size: 16px; }
+.add .tfh { color: var(--navy); }
+.p7 { display: grid; grid-template-columns: minmax(0,1fr) 44px minmax(0,1.15fr); gap: 6px; align-items: center; }
+.bl.dot { list-style: none; padding-left: 8px; } .bl.dot li::before { content: "◉ "; color: var(--blue); font-size: 8px; } .bl.dot.p li::before { color: var(--purple); }
+.lab .ms { font-size: 44px; color: var(--navy); }
+.foot { margin-top: 8px; text-align: center; color: var(--teal); background: color-mix(in srgb, var(--teal) 10%, var(--paper)); border: 1px solid color-mix(in srgb, var(--teal) 35%, var(--paper)); font-weight: 700; font-size: 9.5px; padding: 5px; border-radius: 4px; }
+.p8 { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 6px; align-items: start; }
+.p10 { display: grid; grid-template-columns: minmax(0,.9fr) 30px minmax(0,1fr) minmax(0,1fr); gap: 6px; align-items: center; }
+.inf .ms { font-size: 32px; color: var(--navy); }
+.ring { position: relative; width: 110px; height: 110px; margin: 6px auto; border: 6px solid var(--teal); border-right-color: var(--purple); border-bottom-color: var(--blue); border-radius: 50%; font-size: 9.5px; font-weight: 700; }
+.ring span { position: absolute; background: var(--tint); padding: 0 2px; }
+.o1 { top: -12px; left: 34px; } .o2 { right: -24px; top: 44px; } .o3 { bottom: -12px; left: 40px; } .o4 { left: -26px; top: 44px; }
+.dn { text-align: center; color: var(--teal); font-weight: 700; font-size: 10px; }
+.fut, .gt, .qt { border: 1px solid var(--line); padding: 10px; min-width: 0; }
+.fut h2 { color: var(--navy); font-size: 14px; margin-bottom: 6px; padding-left: 20%; }
+.tt { display: grid; grid-template-columns: minmax(0,.65fr) 30px minmax(0,1.35fr); gap: 6px; align-items: center; }
+.td { border: 1.5px solid var(--line); border-radius: 6px; padding: 6px; text-align: center; } .td > p { color: var(--navy); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+.row { display: flex; justify-content: space-around; align-items: center; gap: 2px; }
+.row div { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; } .row .ms { font-size: 30px; color: var(--navy); } .pl { color: var(--muted); }
+.gt { display: grid; align-content: center; gap: 8px; } .gt h2 { text-align: center; color: var(--purple); font-size: 15px; } .gt h2 span { color: #c0262d; }
+.gtr { display: grid; grid-template-columns: 34px minmax(0,1fr) 24px 34px minmax(0,1fr); gap: 6px; align-items: center; font-size: 10.5px; color: var(--blue); border: 1.5px solid var(--line); border-radius: 6px; padding: 10px; }
+.gtr b { display: block; } .gtr .ms { font-size: 30px; color: var(--navy); } .gtr .pp { color: var(--purple); }
+.qt { border: 2px solid var(--navy); border-radius: 8px; margin: 6px; display: grid; align-content: center; gap: 6px; padding: 12px 16px; }
+.qt .q { color: var(--navy); font-weight: 800; font-size: clamp(13px, 1.25vw, 18px); line-height: 1.25; } .qt .s { color: var(--navy); font-size: 11.5px; letter-spacing: .03em; }
+.outs { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 8px 16px; padding: 10px 0 4px; font-size: 12px; color: var(--navy); }
+.outs span { display: flex; gap: 8px; align-items: center; } .outs .ms { font-size: 22px; color: var(--muted); }
+.credit { margin-top: 6px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 1000px) {
+  body { font-size: 13px; }
+  .g { grid-template-columns: minmax(0,1fr); } .g > * { grid-column: auto !important; }
+  .p1, .p2, .p3, .p4, .p5, .p6, .p7, .p10 { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .chev, .cyc, .lab, .inf { display: none; }
+  .ks { aspect-ratio: auto; border-radius: 8px; grid-column: 1 / -1; }
+  .tf, .md, .wf, .nc, .add, .loop { grid-column: 1 / -1; }
+  .tt { grid-template-columns: minmax(0,1fr); } .row { flex-wrap: wrap; } .fut h2 { padding-left: 0; }
+  .gtr { grid-template-columns: 34px minmax(0,1fr); } .gtr > .ms:nth-of-type(2) { display: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<header class="ttl"><h1><span class="t1">TRADITIONAL SOFTWARE DEVELOPMENT</span> <small>vs</small> <span class="t2">AGENTIC AI DEVELOPMENT</span></h1>
+  <p>วิวัฒนาการจาก APPLICATIONS สู่ AUTONOMOUS DIGITAL WORKFORCES</p></header>
+<div class="g">
+<section class="bx" style="grid-column:1 / 13"><h2><b>1</b>PARADIGM SHIFT</h2><div class="p1"><div><p class="ht">Traditional Software</p><div class="vf blue"><div><span class="ms" aria-hidden="true">input</span><span>INPUT</span></div><i>↓</i><div><span class="ms" aria-hidden="true">settings</span><span>BUSINESS RULES</span></div><i>↓</i><div><span class="ms" aria-hidden="true">deployed_code</span><span>APPLICATION LOGIC</span></div><i>↓</i><div><span class="ms" aria-hidden="true">database</span><span>DATABASE</span></div><i>↓</i><div><span class="ms" aria-hidden="true">output</span><span>OUTPUT</span></div></div></div>
+  <div class="note"><ul class="bl "><li>Rule Driven</li><li>Process Centric</li><li>Human Controlled</li><li>Static Workflows</li><li>Deterministic Outcomes</li></ul></div>
+  <div class="ks"><span class="ms" aria-hidden="true">groups</span><b>KEY SHIFT</b><span>จากการสร้าง Applications<br>สู่การสร้าง Digital Workers</span></div>
+  <div><p class="ha">Agentic AI</p><div class="vf purple"><div><span class="ms" aria-hidden="true">track_changes</span><span>GOAL</span></div><i>↓</i><div><span class="ms" aria-hidden="true">psychology</span><span>REASON</span></div><i>↓</i><div><span class="ms" aria-hidden="true">event_note</span><span>PLAN</span></div><i>↓</i><div><span class="ms" aria-hidden="true">play_circle</span><span>EXECUTE</span></div><i>↓</i><div><span class="ms" aria-hidden="true">visibility</span><span>OBSERVE</span></div><i>↓</i><div><span class="ms" aria-hidden="true">school</span><span>LEARN</span></div></div></div>
+  <div class="note"><ul class="bl "><li>Goal Driven</li><li>Outcome Centric</li><li>Autonomous Decisions</li><li>Dynamic Workflows</li><li>Adaptive Intelligence</li></ul></div></div></section>
+<section class="bx" style="grid-column:13 / 25"><h2><b>2</b>ARCHITECTURE EVOLUTION</h2><div class="p2"><div><p class="ht c">Traditional Enterprise Architecture</p><div class="stk blue"><div><span class="ms" aria-hidden="true">group</span><span>Users</span></div><div><span class="ms" aria-hidden="true">devices</span><span>Web / Mobile UI</span></div><div><span class="ms" aria-hidden="true">apps</span><span>Business Applications</span></div><div><span class="ms" aria-hidden="true">settings</span><span>ERP / CRM / HRMS</span></div><div><span class="ms" aria-hidden="true">database</span><span>Databases</span></div><div><span class="ms" aria-hidden="true">cloud</span><span>Infrastructure</span></div></div></div><span class="chev big">›</span>
+  <div><p class="ha c">Agentic Enterprise Architecture</p><div class="stk purple"><div><span class="ms" aria-hidden="true">person</span><span>Users</span></div><div><span class="ms" aria-hidden="true">person</span><span>AI Experience Layer</span></div><div><span class="ms" aria-hidden="true">hub</span><span>Agent Orchestrator</span></div><div><span class="ms" aria-hidden="true">groups</span><span>Multi-Agent System</span></div><div><span class="ms" aria-hidden="true">build</span><span>Tools &amp; Enterprise APIs</span></div><div><span class="ms" aria-hidden="true">lightbulb</span><span>Knowledge Layer</span></div><div><span class="ms" aria-hidden="true">cloud</span><span>Infrastructure</span></div></div></div>
+  <div class="tf"><p class="tfh">TRANSFORMATION</p>
+    <div class="tr"><span class="ms" aria-hidden="true">track_changes</span><span>Applications are the Center<br>→<br>Agents are the Center</span></div>
+    <div class="tr"><span class="ms" aria-hidden="true">settings</span><span>Workflows Execute Tasks<br>→<br>Agents Achieve Goals</span></div>
+    <div class="tr"><span class="ms" aria-hidden="true">memory</span><span>Systems Drive Processes<br>→<br>Intelligence Drives Processes</span></div></div></div></section>
+<section class="bx" style="grid-column:1 / 9"><h2><b>3</b>SOFTWARE DEVELOPMENT LIFECYCLE</h2><div class="p3"><div><p class="ht">Traditional SDLC</p><ul class="il blue card"><li><span class="ms" aria-hidden="true">description</span><span>Requirements</span></li><li><span class="ms" aria-hidden="true">design_services</span><span>Design</span></li><li><span class="ms" aria-hidden="true">code</span><span>Development</span></li><li><span class="ms" aria-hidden="true">search</span><span>Testing</span></li><li><span class="ms" aria-hidden="true">rocket_launch</span><span>Deployment</span></li><li><span class="ms" aria-hidden="true">build</span><span>Maintenance</span></li></ul></div><span class="cyc"><span class="ms" aria-hidden="true">code</span></span>
+  <div><p class="ha">Agentic AI Lifecycle</p><ul class="il purple card"><li><span class="ms" aria-hidden="true">track_changes</span><span>Business Goals</span></li><li><span class="ms" aria-hidden="true">smart_toy</span><span>Agent Design</span></li><li><span class="ms" aria-hidden="true">lightbulb</span><span>Knowledge Design</span></li><li><span class="ms" aria-hidden="true">memory</span><span>Memory Design</span></li><li><span class="ms" aria-hidden="true">extension</span><span>Tool Integration</span></li><li><span class="ms" aria-hidden="true">fact_check</span><span>Behavior Testing</span></li><li><span class="ms" aria-hidden="true">rocket_launch</span><span>Deployment</span></li><li><span class="ms" aria-hidden="true">autorenew</span><span>Continuous Learning</span></li></ul></div>
+  <div class="md"><p class="mdh">MAJOR DIFFERENCE</p><div class="m1">Traditional<br>Code-Centric<br>Engineering</div><span class="vs">VS</span><div class="m2">Agentic AI<br>Behavior-Centric<br>Engineering</div></div></div></section>
+<section class="bx" style="grid-column:9 / 16"><h2><b>4</b>DEVELOPMENT TEAM TRANSFORMATION</h2><div class="p4"><div><p class="ht">Traditional Team</p><ul class="il blue card"><li><span class="ms" aria-hidden="true">person</span><span>Business Analyst</span></li><li><span class="ms" aria-hidden="true">code</span><span>Software Developer</span></li><li><span class="ms" aria-hidden="true">search</span><span>QA Engineer</span></li><li><span class="ms" aria-hidden="true">settings</span><span>DevOps Engineer</span></li><li><span class="ms" aria-hidden="true">architecture</span><span>Solution Architect</span></li><li><span class="ms" aria-hidden="true">assignment_ind</span><span>Project Manager</span></li></ul></div>
+  <div class="wf"><span class="ms" aria-hidden="true">groups</span><b>WORKFORCE<br>EVOLUTION</b><span>New Roles<br>Created</span><em>+40%</em><span>AI-Specific<br>Engineering<br>Functions</span></div>
+  <div><p class="ha">Agentic AI Team</p><ul class="il purple card"><li><span class="ms" aria-hidden="true">architecture</span><span>Agent Architect</span></li><li><span class="ms" aria-hidden="true">person</span><span>AI Product Owner</span></li><li><span class="ms" aria-hidden="true">menu_book</span><span>Knowledge Engineer</span></li><li><span class="ms" aria-hidden="true">edit_note</span><span>Prompt Engineer</span></li><li><span class="ms" aria-hidden="true">shield</span><span>AI Safety Engineer</span></li><li><span class="ms" aria-hidden="true">tune</span><span>LLMOps Engineer</span></li><li><span class="ms" aria-hidden="true">smart_toy</span><span>AgentOps Engineer</span></li><li><span class="ms" aria-hidden="true">gavel</span><span>AI Governance Lead</span></li></ul></div></div></section>
+<section class="bx" style="grid-column:16 / 25"><h2><b>5</b>DATA &amp; KNOWLEDGE ARCHITECTURE</h2><div class="p5"><div><p class="ht">Traditional Data Layer</p><div class="card"><div class="vf blue"><div><span class="ms" aria-hidden="true">table_chart</span><span>Structured Data</span></div><i>↓</i><div><span class="ms" aria-hidden="true">database</span><span>Database</span></div><i>↓</i><div><span class="ms" aria-hidden="true">bar_chart</span><span>Reports</span></div></div></div></div><span class="chev big">›</span>
+  <div><p class="ha">Agentic Knowledge Layer</p><ul class="il purple card"><li><span class="ms" aria-hidden="true">table_rows</span><span>Structured Data</span></li><li><span class="ms" aria-hidden="true">description</span><span>Documents</span></li><li><span class="ms" aria-hidden="true">mail</span><span>Emails</span></li><li><span class="ms" aria-hidden="true">policy</span><span>Policies</span></li><li><span class="ms" aria-hidden="true">image</span><span>Images</span></li><li><span class="ms" aria-hidden="true">videocam</span><span>Videos</span></li><li><span class="ms" aria-hidden="true">hub</span><span>Knowledge Graph</span></li><li><span class="ms" aria-hidden="true">database</span><span>Vector Database</span></li></ul></div>
+  <div class="nc"><p class="tfh">NEW COMPONENTS</p><ul class="il teal"><li><span class="ms" aria-hidden="true">neurology</span><span>Semantic Memory</span></li><li><span class="ms" aria-hidden="true">menu_book</span><span>Knowledge Base</span></li><li><span class="ms" aria-hidden="true">travel_explore</span><span>Vector Search</span></li><li><span class="ms" aria-hidden="true">hub</span><span>Knowledge Graph</span></li><li><span class="ms" aria-hidden="true">settings_suggest</span><span>Context Engine</span></li></ul></div></div></section>
+<section class="bx" style="grid-column:1 / 7"><h2><b>6</b>TECHNOLOGY STACK EVOLUTION</h2><div class="p6"><div><p class="ht">Traditional Stack</p><ul class="il blue card"><li><span class="ms" aria-hidden="true">web</span><span>Frontend</span></li><li><span class="ms" aria-hidden="true">dns</span><span>Backend</span></li><li><span class="ms" aria-hidden="true">database</span><span>Database</span></li><li><span class="ms" aria-hidden="true">cloud</span><span>Infrastructure</span></li></ul></div><span class="chev">›</span>
+  <div><p class="ha">Agentic AI Stack</p><ul class="il purple card"><li><span class="ms" aria-hidden="true">smart_toy</span><span>Agent Layer</span></li><li><span class="ms" aria-hidden="true">psychology</span><span>Reasoning Engine</span></li><li><span class="ms" aria-hidden="true">memory</span><span>Memory Layer</span></li><li><span class="ms" aria-hidden="true">event_note</span><span>Planning Engine</span></li><li><span class="ms" aria-hidden="true">lightbulb</span><span>Knowledge Layer</span></li><li><span class="ms" aria-hidden="true">build</span><span>Tool Layer</span></li><li><span class="ms" aria-hidden="true">shield</span><span>Guardrails</span></li><li><span class="ms" aria-hidden="true">tune</span><span>LLMOps</span></li><li><span class="ms" aria-hidden="true">cloud</span><span>Infrastructure</span></li></ul></div>
+  <div class="add"><p class="tfh">ADDITIONAL LAYERS INTRODUCED</p><ul class="cb"><li><span class="ms" aria-hidden="true">check_box</span><span>AI Models</span></li><li><span class="ms" aria-hidden="true">check_box</span><span>Agent Frameworks</span></li><li><span class="ms" aria-hidden="true">check_box</span><span>Memory Systems</span></li><li><span class="ms" aria-hidden="true">check_box</span><span>Vector Databases</span></li><li><span class="ms" aria-hidden="true">check_box</span><span>Agent Orchestration</span></li><li><span class="ms" aria-hidden="true">check_box</span><span>AI Governance</span></li></ul></div></div></section>
+<section class="bx" style="grid-column:7 / 12"><h2><b>7</b>TESTING EVOLUTION</h2><div class="p7"><div><p class="ht">Traditional QA</p><ul class="bl card dot"><li>Functional Testing</li><li>Regression Testing</li><li>UAT</li><li>Performance Testing</li><li>Integration Testing</li></ul></div>
+  <span class="lab"><span class="ms" aria-hidden="true">labs</span></span><div><p class="ha">Agentic QA</p><ul class="bl card dot p"><li>Goal Completion Testing</li><li>Reasoning Validation</li><li>Hallucination Testing</li><li>Agent Collaboration Testing</li><li>Safety Validation</li><li>Adversarial Testing</li><li>Explainability Testing</li><li>Behavioral Evaluation</li></ul></div></div>
+  <p class="foot">NEW FOCUS: ทดสอบผลลัพธ์แทนการทดสอบฟังก์ชัน</p></section>
+<section class="bx" style="grid-column:12 / 15"><h2><b>8</b>INFRASTRUCTURE TRANSFORMATION</h2><div class="p8"><div><p class="ht">Traditional<br>Infrastructure</p><ul class="il blue"><li><span class="ms" aria-hidden="true">computer</span><span>Virtual Machines</span></li><li><span class="ms" aria-hidden="true">cloud</span><span>Cloud Servers</span></li><li><span class="ms" aria-hidden="true">inventory_2</span><span>Containers</span></li><li><span class="ms" aria-hidden="true">database</span><span>Databases</span></li><li><span class="ms" aria-hidden="true">lan</span><span>Networking</span></li></ul></div><div><p class="ha">Agentic AI<br>Infrastructure</p><ul class="il purple card"><li><span class="ms" aria-hidden="true">neurology</span><span>Foundation Models</span></li><li><span class="ms" aria-hidden="true">memory</span><span>GPU Clusters</span></li><li><span class="ms" aria-hidden="true">database</span><span>Vector Databases</span></li><li><span class="ms" aria-hidden="true">smart_toy</span><span>Agent Runtime</span></li><li><span class="ms" aria-hidden="true">storage</span><span>Memory Stores</span></li><li><span class="ms" aria-hidden="true">layers</span><span>RAG Layer</span></li><li><span class="ms" aria-hidden="true">monitoring</span><span>Agent Observability</span></li><li><span class="ms" aria-hidden="true">gavel</span><span>AI Governance</span></li></ul></div></div>
+  <p class="foot">INFRASTRUCTURE SHIFT:<br>COMPUTE-CENTRIC → INTELLIGENCE-CENTRIC</p></section>
+<section class="bx" style="grid-column:15 / 19"><h2><b>9</b>SECURITY EVOLUTION</h2><div class="p8"><div><p class="ht">Traditional Security</p><ul class="il blue card"><li><span class="ms" aria-hidden="true">person</span><span>Authentication</span></li><li><span class="ms" aria-hidden="true">verified_user</span><span>Authorization</span></li><li><span class="ms" aria-hidden="true">security</span><span>Network Security</span></li><li><span class="ms" aria-hidden="true">lock</span><span>Encryption</span></li></ul></div><div><p class="ha">Agentic Security</p><ul class="il purple card"><li><span class="ms" aria-hidden="true">shield</span><span>Prompt Injection Defense</span></li><li><span class="ms" aria-hidden="true">person_search</span><span>Agent Audit Trails</span></li><li><span class="ms" aria-hidden="true">policy</span><span>Governance Policies</span></li><li><span class="ms" aria-hidden="true">key</span><span>Tool Access Control</span></li><li><span class="ms" aria-hidden="true">memory</span><span>Memory Protection</span></li><li><span class="ms" aria-hidden="true">lightbulb</span><span>Explainability Layer</span></li><li><span class="ms" aria-hidden="true">monitoring</span><span>Risk Monitoring</span></li></ul></div></div>
+  <p class="foot">SECURITY SHIFT:<br>PROTECTING SYSTEMS → GOVERNING<br>AUTONOMOUS DECISIONS</p></section>
+<section class="bx" style="grid-column:19 / 25"><h2><b>10</b>OPERATIONS TRANSFORMATION</h2><div class="p10"><div><p class="ht">DevOps Era</p><ul class="il blue card"><li><span class="ms" aria-hidden="true">sync</span><span>CI/CD</span></li><li><span class="ms" aria-hidden="true">monitoring</span><span>Monitoring</span></li><li><span class="ms" aria-hidden="true">receipt_long</span><span>Logging</span></li><li><span class="ms" aria-hidden="true">rocket_launch</span><span>Deployment</span></li></ul></div><span class="inf"><span class="ms" aria-hidden="true">all_inclusive</span></span>
+  <div><p class="ha">AgentOps Era</p><ul class="il purple card"><li><span class="ms" aria-hidden="true">tune</span><span>PromptOps</span></li><li><span class="ms" aria-hidden="true">tune</span><span>ModelOps</span></li><li><span class="ms" aria-hidden="true">tune</span><span>KnowledgeOps</span></li><li><span class="ms" aria-hidden="true">tune</span><span>MemoryOps</span></li><li><span class="ms" aria-hidden="true">tune</span><span>LLMOps</span></li><li><span class="ms" aria-hidden="true">tune</span><span>AgentOps</span></li></ul></div>
+  <div class="loop"><p class="tfh">CONTINUOUS<br>IMPROVEMENT LOOP</p><div class="ring"><span class="o1">Observe</span><span class="o2">Evaluate</span><span class="o3">Learn</span><span class="o4">Improve</span></div><p class="dn">↓<br>Improve</p></div></div></section>
+<section class="fut" style="grid-column:1 / 11"><h2>ENTERPRISE OF THE FUTURE</h2><div class="tt">
+  <div class="td"><p>TODAY</p><div class="row"><div><span class="ms" aria-hidden="true">person</span><span>People</span></div><span class="pl">+</span><div><span class="ms" aria-hidden="true">computer</span><span>Applications</span></div><span class="pl">+</span><div><span class="ms" aria-hidden="true">settings</span><span>Processes</span></div></div></div><span class="chev big">›</span>
+  <div class="td"><p>TOMORROW</p><div class="row"><div><span class="ms" aria-hidden="true">person</span><span>People</span></div><span class="pl">+</span><div><span class="ms" aria-hidden="true">smart_toy</span><span>AI Agents</span></div><span class="pl">+</span><div><span class="ms" aria-hidden="true">groups</span><span>Digital Workers</span></div><span class="pl">+</span><div><span class="ms" aria-hidden="true">apps</span><span>Applications</span></div><span class="pl">+</span><div><span class="ms" aria-hidden="true">settings</span><span>Autonomous<br>Processes</span></div></div></div></div></section>
+<section class="gt" style="grid-column:11 / 18"><h2><span>THE</span> GREAT TRANSFORMATION</h2><div class="gtr"><span class="ms" aria-hidden="true">settings</span><p><b>Traditional Software Development</b>สร้างระบบที่ทำตามกฎ</p><span class="ms" aria-hidden="true">arrow_forward</span><span class="ms" aria-hidden="true">smart_toy</span><p class="pp"><b>Agentic AI Development</b>สร้าง Autonomous Digital Workers ที่ทำงานถึงผลลัพธ์ทางธุรกิจ</p></div></section>
+<section class="qt" style="grid-column:18 / 25"><p class="q">"แอปพลิเคชันกำลังกลายเป็นเครื่องมือ<br>AGENT กำลังกลายเป็นแรงงาน"</p><p class="s">ยุคใหม่ของเทคโนโลยีองค์กรเริ่มต้นแล้ว</p></section>
+</div>
+<div class="outs"><span><span class="ms" aria-hidden="true">neurology</span>More Intelligent Decisions</span><span><span class="ms" aria-hidden="true">trending_up</span>Higher Productivity</span><span><span class="ms" aria-hidden="true">autorenew</span>Continuous Learning</span><span><span class="ms" aria-hidden="true">rocket_launch</span>Greater Agility</span><span><span class="ms" aria-hidden="true">settings</span>Scalable Automation</span><span><span class="ms" aria-hidden="true">eco</span>Sustainable Growth</span></div>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Traditional Software Development vs Agentic AI Development" (ผู้เขียนไม่ระบุ ไม่ได้ใส่โลโก้ของต้นฉบับ) · "+40%" เป็นตัวเลขของภาพ ไม่มีแหล่งอ้าง</p>
+</main>
+
+</body>
+</html>

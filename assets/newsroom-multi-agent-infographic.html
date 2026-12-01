@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Newsroom Multi-Agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: a newsroom desk — flow of six parts with the veto loop drawn as a dashed return rail, governor band wrapping the flow; then newsroom role mapping, what to add for real organisations, who does what, checks, and a small start */
+:root {
+  --bg: #f2f2f5;
+  --surface: #ffffff;
+  --ink: #181a26;
+  --muted: #5c5f73;
+  --line: #d8d9e3;
+  --guard: #c0502e;
+  --edit: #5a45b5;
+  --spec: #0f7f6e;
+  --board: #17788a;
+  --pass: #2e7d40;
+  --gov: #8a5a12;
+  --guard-tint: #fbe9e3;
+  --edit-tint: #ece8f8;
+  --spec-tint: #e0f2ee;
+  --gov-tint: #f6ecd9;
+  --warn: #b98112;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101119; --surface: #181a25; --ink: #e8e9f1; --muted: #a3a6bb; --line: #2c2e3f;
+    --guard: #f08a6b; --edit: #ab9bec; --spec: #54c3b0; --board: #5cc3d6; --pass: #6cc27d; --gov: #e2b260;
+    --guard-tint: #3a1f1a; --edit-tint: #241f3d; --spec-tint: #12302b; --gov-tint: #33281a; --warn: #e5b955; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101119; --surface: #181a25; --ink: #e8e9f1; --muted: #a3a6bb; --line: #2c2e3f;
+  --guard: #f08a6b; --edit: #ab9bec; --spec: #54c3b0; --board: #5cc3d6; --pass: #6cc27d; --gov: #e2b260;
+  --guard-tint: #3a1f1a; --edit-tint: #241f3d; --spec-tint: #12302b; --gov-tint: #33281a; --warn: #e5b955; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.hook { display: flex; flex-wrap: wrap; gap: 6px; }
+.hook span { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: var(--t); color: var(--c); }
+
+/* flow */
+.gov { border: 2px dashed var(--gov); border-radius: 18px; padding: 16px; background: var(--gov-tint); display: grid; gap: 14px; }
+.gov .govhd { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.gov .govhd b { color: var(--gov); display: flex; gap: 6px; align-items: center; font-size: 15px; }
+.gov .govhd .ms { font-size: 22px; }
+.gov .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gov .chips span { font-size: 12px; background: var(--surface); border: 1px solid var(--gov); color: var(--gov); border-radius: 999px; padding: 2px 10px; }
+.flow { display: grid; grid-template-columns: minmax(0,1fr) 110px; column-gap: 12px; row-gap: 0; }
+.flow > .m { grid-column: 1; }
+.node { border-radius: 12px; padding: 12px 14px; background: var(--surface); border: 2px solid var(--c); display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; align-items: center; }
+.node .n { width: 30px; height: 30px; border-radius: 50%; background: var(--c); color: var(--surface); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.node b { font-size: 15px; display: block; }
+.node span.d { font-size: 13px; color: var(--muted); }
+.req, .ans { border-radius: 12px; padding: 10px 14px; text-align: center; font-weight: 600; background: var(--surface); border: 1px solid var(--line); }
+.ans { border: 2px solid var(--pass); color: var(--pass); }
+.arr { justify-self: center; color: var(--muted); line-height: 1; }
+.arr .ms { font-size: 20px; }
+.specs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.spec { border-radius: 12px; padding: 12px; background: var(--spec-tint); display: grid; gap: 4px; align-content: start; }
+.spec .top { display: flex; gap: 8px; align-items: center; color: var(--spec); font-weight: 700; }
+.spec .top .ms { font-size: 22px; }
+.spec span { font-size: 12px; }
+.board { border: 2px dashed var(--board); border-radius: 12px; padding: 10px 14px; background: var(--surface); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.board b { color: var(--board); font-size: 15px; display: flex; gap: 6px; align-items: center; }
+.board b .ms { font-size: 20px; }
+.board span { font-size: 12px; border-radius: 999px; padding: 1px 8px; background: var(--spec-tint); }
+.passrow { display: flex; justify-content: center; gap: 6px; align-items: center; color: var(--pass); font-weight: 700; font-size: 13px; padding-top: 6px; }
+.flow > .arr { padding-block: 4px; }
+.rc { grid-column: 2; position: relative; }
+.rc::after { content: ""; position: absolute; left: 0; right: 50%; border-color: var(--guard); border-style: dashed; border-width: 0; }
+.rc.r-top::after { top: 50%; bottom: 0; border-top-width: 2px; border-right-width: 2px; }
+.rc.r-top::before { content: ""; position: absolute; left: -8px; top: 50%; transform: translateY(-50%); border: 6px solid transparent; border-right-color: var(--guard); }
+.rc.r-mid::after { top: 0; bottom: 0; border-right-width: 2px; }
+.rc.r-bot::after { top: 0; bottom: 50%; border-right-width: 2px; border-bottom-width: 2px; }
+.rc .lab { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-size: 12px; font-weight: 700; color: var(--guard); background: var(--gov-tint); padding: 6px 2px; z-index: 1; line-height: 1.35; }
+.rc .lab span { display: block; font-weight: 500; color: var(--muted); }
+.c-guard { --c: var(--guard); } .c-edit { --c: var(--edit); } .c-crit { --c: var(--guard); }
+
+/* mapping */
+.map { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.mp { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.mp .ms { font-size: 24px; color: var(--c); }
+.mp b { display: block; font-size: 14px; }
+.mp span { display: block; font-size: 12px; color: var(--muted); }
+
+/* gaps */
+.gaps { display: grid; gap: 8px; }
+.gp { display: grid; grid-template-columns: 28px minmax(0,1fr) minmax(0,1.1fr); gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.gp .ms { font-size: 22px; color: var(--warn); }
+.gp b { font-size: 14px; display: block; }
+.gp span.why { font-size: 12px; color: var(--muted); }
+.gp .fix { font-size: 13px; display: flex; gap: 6px; align-items: flex-start; }
+.gp .fix .ms { color: var(--pass); font-size: 18px; }
+
+/* who */
+.who { overflow-x: auto; }
+.who table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+.who th, .who td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.who th { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.who td:first-child { font-weight: 600; }
+.who .y { color: var(--pass); }
+
+/* checks + start */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.chk { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.chk .ms { font-size: 24px; }
+.chk.ok .ms { color: var(--pass); } .chk.warn .ms { color: var(--warn); }
+.chk b { display: block; font-size: 15px; font-weight: 600; }
+.chk span { display: block; font-size: 13px; color: var(--muted); }
+.start { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.st { display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--c); }
+.st .ms { font-size: 26px; color: var(--c); }
+.st p { font-size: 13px; color: var(--muted); }
+.stnote { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .map { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gp { grid-template-columns: 28px minmax(0,1fr); }
+  .gp .fix { grid-column: 2; }
+  .start { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .flow { grid-template-columns: minmax(0,1fr); }
+  .rc { display: none; }
+  .specs, .checks, .map { grid-template-columns: minmax(0,1fr); }
+  .veto-mobile { display: flex !important; }
+}
+.veto-mobile { display: none; gap: 6px; align-items: center; justify-content: center; color: var(--guard); font-weight: 700; font-size: 13px; }
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: grids with an implicit auto column grew to their widest child */
+.wrap, header.hero, .hero, .section-head, section { min-width: 0; }
+.wrap { grid-template-columns: minmax(0,1fr); }
+.wrap > *, .hero > *, .section-head > *, section > * { min-width: 0; }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Multi-agent architecture</p>
+    <h1>AI ที่ใช้งานจริงได้<br>ต้องมีคนตีกลับได้</h1>
+    <p class="lead">ส่วนที่ยากของระบบหลาย agent คือสิ่งที่อยู่ระหว่าง agent ด่านกรอง หัวหน้าแบ่งงาน ความจำร่วม ผู้ตรวจที่วีโต้ได้ และชั้นผู้คุมงบกับจำนวนรอบ</p>
+    <div class="hook">
+      <span style="--c: var(--guard); --t: var(--guard-tint)">กรอง</span>
+      <span style="--c: var(--spec); --t: var(--spec-tint)">แบ่ง · ทำ · วาง · ตรวจ</span>
+      <span style="--c: var(--gov); --t: var(--gov-tint)">คุม</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">โครงแบบกองบรรณาธิการ</p>
+      <h2>หกส่วน และวงตีกลับเมื่อยังไม่ผ่าน</h2>
+    </div>
+    <div class="gov">
+      <div class="govhd">
+        <b><span class="ms" aria-hidden="true">admin_panel_settings</span>6 · Governor layer คุมทุกขั้น</b>
+        <div class="chips"><span>budget cap ต่อคำขอ</span><span>retry limit</span><span>tracing ทุกขั้น</span><span>evals อัตโนมัติ</span></div>
+      </div>
+      <div class="flow">
+          <div class="m req" style="grid-row:1">คำขอจากผู้ใช้</div>
+          <span class="m arr" style="grid-row:2" aria-hidden="true"><span class="ms">south</span></span>
+          <div class="m node c-guard" style="grid-row:3"><span class="n">1</span><div><b>Guardrail gate</b><span class="d">prompt injection · PII · scope</span></div></div>
+          <span class="m arr" style="grid-row:4" aria-hidden="true"><span class="ms">south</span></span>
+          <div class="m node c-edit" style="grid-row:5"><span class="n">2</span><div><b>Editor (orchestrator)</b><span class="d">แตกงานย่อย · มอบให้ผู้เชี่ยวชาญที่เหมาะ</span></div></div>
+          <span class="m arr" style="grid-row:6" aria-hidden="true"><span class="ms">south</span></span>
+          <div class="m specs" style="grid-row:7">
+            <div class="spec"><div class="top"><span class="ms" aria-hidden="true">travel_explore</span>Scout</div><span>web search + RAG · จัดอันดับแหล่ง</span></div>
+            <div class="spec"><div class="top"><span class="ms" aria-hidden="true">construction</span>Builder</div><span>รันโค้ดใน sandbox · API + MCP</span></div>
+            <div class="spec"><div class="top"><span class="ms" aria-hidden="true">query_stats</span>Analyst</div><span>ประมวลข้อมูล · ร่างคำตอบ</span></div>
+          </div>
+          <span class="m arr" style="grid-row:8" aria-hidden="true"><span class="ms">south</span></span>
+          <div class="m board" style="grid-row:9"><b><span class="ms" aria-hidden="true">dashboard</span>4 · Blackboard</b><span>facts</span><span>drafts</span><span>sources</span><span>tool results</span></div>
+          <span class="m arr" style="grid-row:10" aria-hidden="true"><span class="ms">south</span></span>
+          <div class="m node c-crit" style="grid-row:11"><span class="n">5</span><div><b>Critic agent</b><span class="d">ตรวจข้อเท็จจริง ตรรกะ ช่องว่าง → PASS หรือ VETO</span></div></div>
+          <div class="m veto-mobile" style="grid-row:12"><span class="ms" aria-hidden="true">undo</span>VETO + เหตุผล → กลับไปที่ editor</div>
+          <div class="m passrow" style="grid-row:13"><span class="ms" aria-hidden="true">check_circle</span>PASS</div>
+          <div class="m ans" style="grid-row:14">คำตอบที่ตรวจแล้ว</div>
+          <div class="rc r-top" style="grid-row:5" aria-hidden="true"></div>
+          <div class="rc r-mid" style="grid-row:6 / 11" aria-hidden="true"><div class="lab">VETO + เหตุผล<span>วนกลับไปแบ่งงานใหม่</span></div></div>
+          <div class="rc r-bot" style="grid-row:11" aria-hidden="true"></div>
+        </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เทียบกับห้องข่าว</p>
+      <h2>ทุกบทบาทมีคู่ในกองบรรณาธิการ</h2>
+    </div>
+    <div class="map">
+      <div class="mp" style="--c: var(--guard)"><span class="ms" aria-hidden="true">badge</span><div><b>ยามหน้าตึก</b><span>guardrail คัดคำขอก่อนเข้า</span></div></div>
+      <div class="mp" style="--c: var(--edit)"><span class="ms" aria-hidden="true">assignment</span><div><b>บรรณาธิการข่าว</b><span>orchestrator แบ่งงาน</span></div></div>
+      <div class="mp" style="--c: var(--spec)"><span class="ms" aria-hidden="true">groups</span><div><b>นักข่าว กราฟิก นักวิเคราะห์</b><span>specialists ทำงานเฉพาะทาง</span></div></div>
+      <div class="mp" style="--c: var(--board)"><span class="ms" aria-hidden="true">push_pin</span><div><b>กระดานกลางห้องข่าว</b><span>blackboard ที่ทุกคนเห็น</span></div></div>
+      <div class="mp" style="--c: var(--guard)"><span class="ms" aria-hidden="true">rate_review</span><div><b>บรรณาธิการตรวจทาน</b><span>critic สั่งแก้ก่อนข่าวออก</span></div></div>
+      <div class="mp" style="--c: var(--gov)"><span class="ms" aria-hidden="true">schedule</span><div><b>ฝ่ายบริหาร</b><span>governor คุมงบ เส้นตาย บันทึก</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ก่อนใช้ในองค์กร (ความเห็น)</p>
+      <h2>ห้าเรื่องที่ภาพยังไม่ได้ใส่</h2>
+    </div>
+    <div class="gaps">
+      <div class="gp"><span class="ms" aria-hidden="true">public</span><div><b>guardrail มีแค่ขาเข้า</b><span class="why">เว็บหรือเอกสารที่ Scout อ่านอาจซ่อนคำสั่งไว้</span></div><div class="fix"><span class="ms" aria-hidden="true">task_alt</span>ตรวจผลจากเครื่องมือก่อนเขียนลงกระดาน</div></div>
+      <div class="gp"><span class="ms" aria-hidden="true">person_off</span><div><b>ไม่มีคนในวง</b><span class="why">งานที่กระทบลูกค้าหรือเงินต้องมีคนอนุมัติ</span></div><div class="fix"><span class="ms" aria-hidden="true">task_alt</span>ส่งให้คนเมื่อ critic ไม่แน่ใจ หรืองานเกินวงเงิน</div></div>
+      <div class="gp"><span class="ms" aria-hidden="true">balance</span><div><b>critic ใช้ LLM ตัวเดียว</b><span class="why">LLM ที่เป็นผู้ตัดสินมี bias</span></div><div class="fix"><span class="ms" aria-hidden="true">task_alt</span>ใช้โมเดลต่างจากผู้ทำ และเพิ่มกฎตรวจตายตัว</div></div>
+      <div class="gp"><span class="ms" aria-hidden="true">key</span><div><b>สิทธิ์ของเครื่องมือ</b><span class="why">Builder เรียก API และ MCP ได้</span></div><div class="fix"><span class="ms" aria-hidden="true">task_alt</span>identity กลาง สิทธิ์เท่าที่จำเป็น และ audit trail</div></div>
+      <div class="gp"><span class="ms" aria-hidden="true">block</span><div><b>ชนเพดานแล้วทำอะไร</b><span class="why">วนครบจำนวนรอบแล้วยังไม่ผ่าน</span></div><div class="fix"><span class="ms" aria-hidden="true">task_alt</span>ส่งให้คน ไม่ส่งคำตอบที่ยังไม่ผ่านออกไป</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ส่วนไหนเป็น AI ส่วนไหนเป็นกฎหรือคน</p>
+      <h2>ไม่ใช่ทุกขั้นต้องใช้ LLM</h2>
+    </div>
+    <div class="card who">
+      <table>
+        <thead><tr><th>ส่วน</th><th>AI</th><th>กฎ / โค้ด</th><th>คน</th></tr></thead>
+        <tbody>
+          <tr><td>Guardrail</td><td class="y">จับ injection ที่ซับซ้อน</td><td class="y">pattern PII · รายการขอบเขต</td><td>—</td></tr>
+          <tr><td>Orchestrator</td><td class="y">งานเปิด</td><td class="y">workflow ตายตัวสำหรับงานมีกฎ</td><td>—</td></tr>
+          <tr><td>Specialists</td><td class="y">ค้น วิเคราะห์ ร่าง</td><td class="y">sandbox · สิทธิ์เครื่องมือ</td><td>—</td></tr>
+          <tr><td>Critic</td><td class="y">ตรวจตรรกะ</td><td class="y">มีแหล่งไหม ตัวเลขตรงไหม</td><td class="y">งานความเสี่ยงสูง</td></tr>
+          <tr><td>Governor</td><td>—</td><td class="y">เพดานงบ รอบ trace</td><td class="y">ตั้งเพดาน ดู evals</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตรวจก่อนเอาไปอ้าง</p>
+      <h2>ส่วนที่มีหลักฐาน</h2>
+    </div>
+    <div class="checks">
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>Prompt injection อันดับ 1</b><span>OWASP Top 10 for LLM Applications 2025 มีทั้งแบบตรงและแบบอ้อม</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">balance</span><div><b>LLM-as-a-judge มี bias</b><span>ชอบคำตอบแบบตัวเอง ตัดสินต่างเมื่อสลับลำดับ ต้องเทียบกับคนเป็นระยะ</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เริ่มเล็ก (ความเห็น)</p>
+      <h2>ยังไม่ต้องมีหกส่วนครบในวันแรก</h2>
+    </div>
+    <div class="start">
+      <article class="card st" style="--c: var(--spec)"><span class="ms" aria-hidden="true">smart_toy</span><h3>agent เดียวที่ทำงานจริง</h3><p>เลือก use case เดียวที่มีข้อมูล certified</p></article>
+      <article class="card st" style="--c: var(--guard)"><span class="ms" aria-hidden="true">rate_review</span><h3>เพิ่ม critic</h3><p>ตรวจว่าทุกคำตอบมีแหล่ง และตีกลับพร้อมเหตุผล</p></article>
+      <article class="card st" style="--c: var(--gov)"><span class="ms" aria-hidden="true">admin_panel_settings</span><h3>ตั้ง governor</h3><p>เพดานงบ เพดานรอบ trace ทุกขั้น</p></article>
+    </div>
+    <p class="stnote">แยก specialist และเพิ่ม blackboard เมื่องานซับซ้อนขึ้นจริง ระบบหลาย agent ใช้ token มากกว่าแชตเดี่ยวหลายเท่า</p>
+  </section>
+
+  <footer class="close">
+    <p class="quote">เป้าหมายไม่ใช่ทำให้ agent อิสระที่สุด แต่ทำให้เชื่อถือได้ ตรวจได้ และคุมได้</p>
+    <p class="src">ที่มา: โน้ต “Newsroom multi-agent architecture” (16 พ.ย. 2026) จากแผนภาพและโพสต์ของ AI engineer ที่ไม่ระบุชื่อ · OWASP LLM Top 10 2025 และงานวิจัย LLM-as-a-judge ผ่านแหล่งรอง · ห้าเรื่องที่ภาพยังไม่ได้ใส่ ตาราง AI/กฎ/คน และการเริ่มเล็กเป็นความเห็น</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

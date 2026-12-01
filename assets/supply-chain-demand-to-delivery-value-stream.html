@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demand to Delivery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one horizontal pipe of 7 stages seen by the customer; under each stage a heat cell for its worst capability gap, with S2 marked as the bottleneck; then why S2, gaps drawn to scale, what is missing, the 4-phase order, cautions */
+:root { --bg:#f4f6f2; --paper:#ffffff; --ink:#18222b; --muted:#59646d; --rule:#d7ddd5;
+  --a:#1f5f8b; --a-soft:#e0ecf5; --b:#2f8a5b; --b-soft:#e0f2e7; --c:#d48a14; --c-soft:#fcefd5; --alert:#c23b2c; --alert-soft:#fae1dd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11161a; --paper:#192127; --ink:#e5eaee; --muted:#9ba7b0; --rule:#2c363d;
+  --a:#7fb3dc; --a-soft:#1a2b39; --b:#6fc79a; --b-soft:#163126; --c:#efb956; --c-soft:#382a10; --alert:#ef8174; --alert-soft:#3b1d1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#11161a; --paper:#192127; --ink:#e5eaee; --muted:#9ba7b0; --rule:#2c363d;
+  --a:#7fb3dc; --a-soft:#1a2b39; --b:#6fc79a; --b-soft:#163126; --c:#efb956; --c-soft:#382a10; --alert:#ef8174; --alert-soft:#3b1d1a; color-scheme: dark; }
+.pipe { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.st { display: grid; gap: 6px; align-content: start; }
+.st .hd { background: var(--a); color: #fff; padding: 10px 16px 10px 12px; font-weight: 600; font-size: 14px; line-height: 1.25; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%); min-height: 62px; }
+.st:first-child .hd { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+.st .hd small { display: block; font-weight: 400; font-size: 11.5px; opacity: .9; }
+.st.bn .hd { background: var(--alert); }
+.st.out .hd { background: var(--b); }
+.st .zone { font-size: 11px; color: var(--muted); text-align: center; }
+.heat { border-radius: 4px; padding: 6px 6px; font-size: 12px; text-align: center; line-height: 1.3; }
+.h-hi { background: var(--alert-soft); color: var(--alert); font-weight: 600; }
+.h-md { background: var(--c-soft); color: var(--ink); }
+.h-ok { background: var(--b-soft); color: var(--ink); }
+.st .what { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.groups { display: grid; grid-template-columns: 4fr 2fr 1fr; gap: 4px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.groups div { border-top: 2px solid var(--rule); padding-top: 4px; }
+.legend3 { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.legend3 i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; }
+.why div { border-top: 3px solid var(--alert); padding-top: 10px; }
+.why b { display: block; font-size: 17px; margin-bottom: 4px; }
+.why p { margin: 0; color: var(--muted); font-size: 15px; }
+.bars { display: grid; gap: 8px; }
+.br { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 3em; gap: 12px; align-items: center; font-size: 14px; }
+.br .t { height: 14px; background: var(--rule); border-radius: 3px; position: relative; }
+.br .t i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.br b { font-variant-numeric: tabular-nums; text-align: right; }
+.br small { color: var(--muted); font-size: 12px; display: block; }
+.bars-cap { font-size: 13px; color: var(--muted); }
+.miss { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.miss div { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 9em); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); align-items: center; font-size: 15px; }
+.miss .ms { color: var(--alert); }
+.miss span.s { font-size: 13px; color: var(--muted); }
+.route { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .pipe { grid-template-columns: repeat(7, minmax(118px, 1fr)); }
+  .why { grid-template-columns: 1fr; gap: 14px; }
+  .route { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .br { grid-template-columns: minmax(0, 1fr) 3em; } .br .t { grid-column: 1 / -1; grid-row: 2; }
+  .miss div { grid-template-columns: 28px minmax(0, 1fr); } .miss span.s { grid-column: 2; }
+  .route { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Value stream analysis · supply chain</span>
+    <h1>ของจะถึงมือลูกค้าครบและตรงเวลา ต้องแก้ที่แผนก่อน</h1>
+    <p class="lead">ถ้าไล่ supply chain จากมุมลูกค้าตั้งแต่ต้นจนจบ จะเห็นว่าจุดที่ติดไม่ได้อยู่ที่โรงงาน คลัง หรือรถขนส่ง แต่อยู่ตอนแปลงความต้องการเป็นแผนผลิตและแผนซื้อ</p>
+    <div class="scroll">
+      <div class="pipe" role="img" aria-label="value stream 7 ช่วงจาก Sense demand ถึง Order fulfilled ช่วง Plan supply เป็นคอขวด">
+        <div class="st"><div class="hd">1 รู้ความต้องการ<small>Sense demand</small></div><div class="heat h-hi">gap สูง<br>Demand Planning</div><span class="what">ยอดขาย โปรโมชัน ออเดอร์ → forecast</span></div>
+        <div class="st bn"><div class="hd">2 วางแผนให้พอ<small>Plan supply · คอขวด</small></div><div class="heat h-hi">gap สูง 3 ตัว<br>Planning · S&amp;OP · ข้อมูลกลาง</div><span class="what">forecast → แผนผลิต แผนซื้อ สต็อก</span></div>
+        <div class="st"><div class="hd">3 ได้วัตถุดิบ<small>Source materials</small></div><div class="heat h-hi">gap สูง<br>ข้อมูลกลาง</div><span class="what">ผู้ขายส่งตรงเวลา ราคาตามสัญญา</span></div>
+        <div class="st"><div class="hd">4 ผลิต<small>Make product</small></div><div class="heat h-hi">gap สูง<br>S&amp;OP</div><span class="what">การผลิตเองเป็นจุดแข็ง</span></div>
+        <div class="st"><div class="hd">5 ยืนยันออเดอร์<small>Promise order</small></div><div class="heat h-hi">gap สูง 2 ตัว<br>ATP · ข้อมูลกลาง</div><span class="what">บอกลูกค้าวันส่งที่ทำได้จริง</span></div>
+        <div class="st"><div class="hd">6 ส่งของ<small>Deliver order</small></div><div class="heat h-hi">gap สูง<br>ข้อมูลกลาง</div><span class="what">หยิบ แพ็ก ขนส่ง เซ็นรับ</span></div>
+        <div class="st out"><div class="hd">7 ได้ของครบ<small>Order fulfilled</small></div><div class="heat h-ok">ผลลัพธ์</div><span class="what">ครบ ตรงเวลา บิลถูก (OTIF)</span></div>
+      </div>
+      <div class="groups" aria-hidden="true"><div>วงตามแผน (ทำล่วงหน้า)</div><div>วงตามออเดอร์</div><div>ลูกค้า</div></div>
+    </div>
+    <div class="legend3"><span><i style="background:var(--alert)"></i>คอขวด</span><span><i style="background:var(--alert-soft)"></i>มี capability ที่ gap สูง</span><span><i style="background:var(--b)"></i>ผลลัพธ์ที่ลูกค้าได้</span><span class="tag">คะแนนตัวอย่าง</span></div>
+  </section>
+
+  <section>
+    <h2>ทำไมคอขวดอยู่ที่ "วางแผนให้พอ"</h2>
+    <div class="why">
+      <div><b>ผิดตรงนี้ ผิดทั้งสาย</b><p>ถ้าแปลงความต้องการเป็นแผนผิด ฝ่ายซื้อ โรงงาน และคลังจะทำงานถูกต้องตามแผนที่ผิด</p></div>
+      <div><b>3 ใน 4 จุดอ่อนมาเจอกัน</b><p>Demand Planning, S&amp;OP และข้อมูลกลาง gap สูงทั้งสามตัว ผลรวม gap ของช่วงนี้ 54 สูงสุดในสาย</p></div>
+      <div><b>ยังวางแผนใน Excel</b><p>ดึงข้อมูลจาก ERP และ PLM ผ่านการส่งไฟล์ และข้อมูลสินค้ากับผู้ขายแต่ละระบบไม่ตรงกัน</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>จุดอ่อนเรียงตามคะแนน gap</h2>
+    <p class="sub">gap score = (เป้า − ปัจจุบัน) × ความสำคัญ แท่งยาวตามสเกลจริง เต็มสเกล = 10 <span class="tag">คะแนนตัวอย่าง ต้องให้เจ้าของยืนยัน</span></p>
+    <div class="bars">
+      <div class="br"><span>Demand Planning<small>รู้ความต้องการ · วางแผน</small></span><span class="t"><i style="width:100%;background:var(--alert)"></i></span><b>10</b></div>
+      <div class="br"><span>S&amp;OP / Supply Planning<small>วางแผน · ผลิต</small></span><span class="t"><i style="width:100%;background:var(--alert)"></i></span><b>10</b></div>
+      <div class="br"><span>ยืนยันออเดอร์ (ATP)<small>ยืนยันออเดอร์</small></span><span class="t"><i style="width:100%;background:var(--alert)"></i></span><b>10</b></div>
+      <div class="br"><span>ข้อมูลกลาง (master data)<small>ใช้ 5 จาก 6 ช่วง</small></span><span class="t"><i style="width:100%;background:var(--alert)"></i></span><b>10</b></div>
+      <div class="br"><span>Inventory Optimization</span><span class="t"><i style="width:80%;background:var(--c)"></i></span><b>8</b></div>
+      <div class="br"><span>Supplier Collaboration &amp; Risk</span><span class="t"><i style="width:80%;background:var(--c)"></i></span><b>8</b></div>
+      <div class="br"><span>Control tower (มองเห็นทั้งสาย)</span><span class="t"><i style="width:80%;background:var(--c)"></i></span><b>8</b></div>
+      <div class="br"><span>คลัง · ขนส่ง · จัดซื้อ</span><span class="t"><i style="width:40%;background:var(--a)"></i></span><b>4</b></div>
+      <div class="br"><span>การผลิต<small>จุดแข็ง</small></span><span class="t"><i style="width:1%;background:var(--b)"></i></span><b>0</b></div>
+    </div>
+    <p class="bars-cap">จุดอ่อนที่ gap สูงเป็นงาน "คิดและตัดสินใจ" ทั้งหมด ส่วนงาน "ลงมือ" อย่างผลิต คลัง และขนส่ง ทำได้ดีอยู่แล้ว</p>
+  </section>
+
+  <section>
+    <h2>สิ่งที่ยังขาด</h2>
+    <div class="miss">
+      <div><span class="ms" aria-hidden="true">description</span><span>การวางแผนอยู่ใน Excel ไม่มีระบบวางแผน</span><span class="s">ช่วง 1–2</span></div>
+      <div><span class="ms" aria-hidden="true">database</span><span>ข้อมูลสินค้า ผู้ขาย และสถานที่แต่ละระบบไม่ตรงกัน</span><span class="s">5 จาก 6 ช่วง</span></div>
+      <div><span class="ms" aria-hidden="true">lan</span><span>ระบบต่อกันแบบจุดต่อจุดและส่งไฟล์ ยังไม่มี integration fabric</span><span class="s">ทุกช่วง</span></div>
+      <div><span class="ms" aria-hidden="true">task_alt</span><span>ยืนยันวันส่งโดยไม่ได้เช็กของที่ส่งได้จริง (ไม่มี ATP)</span><span class="s">ช่วง 5</span></div>
+      <div><span class="ms" aria-hidden="true">monitoring</span><span>ไม่มี control tower และไม่วัด OTIF ระดับออเดอร์</span><span class="s">ช่วง 2, 5–7</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ลำดับแก้ ตาม roadmap 4 เฟสของภาพต้นฉบับ</h2>
+    <p class="sub">แก้ข้อมูลกับวิธีตัดสินใจก่อน แล้วค่อยซื้อระบบและ AI</p>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">query_stats</span></span><b>0–2 เดือน</b><span class="d">ยืนยันคะแนนกับเจ้าของ เก็บเวลาจริงของแต่ละช่วง ตั้งเจ้าของข้อมูลกลาง</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">database</span></span><b>2–6 เดือน</b><span class="d">ทำความสะอาดข้อมูลกลาง เริ่มประชุม S&amp;OP รายเดือน ต่อ ERP–WMS–CRM ผ่าน API</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">construction</span></span><b>6–12 เดือน</b><span class="d">ระบบวางแผนสำหรับ 1 หมวดสินค้า ATP บน ERP control tower รุ่นแรก</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">trending_up</span></span><b>12–24 เดือน</b><span class="d">ขยายทุกหมวด optimize สต็อกหลายคลัง จัดการความเสี่ยงผู้ขาย แล้วจึงใช้ AI forecasting</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ข้อควรระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">schedule</span>ยังไม่มีเวลาจริง</span><p>คอขวดสรุปจากคะแนน ถ้าวัดแล้วพบว่าออเดอร์รอนานสุดที่ช่วงยืนยันออเดอร์ คอขวดอาจย้ายไปช่วง 5</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">calculate</span>ตัวเลขในภาพต้นฉบับขัดกัน</span><p>เช่น order cycle บอกลด 20–40% แต่ 7→4 วันคือลดราว 43% และ ROI 1.5–3.0x ไม่มีฐานคำนวณ</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>ลดสต็อกแล้วส่งไม่ทัน</span><p>ตั้งระดับบริการ (OTIF) เป็นเงื่อนไขก่อนลดสต็อก</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้</h2>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ไล่สินค้าขายดี 1 ตัว ย้อนหลัง 3 เดือน</h3>
+      <div class="fields">
+        <div class="fd"><span>วันปิดยอดขาย → วันอนุมัติแผน</span>วางแผนใช้เวลากี่วัน</div>
+        <div class="fd"><span>ใบสั่งซื้อลูกค้า → วันยืนยัน</span>ยืนยันแล้วต้องเลื่อนกี่ครั้ง</div>
+        <div class="fd"><span>ยืนยันออเดอร์ → ลูกค้าเซ็นรับ</span>ครบและตรงวันกี่ %</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้าพรุ่งนี้ลูกค้ารายใหญ่สั่งเพิ่มสองเท่า ใครในบริษัทรู้ก่อน และแผนเปลี่ยนได้ภายในกี่วัน</p>
+    <p class="src">ที่มา: วิเคราะห์ด้วย skill value-stream-analysis จากภาพ "Supply Chain Platform Integration Across Planning, Procurement and Fulfilment" (Chalapathi Reddy DS) · บริษัทและคะแนนทั้งหมดเป็นตัวอย่าง</p>
+  </section>
+</main>
+
+</body>
+</html>

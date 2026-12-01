@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Levi Strauss Agentic SDLC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: workwear materials. Signature = the SDLC as a denim seam: agent steps are denim chips on a copper stitch line,
+   the two human decisions are copper rivets. Then: time to scale (9 vs 2.5 months), the 4-column split as a ruled ledger,
+   workshop + 5 questions, quality gates in order, the team's rules, change management, cautions, a fill-in table.
+   Colours: denim (agents), copper (human decisions, stitching), ink/paper neutrals, red for cautions. */
+:root {
+  --bg: #f3f3f0; --paper: #ffffff; --ink: #1c2230; --muted: #5d6573; --rule: #d8d8d2;
+  --denim: #2b4a78; --denim-soft: #e2e9f3;
+  --copper: #b0651f; --copper-soft: #f7ebde;
+  --good: #2c7a4d;
+  --alert: #bd3a2b; --alert-soft: #f7e2de;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --paper: #1a2029; --ink: #e8ebef; --muted: #9ea7b4; --rule: #2d3541;
+  --denim: #86a8d8; --denim-soft: #1c2b42; --copper: #e09a55; --copper-soft: #3a2a1b; --good: #6cc394;
+  --alert: #ec8070; --alert-soft: #3a201d; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --paper: #1a2029; --ink: #e8ebef; --muted: #9ea7b4; --rule: #2d3541;
+  --denim: #86a8d8; --denim-soft: #1c2b42; --copper: #e09a55; --copper-soft: #3a2a1b; --good: #6cc394;
+  --alert: #ec8070; --alert-soft: #3a201d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+section { display: grid; gap: 18px; }
+h2 { font-size: 26px; font-weight: 600; }
+.sub { margin: -8px 0 0; color: var(--muted); max-width: 66ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; vertical-align: 1px; font-weight: 400; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.15; font-weight: 600; }
+.hero h1 span { color: var(--copper); }
+.hero p { margin: 0; font-size: 19px; color: var(--muted); max-width: 62ch; }
+
+/* signature: the seam */
+.seam { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 22px 20px 16px; display: grid; gap: 18px; }
+.row5 { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; position: relative; }
+.row5::before { content: ""; position: absolute; left: 4%; right: 4%; top: 30px; border-top: 2px dashed var(--copper); }
+.st { position: relative; display: grid; gap: 6px; justify-items: center; text-align: center; }
+.chip { width: 60px; height: 60px; border-radius: 12px; background: var(--denim); color: var(--paper); display: grid; place-items: center; }
+.chip .ms { font-size: 30px; }
+.rivet { width: 60px; height: 60px; border-radius: 50%; background: var(--copper-soft); border: 4px solid var(--copper); color: var(--copper); display: grid; place-items: center; box-shadow: inset 0 0 0 5px var(--paper); }
+.rivet .ms { font-size: 28px; }
+.plain { width: 60px; height: 60px; border-radius: 12px; border: 2px solid var(--rule); background: var(--paper); color: var(--muted); display: grid; place-items: center; }
+.st b { font-size: 15px; line-height: 1.3; }
+.st span.d { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.st.human b { color: var(--copper); }
+.sig { display: inline-block; background: var(--copper); color: var(--paper); border-radius: 999px; padding: 0 9px; font-size: 12px; font-weight: 600; margin-top: 3px; white-space: nowrap; }
+.chip.opt { background: var(--paper); color: var(--denim); border: 2px dashed var(--denim); }
+.loop { display: flex; gap: 10px; align-items: center; border: 2px dashed var(--copper); border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--muted); }
+.loop .ms { color: var(--copper); font-size: 26px; transform: scaleY(-1); }
+.loop b { color: var(--copper); }
+/* current state rows */
+.cs { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px; display: grid; gap: 10px; }
+.csr { display: grid; grid-template-columns: 80px repeat(4, minmax(0,1fr)); gap: 8px; align-items: center; }
+.csr > b { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+.box { border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 10px; font-size: 13.5px; text-align: center; }
+.box.hot { background: var(--good); border-color: var(--good); color: var(--paper); font-weight: 600; }
+.box.rel { border-color: var(--rule); }
+/* architecture columns */
+.arch { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0; border-top: 3px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.ac { padding: 12px 12px 14px; border-left: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; }
+.ac:first-child { border-left: 0; }
+.ac .h { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ac b { font-size: 15px; }
+.ac span { font-size: 13.5px; color: var(--muted); }
+.ac.agents b { color: var(--denim); }
+.ac.engine { background: var(--copper-soft); }
+.seam .key { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+.seam .key span { display: flex; gap: 8px; align-items: center; }
+.k-a { width: 14px; height: 14px; border-radius: 3px; background: var(--denim); }
+.k-h { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--copper); }
+.k-s { width: 22px; border-top: 2px dashed var(--copper); }
+
+/* time to scale */
+.time { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.tr { display: grid; grid-template-columns: minmax(0,130px) minmax(0,1fr) 92px; gap: 12px; align-items: center; font-size: 15px; }
+.tr .t i { display: block; height: 26px; border-radius: 6px; }
+.tr b { text-align: right; }
+.time .verdict { margin: 4px 0 0; font-size: 19px; font-weight: 600; }
+.time .verdict em { font-style: normal; color: var(--good); }
+.waits { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--rule); padding-top: 12px; }
+.waits div { padding: 0 14px; border-left: 1px solid var(--rule); }
+.waits div:first-child { padding-left: 0; border-left: 0; }
+.waits b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.waits span { font-size: 14px; color: var(--muted); }
+
+/* ledger */
+.tw { overflow-x: auto; }
+table.split { width: 100%; border-collapse: collapse; min-width: 700px; }
+.split th { font-weight: 600; font-size: 13px; text-align: left; padding: 8px 12px; border-top: 3px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.split th.ai { color: var(--denim); } .split th.hd { color: var(--copper); }
+.split td { padding: 12px; border-bottom: 1px solid var(--rule); font-size: 15px; vertical-align: top; }
+.split tr:last-child td { border-bottom: 2px solid var(--ink); }
+.split td.dec { background: var(--copper-soft); }
+.split td small { display: block; font-size: 12px; color: var(--muted); }
+
+/* workshop + 5 questions */
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; align-items: start; }
+.days { display: grid; gap: 0; }
+.day { display: grid; grid-template-columns: 70px minmax(0,1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.day:last-child { border-bottom: 1px solid var(--rule); }
+.day b { color: var(--denim); font-size: 15px; }
+.day span { font-size: 15px; }
+.q5 { display: grid; gap: 0; }
+.q5 div { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.q5 div:last-child { border-bottom: 1px solid var(--rule); }
+.q5 b { font-size: 14px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+h3.mini { font-size: 18px; margin-bottom: 8px; }
+
+/* gates route */
+.route { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px solid var(--denim); }
+.stop { position: relative; display: grid; gap: 6px; justify-items: start; align-content: start; }
+.st { align-content: start; }
+.pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--denim); display: grid; place-items: center; color: var(--denim); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stop.last .pin { border-color: var(--alert); color: var(--alert); }
+.stop b { font-size: 17px; }
+.stop span.d { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* rules + change: ruled lists */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 28px; }
+.rl { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.rl .ms { grid-row: 1 / 3; color: var(--copper); font-size: 28px; }
+.rl b { font-size: 17px; }
+.rl span { font-size: 15px; color: var(--muted); }
+
+/* numbers + cautions */
+.nums { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; }
+.nums b { font-size: 24px; font-variant-numeric: tabular-nums; }
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--copper); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { display: flex; gap: 10px; align-items: center; font-size: 19px; }
+.form h3 .ms { color: var(--copper); }
+.form table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.form th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: .04em; padding: 6px 8px; border-bottom: 1.5px solid var(--ink); }
+.form td { padding: 12px 8px; border-bottom: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+.form td.ex { color: var(--ink); }
+
+.closing p { margin: 0; font-size: clamp(22px, 3.2vw, 28px); font-weight: 500; line-height: 1.45; max-width: 40ch; }
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 760px) {
+  .row5 { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .row5::before { left: 29px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 2px dashed var(--copper); }
+  .st { grid-template-columns: 60px minmax(0,1fr); justify-items: start; text-align: left; column-gap: 14px; row-gap: 0; padding: 6px 0; }
+  .st > :first-child { grid-row: 1 / 3; }
+  .two, .rules, .cautions { grid-template-columns: minmax(0,1fr); }
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px solid var(--denim); }
+  .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .stop .pin { grid-row: 1 / 3; }
+  .csr { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .csr > b { grid-column: 1 / -1; margin-top: 6px; }
+  .waits { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .waits div { padding: 0; border-left: 0; }
+  .tr { grid-template-columns: 90px minmax(0,1fr) 72px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Levi Strauss &amp; Co. · GitHub Universe 2026</div>
+    <h1>17 agents ใน SDLC เดียว<br><span>คนอนุมัติแค่สองจุด</span></h1>
+    <p>ทีมวาด process เดิมก่อน เห็นว่าเวลาส่วนใหญ่คือการรอ แล้วออกแบบใหม่ให้ agent ลงมือ และคนเป็นคนตัดสินใจ</p>
+    <div class="seam" aria-label="ขั้นตอน SDLC: agent ทำงานต่อเนื่อง คนอนุมัติสองจุด">
+      <div class="row5">
+        <div class="st"><span class="plain"><span class="ms" aria-hidden="true">confirmation_number</span></span><b>Ticket</b><span class="d">feature request ใน Jira</span></div>
+        <div class="st"><span class="chip"><span class="ms" aria-hidden="true">edit_note</span></span><b>01 Requirements</b><span class="d">EARS requirements, spec และ test cases · ถามเมื่อกำกวม</span></div>
+        <div class="st human"><span class="rivet"><span class="ms" aria-hidden="true">how_to_reg</span></span><b>คนอนุมัติ spec PR</b><span class="d"><span class="sig">Spec merged</span></span></div>
+        <div class="st"><span class="chip"><span class="ms" aria-hidden="true">code</span></span><b>02 Build</b><span class="d">สร้างตามเทสต์ของ spec เปิด draft PR <span class="sig">PR ready</span></span></div>
+        <div class="st"><span class="chip"><span class="ms" aria-hidden="true">groups</span></span><b>03 Specialists</b><span class="d">เรียกตามไฟล์ที่เปลี่ยน: Database · API contract · Mobile · Infrastructure</span></div>
+      </div>
+      <div class="row5">
+        <div class="st"><span class="chip"><span class="ms" aria-hidden="true">checklist</span></span><b>04 Quality gates</b><span class="d">รันทุกครั้ง ตามลำดับ security ท้ายสุด</span></div>
+        <div class="st"><span class="chip"><span class="ms" aria-hidden="true">monitoring</span></span><b>05 Observe</b><span class="d">ใส่ instrumentation ก่อน merge · New Relic</span></div>
+        <div class="st"><span class="chip opt"><span class="ms" aria-hidden="true">rocket_launch</span></span><b>06 Deploy</b><span class="d">แนะนำวิธี deploy (ไม่บังคับ) <span class="sig">Gates green</span></span></div>
+        <div class="st human"><span class="rivet"><span class="ms" aria-hidden="true">how_to_reg</span></span><b>คนรีวิวและ merge PR</b><span class="d">อ่านสรุปจากทุก agent</span></div>
+        <div class="st"><span class="plain"><span class="ms" aria-hidden="true">storefront</span></span><b>Production</b><span class="d">New Relic telemetry</span></div>
+      </div>
+      <div class="loop"><span class="ms" aria-hidden="true">u_turn_left</span><span><b>Production telemetry › requirement ถัดไป</b> ข้อมูลจาก production วนกลับไปเป็นงานของขั้น 01</span></div>
+      <div class="key"><span><i class="k-a"></i>agent ลงมือ</span><span><i class="k-h"></i>คนตัดสินใจ</span><span><span class="sig">สัญญาณ</span>ส่งงานต่ออัตโนมัติ</span><span><i class="k-s"></i>งานไหลต่อโดยไม่รอ</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>เวลาที่ใช้ส่งแอปให้พนักงานหน้าร้าน</h2>
+    <div class="time">
+      <div class="tr"><span>แอปเดิม</span><span class="t"><i style="width:100%;background:var(--rule)"></i></span><b class="num">9 เดือน</b></div>
+      <div class="tr"><span>แอปใหม่</span><span class="t"><i style="width:27.8%;background:var(--denim)"></i></span><b class="num">2.5 เดือน</b></div>
+      <p class="verdict">เร็วขึ้น <em>72%</em> <span class="tag">ข้อมูลของบริษัท · MVP ใหม่เทียบแอปเดิม</span></p>
+      <div class="waits">
+        <div><b>12 จุด</b><span>ส่งต่องาน ผ่าน 6 บทบาท ใน process เดิม</span></div>
+        <div><b>2–4 สัปดาห์</b><span>เขียน user story</span></div>
+        <div><b>~3 สัปดาห์</b><span>QA และ regression ท้ายสุด</span></div>
+      </div>
+    </div>
+    <p class="sub">คำถามจึงเปลี่ยนจาก "ทำให้คนทำงานเร็วขึ้นอย่างไร" เป็น "หยุดการรออย่างไร"</p>
+  </section>
+
+  <section>
+    <h2>Day 01: current state 12 ขั้น</h2>
+    <div class="cs" aria-label="current state 12 ขั้นใน 4 ช่วง">
+      <div class="csr"><b>PLAN</b><span class="box">01 Plan &amp; prioritize</span><span class="box hot">02 Write user story</span><span class="box">03 Break down story</span><span class="box">04 Size &amp; dependencies</span></div>
+      <div class="csr"><b>BUILD</b><span class="box">05 Write code &amp; unit test</span><span class="box">06 Open PR &amp; branch</span><span class="box">07 Review code</span><span class="box">08 Build &amp; merge</span></div>
+      <div class="csr"><b>VERIFY · RELEASE</b><span class="box hot">09 QA &amp; regression</span><span class="box">10 Build acceptance</span><span class="box rel">11 Retail pilot</span><span class="box rel">12 Retail rollout</span></div>
+    </div>
+    <p class="sub">กล่องสีเขียวคือสองจุดที่นานที่สุด · ขั้น 11 อ่านจากเฟรมความละเอียดต่ำ</p>
+  </section>
+
+  <section>
+    <h2>สถาปัตยกรรม: orchestrator หนึ่งตัว specialists และระบบที่ทีมใช้อยู่แล้ว</h2>
+    <div class="tw"><div class="arch" style="min-width:680px">
+      <div class="ac"><span class="h">นักพัฒนาทำงานที่</span><b>GitHub.com</b><b>Copilot CLI</b><b>VS Code</b></div>
+      <div class="ac"><span class="h">กระจายงาน</span><b>Orchestration agent</b></div>
+      <div class="ac agents"><span class="h">17 specialist agents</span><b>Requirements</b><span>spec จาก ticket</span><b>Observability</b><span>ใส่ instrumentation และตรวจสอบ</span><b>Testing</b><span>เขียนและรันเทสต์</span><span>+14 ตัว เช่น security, accessibility</span></div>
+      <div class="ac"><span class="h">MCP</span><b>Jira</b><span>record of work</span><b>New Relic</b><span>telemetry และ alerts</span><b>Playwright</b><span>คุม browser</span><span>GitHub, Context7, Figma</span></div>
+      <div class="ac engine"><span class="h">รันทุก agent</span><b>Copilot cloud agent</b><span>research, plan, code แล้วเปิด PR</span></div>
+    </div></div>
+    <p class="sub">ทุก agent รันบน engine เดียว agent แต่ละตัวจึงเป็น prompt เฉพาะทาง · เปลี่ยนระบบปลายทางที่ชั้น MCP โดยไม่ต้องแก้ agent</p>
+  </section>
+
+  <section>
+    <h2>แบ่งทุกขั้นเป็นสี่ช่อง</h2>
+    <p class="sub">แยก "คนตัดสิน" ออกจาก "คนทำ" เพื่อให้ความรับผิดชอบอยู่กับคนเสมอ</p>
+    <div class="tw">
+      <table class="split">
+        <thead><tr><th>ขั้น / outcome</th><th class="ai">AI does</th><th>Human does</th><th class="hd">Human decides</th></tr></thead>
+        <tbody>
+          <tr><td><b>Requirements</b><small>ชัด ทุกฝ่ายเห็นตรงกัน</small></td><td>เขียน requirements ที่ทดสอบได้ จับ dependency</td><td>ให้ไอเดีย ตรวจสิ่งที่ agent เขียน</td><td class="dec">จัดลำดับ อนุมัติ</td></tr>
+          <tr><td><b>ทุกขั้น</b><small>outcome = สิ่งที่ต้องเป็นจริงก่อนไปขั้นถัดไป</small></td><td>synthesize, draft, implement, monitor</td><td>เติม content/context ใช้วิจารณญาณ จัดการ stakeholder</td><td class="dec">approve, reject, escalate</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>ก่อนสร้าง agent</h2>
+    <div class="two">
+      <div>
+        <h3 class="mini">Workshop 3 วัน ทุกฝ่ายในห้องเดียว</h3>
+        <div class="days">
+          <div class="day"><b>Day 01</b><span>Current state: 12 ขั้น 12 handoffs 6 บทบาท</span></div>
+          <div class="day"><b>Day 02</b><span>Four-part grid: outcomes · AI does · human does · human decides (ผนัง post-it ฟ้ามากที่สุด ชมพูน้อยที่สุด)</span></div>
+          <div class="day"><b>Day 03</b><span>One cell, one card: แต่ละช่องของ AI does กลายเป็นการ์ด agent หนึ่งใบ</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini">5 คำถามต่อ agent หนึ่งตัว</h3>
+        <div class="q5">
+          <div><b>Trigger</b><span>มี feature request เข้ามา</span></div>
+          <div><b>Input</b><span>ticket + spec template</span></div>
+          <div><b>Action</b><span>เขียน requirements ที่ทดสอบได้ ถามเมื่อไม่ชัด</span></div>
+          <div><b>Output</b><span>requirements ที่ทีมสร้างตามได้</span></div>
+          <div><b>Handoff</b><span>คน merge PR อนุมัติ spec</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quality gates รันทุก PR ตามลำดับนี้</h2>
+    <div class="route">
+      <div class="stop"><span class="pin">1</span><b>Tests</b><span class="d">เขียนและรันเทสต์</span></div>
+      <div class="stop"><span class="pin">2</span><b>Accessibility</b><span class="d">WCAG 2.2 AA ใน browser จริง</span></div>
+      <div class="stop"><span class="pin">3</span><b>Performance</b><span class="d">Core Web Vitals วัดจริง ไม่ประมาณ</span></div>
+      <div class="stop"><span class="pin">4</span><b>Code review</b><span class="d">แก้แล้ว commit กลับเข้า branch</span></div>
+      <div class="stop last"><span class="pin">5</span><b>Security ท้ายสุด</b><span class="d">เห็นทุกการเปลี่ยนแปลงของ agent อื่น</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>กฎที่ทีมใช้</h2>
+    <div class="rules">
+      <div class="rl"><span class="ms" aria-hidden="true">gavel</span><b>คนตัดสิน agent ลงมือ</b><span>งานกำกวมเป็นของคน งานซ้ำเป็นของ agent</span></div>
+      <div class="rl"><span class="ms" aria-hidden="true">folder_open</span><b>context อยู่ที่ agent เห็นได้</b><span>repo และ ticket คงทน แชตไม่คงทน</span></div>
+      <div class="rl"><span class="ms" aria-hidden="true">balance</span><b>มาตรฐานเดียวกับคน</b><span>ทุกอย่างผ่าน gate เดียวกัน</span></div>
+      <div class="rl"><span class="ms" aria-hidden="true">receipt_long</span><b>ตรวจสอบได้เสมอ</b><span>บันทึกทุกการกระทำของ agent และทุกครั้งที่คนกลับคำตัดสิน</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เครื่องมือง่าย การเปลี่ยนคนยาก</h2>
+    <div class="rules">
+      <div class="rl"><span class="ms" aria-hidden="true">menu_book</span><b>Pre-read ก่อน workshop</b><span>ให้ทีมคิดการใหญ่ ไม่ใช่ปรับทีละนิด</span></div>
+      <div class="rl"><span class="ms" aria-hidden="true">sports</span><b>Player-coach ฝังในทีม</b><span>principal engineer ด้าน AI เข้า stand-up ทุกวัน</span></div>
+      <div class="rl"><span class="ms" aria-hidden="true">code</span><b>ฝึกบนโค้ดของทีมเอง</b><span>ไม่ใช่โจทย์สมมติใน sandbox</span></div>
+      <div class="rl"><span class="ms" aria-hidden="true">psychology_alt</span><b>คนเก่งต้อง unlearn</b><span>stand-up เปลี่ยนจากรายงานสถานะ เป็นคุยการตัดสินใจ</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ตัวเลขที่ทีมรายงาน และสิ่งที่ต้องระวัง</h2>
+    <div class="nums"><span><b>+51%</b> throughput</span><span><b>54%</b> pass rate</span><span><b>26% → 69%</b> PR ที่ใช้ AI ช่วย</span><span class="tag">ไม่ระบุฐานเปรียบเทียบ</span></div>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">difference</span>เทียบ MVP กับแอปเดิม</span><p>ขอบเขตและประสบการณ์ของทีมอาจต่างกัน ผลไม่ได้มาจาก agent อย่างเดียว</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">call_split</span>Agent คู่ขนานชนกัน</span><p>ให้แก้โค้ดพร้อมกันแล้วเกิด merge conflict ตอนนี้ให้คอมเมนต์ แล้ว helper agent ตัวเดียวแก้</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">campaign</span>เวทีของผู้ขายเครื่องมือ</span><p>พูดบน GitHub Universe เรื่องเครื่องมือของ GitHub ทีมเดียว ช่วงเวลาสั้น</p></div>
+    </div>
+  </section>
+
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">table_view</span>เริ่มพรุ่งนี้: เติมตารางนี้กับ process ส่งมอบซอฟต์แวร์ของคุณ</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>ขั้น / OUTCOME</th><th>AI DOES</th><th>HUMAN DOES</th><th>HUMAN DECIDES</th></tr></thead>
+        <tbody>
+          <tr><td class="ex">ทดสอบก่อน release</td><td class="ex">เขียนและรันเทสต์ทุก PR</td><td class="ex">ออกแบบกรณีทดสอบที่สำคัญ</td><td class="ex">อนุมัติ release</td></tr>
+          <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+          <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="closing"><p>ก่อนสร้าง agent ให้ออกแบบ process ใหม่ก่อน อย่าใส่มอเตอร์ใหม่ในโรงงานเก่า</p></div>
+
+  <footer>
+    <span>ที่มา: Jenny Patchen, "17 agents, one SDLC: How Levi Strauss reimagined development on GitHub", GitHub Universe 2026 · โน้ต 2026-11-16</span>
+    <span>ตัวเลขทั้งหมดเป็นข้อมูลที่บริษัทรายงานบนเวที ตรวจจากภายนอกไม่ได้ · แถวตัวอย่างในตารางท้ายหน้าเป็นตัวอย่างประกอบ</span>
+  </footer>
+</main>
+
+</body>
+</html>

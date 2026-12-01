@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude AI Operating System (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (portrait poster, white, light-blue rounded panels, orange number squares, navy headings):
+   header: big title left · callout box right ("most people… elite users…")
+   row A: 01 Cowork (½) | 02 Projects (½)
+   row B: 03 Skills (½) | 04 Claude Code (¼) | 06 Connectors (¼)
+   row C: 05 MCP | 06 Scheduled tasks | 07 Small businesses | 08 Power stack
+   row D: 09 Creator stack | 10 Agency stack | Biggest AI mistakes | Final framework | Final truth
+   Marks: green check boxes, orange bullets, red ✕. Source numbering repeats "06" — kept as in the source.
+   Phone ≤ 820px: one column. */
+:root { --bg:#eef3fa; --paper:#ffffff; --ink:#0f1b33; --muted:#566275; --rule:#c9dbf2; --navy:#0f1b33; --or:#ea5a0c; --or-soft:#fdeee4;
+  --gr:#22a052; --red:#d93025; --blue:#2f6fd0; --blue-soft:#e8f0fc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e131b; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2b3b55; --navy:#e6ecf5; --or:#f58a4a; --or-soft:#3a2416;
+  --gr:#56c47f; --red:#f07b70; --blue:#7fa9ea; --blue-soft:#1b2a42; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e131b; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2b3b55; --navy:#e6ecf5; --or:#f58a4a; --or-soft:#3a2416;
+  --gr:#56c47f; --red:#f07b70; --blue:#7fa9ea; --blue-soft:#1b2a42; color-scheme: dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:13px; line-height:1.4; }
+h1,h2,h3,p,ul { margin:0; } ul { padding:0; list-style:none; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:18px; line-height:1; white-space:nowrap; direction:ltr; font-feature-settings:'liga'; display:inline-block; vertical-align:-4px; }
+.poster { max-width:1180px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.head { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:16px; align-items:center; }
+.head .brand { font-size:40px; font-weight:800; color:var(--ink); } .head .brand span { color:var(--or); }
+.head h1 { font-size:36px; line-height:1.1; font-weight:800; letter-spacing:-.01em; }
+.head p.for { font-size:22px; font-weight:800; color:var(--or); margin-top:4px; }
+.call { background:var(--blue-soft); border:2px solid var(--rule); border-radius:14px; padding:14px 16px; font-size:17px; font-weight:600; }
+.call b { display:block; margin-top:8px; font-size:19px; }
+.row { display:grid; gap:10px; }
+.rA { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.rB { grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr); }
+.rC { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.rD { grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr); }
+.p { background:var(--paper); border:2px solid var(--rule); border-radius:14px; padding:12px; min-width:0; display:grid; gap:10px; align-content:start; grid-template-columns:minmax(0,1fr); }
+.ph { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:center; }
+.no { background:var(--or); color:#fff; font-weight:800; font-size:24px; border-radius:8px; padding:4px 10px; }
+.ph h2 { font-size:18px; font-weight:800; text-transform:uppercase; color:var(--navy); line-height:1.15; }
+.ph h2 small { display:block; font-size:13px; text-transform:none; font-weight:600; color:var(--ink); }
+.k { font-weight:800; text-transform:uppercase; font-size:12px; color:var(--navy); }
+.k.or { color:var(--or); }
+.chk li { padding-left:22px; position:relative; margin:2px 0; } .chk li::before { content:"✓"; position:absolute; left:0; top:1px; width:15px; height:15px; border-radius:3px; background:var(--gr); color:#fff; font-size:11px; display:grid; place-items:center; font-weight:800; }
+.dot li { padding-left:14px; position:relative; margin:1px 0; } .dot li::before { content:"•"; position:absolute; left:2px; color:var(--or); font-weight:800; }
+.x li { padding-left:16px; position:relative; margin:2px 0; } .x li::before { content:"✕"; position:absolute; left:0; color:var(--red); font-weight:800; }
+.sub2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.sub3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.sub4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.rC .sub3 { grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); }
+.card { border:1.5px solid var(--rule); border-radius:10px; padding:8px 10px; min-width:0; }
+.warn { background:var(--or-soft); border:1.5px solid var(--or); border-radius:10px; padding:8px 10px; font-weight:700; display:flex; gap:8px; align-items:center; }
+.warn .ms { color:var(--red); font-size:24px; }
+.redline { color:var(--or); font-weight:700; }
+.folders { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+.folders div { border:1.5px solid var(--rule); border-radius:8px; padding:6px; font-size:11.5px; min-width:0; }
+.folders b { display:block; font-size:12px; } .folders b::before { content:"▰ "; color:#f2b233; }
+.file { display:grid; grid-template-columns:52px minmax(0,1fr); gap:10px; align-items:start; }
+.file .doc { border:2px solid var(--or); border-radius:4px 14px 4px 4px; height:62px; display:grid; place-items:center; font-weight:800; font-size:11px; color:var(--or); text-align:center; }
+.steps4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.steps4 > div { min-width:0; } .steps4 b { display:block; font-size:12px; text-transform:uppercase; }
+.steps4 i { font-style:normal; display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--navy); color:var(--paper); font-size:11px; font-weight:800; margin-right:4px; }
+.icons { display:flex; flex-wrap:wrap; gap:4px 12px; color:var(--muted); font-size:11.5px; border-top:1.5px solid var(--rule); padding-top:8px; }
+.bad { color:var(--red); font-weight:700; } .good { color:var(--gr); font-weight:700; }
+.paste { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; } .paste span { display:flex; gap:4px; align-items:center; }
+.conn li { margin:4px 0; } .conn .arrow { color:var(--red); font-weight:700; }
+.fw li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; padding:5px 0; border-top:1px solid var(--rule); font-size:12px; }
+.fw li:first-child { border-top:0; } .fw b { text-transform:uppercase; font-size:11.5px; }
+.truth { font-size:16px; font-weight:700; line-height:1.35; } .truth em { font-style:normal; color:var(--or); display:block; margin-top:6px; }
+.bar { background:var(--navy); color:var(--paper); border-radius:8px; padding:8px 10px; font-weight:700; text-align:center; }
+.credit { color:var(--muted); font-size:12px; text-align:center; padding:4px 0 10px; }
+@media (max-width:1000px) { .rB, .rC { grid-template-columns:repeat(2,minmax(0,1fr)); } .rB > :first-child { grid-column:1 / -1; } .rD { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:820px) {
+  .head, .rA, .rB, .rC, .rD, .sub2 { grid-template-columns:minmax(0,1fr); }
+  .sub3, .sub4, .steps4, .folders { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .head h1 { font-size:26px; } .head .brand { font-size:30px; } .head p.for { font-size:17px; }
+}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="head">
+    <div><p class="brand"><span>✱</span> Claude</p><h1>THE COMPLETE AI OPERATING SYSTEM</h1><p class="for">FOR CREATORS, AGENCIES &amp; MODERN BUSINESSES</p></div>
+    <div class="call">คนส่วนใหญ่ใช้ Claude เพื่อหาคำตอบ<b>คนที่ใช้เก่ง ใช้มันสร้างระบบ</b></div>
+  </header>
+
+  <div class="row rA">
+    <section class="p">
+      <div class="ph"><span class="no">01</span><h2>Claude Cowork<small>พื้นที่ลงมือทำงานด้วย AI</small></h2></div>
+      <div class="sub2">
+        <div><p class="k">Power setup</p><ul class="chk"><li>ใช้ Desktop App</li><li>เปิด Extended Thinking</li><li>ใส่ Global Instructions</li><li>สร้างไฟล์ ME.md และ memory</li><li>อัปโหลดตัวอย่างและไฟล์อ้างอิง</li><li>สั่งงานแบบกำหนดบทบาท</li><li>สร้าง workflow ที่ทำซ้ำได้</li></ul></div>
+        <div class="card"><p class="k">ใส่สิ่งนี้ใน Global Instructions</p><p>สอน Claude เรื่อง:</p><ul class="dot"><li>ธุรกิจของคุณ</li><li>กลุ่มเป้าหมาย</li><li>ข้อเสนอ</li><li>brand voice</li><li>มาตรฐานงาน</li><li>workflow</li><li>กรอบการตัดสินใจ</li></ul>
+          <p class="warn"><span class="ms" aria-hidden="true">warning</span>ถ้าไม่มี Claude เริ่มจากศูนย์ทุกแชต</p></div>
+      </div>
+      <div class="sub3">
+        <div class="card file"><span class="doc">ME.md</span><div><p class="k">Create: ME.md</p><ul class="dot"><li>positioning</li><li>offer</li><li>จิตวิทยากลุ่มเป้าหมาย</li><li>สไตล์การเขียน</li><li>content frameworks</li><li>สไตล์ CTA</li><li>workflow</li><li>content ที่ได้ผลดีที่สุด</li></ul></div></div>
+        <div class="card"><p class="k">Pro move ★</p><p>แทนไฟล์ยักษ์ไฟล์เดียว ให้สร้าง:</p><ul class="dot"><li>voice.md</li><li>[อ่านไม่ออก]</li><li>audience.md</li><li>offer.md</li><li>sales.md</li><li>content-system.md</li></ul></div>
+        <div class="card"><p class="k">Best use cases</p><ul class="chk"><li>strategy</li><li>content</li><li>research</li><li>ideation</li><li>planning</li><li>audits</li><li>decision-making</li></ul></div>
+      </div>
+      <div class="sub2">
+        <div class="card"><b>สิ่งนี้คือชั้นความจำ AI ของคุณ</b></div>
+        <div class="card"><p class="k or">Biggest mistakes</p><ul class="x"><li>prompt คลุมเครือ</li><li>แชตกระจัดกระจาย</li><li>พิมพ์คุยกับ Claude เหมือน Google</li><li>หวังผลสมบูรณ์ในครั้งเดียว</li></ul></div>
+      </div>
+    </section>
+
+    <section class="p">
+      <div class="ph"><span class="no">02</span><h2>Claude Projects<small>ระบบบริบทที่สะสมได้</small></h2></div>
+      <p class="redline">Projects คือที่ที่ Claude ฉลาดขึ้นแบบทวีคูณ เพราะบริบทสะสมไปตามเวลา</p>
+      <div class="sub3">
+        <div class="card"><p class="k">Content engine</p><p><b>อัปโหลด:</b></p><ul class="dot"><li>podcasts</li><li>hooks</li><li>pain point ของกลุ่มเป้าหมาย</li><li>newsletters</li><li>swipe files</li></ul><p><b>Claude กลายเป็น:</b></p><ul class="dot"><li>strategist</li><li>writer</li><li>editor</li><li>analyst</li></ul></div>
+        <div class="card"><p class="k">Client delivery</p><p><b>อัปโหลด:</b></p><ul class="dot"><li>brand docs</li><li>SOPs</li><li>FAQs</li><li>references</li><li>revisions</li></ul><p><b>Claude กลายเป็น:</b></p><ul class="dot"><li>operations assistant</li><li>strategist</li><li>project brain</li></ul></div>
+        <div class="card"><p class="k">AI agency OS</p><p><b>อัปโหลด:</b></p><ul class="dot"><li>workflows</li><li>automations</li><li>prompts</li><li>APIs</li><li>systems</li></ul><p><b>Claude กลายเป็น:</b></p><ul class="dot"><li>automation architect</li><li>workflow optimizer</li><li>AI operator</li></ul></div>
+      </div>
+      <p class="k">Elite project structure ★</p>
+      <div class="folders">
+        <div><b>/brand</b>voice, positioning, messaging</div><div><b>/offers</b>pricing, deliverables, sales docs</div><div><b>/content</b>posts, scripts, hooks, newsletters</div>
+        <div><b>/research</b>competitors, trends, insights</div><div><b>/systems</b>SOPs, automations, workflows</div><div><b>/clients</b>assets, feedback, revisions</div>
+      </div>
+      <div class="sub2">
+        <div class="card"><p class="k or">Golden rule ★</p><p>อัปโหลดบริบท ยิ่งมากผลยิ่งดี · [อ่านไม่ออก บางส่วน] · <b>คัดอย่างเข้มงวด</b></p></div>
+        <div class="card file"><span class="doc">START_<br>HERE.md</span><div><p class="k">Add: START_HERE.md</p><ul class="dot"><li>ภาพรวมธุรกิจ</li><li>เป้าหมาย</li><li>workflow</li><li>ผลลัพธ์หลัก</li><li>มาตรฐานคุณภาพ</li></ul></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="row rB">
+    <section class="p">
+      <div class="ph"><span class="no">03</span><h2>Claude Skills<small>workflow AI ที่ใช้ซ้ำได้</small></h2></div>
+      <div class="sub4">
+        <div class="card"><p class="k">Content</p><ul class="dot"><li>hook generator</li><li>carousel writer</li><li>SEO optimizer</li><li>CTA generator</li></ul></div>
+        <div class="card"><p class="k">Agency</p><ul class="dot"><li>proposal builder</li><li>audit generator</li><li>onboarding assistant</li><li>strategy creator</li></ul></div>
+        <div class="card"><p class="k">Research</p><ul class="dot"><li>trend analysis</li><li>competitor insights</li><li>audience insights</li><li>offer gap analysis</li></ul></div>
+        <div class="card"><p class="k">Operations</p><ul class="dot"><li>SOP generator</li><li>workflow planner</li><li>meeting summarizer</li></ul></div>
+      </div>
+      <p class="k">How to build powerful skills</p>
+      <div class="steps4">
+        <div><b><i>1</i>One clear job</b>บทบาท: marketing · เป้าหมาย: เปลี่ยน long-form เป็นสคริปต์ short-form</div>
+        <div><b><i>2</i>Add examples</b>outputs · transformations · ดีสุดคือ input + คุณภาพ</div>
+        <div><b><i>3</i>Add rules</b>โทนเป็นกันเอง · ไม่เยิ่นเย้อ · hook + value · 100 คำ · ให้คำแนะนำเท่านั้น</div>
+        <div><b><i>4</i>Add failures</b>"ถ้าออกมาทั่วไปเกินไป ให้เขียนใหม่อัตโนมัติ"</div>
+      </div>
+      <p class="icons"><span>Research</span><span>Hooks</span><span>Scripts</span><span>Carousels</span><span>Reels</span><span>CTA</span><span>CTA</span><span>Newsletter</span><span>Repurposing</span></p>
+    </section>
+
+    <section class="p">
+      <div class="ph"><span class="no">04</span><h2>Claude Code<small>automation เครื่องมือ และโครงสร้าง AI</small></h2></div>
+      <div class="sub2">
+        <div class="card"><p class="k">ใช้ Claude Code ทำ</p><ul class="dot"><li>dashboards</li><li>CRMs</li><li>lead trackers</li><li>AI assistants</li></ul></div>
+        <div class="card"><p class="k">Automations</p><ul class="dot"><li>Notion workflows</li><li>AirTable views</li><li>email systems</li><li>API connections</li><li>database workflows</li></ul></div>
+      </div>
+      <p class="k">Best prompting method</p>
+      <div class="sub2">
+        <div><p class="bad">✕ "Build my app"</p><p class="good">✓ "Analyze → Plan → Build step-by-step"</p></div>
+        <div class="card"><p class="k">ถามหาเสมอ</p><ul class="dot"><li>edge cases</li><li>scalability</li><li>security risks</li><li>failure points</li></ul></div>
+      </div>
+      <p class="k">Paste:</p>
+      <p class="paste"><span><span class="ms" aria-hidden="true">error</span>error</span><span><span class="ms" aria-hidden="true">description</span>logs</span><span><span class="ms" aria-hidden="true">computer</span>screenshots</span><span><span class="ms" aria-hidden="true">code</span>code</span></p>
+    </section>
+
+    <section class="p">
+      <div class="ph"><span class="no">06</span><h2>Claude Connectors<small>(IT'S FREE)</small></h2></div>
+      <ul class="conn"><li><b>Slack, Gmail, Drive, Notion, Figma</b></li><li>Claude อ่านข้อความและบทสนทนาของคุณ</li><li class="arrow">→ ไม่ต้อง copy-paste</li><li class="arrow">→ ไม่ต้องสลับไปมาระหว่างแอป</li></ul>
+      <div class="card"><p class="k or">Pro move</p><p>[อ่านไม่ออก บางส่วน] ใช้ Claude ทำ blog ให้เร็วขึ้นแทนการสร้างเอง</p></div>
+      <p class="cap" style="color:var(--muted)">ในภาพเป็นโลโก้แอป ที่นี่แสดงเป็นข้อความ</p>
+    </section>
+  </div>
+
+  <div class="row rC">
+    <section class="p">
+      <div class="ph"><span class="no">05</span><h2>MCP<small>ข้อได้เปรียบใหญ่ที่คนส่วนใหญ่ไม่เข้าใจ</small></h2></div>
+      <p><b>MCP = Model Context Protocol</b> ให้ Claude คุยกับ:</p>
+      <ul class="dot"><li>apps</li><li>databases</li><li>APIs</li><li>local files</li><li>external systems</li></ul>
+      <div class="sub3"><div class="card"><p class="k">Content</p>RAG/URL</div><div class="card"><p class="k">Operations</p>file access</div><div class="card"><p class="k">Development</p>code executors</div></div>
+      <p><b>นั่นเปลี่ยนทุกอย่าง</b></p>
+    </section>
+    <section class="p">
+      <div class="ph"><span class="no">06</span><h2>Claude Scheduled Tasks<small>ระบบติดตามและเฝ้าดูด้วย AI</small></h2></div>
+      <p>คนส่วนใหญ่ยังจำทุกอย่างเอง <span class="redline">ทำให้ทำงานได้มากขึ้น</span></p>
+      <div class="sub3">
+        <div class="card"><p class="k">Content</p><ul class="dot"><li>ไอเดีย social</li><li>เตือนอีเมล</li><li>ตาราง newsletter</li></ul></div>
+        <div class="card"><p class="k">Business</p><ul class="dot"><li>ติดตามลูกค้า</li><li>เช็กอินทีม</li><li>ติดตามคู่แข่ง</li><li>อัปเดตโครงการ</li></ul></div>
+        <div class="card"><p class="k">Learning</p><ul class="dot"><li>ทักษะใหม่</li><li>research</li><li>สรุปบทความ</li></ul></div>
+      </div>
+      <p class="k">High-leverage use cases</p>
+      <ul class="dot"><li>ปฏิทิน content รายเดือน</li><li>ติดตามอีเมล</li><li>บันทึกประชุม</li><li>ติดตามคู่แข่ง</li><li>พัฒนาผลิตภัณฑ์</li></ul>
+    </section>
+    <section class="p">
+      <div class="ph"><span class="no">07</span><h2>Claude for Small Businesses<small>ผู้ช่วยธุรกิจครบในที่เดียว</small></h2></div>
+      <p>AI ไม่ได้มีไว้แค่ creator ธุรกิจเล็กทำงานอัตโนมัติได้มาก</p>
+      <div class="sub2">
+        <div class="card"><p class="k">Customer support</p><ul class="dot"><li>FAQs</li><li>ตอบ ticket</li><li>help docs</li></ul></div>
+        <div class="card"><p class="k">Marketing</p><ul class="dot"><li>ไอเดีย content</li><li>โพสต์ social</li><li>campaigns</li></ul></div>
+        <div class="card"><p class="k">Operations</p><ul class="dot"><li>จัดตาราง</li><li>เอกสารภายใน</li></ul></div>
+        <div class="card"><p class="k">Sales</p><ul class="dot"><li>ติดต่อ lead</li><li>อัปเดตดีล</li></ul></div>
+      </div>
+      <div class="card"><p class="k">Big advantage</p>ธุรกิจเล็กเข้าถึงความสามารถ AI ระดับองค์กรได้ <b>นี่คือความได้เปรียบใหญ่</b></div>
+    </section>
+    <section class="p">
+      <div class="ph"><span class="no">08</span><h2>Claude Power Stack<small>ส่วนขยายและเครื่องมือที่ดีที่สุด</small></h2></div>
+      <div><p class="k">Claude Chrome extensions</p>สรุปหน้าเว็บ · ทำงานอัตโนมัติ · ทำงานข้ามแพลตฟอร์ม</div>
+      <div><p class="k">Claude connectors</p>Google Drive · Notion · Slack · GitHub · Gmail · markdown</div>
+      <div><p class="k">Prompt managers</p>บันทึกและจัดระเบียบ · ใช้ซ้ำ · shortcuts · workflow ทีม</div>
+      <div><p class="k">Text expanders</p>ย่อข้อความ · templates · snippets · markdown</div>
+      <div><p class="k">Web browsers</p>web dev · วิจัยคู่แข่ง · สรุป · วิเคราะห์ตลาด · user research</div>
+    </section>
+  </div>
+
+  <div class="row rD">
+    <section class="p">
+      <div class="ph"><span class="no">09</span><h2>The Elite Creator Stack</h2></div>
+      <div class="sub2"><div><p class="k">Input layer</p><ul class="dot"><li>ideas, goals</li><li>audience insights</li><li>content plans</li><li>research notes</li></ul><p class="k">MCP layer</p><p>[อ่านไม่ออก]</p><p class="k">Output layer</p></div>
+        <div><p class="k">Community</p><ul class="dot"><li>engage</li><li>grow</li><li>convert</li></ul></div></div>
+      <p><b>Build → Automate → Scale</b></p>
+    </section>
+    <section class="p">
+      <div class="ph"><span class="no">10</span><h2>The Elite Agency Stack</h2></div>
+      <div class="sub3"><div><p class="k">Sales</p><ul class="dot"><li>outreach</li><li>proposals</li><li>closing</li></ul></div><div><p class="k">Delivery</p><ul class="dot"><li>execution</li><li>tracking</li><li>reporting</li></ul></div><div><p class="k">Operations</p><ul class="dot"><li>SOPs</li><li>automation</li><li>team workflows</li></ul></div></div>
+      <p class="bar">agency ที่เกิดมากับ AI จะทิ้งห่าง agency แบบเดิมไปไกล</p>
+    </section>
+    <section class="p">
+      <p class="k or">Biggest AI mistakes ⚠</p>
+      <ul class="x"><li>prompt แบบตรวจอย่างเดียว</li><li>บริบทอ่อน</li><li>ไม่มี workflow</li><li>อัปโหลดทุกอย่าง</li><li>ใช้ AI อย่างไม่ระวัง</li><li>ให้ AI คิดแทน แทนที่จะขยายความคิด</li></ul>
+    </section>
+    <section class="p">
+      <p class="k or">Final framework</p>
+      <ul class="fw"><li><b>Beginner</b>Chat + Output</li><li><b>Intermediate</b>Projects + Workflows</li><li><b>Advanced</b>Skills + Automations</li><li><b>Elite</b>AI Operating System</li></ul>
+    </section>
+    <section class="p">
+      <p class="k or">Final truth ★</p>
+      <p class="truth">"คนที่ชนะด้วย AI ไม่ได้เขียน prompt เก่งกว่า<em>แต่สร้างระบบดีกว่า"</em></p>
+    </section>
+  </div>
+
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีโดยประมาณของภาพ "Claude: The Complete AI Operating System" (ผู้เขียนไม่ระบุ) · เลขหัวข้อ 06 ซ้ำตามต้นฉบับ · โลโก้แสดงเป็นข้อความ · [อ่านไม่ออก] คือจุดที่ตัวอักษรในต้นฉบับเพี้ยน</p>
+</main>
+
+</body>
+</html>

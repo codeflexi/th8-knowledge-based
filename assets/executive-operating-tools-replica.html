@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10 Executive Operating Tools (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<style>
+/* REPLICATE MODE — layout spec from the attached source image "10 Executive Operating Tools"
+   canvas: landscape, white page; centred title (navy), blue subtitle, one-line description
+   grid: 3 columns × 3 rows of bordered tool panels, each with a coloured number square + coloured title + subtitle
+     r1: 1 priority filter (2×2 value/effort quadrants: blue, green, yellow, red) | 2 kill criteria (7 questions + status dots + continue/review/stop boxes) | 3 complexity index (table + legend)
+     r2: 4 stop/start/continue/accelerate (4 coloured columns) | 5 technical debt portfolio (purple-headed table) | 6 collision map (8×8 dot matrix + legend)
+     r3: 7 decision bottleneck (navy-headed table) | 8 vendor dependency (table) | 9 AI readiness radar (octagon radar + readiness table)
+   full-width: 10 executive "no" framework (7 questions with YES/NO + red decision-rule box); footer strip: how to use · outcomes
+   colours sampled by eye: navy #13306b, blue #1f4fa8, green #2e7d32, orange #ef7d00, purple #5b2d8e, red #d0281f, brown #8a4b12,
+   status red/amber/green, quadrant fills light blue/green/yellow/red. The brand box at bottom right is left out. */
+:root {
+  --bg: #ffffff; --ink: #141b2b; --muted: #4b5568; --line: #c9d2e0; --panel: #ffffff; --head: #13306b; --on-strong: #ffffff;
+  --blue: #1f4fa8; --green: #2e7d32; --orange: #ef7d00; --purple: #5b2d8e; --red: #d0281f; --brown: #8a4b12;
+  --hi: #e0261b; --me: #f0a000; --lo: #2e8b3a; --dot-b: #7a4a1c; --dot-o: #ef7d22;
+  --q-blue: #dde8fa; --q-green: #dcefdc; --q-yellow: #fdf0c8; --q-red: #fbdedb;
+  --radar: rgba(47,98,201,.22); --radar-line: #2f62c9;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141d; --ink: #e9edf4; --muted: #aeb8c8; --line: #2f3a4d; --panel: #151c28; --head: #1d3f80; --on-strong: #ffffff;
+  --blue: #6f9be6; --green: #6cc172; --orange: #f5a04a; --purple: #b291e6; --red: #ef6d64; --brown: #d29b63;
+  --hi: #ff6b5f; --me: #f5bd3a; --lo: #6cc172; --dot-b: #b07a46; --dot-o: #f59a4a;
+  --q-blue: #1b2b48; --q-green: #183322; --q-yellow: #3a3216; --q-red: #3d1f1d;
+  --radar: rgba(111,155,230,.25); --radar-line: #6f9be6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f141d; --ink: #e9edf4; --muted: #aeb8c8; --line: #2f3a4d; --panel: #151c28; --head: #1d3f80; --on-strong: #ffffff;
+  --blue: #6f9be6; --green: #6cc172; --orange: #f5a04a; --purple: #b291e6; --red: #ef6d64; --brown: #d29b63;
+  --hi: #ff6b5f; --me: #f5bd3a; --lo: #6cc172; --dot-b: #b07a46; --dot-o: #f59a4a;
+  --q-blue: #1b2b48; --q-green: #183322; --q-yellow: #3a3216; --q-red: #3d1f1d;
+  --radar: rgba(111,155,230,.25); --radar-line: #6f9be6; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.4;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 28px; }
+.wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 10px; }
+h1, h2, h3 { margin: 0; }
+.head { text-align: center; display: grid; gap: 4px; }
+.head h1 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; color: var(--head); letter-spacing: .01em; line-height: 1.05; }
+.head .s1 { font-size: clamp(14px, 1.7vw, 19px); font-weight: 700; color: var(--blue); }
+.head .s2 { font-size: clamp(13px, 1.5vw, 17px); }
+.grid { display: grid; grid-template-columns: minmax(0,0.92fr) minmax(0,1.18fr) minmax(0,1.1fr); gap: 8px; }
+.p { border: 1.5px solid var(--line); border-radius: 6px; background: var(--panel); padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.ph { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 2px 10px; align-items: center; }
+.no { grid-row: 1 / 3; width: 34px; height: 34px; background: var(--c); color: var(--on-strong); display: grid; place-items: center; font-weight: 700; font-size: 20px; border-radius: 3px; }
+.ph h3 { color: var(--c); font-size: 17px; letter-spacing: .02em; text-transform: uppercase; line-height: 1.15; }
+.ph p { margin: 0; font-size: 13px; }
+.cb { --c: var(--blue); } .cg { --c: var(--green); } .co { --c: var(--orange); } .cp { --c: var(--purple); } .cr { --c: var(--red); } .cn { --c: var(--brown); } .ch { --c: var(--head); }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th { background: var(--head); color: var(--on-strong); font-weight: 600; font-size: 11px; text-transform: uppercase; padding: 5px 6px; text-align: center; letter-spacing: .02em; }
+thead th:first-child { text-align: left; }
+td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+td:first-child { text-align: left; }
+.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bott th { font-size: 9.5px; padding: 4px 3px; }
+.bott td { padding: 4px 3px; font-size: 12px; }
+.hi { color: var(--hi); font-weight: 600; } .me { color: var(--me); font-weight: 600; } .lo { color: var(--lo); font-weight: 600; }
+.tu { color: var(--hi); font-weight: 700; } .tf { color: var(--me); font-weight: 700; } .td { color: var(--lo); font-weight: 700; }
+.d { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: middle; }
+.d.r { background: var(--hi); } .d.y { background: var(--me); } .d.g { background: var(--lo); } .d.b { background: var(--dot-b); } .d.o { background: var(--dot-o); }
+.legend { border: 1px solid var(--line); border-radius: 4px; padding: 8px; display: grid; gap: 5px; font-size: 12px; align-content: start; }
+.legend b { font-size: 12px; }
+.side { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: start; }
+
+/* 1 quadrants */
+.quad { display: grid; grid-template-columns: 22px minmax(0,1fr) minmax(0,1fr); grid-template-rows: auto auto auto; gap: 6px; }
+.quad .ya { grid-row: 1 / 3; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 11px; font-weight: 600; }
+.qd { border-radius: 5px; padding: 8px; text-align: center; font-size: 12px; border: 1px solid var(--line); }
+.qd b { display: block; font-size: 13px; text-transform: uppercase; margin-bottom: 2px; }
+.qa { background: var(--q-blue); } .qa b { color: var(--blue); }
+.qs { background: var(--q-green); } .qs b { color: var(--green); }
+.qe { background: var(--q-yellow); } .qe b { color: var(--orange); }
+.qr { background: var(--q-red); } .qr b { color: var(--red); }
+.quad .xa { grid-column: 2 / 4; display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; }
+/* 2 kill */
+.kill { display: grid; grid-template-columns: minmax(0,1fr) 108px; gap: 8px; }
+.kill td:first-child { width: 22px; }
+.kill td:nth-child(2) { text-align: left; }
+.dec { display: grid; gap: 6px; align-content: start; }
+.dec div { border-radius: 5px; padding: 8px 4px; text-align: center; font-size: 12px; }
+.dec b { display: block; font-size: 13px; }
+.dec .c1 { background: var(--q-green); } .dec .c1 b { color: var(--green); }
+.dec .c2 { background: var(--q-yellow); } .dec .c2 b { color: var(--orange); }
+.dec .c3 { background: var(--q-red); } .dec .c3 b { color: var(--red); }
+/* 4 columns */
+.sscan { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; }
+.sc { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.sc b { display: block; background: var(--k); color: var(--on-strong); text-align: center; padding: 5px 2px; font-size: 11px; letter-spacing: .01em; }
+.sc ul { margin: 0; padding: 8px 8px 8px 22px; display: grid; gap: 4px; font-size: 12px; }
+.k1 { --k: var(--red); } .k2 { --k: var(--green); } .k3 { --k: var(--blue); } .k4 { --k: var(--orange); }
+.debt thead th { background: var(--purple); }
+.cm th { font-size: 11px; font-weight: 600; padding: 3px; }
+.cm thead th { background: transparent; color: var(--ink); text-transform: none; }
+.cm tbody th { text-align: left; }
+.cm td { padding: 4px 1px; color: var(--muted); }
+.cm th { font-size: 10px; }
+.side.st { grid-template-columns: minmax(0,1fr); }
+.side.st .legend { grid-template-columns: repeat(4, auto); justify-content: start; gap: 4px 14px; }
+.vend th, .debt th { font-size: 9.5px; padding: 4px 3px; }
+.debt td { padding: 4px 3px; font-size: 12px; }
+.vend td { padding: 4px 3px; font-size: 12px; }
+td:first-child { white-space: nowrap; }
+/* 9 radar */
+.radar { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 8px; align-items: center; }
+.radar svg { width: 100%; height: auto; max-width: 340px; }
+.radar .ring { fill: none; stroke: var(--line); stroke-width: 1; }
+.radar .shape { fill: var(--radar); stroke: var(--radar-line); stroke-width: 2; }
+.radar text { font-family: var(--font); font-size: 11px; fill: var(--ink); }
+.rt thead th { background: transparent; color: var(--ink); border-bottom: 1px solid var(--line); }
+/* 10 */
+.no10 { display: grid; grid-template-columns: minmax(0,200px) minmax(0,1fr) minmax(0,190px); gap: 12px; align-items: center; }
+.qs7 { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 0; }
+.nq { display: grid; gap: 3px; justify-items: center; text-align: center; padding: 0 6px; border-left: 1px solid var(--line); font-size: 12px; }
+.nq b { font-size: 18px; }
+.nq em { font-style: normal; display: flex; gap: 6px; margin-top: 4px; }
+.nq u { text-decoration: none; border: 1px solid var(--line); padding: 1px 8px; font-weight: 600; font-size: 11px; }
+.rule { border: 1.5px solid var(--red); border-radius: 6px; padding: 10px; font-size: 13px; }
+.rule b { color: var(--red); display: block; text-transform: uppercase; font-size: 12px; margin-bottom: 4px; }
+.foot { display: grid; grid-template-columns: auto minmax(0,1fr) auto minmax(0,1fr); gap: 10px 22px; align-items: center; border: 1.5px solid var(--line); border-radius: 6px; padding: 10px 16px; }
+.foot h3 { font-size: 13px; text-transform: uppercase; }
+.foot ul { margin: 0; padding-left: 18px; font-size: 12.5px; display: grid; gap: 2px; }
+.credit { text-align: center; font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .no10 { grid-template-columns: minmax(0,1fr); }
+  .qs7 { grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 10px; }
+  .foot { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: minmax(0,1fr); }
+  .side, .radar, .kill { grid-template-columns: minmax(0,1fr); }
+  .dec { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .sscan { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .qs7 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  table { min-width: 420px; }
+  .cm { min-width: 460px; }
+  .kill table, .rt { min-width: 0; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="head">
+    <h1>10 EXECUTIVE OPERATING TOOLS</h1>
+    <div class="s1">เครื่องมือสำหรับ CIO และผู้บริหารสูงสุด · ใช้ทุกสัปดาห์ ตัดสินใจฉลาดขึ้น ส่งมอบได้ดีขึ้น</div>
+    <div class="s2">เครื่องมือหน้าเดียวเพื่อการตัดสินใจที่ดีขึ้น บริหารความเสี่ยง ลงทุนให้คุ้ม และเร่งผลลัพธ์ทางธุรกิจ</div>
+  </header>
+
+  <div class="grid">
+    <section class="p cb">
+      <div class="ph"><span class="no">1</span><h3>CIO Priority Filter</h3><p>โฟกัสสิ่งที่สำคัญในไตรมาสนี้</p></div>
+      <div class="quad">
+        <span class="ya">Strategic Value (สูง → ต่ำ)</span>
+        <div class="qd qa"><b>Accelerate</b>มูลค่าสูง แรงน้อย<br>ทำเลย</div>
+        <div class="qd qs"><b>Strategic Bets</b>มูลค่าสูง แรงมาก<br>วางแผนและลงทุน</div>
+        <div class="qd qe"><b>Delegate</b>มูลค่าต่ำ แรงน้อย<br>มอบให้คนอื่น</div>
+        <div class="qd qr"><b>Reconsider</b>มูลค่าต่ำ แรงมาก<br>เลื่อนหรือตัดทิ้ง</div>
+        <span></span><div class="xa"><span>LOW</span><span>Delivery Effort</span><span>HIGH</span></div>
+      </div>
+    </section>
+
+    <section class="p cg">
+      <div class="ph"><span class="no">2</span><h3>Investment Kill Criteria</h3><p>ใช้ก่อนตัดสินใจทำโครงการต่อ</p></div>
+      <div class="kill">
+        <table><thead><tr><th></th><th style="text-align:left">คำถาม</th><th>Status</th></tr></thead><tbody><tr><td class="n">1</td><td>Business case ยังใช้ได้?</td><td><i class="d g"></i></td></tr><tr><td class="n">2</td><td>ผู้บริหารที่สนับสนุนยังเอาด้วย?</td><td><i class="d g"></i></td></tr><tr><td class="n">3</td><td>ผลประโยชน์ยังทำได้จริง?</td><td><i class="d y"></i></td></tr><tr><td class="n">4</td><td>Architecture ยังสอดคล้อง?</td><td><i class="d y"></i></td></tr><tr><td class="n">5</td><td>เทคโนโลยียังไปต่อได้?</td><td><i class="d r"></i></td></tr><tr><td class="n">6</td><td>ความเสี่ยงยอมรับได้?</td><td><i class="d r"></i></td></tr><tr><td class="n">7</td><td>งบยังอยู่ในกรอบ?</td><td><i class="d r"></i></td></tr></tbody></table>
+        <div class="dec"><div class="c1"><b>CONTINUE</b>เขียวทั้งหมด</div><div class="c2"><b>REVIEW</b>มีเหลืองข้อใดข้อหนึ่ง</div><div class="c3"><b>STOP</b>มีแดงข้อใดข้อหนึ่ง</div></div>
+      </div>
+    </section>
+
+    <section class="p ch">
+      <div class="ph"><span class="no">3</span><h3>Executive Technology Complexity Index</h3><p>ความซับซ้อนช่วยหรือทำร้ายตรงไหน</p></div>
+      <div class="side">
+        <div class="tw"><table><thead><tr><th>Domain</th><th>Complexity</th><th>Trend</th><th>Impact</th></tr></thead><tbody><tr><td>Applications</td><td><span class="hi">High</span></td><td><span class="tu">↑</span></td><td><span class="hi">High</span></td></tr><tr><td>Data</td><td><span class="me">Medium</span></td><td><span class="tf">→</span></td><td><span class="hi">High</span></td></tr><tr><td>Integrations</td><td><span class="hi">High</span></td><td><span class="tu">↑</span></td><td><span class="hi">High</span></td></tr><tr><td>Cloud</td><td><span class="me">Medium</span></td><td><span class="tf">→</span></td><td><span class="me">Medium</span></td></tr><tr><td>Security</td><td><span class="me">Medium</span></td><td><span class="tu">↑</span></td><td><span class="hi">High</span></td></tr><tr><td>Vendors</td><td><span class="hi">High</span></td><td><span class="tu">↑</span></td><td><span class="hi">High</span></td></tr><tr><td>AI</td><td><span class="me">Medium</span></td><td><span class="tf">→</span></td><td><span class="me">Medium</span></td></tr><tr><td>Legacy</td><td><span class="hi">High</span></td><td><span class="td">↓</span></td><td><span class="hi">High</span></td></tr></tbody></table></div>
+        <div class="legend"><b>COMPLEXITY</b><span><i class="d g"></i> Low</span><span><i class="d y"></i> Medium</span><span><i class="d r"></i> High</span><b>TREND</b><span><span class="tu">↑</span> แย่ลง</span><span><span class="tf">→</span> คงที่</span><span><span class="td">↓</span> ดีขึ้น</span></div>
+      </div>
+    </section>
+
+    <section class="p co">
+      <div class="ph"><span class="no">4</span><h3>Stop / Start / Continue / Accelerate</h3><p>ทบทวนทุกโครงการรายไตรมาส</p></div>
+      <div class="sscan">
+        <div class="sc k1"><b>STOP</b><ul><li>มูลค่าต่ำ</li><li>ต้นทุนสูง</li><li>ผลกระทบต่ำ</li><li>ไม่สอดคล้อง</li></ul></div>
+        <div class="sc k2"><b>START</b><ul><li>โอกาสใหม่</li><li>Quick wins</li><li>Capability gaps</li><li>นวัตกรรม</li></ul></div>
+        <div class="sc k3"><b>CONTINUE</b><ul><li>ตามแผน</li><li>ส่งมอบมูลค่า</li><li>คุมความเสี่ยง</li><li>Optimise</li></ul></div>
+        <div class="sc k4"><b>ACCELERATE</b><ul><li>ผลกระทบสูง</li><li>ROI สูง</li><li>Strategic bets</li><li>ขยายเลย</li></ul></div>
+      </div>
+    </section>
+
+    <section class="p cp">
+      <div class="ph"><span class="no">5</span><h3>Executive Technical Debt Portfolio</h3><p>เห็นหนี้ เข้าใจผลกระทบ แล้วลงมือ</p></div>
+      <div class="tw"><table class="debt"><thead><tr><th>Capability Area</th><th>Debt Level</th><th>Business Impact</th><th>Cost of Delay</th><th>Action</th></tr></thead><tbody><tr><td>Customer Experience</td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td>Modernise</td></tr><tr><td>Finance</td><td><span class="me">Medium</span></td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td>Optimise</td></tr><tr><td>Operations</td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td>Rationalise</td></tr><tr><td>Supply Chain</td><td><span class="me">Medium</span></td><td><span class="me">Medium</span></td><td><span class="me">Medium</span></td><td>Optimise</td></tr><tr><td>Data</td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td>Invest</td></tr><tr><td>Cyber</td><td><span class="me">Medium</span></td><td><span class="hi">High</span></td><td><span class="me">Medium</span></td><td>Strengthen</td></tr><tr><td>Cloud</td><td><span class="me">Medium</span></td><td><span class="me">Medium</span></td><td><span class="me">Medium</span></td><td>Optimise</td></tr><tr><td>AI</td><td><span class="me">Medium</span></td><td><span class="me">Medium</span></td><td><span class="hi">High</span></td><td>Build</td></tr></tbody></table></div>
+    </section>
+
+    <section class="p cg">
+      <div class="ph"><span class="no">6</span><h3>Transformation Collision Map</h3><p>เห็น dependency หลีกเลี่ยงการชน เรียงลำดับให้ดีขึ้น</p></div>
+      <div class="side st">
+        <div class="tw"><table class="cm"><thead><tr><th></th><th>ERP</th><th>CRM</th><th>AI</th><th>Cloud</th><th>Cyber</th><th>Data</th><th>Integration</th><th>People</th></tr></thead><tbody><tr><th>ERP</th><td>—</td><td><i class="d r"></i></td><td><i class="d y"></i></td><td><i class="d g"></i></td><td><i class="d r"></i></td><td>—</td><td>—</td><td>—</td></tr><tr><th>CRM</th><td>—</td><td><i class="d y"></i></td><td><i class="d b"></i></td><td><i class="d g"></i></td><td><i class="d r"></i></td><td><i class="d b"></i></td><td>—</td><td>—</td></tr><tr><th>AI</th><td>—</td><td><i class="d y"></i></td><td><i class="d r"></i></td><td><i class="d g"></i></td><td><i class="d r"></i></td><td><i class="d b"></i></td><td>—</td><td><i class="d y"></i></td></tr><tr><th>Cloud</th><td>—</td><td>—</td><td><i class="d r"></i></td><td>—</td><td><i class="d r"></i></td><td><i class="d r"></i></td><td><i class="d b"></i></td><td><i class="d g"></i></td></tr><tr><th>Cyber</th><td>—</td><td><i class="d g"></i></td><td><i class="d g"></i></td><td><i class="d y"></i></td><td>—</td><td><i class="d g"></i></td><td><i class="d r"></i></td><td>—</td></tr><tr><th>Data</th><td>—</td><td><i class="d g"></i></td><td><i class="d r"></i></td><td>—</td><td><i class="d y"></i></td><td><i class="d r"></i></td><td><i class="d r"></i></td><td><i class="d g"></i></td></tr><tr><th>Integration</th><td>—</td><td><i class="d g"></i></td><td><i class="d r"></i></td><td>—</td><td><i class="d r"></i></td><td><i class="d o"></i></td><td><i class="d r"></i></td><td><i class="d g"></i></td></tr><tr><th>People</th><td>—</td><td>—</td><td><i class="d y"></i></td><td><i class="d o"></i></td><td><i class="d y"></i></td><td>—</td><td><i class="d y"></i></td><td><i class="d g"></i></td></tr></tbody></table></div>
+        <div class="legend"><span><i class="d r"></i> ชนสูง</span><span><i class="d y"></i> ชนปานกลาง</span><span><i class="d g"></i> ต่ำ / จัดการได้</span><span>— ไม่มีผลโดยตรง</span></div>
+      </div>
+    </section>
+
+    <section class="p ch">
+      <div class="ph"><span class="no">7</span><h3>Decision Bottleneck Map</h3><p>การตัดสินใจช้าลงตรงไหน</p></div>
+      <div class="tw"><table class="bott"><thead><tr><th>Decision Layer</th><th>Avg. Delay</th><th>Decision Quality</th><th>Escalation Rate</th></tr></thead><tbody><tr><td>Business Unit</td><td class="n">2.1 วัน</td><td>Medium</td><td class="n">5%</td></tr><tr><td>PMO</td><td class="n">3.4 วัน</td><td>Medium</td><td class="n">12%</td></tr><tr><td>Enterprise Architecture</td><td class="n">4.2 วัน</td><td>High</td><td class="n">8%</td></tr><tr><td>Security</td><td class="n">5.6 วัน</td><td>High</td><td class="n">15%</td></tr><tr><td>Procurement</td><td class="n">6.8 วัน</td><td>Medium</td><td class="n">18%</td></tr><tr><td>Legal</td><td class="n">4.1 วัน</td><td>High</td><td class="n">10%</td></tr><tr><td>CIO Office</td><td class="n">2.3 วัน</td><td>High</td><td class="n">5%</td></tr><tr><td>Board / Executive</td><td class="n">7.2 วัน</td><td>High</td><td class="n">20%</td></tr></tbody></table></div>
+    </section>
+
+    <section class="p cr">
+      <div class="ph"><span class="no">8</span><h3>Vendor Dependency Dashboard</h3><p>รู้ว่าพึ่งใคร ลดความเสี่ยง</p></div>
+      <div class="tw"><table class="vend"><thead><tr><th>Vendor</th><th>Business Dependence</th><th>Tech Dependence</th><th>Exit Complexity</th><th>Renewal Risk</th><th>Negotiation Leverage</th></tr></thead><tbody><tr><td>Vendor A</td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td><span class="hi">Low</span></td></tr><tr><td>Vendor B</td><td><span class="me">Medium</span></td><td><span class="hi">High</span></td><td><span class="me">Medium</span></td><td><span class="me">Medium</span></td><td><span class="me">Medium</span></td></tr><tr><td>Vendor C</td><td><span class="hi">High</span></td><td><span class="me">Medium</span></td><td><span class="hi">High</span></td><td><span class="hi">High</span></td><td><span class="hi">Low</span></td></tr><tr><td>Vendor D</td><td><span class="lo">Low</span></td><td><span class="me">Medium</span></td><td><span class="lo">Low</span></td><td><span class="lo">Low</span></td><td><span class="lo">High</span></td></tr><tr><td>Vendor E</td><td><span class="me">Medium</span></td><td><span class="lo">Low</span></td><td><span class="lo">Low</span></td><td><span class="me">Medium</span></td><td><span class="lo">High</span></td></tr></tbody></table></div>
+    </section>
+
+    <section class="p cn">
+      <div class="ph"><span class="no">9</span><h3>AI Readiness Radar</h3><p>ดูความพร้อม AI ในภาพเดียว</p></div>
+      <div class="radar"><svg viewBox="-24 0 348 245" role="img" aria-label="AI readiness radar ตัวอย่าง 8 แกน"><polygon class="ring" points="150.0,92.7 169.3,100.7 177.3,120.0 169.3,139.3 150.0,147.3 130.7,139.3 122.7,120.0 130.7,100.7"/><polygon class="ring" points="150.0,65.3 188.7,81.3 204.7,120.0 188.7,158.7 150.0,174.7 111.3,158.7 95.3,120.0 111.3,81.3"/><polygon class="ring" points="150.0,38.0 208.0,62.0 232.0,120.0 208.0,178.0 150.0,202.0 92.0,178.0 68.0,120.0 92.0,62.0"/><line class="ring" x1="150" y1="120" x2="150.0" y2="38.0"/><line class="ring" x1="150" y1="120" x2="208.0" y2="62.0"/><line class="ring" x1="150" y1="120" x2="232.0" y2="120.0"/><line class="ring" x1="150" y1="120" x2="208.0" y2="178.0"/><line class="ring" x1="150" y1="120" x2="150.0" y2="202.0"/><line class="ring" x1="150" y1="120" x2="92.0" y2="178.0"/><line class="ring" x1="150" y1="120" x2="68.0" y2="120.0"/><line class="ring" x1="150" y1="120" x2="92.0" y2="62.0"/><polygon class="shape" points="150.0,58.5 196.4,73.6 215.6,120.0 193.5,163.5 150.0,165.1 126.8,143.2 100.8,120.0 115.2,85.2"/><text x="150.0" y="24.0" text-anchor="middle">Data</text><text x="220.7" y="53.3" text-anchor="start">People</text><text x="250.0" y="124.0" text-anchor="start">Governance</text><text x="220.7" y="194.7" text-anchor="start">Architecture</text><text x="150.0" y="224.0" text-anchor="middle">Security</text><text x="79.3" y="194.7" text-anchor="end">Technology</text><text x="50.0" y="124.0" text-anchor="end">Funding</text><text x="79.3" y="43.3" text-anchor="end">Business</text><text x="79.3" y="59.3" text-anchor="end">Demand</text></svg>
+        <table class="rt"><thead><tr><th>Readiness</th><th>Score</th></tr></thead><tbody><tr><td class="lo">High</td><td class="lo">Green</td></tr><tr><td>Medium</td><td class="me">Amber</td></tr><tr><td>Low</td><td class="hi">Red</td></tr></tbody></table>
+      </div>
+    </section>
+  </div>
+
+  <section class="p ch">
+    <div class="no10">
+      <div class="ph"><span class="no">10</span><h3>Executive “No” Framework</h3><p>ถามก่อนตอบ YES</p></div>
+      <div class="qs7"><div class="nq"><b>1</b><span>ซ้ำกับ capability ที่มีอยู่?</span><em><u>YES</u><u>NO</u></em></div><div class="nq"><b>2</b><span>เพิ่มความซับซ้อน?</span><em><u>YES</u><u>NO</u></em></div><div class="nq"><b>3</b><span>สอดคล้องกับกลยุทธ์?</span><em><u>YES</u><u>NO</u></em></div><div class="nq"><b>4</b><span>แพลตฟอร์มเดิมทำได้ไหม?</span><em><u>YES</u><u>NO</u></em></div><div class="nq"><b>5</b><span>ยกระดับ capability?</span><em><u>YES</u><u>NO</u></em></div><div class="nq"><b>6</b><span>ดูแลได้อย่างมีประสิทธิภาพ?</span><em><u>YES</u><u>NO</u></em></div><div class="nq"><b>7</b><span>ลดหนี้เทคนิค?</span><em><u>YES</u><u>NO</u></em></div></div>
+      <div class="rule"><b>Decision rule</b>ถ้าตอบ NO ตั้งแต่ 4 ข้อขึ้นไป อย่าอนุมัติ</div>
+    </div>
+  </section>
+
+  <section class="foot">
+    <h3>วิธีใช้</h3>
+    <ul><li>ใช้ทุกสัปดาห์ในการประชุมผู้บริหาร</li><li>ตัดสินใจได้เร็วและชัดขึ้น</li><li>โฟกัสที่มูลค่า ลดความเสี่ยง</li></ul>
+    <h3>ผลลัพธ์</h3>
+    <ul><li>เลือกการลงทุนได้ดีขึ้น</li><li>ความเสี่ยงและต้นทุนลดลง</li><li>[อ่านไม่ออก]</li><li>ภูมิทัศน์เทคโนโลยีเรียบง่ายขึ้น</li><li>ผลลัพธ์ทางธุรกิจดีขึ้น</li></ul>
+  </section>
+
+  <p class="credit">ฉบับแปลภาษาไทย อ้างอิงโครงและสีจากภาพ "10 Executive Operating Tools" ของ Transform Partner · ตัวเลขและสีในตารางเป็นข้อมูลตัวอย่างตามต้นฉบับ · รูปร่างกราฟ radar ประมาณจากภาพ · ไม่ได้ใส่กล่องแบรนด์ของต้นฉบับ</p>
+</main>
+
+</body>
+</html>

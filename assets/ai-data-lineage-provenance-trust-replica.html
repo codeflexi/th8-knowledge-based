@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Data Lineage (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* REPLICATE MODE (Series 28, same visual system as Series 30). Rows: header · Objective | Key Terms(4) · Lineage 6 boxes with arrows | Controls table · Requirements | Evidence checklist | Framework mapping · Scenario | navy Key Takeaways. Original Series 30 notes follow: Layout spec from the source (light, ~1280x850, navy/blue, very dense):
+   - header: navy band with light-blue series pill, white title, light-blue subtitle; right white box with target/people icon + one-line purpose
+   - row 1: Objective (navy pill + text) | Key Terms (3 terms with icons)
+   - row 2: TOM at a Glance (3 side labels · pyramid of 3 layers · Core Components checklist) | Three Lines table (Line badge · Who · Responsibilities · Examples)
+   - row 3: Decision Rights table | RACI table | Governance Gates G1–G5 chevrons with bullets
+   - row 4: Escalation 5 boxes with arrows | Control Ownership table | Framework Mapping | Key Takeaways
+   - footer: navy "Glossary of Key Abbreviations" label + 10 items
+   - every panel: white body, thin blue border, navy header strip with white text and icon */
+:root { color-scheme: light;
+  --page:#f4f7fc; --ink:#0f1f3d; --muted:#3c4b66; --navy:#0f2a5c; --blue:#1f4e9c; --mid:#4a7cc7; --pale:#e6eefa; --pale2:#f3f7fd; --line:#a9bfdf; --white:#fff; --check:#1f4e9c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; font-size:12.5px; line-height:1.35; }
+.wrap { max-width:1320px; margin:0 auto; padding-block:14px 0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; }
+
+.hdr { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:10px; align-items:stretch; }
+.hdr .band { background:var(--navy); color:var(--white); padding:10px 18px 12px; border-radius:0 0 40px 0; }
+.hdr .pill { display:inline-block; background:var(--mid); color:#fff; font-weight:700; padding:3px 12px; border-radius:3px; font-size:13px; letter-spacing:.02em; }
+.hdr h1 { margin:6px 0 2px; font-size:32px; line-height:1.1; font-weight:800; }
+.hdr .sub { color:#a9c6f2; font-size:18px; font-weight:700; }
+.hdr .side { display:flex; gap:12px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 12px; font-size:13.5px; font-weight:600; }
+.hdr .side .ms { font-size:46px; color:var(--blue); }
+
+.g { display:grid; gap:10px; margin-top:10px; }
+.r1 { grid-template-columns:minmax(0,1fr) minmax(0,2fr); }
+.r2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.r3 { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr); }
+.r4 { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.75fr) minmax(0,.8fr); }
+
+.p { background:var(--white); border:1px solid var(--line); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
+.p .h { background:var(--navy); color:#fff; font-weight:700; font-size:15px; padding:6px 12px; display:flex; gap:8px; align-items:center; }
+.p .h .ms { color:#fff; font-size:20px; }
+.p .h small { font-weight:400; font-size:13px; opacity:.85; }
+.p .b { padding:8px 10px; flex:1; min-width:0; }
+
+.obj { display:flex; gap:12px; align-items:center; padding:10px; }
+.obj .tag { background:var(--blue); color:#fff; border-radius:6px; padding:8px 12px; font-weight:800; font-size:19px; display:flex; gap:8px; align-items:center; flex:none; }
+.obj .tag .ms { color:#fff; font-size:24px; }
+.obj p { margin:0; font-size:13.5px; }
+.terms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.terms div { display:flex; gap:8px; }
+.terms .ms { font-size:30px; color:var(--blue); flex:none; }
+.terms b { display:block; font-size:13.5px; }
+
+.glance { display:grid; grid-template-columns:120px minmax(0,1fr) 175px; gap:8px; align-items:center; }
+.side3 { display:grid; gap:6px; }
+.side3 div { background:var(--pale); border-radius:4px; padding:6px; display:flex; gap:6px; align-items:center; }
+.side3 .ms { color:var(--blue); font-size:22px; }
+.side3 b { display:block; font-size:12.5px; }
+.side3 small { font-size:10.5px; color:var(--muted); }
+.pyr { display:grid; gap:3px; justify-items:center; text-align:center; }
+.pyr .top { display:flex; flex-direction:column; align-items:center; font-weight:700; font-size:12px; color:var(--navy); }
+.pyr .top .ms { font-size:30px; color:var(--navy); }
+.pyr .lay { color:#fff; padding:5px 8px; font-weight:700; font-size:12.5px; }
+.pyr .lay small { display:block; font-weight:400; font-size:10px; opacity:.92; }
+.pyr .l1 { width:62%; background:var(--navy); } .pyr .l2 { width:80%; background:var(--blue); } .pyr .l3 { width:98%; background:var(--mid); }
+.cc { border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+.cc .ch { background:var(--navy); color:#fff; font-weight:700; padding:4px 8px; font-size:12.5px; }
+.cc div:not(.ch) { display:flex; gap:6px; padding:3px 6px; font-size:11.5px; align-items:center; border-bottom:1px solid var(--pale); }
+.cc .ms { font-size:16px; color:#fff; background:var(--check); border-radius:3px; }
+
+table.x { width:100%; border-collapse:collapse; font-size:11.5px; }
+table.x th { background:var(--pale); color:var(--navy); font-weight:700; padding:5px 6px; border:1px solid var(--line); text-align:center; }
+table.x td { padding:4px 6px; border:1px solid var(--line); vertical-align:top; }
+table.x td.c { text-align:center; font-weight:700; }
+.lineb { background:var(--blue); color:#fff; font-weight:800; font-size:15px; text-align:center; border-radius:4px; padding:6px 4px; line-height:1.05; }
+.lineb small { display:block; font-size:11px; }
+table.x ul { margin:0; padding-left:14px; }
+.legend { font-size:10.5px; color:var(--muted); margin-top:5px; display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; }
+
+.gates { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; }
+.gt { display:flex; flex-direction:column; gap:4px; align-items:center; text-align:center; }
+.gt .ms { color:var(--navy); font-size:26px; }
+.gt .chev { width:100%; background:var(--mid); color:#fff; font-weight:700; font-size:11.5px; padding:5px 6px 5px 10px; clip-path:polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 10% 50%); line-height:1.15; }
+.gt .chev b { display:block; font-size:13px; }
+.gt:nth-child(1) .chev { background:var(--blue); clip-path:polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
+.gt ul { margin:0; padding-left:12px; text-align:left; font-size:10.5px; }
+
+.esc { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+.esc div { background:var(--pale); border-radius:4px; padding:6px 4px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10.5px; position:relative; }
+.esc .ms { font-size:26px; color:var(--navy); }
+.esc b { font-size:12.5px; color:var(--navy); }
+
+.fmap { display:grid; gap:5px; }
+.fmap div { display:grid; grid-template-columns:78px minmax(0,1fr); gap:6px; align-items:center; font-size:10.5px; }
+.fmap b { background:var(--pale); border:1px solid var(--line); border-radius:3px; padding:4px; text-align:center; font-size:11.5px; color:var(--navy); }
+.kt { display:grid; gap:5px; }
+.kt div { display:flex; gap:6px; font-size:11.5px; }
+.kt .ms { font-size:16px; color:#fff; background:var(--check); border-radius:3px; flex:none; height:16px; }
+
+.gloss { margin-top:10px; display:grid; grid-template-columns:170px repeat(10,minmax(0,1fr)); border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff; }
+.gloss .gl { background:var(--navy); color:#fff; font-weight:800; font-size:15px; padding:8px 10px; display:flex; align-items:center; }
+.gloss div:not(.gl) { padding:6px; font-size:10.5px; border-left:1px solid var(--line); }
+.gloss b { color:var(--navy); }
+.credit { font-size:12px; color:var(--muted); padding:12px 0 26px; line-height:1.6; font-family:"Prompt",sans-serif; }
+
+@media (max-width:1000px) {
+  .hdr, .r1, .r2, .r3, .r4 { grid-template-columns:minmax(0,1fr); }
+  .gloss { grid-template-columns:repeat(2,minmax(0,1fr)); } .gloss .gl { grid-column:1 / -1; }
+  .terms { grid-template-columns:1fr; }
+  .glance { grid-template-columns:minmax(0,1fr); }
+  .tw { overflow-x:auto; } .tw table { min-width:560px; }
+  .gates, .esc { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+.r5 { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); }
+.r6 { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); }
+.r7 { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); }
+.terms4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.terms4 div { display:flex; gap:8px; }
+.terms4 .ms { font-size:30px; color:var(--blue); flex:none; }
+.terms4 b { display:block; font-size:13px; }
+.lin { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; position:relative; }
+.lin div { background:var(--pale); border-radius:6px; padding:8px 4px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:10.5px; position:relative; }
+.lin div:not(:last-child)::after { content:"→"; position:absolute; right:-13px; top:30%; color:var(--navy); font-weight:700; font-size:16px; }
+.lin .ms { font-size:34px; color:var(--navy); }
+.lin b { font-size:12.5px; color:var(--navy); }
+.req { display:grid; gap:4px; }
+.req div { display:grid; grid-template-columns:24px 110px minmax(0,1fr); gap:6px; align-items:center; border-bottom:1px solid var(--pale); padding:3px 0; font-size:11.5px; }
+.req .ms { color:var(--blue); font-size:20px; }
+.req b { font-size:12px; color:var(--navy); }
+.evd { display:grid; gap:5px; }
+.evd div { display:flex; gap:6px; font-size:11.5px; align-items:flex-start; }
+.evd .ms { font-size:16px; color:var(--blue); border:1.5px solid var(--blue); border-radius:3px; flex:none; }
+.scn { display:flex; gap:12px; align-items:center; }
+.scn .ms { font-size:56px; color:var(--navy); flex:none; }
+.ktn { background:var(--navy); color:#fff; border-radius:6px; display:grid; grid-template-columns:190px minmax(0,1fr); gap:10px; padding:10px 14px; align-items:center; }
+.ktn .t { display:flex; gap:10px; align-items:center; font-weight:800; font-size:20px; line-height:1.1; }
+.ktn .t .ms { color:#fff; font-size:40px; }
+.ktn ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; font-size:12.5px; }
+.ktn li { display:flex; gap:8px; align-items:flex-start; }
+.ktn li .ms { color:var(--navy); background:#fff; border-radius:3px; font-size:16px; flex:none; }
+@media (max-width:1000px) {
+  .r5, .r6, .r7 { grid-template-columns:minmax(0,1fr); }
+  .terms4 { grid-template-columns:1fr 1fr; }
+  .lin { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .lin div:nth-child(3)::after { display:none; }
+  .ktn { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="hdr">
+    <div class="band"><span class="pill">AI GOVERNANCE IN PRACTICE – Series 28</span><h1>AI Data Lineage, Provenance &amp; Trust Controls</h1><div class="sub">ทำให้ผลลัพธ์ของ AI ตามรอยได้ เชื่อถือได้ และถูกกฎ</div></div>
+    <div class="side"><span class="ms" aria-hidden="true">database</span><span>สร้างความไว้ใจใน AI ด้วยการรู้ว่าข้อมูลมาจากไหน ถูกใช้อย่างไร อะไรเปลี่ยน และเชื่อได้หรือไม่</span></div>
+  </div>
+
+  <div class="g r1">
+    <div class="p"><div class="obj"><span class="tag"><span class="ms" aria-hidden="true">track_changes</span>Objective</span><p>ตามรอยได้ตลอดสาย และให้ความเชื่อมั่นต่อข้อมูลที่ใช้สร้าง รัน และปรับปรุงระบบ AI อย่างต่อเนื่อง</p></div></div>
+    <div class="p"><div class="h">Key Terms <small>(ภาพรวมเร็ว)</small></div><div class="b terms4">
+      <div><span class="ms" aria-hidden="true">account_tree</span><span><b>Data Lineage</b>เส้นทางของข้อมูลตั้งแต่ต้นทางถึงผลลัพธ์ AI</span></div>
+      <div><span class="ms" aria-hidden="true">verified_user</span><span><b>Data Provenance</b>ต้นกำเนิด เจ้าของ และประวัติที่เชื่อถือได้ของข้อมูล</span></div>
+      <div><span class="ms" aria-hidden="true">layers</span><span><b>Data Trust</b>ความมั่นใจว่าข้อมูลถูกต้อง ครบ และเหมาะกับการใช้</span></div>
+      <div><span class="ms" aria-hidden="true">fingerprint</span><span><b>Data Integrity</b>ข้อมูลไม่ถูกแก้โดยไม่มีใครตรวจเจอ</span></div>
+    </div></div>
+  </div>
+
+  <div class="g r5">
+    <div class="p"><div class="h">AI Data Lineage – มุมมองตลอดสาย</div><div class="b lin">
+      <div><span class="ms" aria-hidden="true">database</span><b>Source Data</b>(ภายใน / ภายนอก)</div>
+      <div><span class="ms" aria-hidden="true">settings</span><b>Ingest &amp; Prepare</b>(ล้าง แปลง ติดป้าย เพิ่มข้อมูล)</div>
+      <div><span class="ms" aria-hidden="true">dns</span><b>Train / Fine-tune</b>(โมเดล + version ของ dataset)</div>
+      <div><span class="ms" aria-hidden="true">deployed_code</span><b>Deploy</b>(โมเดล prompt RAG index)</div>
+      <div><span class="ms" aria-hidden="true">monitoring</span><b>Operate &amp; Monitor</b>(การใช้งาน drift feedback)</div>
+      <div><span class="ms" aria-hidden="true">inventory_2</span><b>Retain &amp; Audit</b>(log lineage version หลักฐาน)</div>
+    </div></div>
+    <div class="p"><div class="h">Control ตลอดวงจรข้อมูล AI</div><div class="b"><table class="x">
+      <tbody>
+        <tr><td><b>ต้นทางและรับเข้า</b></td><td>แหล่งที่อนุมัติ license คุณภาพข้อมูล และตรวจกฎหมาย</td></tr>
+        <tr><td><b>เตรียมและติดป้าย</b></td><td>กฎคุณภาพ ตรวจ bias และการแปลงที่ตามรอยได้</td></tr>
+        <tr><td><b>ฝึกและ fine-tune</b></td><td>version ของ dataset ติดตามการทดลอง และคุมค่าตั้ง</td></tr>
+        <tr><td><b>Retrieval / RAG</b></td><td>แหล่งความรู้ที่ควบคุม ติดตามการเปลี่ยน และสิทธิ์เข้าถึง</td></tr>
+        <tr><td><b>ผลลัพธ์และการใช้งาน</b></td><td>ตามรอยผลลัพธ์ ความปลอดภัยของเนื้อหา จำกัดการใช้</td></tr>
+        <tr><td><b>เก็บรักษาและทำลาย</b></td><td>ระยะเวลาเก็บ log การตรวจ และลบอย่างถูกกฎ</td></tr>
+      </tbody></table></div></div>
+  </div>
+
+  <div class="g r6">
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">verified_user</span>ข้อกำหนดด้าน Governance และ Control</div><div class="b req">
+      <div><span class="ms" aria-hidden="true">track_changes</span><b>Traceability</b>ตามรอยจากต้นทางถึงผลลัพธ์ พร้อมประวัติ version</div>
+      <div><span class="ms" aria-hidden="true">workspace_premium</span><b>Quality &amp; Fitness</b>ถูกต้อง ครบ และตรงกับวัตถุประสงค์การใช้</div>
+      <div><span class="ms" aria-hidden="true">balance</span><b>Privacy &amp; Compliance</b>ปกป้องข้อมูลส่วนบุคคลและข้อมูลอ่อนไหว (GDPR, DPDP ฯลฯ)</div>
+      <div><span class="ms" aria-hidden="true">settings</span><b>Change &amp; Version Control</b>บันทึกและอนุมัติการเปลี่ยนข้อมูล dataset และ index</div>
+      <div><span class="ms" aria-hidden="true">visibility</span><b>Auditability</b>เก็บหลักฐานไว้สำหรับการทบทวน การตรวจ และคำถามจากผู้กำกับ</div>
+    </div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">checklist</span>หลักฐานและเอกสารสำหรับ Assurance</div><div class="b evd">
+      <div><span class="ms" aria-hidden="true">check</span>แผนภาพ lineage (ต้นทาง → โมเดล → ผลลัพธ์)</div>
+      <div><span class="ms" aria-hidden="true">check</span>log version ของ dataset และ index (พร้อมประวัติการเปลี่ยน)</div>
+      <div><span class="ms" aria-hidden="true">check</span>ผลตรวจคุณภาพข้อมูลและ bias</div>
+      <div><span class="ms" aria-hidden="true">check</span>log การเข้าถึงและใช้งาน (ใคร อะไร เมื่อไร)</div>
+      <div><span class="ms" aria-hidden="true">check</span>ค่าตั้งการฝึก / fine-tune</div>
+      <div><span class="ms" aria-hidden="true">check</span>ทะเบียนแหล่ง RAG และบันทึกการอัปเดต</div>
+      <div><span class="ms" aria-hidden="true">check</span>บันทึกการเก็บรักษาและทำลายข้อมูล</div>
+    </div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">menu_book</span>Framework Mapping <small>(สอดคล้องอย่างไร)</small></div><div class="b fmap">
+      <div><b>ISO/IEC 42001</b>governance ข้อมูล การตามรอย และการคุมวงจร (Cl. 8.4, 8.5)</div>
+      <div><b>NIST AI RMF</b>Map, Measure, Manage – คุณภาพข้อมูล provenance และเฝ้าดูต่อเนื่อง</div>
+      <div><b>EU AI Act</b>การกำกับข้อมูลและการบันทึกสำหรับระบบ high-risk (มาตรา 10, 12)</div>
+      <div><b>ISO/IEC 27001</b>control ความปลอดภัยสารสนเทศเพื่อปกป้องข้อมูล (A.8, A.9)</div>
+      <div><b>COBIT 2019</b>governance ข้อมูล คุมการเปลี่ยนแปลง และ assurance (APO14, BAI06)</div>
+    </div></div>
+  </div>
+
+  <div class="g r7">
+    <div class="p"><div class="h">ตัวอย่างจริง – รวมกิจการ (สุขภาพ)</div><div class="b scn"><span class="ms" aria-hidden="true">local_hospital</span><span>ระหว่างรวมกิจการ ประวัติผู้ป่วยของบริษัทที่ซื้อมาถูกเพิ่มเข้าโมเดล AI และคลังความรู้ RAG ด้วย lineage และ provenance ทีมตามรอยแหล่งข้อมูล ตรวจความยินยอมและคุณภาพ ยืนยัน version ที่ใช้ฝึกและฝึกซ้ำ และให้หลักฐานแก่ผู้กำกับได้</span></div></div>
+    <div class="ktn"><span class="t"><span class="ms" aria-hidden="true">track_changes</span>Key<br>Takeaways</span><ul>
+      <li><span class="ms" aria-hidden="true">check</span>ทำ lineage และ provenance ตลอดสายสำหรับทุก AI use case</li>
+      <li><span class="ms" aria-hidden="true">check</span>ใช้ version และ change control กับ dataset โมเดล และแหล่ง RAG</li>
+      <li><span class="ms" aria-hidden="true">check</span>ตรวจคุณภาพข้อมูล ความเป็นส่วนตัว และข้อกำหนดกฎหมายก่อนใช้</li>
+      <li><span class="ms" aria-hidden="true">check</span>เก็บบันทึกที่ตรวจสอบได้ เพื่อพิสูจน์ความน่าเชื่อถือและ compliance</li>
+    </ul></div>
+  </div>
+
+  <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของภาพ "AI Data Lineage, Provenance &amp; Trust Controls" ซีรีส์ AI Governance in Practice ตอนที่ 28 (ผู้เขียนไม่ระบุ) · framework mapping คงตามต้นฉบับ ทั้งที่บางจุดคลาดเคลื่อน (ISO/IEC 42001 ไม่พบข้อ 8.5 · ISO/IEC 27001 A.9 เป็นเลขฉบับ 2013) ดูโน้ตและหน้าอธิบาย · ใช้ไอคอน Material Symbols แทนไอคอนต้นฉบับ · ใกล้เคียงแต่ไม่เหมือนทุกพิกเซล · โน้ต 2026-11-23-ai-data-lineage-provenance-trust</p>
+</main>
+
+</body>
+</html>

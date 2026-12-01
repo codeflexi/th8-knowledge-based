@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เทรนด์ไซเบอร์ 2026 (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* REPLICATE MODE. Layout spec from the source (light bento cheatsheet, ~800x1020):
+   - title two lines (black + navy blue), lavender subtitle band
+   - 12-col grid of white cards with thin grey border; each card has a pastel header pill (cyan, lilac, yellow, orange, pink, green)
+   - row A: Phishing(1-3) · Shadow AI(4-6) · Recent impact(7-9) · Deepfake(10-12)
+   - row B: Why phishing(1-3) · Ransomware(4-6) · Deepfake examples(7-12)
+   - row C: Faster exploits(1-3) · AI malware(4-7) · Supply chain(8-12)
+   - row D: Prioritize 1–8 ladder(1-4) · Biggest mistake puzzle(5-8) · 2026 changing(9-12)
+   - lavender question banner, then a royal-blue footer band (no photo) */
+:root { color-scheme: light;
+  --page:#ffffff; --ink:#151515; --muted:#4a4a55; --navy:#1d2a94; --line:#d9dbe3; --card:#ffffff;
+  --cyan:#8fd3f3; --lilac:#d9c9f3; --yellow:#f6eab0; --orange:#f8caa2; --pink:#f6c8dc; --green:#c9ecc6;
+  --cyan-s:#e6f5fc; --lilac-s:#f1ebfb; --yellow-s:#fbf6dc; --orange-s:#fdebdc; --pink-s:#fbe8f0; --green-s:#e8f7e7; --band:#dcdcf6; --blue:#1b3fbf; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; }
+.wrap { max-width:900px; margin:0 auto; padding-block:18px 0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; }
+h1 { margin:0; text-align:center; font-size:40px; line-height:1.08; font-weight:800; letter-spacing:-.01em; text-transform:uppercase; }
+h1 span { color:var(--navy); }
+h1 small { display:block; font-size:20px; text-transform:none; font-weight:700; color:var(--navy); margin-top:4px; font-family:"Prompt",sans-serif; }
+.subband { margin:10px auto 14px; background:var(--band); padding:6px 14px; text-align:center; font-size:15px; width:fit-content; max-width:100%; }
+
+.bento { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px; }
+.cd { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:8px 10px 10px; display:flex; flex-direction:column; gap:7px; min-width:0; font-size:12.5px; line-height:1.35; }
+.hd { border-radius:4px; padding:6px 10px; font-weight:700; font-size:15px; text-align:center; }
+.cy .hd { background:var(--cyan); } .li .hd { background:var(--lilac); } .ye .hd { background:var(--yellow); } .or .hd { background:var(--orange); } .pk .hd { background:var(--pink); } .gr .hd { background:var(--green); }
+.cy .note { background:var(--cyan-s); } .li .note { background:var(--lilac-s); } .ye .note { background:var(--yellow-s); } .or .note { background:var(--orange-s); } .pk .note { background:var(--pink-s); } .gr .note { background:var(--green-s); }
+.note { padding:6px 8px; border-radius:4px; text-align:center; font-size:12px; margin-top:auto; }
+.lb { font-weight:700; font-size:12.5px; }
+.src { font-size:11px; color:var(--muted); }
+
+/* phishing timeline */
+.tl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; text-align:center; position:relative; padding-top:2px; }
+.tl::before { content:""; position:absolute; left:4%; right:4%; top:44px; height:3px; background:var(--cyan); }
+.tl div { display:flex; flex-direction:column; align-items:center; gap:3px; position:relative; font-size:11px; }
+.tl .num { font-size:10px; border:1px solid var(--line); border-radius:50%; width:20px; height:20px; display:grid; place-items:center; background:#fff; }
+.tl .ic { width:34px; height:34px; border-radius:50%; background:var(--cyan); display:grid; place-items:center; border:3px solid #fff; box-shadow:0 0 0 1px var(--cyan); }
+
+/* shadow AI tools */
+.tools { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; text-align:center; font-size:11px; }
+.tools div { display:flex; flex-direction:column; align-items:center; gap:3px; }
+.tools .ms { width:32px; height:32px; border-radius:8px; background:var(--lilac-s); display:grid; place-items:center; border:1px solid var(--lilac); }
+
+.bul { display:grid; gap:5px; }
+.bul div { display:flex; gap:8px; align-items:center; }
+.bul .ms { width:22px; height:22px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:14px; flex:none; }
+
+.imp { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; align-items:center; }
+.imp div { display:flex; gap:6px; align-items:center; }
+.imp .ms { width:26px; height:26px; border-radius:50%; background:var(--orange-s); border:1px solid var(--orange); display:grid; place-items:center; font-size:15px; flex:none; }
+
+.sect { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+.sect div { display:flex; gap:6px; align-items:center; background:var(--green-s); border-radius:4px; padding:4px 6px; font-size:12px; }
+.sect .ms { font-size:16px; }
+.tags { display:grid; gap:3px; }
+.tags span { background:var(--green-s); padding:2px 8px; border-radius:3px; width:fit-content; font-size:11.5px; }
+
+.flower { display:grid; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); grid-template-rows:auto auto; gap:6px; align-items:center; }
+.flower .w { background:var(--pink-s); padding:3px 6px; border-radius:3px; font-size:11.5px; min-width:0; overflow-wrap:anywhere; }
+.flower .ctr { grid-row:1 / 3; grid-column:2; justify-self:center; }
+.flower .ctr .ms { font-size:40px; color:#e46aa3; }
+
+.dfx { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 120px; gap:8px; align-items:center; }
+.dfx .e { display:flex; gap:8px; align-items:center; font-size:12px; }
+.dfx .e .ms { width:38px; height:38px; border-radius:6px; background:var(--orange); display:grid; place-items:center; flex:none; }
+.dfx .trust { grid-row:1 / 3; grid-column:3; background:var(--orange-s); border-radius:6px; padding:10px; text-align:center; font-size:12px; }
+
+.chips2 { display:grid; gap:6px; }
+.chips2 div { display:flex; gap:8px; align-items:center; border-radius:5px; padding:5px 8px; background:var(--lilac-s); font-size:12px; }
+.chips2 div:nth-child(2) { margin-left:30px; }
+.chips2 .ms { width:28px; height:28px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:16px; flex:none; }
+
+.mal { display:grid; grid-template-columns:1fr 1fr; gap:6px 8px; }
+.mal div { display:flex; gap:6px; align-items:center; font-size:11.5px; }
+.mal .ms { width:26px; height:26px; border-radius:5px; background:var(--yellow-s); border:1px solid var(--yellow); display:grid; place-items:center; font-size:15px; flex:none; }
+
+.ring { display:grid; grid-template-columns:1fr 70px 1fr; gap:6px; align-items:center; }
+.ring .w { border:1px solid var(--cyan); background:var(--cyan-s); border-radius:4px; padding:4px 8px; font-size:12px; text-align:center; }
+.ring .ctr { grid-row:1 / 3; grid-column:2; justify-self:center; width:62px; height:62px; border-radius:50%; border:10px solid var(--cyan); display:grid; place-items:center; }
+.ring .ctr .ms { font-size:22px; color:var(--blue); }
+
+.ladder { display:grid; grid-template-columns:1fr 28px 1fr; row-gap:2px; align-items:center; position:relative; }
+.ladder .n { grid-column:2; width:22px; height:22px; border-radius:50%; background:var(--green); display:grid; place-items:center; font-size:11px; font-weight:700; justify-self:center; }
+.ladder .l { grid-column:1; border:1px solid var(--line); border-radius:3px; padding:3px 6px; font-size:11.5px; }
+.ladder .r { grid-column:3; border:1px solid var(--line); border-radius:3px; padding:3px 6px; font-size:11.5px; }
+
+.puz { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.puz div { background:var(--pink-s); border-radius:6px; padding:12px 8px; text-align:center; font-size:12px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.puz div:nth-child(2), .puz div:nth-child(3) { background:var(--pink); }
+.puz .ms { font-size:22px; color:#b0306c; }
+
+.both { display:flex; gap:8px; }
+.both div { flex:1; border:1px solid var(--line); border-radius:6px; padding:6px; display:flex; gap:6px; align-items:center; font-size:12px; }
+.both .ms { width:26px; height:26px; border-radius:5px; background:var(--orange); display:grid; place-items:center; font-size:15px; }
+.dots { display:grid; gap:0; }
+.dots span { padding:4px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+.dots span::before { content:"• "; }
+
+.ask { margin:12px auto 10px; background:var(--band); border-radius:6px; padding:10px 18px; width:fit-content; max-width:100%; display:flex; gap:10px; align-items:center; font-weight:700; font-size:16px; }
+.ask .ms { color:var(--navy); font-size:24px; }
+.foot { background:var(--blue); color:#fff; text-align:center; padding:12px 16px; font-size:20px; font-weight:600; margin-top:6px; }
+.credit { font-size:12px; color:var(--muted); padding:10px 0 24px; line-height:1.6; font-family:"Prompt",sans-serif; }
+
+.a1 { grid-column:1 / 4; } .a2 { grid-column:4 / 7; } .a3 { grid-column:7 / 10; } .a4 { grid-column:10 / 13; }
+.b3 { grid-column:7 / 13; }
+.c1 { grid-column:1 / 4; } .c2 { grid-column:4 / 8; } .c3 { grid-column:8 / 13; }
+.d1 { grid-column:1 / 5; } .d2 { grid-column:5 / 9; } .d3 { grid-column:9 / 13; }
+
+@media (max-width:760px) {
+  h1 { font-size:28px; }
+  .bento { grid-template-columns:minmax(0,1fr); }
+  .bento > .cd { grid-column:1 !important; }
+  .dfx { grid-template-columns:1fr; } .dfx .trust { grid-row:auto; grid-column:auto; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <h1>2026 Cybersecurity <span>Trends Every Security Team Should Watch</span><small>เทรนด์ความปลอดภัยไซเบอร์ 2026 ที่ทุกทีมควรจับตา</small></h1>
+  <p class="subband">cheatsheet ใช้งานได้จริง จากเหตุการณ์ไซเบอร์และรายงานข่าวกรองภัยคุกคามล่าสุด</p>
+
+  <div class="bento">
+    <div class="cd cy a1"><div class="hd">AI-Powered Phishing</div><span class="lb">ผู้โจมตีใช้ AI สร้าง:</span>
+      <div class="tl"><div><span class="num">01</span><span class="ic"><span class="ms" aria-hidden="true">assignment</span></span>ข้อความ phishing เฉพาะตัว</div><div><span class="num">02</span><span class="ic"><span class="ms" aria-hidden="true">construction</span></span>เสียงปลอม</div><div><span class="num">03</span><span class="ic"><span class="ms" aria-hidden="true">lock</span></span>วิดีโอ deepfake</div><div><span class="num">04</span><span class="ic"><span class="ms" aria-hidden="true">tune</span></span>อีเมลที่สมจริง</div></div>
+      <div class="note">บางรายงานชี้ว่า AI phishing เพิ่มขึ้นมหาศาลปีนี้ <span class="src">(TechRadar)</span></div></div>
+
+    <div class="cd li a2"><div class="hd">Shadow AI ในองค์กร</div><span class="lb">พนักงานกำลังใช้:</span>
+      <div class="tools"><div><span class="ms" aria-hidden="true">auto_awesome</span>ChatGPT</div><div><span class="ms" aria-hidden="true">chat</span>Claude</div><div><span class="ms" aria-hidden="true">code</span>AI ช่วยเขียนโค้ด</div><div><span class="ms" aria-hidden="true">description</span>AI จดโน้ต</div></div>
+      <div class="note">โดยไม่ผ่านการอนุมัติด้านความปลอดภัย ข้อมูลอ่อนไหวที่รั่วกำลังเป็นความเสี่ยงใหญ่ขององค์กร</div></div>
+
+    <div class="cd ye a3"><div class="hd">ผลกระทบจริงล่าสุด</div><span>เหตุ Canvas รั่วไหลล่าสุด กระทบโรงเรียนและมหาวิทยาลัยทั่วสหรัฐฯ <span class="src">(The Washington Post)</span></span><span class="lb">แพลตฟอร์มการศึกษากลายเป็นเป้ามูลค่าสูงเพราะ:</span>
+      <div class="bul"><div><span class="ms" aria-hidden="true">database</span>ข้อมูลนักเรียนรวมศูนย์</div><div><span class="ms" aria-hidden="true">groups</span>ผู้ใช้จำนวนมหาศาล</div><div><span class="ms" aria-hidden="true">shield</span>ความพร้อมด้านความปลอดภัยต่ำ</div></div></div>
+
+    <div class="cd or a4"><div class="hd">Deepfake Attacks</div><span>การโจมตีด้วยเสียงและวิดีโอปลอมกำลังเพิ่มขึ้นอย่างรวดเร็ว</span><span class="lb">ผู้โจมตีปลอมเป็น:</span>
+      <div class="imp"><div><span class="ms" aria-hidden="true">person</span>ผู้จัดการ</div><div><span class="ms" aria-hidden="true">payments</span>ทีมการเงิน</div><div><span class="ms" aria-hidden="true">badge</span>ผู้บริหาร</div><div><span class="ms" aria-hidden="true">computer</span>IT staff</div></div>
+      <div class="note">เพื่อชักจูงพนักงาน</div></div>
+
+    <div class="cd pk a1"><div class="hd">ทำไม AI phishing อันตราย</div><span class="lb">phishing แบบเก่ามีจุดผิดให้เห็น</span>
+      <div class="flower"><span class="w">เนียน (polished)</span><span class="ctr"><span class="ms" aria-hidden="true">filter_vintage</span></span><span class="w">ตรงบริบท (contextual)</span><span class="w">เหมือนคน (human)</span><span class="w">เฉพาะตัว (personalized)</span></div>
+      <div class="note">แม้พนักงานมีประสบการณ์ก็ยังถูกหลอก</div></div>
+
+    <div class="cd gr a2"><div class="hd">Ransomware ยังโตต่อ</div>
+      <div class="sect"><div><span class="ms" aria-hidden="true">local_hospital</span>สุขภาพ</div><div><span class="ms" aria-hidden="true">account_balance</span>ภาครัฐ</div><div><span class="ms" aria-hidden="true">menu_book</span>การศึกษา</div><div><span class="ms" aria-hidden="true">bolt</span>โครงสร้างสำคัญ</div></div>
+      <span>ยังเป็นเป้าหลักในปี 2026 <span class="src">(Industrial Cyber)</span></span><span class="lb">ผู้โจมตีเน้น:</span>
+      <div class="tags"><span>ขโมยข้อมูล</span><span>ข่มขู่เรียกเงิน</span><span>ทำให้ธุรกิจหยุด</span></div>
+      <div class="note">ไม่ใช่แค่เข้ารหัส</div></div>
+
+    <div class="cd or b3"><div class="hd">Deepfake หน้าตาเป็นอย่างไร</div><span class="lb">ตัวอย่าง:</span>
+      <div class="dfx">
+        <div class="e"><span class="ms" aria-hidden="true">record_voice_over</span>เสียง CEO ปลอมขอให้โอนเงิน</div>
+        <div class="e"><span class="ms" aria-hidden="true">videocam</span>วิดีโอคอลประชุมปลอม</div>
+        <div class="trust">ความไว้ใจของคน กำลังกลายเป็นพื้นที่โจมตี</div>
+        <div class="e"><span class="ms" aria-hidden="true">support_agent</span>ข้อความ IT support ปลอม</div>
+        <div class="e"><span class="ms" aria-hidden="true">work</span>นัดสัมภาษณ์งานปลอม</div>
+      </div></div>
+
+    <div class="cd li c1"><div class="hd">Exploit เร็วขึ้น</div><span>ผู้โจมตีนำช่องโหว่มาใช้เร็วกว่าที่หลายบริษัท patch ทัน <span class="src">(The Hacker News)</span></span><span class="lb">exploit บางตัวโผล่:</span>
+      <div class="chips2"><div><span class="ms" aria-hidden="true">schedule</span>ภายใน 24 ชั่วโมง</div><div><span class="ms" aria-hidden="true">settings</span>บางครั้งก่อน patch ติดตั้งครบ</div></div>
+      <div class="note">ความเร็วในการ patch สำคัญกว่าที่เคย</div></div>
+
+    <div class="cd ye c2"><div class="hd">AI-Assisted Malware</div><span class="lb">AI ช่วยผู้โจมตี:</span>
+      <div class="mal"><div><span class="ms" aria-hidden="true">grid_view</span>สร้าง malware หลายแบบ</div><div><span class="ms" aria-hidden="true">inventory_2</span>สร้างแพ็กเกจโค้ดปลอมที่สมจริง</div><div><span class="ms" aria-hidden="true">search</span>หลบการตรวจจับ</div><div><span class="ms" aria-hidden="true">travel_explore</span>สำรวจเป้าอัตโนมัติ</div></div>
+      <div class="note">กำแพงการเข้าสู่วงการโจมตีลดลงเร็ว <span class="src">(The Hacker News)</span></div></div>
+
+    <div class="cd cy c3"><div class="hd">Supply Chain Attacks</div><span class="lb">ผู้โจมตีเล็งมากขึ้นที่:</span>
+      <div class="ring"><span class="w">ผู้ให้บริการ cloud</span><span class="ctr"><span class="ms" aria-hidden="true">check</span></span><span class="w">ซัพพลายเออร์ภายนอก</span><span class="w">เครื่องมือ SaaS</span><span class="w">ซอฟต์แวร์ที่พึ่งพา</span></div>
+      <div class="note">ซัพพลายเออร์รายเดียวที่ถูกเจาะ กระทบได้หลายพันองค์กร</div></div>
+
+    <div class="cd gr d1"><div class="hd">ทีมความปลอดภัยควรทำอะไรก่อน</div>
+      <div class="ladder">
+        <span class="l" style="grid-row:1">ป้องกัน identity</span><span class="n" style="grid-row:1">1</span>
+        <span class="n" style="grid-row:2">2</span><span class="r" style="grid-row:2">MFA ทุกระบบ</span>
+        <span class="l" style="grid-row:3">patch เร็วขึ้น</span><span class="n" style="grid-row:3">3</span>
+        <span class="n" style="grid-row:4">4</span><span class="r" style="grid-row:4">ความรู้พนักงาน</span>
+        <span class="l" style="grid-row:5">ซ้อมรับเหตุ</span><span class="n" style="grid-row:5">5</span>
+        <span class="n" style="grid-row:6">6</span><span class="r" style="grid-row:6">เห็น SaaS ที่ใช้</span>
+        <span class="l" style="grid-row:7">AI governance</span><span class="n" style="grid-row:7">7</span>
+        <span class="n" style="grid-row:8">8</span><span class="r" style="grid-row:8">ตรวจความเสี่ยงซัพพลายเออร์</span>
+      </div></div>
+
+    <div class="cd pk d2"><div class="hd">ความผิดพลาดใหญ่ที่บริษัทยังทำ</div><span>คิดว่าความปลอดภัยไซเบอร์เป็นแค่เรื่องเทคโนโลยี</span><span class="lb">การโจมตีสมัยใหม่ส่วนใหญ่ใช้:</span>
+      <div class="puz"><div><span class="ms" aria-hidden="true">handshake</span>ความไว้ใจ</div><div><span class="ms" aria-hidden="true">speed</span>ความเร็ว</div><div><span class="ms" aria-hidden="true">psychology</span>พฤติกรรมคน</div><div><span class="ms" aria-hidden="true">groups</span>ช่องว่างการปฏิบัติงาน</div></div>
+      <div class="note">ไม่ใช่แค่ช่องโหว่ทางเทคนิค</div></div>
+
+    <div class="cd or d3"><div class="hd">2026 กำลังเปลี่ยนไซเบอร์</div><span class="lb">AI เร่งทั้งสองฝั่ง:</span>
+      <div class="both"><div><span class="ms" aria-hidden="true">shield</span>ฝั่งป้องกัน</div><div><span class="ms" aria-hidden="true">bug_report</span>ฝั่งโจมตี</div></div>
+      <span class="lb">ผู้โจมตีใช้ AI เพื่อ:</span>
+      <div class="dots"><span>สร้าง phishing ที่ฉลาดขึ้น</span><span>สร้าง malware อัตโนมัติ</span><span>สร้าง deepfake หลอกลวง</span><span>ใช้ช่องโหว่เร็วขึ้น</span><span>หลบเครื่องมือความปลอดภัยแบบเดิม</span></div></div>
+  </div>
+
+  <div class="ask"><span class="ms" aria-hidden="true">verified_user</span>เทรนด์ไซเบอร์ไหนที่คุณกังวลที่สุดตอนนี้?</div>
+  <div class="foot">ติดตาม Inga S สำหรับเนื้อหาแบบนี้</div>
+  <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของภาพ "2026 Cybersecurity Trends Every Security Team Should Watch" โดย Inga Stirbyte · ไม่ใส่รูปถ่ายผู้เขียนและโลโก้ผลิตภัณฑ์ (ChatGPT, Claude) ใช้ไอคอน Material Symbols แทน · ชื่อแหล่งในวงเล็บคงตามต้นฉบับ ยังไม่ได้ตรวจทุกแหล่ง (เหตุ Canvas ยืนยันจากแหล่งอื่นแล้ว แต่ไม่พบบทความ Washington Post) · ใกล้เคียงแต่ไม่เหมือนทุกพิกเซล · โน้ต 2026-11-23-cybersecurity-trends-2026-cheatsheet</p>
+</main>
+
+</body>
+</html>

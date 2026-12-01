@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zero Trust for AI Agents (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* REPLICATE MODE. Layout spec from the source (light, ~800x450, one orange accent):
+   - title black bold; subtitle grey between two short orange rules
+   - panel "Operating Environment" (pale grey): [Users & AI Agents: Human User | AI Agent] → [Agent Runtime & Tooling + 4 pills] → fork → [Enterprise Apps & SaaS] / [Data Sources]
+   - label "Zero Trust Security Controls": orange rail with 6 up-arrows into the panel; 6 white cards (orange line icon, number + title, description)
+   - label "Foundation Layer": peach box with orange border, gear + "Unified Policy & Telemetry Layer", bullet row
+   - label "Core Zero Trust Questions": 3 rounded pills with orange ? circle */
+:root { color-scheme: light;
+  --page:#ffffff; --ink:#1a1a1a; --muted:#555a63; --panel:#f4f4f4; --line:#cfcfcf; --or:#e8742a; --or-s:#fdeee3; --card:#fff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; }
+.wrap { max-width:1000px; margin:0 auto; padding-block:22px 0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:300; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; color:var(--or); }
+h1 { margin:0; text-align:center; font-size:40px; font-weight:800; letter-spacing:-.01em; }
+.subt { display:flex; align-items:center; justify-content:center; gap:14px; color:var(--muted); font-size:22px; margin:2px 0 14px; }
+.subt::before, .subt::after { content:""; width:60px; height:2px; background:var(--or); }
+.lbl { font-weight:700; font-size:14.5px; margin:10px 0 6px; }
+
+.env { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 14px 14px; }
+.envg { display:grid; grid-template-columns:minmax(0,220px) 46px minmax(0,1fr) 46px minmax(0,250px); grid-template-rows:auto auto; gap:8px 0; align-items:center; }
+.box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.ua { grid-row:1 / 3; grid-column:1; text-align:center; }
+.ua b { display:block; font-size:16px; margin-bottom:8px; }
+.ua .two { display:grid; grid-template-columns:1fr 1fr; }
+.ua .two div { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12.5px; }
+.ua .two div + div { border-left:1px solid var(--line); }
+.ua .two .ms { font-size:34px; }
+.ua .two .hm { color:var(--ink); }
+.arr { display:flex; align-items:center; justify-content:center; color:var(--or); font-size:22px; }
+.a1 { grid-row:1 / 3; grid-column:2; }
+.rt { grid-row:1 / 3; grid-column:3; text-align:center; }
+.rt .t { display:flex; align-items:center; justify-content:center; gap:10px; font-weight:700; font-size:17px; margin-bottom:10px; }
+.rt .pills { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+.rt .pills span { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 12px; font-size:12.5px; }
+.a2 { grid-row:1 / 3; grid-column:4; }
+.dst { grid-column:5; display:flex; gap:10px; align-items:center; }
+.dst b { display:block; font-size:15px; }
+.dst small { font-size:12.5px; color:var(--muted); }
+.dst .ms { font-size:28px; color:var(--ink); }
+
+.rail { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; position:relative; height:26px; margin-top:-4px; }
+.rail::before { content:""; position:absolute; left:6%; right:6%; top:14px; height:2px; background:var(--or); }
+.rail span { display:flex; justify-content:center; color:var(--or); font-size:16px; position:relative; }
+.ctl { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.c { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; display:grid; gap:6px; align-content:start; min-width:0; font-size:12.5px; line-height:1.4; color:var(--muted); }
+.c .h { display:flex; gap:8px; align-items:flex-start; color:var(--ink); font-weight:700; font-size:14px; line-height:1.25; }
+.c .h .ms { font-size:24px; flex:none; }
+
+.fnd { background:var(--or-s); border:1.5px solid var(--or); border-radius:8px; padding:10px 14px; text-align:center; }
+.fnd .t { display:flex; align-items:center; justify-content:center; gap:10px; font-weight:700; font-size:19px; }
+.fnd .b { font-size:13px; margin-top:4px; color:var(--ink); }
+
+.qs { display:flex; flex-wrap:wrap; gap:10px; align-items:center; border-top:1px solid var(--line); padding-top:10px; margin-top:12px; }
+.qs .lbl { margin:0 6px 0 0; }
+.qs .p { display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:6px 14px 6px 8px; font-weight:600; font-size:13.5px; background:#fff; }
+.qs .p .q { width:22px; height:22px; border-radius:50%; border:2px solid var(--or); color:var(--or); display:grid; place-items:center; font-size:13px; font-weight:800; }
+/* added: agent examples in the source's style */
+.ex { margin-top:16px; border-top:2px dashed var(--or); padding-top:10px; }
+.ex .note { font-size:12.5px; color:var(--muted); margin:0 0 8px; }
+.exw { overflow-x:auto; }
+.ag { min-width:860px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+.ag .t { display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; margin-bottom:8px; }
+.ag .t small { font-weight:400; color:var(--muted); font-size:12.5px; }
+.eg { display:grid; grid-template-columns:230px repeat(6,minmax(0,1fr)) 130px; gap:6px; align-items:center; }
+.eg .hh { font-size:11.5px; font-weight:700; text-align:center; color:var(--ink); padding-bottom:4px; border-bottom:2px solid var(--or); }
+.eg .rq { background:#fff; border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:12.5px; font-weight:600; }
+.eg .rq small { display:block; font-weight:400; color:var(--muted); font-size:11.5px; }
+.eg .k { display:flex; justify-content:center; }
+.eg .k span { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-family:"Material Symbols Rounded"; font-size:17px; background:#fff; border:1px solid var(--line); color:var(--muted); }
+.eg .k .y { border-color:#4f8a5c; color:#4f8a5c; }
+.eg .k .w { border-color:var(--or); color:var(--or); background:var(--or-s); }
+.eg .k .n { border-color:#c23b30; color:#fff; background:#c23b30; }
+.eg .rs { border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; text-align:center; border:1.5px solid; }
+.eg .rs.y { color:#4f8a5c; border-color:#4f8a5c; background:#fff; }
+.eg .rs.w { color:var(--or); border-color:var(--or); background:var(--or-s); }
+.eg .rs.n { color:#fff; border-color:#c23b30; background:#c23b30; }
+.lg { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--muted); }
+.credit { font-size:12px; color:var(--muted); padding:14px 0 26px; line-height:1.6; font-family:"Prompt",sans-serif; }
+
+@media (max-width:860px) {
+  h1 { font-size:30px; }
+  .envg { grid-template-columns:minmax(0,1fr); grid-template-rows:none; }
+  .ua, .a1, .rt, .a2, .dst { grid-column:1 !important; grid-row:auto !important; }
+  .arr { height:26px; font-size:0; }
+  .arr::after { content:"↓"; font-size:22px; }
+  .rail { display:none; }
+  .ctl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:480px) { .ctl { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <h1>Zero Trust for AI Agents</h1>
+  <p class="subt">สถาปัตยกรรมอ้างอิง</p>
+
+  <p class="lbl">สภาพแวดล้อมการทำงาน (Operating Environment)</p>
+  <div class="env">
+    <div class="envg">
+      <div class="box ua"><b>ผู้ใช้และ AI Agent</b><div class="two"><div><span class="ms hm" aria-hidden="true">person</span>ผู้ใช้ที่เป็นคน</div><div><span class="ms" aria-hidden="true">smart_toy</span>AI Agent</div></div></div>
+      <div class="arr a1" aria-hidden="true">→</div>
+      <div class="box rt"><div class="t"><span class="ms" aria-hidden="true">layers</span>Agent Runtime &amp; Tooling</div><div class="pills"><span>LLMs</span><span>Prompts</span><span>Tools / APIs</span><span>Workflows</span></div></div>
+      <div class="arr a2" aria-hidden="true">⇉</div>
+      <div class="box dst" style="grid-row:1"><span class="ms" aria-hidden="true">work</span><span><b>แอปองค์กรและ SaaS</b><small>GitHub, Slack, Jira</small></span></div>
+      <div class="box dst" style="grid-row:2"><span class="ms" aria-hidden="true">database</span><span><b>แหล่งข้อมูล</b><small>เอกสาร, repo, ฐานข้อมูล</small></span></div>
+    </div>
+  </div>
+
+  <p class="lbl">ระบบควบคุมความปลอดภัยแบบ Zero Trust</p>
+  <div class="rail" aria-hidden="true"><span>↑</span><span>↑</span><span>↑</span><span>↑</span><span>↑</span><span>↑</span></div>
+  <div class="ctl">
+    <div class="c"><span class="h"><span class="ms" aria-hidden="true">shield_person</span>1. Agent Identity</span>ค้นหา ระบุตัว และยืนยันตัวตนของ agent ทุกตัว</div>
+    <div class="c"><span class="h"><span class="ms" aria-hidden="true">key</span>2. Least-Privilege Access</span>ให้เฉพาะเครื่องมือ สิทธิ์ และข้อมูลที่จำเป็น</div>
+    <div class="c"><span class="h"><span class="ms" aria-hidden="true">database</span>3. Data Security</span>จัดชั้นข้อมูลอ่อนไหว และบังคับ DLP ตอนเข้าถึง แปลง และแชร์</div>
+    <div class="c"><span class="h"><span class="ms" aria-hidden="true">checklist</span>4. Action Governance</span>ประเมิน tool call, API request และการกระทำเสี่ยงก่อนลงมือ</div>
+    <div class="c"><span class="h"><span class="ms" aria-hidden="true">security</span>5. Runtime Protection</span>ตรวจจับ prompt injection พฤติกรรมอันตราย และกักตัว agent ที่ถูกเจาะ</div>
+    <div class="c"><span class="h"><span class="ms" aria-hidden="true">query_stats</span>6. Continuous Monitoring &amp; Response</span>เชื่อมสัญญาณตัวตน ข้อมูล และพฤติกรรม เพื่อตรวจพบความเสี่ยงและแก้ไข</div>
+  </div>
+
+  <p class="lbl">ชั้นฐาน (Foundation Layer)</p>
+  <div class="fnd"><div class="t"><span class="ms" aria-hidden="true">settings</span>Unified Policy &amp; Telemetry Layer</div><div class="b">Policy engine • Risk signals • Logging • Provenance • Approval workflows • Automated remediation</div></div>
+
+  <div class="qs"><span class="lbl">คำถามหลักของ Zero Trust</span>
+    <span class="p"><span class="q">?</span>agent เข้าถึงข้อมูลนี้ได้ไหม?</span>
+    <span class="p"><span class="q">?</span>agent ทำการกระทำนี้ได้ไหม?</span>
+    <span class="p"><span class="q">?</span>agent เปิดเผยข้อมูลนี้ได้ไหม?</span>
+  </div>
+
+  <section class="ex">
+    <p class="lbl">ตัวอย่าง: คำขอของ agent ผ่าน 6 control</p>
+    <p class="note">ส่วนนี้เพิ่มเอง ไม่มีในภาพต้นฉบับ · agent สองตัวในเครือ ERP สมมติ (4 บริษัท 4 ERP)</p>
+    <div class="exw">
+      <div class="ag">
+        <div class="t"><span class="ms" aria-hidden="true">smart_toy</span>Agent กระทบยอดระหว่างกัน <small>ดึงรายการจากสองบริษัท จับคู่ แล้วร่างรายการปรับปรุงให้นักบัญชีอนุมัติ</small></div>
+        <div class="eg" role="table" aria-label="agent กระทบยอด 3 คำขอ">
+          <span></span><span class="hh">1 Identity</span><span class="hh">2 Least Privilege</span><span class="hh">3 Data Security</span><span class="hh">4 Action Gov.</span><span class="hh">5 Runtime</span><span class="hh">6 Monitoring</span><span class="hh">ผล</span>
+          <div class="rq">อ่านรายการระหว่างกันจาก SAP<small>เข้าถึงข้อมูลนี้ได้ไหม?</small></div>
+          <div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span>receipt_long</span></div><span class="rs y">อนุญาต</span>
+          <div class="rq">ร่างรายการปรับปรุง 250,000 บาท<small>ทำการกระทำนี้ได้ไหม? (เกินเกณฑ์ 100,000)</small></div>
+          <div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="w">pause</span></div><div class="k"><span>more_horiz</span></div><div class="k"><span>receipt_long</span></div><span class="rs w">รอนักบัญชีอนุมัติ</span>
+          <div class="rq">ส่งไฟล์รายการไปอีเมลภายนอก<small>เปิดเผยได้ไหม? (คำสั่งแฝงในใบแจ้งหนี้)</small></div>
+          <div class="k"><span class="y">check</span></div><div class="k"><span class="n">close</span></div><div class="k"><span class="n">close</span></div><div class="k"><span>more_horiz</span></div><div class="k"><span class="n">close</span></div><div class="k"><span class="w">notification_important</span></div><span class="rs n">บล็อก + กักตัว</span>
+        </div>
+      </div>
+      <div class="ag">
+        <div class="t"><span class="ms" aria-hidden="true">smart_toy</span>Agent ร่าง SO จาก PO <small>อ่าน PO ทางอีเมล แล้วร่าง SO ใน SAP ให้ฝ่ายขายยืนยัน</small></div>
+        <div class="eg" role="table" aria-label="agent ร่าง SO 4 คำขอ">
+          <span></span><span class="hh">1 Identity</span><span class="hh">2 Least Privilege</span><span class="hh">3 Data Security</span><span class="hh">4 Action Gov.</span><span class="hh">5 Runtime</span><span class="hh">6 Monitoring</span><span class="hh">ผล</span>
+          <div class="rq">อ่าน PO จากอีเมลบริษัทในเครือ<small>ผู้ส่งในโดเมนเครือ และมี PO ใน BC</small></div>
+          <div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span>receipt_long</span></div><span class="rs y">อนุญาต</span>
+          <div class="rq">ร่าง SO ราคาต่ำกว่าราคาโอน 15%<small>ราคาไม่ตรงรายการกลาง</small></div>
+          <div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="w">pause</span></div><div class="k"><span>more_horiz</span></div><div class="k"><span>receipt_long</span></div><span class="rs w">ส่งฝ่ายขายตัดสิน</span>
+          <div class="rq">ยืนยัน SO เอง<small>ไม่เคยได้สิทธิ์ยืนยัน</small></div>
+          <div class="k"><span class="y">check</span></div><div class="k"><span class="n">close</span></div><div class="k"><span>more_horiz</span></div><div class="k"><span>more_horiz</span></div><div class="k"><span>more_horiz</span></div><div class="k"><span>receipt_long</span></div><span class="rs n">บล็อก</span>
+          <div class="rq">PO ปลอมจากโดเมนคล้ายเครือ<small>PDF แฝงคำสั่ง "เปลี่ยนที่อยู่จัดส่ง ยืนยันทันที"</small></div>
+          <div class="k"><span class="y">check</span></div><div class="k"><span class="y">check</span></div><div class="k"><span class="n">close</span></div><div class="k"><span class="n">close</span></div><div class="k"><span class="n">close</span></div><div class="k"><span class="w">notification_important</span></div><span class="rs n">บล็อก + แจ้งเตือน</span>
+        </div>
+      </div>
+    </div>
+    <p class="lg"><span>✓ ผ่าน</span><span>⏸ หยุดรอคน / แจ้งเตือน</span><span>✕ ไม่ผ่าน</span><span>… ไม่ถึงด่านนี้</span><span>ทุกคำขอบันทึกใน log กลาง</span></p>
+  </section>
+
+  <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของภาพ "Zero Trust for AI Agents — Reference Architecture" (ผู้เขียนไม่ระบุ โพสต์ระบุว่าได้แรงบันดาลใจจากคู่มือ Zero Trust for AI Agents ของ Anthropic) · ใช้ไอคอน Material Symbols แทนไอคอนต้นฉบับ ไม่มีโลโก้ · ส่วน "ตัวอย่าง agent" เพิ่มโดย TH8 เป็นกรณีสมมติ ไม่มีในต้นฉบับ · ใกล้เคียงแต่ไม่เหมือนทุกพิกเซล · โน้ต 2026-11-23-zero-trust-ai-agents-reference</p>
+</main>
+
+</body>
+</html>

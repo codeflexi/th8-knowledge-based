@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Field CTO Operating Model (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (from the source image, landscape poster on white):
+   title band (navy) → 8-chevron operating flow
+   main row 3 cols: left = operating context + C-suite stakeholder map · centre = wheel of 5 dimensions with a card per
+   dimension (colour-matched) + decision gates G1–G5 · right = performance scorecard (11 KPIs)
+   band: reference architecture, 7 columns + ecosystem row (text only, no logos)
+   bottom 4 cols: commercial solution engineering table · client business case · industry solution factories · first 90 days
+   value-chain band of 7 chevrons → footer credit. Phone ≤ 860px: one column, chevrons become a list. */
+:root { --bg:#eef1f5; --paper:#ffffff; --ink:#16202e; --muted:#5a6676; --rule:#dce2ea;
+  --navy:#12305e; --d1:#2563b0; --d2:#e07b1a; --d3:#0f8a7e; --d4:#6b4fa3; --d5:#3a8d3f; --red:#c0392b;
+  --s1:#e4edf9; --s2:#fcefe0; --s3:#dff3f0; --s4:#ece6f6; --s5:#e3f2e3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f141b; --paper:#18202b; --ink:#e7ecf3; --muted:#9ba7b7; --rule:#2b3542;
+  --navy:#1d3f75; --d1:#6fa0e6; --d2:#f0a25a; --d3:#4cc2b2; --d4:#a891dd; --d5:#78c27c; --red:#ef7f70;
+  --s1:#1b2a40; --s2:#3a2a17; --s3:#163633; --s4:#2a2340; --s5:#1c3320; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f141b; --paper:#18202b; --ink:#e7ecf3; --muted:#9ba7b7; --rule:#2b3542;
+  --navy:#1d3f75; --d1:#6fa0e6; --d2:#f0a25a; --d3:#4cc2b2; --d4:#a891dd; --d5:#78c27c; --red:#ef7f70;
+  --s1:#1b2a40; --s2:#3a2a17; --s3:#163633; --s4:#2a2340; --s5:#1c3320; color-scheme: dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:13px; line-height:1.4; }
+h1,h2,h3,p,ul { margin:0; } ul { padding:0; list-style:none; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:18px; line-height:1; white-space:nowrap; direction:ltr; font-feature-settings:'liga'; display:inline-block; vertical-align:-3px; }
+.poster { max-width:1400px; margin:0 auto; padding:16px; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.top { background:var(--navy); color:#fff; border-radius:12px; padding:18px 22px; }
+.top h1 { font-size:28px; line-height:1.2; } .top p { opacity:.85; margin-top:6px; font-size:14px; max-width:1000px; }
+.box { background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:12px; min-width:0; }
+.box > h2 { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--navy); margin-bottom:8px; }
+@dark { .box > h2 { color:var(--d1); } }
+.chev { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:4px; }
+.chev div { background:var(--navy); color:#fff; padding:9px 18px 9px 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,10px 50%); font-size:12px; min-width:0; }
+.chev div:nth-child(even) { background:var(--d1); }
+.chev b { display:block; font-size:13px; } .chev span { opacity:.85; }
+.main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr); gap:12px; }
+.col { display:grid; gap:12px; align-content:start; min-width:0; grid-template-columns:minmax(0,1fr); }
+.ctx li { padding:6px 0; border-top:1px solid var(--rule); display:flex; gap:8px; } .ctx li:first-child { border-top:0; }
+.ctx .ms { color:var(--d1); }
+.cs li { display:grid; grid-template-columns:62px minmax(0,1fr); gap:8px; padding:5px 0; border-top:1px solid var(--rule); }
+.cs li:first-child { border-top:0; } .cs b { color:var(--navy); } @dark { .cs b { color:var(--d1); } }
+.wheel { display:grid; grid-template-columns:minmax(0,1fr) 230px minmax(0,1fr); grid-template-areas:"a w b" "c w d" "e e e"; gap:10px; align-items:center; }
+.donut { grid-area:w; width:220px; height:220px; border-radius:50%; justify-self:center;
+  background:conic-gradient(var(--d1) 0 72deg,var(--d2) 72deg 144deg,var(--d3) 144deg 216deg,var(--d4) 216deg 288deg,var(--d5) 288deg 360deg);
+  display:grid; place-items:center; position:relative; }
+.donut::after { content:""; position:absolute; inset:46px; border-radius:50%; background:var(--paper); }
+.donut p { position:relative; z-index:1; text-align:center; font-weight:700; font-size:18px; color:var(--navy); line-height:1.2; }
+@dark { .donut p { color:var(--ink); } }
+.donut small { display:block; font-size:11px; font-weight:400; color:var(--muted); }
+.dim { border-radius:8px; padding:10px; border-top:4px solid var(--c); background:var(--s); min-width:0; }
+.dim h3 { font-size:14px; color:var(--c); margin-bottom:4px; } .dim h3 em { font-style:normal; font-weight:400; color:var(--muted); font-size:12px; display:block; }
+.dim li { padding-left:12px; position:relative; } .dim li::before { content:"•"; position:absolute; left:0; color:var(--c); }
+.dim.a { grid-area:a; --c:var(--d1); --s:var(--s1); } .dim.b { grid-area:b; --c:var(--d2); --s:var(--s2); }
+.dim.c { grid-area:c; --c:var(--d3); --s:var(--s3); } .dim.d { grid-area:d; --c:var(--d4); --s:var(--s4); }
+.dim.e { grid-area:e; --c:var(--d5); --s:var(--s5); }
+.gates { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.gates div { border:1px solid var(--rule); border-radius:8px; padding:8px; min-width:0; }
+.gates b { display:block; color:#fff; background:var(--navy); border-radius:5px; padding:3px 8px; margin-bottom:6px; font-size:12px; }
+.sc li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:6px 0; border-top:1px solid var(--rule); }
+.sc li:first-child { border-top:0; } .sc em { font-style:normal; font-weight:700; color:var(--d3); white-space:nowrap; }
+.arch { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+.arch > div { border-radius:8px; overflow:hidden; border:1px solid var(--rule); min-width:0; }
+.arch h3 { background:var(--c); color:#fff; font-size:12px; padding:7px 8px; line-height:1.25; }
+.arch li { padding:4px 8px; border-top:1px solid var(--rule); font-size:12px; } .arch li:first-child { border-top:0; }
+.eco { margin-top:8px; padding:8px 10px; border:1px dashed var(--rule); border-radius:8px; color:var(--muted); }
+.eco b { color:var(--ink); }
+.bottom { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr); gap:12px; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+td { padding:4px 0; border-top:1px solid var(--rule); } td:last-child { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr:first-child td { border-top:0; } tr.tot td { font-weight:700; border-top:2px solid var(--ink); }
+.bc li { display:grid; grid-template-columns:62px minmax(0,1fr); gap:8px; padding:6px 0; border-top:1px solid var(--rule); align-items:baseline; }
+.bc li:first-child { border-top:0; } .bc b { color:var(--d5); font-size:15px; }
+.bc .sum { margin-top:6px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.bc .sum div { background:var(--s1); border-radius:6px; padding:6px 8px; } .bc .sum b { display:block; color:var(--navy); font-size:15px; }
+@dark { .bc .sum b { color:var(--d1); } }
+.bc .sum div.warn { background:transparent; border:1px solid var(--red); } .bc .sum div.warn b { color:var(--red); }
+.ind li { display:grid; grid-template-columns:22px minmax(0,1fr); gap:6px; padding:5px 0; border-top:1px solid var(--rule); }
+.ind li:first-child { border-top:0; } .ind .ms { color:var(--d4); }
+.days > div { border-left:4px solid var(--c); padding:4px 0 8px 10px; } .days b { color:var(--c); display:block; }
+.days > div:nth-child(1) { --c:var(--d1); } .days > div:nth-child(2) { --c:var(--d3); } .days > div:nth-child(3) { --c:var(--d5); }
+.vc { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.vc div { background:var(--d3); color:#fff; font-weight:600; padding:10px 18px 10px 14px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,10px 50%); min-width:0; font-size:12px; }
+.vc div:last-child { background:var(--d5); }
+.credit { color:var(--muted); font-size:12px; text-align:center; padding:4px 0 10px; }
+.tag { font-size:11px; background:var(--s2); color:var(--d2); border-radius:999px; padding:1px 8px; font-weight:600; text-transform:none; letter-spacing:0; }
+@media (max-width:1100px) { .arch { grid-template-columns:repeat(4,minmax(0,1fr)); } .bottom { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:860px) {
+  .main, .bottom, .gates { grid-template-columns:minmax(0,1fr); }
+  .chev, .vc { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .chev div, .vc div { clip-path:none; border-radius:6px; padding:8px 10px; }
+  .arch { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .wheel { grid-template-columns:minmax(0,1fr); grid-template-areas:"w" "a" "b" "c" "d" "e"; }
+  .top h1 { font-size:22px; }
+}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <header class="top">
+    <h1>The Field CTO Operating Model: How to Win, Architect and Scale Enterprise Data &amp; AI Transformation Deals</h1>
+    <p>operating model ที่เชื่อม executive advisory, strategic pursuits, solution architecture, commercial engineering, partner ecosystem และ delivery เข้ากับมูลค่าธุรกิจที่วัดได้</p>
+  </header>
+
+  <section class="box"><h2>End-to-end operating flow</h2>
+    <div class="chev">
+      <div><b>Client intelligence</b><span>ตลาด บัญชีลูกค้า เทคโนโลยี</span></div>
+      <div><b>Executive discovery</b><span>ปัญหา โอกาส มูลค่า</span></div>
+      <div><b>Opportunity qualification</b><span>fit งบ ทำได้จริง จุดต่าง</span></div>
+      <div><b>Solution architecture</b><span>target state, platform, AI, data</span></div>
+      <div><b>Commercial engineering</b><span>ต้นทุน margin ROI ราคา</span></div>
+      <div><b>Partner co-create</b><span>solution ร่วม ทุน co-sell</span></div>
+      <div><b>Pursuit &amp; proposal</b><span>workshop, PoV, proposal</span></div>
+      <div><b>Delivery &amp; value</b><span>ทำ ขยาย ใช้จริง วัดผล</span></div>
+    </div>
+  </section>
+
+  <div class="main">
+    <div class="col">
+      <section class="box ctx"><h2>Operating context</h2><ul>
+        <li><span class="ms" aria-hidden="true">trending_up</span>การเติบโตและความสามารถแข่งขัน</li>
+        <li><span class="ms" aria-hidden="true">insights</span>มูลค่าข้อมูลและ decision intelligence</li>
+        <li><span class="ms" aria-hidden="true">smart_toy</span>AI และ GenAI ระดับองค์กร</li>
+        <li><span class="ms" aria-hidden="true">cloud</span>ปรับ cloud และ platform ให้ทันสมัย</li>
+        <li><span class="ms" aria-hidden="true">savings</span>ประสิทธิภาพและลดต้นทุน</li>
+        <li><span class="ms" aria-hidden="true">shield</span>security, governance, responsible AI</li></ul></section>
+      <section class="box cs"><h2>C-suite stakeholder map</h2><ul>
+        <li><b>CEO</b>การเติบโต นวัตกรรม ลำดับความสำคัญ</li>
+        <li><b>CIO</b>portfolio เทคโนโลยี เศรษฐศาสตร์ IT</li>
+        <li><b>CTO</b>สถาปัตยกรรม engineering การขยาย</li>
+        <li><b>CDO</b>กลยุทธ์ข้อมูล governance monetization</li>
+        <li><b>CAIO</b>กลยุทธ์ AI use case ขึ้น production</li>
+        <li><b>CFO</b>การลงทุน ROI TCO ความคุ้มค่า</li>
+        <li><b>COO</b>ประสิทธิภาพกระบวนการ ปฏิบัติการ</li>
+        <li><b>Business</b>ผลลัพธ์ของแต่ละสายงาน</li></ul></section>
+    </div>
+
+    <div class="col">
+      <section class="box"><h2>Five integrated dimensions</h2>
+        <div class="wheel">
+          <div class="donut" role="img" aria-label="วงล้อ 5 มิติ"><p>Field CTO<small>problem → value</small></p></div>
+          <div class="dim a"><h3>1 Client advisory<em>advise · discover · opportunity</em></h3><ul><li>executive discovery และตีตัวเลขปัญหา</li><li>มูลค่าธุรกิจ การลงทุน roadmap</li><li>ช่วยผู้บริหารตัดสินใจด้านเทคโนโลยี</li></ul></div>
+          <div class="dim b"><h3>2 Strategic pursuits<em>shape · differentiate · win</em></h3><ul><li>account strategy และ shape โอกาส</li><li>จุดต่างทางเทคนิคและ win themes</li><li>นำ workshop, PoV และ proposal</li></ul></div>
+          <div class="dim c"><h3>3 Solution architecture<em>design · validate · standardize</em></h3><ul><li>reference architecture ด้าน data, AI, cloud</li><li>เลือก platform, integration, การขยาย</li><li>architecture governance, design authority</li></ul></div>
+          <div class="dim d"><h3>4 Partner ecosystem<em>co-create · co-sell · expand</em></h3><ul><li>proposition ร่วมกับ hyperscaler และ ISV</li><li>co-sell, partner funding, industry solution</li><li>pipeline ร่วม การขยายบัญชีลูกค้า</li></ul></div>
+          <div class="dim e"><h3>5 Delivery leadership<em>transition · execute · realize value</em></h3><ul><li>ส่งต่อจาก pursuit สู่ delivery และความพร้อม · คุมการส่งมอบ ความเสี่ยง และ margin · การใช้งานจริง ติดตามผลประโยชน์ และ value realization</li></ul></div>
+        </div>
+      </section>
+      <section class="box"><h2>Operating artefacts &amp; decision gates</h2>
+        <div class="gates">
+          <div><b>G1 Relevance</b>strategic fit, ผลธุรกิจ, executive sponsor</div>
+          <div><b>G2 Commercial</b>งบ ผู้ตัดสินใจ ไทม์ไลน์จัดซื้อ</div>
+          <div><b>G3 Technical</b>ความพร้อมข้อมูล integration platform</div>
+          <div><b>G4 Differentiation</b>จุดต่าง accelerator, IP, partner</div>
+          <div><b>G5 Delivery</b>แรงคน capacity margin ความเสี่ยง</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="box sc"><h2>Performance scorecard <span class="tag">ตัวอย่าง</span></h2><ul>
+        <li>ความสัมพันธ์ C-suite<em>15–25</em></li>
+        <li>ปัญหาที่ยืนยันแล้ว (discovery)<em>15–25</em></li>
+        <li>Strategic pipeline<em>$20M–$40M</em></li>
+        <li>Technical win rate<em>40–50%</em></li>
+        <li>Workshop conversion<em>30–40%</em></li>
+        <li>Estimation variance<em>&lt; 10–15%</em></li>
+        <li>Gross margin<em>25–35%</em></li>
+        <li>Joint pipeline (partners)<em>$10M–$20M</em></li>
+        <li>Delivery predictability<em>90–95%</em></li>
+        <li>Benefits realization<em>รายไตรมาส</em></li>
+        <li>Account expansion<em>โต 10–30%</em></li></ul></section>
+    </div>
+  </div>
+
+  <section class="box"><h2>Reference architecture (target state)</h2>
+    <div class="arch">
+      <div style="--c:var(--navy)"><h3>Source systems</h3><ul><li>ERP</li><li>CRM</li><li>Finance &amp; billing</li><li>Supply chain</li><li>Manufacturing / OT</li><li>External data / APIs</li><li>IoT</li></ul></div>
+      <div style="--c:var(--d1)"><h3>Integration &amp; ingestion</h3><ul><li>API management</li><li>Event streaming (Kafka)</li><li>ETL / ELT orchestration</li><li>CDC / replication</li><li>B2B / EDI</li></ul></div>
+      <div style="--c:var(--d3)"><h3>Data engineering</h3><ul><li>Data lake / lakehouse</li><li>Data warehouse</li><li>Data quality &amp; governance</li><li>MDM</li><li>Catalog &amp; lineage</li><li>Data products</li></ul></div>
+      <div style="--c:var(--d5)"><h3>Intelligence &amp; analytics</h3><ul><li>Databricks / Snowflake / Microsoft Fabric</li><li>Semantic layer</li><li>BI &amp; decision intelligence</li><li>Predictive &amp; prescriptive</li><li>Real-time &amp; batch</li></ul></div>
+      <div style="--c:var(--d4)"><h3>AI / GenAI platform</h3><ul><li>LLM gateway &amp; model routing</li><li>RAG</li><li>AI agents &amp; workflow orchestration</li><li>Foundation &amp; open models</li><li>Vector DB &amp; knowledge graph</li></ul></div>
+      <div style="--c:var(--d2)"><h3>AI operations</h3><ul><li>MLOps / LLMOps</li><li>CI/CD</li><li>Monitoring &amp; drift</li><li>Evaluation pipelines</li><li>Cost &amp; token management</li></ul></div>
+      <div style="--c:var(--red)"><h3>Governance, security &amp; responsible AI</h3><ul><li>IAM</li><li>Data classification &amp; privacy</li><li>AI risk</li><li>Audit &amp; compliance</li><li>Policy &amp; human oversight</li></ul></div>
+    </div>
+    <p class="eco"><b>Technology ecosystem:</b> Microsoft Azure · AWS · Google Cloud · Databricks · Snowflake · Kubernetes · ISVs (ในภาพเป็นโลโก้ ที่นี่แสดงเป็นข้อความ)</p>
+  </section>
+
+  <div class="bottom">
+    <section class="box"><h2>Commercial solution engineering <span class="tag">ตัวอย่าง</span></h2>
+      <table>
+        <tr><td>Data assessment &amp; architecture</td><td>$0.75M</td></tr>
+        <tr><td>Data platform modernization</td><td>$2.00M</td></tr>
+        <tr><td>Cloud engineering &amp; modernization</td><td>$1.25M</td></tr>
+        <tr><td>AI &amp; GenAI platform engineering</td><td>$2.00M</td></tr>
+        <tr><td>Integration modernization</td><td>$1.00M</td></tr>
+        <tr><td>MLOps / LLMOps &amp; automation</td><td>$1.00M</td></tr>
+        <tr><td>Security &amp; governance</td><td>$0.75M</td></tr>
+        <tr><td>Program management &amp; testing</td><td>$0.75M</td></tr>
+        <tr><td>Contingency</td><td>$0.50M</td></tr>
+        <tr class="tot"><td>รวม</td><td>$10.00M</td></tr>
+      </table></section>
+    <section class="box bc"><h2>Client business case <span class="tag">ตัวอย่าง</span></h2><ul>
+        <li><b>$4.0M</b>ประหยัดค่าปฏิบัติการ</li>
+        <li><b>$2.5M</b>ลดค่า legacy และค่าบำรุงรักษา</li>
+        <li><b>$3.0M</b>รายได้ที่เพิ่มขึ้น</li>
+        <li><b>$2.5M</b>ตัดสินใจเร็วขึ้น ความคล่องตัว</li></ul>
+      <div class="sum">
+        <div>ประโยชน์ต่อปี<b>$12.0M</b></div><div>ค่าดำเนินโครงการ<b>$10.0M</b></div>
+        <div class="warn">ROI 3 ปี ตามภาพ<b>~120%</b>คิดจากเลขในภาพได้ 260%</div><div>คืนทุน<b>~9–12 เดือน</b></div>
+      </div></section>
+    <section class="box ind"><h2>Industry solution factories</h2><ul>
+        <li><span class="ms" aria-hidden="true">account_balance</span>Banking — risk &amp; fraud, customer analytics</li>
+        <li><span class="ms" aria-hidden="true">verified_user</span>Insurance — claims, underwriting automation</li>
+        <li><span class="ms" aria-hidden="true">storefront</span>Retail — demand forecasting, pricing, personalization</li>
+        <li><span class="ms" aria-hidden="true">lan</span>Telecom — network intelligence, churn</li>
+        <li><span class="ms" aria-hidden="true">monitoring</span>Healthcare — clinical operations</li>
+        <li><span class="ms" aria-hidden="true">factory</span>Manufacturing — predictive maintenance, quality</li>
+        <li><span class="ms" aria-hidden="true">bolt</span>Energy — asset intelligence</li>
+        <li><span class="ms" aria-hidden="true">directions_car</span>Automotive — connected operations, supply chain</li></ul></section>
+    <section class="box days"><h2>First 90 days blueprint</h2>
+      <div><b>Days 1–30 · Establish intelligence</b>map บัญชีลูกค้า ทบทวนดีล ประเมิน offering</div>
+      <div><b>Days 31–60 · Build propositions</b>industry blueprint, reference architecture, commercial model, workshop</div>
+      <div><b>Days 61–90 · Create commercial momentum</b>executive engagement, proposal, qualified pipeline, governance</div>
+    </section>
+  </div>
+
+  <section class="box"><h2>Value chain</h2>
+    <div class="vc"><div>Client problems</div><div>Executive decisions</div><div>Technology architecture</div><div>Commercial propositions</div><div>Winning pursuits</div><div>Successful delivery</div><div>Measurable business value</div></div>
+  </section>
+
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีโดยประมาณของภาพ "The Field CTO Operating Model" (ผู้เขียนไม่ระบุ) · ตัวเลขทั้งหมดเป็นตัวอย่างตามที่ผู้เขียนระบุ · โลโก้แสดงเป็นข้อความ</p>
+</main>
+
+</body>
+</html>

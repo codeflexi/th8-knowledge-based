@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visualizing RAG (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — cream sheet with heavy ink outlines and offset shadows (hand-drawn poster look).
+   header: green kicker pill · "VISUALIZING RAG" (RAG green) · subtitle · speech bubble + knowledge drum right.
+   8 rows: numbered circle on a dashed vertical line (left) · bordered card [title green + text | icon diagram with arrows | red "what to watch" box].
+   Row 1 has a thick green border. Dashed "feedback loop" line on the right edge. Core-flow pill bar, footer.
+   Phone ≤ 760: each card stacks, side lines hidden. */
+:root { --bg: #ece6d6; --paper: #fbf7ec; --card: #fffdf6; --ink: #1d2318; --muted: #5d6556; --line: #d8d0bb; --green: #2b7a3d; --red: #c0392b; --pink: #fbe3df; --yel: #f3d27a; --pur: #b8a6e6; --blu: #a9c8ef; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #11130e; --paper: #191c15; --card: #1e221a; --ink: #e8ebdf; --muted: #a4ac9b; --line: #353a2e; --green: #7fd18e; --red: #f08579; --pink: #3a221f; --yel: #b8902c; --pur: #6c5aa8; --blu: #3e6ea8; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #11130e; --paper: #191c15; --card: #1e221a; --ink: #e8ebdf; --muted: #a4ac9b; --line: #353a2e; --green: #7fd18e; --red: #f08579; --pink: #3a221f; --yel: #b8902c; --pur: #6c5aa8; --blu: #3e6ea8; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12.5px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 26px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3, p, ul { margin: 0; } ul { padding-left: 14px; }
+.sheet { max-width: 1040px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 12px; }
+.top { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 12px; align-items: start; }
+.kick { display: inline-block; background: #24301f; color: #fff; font-weight: 800; font-size: 10.5px; letter-spacing: .1em; padding: 3px 10px; border-radius: 4px; }
+.top h1 { font-size: clamp(30px, 6vw, 58px); font-weight: 900; letter-spacing: .01em; line-height: 1.05; margin-top: 6px; } .top h1 em { font-style: normal; color: var(--green); }
+.top p { font-weight: 600; font-size: 12.5px; margin-top: 4px; }
+.kn { display: grid; grid-template-columns: minmax(0,1fr) 80px; gap: 8px; align-items: center; }
+.bub { border: 2px solid var(--ink); border-radius: 12px; padding: 8px 10px; font-weight: 700; font-size: 12px; text-align: center; background: var(--card); }
+.drum { background: var(--green); color: #fff; border-radius: 40px / 14px; padding: 10px 4px; display: grid; justify-items: center; gap: 2px; border: 2px solid var(--ink); } .drum b { font-size: 9px; } .drum .ms { font-size: 22px; }
+.body { position: relative; margin-top: 14px; padding: 0 26px 0 0; display: grid; gap: 10px; }
+.body::before { content: ""; position: absolute; left: 15px; top: 20px; bottom: 30px; border-left: 2px dashed var(--green); }
+.loop { position: absolute; right: 0; top: 0; bottom: 0; width: 18px; border-right: 2px dashed var(--green); }
+.loop span { position: absolute; right: -8px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; background: var(--paper); padding: 6px 0; white-space: nowrap; font-size: 10px; font-weight: 800; color: var(--green); letter-spacing: .06em; }
+.row { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 8px; align-items: center; position: relative; }
+.no { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); display: grid; place-items: center; font-weight: 800; font-size: 15px; z-index: 1; }
+.first .no { background: var(--green); color: #fff; }
+.bx { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,3fr) minmax(0,.8fr); gap: 10px; align-items: center; border: 2.5px solid var(--ink); border-radius: 10px; padding: 8px 10px; background: var(--card); box-shadow: 4px 4px 0 var(--ink); }
+.first .bx { border-color: var(--green); box-shadow: 4px 4px 0 var(--green); background: color-mix(in srgb, var(--green) 6%, var(--card)); }
+.tt h2 { color: var(--green); font-size: 15px; font-weight: 900; } .tt p { font-size: 11.5px; margin-top: 3px; }
+.dg { min-width: 0; }
+.steps { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 4px; }
+.ar { font-style: normal; font-weight: 800; flex: none; }
+.ic { display: grid; justify-items: center; gap: 2px; text-align: center; } .ic small { font-size: 9.5px; font-weight: 700; }
+.src { display: flex; justify-content: space-around; } .src .ic small { font-weight: 700; }
+.pipe { margin-top: 6px; border: 1.5px solid var(--ink); border-radius: 6px; text-align: center; font-weight: 800; font-size: 10.5px; padding: 2px; background: color-mix(in srgb, var(--blu) 40%, var(--card)); }
+.steps > div > .pill { display: block; margin-bottom: 3px; }
+.steps > div { display: grid; justify-items: center; }
+.pill { background: color-mix(in srgb, var(--green) 30%, var(--card)); border: 1.5px solid var(--green); border-radius: 4px; padding: 0 6px; font-size: 10px; font-weight: 700; }
+.steps > div > .ms { border: 1.5px solid var(--ink); border-radius: 6px; padding: 6px 10px; background: var(--card); }
+.sm { text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+.cd { border: 1.5px solid var(--ink); border-radius: 6px; padding: 4px 6px; background: var(--card); display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 10px; flex: none; }
+.cd > b { font-size: 10.5px; } .cd .ms { font-size: 20px; } .cd small { font-size: 9.5px; color: var(--muted); }
+.cd.q { background: color-mix(in srgb, var(--blu) 45%, var(--card)); font-weight: 600; font-size: 10.5px; max-width: 108px; }
+.cd.y { background: color-mix(in srgb, var(--yel) 45%, var(--card)); } .cd.p { background: color-mix(in srgb, var(--pur) 40%, var(--card)); } .cd.b { background: color-mix(in srgb, var(--blu) 40%, var(--card)); }
+.cd.dash { border-style: dashed; color: var(--pur); font-weight: 700; } .cd.dash .ci { color: var(--ink); font-family: ui-monospace, Menlo, monospace; text-align: left; font-weight: 400; }
+.cd.llm { border: 2.5px solid var(--pur); flex-direction: row; } .llm { color: var(--pur); font-size: 14px; }
+.cd.ok { background: color-mix(in srgb, var(--green) 14%, var(--card)); border-color: var(--green); max-width: 150px; } .cd.ok > b { color: var(--green); } .cd.ok .ms { color: var(--green); font-size: 18px; } .cd.ok small { color: var(--ink); }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 10px; } .dots { color: #7a5ad6; letter-spacing: 2px; font-size: 9px; } .dots.g { color: var(--green); }
+.ln { display: grid; gap: 3px; width: 44px; } .ln i { height: 3px; background: var(--muted); border-radius: 2px; } .ln i.m:nth-child(1) { background: #8a6ad6; } .ln i.m:nth-child(2) { background: var(--green); } .ln i.m:nth-child(3) { background: #e2a23a; }
+.rr { display: grid; gap: 3px; width: 48px; } .rr i { height: 6px; border-radius: 3px; } .rr .g { background: var(--green); } .rr .g2 { background: var(--green); width: 80%; } .rr .y { background: #e2a23a; width: 60%; }
+.rk { font-family: ui-monospace, Menlo, monospace; font-size: 10px; text-align: left; }
+.cx { font-family: ui-monospace, Menlo, monospace; }
+.fb .ms:first-child { color: var(--green); } .fb .ms:last-child { color: var(--red); }
+.ww { border: 1.5px solid var(--red); background: var(--pink); border-radius: 6px; padding: 5px 8px; } .ww h3 { color: var(--red); font-size: 10.5px; font-weight: 900; } .ww ul { font-size: 11px; line-height: 1.5; }
+.core { margin-top: 12px; border: 2.5px solid var(--green); border-radius: 30px; padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.core b { background: var(--green); color: #fff; border-radius: 20px; padding: 3px 12px; } .core .first { background: color-mix(in srgb, var(--green) 25%, var(--card)); border: 1.5px solid var(--green); border-radius: 4px; padding: 0 6px; } .core i { font-style: normal; }
+.ft { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; font-size: 12px; } .ft b { font-size: 13px; }
+.credit { margin-top: 6px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 760px) {
+  .top { grid-template-columns: minmax(0,1fr); } .kn { max-width: 260px; }
+  .body { padding-right: 0; } .body::before, .loop { display: none; }
+  .row { grid-template-columns: minmax(0,1fr); } .no { margin-bottom: -4px; }
+  .bx { grid-template-columns: minmax(0,1fr); }
+  .steps { flex-wrap: wrap; justify-content: center; row-gap: 8px; } .src { flex-wrap: wrap; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<header class="top"><div><span class="kick">RETRIEVAL-AUGMENTED GENERATION</span><h1>VISUALIZING <em>RAG</em></h1><p>จากความรู้ดิบสู่คำตอบ AI ที่อิงหลักฐาน: การค้นให้ context จริงกับ LLM อย่างไร</p></div>
+  <div class="kn"><div class="bub">ให้ context ที่ถูก<br>กับโมเดล</div><div class="drum"><span class="ms" aria-hidden="true">neurology</span><b>KNOWLEDGE</b><span class="ms" aria-hidden="true">search</span></div></div></header>
+<div class="body"><div class="row first"><span class="no">1</span><section class="bx"><div class="tt"><h2>KNOWLEDGE SOURCES</h2><p>เนื้อหาดิบเข้าสู่ knowledge pipeline</p></div><div class="dg"><div class="src"><div class="ic"><span class="ms" aria-hidden="true">description</span><small>Docs</small></div><div class="ic"><span class="ms" aria-hidden="true">picture_as_pdf</span><small>PDFs</small></div><div class="ic"><span class="ms" aria-hidden="true">language</span><small>Websites</small></div><div class="ic"><span class="ms" aria-hidden="true">menu_book</span><small>Wikis</small></div><div class="ic"><span class="ms" aria-hidden="true">database</span><small>Databases</small></div><div class="ic"><span class="ms" aria-hidden="true">cloud</span><small>App data</small></div></div><div class="pipe">Knowledge Pipeline</div></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Stale sources</li><li>Duplicate content</li></ul></div></section></div><div class="row "><span class="no">2</span><section class="bx"><div class="tt"><h2>INGEST + PREPROCESS</h2><p>แปลงเนื้อหาดิบเป็น chunk สะอาด มีโครงสร้าง พร้อม metadata ครบ</p></div><div class="dg"><div class="steps"><div><span class="pill">parse</span><span class="ms" aria-hidden="true">plagiarism</span></div><i class="ar">→</i><div><span class="pill">clean</span><span class="ms" aria-hidden="true">cleaning_services</span></div><i class="ar">→</i><div><span class="pill">normalize</span><span class="ms" aria-hidden="true">tune</span></div><i class="ar">→</i><div><span class="pill">tag</span><span class="ms" aria-hidden="true">sell</span></div><i class="ar">→</i><div><span class="pill">split</span><span class="ms" aria-hidden="true">view_column</span></div></div><p class="sm">OCR · dedupe · normalize text · metadata · chunks with overlap</p></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Poor chunking</li><li>Missing metadata</li></ul></div></section></div><div class="row "><span class="no">3</span><section class="bx"><div class="tt"><h2>EMBED + INDEX</h2><p>แต่ละ chunk กลายเป็น vector เก็บใน index พร้อม metadata</p></div><div class="dg"><div class="steps"><div class="ic"><span class="ms" aria-hidden="true">article</span><small>chunks</small></div><i class="ar">→</i><div class="cd c"><span class="ms" aria-hidden="true">neurology</span><small>embed model</small></div><i class="ar">→</i><div class="cd c"><span class="mono">dense vector<br>−0.31 0.72 … 0.47</span><span class="dots">●●●●●</span></div><i class="ar">→</i><div class="ic"><span class="ms" aria-hidden="true">database</span><small>vector index</small></div></div><p class="sm">similarity: cosine · dot product · euclidean</p></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Wrong model</li><li>Weak indexing</li></ul></div></section></div><div class="row "><span class="no">4</span><section class="bx"><div class="tt"><h2>USER QUERY</h2><p>ผู้ใช้ถามเป็นภาษาธรรมชาติ</p></div><div class="dg"><div class="steps"><div class="ic"><span class="ms" aria-hidden="true">account_circle</span><small>user</small></div><i class="ar">→</i><div class="cd q">"What's our remote work policy?"</div><i class="ar">→</i><div class="cd c"><span class="ms" aria-hidden="true">neurology</span></div><i class="ar">→</i><div class="cd c"><span class="mono">0.22 −0.11 …</span><span class="dots g">●●●●●</span></div><i class="ar">→</i><div class="cd dash">query<br>rewrite<br><small>(optional)</small></div></div><p class="sm">user question · embedded into the same vector space</p></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Ambiguous query</li><li>Poor formulation</li></ul></div></section></div><div class="row "><span class="no">5</span><section class="bx"><div class="tt"><h2>RETRIEVAL</h2><p>หาเนื้อหาที่เกี่ยวข้องที่สุดใน vector store (และแหล่งอื่น)</p></div><div class="dg"><div class="steps"><div class="ic"><span class="ms" aria-hidden="true">database</span><small>index</small></div><i class="ar">→</i><div class="cd "><b>top-k</b><small>nearest</small><div class="ln"><i class=""></i><i class=""></i><i class=""></i></div></div><i class="ar">→</i><div class="cd y"><b>hybrid</b><small>keyword<br>+ vector</small><span class="ms" aria-hidden="true">search</span></div><i class="ar">→</i><div class="cd p"><b>filters</b><small>metadata</small><span class="ms" aria-hidden="true">filter_alt</span></div><i class="ar">→</i><div class="cd b"><b>rerank</b><div class="rr"><i class="g"></i><i class="g2"></i><i class="y"></i></div></div></div></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Low recall</li><li>Noisy matches</li></ul></div></section></div><div class="row "><span class="no">6</span><section class="bx"><div class="tt"><h2>CONTEXT ASSEMBLY</h2><p>สร้าง prompt ที่อิงหลักฐานที่ดีที่สุด</p></div><div class="dg"><div class="steps"><div class="cd "><b>retrieved</b><div class="ln"><i class="m"></i><i class="m"></i><i class="m"></i></div></div><i class="ar">→</i><div class="ic"><span class="ms" aria-hidden="true">content_copy</span><small>dedupe</small></div><i class="ar">→</i><div class="cd "><b>rank</b><div class="rk">1 —<br>2 —<br>3 —</div></div><i class="ar">→</i><div class="cd "><b>context pack</b><div class="ln"><i class="m"></i><i class="m"></i><i class="m"></i></div></div><i class="ar">→</i><div class="cd dash"><b>with citations</b><div class="ci">[1] HR policy<br>[2] Benefits<br>[3] Intranet</div></div></div></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Token limits</li><li>Lost context</li></ul></div></section></div><div class="row "><span class="no">7</span><section class="bx"><div class="tt"><h2>GENERATION</h2><p>ค้น + เสริม + สร้างคำตอบที่อิงหลักฐาน</p></div><div class="dg"><div class="steps"><div class="cd "><b>evidence</b><div class="ln"><i class="m"></i><i class="m"></i><i class="m"></i></div></div><i class="ar">+</i><div class="cd q">"What's our remote work policy?"</div><i class="ar">→</i><div class="cd llm"><span class="ms" aria-hidden="true">neurology</span> <b class="llm">LLM</b><span class="dots">●●●</span></div><i class="ar">→</i><div class="cd ok"><b>grounded answer</b><small>ทำงานจากที่อื่นได้สูงสุด 3 วันต่อสัปดาห์ เมื่อหัวหน้าอนุมัติ [1][2]</small><span class="ms" aria-hidden="true">check_circle</span></div></div></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Ungrounded output</li><li>Prompt overflow</li></ul></div></section></div><div class="row "><span class="no">8</span><section class="bx"><div class="tt"><h2>ANSWER + FEEDBACK</h2><p>ส่งคำตอบพร้อมแหล่ง และเรียนรู้จาก feedback</p></div><div class="dg"><div class="steps"><div class="cd "><b>answer</b><div class="ln"><i class="m"></i><i class="m"></i><i class="m"></i></div><small class="cx">[1] [2] [3]</small></div><div class="cd "><b>sources</b><div class="rk">[1] —<br>[2] —<br>[3] —</div></div><div class="cd "><b>feedback</b><span class="fb"><span class="ms" aria-hidden="true">thumb_up</span><span class="ms" aria-hidden="true">thumb_down</span></span></div><div class="cd "><b>monitor</b><span class="ms" aria-hidden="true">monitoring</span></div><div class="cd "><b>improve</b><span class="ms" aria-hidden="true">autorenew</span></div></div></div><div class="ww"><h3>WHAT TO WATCH</h3><ul><li>Missing citations</li><li>Bad feedback data</li></ul></div></section></div><div class="loop" aria-hidden="true"><span>⟲ FEEDBACK LOOP · IMPROVE THE SOURCES</span></div></div>
+<div class="core"><b>CORE FLOW</b><span class="first">Ingest</span><i>→</i><span>Chunk</span><i>→</i><span>Embed</span><i>→</i><span>Index</span><i>→</i><span>Query</span><i>→</i><span>Retrieve</span><i>→</i><span>Rerank</span><i>→</i><span>Generate</span><i>→</i><span>Answer</span></div>
+<footer class="ft"><span>Ingest once · retrieve fresh · cite everything</span><b>Sameer Paradkar</b></footer>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Visualizing RAG" โดย Sameer Paradkar (Oolooroo.io) · ป้ายและชื่อขั้นคงภาษาอังกฤษตามต้นฉบับ คำอธิบายแปลเป็นไทย</p>
+</main>
+
+</body>
+</html>

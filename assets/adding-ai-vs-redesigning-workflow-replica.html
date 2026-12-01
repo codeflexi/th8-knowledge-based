@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ใส่ AI หรือออกแบบงานใหม่ (ฉบับองค์กรไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* REPLICATE MODE, Thai-organisation version. Layout spec from the source (white, ~800x1000 illustration):
+   - title one line: red "Adding AI vs." + green "Redesigning the Workflow"
+   - left: tall door frame, red door ajar "Add AI", a long winding queue of office workers behind black stanchions with a rope
+   - right: same frame, green door "Redesign the workflow around AI", potted plant by the door, two people waiting, short rope
+   - navy footer band
+   Thai version: Thai door signs, the queue becomes a Thai office queue (folders waiting for signatures, departments, stamps),
+   the short side shows the four redesign questions; people drawn with icon glyphs instead of illustration (no copied artwork). */
+:root { color-scheme: light;
+  --page:#ffffff; --ink:#1b1b1f; --muted:#55555c; --red:#e2231a; --red-d:#b71a13; --green:#22a845; --green-d:#178033; --frame:#2b2b30; --wall:#fafafa;
+  --navy:#0f1f4d; --pole:#1b1b1f; --rope:#2a3550; --shirt1:#2f4f8f; --shirt2:#4f6b3a; --shirt3:#8a5a2b; --shirt4:#6b6b75; --shirt5:#3f7fbf; --paper:#fffdf5; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; }
+.wrap { max-width:920px; margin:0 auto; padding-block:22px 0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; }
+h1 { margin:0 0 6px; text-align:center; font-size:40px; font-weight:800; letter-spacing:-.01em; font-family:"Prompt","Google Sans",sans-serif; }
+h1 .r { color:var(--red); } h1 .g { color:var(--green); }
+.sub { text-align:center; color:var(--muted); margin:0 0 18px; font-size:15px; }
+
+.scene { margin-top:10px; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:end; }
+.side { display:grid; gap:0; justify-items:center; }
+
+/* door */
+.frame { width:78%; aspect-ratio:3/4.4; max-width:100%; border:8px solid var(--frame); border-bottom:0; background:var(--wall); position:relative; display:flex; }
+.door { position:absolute; inset:6px 10% 0 6px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:18%; color:#fff; font-weight:800; text-align:center; line-height:1.15; clip-path:polygon(0 0, 100% 5%, 100% 95%, 0 100%); }
+.door.red { background:var(--red); font-size:34px; }
+.door.green { background:var(--green); font-size:24px; padding-inline:8px; }
+.door small { display:block; font-size:14px; font-weight:600; margin-top:6px; opacity:.92; }
+.door .knob { position:absolute; right:12px; top:56%; width:12px; height:26px; border-radius:4px; background:#e9e9ee; }
+.light { position:absolute; right:0; top:0; bottom:0; width:12%; background:linear-gradient(90deg, #fff7c9, #fffbe6); }
+.plant { position:absolute; right:-44px; bottom:12%; color:var(--green-d); font-size:46px; }
+
+/* queue */
+.queue { width:100%; margin-top:-8px; position:relative; padding:14px 8px 10px; border:3px solid var(--rope); border-top:0; border-radius:0 0 40px 40px; background:linear-gradient(#fff, #f6f6f8); }
+.queue::before, .queue::after { content:""; position:absolute; bottom:-14px; width:10px; height:46px; background:var(--pole); border-radius:3px; }
+.queue::before { left:-6px; } .queue::after { right:-6px; }
+.ppl { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:2px 0; justify-items:center; }
+.ppl .ms { font-size:34px; font-variation-settings:"FILL" 1; }
+.c1 { color:var(--shirt1); } .c2 { color:var(--shirt2); } .c3 { color:var(--shirt3); } .c4 { color:var(--shirt4); } .c5 { color:var(--shirt5); }
+.tags { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:10px; }
+.tags span { background:var(--paper); border:1px solid #d9d2b8; border-radius:4px; padding:3px 8px; font-size:12.5px; display:inline-flex; gap:4px; align-items:center; }
+.tags .ms { font-size:16px; color:var(--red-d); }
+.qsign { margin-top:10px; background:var(--red); color:#fff; font-weight:700; border-radius:6px; padding:6px 12px; font-size:14px; text-align:center; }
+
+.few { width:100%; margin-top:-8px; position:relative; padding:14px 8px 10px; border:3px solid var(--rope); border-top:0; border-radius:0 0 40px 40px; background:#fff; }
+.few::before, .few::after { content:""; position:absolute; bottom:-14px; width:10px; height:46px; background:var(--pole); border-radius:3px; }
+.few::before { left:-6px; } .few::after { right:-6px; }
+.two { display:flex; justify-content:center; gap:22px; }
+.two .ms { font-size:52px; font-variation-settings:"FILL" 1; }
+.q4 { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px; }
+.q4 span { background:#eef8f0; border:1px solid #b9e2c3; border-radius:6px; padding:6px 8px; font-size:13px; display:flex; gap:6px; align-items:center; }
+.q4 .ms { font-size:18px; color:var(--green-d); }
+.gsign { margin-top:10px; background:var(--green); color:#fff; font-weight:700; border-radius:6px; padding:6px 12px; font-size:14px; text-align:center; }
+
+.foot { margin-top:34px; background:var(--navy); color:#fff; text-align:center; padding:12px 16px; font-size:16px; font-weight:600; }
+.foot b { color:#9be3a9; }
+.credit { font-size:12px; color:var(--muted); padding:12px 0 26px; line-height:1.6; font-family:"Prompt",sans-serif; }
+
+@media (max-width:720px) {
+  h1 { font-size:28px; }
+  .scene { grid-template-columns:1fr; gap:44px; }
+  .frame { width:70%; }
+  .ppl { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .ppl .ms { font-size:30px; }
+  .plant { right:-38px; font-size:38px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <h1><span class="r">ใส่ AI</span> หรือ <span class="g">ออกแบบงานใหม่</span></h1>
+  <p class="sub">Adding AI vs. Redesigning the Workflow · ฉบับองค์กรไทย</p>
+
+  <div class="scene">
+    <div class="side">
+      <div class="frame"><span class="light" aria-hidden="true"></span><div class="door red">ใส่ AI<small>Add AI</small><span class="knob" aria-hidden="true"></span></div></div>
+      <div class="queue" role="img" aria-label="คนจำนวนมากต่อคิวยาวที่ประตูใส่ AI พร้อมแฟ้มรอลายเซ็นและการส่งต่อแผนก">
+        <div class="ppl" aria-hidden="true">
+          <span class="ms c1">person</span><span class="ms c2">person</span><span class="ms c3">person</span><span class="ms c4">person</span><span class="ms c5">person</span><span class="ms c1">person</span><span class="ms c3">person</span><span class="ms c2">person</span><span class="ms c4">person</span>
+          <span class="ms c5">person</span><span class="ms c4">person</span><span class="ms c1">person</span><span class="ms c2">person</span><span class="ms c3">person</span><span class="ms c5">person</span><span class="ms c1">person</span><span class="ms c4">person</span><span class="ms c2">person</span>
+          <span class="ms c3">person</span><span class="ms c1">person</span><span class="ms c5">person</span><span class="ms c4">person</span><span class="ms c2">person</span><span class="ms c1">person</span><span class="ms c3">person</span><span class="ms c5">person</span><span class="ms c4">person</span>
+          <span class="ms c2">person</span><span class="ms c4">person</span><span class="ms c3">person</span><span class="ms c1">person</span><span class="ms c5">person</span><span class="ms c2">person</span><span class="ms c4">person</span><span class="ms c1">person</span><span class="ms c3">person</span>
+        </div>
+        <div class="tags">
+          <span><span class="ms" aria-hidden="true">folder</span>แฟ้มรอ ผจก. เซ็น 3 ลายเซ็น</span>
+          <span><span class="ms" aria-hidden="true">sync_alt</span>ส่งต่อบัญชี → จัดซื้อ → การเงิน</span>
+          <span><span class="ms" aria-hidden="true">keyboard</span>คีย์ซ้ำลง ERP</span>
+          <span><span class="ms" aria-hidden="true">approval</span>รอตราประทับ</span>
+          <span><span class="ms" aria-hidden="true">help</span>ใครเป็นเจ้าของเรื่องนี้?</span>
+        </div>
+        <div class="qsign">AI ร่างเสร็จใน 5 นาที · แล้วต่อคิวเดิม 7 วัน</div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="frame"><div class="door green">ออกแบบงานใหม่<br>รอบ AI<small>Redesign the workflow around AI</small><span class="knob" aria-hidden="true"></span></div><span class="plant ms" aria-hidden="true">potted_plant</span></div>
+      <div class="few" role="img" aria-label="คนสองคนรออยู่ที่ประตูออกแบบงานใหม่ พร้อมสี่คำถามของการออกแบบใหม่">
+        <div class="two" aria-hidden="true"><span class="ms c1">person</span><span class="ms c3">person</span></div>
+        <div class="q4">
+          <span><span class="ms" aria-hidden="true">gavel</span>ใครตัดสิน</span>
+          <span><span class="ms" aria-hidden="true">fact_check</span>ใครตรวจ</span>
+          <span><span class="ms" aria-hidden="true">trending_up</span>ใครยกระดับ</span>
+          <span><span class="ms" aria-hidden="true">receipt_long</span>ใช้หลักฐานอะไร</span>
+        </div>
+        <div class="gsign">เคลมเล็กเอกสารครบ จ่ายใน 1 วัน</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">ประตูซ้ายคนต่อคิวยาว ประตูขวาคนน้อยแต่ไปถึงก่อน · <b>McKinsey 2025: 88% ใช้ AI แต่ ~6% เป็น high performer</b></div>
+  <p class="credit">ฉบับภาษาไทยในบริบทองค์กรไทย ทำตามองค์ประกอบของภาพ "Adding AI vs. Redesigning the Workflow" ของ Carolyn Healey (สองประตูแดงและเขียว คิวยาวกับคิวสั้น เสากั้นและเชือก ต้นไม้ข้างประตู) · วาดใหม่ด้วยไอคอนและ CSS ไม่ได้ใช้ภาพวาดต้นฉบับ · ป้ายในคิว (ลายเซ็น การส่งต่อแผนก คีย์ซ้ำ ตราประทับ) และตัวอย่างเคลม 7 วัน/1 วัน เพิ่มโดย TH8 เป็นตัวอย่างสมมติ · ตัวเลข McKinsey State of AI 2025 ตรวจแล้ว · โน้ต 2026-11-23-adding-ai-vs-redesigning-workflow</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Runs the pipeline every day at 06:00 Bangkok time (23:00 UTC).
+# A local DuckDB file does not survive between CI runs: use this with MotherDuck (DUCKDB_PATH=md:<db>)
+# or Postgres, and put secrets in the repo's Settings → Secrets.
+name: daily
+on:
+  schedule: [{cron: "0 23 * * *"}]
+  workflow_dispatch: {}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run run_all.py
+        env:
+          DUCKDB_PATH: ${{ secrets.DUCKDB_PATH }}
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EAGA (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — light poster, grid 4 cols: [principles] [WHAT/HOW tab] [main] [rules column].
+   r1 logo (1-2) · title (3) · protected object (4)
+   r2 WHY tab (1) · mission (2) · outcomes (3-4)
+   r3 principles (1, rows 3-5) · traceability flow (2-4)
+   r4 WHAT tab (2) · domains ring + artifacts (3) · invariants / consensus / resilience (4)
+   r5 HOW tab (2) · runtime planes, knowledge, integration (3) · pseudo code + trust boundaries (4)
+   r6 deployment (1-4) · r7 legend (1-3) + tagline (4).
+   Domains: 3×3 grid, centre circle spans 3 rows: [1 . 2] [6 . 3] [5 . 4]. Phone ≤ 1000: one column. */
+:root { --bg: #eef0f4; --paper: #ffffff; --tint: #f7f8fb; --ink: #17203d; --muted: #5a6382; --line: #d3d9e6; --navy: #17346f; --orange: #d17a1c; --green: #1f5c3a; --teal: #1f6b5a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1120; --paper: #161a2c; --tint: #1b2034; --ink: #e5e8f3; --muted: #a0a8c2; --line: #2c3450; --navy: #9fb6f2; --orange: #f2a65a; --green: #74cf98; --teal: #6fd0bb; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1120; --paper: #161a2c; --tint: #1b2034; --ink: #e5e8f3; --muted: #a0a8c2; --line: #2c3450; --navy: #9fb6f2; --orange: #f2a65a; --green: #74cf98; --teal: #6fd0bb; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; line-height: 1.3;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h3, h4, p, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; }
+.sheet { max-width: 1540px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.g { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr) minmax(0,5.6fr) minmax(0,2.15fr); gap: 8px; }
+.logo { grid-column: 1 / 3; display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.logo .ms { font-size: 46px; color: var(--navy); } .logo b { display: block; font-size: 28px; color: var(--navy); } .logo span { font-size: 12px; color: var(--navy); }
+.ttl { grid-column: 3; border: 1px solid var(--line); border-radius: 8px; text-align: center; display: grid; align-content: center; padding: 8px; }
+.ttl h1 { font-size: clamp(16px, 2vw, 30px); color: var(--navy); font-weight: 800; } .ttl p { color: var(--teal); font-weight: 700; font-size: clamp(10px, 1.05vw, 15px); letter-spacing: .03em; margin-top: 6px; }
+.pco { grid-column: 4; border: 1.5px solid var(--navy); border-radius: 8px; overflow: hidden; }
+.pco h3 { background: #17346f; color: #fff; text-align: center; font-size: 11px; padding: 5px; } .pco div { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 8px; padding: 8px; align-items: center; font-size: 10.5px; } .pco .ms { font-size: 38px; color: var(--navy); }
+.why { grid-column: 1; background: #d17a1c; color: #fff; border-radius: 6px 6px 0 0; padding: 10px; } .why b { display: block; font-size: 22px; } .why span { font-size: 11px; }
+.mis { grid-column: 2; border: 1px solid var(--line); border-radius: 6px; display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 6px; align-items: center; padding: 8px; font-size: 10.5px; }
+.mis .ms { font-size: 32px; color: var(--orange); } .mis b { display: block; color: var(--orange); font-size: 11px; }
+.out { grid-column: 3 / 5; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; } .out h3 { color: var(--orange); text-align: center; font-size: 13px; margin-bottom: 6px; }
+.oi { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 4px; } .oi div { display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 4px; align-items: center; font-size: 9.5px; } .oi .ms { color: var(--orange); font-size: 24px; }
+.prin { grid-column: 1; grid-row: 3 / 6; border: 1px solid var(--line); border-top: 0; padding: 8px; background: color-mix(in srgb, var(--orange) 4%, var(--paper)); }
+.prin h3 { color: var(--orange); font-size: 11px; margin-bottom: 6px; } .lead2 { font-size: 10px; margin-bottom: 10px; }
+.pp { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; padding: 8px 0; } .pp .ms { font-size: 26px; color: var(--orange); }
+.pp b { display: block; font-size: 11px; } .pp span { font-size: 10px; color: var(--muted); }
+.trace { grid-column: 2 / 5; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; display: grid; grid-template-columns: repeat(17, auto); justify-content: space-between; align-items: center; }
+.trace div { display: flex; gap: 6px; align-items: center; font-size: 11px; } .trace .ms { color: var(--orange); font-size: 24px; }
+.ar { font-style: normal; color: var(--navy); text-align: center; }
+.tab { grid-column: 2; color: #fff; padding: 12px 10px; border-radius: 6px 0 0 6px; } .tab b { display: block; font-size: 22px; } .tab span { font-size: 11px; }
+.tab.what { background: #17346f; } .tab.how { background: #1f5c3a; }
+.dom { grid-column: 3; border: 1px solid var(--line); border-radius: 6px; padding: 8px; } .dom > h3 { text-align: center; color: var(--navy); font-size: 13px; margin-bottom: 6px; } h3 small { font-weight: 400; }
+.ring { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr); grid-template-rows: auto auto auto; gap: 10px 14px; align-items: center; }
+.dm { border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; background: var(--paper); }
+.dm h4 { display: flex; gap: 6px; align-items: center; color: var(--navy); font-size: 10.5px; margin-bottom: 4px; } .dm h4 .ms { font-size: 18px; } .dm.or h4 { color: var(--orange); } .dm.or h4 .ms { color: var(--orange); }
+.dg { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 6px; font-size: 9.5px; } .dg ul { list-style: disc; padding-left: 12px; line-height: 1.55; } .dg p { font-size: 9px; color: var(--muted); } .dg b { color: var(--teal); }
+.d1 { grid-area: 1/1; } .d2 { grid-area: 1/3; } .d6 { grid-area: 2/1; } .d3 { grid-area: 2/3; } .d5 { grid-area: 3/1; } .d4 { grid-area: 3/3; }
+.core { grid-column: 2; grid-row: 1 / 4; display: grid; justify-items: center; gap: 4px; }
+.cim { font-size: 9px; font-weight: 700; color: var(--navy); letter-spacing: .04em; text-align: center; }
+.st { width: 100%; max-width: 210px; aspect-ratio: 1; border-radius: 50%; border: 8px solid color-mix(in srgb, var(--navy) 20%, var(--paper)); outline: 2px dashed color-mix(in srgb, var(--navy) 35%, transparent); outline-offset: 6px; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; padding: 10px; }
+.st .ms { font-size: 34px; color: var(--navy); } .st b { color: var(--navy); font-size: 17px; line-height: 1.1; } .st small { font-size: 9px; color: var(--navy); }
+.arts { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 4px; margin-top: 10px; border: 1px solid var(--line); border-radius: 4px; padding: 6px; }
+.arts div { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 4px; align-items: center; font-size: 9.5px; } .arts .ms { color: var(--navy); }
+.rc1, .rc2 { grid-column: 4; display: grid; gap: 8px; align-content: start; }
+.rb, .code, .tbd { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.rb h3, .code h3 { background: #17346f; color: #fff; text-align: center; font-size: 11px; padding: 5px; } .rb.grn h3, .code h3 { background: #1f6b5a; }
+.rb ol { padding: 6px 10px; } .rb ol li { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 6px; padding: 3px 0; font-size: 10.5px; align-items: start; }
+.rb ol b { background: #17346f; color: #fff; border-radius: 50%; width: 16px; height: 16px; display: grid; place-items: center; font-size: 9px; }
+.cons { display: grid; grid-template-columns: 50px minmax(0,1fr); gap: 8px; padding: 8px; align-items: center; font-size: 10.5px; } .cons .ms { font-size: 44px; color: var(--navy); }
+.res { display: flex; justify-content: space-between; align-items: center; padding: 8px 6px 2px; gap: 2px; } .res div { display: grid; justify-items: center; gap: 2px; font-size: 8.5px; text-align: center; } .res .ms { color: var(--navy); font-size: 18px; } .res i { font-style: normal; color: var(--muted); }
+.rn { text-align: center; font-size: 10px; padding: 4px 6px 8px; }
+.howc { grid-column: 3; border: 1px solid var(--line); border-radius: 6px; padding: 8px; display: grid; gap: 8px; }
+.c { text-align: center; color: var(--ink); font-size: 12.5px; }
+.planes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.pl { border: 1px solid var(--line); border-radius: 4px; padding: 6px; } .pl h4 { font-size: 9.5px; color: var(--green); text-align: center; margin-bottom: 6px; } .pl h4 small { font-weight: 400; color: var(--muted); }
+.ps { display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; align-items: start; } .ps div { display: grid; justify-items: center; gap: 2px; font-size: 9px; text-align: center; } .ps .ms { color: var(--green); font-size: 22px; } .ps .ar { padding-top: 4px; }
+.pl > p { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 4px; text-align: center; font-size: 9px; color: var(--muted); }
+.know { display: grid; grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr); align-items: center; }
+.know > div { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 6px; font-size: 9.5px; color: var(--muted); }
+.know b { display: block; color: var(--green); font-size: 11px; } .know .ms { font-size: 30px; color: var(--green); }
+.integ { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: 4px; border: 1px solid var(--line); border-radius: 4px; padding: 6px; } .integ div { display: flex; gap: 4px; align-items: center; font-size: 10px; } .integ .ms { color: var(--navy); font-size: 18px; } .integ small { color: var(--muted); }
+.rc2 { grid-template-columns: minmax(0,1fr) minmax(0,92px); align-items: start; } .rc2 .code, .rc2 .tbd { min-width: 0; }
+pre { margin: 0; padding: 6px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; line-height: 1.55; white-space: pre-wrap; color: var(--navy); }
+.ln { color: var(--muted); }
+.tbd h3 { background: #1f6b5a; color: #fff; font-size: 9px; text-align: center; padding: 4px; } .tbd ol { padding: 8px 6px; display: grid; gap: 12px; } .tbd li { font-size: 9px; padding-left: 14px; position: relative; } .tbd li::before { content: "◉"; position: absolute; left: 0; color: var(--navy); font-size: 9px; }
+.dep { grid-column: 1 / 5; border: 1px solid var(--line); border-radius: 6px; padding: 8px; } .dep > h3 { color: var(--navy); margin-bottom: 6px; }
+.dr { display: grid; grid-template-columns: minmax(0,.6fr) minmax(0,2.6fr) minmax(0,3.2fr) minmax(0,2.5fr); gap: 10px; align-items: center; }
+.dmh { font-weight: 700; color: var(--navy); font-size: 12px; text-align: center; }
+.md { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px; } .md > div, .inf > div > div, .inf > div > div { display: grid; justify-items: center; text-align: center; gap: 3px; font-size: 10px; }
+.md .ms { font-size: 30px; color: var(--navy); } .md small, .inf small { display: block; color: var(--muted); font-size: 8.5px; }
+.inf { border-left: 1px solid var(--line); padding-left: 10px; } .inf h4 { font-size: 10px; color: var(--navy); text-align: center; margin-bottom: 6px; } .inf h4 small { display: inline; }
+.inf > div { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 4px; } .inf:last-child > div { grid-template-columns: repeat(7, minmax(0,1fr)); } .inf .ms { color: var(--navy); } .inf > div > div { min-width: 0; overflow-wrap: anywhere; font-size: 9px; }
+.leg { grid-column: 1 / 4; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 10px; }
+.leg b { font-size: 13px; color: var(--navy); margin-right: 12px; } .leg span { display: flex; gap: 6px; align-items: center; } .leg .ms { font-size: 16px; color: var(--navy); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; } .sw.or { background: #d17a1c; } .sw.bl { background: #2f7de1; } .sw.gr { background: #1f5c3a; } .sw.nv { background: #17346f; } .sw.ln { border: 1.5px solid var(--muted); }
+.tag2 { grid-column: 4; background: #17346f; color: #fff; text-align: center; border-radius: 6px; display: grid; align-content: center; font-size: 12px; font-weight: 600; padding: 8px; }
+.credit { margin-top: 8px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 1000px) {
+  body { font-size: 13px; }
+  .g { grid-template-columns: minmax(0,1fr); } .g > * { grid-column: auto !important; grid-row: auto !important; }
+  .oi { grid-template-columns: repeat(2, minmax(0,1fr)); } .trace { grid-template-columns: minmax(0,1fr); justify-content: start; } .trace .ar { text-align: left; padding-left: 8px; }
+  .ring { grid-template-columns: minmax(0,1fr); } .ring > * { grid-area: auto !important; } .core { grid-row: 1 !important; }
+  .arts, .integ { grid-template-columns: repeat(3, minmax(0,1fr)); } .planes { grid-template-columns: minmax(0,1fr); }
+  .know { grid-template-columns: minmax(0,1fr); gap: 4px; } .know .ar { display: none; }
+  .rc2 { grid-template-columns: minmax(0,1fr); } .dr { grid-template-columns: minmax(0,1fr); } .inf { border-left: 0; padding-left: 0; }
+  .md, .inf > div, .inf:last-child > div { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<div class="g">
+  <header class="logo"><span class="ms" aria-hidden="true">account_balance</span><div><b>EAGA</b><span>Enterprise Autonomous<br>Governance Architecture</span></div></header>
+  <header class="ttl"><h1>EAGA CONSTITUTIONAL REFERENCE IMPLEMENTATION v1.0</h1><p>GOVERN AUTONOMOUS WORK. PROTECT ENTERPRISE STATE. EARN TRUST. DELIVER VALUE.</p></header>
+  <aside class="pco"><h3>PROTECTED CONSTITUTIONAL OBJECT</h3><div><span class="ms" aria-hidden="true">verified_user</span><p>Enterprise State คือวัตถุตามธรรมนูญ ทุก domain มีไว้เพื่อกำกับ ปกป้อง และเสริมมัน</p></div></aside>
+
+  <div class="why"><b>WHY</b><span>(Constitution &amp; Outcomes)</span></div>
+  <div class="mis"><span class="ms" aria-hidden="true">track_changes</span><div><b>MISSION</b><span>กำกับงานอัตโนมัติที่อาจกระทบสถานะองค์กร</span></div></div>
+  <section class="out"><h3>ENTERPRISE OUTCOMES</h3><div class="oi"><div><span class="ms" aria-hidden="true">verified_user</span><span>Trusted Autonomous<br>Operations</span></div><div><span class="ms" aria-hidden="true">speed</span><span>Faster Decision<br>Cycles</span></div><div><span class="ms" aria-hidden="true">checklist</span><span>Continuous<br>Compliance</span></div><div><span class="ms" aria-hidden="true">warning</span><span>Risk-Aware<br>Execution</span></div><div><span class="ms" aria-hidden="true">psychology</span><span>Explainable<br>AI &amp; Automation</span></div><div><span class="ms" aria-hidden="true">domain</span><span>Enterprise<br>Resilience</span></div><div><span class="ms" aria-hidden="true">trending_down</span><span>Lower Operational<br>Cost</span></div><div><span class="ms" aria-hidden="true">account_balance</span><span>Regulatory<br>Readiness</span></div><div><span class="ms" aria-hidden="true">diversity_3</span><span>Human-AI<br>Collaboration</span></div><div><span class="ms" aria-hidden="true">eco</span><span>Sustainable<br>Governance</span></div></div></section>
+
+  <section class="prin"><h3>CONSTITUTIONAL TRACEABILITY</h3><p class="lead2">ทุกองค์ประกอบของการ implement ต้องสืบมาจากหลักการธรรมนูญ</p>
+    <div class="pp"><span class="ms" aria-hidden="true">account_balance</span><div><b>Enterprise Sovereignty</b><span>Enterprise state คือสิ่งที่ธรรมนูญปกป้อง</span></div></div><div class="pp"><span class="ms" aria-hidden="true">person</span><div><b>Accountability</b><span>ทุกการตัดสินใจระบุผู้รับผิดได้</span></div></div><div class="pp"><span class="ms" aria-hidden="true">search</span><div><b>Transparency</b><span>Explainability ต่อรองไม่ได้</span></div></div><div class="pp"><span class="ms" aria-hidden="true">shield</span><div><b>Integrity</b><span>ข้อมูล บริบท การตัดสินใจ เชื่อถือได้และเห็นร่องรอยการแก้</span></div></div><div class="pp"><span class="ms" aria-hidden="true">lock</span><div><b>Security &amp; Privacy</b><span>ปกป้องตัวตน ข้อมูล และสินทรัพย์องค์กร</span></div></div><div class="pp"><span class="ms" aria-hidden="true">autorenew</span><div><b>Reliability &amp; Resilience</b><span>ทำงานต่อเนื่อง ทนทานโดยการออกแบบ</span></div></div><div class="pp"><span class="ms" aria-hidden="true">balance</span><div><b>Fairness &amp; Ethics</b><span>เป็นธรรม ไม่เลือกปฏิบัติ มีจริยธรรม</span></div></div><div class="pp"><span class="ms" aria-hidden="true">all_inclusive</span><div><b>Continuous Governance</b><span>Governance ต่อเนื่อง ปรับตัว รู้ความเสี่ยง</span></div></div></section>
+  <section class="trace"><div><span class="ms" aria-hidden="true">account_balance</span><span>Constitutional<br>Principles</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">assignment</span><span>Obligations</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">gavel</span><span>Decision<br>Rights</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">verified_user</span><span>Guarantees</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">contract</span><span>Constitutional<br>Contracts</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">extension</span><span>Capabilities</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">hub</span><span>Runtimes &amp;<br>Components</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">inventory</span><span>Evidence</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">schedule</span><span>Enterprise<br>State Impact</span></div></section>
+
+  <div class="tab what"><b>WHAT</b><span>(Logical Architecture)</span></div>
+  <section class="dom"><h3>GOVERNANCE DOMAINS <small>(Constitutional Authorities)</small></h3>
+    <div class="ring"><div class="dm d1"><h4><span class="ms" aria-hidden="true">account_balance</span>1. GOVERNANCE DOMAIN</h4><div class="dg"><ul><li>Intent &amp; Policy</li><li>Decision Rights &amp; Authority</li><li>Risk &amp; Compliance</li><li>Continuous Governance</li></ul><p><b>Guarantees:</b><br>Authorized, compliant, accountable governance.</p></div></div><div class="dm d2"><h4><span class="ms" aria-hidden="true">fingerprint</span>2. IDENTITY DOMAIN</h4><div class="dg"><ul><li>Identity Lifecycle</li><li>Authentication &amp; Attestation</li><li>Trust Anchors</li></ul><p><b>Guarantees:</b><br>Unique, valid, continuous, revocable identity.</p></div></div><div class="dm d6"><h4><span class="ms" aria-hidden="true">person_search</span>6. ASSURANCE DOMAIN</h4><div class="dg"><ul><li>Evidence &amp; Observability</li><li>Audit &amp; Accountability</li><li>Trust Evaluation</li><li>Explainability</li></ul><p><b>Guarantees:</b><br>Traceable, explainable, and auditable trust &amp; evidence.</p></div></div><div class="dm d3"><h4><span class="ms" aria-hidden="true">hub</span>3. CONTEXT GOVERNANCE DOMAIN</h4><div class="dg"><ul><li>Provenance &amp; Lineage</li><li>Classification &amp; Sensitivity</li><li>Freshness &amp; Quality</li></ul><p><b>Guarantees:</b><br>Trusted, relevant and valid context.</p></div></div><div class="dm d5"><h4><span class="ms" aria-hidden="true">verified_user</span>5. EXECUTION DOMAIN</h4><div class="dg"><ul><li>Controlled Execution</li><li>Tool &amp; Service Invocation</li><li>External System Interaction</li><li>Autonomous Work</li></ul><p><b>Guarantees:</b><br>Governed, bounded, and evidence-backed execution.</p></div></div><div class="dm d4 or"><h4><span class="ms" aria-hidden="true">account_tree</span>4. COORDINATION DOMAIN</h4><div class="dg"><ul><li>Workflow Orchestration</li><li>Dependency Management</li><li>Human-in-the-Loop</li><li>Long-running Processes</li></ul><p><b>Guarantees:</b><br>Ordered, consistent, and aligned execution.</p></div></div><div class="core"><p class="cim">CONSTITUTIONAL INTERACTION MODEL (CIM)</p><div class="st"><span class="ms" aria-hidden="true">account_balance</span><b>PROTECTED<br>ENTERPRISE<br>STATE</b><small>Operational • Informational<br>Strategic • Financial • Human<br>• Assets</small></div></div></div>
+    <div class="arts"><div><span class="ms" aria-hidden="true">gavel</span><span>Decision<br>Right</span></div><div><span class="ms" aria-hidden="true">verified</span><span>Guarantee<br>(Qualified)</span></div><div><span class="ms" aria-hidden="true">description</span><span>Contract</span></div><div><span class="ms" aria-hidden="true">code</span><span>Pre / Post<br>Conditions</span></div><div><span class="ms" aria-hidden="true">inventory</span><span>Evidence</span></div><div><span class="ms" aria-hidden="true">warning</span><span>Failure<br>Semantics</span></div><div><span class="ms" aria-hidden="true">autorenew</span><span>Resilience<br>Semantics</span></div><div><span class="ms" aria-hidden="true">schedule</span><span>Temporal<br>Validity</span></div><div><span class="ms" aria-hidden="true">sell</span><span>Version &amp;<br>Traceability</span></div></div></section>
+  <aside class="rc1">
+    <section class="rb"><h3>RUNTIME CONSTITUTIONAL INVARIANTS</h3><ol><li><b>1</b><span>Governance cannot be bypassed.</span></li><li><b>2</b><span>Enterprise state changes only through governed transitions.</span></li><li><b>3</b><span>Every execution produces evidence.</span></li><li><b>4</b><span>Every decision remains attributable.</span></li><li><b>5</b><span>Every identity remains valid throughout execution.</span></li><li><b>6</b><span>Every contract is version-controlled.</span></li><li><b>7</b><span>Every interaction is constitutionally traceable.</span></li><li><b>8</b><span>Every governance decision remains explainable.</span></li><li><b>9</b><span>Every failure triggers resilience behavior.</span></li><li><b>10</b><span>Every constitutional guarantee is continuously monitored.</span></li></ol></section>
+    <section class="rb"><h3>CONSTITUTIONAL CONSENSUS</h3><div class="cons"><span class="ms" aria-hidden="true">groups</span><p>เมื่อ domain เห็นต่าง กฎ consensus ตัดสินข้อขัดแย้งจาก policy, identity, context, authority, evidence และ risk</p></div></section>
+    <section class="rb grn"><h3>RESILIENCE SEMANTICS (Lifecycle)</h3><div class="res"><div><span class="ms" aria-hidden="true">search</span><span>Detect</span></div><i>›</i><div><span class="ms" aria-hidden="true">person</span><span>Degrade<br>Gracefully</span></div><i>›</i><div><span class="ms" aria-hidden="true">shield</span><span>Contain</span></div><i>›</i><div><span class="ms" aria-hidden="true">verified</span><span>Compensate</span></div><i>›</i><div><span class="ms" aria-hidden="true">autorenew</span><span>Recover</span></div><i>›</i><div><span class="ms" aria-hidden="true">inventory</span><span>Restore</span></div><i>›</i><div><span class="ms" aria-hidden="true">lightbulb</span><span>Learn</span></div></div><p class="rn">Resilience เป็นเชิงรุก เป็นชั้น และต่อเนื่อง</p></section>
+  </aside>
+
+  <div class="tab how"><b>HOW</b><span>(Implementation<br>Architecture)</span></div>
+  <section class="howc">
+    <h3 class="c">RUNTIME ARCHITECTURE <small>(Four Runtime Planes)</small></h3>
+    <div class="planes"><div class="pl"><h4>1. DECISION RUNTIME <small>(Governance Plane)</small></h4><div class="ps"><div><span class="ms" aria-hidden="true">home</span><span>Intent</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">policy</span><span>Policy<br>Decide</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">hub</span><span>Authorize</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">contract</span><span>Contract<br>Bind</span></div></div><p>Policy Engine | Rule Engine | Decision Service</p></div><div class="pl"><h4>2. COORDINATION RUNTIME <small>(Orchestration Plane)</small></h4><div class="ps"><div><span class="ms" aria-hidden="true">event_note</span><span>Plan</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">hub</span><span>Orchestrate</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">share</span><span>Assign</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">monitoring</span><span>Monitor</span></div></div><p>Workflow Engine | Scheduler | Event Orchestrator</p></div><div class="pl"><h4>3. EXECUTION RUNTIME <small>(Execution Plane)</small></h4><div class="ps"><div><span class="ms" aria-hidden="true">hub</span><span>Select Tool</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">input</span><span>Invoke</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">settings</span><span>Execute</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">schedule</span><span>Result</span></div></div><p>Agent Runtime | Tools | Connectors | Sandboxing</p></div><div class="pl"><h4>4. EVIDENCE RUNTIME <small>(Assurance Plane)</small></h4><div class="ps"><div><span class="ms" aria-hidden="true">photo_camera</span><span>Capture</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">verified_user</span><span>Validate</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">database</span><span>Store</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">search</span><span>Index</span></div></div><p>Telemetry | Audit | Evidence Service | Immutable Log</p></div></div>
+    <h3 class="c">KNOWLEDGE &amp; DATA ARCHITECTURE</h3>
+    <div class="know"><div><span class="ms" aria-hidden="true">database</span><span><b>Operational Systems</b>(ERP, CRM, HRMS, PLM,<br>SCM, Finance, IoT)</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">hub</span><span><b>Semantic Knowledge Graph</b>(Entities • Relationships • Rules<br>Business Ontology)</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">grid_view</span><span><b>Retrieval / Vector Index</b>(Embeddings • Similarity Search<br>Context Retrieval)</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">lock</span><span><b>Evidence Store (Immutable)</b>(Append-only • Cryptographically<br>Verifiable • Tamper-proof)</span></div></div>
+    <h3 class="c">INTEGRATION &amp; CONNECTIVITY LAYER</h3>
+    <div class="integ"><div><span class="ms" aria-hidden="true">hub</span><span>API Gateway</span></div><div><span class="ms" aria-hidden="true">hub</span><span>Event Bus<br><small>(Kafka / Pulsar)</small></span></div><div><span class="ms" aria-hidden="true">stream</span><span>Streams</span></div><div><span class="ms" aria-hidden="true">hexagon</span><span>GraphQL</span></div><div><span class="ms" aria-hidden="true">code</span><span>gRPC</span></div><div><span class="ms" aria-hidden="true">data_object</span><span>REST</span></div><div><span class="ms" aria-hidden="true">public</span><span>WebSockets</span></div><div><span class="ms" aria-hidden="true">swap_horiz</span><span>EDI / B2B</span></div><div><span class="ms" aria-hidden="true">description</span><span>File / Batch</span></div></div>
+  </section>
+  <aside class="rc2">
+    <section class="code"><h3>PSEUDO CODE - CONSTITUTIONAL FLOW</h3><pre><span class="ln">01</span> request = ReceiveIntent()
+<span class="ln">02</span> actor    = request.actor
+<span class="ln">03</span> identity = Identity.attest(actor)
+<span class="ln">04</span> context  = Context.resolve(request)
+<span class="ln">05</span> 
+<span class="ln">06</span> decision = Governance.authorize(
+<span class="ln">07</span>     actor=identity,
+<span class="ln">08</span>     intent=request.intent,
+<span class="ln">09</span>     context=context
+<span class="ln">10</span> )
+<span class="ln">11</span> if not decision.authorized:
+<span class="ln">12</span>     return Reject(decision.reason)
+<span class="ln">13</span> 
+<span class="ln">14</span> contract = ConstitutionalContract.bind(decision)
+<span class="ln">15</span> result   = ExecutionRuntime.execute(contract)
+<span class="ln">16</span> evidence = Assurance.capture(result)
+<span class="ln">17</span> 
+<span class="ln">18</span> EnterpriseState.transition(result, evidence)
+<span class="ln">19</span> Assurance.evaluate(result)
+<span class="ln">20</span> Governance.learn(evidence)
+<span class="ln">21</span> return result
+</pre></section>
+    <section class="tbd"><h3>CONSTITUTIONAL<br>TRUST BOUNDARIES</h3><ol><li>Identity<br>Established</li><li>Authority<br>Delegated</li><li>Policy<br>Evaluated</li><li>Contract<br>Bound</li><li>Execution<br>Authorized</li><li>Evidence<br>Captured</li><li>Record<br>Immutable</li></ol></section>
+  </aside>
+
+  <section class="dep"><h3 class="c">DEPLOYMENT &amp; INFRASTRUCTURE <small>(Technology-Neutral Choices)</small></h3>
+    <div class="dr"><p class="dmh">DEPLOYMENT<br>MODES</p><div class="md"><div><span class="ms" aria-hidden="true">cloud</span><span>Cloud<small></small></span></div><div><span class="ms" aria-hidden="true">lan</span><span>Hybrid<small>(Cloud + On-Prem)</small></span></div><div><span class="ms" aria-hidden="true">dns</span><span>Private<small>(Kubernetes / OpenShift)</small></span></div><div><span class="ms" aria-hidden="true">settings_input_antenna</span><span>Edge<small>(Edge Kubernetes / IoT)</small></span></div><div><span class="ms" aria-hidden="true">shield</span><span>Sovereign<small>(Air-gapped /<br>Regulated)</small></span></div></div>
+      <div class="inf"><h4>INFRASTRUCTURE SERVICES <small>(Examples)</small></h4><div><div><span class="ms" aria-hidden="true">memory</span><span>Compute<small>(Containers / Serverless)</small></span></div><div><span class="ms" aria-hidden="true">database</span><span>Storage<small>(Block / Object / File)</small></span></div><div><span class="ms" aria-hidden="true">lan</span><span>Network<small>(VPC / SD-WAN)</small></span></div><div><span class="ms" aria-hidden="true">hub</span><span>Service Mesh<small>(Istio / Linkerd)</small></span></div><div><span class="ms" aria-hidden="true">balance</span><span>Load<br>Balancer<small></small></span></div><div><span class="ms" aria-hidden="true">dns</span><span>DNS<br>&amp; DHCP<small></small></span></div><div><span class="ms" aria-hidden="true">key</span><span>Secrets<br>Management<small></small></span></div><div><span class="ms" aria-hidden="true">backup</span><span>Backup &amp;<br>DR<small></small></span></div></div></div>
+      <div class="inf"><h4>SECURITY &amp; PLATFORM SERVICES</h4><div><div><span class="ms" aria-hidden="true">search</span><span>IAM / SSO</span></div><div><span class="ms" aria-hidden="true">key</span><span>KMS / HSM</span></div><div><span class="ms" aria-hidden="true">shield</span><span>WAF</span></div><div><span class="ms" aria-hidden="true">description</span><span>DLP</span></div><div><span class="ms" aria-hidden="true">security</span><span>SIEM / SOC</span></div><div><span class="ms" aria-hidden="true">bug_report</span><span>Vulnerability<br>Mgmt.</span></div><div><span class="ms" aria-hidden="true">verified</span><span>Compliance<br>Automation</span></div></div></div></div></section>
+  <div class="leg"><b>LEGEND</b><span><i class="sw or"></i>WHY (Constitution &amp; Outcomes)</span><span><i class="sw bl"></i>WHAT (Logical Architecture)</span><span><i class="sw gr"></i>HOW (Implementation Architecture)</span><span><i class="sw nv"></i>Governance Domain</span><span><i class="sw ln"></i>Runtime Plane</span><span><i class="sw ln"></i>Data / Knowledge Layer</span><span><span class="ms" aria-hidden="true">sync_alt</span>Flow / Interaction</span><span><span class="ms" aria-hidden="true">verified_user</span>Trust Boundary</span></div>
+  <div class="tag2">Architecture is a Constitution.<br>Implementation is a Responsibility.</div>
+</div>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "EAGA Constitutional Reference Implementation v1.0" (ผู้เขียนไม่ระบุ) · โลโก้เสาวิหารของต้นฉบับแทนด้วยไอคอน · ไม่พบ EAGA เป็นมาตรฐานที่เผยแพร่สาธารณะ</p>
+</main>
+
+</body>
+</html>

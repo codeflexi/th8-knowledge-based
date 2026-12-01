@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI การละคร สู่ AI-Native</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* split */
+.split { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.split .zone { font-size: 13px; font-weight: 600; letter-spacing: .05em; }
+.split .items { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.split .it { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 0 10px; padding: 6px 12px 6px 0; }
+.split .it + .it { padding-left: 12px; border-left: 1px solid var(--rule); }
+.split .it .ms { grid-row: 1 / 3; font-size: 32px; color: var(--zc); }
+.split .it b { color: var(--zc); }
+.split .it span { font-size: 14px; color: var(--muted); }
+.split .line { position: relative; border-top: 2px dashed var(--alert); margin-block: 14px 8px; }
+.split .line > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); background: var(--paper); padding: 0 12px; color: var(--alert); font-weight: 600; font-size: 14px; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) {
+  .split .items { grid-template-columns: minmax(0,1fr); }
+  .split .it, .split .it + .it { padding: 8px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .split .line > span { white-space: normal; text-align: center; width: max-content; max-width: 92%; }
+}
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: detailed knowledge page. Hero = the theatre vs native split around the "first button" question. Then 5 traps (ruled table: symptom → fix), 10-20-70 drawn to scale, the Use/Reshape/Invent pyramid beside its meaning, one-stream route, the 4-system agent framework from the stage slide, pyramid → diamond org drawing with new roles, Human Core, 5 leader questions, the full 35-principle index by group, cautions, start tomorrow. */
+:root { --bg:#f4f4f1; --paper:#fff; --ink:#1b2024; --muted:#5c646b; --rule:#dfe1dc;
+  --stage:#b3261e; --stage-s:#f9e3e1; --native:#1d6b52; --native-s:#dcefe7; --tool:#8a939a; --arch:#2b5cad; --arch-s:#e1eafa; --gold:#a86a12; --gold-s:#f7ead3;
+  --a:var(--native); --a-soft:var(--native-s); --b:var(--gold); --b-soft:var(--gold-s); --c:var(--arch); --c-soft:var(--arch-s);
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121513; --paper:#1b201d; --ink:#e7ebe8; --muted:#a2aba6; --rule:#323a35;
+  --stage:#f08a80; --stage-s:#3d2422; --native:#7fd1b0; --native-s:#173328; --tool:#9aa3a9; --arch:#8fb2f2; --arch-s:#1b2a45; --gold:#e8b462; --gold-s:#3a2c14;
+  --a:var(--native); --a-soft:var(--native-s); --b:var(--gold); --b-soft:var(--gold-s); --c:var(--arch); --c-soft:var(--arch-s);
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121513; --paper:#1b201d; --ink:#e7ebe8; --muted:#a2aba6; --rule:#323a35;
+  --stage:#f08a80; --stage-s:#3d2422; --native:#7fd1b0; --native-s:#173328; --tool:#9aa3a9; --arch:#8fb2f2; --arch-s:#1b2a45; --gold:#e8b462; --gold-s:#3a2c14;
+  --a:var(--native); --a-soft:var(--native-s); --b:var(--gold); --b-soft:var(--gold-s); --c:var(--arch); --c-soft:var(--arch-s);
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.en{display:block;font-size:.8em;font-weight:400;color:var(--muted);margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em}
+.src-tag{display:inline-block;font-size:11.5px;font-weight:600;border-radius:5px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.s-b{background:var(--native-s);color:var(--native)} .s-s{background:var(--arch-s);color:var(--arch)} .s-k{background:var(--gold-s);color:var(--gold)}
+/* first question band */
+.fq{background:var(--paper);border:2px solid var(--gold);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;margin-top:16px}
+.fq .ms{font-size:32px;color:var(--gold)}
+.fq b{font-size:19px;line-height:1.4}.fq .en{font-size:14px}
+/* traps */
+.trap{width:100%;border-collapse:collapse;font-size:14.5px}
+.trap th{text-align:left;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--ink);padding:8px 6px}
+.trap td{border-bottom:1px solid var(--rule);padding:10px 6px;vertical-align:top}
+.trap td:first-child{font-family:Inter,sans-serif;font-weight:700;color:var(--stage);font-size:20px;width:40px}
+.trap td b{display:block}.trap .en{font-size:12.5px}
+@media (max-width:640px){.trap thead{display:none}.trap tr{display:grid;grid-template-columns:40px 1fr;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--rule)}.trap td{border:0;padding:0}.trap td:nth-child(n+3){grid-column:2}}
+/* 10-20-70 */
+.r1027{display:flex;height:84px;border-radius:12px;overflow:hidden;color:#fff;font-weight:600}
+.r1027 span{display:flex;flex-direction:column;justify-content:center;padding:0 14px;line-height:1.15;min-width:0}
+.r1027 b{font-size:26px;font-family:Inter,sans-serif}.r1027 small{font-size:13px;font-weight:500}
+.p10{width:10%;background:var(--tool);align-items:center;padding:0 4px!important}.p20{width:20%;background:var(--arch)}.p70{width:70%;background:var(--native)}
+.rgrid{display:grid;grid-template-columns:10fr 20fr 70fr;gap:12px;margin-top:10px}
+.rgrid div{font-size:14px}.rgrid b{display:block;font-size:15.5px}
+@media (max-width:700px){.rgrid{grid-template-columns:1fr}.p20 small,.p70 small{display:none}}
+/* pyramid */
+.climb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center}
+.tri{display:grid;gap:6px;justify-items:center}
+.tri div{color:#fff;border-radius:10px;text-align:center;padding:16px 8px;display:grid;gap:2px;width:100%}
+.tri b{font-size:22px}.tri small{font-size:13px;opacity:.92}
+.tri .t3{width:44%;background:var(--native)}.tri .t2{width:72%;background:var(--arch)}.tri .t1{background:var(--tool)}
+.lv{display:grid;gap:10px}
+.lv div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.lv b{font-size:17px}.lv p{margin:4px 0 0;font-size:14.5px}.lv .pill{float:right;font-size:12px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted)}
+@media (max-width:760px){.climb{grid-template-columns:1fr}}
+/* agent framework */
+.ag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ag>div{background:#14233f;color:#e8eefb;border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;border-top:4px solid #4f8ff7}
+.ag .k{font-size:12px;font-weight:700;color:#8fb2f2;letter-spacing:.04em}
+.ag b{font-size:17px}.ag p{margin:0;font-size:13.5px;color:#c9d6f0}
+.ag .sub{border-left:3px solid #4f8ff7;padding:6px 8px;background:#1c2f52;border-radius:4px;font-size:13px}
+.ag .sub b{font-size:13.5px;display:block;color:#fff}
+.ag .map{font-size:12.5px;color:#9fb6de;border-top:1px dashed #3a5584;padding-top:6px}
+@media (max-width:900px){.ag{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.ag{grid-template-columns:1fr}}
+/* org */
+.org{display:grid;grid-template-columns:1fr 50px 1fr;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.org figure{margin:0;display:grid;gap:6px;justify-items:center;text-align:center}
+.org svg{width:100%;max-width:340px;height:auto}
+.org figcaption b{display:block;font-size:16px}.org figcaption span{font-size:13px;color:var(--muted)}
+.org .arr{text-align:center;font-size:28px;color:var(--muted)}
+.sv-a{fill:var(--tool)}.sv-b{fill:var(--rule)}.sv-c{fill:var(--native)}.sv-d{fill:var(--native-s)}
+.sv-t{font-family:Prompt,sans-serif;font-size:13px;fill:#fff}.sv-m{font-family:Prompt,sans-serif;font-size:13px;fill:var(--muted)}
+@media (max-width:640px){.org{grid-template-columns:1fr}.org .arr{display:none}}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.roles div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.roles .ms{color:var(--native);font-size:26px}.roles b{font-size:16.5px}.roles p{margin:0;font-size:14px}
+@media (max-width:760px){.roles{grid-template-columns:1fr}}
+/* human core */
+.hc{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px;display:grid;gap:10px}
+.hc .q{font-family:Inter,sans-serif;font-size:18px;font-style:italic;color:var(--gold)}
+.hc .chips{display:flex;flex-wrap:wrap;gap:7px}
+.hc .chips span{border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:999px;padding:3px 12px;font-size:14.5px}
+.hc p{margin:0;font-size:14.5px;opacity:.9}
+/* questions */
+.qs{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.qs li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.qs .n{font-family:Inter,sans-serif;font-size:24px;font-weight:700;color:var(--native);line-height:1}
+.qs b{font-size:16px}.qs p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+/* index */
+.ix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ix section{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:block}
+.ix h3{margin:0 0 6px;font-size:15.5px}
+.ix ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ix li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px;font-size:13.5px;line-height:1.4}
+.ix li span:first-child{font-family:Inter,sans-serif;font-weight:700;color:var(--muted);font-size:12.5px}
+@media (max-width:760px){.ix{grid-template-columns:1fr}}
+.route{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:760px){.route{grid-template-columns:1fr}}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">ถอดบทเรียน · Unbeatable CEO · คุณกระทิง เรืองโรจน์ พูนผล · MEGA AI SKILLS FEST 2026</p>
+  <h1>AI ที่ได้ผล วัดที่ P&amp;L ไม่ใช่ที่จำนวน use case<span class="en">AI that works is measured in P&amp;L, not in use cases</span></h1>
+  <p class="lead">งบและโครงการ AI เพิ่ม แต่กำไรแทบไม่ขยับ เพราะองค์กรติด "AI การละคร" ทางออกไม่ได้อยู่ที่เครื่องมือ แต่อยู่ที่ผู้นำ ข้อมูลเฉพาะองค์กร และคน<span class="en">AI budgets and projects grow while profit barely moves. The fix sits with leaders, proprietary data and people, not tools.</span></p>
+  <div class="split" style="margin-top:18px">
+    <div class="zone" style="color:var(--stage)">AI การละคร · AI Theater</div>
+    <div class="items" style="--zc:var(--stage)">
+      <div class="it"><span class="ms" aria-hidden="true">theater_comedy</span><b>use case นับร้อย</b><span>ทำไว้โชว์ผู้บริหาร · demos for the board</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">bolt</span><b>แปะ AI งานเดิม</b><span>10 ขั้นเดิม เร็วขึ้นนิดหน่อย แต่แพง</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">trending_flat</span><b>P&amp;L ใกล้ศูนย์</b><span>วัดด้วยจำนวนโครงการ · counts activity</span></div>
+    </div>
+    <div class="line"><span><span class="ms" aria-hidden="true">help</span>คำถามกระดุมเม็ดแรก · the first-button question</span></div>
+    <div class="zone" style="color:var(--native)">AI-Native</div>
+    <div class="items" style="--zc:var(--native)">
+      <div class="it"><span class="ms" aria-hidden="true">route</span><b>เลือกหนึ่งสายงาน</b><span>ทำให้สุดทางก่อนขยาย · one stream, all the way</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">architecture</span><b>ออกแบบใหม่ทั้งเส้น</b><span>AI เป็นฐาน ไม่ใช่ตัวเร่ง · redesign, not speed-up</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">trending_up</span><b>ตัวเลขใน P&amp;L ขยับ</b><span>มีเจ้าของตัวเลข (DRI) · owned metrics</span></div>
+    </div>
+  </div>
+  <div class="fq"><span class="ms" aria-hidden="true">help</span><div><b>"ถ้าต้องสร้างบริษัทนี้ใหม่จากศูนย์วันนี้ ด้วยเครื่องมือที่มีอยู่ คุณยังจะออกแบบองค์กรแบบเดิมอยู่หรือไม่"</b><span class="en">If you rebuilt this company from zero today with the tools available, would you design it the same way?</span></div></div>
+</section>
+
+<section>
+  <h2>ห้าอุปสรรคของผู้นำ<span class="en">Five leadership traps</span></h2>
+  <p class="sub">ผู้พูดมองว่าต้นตอไม่ได้อยู่ที่เทคโนโลยี แต่อยู่ที่วิสัยทัศน์และการบริหาร <span class="tag">ตัวเลข "ความล้มเหลว 80% มาจากผู้นำ" ยังไม่มีแหล่ง</span></p>
+  <div class="panel scroll"><table class="trap">
+    <thead><tr><th>#</th><th>อุปสรรค · Trap</th><th>อาการ · Symptom</th><th>ทางแก้ (ความเห็น) · Fix</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>ช่องว่างวิสัยทัศน์</b><span class="en">Vision Gap</span></td><td>ชี้ทิศทางอนาคตไม่ได้ ทุกทีมทำ AI ไปคนละทาง</td><td>ตอบคำถามกระดุมเม็ดแรก แล้วเขียนภาพปลายทาง 1 หน้า</td></tr>
+      <tr><td>2</td><td><b>กับดักจำนวน use case</b><span class="en">Use Case Trap</span></td><td>รายงานบอร์ดเป็นจำนวนโครงการ</td><td>ทุกโครงการต้องบอกตัวเลขใน P&amp;L ที่ขยับ</td></tr>
+      <tr><td>3</td><td><b>ละเลยผู้บริหารกลาง</b><span class="en">Middle Management Neglect</span></td><td>pilot สำเร็จแต่ขยายไม่ออก</td><td>ให้ผู้บริหารกลางเป็นเจ้าของการขยายผล</td></tr>
+      <tr><td>4</td><td><b>พึ่งคนนอกทำนวัตกรรม</b><span class="en">Outsourcing Innovation</span></td><td>ทีมภายในสร้างเองไม่เป็น</td><td>ใช้คนนอกเป็นโค้ช ทีมในเป็นคนสร้าง</td></tr>
+      <tr><td>5</td><td><b>มองการทรานส์ฟอร์มเป็นโครงการ</b><span class="en">Transformation as a Project</span></td><td>มีวันจบ แล้วกลับไปแบบเดิม</td><td>ทำให้เป็นวัฒนธรรม "อยู่ในกมลสันดาน"</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>10-20-70: ลงแรงที่ไหน<span class="en">Where the effort goes</span></h2>
+  <div class="r1027" role="img" aria-label="เครื่องมือ 10 สถาปัตยกรรมและข้อมูล 20 คนและการเปลี่ยนแปลง 70"><span class="p10"><b>10</b></span><span class="p20"><b>20</b><small>สถาปัตยกรรม + ข้อมูล</small></span><span class="p70"><b>70</b><small>คนและการเปลี่ยนแปลง · people &amp; change</small></span></div>
+  <div class="rgrid">
+    <div><b>เครื่องมือ AI</b>ใครมีงบก็ซื้อได้เท่ากัน ไม่สร้างความต่าง</div>
+    <div><b>สถาปัตยกรรมและข้อมูล</b>Proprietary intelligence + ดึง tacit knowledge ในตัวคนออกมาใช้</div>
+    <div><b>คนและการบริหารการเปลี่ยนแปลง</b>พัฒนาคน เปลี่ยนวิธีทำงาน ผู้นำต้องลงมาขับเอง ความได้เปรียบมาจากของที่ซื้อไม่ได้</div>
+  </div>
+  <p class="cap">10-20-70 เป็นหลักคิด "AI at Scale" ของ BCG (algorithm · technology · people &amp; processes) ไม่ใช่สถิติที่วัดได้แม่นยำ · <span class="tag">เครดิต BCG</span></p>
+</section>
+
+<section>
+  <h2>ไต่พีระมิดสามระดับ ทีละสายงาน<span class="en">Climb Use → Reshape → Invent, one stream at a time</span></h2>
+  <div class="climb">
+    <div class="tri" role="img" aria-label="พีระมิด Use ฐาน Reshape กลาง Invent ยอด">
+      <div class="t3"><b>Invent</b><small>สร้างใหม่</small></div>
+      <div class="t2"><b>Reshape</b><small>ออกแบบกระบวนการใหม่</small></div>
+      <div class="t1"><b>Use</b><small>ช่วยงานเดิม</small></div>
+    </div>
+    <div class="lv">
+      <div><span class="pill">≈ BPT</span><b>3 · Invent</b><p>สินค้า บริการ หรือโมเดลใหม่ ความได้เปรียบที่คู่แข่งลอกไม่ได้</p></div>
+      <div><span class="pill">≈ BPR</span><b>2 · Reshape</b><p>ออกแบบทั้งสายงานใหม่โดยมี AI เป็นฐาน ต้นทุนและเวลาของทั้งเส้นเปลี่ยน</p></div>
+      <div><span class="pill">≈ BPI</span><b>1 · Use</b><p>สรุปประชุม ร่างเอกสาร ประหยัดเวลารายวัน แต่เป็นงานแบบเดิม (ระดับล่างสุด)</p></div>
+    </div>
+  </div>
+  <p class="cap">การเทียบกับ BPI · BPR · BPT เป็นการเชื่อมของเรากับโน้ตเรื่องระดับการเปลี่ยนกระบวนการ <span class="tag">ความเห็น</span></p>
+  <div class="route" style="margin-top:6px">
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">help</span></span><b>ถามกระดุมเม็ดแรก</b><span class="d">ภาพปลายทาง</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">filter_alt</span></span><b>เลือกหนึ่งสาย</b><span class="d">ที่ขยับ P&amp;L ชัด</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">architecture</span></span><b>Reshape ให้สุด</b><span class="d">ออกแบบใหม่ทั้งเส้น</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">query_stats</span></span><b>วัดใน P&amp;L</b><span class="d">มี DRI ของตัวเลข</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">trending_up</span></span><b>ขยายสายถัดไป</b><span class="d">ผู้บริหารกลางเป็นคนพา</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สถาปัตยกรรม agent 4 ระบบ (สไลด์บนเวที)<span class="en">Core Framework for AI Agents — from the stage slide</span></h2>
+  <p class="sub">ไม่อยู่ในบทความ อ่านจากภาพปก Future Trends ส่วนที่ผู้พูดยืนบังเขียนว่าอ่านไม่ออก เราตีความว่านี่คือส่วน 20% ที่ต้องมีก่อนให้ agent แตะเงินหรือลูกค้า <span class="tag">ความเห็น</span></p>
+  <div class="ag">
+    <div><span class="k">01 · PROJECT MANAGER</span><b>Scheduling System</b><p>วางแผน เรียงลำดับ แบ่งงานให้ agent เฉพาะทาง</p><div class="sub"><b>Workflow Sync</b>รองานยาว งาน async และการรอคนเซ็น</div><span class="map">≈ multi-agent orchestration</span></div>
+    <div><span class="k">02 · THE SANDBOX</span><b>Execution System</b><p>ทดลองในที่ปลอดภัยก่อนลงมือใน production</p><div class="sub"><b>Verification Loop</b>execute → check → correct แก้ทันที</div><span class="map">≈ deterministic code + evals</span></div>
+    <div><span class="k">03 · THE KEYCARD</span><b>Access System</b><p>กุญแจกลางเข้าระบบธุรกิจและบริบทข้อมูล</p><div class="sub"><b>[อ่านไม่ออก]</b>ส่วนนี้ถูกผู้พูดบัง</div><span class="map">≈ API/MCP gateway · least privilege</span></div>
+    <div><span class="k">04 · THE SUPERVISOR</span><b>Control System</b><p>คุมพฤติกรรมด้วย identity ที่เปลี่ยนไม่ได้ ผูกกับสิทธิ์ที่อนุญาต</p><div class="sub"><b>Bounded Authority</b>ไม่เกินอำนาจคน ตรวจย้อนได้ทุกการกระทำ (บางส่วนอนุมาน)</div><span class="map">≈ AI control plane · decision rights</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>องค์กรเปลี่ยนจากพีระมิดเป็นรูปเพชร<span class="en">From a pyramid to a diamond</span></h2>
+  <div class="org">
+    <figure><svg viewBox="0 0 300 190" role="img" aria-label="พีระมิดเดิม ฐานงานพื้นฐานราว 45 เปอร์เซ็นต์">
+      <polygon class="sv-b" points="150,8 292,182 8,182"/><polygon class="sv-a" points="62,116 238,116 292,182 8,182"/>
+      <text class="sv-t" x="150" y="156" text-anchor="middle">งานทักษะพื้นฐาน ~45%</text><text class="sv-m" x="150" y="86" text-anchor="middle">ผู้บริหาร · ผู้เชี่ยวชาญ</text>
+    </svg><figcaption><b>พีระมิดเดิม</b><span>Classic pyramid · ตัวเลข 45% ผู้พูดอ้าง ยังไม่ได้ตรวจ</span></figcaption></figure>
+    <span class="arr">→</span>
+    <figure><svg viewBox="0 0 300 190" role="img" aria-label="รูปเพชร ช่วงกลางกว้าง">
+      <polygon class="sv-d" points="150,8 272,95 150,182 28,95"/><polygon class="sv-c" points="58,74 242,74 272,95 242,116 58,116 28,95"/>
+      <text class="sv-t" x="150" y="100" text-anchor="middle">ทีมเล็ก + AI</text><text class="sv-m" x="150" y="150" text-anchor="middle">งานซ้ำ → AI</text>
+    </svg><figcaption><b>รูปเพชร</b><span>Diamond · AI รับงานซ้ำและวิเคราะห์ขั้นต้น</span></figcaption></figure>
+  </div>
+  <div class="roles">
+    <div><span class="ms" aria-hidden="true">rocket_launch</span><b>Nano-preneur / Micro-CEO</b><p>ทีมเล็กทำงานร่วม AI และรู้สึกเป็นเจ้าของ<span class="en">Small teams with AI, owner mindset</span></p></div>
+    <div><span class="ms" aria-hidden="true">person_pin</span><b>DRI</b><p>คนเดียวรับผิดชอบตัวชี้วัดสำคัญโดยตรง<span class="en">Directly Responsible Individual</span></p></div>
+    <div><span class="ms" aria-hidden="true">tune</span><b>Right AI · right job · right tokenomic</b><p>เลือก AI ตามความสามารถ ต้นทุน token และความเสี่ยง แทน "คนให้ตรงงาน"</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Human Core: สิ่งที่ยังต้องเป็นคน<span class="en">What stays human</span></h2>
+  <div class="hc">
+    <span class="q">"AI will force you to be the best at being average."</span>
+    <p>ทุกองค์กรเข้าถึง AI ใกล้เคียงกัน ความเสี่ยงคือกลายเป็นองค์กรโคลนนิ่ง สิ่งที่มีมูลค่าสูงขึ้นคือคุณสมบัติของคน</p>
+    <div class="chips"><span>ความพิถีพิถัน · craft</span><span>รสนิยม · taste</span><span>เข้าใจบริบท · context</span><span>วิจารณญาณ · judgement</span><span>ความกล้า · courage</span><span>ความไว้วางใจ · trust</span></div>
+    <p>งานแกนกลางที่ต้องเป็นคน: ครูผู้เชี่ยวชาญ · นักขายระดับสูง · นักจิตบำบัด · การวางกลยุทธ์แนวหน้า</p>
+  </div>
+</section>
+
+<section>
+  <h2>5 คำถามที่ผู้นำต้องตอบ<span class="en">Five questions for leaders</span></h2>
+  <ol class="qs">
+    <li><span class="n">1</span><div><b>องค์กรกำลังสร้างอนาคตแบบไหน</b><p>เอา AI มาเร่งงานเดิม หรือสร้างอนาคตใหม่</p></div></li>
+    <li><span class="n">2</span><div><b>การทรานส์ฟอร์มทำเพื่ออนาคตจริงไหม</b><p>หรือทำเพื่อรายงานว่ามีโครงการ AI</p></div></li>
+    <li><span class="n">3</span><div><b>อะไรทำน้อย แต่ได้มาก ทำลึก และทำกว้าง ที่สุด</b><p>สายงานแรกที่ควรไปให้สุดทาง</p></div></li>
+    <li><span class="n">4</span><div><b>จะยกพนักงานเป็น Nano-preneur และ DRI อย่างไร</b><p>ความเป็นเจ้าของ อำนาจ และข้อมูลที่ต้องให้</p></div></li>
+    <li><span class="n">5</span><div><b>งานไหนยังต้องอาศัยความเป็นมนุษย์จริง</b><p>Human Core ที่ต้องรักษาและลงทุน</p></div></li>
+  </ol>
+  <p class="cap">ปิดท้ายของ session: การทรานส์ฟอร์มด้วย AI ต้องขับเคลื่อนโดยมนุษย์ และทำเพื่อมนุษย์</p>
+</section>
+
+<section>
+  <h2>ดัชนีหลักการทั้งหมด 35 ข้อ<span class="en">All 35 principles</span></h2>
+  <p class="sub"><span class="src-tag s-b">บ</span> จากบทความ · <span class="src-tag s-s">ส</span> จากสไลด์ในภาพปก · <span class="src-tag s-k">ค</span> ความเห็นของเรา</p>
+  <div class="ix">
+    <section><h3>ก. วินิจฉัยปัญหา</h3><ol>
+      <li><span>P1</span><span>งบและโครงการเพิ่ม แต่ P&amp;L ใกล้ศูนย์ คำถามคือลงทุนอย่างไร <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P2</span><span>ต้นตอคือผู้นำ ไม่ใช่เทคโนโลยี <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P3</span><span>AI การละคร: use case นับร้อยเพื่อโชว์ <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P4</span><span>ยัด AI ในงาน 10 ขั้นเดิม ได้ผลน้อย ต้นทุนสูง <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P5</span><span>คำถามกระดุมเม็ดแรก: สร้างใหม่วันนี้ ยังออกแบบแบบเดิมไหม <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P6</span><span>AI-Native = ใช้ AI สร้างอนาคตใหม่ ไม่ใช่เร่งงานเดิม <span class="src-tag s-b">บ</span></span></li>
+    </ol></section>
+    <section><h3>ข. ห้าอุปสรรคของผู้นำ</h3><ol>
+      <li><span>P7</span><span>Vision Gap <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P8</span><span>Use Case Trap <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P9</span><span>Middle Management Neglect: ผู้บริหารกลางคือคนขยายผล <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P10</span><span>Outsourcing Innovation <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P11</span><span>Transformation as a Project: ต้องเป็นวัฒนธรรม <span class="src-tag s-b">บ</span></span></li>
+    </ol></section>
+    <section><h3>ค. ลงแรงที่ไหน (10-20-70)</h3><ol>
+      <li><span>P12</span><span>10% เครื่องมือ ซื้อได้เท่ากัน <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P13</span><span>20% สถาปัตยกรรมและข้อมูล: proprietary intelligence + tacit knowledge <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P14</span><span>70% คนและการเปลี่ยนแปลง ผู้นำลงมาเอง <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P15</span><span>ความได้เปรียบมาจากของที่ซื้อไม่ได้ <span class="src-tag s-b">บ</span></span></li>
+    </ol></section>
+    <section><h3>ง. ไต่ระดับการใช้ AI</h3><ol>
+      <li><span>P16</span><span>พีระมิด Use · Reshape · Invent <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P17</span><span>สรุปประชุมและทำเอกสารคือฐานล่างสุด <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P18</span><span>ทำทีละสายงานให้สุดทาง แล้วค่อยขยาย <span class="src-tag s-b">บ</span></span></li>
+    </ol></section>
+    <section><h3>จ. โครงสร้างองค์กรและบทบาท</h3><ol>
+      <li><span>P19</span><span>พีระมิด → รูปเพชร (ฐานพื้นฐาน ~45%) <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P20</span><span>Nano-preneur / Micro-CEO <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P21</span><span>DRI รับผิดชอบตัวชี้วัดโดยตรง <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P22</span><span>Right AI · right job · right tokenomic <span class="src-tag s-b">บ</span></span></li>
+    </ol></section>
+    <section><h3>ฉ. สิ่งที่ยังต้องเป็นคน</h3><ol>
+      <li><span>P23</span><span>องค์กรโคลนนิ่ง: เก่งที่สุดในระดับค่าเฉลี่ย <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P24</span><span>คุณสมบัติที่แพงขึ้น: พิถีพิถัน รสนิยม บริบท วิจารณญาณ กล้า ไว้ใจ <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P25</span><span>งาน Human Core: ครู นักขาย นักจิตบำบัด กลยุทธ์ <span class="src-tag s-b">บ</span></span></li>
+      <li><span>P26</span><span>ขับโดยมนุษย์ เพื่อมนุษย์ <span class="src-tag s-b">บ</span></span></li>
+    </ol></section>
+    <section><h3>ซ. สถาปัตยกรรม agent</h3><ol>
+      <li><span>P27</span><span>agent ต้องตั้งบน 4 ระบบ <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P28</span><span>Scheduling = ผู้จัดการโครงการ แบ่งงานให้ agent เฉพาะทาง <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P29</span><span>Workflow Sync: รองานยาว async และคนเซ็น <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P30</span><span>Execution = Sandbox ก่อน production <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P31</span><span>Verification Loop: execute → check → correct <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P32</span><span>Access = Keycard เข้าระบบและบริบทข้อมูล <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P33</span><span>Control = Supervisor: identity เปลี่ยนไม่ได้ ผูกสิทธิ์ <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P34</span><span>Bounded Authority: ไม่เกินอำนาจคน ตรวจย้อนได้ <span class="src-tag s-s">ส</span></span></li>
+      <li><span>P35</span><span>สี่ระบบนี้คือส่วน 20% ของสูตร <span class="src-tag s-k">ค</span></span></li>
+    </ol></section>
+    <section><h3>ช. ห้าคำถามผู้นำ</h3><ol>
+      <li><span>Q1</span><span>เร่งงานเดิม หรือสร้างอนาคตใหม่ <span class="src-tag s-b">บ</span></span></li>
+      <li><span>Q2</span><span>ทรานส์ฟอร์มเพื่ออนาคตจริงไหม <span class="src-tag s-b">บ</span></span></li>
+      <li><span>Q3</span><span>อะไรทำน้อยได้มาก ทำลึกและกว้าง <span class="src-tag s-b">บ</span></span></li>
+      <li><span>Q4</span><span>ยกพนักงานเป็น Nano-preneur และ DRI อย่างไร <span class="src-tag s-b">บ</span></span></li>
+      <li><span>Q5</span><span>งานไหนต้องเป็นมนุษย์ <span class="src-tag s-b">บ</span></span></li>
+    </ol></section>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง<span class="en">Read with care</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">copyright</span>10-20-70 เป็นของ BCG</span><p>บทความเขียนเหมือนเป็นสูตรของผู้พูด เมื่อเล่าต่อควรให้เครดิต BCG (AI at Scale)</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">search_off</span>ตัวเลขงบยังไม่มีแหล่ง</span><p>งบ AI 0.8% → 1.7% ของรายได้, GenAI +33%, ผู้บริหารไอที 80% ไม่พร้อม และฐานพีระมิด 45% ยังหาต้นทางไม่เจอ</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">visibility_off</span>สไลด์ถูกบังบางส่วน</span><p>กรอบ agent 4 ระบบอ่านจากรูปถ่าย ไม่รู้ว่าบนเวทีอธิบายอย่างไร</p></div>
+  </div>
+  <p class="cap">บริบทที่ตรวจแล้ว: รายงาน MIT NANDA (ส.ค. 2025) พบว่า pilot GenAI ราว 95% ไม่มีผลที่วัดได้ใน P&amp;L ซึ่งสอดคล้องกับปัญหาที่ผู้พูดยก แต่เป็นตัวอย่างขนาดเล็ก</p>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ ไม่ต้องซื้ออะไรใหม่ · Start tomorrow</h3>
+    <div class="fields">
+      <div class="fd"><span>จัดระดับ · Classify</span>ทุกโครงการ AI ว่าอยู่ Use, Reshape หรือ Invent</div>
+      <div class="fd"><span>ผูกตัวเลข · Tie</span>แต่ละโครงการขยับตัวเลขไหนใน P&amp;L และใครเป็น DRI</div>
+      <div class="fd"><span>เลือก · Pick</span>หนึ่งสายงานที่จะไปถึง Reshape ภายใน 6 เดือน</div>
+    </div>
+    <p class="cap">โครงการที่ตอบช่องที่สองไม่ได้ คือการละครที่ควรหยุดหรือรวม</p>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">โครงการ AI ในองค์กรคุณตอนนี้ กี่ตัวที่ขยับตัวเลขในงบการเงินได้จริง<span class="en" style="font-size:.7em">How many of your AI projects actually move a number in the P&amp;L?</span></p>
+  <p class="src">ที่มา: session "Unbeatable CEO" โดยเรืองโรจน์ พูนผล (กระทิง) Co-Founder House of Wisdom · MEGA AI SKILLS FEST 2026 · สรุปโดยธนพนธ์ หัสกรรัตน์ (Future Trends) · สไลด์ "Core Framework for AI Agents" จากภาพปก Future Trends · <a href="https://www.bcg.com/capabilities/digital-technology-data/data-analytics">BCG 10-20-70</a> · <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/">MIT NANDA via Fortune</a> · การจัดกลุ่ม การเทียบ และทางแก้เป็นความเห็นของเรา · โน้ต 2026-12-01-ai-theater-10-20-70-ai-native</p>
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · Measure first, then scale · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

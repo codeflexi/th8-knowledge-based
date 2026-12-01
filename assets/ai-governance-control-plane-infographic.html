@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance กับ Control Plane</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: hero = one refund request at 02:14 traced twice — policy only on paper (money leaves, found at month-end) vs policy in a control plane (identity → policy → over 20,000 baht → waits for a supervisor → logged); then the two layers as a ruled comparison, four risk tiers with Thai examples, the six-step loop coloured by owner, the 60-second test card, three nuances, cautions and close. */
+:root { --bg:#f4f5f8; --paper:#fff; --ink:#1b2130; --muted:#5d6475; --rule:#dfe2ea;
+  --gov:#2258b8; --gov-soft:#e4ecfa; --cp:#c2571a; --cp-soft:#fbeadf; --ev:#2f8a55; --ev-soft:#e2f2e9;
+  --alert:#b3261e; --alert-soft:#f9e3e1; --y:#f2c230 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121620; --paper:#1b202c; --ink:#e7eaf1; --muted:#a3aabb; --rule:#333a4b;
+  --gov:#8fb2f2; --gov-soft:#1d2a44; --cp:#f2a26e; --cp-soft:#3a2617; --ev:#82d1a2; --ev-soft:#1b3326;
+  --alert:#f08a80; --alert-soft:#3d2422; --y:#f2c230; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121620; --paper:#1b202c; --ink:#e7eaf1; --muted:#a3aabb; --rule:#333a4b;
+  --gov:#8fb2f2; --gov-soft:#1d2a44; --cp:#f2a26e; --cp-soft:#3a2617; --ev:#82d1a2; --ev-soft:#1b3326;
+  --alert:#f08a80; --alert-soft:#3d2422; --y:#f2c230; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+/* night trace */
+.night{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin-top:18px;display:grid;gap:14px}
+.night .clock{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.night .clock b{font-variant-numeric:tabular-nums;font-size:22px;color:var(--ink)}
+.lane{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}
+.lane .lbl b{display:block;font-size:16px}.lane .lbl span{font-size:13px;color:var(--muted)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ch{border-radius:8px;padding:7px 10px;font-size:13.5px;border:1px solid var(--rule);background:var(--bg)}
+.ch b{display:block;font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.ch.bad{background:var(--alert-soft);border-color:var(--alert);color:var(--alert)}
+.ch.stop{background:var(--cp-soft);border-color:var(--cp)}
+.ch.ok{background:var(--ev-soft);border-color:var(--ev)}
+.sep{color:var(--muted);font-size:16px}
+@media (max-width:720px){.lane{grid-template-columns:1fr}}
+/* compare */
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th{text-align:left;padding:10px 8px;font-size:15px;border-bottom:3px solid}
+.cmp th.g{color:var(--gov);border-color:var(--gov)} .cmp th.c{color:var(--cp);border-color:var(--cp)} .cmp th.k{border-color:var(--ink);color:var(--muted);font-size:13px;font-weight:500}
+.cmp td{border-bottom:1px solid var(--rule);padding:11px 8px;vertical-align:top}
+.cmp td:first-child{font-weight:700;white-space:nowrap;color:var(--muted);font-size:14px}
+@media (max-width:720px){.cmp thead{display:none}.cmp tr{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--rule)}.cmp td{border:0;padding:0}.cmp td:nth-child(2)::before{content:"Governance · ";color:var(--gov);font-weight:700}.cmp td:nth-child(3)::before{content:"Control Plane · ";color:var(--cp);font-weight:700}}
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tier{border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;color:#fff}
+.tier b{font-size:17px}.tier .act{font-size:14px;font-weight:600;opacity:.95}
+.tier p{margin:0;font-size:13.5px;opacity:.92}
+.t1{background:#2f8a55}.t2{background:#2258b8}.t3{background:#c2571a}.t4{background:#b3261e}
+@media (max-width:820px){.tiers{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.tiers{grid-template-columns:1fr}}
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:stretch}
+.lp{border-radius:999px;padding:10px 6px;text-align:center;font-weight:700;font-size:14px;border:2px solid}
+.lp small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.lp.g{border-color:var(--gov);background:var(--gov-soft);color:var(--gov)}
+.lp.c{border-color:var(--cp);background:var(--cp-soft);color:var(--cp)}
+.lp.e{border-color:var(--ev);background:var(--ev-soft);color:var(--ev)}
+.back{font-size:14px;color:var(--muted);margin-top:8px;display:flex;gap:8px;align-items:center}
+.back .ms{color:var(--gov)}
+@media (max-width:760px){.loop{grid-template-columns:1fr 1fr 1fr}}
+/* test card */
+.test{background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:16px 18px;display:grid;gap:10px}
+.test .row{display:grid;grid-template-columns:28px 170px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.test .row:last-child{border-bottom:0}
+.test .ms{color:var(--muted)}
+.test .blank{border-bottom:1.5px solid var(--muted);height:20px}
+@media (max-width:560px){.test .row{grid-template-columns:28px minmax(0,1fr)}.test .blank{grid-column:2}}
+.nu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nu div{border-top:3px solid var(--rule);padding-top:10px}
+.nu b{display:block;font-size:16.5px;margin-bottom:4px}
+.nu p{margin:0;font-size:14.5px;color:var(--muted)}
+@media (max-width:720px){.nu{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">ถอดบทเรียน · AI Governance vs AI Control Plane</p>
+  <h1>มีนโยบาย AI แล้ว แต่ตอนตีสองใครบังคับใช้</h1>
+  <p class="lead">Governance กำหนดว่าอะไรทำได้ ทำไม และใครรับผิดชอบ ส่วน Control Plane ทำให้กติกานั้นทำงานทุกครั้งที่ AI ขอทำอะไร ลองดูคำขอเดียวกันสองแบบ</p>
+  <div class="night" role="img" aria-label="คำขอคืนเงิน 35,000 บาทตอนตีสอง เทียบนโยบายบนกระดาษกับนโยบายใน control plane">
+    <div class="clock"><span class="ms" aria-hidden="true">dark_mode</span><b>02:14</b>agent ขอคืนเงินลูกค้า 35,000 บาท · กติกา: เกิน 20,000 บาทต้องให้หัวหน้าอนุมัติ <span class="tag">ตัวอย่างสมมติ</span></div>
+    <div class="lane"><div class="lbl"><b>กติกาอยู่ในเอกสาร</b><span>ไม่มีอะไรหยุด agent</span></div>
+      <div class="chain"><span class="ch">agent ขอคืนเงิน</span><span class="sep" aria-hidden="true">→</span><span class="ch bad"><b>02:14</b>เงินออกทันที</span><span class="sep" aria-hidden="true">→</span><span class="ch bad"><b>สิ้นเดือน</b>เจอตอนกระทบยอด</span></div></div>
+    <div class="lane"><div class="lbl"><b>กติกาอยู่ใน Control Plane</b><span>ระบบตัดสินตามกติกา</span></div>
+      <div class="chain"><span class="ch">ตรวจตัวตน agent</span><span class="sep" aria-hidden="true">→</span><span class="ch">ตรวจกติกาและความเสี่ยง</span><span class="sep" aria-hidden="true">→</span><span class="ch stop"><b>02:14</b>เกิน 20,000 หยุดรอ</span><span class="sep" aria-hidden="true">→</span><span class="ch"><b>08:05</b>หัวหน้าอนุมัติ</span><span class="sep" aria-hidden="true">→</span><span class="ch ok">ทำ และบันทึก</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>สองชั้น ต่างกันตรงไหน</h2>
+  <table class="cmp">
+    <thead><tr><th class="k"></th><th class="g">AI Governance · อะไร ทำไม ใคร</th><th class="c">AI Control Plane · อย่างไร ตอนนี้</th></tr></thead>
+    <tbody>
+      <tr><td>คำถาม</td><td>ใช้ AI ทำอะไรได้ ยอมรับความเสี่ยงแค่ไหน ใครรับผิดชอบ เมื่อไรคนต้องอนุมัติ</td><td>ใครขอ ทำได้ไหม ใช้โมเดลและข้อมูลอะไร ให้ทำ อนุมัติ บล็อก หรือส่งต่อ พิสูจน์ได้ไหม</td></tr>
+      <tr><td>ความสามารถ</td><td>นโยบาย ความเสี่ยง Responsible AI ความเป็นส่วนตัว compliance ความรับผิดชอบ</td><td>identity, guardrails, AI gateway, ควบคุม agent และ tool, ปกป้องข้อมูล, audit, ต้นทุน</td></tr>
+      <tr><td>คนทำอะไร</td><td>ตั้งขอบเขต อนุมัติ use case ระดับความเสี่ยง และการเปลี่ยนนโยบาย</td><td>ใช้อำนาจภายในขอบเขต อนุมัติ ปฏิเสธ override หยุด ส่งต่อ</td></tr>
+      <tr><td>นำโดย</td><td>ผู้บริหาร ความเสี่ยง กฎหมาย เจ้าของธุรกิจ</td><td>platform, security, architecture, operations</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>ความเป็นอิสระตามความเสี่ยง</h2>
+  <p>Governance ตั้งระดับ Control Plane เป็นคนใช้ <span class="tag">ตัวอย่างร้านค้าออนไลน์เป็นความเห็น</span></p>
+  <div class="tiers">
+    <div class="tier t1"><b>ต่ำ</b><span class="act">ทำ แล้วบันทึก</span><p>ตอบสถานะคำสั่งซื้อ</p></div>
+    <div class="tier t2"><b>กลาง</b><span class="act">เฝ้าดู จัดการข้อยกเว้น</span><p>คืนเงินไม่เกิน 2,000 บาทตามนโยบาย</p></div>
+    <div class="tier t3"><b>สูง</b><span class="act">คนอนุมัติก่อน</span><p>คืนเงินเกิน 20,000 บาท</p></div>
+    <div class="tier t4"><b>วิกฤต</b><span class="act">บล็อก และส่งต่อ</span><p>คืนเงินเข้าบัญชีใหม่ที่ไม่ใช่บัญชีเดิม</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>วงเดียว หกขั้น</h2>
+  <div class="loop">
+    <div class="lp g">Govern<small>ตั้งกติกา</small></div>
+    <div class="lp c">Enforce<small>บังคับใช้</small></div>
+    <div class="lp c">Observe<small>เฝ้าดู</small></div>
+    <div class="lp c">Intervene<small>แทรกแซง</small></div>
+    <div class="lp e">Evidence<small>หลักฐาน</small></div>
+    <div class="lp g">Improve<small>ปรับกติกา</small></div>
+  </div>
+  <p class="back"><span class="ms" aria-hidden="true">undo</span>หลักฐานย้อนกลับไปให้คนปรับกติกา แต่ระบบห้ามแก้กติกาของตัวเอง</p>
+</section>
+
+<section>
+  <h2>ทดสอบ 60 วินาที</h2>
+  <div class="test">
+    <span>หยิบนโยบาย AI มาหนึ่งข้อ แล้วเติมสามช่องนี้</span>
+    <div class="row"><span class="ms" aria-hidden="true">person</span><b>ใครเป็นเจ้าของ</b><span class="blank"></span></div>
+    <div class="row"><span class="ms" aria-hidden="true">tune</span><b>บังคับใช้ที่ไหนในระบบ</b><span class="blank"></span></div>
+    <div class="row"><span class="ms" aria-hidden="true">receipt_long</span><b>หลักฐานว่าได้ผล</b><span class="blank"></span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สามข้อที่ผู้บริหารควรรู้</h2>
+  <div class="nu">
+    <div><b>ไม่ใช่ทุกนโยบายเป็นโค้ด</b><p>ความรับผิดชอบ การประเมินผลกระทบ และการตัดสินเชิงจริยธรรม ยังต้องใช้คน</p></div>
+    <div><b>Governance ไม่ได้ทำครั้งเดียว</b><p>ต้องทำงานต่อเนื่องตลอดที่ AI ยังทำงาน</p></div>
+    <div><b>ระบบห้ามแก้กฎตัวเอง</b><p>หลักฐานใช้ปรับนโยบายได้ แต่คนเป็นผู้อนุมัติการเปลี่ยน</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lightbulb</span>ตัวอย่างเป็นตัวอย่างประกอบ</span><p>ต้นฉบับใช้คืนเงิน $500 เป็นตัวอย่าง ไม่มีกรณีศึกษาหรือตัวเลขจริง</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">label</span>"Control Plane" ยังไม่ใช่มาตรฐานกลาง</span><p>ผู้ขายแต่ละรายใช้ความหมายต่างกัน ดูว่าครอบคลุมความสามารถไหน ไม่ใช่ดูแค่ชื่อ <span class="tag">ความเห็น</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">savings</span>ไม่ต้องซื้อผลิตภัณฑ์ใหม่เสมอ</span><p>องค์กรเล็กเริ่มจาก gateway เดียวที่ทุก agent ต้องผ่าน กับตารางระดับความเสี่ยง <span class="tag">ความเห็น</span></p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">ช่องว่างขององค์กรคุณใหญ่กว่าที่ไหน การกำหนดกติกา หรือการบังคับใช้</p>
+  <p class="src">ที่มา: ภาพและโพสต์ "AI Governance vs. AI Control Plane" (AI Governance Series #11) โดย Hema Chepuri · ตัวอย่างร้านค้าออนไลน์และตัวเลขเงินบาทเป็นตัวอย่างของเรา · โน้ต 2026-11-30-ai-governance-vs-ai-control-plane</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

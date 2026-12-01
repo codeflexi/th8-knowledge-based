@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI governance 6 ชั้น</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: a stack of six layers read top to bottom, each a ruled band with its question and five parts; then why inventory first, Thai law context, cautions, tomorrow's form */
+:root { --bg:#f7f6f2; --paper:#ffffff; --ink:#22232b; --muted:#5f6170; --rule:#dcdbe2;
+  --a:#4b4f9e; --a-soft:#e8e9f6; --b:#2f7a63; --b-soft:#e2f1ea; --c:#b5652e; --c-soft:#f8e9dd; --alert:#b8352d; --alert-soft:#f9e3e0;
+  --l1:#8f7cc4; --l2:#c66d9a; --l3:#d98a5f; --l4:#8aa94a; --l5:#4fa58e; --l6:#5a6cb3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15161b; --paper:#1d1f26; --ink:#e8e8ee; --muted:#a2a4b3; --rule:#30323d;
+  --a:#9ea3ea; --a-soft:#262948; --b:#6cc7a8; --b-soft:#17312a; --c:#eba06c; --c-soft:#3a2617; --alert:#f08177; --alert-soft:#3d1d1b;
+  --l1:#b2a2e6; --l2:#e597bd; --l3:#efab84; --l4:#b0cd73; --l5:#7dcab4; --l6:#8e9ee0; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#15161b; --paper:#1d1f26; --ink:#e8e8ee; --muted:#a2a4b3; --rule:#30323d;
+  --a:#9ea3ea; --a-soft:#262948; --b:#6cc7a8; --b-soft:#17312a; --c:#eba06c; --c-soft:#3a2617; --alert:#f08177; --alert-soft:#3d1d1b;
+  --l1:#b2a2e6; --l2:#e597bd; --l3:#efab84; --l4:#b0cd73; --l5:#7dcab4; --l6:#8e9ee0; color-scheme: dark; }
+.stack { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.layer { display: grid; grid-template-columns: 56px minmax(0, 15em) minmax(0, 1fr); gap: 6px 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.layer .n { font-size: 30px; font-weight: 600; line-height: 1; color: var(--lc); font-variant-numeric: tabular-nums; }
+.layer .nm b { display: block; font-size: 18px; font-weight: 600; }
+.layer .nm span { font-size: 14px; color: var(--muted); }
+.layer .parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.layer .parts span { font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--lc); color: var(--ink); background: var(--paper); }
+.stack-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.stack-cap b { color: var(--ink); font-weight: 500; }
+.law { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.law > div { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 4px 18px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.law b { font-weight: 500; }
+.law p { margin: 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) {
+  .layer { grid-template-columns: 40px minmax(0, 1fr); }
+  .layer .parts { grid-column: 1 / -1; }
+  .law > div { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">AI governance</span>
+    <h1>รู้ก่อนว่ามี AI อะไร แล้วค่อยเขียนนโยบาย</h1>
+    <p class="lead">นโยบาย AI จะบังคับใช้ได้ต้องมีฐาน 5 ชั้นรองรับ ทั้งทะเบียน AI ข้อมูล การเข้าถึง การทดสอบโมเดล และคนที่รับผิด ส่วน compliance และ audit เป็นชั้นสุดท้าย</p>
+  </section>
+
+  <section>
+    <h2>6 ชั้น ไล่จากบนลงล่าง</h2>
+    <p class="sub">แต่ละชั้นตอบคำถามหนึ่งข้อ และมีงานย่อยอีก 5 งานตามภาพต้นฉบับ</p>
+    <div class="stack">
+      <div class="layer" style="--lc:var(--l1)"><span class="n">1</span><div class="nm"><b>AI Inventory</b><span>มี AI อะไร เสี่ยงแค่ไหน ใครเป็นเจ้าของ</span></div>
+        <div class="parts"><span>Shadow AI Detection</span><span>System Classification</span><span>Risk Tiering</span><span>Ownership Assignment</span><span>Model Registry</span></div></div>
+      <div class="layer" style="--lc:var(--l2)"><span class="n">2</span><div class="nm"><b>Data Foundation</b><span>ข้อมูลที่ป้อนเข้าไปเชื่อได้ไหม</span></div>
+        <div class="parts"><span>Source Tracking</span><span>Lineage Mapping</span><span>Quality Validation</span><span>Freshness Monitoring</span><span>Data Bias Screening</span></div></div>
+      <div class="layer" style="--lc:var(--l3)"><span class="n">3</span><div class="nm"><b>Data Security &amp; Access</b><span>ใครเข้าถึงข้อมูลอะไรได้</span></div>
+        <div class="parts"><span>Encryption</span><span>Anonymization</span><span>Role-Based Access</span><span>Least Privilege</span><span>Key Management</span></div></div>
+      <div class="layer" style="--lc:var(--l4)"><span class="n">4</span><div class="nm"><b>Model Assurance</b><span>โมเดลแม่น ยุติธรรม และทนการโจมตีไหม</span></div>
+        <div class="parts"><span>Model Cards</span><span>Performance Benchmarks</span><span>Fairness Testing</span><span>Red-Teaming</span><span>Drift Detection</span></div></div>
+      <div class="layer" style="--lc:var(--l5)"><span class="n">5</span><div class="nm"><b>Human Oversight</b><span>ใครตัดสิน ใครสั่งหยุดได้</span></div>
+        <div class="parts"><span>Decision Review</span><span>Escalation Paths</span><span>Override Authority</span><span>Output Validation</span><span>Accountability Mapping</span></div></div>
+      <div class="layer" style="--lc:var(--l6)"><span class="n">6</span><div class="nm"><b>Compliance &amp; Audit</b><span>พิสูจน์ได้ไหมว่าทำตามกฎ</span></div>
+        <div class="parts"><span>NIST AI RMF</span><span>GDPR Alignment</span><span>Policy Enforcement</span><span>Incident Reporting</span><span>Audit Trails</span></div></div>
+    </div>
+    <div class="stack-cap"><span><b>ชั้น 1–5</b> คือฐานที่ต้องสร้าง</span><span><b>ชั้น 6</b> ผู้เขียนเรียกว่า "10% สุดท้าย" <span class="tag">ความเห็นผู้เขียน</span></span></div>
+  </section>
+
+  <section>
+    <h2>ทำไมต้องเริ่มที่ inventory</h2>
+    <p class="sub">ถ้าไม่รู้ว่าทีมใช้ AI อะไร ก็กำกับไม่ได้ พอมีรายการแล้ว คำถามในห้องประชุมจะเปลี่ยน</p>
+    <div class="ledger">
+      <div class="r"><span class="dim">คำถาม</span><span class="from">เราต้องทำอะไรสักอย่างเรื่อง AI</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เราใช้ตัวไหนบ้าง และต้องเฝ้าดูอะไร</span></div>
+      <div class="r"><span class="dim">นโยบาย</span><span class="from">เขียนกว้าง บังคับใช้ไม่ได้</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ผูกกับระบบและเจ้าของที่มีชื่อ</span></div>
+      <div class="r"><span class="dim">ความเสี่ยง</span><span class="from">ทุกงานผ่านขั้นตอนเท่ากัน</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">แบ่งระดับ งานเสี่ยงสูงผ่านครบทุกชั้น</span></div>
+      <div class="r"><span class="dim">เมื่อ AI ผิด</span><span class="from">ไม่มีใครกล้าสั่งหยุด</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">มีคนที่ override ได้และ log ให้ย้อนดู</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ชั้น compliance ในบริบทองค์กรไทย</h2>
+    <p class="sub">ภาพใช้ NIST และ GDPR ซึ่งมาจากสหรัฐฯ และ EU ตรวจสถานะเมื่อ 18 พ.ย. 2569</p>
+    <div class="law">
+      <div><b>NIST AI RMF</b><p>ใช้โดยสมัครใจ 4 ฟังก์ชัน Govern · Map · Measure · Manage ออกเมื่อ ม.ค. 2023 และกำลังถูกปรับปรุง ใช้เป็นแม่แบบคู่มือภายในได้</p></div>
+      <div><b>GDPR → PDPA</b><p>GDPR ใช้กับข้อมูลคนใน EU องค์กรไทยต้องยึด PDPA เป็นหลัก</p></div>
+      <div><b>ร่าง พ.ร.บ. AI ของไทย</b><p>ETDA เปิดรับฟังความเห็นร่างฉบับใหม่ 2 ก.ค. 2569 กำกับตามระดับความเสี่ยงและมีผลนอกอาณาเขต ยังไม่พบว่าผ่านสภา <span class="tag">ยังไม่ยืนยัน</span></p></div>
+      <div><b>EU AI Act</b><p>มีข้อตกลงชั่วคราวเลื่อนกฎ high-risk ไปเป็น ธ.ค. 2027 และ ส.ค. 2028 แต่ยังไม่พบประกาศฉบับสุดท้าย <span class="tag">ยังไม่ยืนยัน</span></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ข้อควรระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>90/10 เป็นความเห็น</span><p>ไม่มีตัวเลขรองรับ และโพสต์ต้นฉบับมีโฆษณาหลักสูตรแทรกอยู่</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">account_balance</span>ธุรกิจที่มี regulator</span><p>ธนาคารและประกันควรอ่านข้อกำหนดก่อน แล้วสร้างฐานให้ตอบโจทย์นั้น</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">storefront</span>องค์กรเล็ก</span><p>ไม่ต้องทำครบ 6 ชั้น เริ่มจาก inventory ห้ามใส่ข้อมูลอ่อนไหว และมีคนดูแล</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้</h2>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>แบบสำรวจสั้นถึงหัวหน้าทุกฝ่าย</h3>
+      <div class="fields">
+        <div class="fd"><span>ใช้เครื่องมือ AI อะไร</span>รวมที่พนักงานสมัครใช้เอง</div>
+        <div class="fd"><span>ใส่ข้อมูลอะไรเข้าไป</span>ข้อมูลลูกค้า พนักงาน หรือเอกสารภายใน</div>
+        <div class="fd"><span>ใครดูแล</span>ชื่อคน ไม่ใช่ชื่อทีม</div>
+        <div class="fd"><span>ผลเอาไปตัดสินอะไร</span>ถ้าเกี่ยวกับลูกค้าหรือพนักงาน จัดเป็นความเสี่ยงสูงก่อน</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ตอนนี้ทีมของคุณใช้ AI อยู่กี่ตัว และใครมีสิทธิ์สั่งหยุดถ้ามันตอบผิด</p>
+    <p class="src">ที่มา: ภาพ "6 Layers for AI Governance" และโพสต์ที่ให้เครดิต Ashley Nicholson · ตรวจข้อมูลกฎหมายจาก NIST, Tilleke &amp; Gibbins, Gibson Dunn เมื่อ 18 พ.ย. 2569</p>
+  </section>
+</main>
+
+</body>
+</html>

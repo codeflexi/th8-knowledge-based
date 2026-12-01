@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Governance TOM (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* REPLICATE MODE. Layout spec from the source (light, ~1280x850, navy/blue, very dense):
+   - header: navy band with light-blue series pill, white title, light-blue subtitle; right white box with target/people icon + one-line purpose
+   - row 1: Objective (navy pill + text) | Key Terms (3 terms with icons)
+   - row 2: TOM at a Glance (3 side labels · pyramid of 3 layers · Core Components checklist) | Three Lines table (Line badge · Who · Responsibilities · Examples)
+   - row 3: Decision Rights table | RACI table | Governance Gates G1–G5 chevrons with bullets
+   - row 4: Escalation 5 boxes with arrows | Control Ownership table | Framework Mapping | Key Takeaways
+   - footer: navy "Glossary of Key Abbreviations" label + 10 items
+   - every panel: white body, thin blue border, navy header strip with white text and icon */
+:root { color-scheme: light;
+  --page:#f4f7fc; --ink:#0f1f3d; --muted:#3c4b66; --navy:#0f2a5c; --blue:#1f4e9c; --mid:#4a7cc7; --pale:#e6eefa; --pale2:#f3f7fd; --line:#a9bfdf; --white:#fff; --check:#1f4e9c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; font-size:12.5px; line-height:1.35; }
+.wrap { max-width:1320px; margin:0 auto; padding-block:14px 0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; }
+
+.hdr { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:10px; align-items:stretch; }
+.hdr .band { background:var(--navy); color:var(--white); padding:10px 18px 12px; border-radius:0 0 40px 0; }
+.hdr .pill { display:inline-block; background:var(--mid); color:#fff; font-weight:700; padding:3px 12px; border-radius:3px; font-size:13px; letter-spacing:.02em; }
+.hdr h1 { margin:6px 0 2px; font-size:32px; line-height:1.1; font-weight:800; }
+.hdr .sub { color:#a9c6f2; font-size:18px; font-weight:700; }
+.hdr .side { display:flex; gap:12px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 12px; font-size:13.5px; font-weight:600; }
+.hdr .side .ms { font-size:46px; color:var(--blue); }
+
+.g { display:grid; gap:10px; margin-top:10px; }
+.r1 { grid-template-columns:minmax(0,1fr) minmax(0,2fr); }
+.r2 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.r3 { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr); }
+.r4 { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.75fr) minmax(0,.8fr); }
+
+.p { background:var(--white); border:1px solid var(--line); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; min-width:0; }
+.p .h { background:var(--navy); color:#fff; font-weight:700; font-size:15px; padding:6px 12px; display:flex; gap:8px; align-items:center; }
+.p .h .ms { color:#fff; font-size:20px; }
+.p .h small { font-weight:400; font-size:13px; opacity:.85; }
+.p .b { padding:8px 10px; flex:1; min-width:0; }
+
+.obj { display:flex; gap:12px; align-items:center; padding:10px; }
+.obj .tag { background:var(--blue); color:#fff; border-radius:6px; padding:8px 12px; font-weight:800; font-size:19px; display:flex; gap:8px; align-items:center; flex:none; }
+.obj .tag .ms { color:#fff; font-size:24px; }
+.obj p { margin:0; font-size:13.5px; }
+.terms { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.terms div { display:flex; gap:8px; }
+.terms .ms { font-size:30px; color:var(--blue); flex:none; }
+.terms b { display:block; font-size:13.5px; }
+
+.glance { display:grid; grid-template-columns:120px minmax(0,1fr) 175px; gap:8px; align-items:center; }
+.side3 { display:grid; gap:6px; }
+.side3 div { background:var(--pale); border-radius:4px; padding:6px; display:flex; gap:6px; align-items:center; }
+.side3 .ms { color:var(--blue); font-size:22px; }
+.side3 b { display:block; font-size:12.5px; }
+.side3 small { font-size:10.5px; color:var(--muted); }
+.pyr { display:grid; gap:3px; justify-items:center; text-align:center; }
+.pyr .top { display:flex; flex-direction:column; align-items:center; font-weight:700; font-size:12px; color:var(--navy); }
+.pyr .top .ms { font-size:30px; color:var(--navy); }
+.pyr .lay { color:#fff; padding:5px 8px; font-weight:700; font-size:12.5px; }
+.pyr .lay small { display:block; font-weight:400; font-size:10px; opacity:.92; }
+.pyr .l1 { width:62%; background:var(--navy); } .pyr .l2 { width:80%; background:var(--blue); } .pyr .l3 { width:98%; background:var(--mid); }
+.cc { border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+.cc .ch { background:var(--navy); color:#fff; font-weight:700; padding:4px 8px; font-size:12.5px; }
+.cc div:not(.ch) { display:flex; gap:6px; padding:3px 6px; font-size:11.5px; align-items:center; border-bottom:1px solid var(--pale); }
+.cc .ms { font-size:16px; color:#fff; background:var(--check); border-radius:3px; }
+
+table.x { width:100%; border-collapse:collapse; font-size:11.5px; }
+table.x th { background:var(--pale); color:var(--navy); font-weight:700; padding:5px 6px; border:1px solid var(--line); text-align:center; }
+table.x td { padding:4px 6px; border:1px solid var(--line); vertical-align:top; }
+table.x td.c { text-align:center; font-weight:700; }
+.lineb { background:var(--blue); color:#fff; font-weight:800; font-size:15px; text-align:center; border-radius:4px; padding:6px 4px; line-height:1.05; }
+.lineb small { display:block; font-size:11px; }
+table.x ul { margin:0; padding-left:14px; }
+.legend { font-size:10.5px; color:var(--muted); margin-top:5px; display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; }
+
+.gates { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; }
+.gt { display:flex; flex-direction:column; gap:4px; align-items:center; text-align:center; }
+.gt .ms { color:var(--navy); font-size:26px; }
+.gt .chev { width:100%; background:var(--mid); color:#fff; font-weight:700; font-size:11.5px; padding:5px 6px 5px 10px; clip-path:polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 10% 50%); line-height:1.15; }
+.gt .chev b { display:block; font-size:13px; }
+.gt:nth-child(1) .chev { background:var(--blue); clip-path:polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
+.gt ul { margin:0; padding-left:12px; text-align:left; font-size:10.5px; }
+
+.esc { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+.esc div { background:var(--pale); border-radius:4px; padding:6px 4px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10.5px; position:relative; }
+.esc .ms { font-size:26px; color:var(--navy); }
+.esc b { font-size:12.5px; color:var(--navy); }
+
+.fmap { display:grid; gap:5px; }
+.fmap div { display:grid; grid-template-columns:78px minmax(0,1fr); gap:6px; align-items:center; font-size:10.5px; }
+.fmap b { background:var(--pale); border:1px solid var(--line); border-radius:3px; padding:4px; text-align:center; font-size:11.5px; color:var(--navy); }
+.kt { display:grid; gap:5px; }
+.kt div { display:flex; gap:6px; font-size:11.5px; }
+.kt .ms { font-size:16px; color:#fff; background:var(--check); border-radius:3px; flex:none; height:16px; }
+
+.gloss { margin-top:10px; display:grid; grid-template-columns:170px repeat(10,minmax(0,1fr)); border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff; }
+.gloss .gl { background:var(--navy); color:#fff; font-weight:800; font-size:15px; padding:8px 10px; display:flex; align-items:center; }
+.gloss div:not(.gl) { padding:6px; font-size:10.5px; border-left:1px solid var(--line); }
+.gloss b { color:var(--navy); }
+.credit { font-size:12px; color:var(--muted); padding:12px 0 26px; line-height:1.6; font-family:"Prompt",sans-serif; }
+
+@media (max-width:1000px) {
+  .hdr, .r1, .r2, .r3, .r4 { grid-template-columns:minmax(0,1fr); }
+  .gloss { grid-template-columns:repeat(2,minmax(0,1fr)); } .gloss .gl { grid-column:1 / -1; }
+  .terms { grid-template-columns:1fr; }
+  .glance { grid-template-columns:minmax(0,1fr); }
+  .tw { overflow-x:auto; } .tw table { min-width:560px; }
+  .gates, .esc { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="hdr">
+    <div class="band"><span class="pill">AI GOVERNANCE IN PRACTICE – Series 30</span><h1>AI Governance Target Operating Model (TOM)</h1><div class="sub">สิทธิ์ตัดสินใจ ความรับผิดชอบสามแนว และเจ้าของ control</div></div>
+    <div class="side"><span class="ms" aria-hidden="true">groups</span><span>operating model ที่เปลี่ยนนโยบาย AI governance เป็นความรับผิดชอบที่ชัด อำนาจตัดสินใจ และ control ที่ทดสอบได้</span></div>
+  </div>
+
+  <div class="g r1">
+    <div class="p"><div class="obj"><span class="tag"><span class="ms" aria-hidden="true">track_changes</span>Objective</span><p>สร้าง operating model ที่มีโครงสร้าง ขยายได้ และรับผิดชอบได้ เพื่อกำกับการใช้ AI อย่างปลอดภัย ถูกกฎ และสร้างคุณค่าทั่วทั้งองค์กร</p></div></div>
+    <div class="p"><div class="h">Key Terms <small>(ภาพรวมเร็ว)</small></div><div class="b terms">
+      <div><span class="ms" aria-hidden="true">settings</span><span><b>Target Operating Model (TOM)</b>คน กระบวนการ governance และโครงสร้าง control ที่ใช้ดำเนินการ AI governance จริง</span></div>
+      <div><span class="ms" aria-hidden="true">groups</span><span><b>Decision Rights</b>อำนาจที่ชัดในการอนุมัติ อนุมัติแบบมีเงื่อนไข ปฏิเสธ หรือระงับการใช้ AI</span></div>
+      <div><span class="ms" aria-hidden="true">shield</span><span><b>Three Lines Model</b>โมเดลที่แยกความเป็นเจ้าของการดำเนินงาน การกำกับอิสระ และการให้ความเชื่อมั่นอิสระ</span></div>
+    </div></div>
+  </div>
+
+  <div class="g r2">
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">account_tree</span>AI Governance TOM – ภาพรวม</div><div class="b glance">
+      <div class="side3"><div><span class="ms" aria-hidden="true">groups</span><span><b>Governance</b><small>กำกับและกำหนดทิศ</small></span></div><div><span class="ms" aria-hidden="true">settings</span><span><b>Management</b><small>ออกแบบและดำเนินการ</small></span></div><div><span class="ms" aria-hidden="true">shield</span><span><b>Assurance</b><small>ตรวจอิสระ</small></span></div></div>
+      <div class="pyr"><span class="top"><span class="ms" aria-hidden="true">account_balance</span>AI Governance<br>Operating Model</span><div class="lay l1">Governance Layer<small>Council · นโยบาย · Risk Appetite · Decision Rights</small></div><div class="lay l2">Operating Layer<small>Use Case · Control · Monitoring · Change · Incident</small></div><div class="lay l3">Assurance Layer<small>Compliance · ทดสอบ Control · Internal Audit</small></div></div>
+      <div class="cc"><div class="ch">Core Components</div><div><span class="ms" aria-hidden="true">check</span>โครงสร้างและเวที governance</div><div><span class="ms" aria-hidden="true">check</span>บทบาท หน้าที่ และ RACI</div><div><span class="ms" aria-hidden="true">check</span>สิทธิ์ตัดสินใจและประตูอนุมัติ</div><div><span class="ms" aria-hidden="true">check</span>กำกับความเสี่ยง control compliance</div><div><span class="ms" aria-hidden="true">check</span>การยกระดับและจัดการเหตุ</div><div><span class="ms" aria-hidden="true">check</span>การวัดผล รายงาน และ assurance</div></div>
+    </div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">verified_user</span>Three Lines Model สำหรับ AI Governance</div><div class="b tw"><table class="x">
+      <thead><tr><th>Line</th><th>ใคร</th><th>หน้าที่หลักเรื่อง AI</th><th>ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr><td><div class="lineb">1st<small>Line</small></div></td><td><b>Business &amp; Technology</b><br>(เป็นเจ้าของและดำเนินการ)</td><td><ul><li>เป็นเจ้าของ use case และผลลัพธ์</li><li>ทำและดูแล control</li><li>เฝ้าดูผล ความเสี่ยง และปัญหา</li></ul></td><td><ul><li>เจ้าของ use case</li><li>ทีม Product/Platform</li><li>ทีมดูแลข้อมูลและโมเดล</li></ul></td></tr>
+        <tr><td><div class="lineb">2nd<small>Line</small></div></td><td><b>Risk, Compliance &amp; AI Governance</b><br>(กำกับและท้วงติง)</td><td><ul><li>ตั้งนโยบาย มาตรฐาน risk appetite</li><li>ท้วงการประเมินความเสี่ยงและการออกแบบ control</li><li>กำกับเรื่องกฎหมายและจริยธรรม</li></ul></td><td><ul><li>หน่วย AI Governance</li><li>Enterprise Risk / Compliance</li><li>Data Privacy / Security</li></ul></td></tr>
+        <tr><td><div class="lineb">3rd<small>Line</small></div></td><td><b>Internal Audit</b><br>(ให้ความเชื่อมั่นอิสระ)</td><td><ul><li>ประเมินการออกแบบและประสิทธิผลอย่างอิสระ</li><li>ทดสอบ control และกระบวนการสำคัญ</li><li>รายงานผล ช่องว่าง และข้อเสนอแนะ</li></ul></td><td><ul><li>ทีม Internal Audit</li><li>ผู้ตรวจภายนอก (ถ้าจำเป็น)</li><li>สนับสนุนการตรวจของผู้กำกับ</li></ul></td></tr>
+      </tbody></table></div></div>
+  </div>
+
+  <div class="g r3">
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">gavel</span>Decision Rights <small>(ตัวอย่าง)</small></div><div class="b tw"><table class="x">
+      <thead><tr><th>การตัดสินใจ / กิจกรรม AI</th><th>Business Owner</th><th>AI Gov. Function</th><th>Risk / Compliance</th><th>Governance Council</th></tr></thead>
+      <tbody>
+        <tr><td>เสนอ use case ใหม่</td><td class="c">R</td><td class="c">C</td><td class="c">C</td><td class="c">I</td></tr>
+        <tr><td>อนุมัติ use case ความเสี่ยงต่ำ</td><td class="c">A</td><td class="c">C</td><td class="c">C</td><td class="c">I</td></tr>
+        <tr><td>อนุมัติ use case ความเสี่ยงสูง</td><td class="c">R</td><td class="c">C</td><td class="c">C</td><td class="c">A</td></tr>
+        <tr><td>เปลี่ยนแปลงสำคัญ (โมเดล/ข้อมูล)</td><td class="c">R</td><td class="c">C</td><td class="c">A</td><td class="c">C</td></tr>
+        <tr><td>ระงับ / เลิกใช้</td><td class="c">R</td><td class="c">C</td><td class="c">A</td><td class="c">A</td></tr>
+      </tbody></table>
+      <div class="legend"><span>R – ลงมือทำ</span><span>A – ผู้ตัดสินสุดท้าย</span><span>C – ให้ความเห็น</span><span>I – รับทราบ</span></div></div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">groups</span>RACI – กิจกรรมหลักและเจ้าของ</div><div class="b tw"><table class="x">
+      <thead><tr><th>กิจกรรมหลัก</th><th>BIZ</th><th>TECH</th><th>GRC</th><th>IA</th></tr></thead>
+      <tbody>
+        <tr><td>รับเรื่องและคัดกรอง use case</td><td class="c">R</td><td class="c">C</td><td class="c">A</td><td class="c">I</td></tr>
+        <tr><td>ประเมินความเสี่ยงและผลกระทบ</td><td class="c">C</td><td class="c">R</td><td class="c">A</td><td class="c">I</td></tr>
+        <tr><td>ออกแบบและติดตั้ง control</td><td class="c">C</td><td class="c">R</td><td class="c">C</td><td class="c">I</td></tr>
+        <tr><td>อนุมัติการใช้งาน (ประตู governance)</td><td class="c">R</td><td class="c">C</td><td class="c">A</td><td class="c">I</td></tr>
+        <tr><td>เฝ้าดูและรายงานต่อเนื่อง</td><td class="c">R</td><td class="c">R</td><td class="c">C</td><td class="c">I</td></tr>
+        <tr><td>ทดสอบ control เป็นรอบ</td><td class="c">C</td><td class="c">C</td><td class="c">R</td><td class="c">A</td></tr>
+      </tbody></table></div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">track_changes</span>Governance Gates – control ตลอดวงจร AI</div><div class="b gates">
+      <div class="gt"><span class="ms" aria-hidden="true">search</span><span class="chev"><b>G1</b>รับเรื่องและประเมิน</span><ul><li>ความต้องการธุรกิจ</li><li>ระดับความเสี่ยงเบื้องต้น</li><li>ไป / ไม่ไป</li></ul></div>
+      <div class="gt"><span class="ms" aria-hidden="true">settings</span><span class="chev"><b>G2</b>ออกแบบและเตรียมพร้อม</span><ul><li>control และการลดความเสี่ยง</li><li>ข้อกำหนดข้อมูลและโมเดล</li><li>ตรวจ compliance</li></ul></div>
+      <div class="gt"><span class="ms" aria-hidden="true">deployed_code</span><span class="chev"><b>G3</b>ตรวจรับและอนุมัติ</span><ul><li>ทดสอบ (bias ความปลอดภัย ประสิทธิภาพ)</li><li>ยอมรับความเสี่ยง</li><li>อนุมัติโดยผู้มีอำนาจ</li></ul></div>
+      <div class="gt"><span class="ms" aria-hidden="true">rocket_launch</span><span class="chev"><b>G4</b>ใช้งานและดำเนินการ</span><ul><li>ปล่อยพร้อม control</li><li>เฝ้าดูและจัดการเหตุ</li><li>คุมการเปลี่ยนแปลง</li></ul></div>
+      <div class="gt"><span class="ms" aria-hidden="true">sync</span><span class="chev"><b>G5</b>ทบทวนและต่ออายุ</span><ul><li>ทบทวนผลและความเสี่ยง</li><li>ประสิทธิผลของ control</li><li>ใช้ต่อ / ปรับ / เลิก</li></ul></div>
+    </div></div>
+  </div>
+
+  <div class="g r4">
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">warning</span>การยกระดับและจัดการปัญหา</div><div class="b esc">
+      <div><span class="ms" aria-hidden="true">warning</span><b>Trigger</b>control พัง ข้อมูลรั่ว ปัญหาสำคัญ หรือข้อกังวลด้านกฎหมาย</div>
+      <div><span class="ms" aria-hidden="true">assignment</span><b>Assess</b>ประเมินผลกระทบ ความรุนแรง และกักไว้ก่อน</div>
+      <div><span class="ms" aria-hidden="true">groups</span><b>Escalate</b>ไปผู้มีอำนาจ (เช่น AI Council / Risk Committee) พร้อมบทวิเคราะห์</div>
+      <div><span class="ms" aria-hidden="true">fact_check</span><b>Decide</b>อนุมัติ ลดความเสี่ยง จำกัด หรือระงับการใช้</div>
+      <div><span class="ms" aria-hidden="true">sync</span><b>Close &amp; Learn</b>ดำเนินการ ปรับ control และบันทึก แบ่งปันบทเรียน</div>
+    </div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">database</span>เจ้าของ Control และหลักฐานการตรวจ</div><div class="b tw"><table class="x">
+      <thead><tr><th>ด้าน Control</th><th>เจ้าของ</th><th>หลักฐานหลัก (ตัวอย่าง)</th></tr></thead>
+      <tbody>
+        <tr><td>กำกับข้อมูลและความเป็นส่วนตัว</td><td>Data Owner</td><td>data lineage, access log, DPIA</td></tr>
+        <tr><td>พัฒนาและตรวจรับโมเดล</td><td>Model Owner</td><td>validation report, ผลทดสอบ</td></tr>
+        <tr><td>ความปลอดภัยและสิทธิ์</td><td>IT / Platform Owner</td><td>ทบทวนสิทธิ์, secure config</td></tr>
+        <tr><td>bias ความเป็นธรรม จริยธรรม</td><td>AI Governance</td><td>ผลทดสอบ bias, บันทึกการแก้</td></tr>
+        <tr><td>เฝ้าดูการทำงาน</td><td>Operations Owner</td><td>ประสิทธิภาพโมเดล, drift alert</td></tr>
+        <tr><td>จัดการการเปลี่ยนแปลงและปล่อย</td><td>Change Owner</td><td>change request, บันทึกอนุมัติ</td></tr>
+      </tbody></table></div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">layers</span>Framework Mapping</div><div class="b fmap">
+      <div><b>ISO/IEC 42001</b>ข้อ 5, 6, 8 และ 9 – governance บทบาท control การดำเนินงาน และ monitoring</div>
+      <div><b>NIST AI RMF</b>Govern – สร้างและดำเนิน governance บทบาท และการกำกับ</div>
+      <div><b>EU AI Act</b>มาตรา 9, 14, 17 – บริหารความเสี่ยง human oversight monitoring และ governance</div>
+      <div><b>IIA Three Lines Model</b>เจ้าของการดำเนินงาน การกำกับอิสระ และความเชื่อมั่นอิสระ</div>
+    </div></div>
+    <div class="p"><div class="h"><span class="ms" aria-hidden="true">track_changes</span>Key Takeaways</div><div class="b kt">
+      <div><span class="ms" aria-hidden="true">check</span>กำหนด AI governance TOM ที่พอดีกับองค์กร</div>
+      <div><span class="ms" aria-hidden="true">check</span>กำหนดสิทธิ์ตัดสินใจ RACI และเจ้าของ control ให้ชัด</div>
+      <div><span class="ms" aria-hidden="true">check</span>ทำให้ Three Lines Model ใช้ได้จริงทั้งการกำกับและ assurance</div>
+      <div><span class="ms" aria-hidden="true">check</span>ใช้ประตู governance การยกระดับ และหลักฐานที่เชื่อถือได้ เพื่อความไว้ใจและ compliance</div>
+    </div></div>
+  </div>
+
+  <div class="gloss">
+    <div class="gl">อภิธานศัพท์ย่อ</div>
+    <div><b>AI</b> – ปัญญาประดิษฐ์</div><div><b>TOM</b> – Target Operating Model</div><div><b>RACI</b> – Responsible, Accountable, Consulted, Informed</div><div><b>GRC</b> – Governance, Risk &amp; Compliance</div><div><b>IA</b> – Internal Audit</div><div><b>DPIA</b> – ประเมินผลกระทบด้านข้อมูลส่วนบุคคล</div><div><b>ISO</b> – International Organization for Standardization</div><div><b>NIST</b> – National Institute of Standards and Technology</div><div><b>EU AI Act</b> – กฎหมาย AI ของสหภาพยุโรป</div><div><b>IIA</b> – Institute of Internal Auditors</div>
+  </div>
+
+  <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของภาพ "AI Governance Target Operating Model (TOM)" ซีรีส์ AI Governance in Practice ตอนที่ 30 (ผู้เขียนไม่ระบุ) · ตัวอักษร R/A/C/I และ framework mapping คงตามต้นฉบับ ทั้งที่บางแถวขัดกันเอง (ดูหน้าอธิบายและโน้ต) และมาตรา 17 ของ EU AI Act คือระบบบริหารคุณภาพ ไม่ใช่ monitoring · ใช้ไอคอน Material Symbols แทนไอคอนต้นฉบับ · ใกล้เคียงแต่ไม่เหมือนทุกพิกเซล · โน้ต 2026-11-23-ai-governance-target-operating-model</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>องค์กร 5 พันล้าน พร้อม AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: one root → four pressure cards → four capabilities collapse into 2–3 systems → six ordered steps on a track → 90-day phases → wrong-turn list → closing line */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #1a2420;
+  --muted: #5a6862;
+  --line: #d8dfda;
+  --erp: #24508f;
+  --data: #0f7b6c;
+  --bi: #b7791f;
+  --flow: #7a4a8c;
+  --erp-tint: #e6eef8;
+  --root-tint: #fbefe9;
+  --good: #2e7d40;
+  --gap: #b4442c;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101513; --surface: #19211e; --ink: #e7eeea; --muted: #9fb0a8; --line: #2b3732;
+    --erp: #7ea6e0; --data: #4fc2b0; --bi: #e2ad55; --flow: #c49ad4;
+    --erp-tint: #172437; --root-tint: #33221c; --good: #6cc27d; --gap: #ef8a70; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101513; --surface: #19211e; --ink: #e7eeea; --muted: #9fb0a8; --line: #2b3732;
+  --erp: #7ea6e0; --data: #4fc2b0; --bi: #e2ad55; --flow: #c49ad4;
+  --erp-tint: #172437; --root-tint: #33221c; --good: #6cc27d; --gap: #ef8a70; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.18; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.num { font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 4px 10px 4px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.chip .ms { font-size: 18px; }
+.c-erp .ms { color: var(--erp); } .c-data .ms { color: var(--data); } .c-bi .ms { color: var(--bi); } .c-flow .ms { color: var(--flow); }
+
+/* pressures */
+.root { background: var(--root-tint); border-radius: 14px; padding: 14px 18px; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: center; margin-bottom: 14px; }
+.root .ms { color: var(--gap); font-size: 28px; }
+.root b { font-weight: 600; }
+.press { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.pcard { display: grid; gap: 8px; align-content: start; }
+.pcard .ms { color: var(--gap); font-size: 28px; }
+.pcard .lab { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.pcard .big { font-size: 24px; font-weight: 700; line-height: 1.25; }
+.pcard p { color: var(--muted); font-size: 14px; }
+
+/* capabilities */
+.caps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.cap { display: grid; gap: 8px; align-content: start; border-top: 4px solid var(--c); }
+.cap .top { display: flex; align-items: center; gap: 10px; }
+.cap .ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--surface); }
+.cap .role { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap .verdict { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; font-size: 14px; color: var(--good); }
+.cap .verdict .ms { font-size: 18px; }
+.cap p { font-size: 14px; color: var(--muted); }
+.cap .min { font-size: 14px; color: var(--ink); }
+.k-erp { --c: var(--erp); } .k-data { --c: var(--data); } .k-bi { --c: var(--bi); } .k-flow { --c: var(--flow); }
+.merge { margin-top: 14px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 14px; align-items: center; background: var(--erp-tint); border-radius: 14px; padding: 16px 18px; }
+.merge .eq { font-size: 15px; font-weight: 600; color: var(--erp); white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+.systems { display: flex; flex-wrap: wrap; gap: 8px; }
+.sys { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.sys .ms { font-size: 20px; }
+.sys .dots { display: inline-flex; gap: 3px; }
+.sys .dots i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); position: relative; }
+.track { position: absolute; top: 19px; left: 20px; right: 20px; height: 2px; background: var(--line); }
+.step { padding-right: 12px; display: grid; gap: 8px; align-content: start; }
+.dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--bg); position: relative; z-index: 1; }
+.step .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.step h3 { font-size: 15px; line-height: 1.4; }
+.step p { font-size: 13px; color: var(--muted); }
+
+/* phases */
+.phases { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.phase { display: grid; gap: 8px; align-content: start; border-top: 4px solid var(--c); }
+.phase .when { font-size: 13px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
+.phase p { font-size: 14px; color: var(--muted); }
+.phase .out { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; font-size: 14px; color: var(--ink); padding-top: 8px; border-top: 1px dashed var(--line); }
+.phase .out .ms { color: var(--good); font-size: 20px; }
+
+/* avoid */
+.avoid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 24px; list-style: none; margin: 0; padding: 0; }
+.avoid li { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 10px; font-size: 15px; }
+.avoid li .ms { color: var(--gap); font-size: 22px; }
+.avoid li span.why { display: block; font-size: 13px; color: var(--muted); }
+
+/* close */
+.close { display: grid; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 34ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 90ch; }
+
+@media (max-width: 900px) {
+  .press, .caps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .steps { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 22px; }
+  .track { display: none; }
+}
+@media (max-width: 640px) {
+  .phases, .avoid { grid-template-columns: minmax(0,1fr); }
+  .steps { grid-template-columns: minmax(0,1fr); }
+  .step { grid-template-columns: 40px minmax(0,1fr); column-gap: 12px; padding-right: 0; }
+  .step .dot { grid-row: span 3; }
+  .merge { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 440px) {
+  .press, .caps { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">องค์กรไทยรายได้ 5,000 ล้านบาท · ปี 2026</p>
+    <h1>ปัญหามาจากรากเดียว<br>เริ่ม AI จาก process เดียว</h1>
+    <p class="lead">ต้องมีสี่ความสามารถ แต่ไม่ต้องมีสี่ระบบ แล้วเตรียมข้อมูลให้ครบชั้นกับงานเดียวที่วัดผลได้ใน 90 วัน</p>
+    <div class="chips">
+      <span class="chip c-erp"><span class="ms" aria-hidden="true">receipt_long</span>ERP</span>
+      <span class="chip c-data"><span class="ms" aria-hidden="true">database</span>Data platform</span>
+      <span class="chip c-bi"><span class="ms" aria-hidden="true">insights</span>BI</span>
+      <span class="chip c-flow"><span class="ms" aria-hidden="true">route</span>Workflow</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ปัญหาการดำเนินงาน</p>
+      <h2>แรงกดดันสี่ด้านที่มาพร้อมกัน</h2>
+    </div>
+    <div class="root">
+      <span class="ms" aria-hidden="true">warning</span>
+      <p><b>รากเดียวกัน:</b> คนน้อยลง แต่งานและกฎมากขึ้น องค์กรต้องให้ระบบทำงานแทนคน ซึ่งทำได้เมื่อ process และตัวเลขเป็นระเบียบก่อน</p>
+    </div>
+    <div class="press">
+      <article class="card pcard">
+        <span class="ms" aria-hidden="true">payments</span>
+        <span class="lab">เงิน</span>
+        <span class="big">มองบวกราว 1 ใน 4</span>
+        <p>CEO ไทยมั่นใจเรื่องรายได้ต่ำสุดในรอบ 3 ปี ต้นทุนสูงขึ้น ภูมิรัฐศาสตร์กดดัน (PwC)</p>
+      </article>
+      <article class="card pcard">
+        <span class="ms" aria-hidden="true">groups</span>
+        <span class="lab">คน</span>
+        <span class="big num">67%+ หาคนไม่ได้</span>
+        <p>77% ขององค์กรเกษียณพนักงานที่อายุ 60 ความรู้ process หายไปกับคนอาวุโส</p>
+      </article>
+      <article class="card pcard">
+        <span class="ms" aria-hidden="true">shield_lock</span>
+        <span class="lab">กฎ</span>
+        <span class="big num">PDPA ปรับ ~14.5 ล้าน</span>
+        <p>8 รายในรอบเดียว เพดาน 5 ล้านบาทต่อกรณี e-Tax Invoice เริ่มเป็นสิ่งที่คู่ค้าคาดหวัง</p>
+      </article>
+      <article class="card pcard">
+        <span class="ms" aria-hidden="true">schedule</span>
+        <span class="lab">ระบบ</span>
+        <span class="big num">ECC หมด support ปลาย 2027</span>
+        <p>ตัวเลขฝ่ายขายกับบัญชีไม่ตรงกัน อนุมัติผ่าน LINE AI ติดอยู่ที่ pilot (81% ยังทดลอง)</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ERP · DW · BI · Workflow ต้องมีครบไหม</p>
+      <h2>ต้องมีสี่ความสามารถ ไม่ใช่สี่ระบบ</h2>
+    </div>
+    <div class="caps">
+      <article class="card cap k-erp">
+        <div class="top"><span class="ic"><span class="ms" aria-hidden="true">receipt_long</span></span><div><div class="role">บันทึกธุรกรรม</div><h3>ERP</h3></div></div>
+        <span class="verdict"><span class="ms" aria-hidden="true">task_alt</span>ต้องมี</span>
+        <p class="min">ตัวเดียว ครอบ finance · จัดซื้อ · สต็อก แบบ clean core</p>
+        <p>ฐานของบัญชี ภาษี ผู้สอบบัญชี และ e-Tax ข้ามไม่ได้</p>
+      </article>
+      <article class="card cap k-data">
+        <div class="top"><span class="ic"><span class="ms" aria-hidden="true">database</span></span><div><div class="role">รวมข้อมูลวิเคราะห์</div><h3>DW / Lakehouse</h3></div></div>
+        <span class="verdict"><span class="ms" aria-hidden="true">task_alt</span>ต้องมี เมื่อข้อมูล ≥ 2 แหล่ง</span>
+        <p class="min">ที่เก็บกลางที่เดียว Bronze → Silver → Gold</p>
+        <p>มี ERP ตัวเดียวและแทบไม่มีแหล่งอื่น ช่วงแรกใช้ analytics ใน ERP ได้</p>
+      </article>
+      <article class="card cap k-bi">
+        <div class="top"><span class="ic"><span class="ms" aria-hidden="true">insights</span></span><div><div class="role">แสดงผล · ตัดสินใจ</div><h3>BI + Semantic layer</h3></div></div>
+        <span class="verdict"><span class="ms" aria-hidden="true">task_alt</span>ต้องมี</span>
+        <p class="min">Semantic model เดียว metric มีเจ้าของ</p>
+        <p>สูตรตัวเลขที่เดียวสำคัญกว่าจำนวน dashboard</p>
+      </article>
+      <article class="card cap k-flow">
+        <div class="top"><span class="ic"><span class="ms" aria-hidden="true">route</span></span><div><div class="role">อนุมัติ · audit trail</div><h3>Workflow</h3></div></div>
+        <span class="verdict"><span class="ms" aria-hidden="true">task_alt</span>ต้องมี สำหรับงานอนุมัติ</span>
+        <p class="min">ใช้ที่มากับ ERP หรือ M365</p>
+        <p>ซื้อ BPM แยกเมื่อ process ข้ามหลายระบบและต้องการ SLA เข้ม</p>
+      </article>
+    </div>
+    <div class="merge">
+      <span class="eq"><span class="ms" aria-hidden="true">sync_alt</span>รวมเหลือ 2–3 ระบบหลัก</span>
+      <div class="systems">
+        <span class="sys"><span class="dots"><i style="background:var(--erp)"></i></span>ERP 1 ตัว</span>
+        <span class="sys"><span class="dots"><i style="background:var(--data)"></i><i style="background:var(--bi)"></i></span>Data platform 1 ตัว (Fabric + Power BI หรือ Databricks)</span>
+        <span class="sys"><span class="dots"><i style="background:var(--flow)"></i></span>Workflow ใน ERP / M365</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เตรียมพร้อมใช้ AI</p>
+      <h2>หกจุด เรียงตามลำดับที่ต้องทำ</h2>
+    </div>
+    <div class="steps">
+      <div class="track" aria-hidden="true"></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">flag</span></span><span class="n">1</span><h3>เลือก process เดียว + baseline</h3><p>งานที่เจ็บที่สุดและวัดได้ วัดก่อนเลือกเครื่องมือ</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">badge</span></span><span class="n">2</span><h3>มีเจ้าของ เขียนเป็นขั้นตอนได้</h3><p>ถอดความรู้จากคนอาวุโสก่อนเกษียณ</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">database</span></span><span class="n">3</span><h3>ข้อมูลครบชั้น</h3><p>Silver → Gold → semantic → catalog ที่ AI อ่านได้</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">shield_lock</span></span><span class="n">4</span><h3>กำกับดูแล</h3><p>RACI หนึ่ง A · ทะเบียน use case · PDPA/DPO · ใช้เฉพาะ certified</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">route</span></span><span class="n">5</span><h3>Workflow เป็นราง</h3><p>AI ร่างและแนะนำ คนอนุมัติ มี audit trail</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">school</span></span><span class="n">6</span><h3>คนเป็นเจ้าของผล</h3><p>หัวหน้าฝ่ายธุรกิจรับผล เปิดให้ใช้ AI อย่างเปิดเผย</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">แผน 90 วัน (ตัวอย่าง)</p>
+      <h2>หนึ่ง process ครบชั้น แล้วค่อยตัดสินใจขยาย</h2>
+    </div>
+    <div class="phases">
+      <article class="card phase" style="--c: var(--erp)">
+        <span class="when">วันที่ 1–30</span>
+        <h3>ตกลงตัวเลข</h3>
+        <p>เลือก process · วัด baseline · ตั้งเจ้าของ metric · สำรวจข้อมูลและ PDPA</p>
+        <div class="out"><span class="ms" aria-hidden="true">task_alt</span><span>Metric 10 ตัว มีเจ้าของและสูตรที่ตกลงแล้ว</span></div>
+      </article>
+      <article class="card phase" style="--c: var(--data)">
+        <span class="when">วันที่ 31–60</span>
+        <h3>สร้างฐานข้อมูล</h3>
+        <p>Bronze → Gold · semantic model · ตัวตรวจความพร้อมใน CI</p>
+        <div class="out"><span class="ms" aria-hidden="true">task_alt</span><span>Dashboard ตัวเลขเดียวที่กระทบยอดกับ GL ได้</span></div>
+      </article>
+      <article class="card phase" style="--c: var(--bi)">
+        <span class="when">วันที่ 61–90</span>
+        <h3>AI use case แรก</h3>
+        <p>บนข้อมูล certified ผ่าน workflow เช่น ถาม-ตอบยอดขาย</p>
+        <div class="out"><span class="ms" aria-hidden="true">task_alt</span><span>เทียบ baseline แล้วตัดสินใจขยายหรือหยุด</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">สัญญาณว่าเดินผิดทาง</p>
+      <h2>สี่อย่างที่ไม่ควรทำ</h2>
+    </div>
+    <ul class="avoid">
+      <li><span class="ms" aria-hidden="true">warning</span><span>ซื้อ AI platform ก่อนตกลง metric<span class="why">AI จะตอบตัวเลขที่ยังเถียงกันอยู่</span></span></li>
+      <li><span class="ms" aria-hidden="true">warning</span><span>Pilot สิบเรื่องพร้อมกัน<span class="why">ไม่มีเรื่องไหนครบชั้นพอจะพิสูจน์ผล</span></span></li>
+      <li><span class="ms" aria-hidden="true">warning</span><span>ย้าย ERP พร้อมทำ AI ในโครงการเดียว<span class="why">คนชุดเดียวกันรับสองงานใหญ่</span></span></li>
+      <li><span class="ms" aria-hidden="true">warning</span><span>เพิ่ม dashboard แต่ไม่มี semantic layer<span class="why">สูตรซ้ำหลายที่ ตัวเลขหลายเวอร์ชัน</span></span></li>
+    </ul>
+  </section>
+
+  <footer class="close">
+    <p class="quote">องค์กรขนาดนี้ไม่ได้ขาด AI แต่ขาดฐานที่ให้ AI ทำงานได้: ตัวเลขเดียว เจ้าของเดียว และงานที่วัดผลได้</p>
+    <p class="src">ที่มา: โน้ต “องค์กรรายได้ 5 พันล้านบาท — ปัญหาการดำเนินงาน ระบบที่ต้องมี และการเตรียมพร้อมใช้ AI” (13 พ.ย. 2026) อ้างอิง PwC CEO Survey Thailand 2026, Robert Walters, TDRI, PDPC (ผ่าน Tilleke &amp; Gibbins), Deloitte Thailand, Gartner · คำแนะนำระบบและแผน 90 วันเป็นความเห็นและตัวอย่างประกอบ ไม่ใช่ผลสำรวจองค์กรขนาดนี้โดยตรง</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

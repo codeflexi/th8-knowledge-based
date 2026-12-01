@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BPMN 2.0 Cheat Sheet (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (landscape cheat sheet, light background, rounded panels with coloured header pills):
+   row 0: left definition box (orange accent) | centre navy title band + yellow "Cheat Sheet" pill | right "Value for BAs" (purple header, green checks)
+   row 1: blue pill "Core BPMN Elements & Notation" over 5 columns: Events | Activities | Gateways | Flow Objects | Swimlane Elements
+   row 2: Key BPMN Artifacts (purple) | BPMN Modeling Steps 1–5 (teal) | Common Use Cases (green)
+   row 3: Example loan BPMN (purple, 2 lanes, drawn as in the source) | Benefits (orange) | Key Takeaways (navy)
+   row 4: purple "Tools" block + 7 tool cards (names only, no logos). Phone ≤ 900px: one column. */
+:root { --bg:#eef3fa; --paper:#ffffff; --ink:#13213a; --muted:#566377; --rule:#cfdcee; --navy:#0f2a5c; --blue:#1d5fc0; --sky:#e3edfb;
+  --pur:#6b3fb5; --pur-s:#f1eafb; --tea:#11867a; --tea-s:#e1f4f1; --grn:#228a3f; --grn-s:#e4f4e8; --org:#e0731a; --org-s:#fdf0e2; --yel:#ffd23a; --red:#d33a2c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d121b; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2a3a52; --navy:#173d78; --blue:#6f9fe6; --sky:#1a2a44;
+  --pur:#a98ae6; --pur-s:#2a2142; --tea:#4fc4b6; --tea-s:#143330; --grn:#64c47e; --grn-s:#16331f; --org:#f2a55a; --org-s:#3a2814; --yel:#ffd23a; --red:#f07b70; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0d121b; --paper:#172030; --ink:#e6ecf5; --muted:#9aa7ba; --rule:#2a3a52; --navy:#173d78; --blue:#6f9fe6; --sky:#1a2a44;
+  --pur:#a98ae6; --pur-s:#2a2142; --tea:#4fc4b6; --tea-s:#143330; --grn:#64c47e; --grn-s:#16331f; --org:#f2a55a; --org-s:#3a2814; --yel:#ffd23a; --red:#f07b70; color-scheme: dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:13px; line-height:1.38; }
+h1,h2,h3,p,ul { margin:0; } ul { padding:0; list-style:none; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; white-space:nowrap; direction:ltr; font-feature-settings:'liga'; display:inline-block; vertical-align:-5px; }
+.poster { max-width:1360px; margin:0 auto; padding:12px; display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.box { background:var(--paper); border:1.5px solid var(--rule); border-radius:12px; padding:10px 12px; min-width:0; display:grid; gap:8px; align-content:start; }
+.hp { justify-self:center; color:#fff; background:var(--c); border-radius:999px; padding:4px 16px; font-weight:800; font-size:15px; }
+.r0 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr); gap:10px; align-items:stretch; }
+.def { border-color:#f3c48f; background:#fffaf2; } @dark { .def { background:#2a2214; border-color:#6a4c22; } }
+.def h2 { font-size:20px; display:flex; gap:8px; align-items:center; } .def h2 .ms { color:var(--red); font-size:30px; }
+.def h2 span.t { background:#fde4b8; border-radius:999px; padding:2px 12px; color:#1b1b1b; } .def p { font-size:14.5px; }
+.title { background:var(--navy); color:#fff; border-radius:0 0 40px 40px; padding:14px 18px 18px; text-align:center; display:grid; gap:8px; justify-items:center; }
+.title h1 { font-size:34px; line-height:1.15; }
+.title .cs { background:var(--yel); color:#1b1b1b; font-style:italic; font-weight:800; font-size:26px; padding:2px 22px; border-radius:12px; }
+.val h2 { background:var(--pur); color:#fff; border-radius:999px; padding:4px 14px; font-size:15px; text-align:center; }
+.chk li { padding-left:24px; position:relative; margin:3px 0; font-size:13.5px; }
+.chk li::before { content:"✓"; position:absolute; left:0; top:1px; width:16px; height:16px; border-radius:4px; background:var(--grn); color:#fff; display:grid; place-items:center; font-size:11px; font-weight:800; }
+.core { border-color:#9dbbe8; }
+.c5 { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.col { border:1.5px solid var(--rule); border-radius:10px; padding:8px; display:grid; gap:7px; align-content:start; min-width:0; }
+.col h3 { background:var(--sky); border-radius:8px; text-align:center; font-size:14px; padding:4px; }
+.col h3 small { display:block; font-weight:400; font-size:11px; color:var(--muted); }
+.it { display:grid; grid-template-columns:44px minmax(0,1fr); gap:8px; align-items:center; }
+.it svg { width:44px; height:30px; } .it b { display:block; font-size:13px; } .it span { font-size:11.5px; color:var(--muted); }
+.it svg .s { fill:none; stroke:var(--ink); stroke-width:1.6; }
+.r2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,0.85fr); gap:10px; }
+.r3 { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.art { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.art div { text-align:center; font-size:11.5px; color:var(--muted); min-width:0; } .art b { display:block; color:var(--ink); font-size:13px; } .art .ms { font-size:30px; color:var(--blue); display:block; margin:0 auto 2px; }
+.steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.steps div { border:1.5px solid var(--rule); border-radius:10px; padding:6px; text-align:center; font-size:12px; min-width:0; position:relative; }
+.steps i { font-style:normal; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; margin:0 auto 4px; }
+.steps .ms { display:block; font-size:24px; color:var(--ink); margin:0 auto 2px; }
+.uc li { display:grid; grid-template-columns:24px minmax(0,1fr); gap:6px; margin:4px 0; font-size:13px; } .uc .ms { color:var(--grn); }
+.ex svg { width:100%; height:auto; display:block; }
+.ex text { font-family:'Google Sans','Prompt',system-ui,sans-serif; fill:var(--ink); }
+.ben li, .kt li { padding-left:22px; position:relative; margin:4px 0; font-size:13px; } .ben li::before, .kt li::before { content:"✓"; position:absolute; left:2px; color:var(--grn); font-weight:800; }
+.tools { display:grid; grid-template-columns:minmax(0,1.3fr) repeat(7,minmax(0,1fr)); gap:8px; }
+.tb { background:var(--pur); color:#fff; border-radius:12px; padding:12px; font-size:20px; font-weight:800; display:flex; gap:8px; align-items:center; line-height:1.15; }
+.tb .ms { font-size:34px; }
+.tc { background:var(--paper); border:1.5px solid var(--rule); border-radius:10px; padding:8px; text-align:center; display:grid; gap:2px; align-content:center; min-width:0; }
+.tc b { font-size:14px; } .tc span { font-size:11px; color:var(--muted); }
+.credit { color:var(--muted); font-size:11.5px; text-align:center; padding:2px 0 8px; }
+@media (max-width:1100px) { .c5 { grid-template-columns:repeat(3,minmax(0,1fr)); } .tools { grid-template-columns:repeat(4,minmax(0,1fr)); } .tb { grid-column:1 / -1; } }
+@media (max-width:900px) {
+  .r0, .r2, .r3 { grid-template-columns:minmax(0,1fr); } .title h1 { font-size:24px; } .title .cs { font-size:20px; }
+  .c5 { grid-template-columns:minmax(0,1fr); } .steps { grid-template-columns:repeat(2,minmax(0,1fr)); } .art { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tools { grid-template-columns:repeat(2,minmax(0,1fr)); } .ex { overflow-x:auto; } .ex svg { min-width:600px; }
+}
+</style>
+</head>
+<body>
+
+<main class="poster">
+  <div class="r0">
+    <section class="box def"><h2><span class="ms" aria-hidden="true">track_changes</span><span class="t">BPMN 2.0</span></h2>
+      <p>ภาษาภาพมาตรฐานสำหรับจำลอง วิเคราะห์ และปรับปรุงกระบวนการธุรกิจ ด้วยสัญลักษณ์ที่ทีมธุรกิจและ IT เข้าใจร่วมกัน</p></section>
+    <header class="title"><h1>BPMN 2.0 – Business Process<br>Modeling for BAs</h1><span class="cs">Cheat Sheet</span></header>
+    <section class="box val"><h2>Value for Business Analysts</h2>
+      <ul class="chk"><li>เก็บกระบวนการ AS-IS และ TO-BE</li><li>เพิ่มประสิทธิภาพธุรกิจ</li><li>เชื่อมธุรกิจกับเทคโนโลยี</li><li>หาคอขวดและความเสี่ยง</li><li>รองรับ requirement และการออกแบบ solution</li></ul></section>
+  </div>
+
+  <section class="box core"><span class="hp" style="--c:var(--blue)">Core BPMN Elements &amp; Notation</span>
+    <div class="c5">
+      <div class="col"><h3>Events<small>(Start / Intermediate / End)</small></h3>
+        <div class="it"><svg viewBox="0 0 44 30"><circle cx="22" cy="15" r="11" class="s" style="stroke:var(--grn);stroke-width:2.2"/></svg><p><b>Start Event</b><span>เริ่มกระบวนการ</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><circle cx="22" cy="15" r="11" class="s" style="stroke:var(--blue)"/><circle cx="22" cy="15" r="8" class="s" style="stroke:var(--blue)"/><path d="M22 9 v6 h4" class="s" style="stroke:var(--blue)"/></svg><p><b>Intermediate Event</b><span>เหตุการณ์ระหว่างทาง เช่น timer, message</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><circle cx="22" cy="15" r="11" class="s" style="stroke:var(--red);stroke-width:2.6"/></svg><p><b>End Event</b><span>จบกระบวนการ</span></p></div></div>
+      <div class="col"><h3>Activities<small>(งานที่ต้องทำ)</small></h3>
+        <div class="it"><svg viewBox="0 0 44 30"><rect x="3" y="4" width="38" height="22" rx="5" class="s" style="stroke:var(--blue)"/><circle cx="11" cy="11" r="3" class="s" style="stroke-width:1.2"/></svg><p><b>Task</b><span>งานหนึ่งหน่วย</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><rect x="3" y="4" width="38" height="22" rx="5" class="s" style="stroke:var(--blue)"/><rect x="17" y="17" width="9" height="8" class="s" style="stroke-width:1.1"/><path d="M21.5 18.5 v5 M19 21 h5" class="s" style="stroke-width:1.1"/></svg><p><b>Sub-Process</b><span>กลุ่มของงาน</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><rect x="3" y="4" width="38" height="22" rx="5" class="s" style="stroke:var(--blue)"/><circle cx="11" cy="11" r="3.4" class="s" style="stroke-width:1.2;stroke-dasharray:1.6 1.2"/></svg><p><b>Call Activity</b><span>เรียกกระบวนการอื่น (ต้นฉบับใช้ไอคอนเฟือง)</span></p></div></div>
+      <div class="col"><h3>Gateways<small>(ตัดสินใจ / คุมทางไหล)</small></h3>
+        <div class="it"><svg viewBox="0 0 44 30"><polygon points="22,2 35,15 22,28 9,15" class="s" style="fill:var(--yel);stroke:#9a7a00"/><path d="M22 9 v12 M16 15 h12" class="s" style="stroke-width:2"/></svg><p><b>Parallel Gateway</b><span>ทำหลายทางพร้อมกัน</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><polygon points="22,2 35,15 22,28 9,15" class="s" style="fill:var(--yel);stroke:#9a7a00"/><path d="M18 11 l8 8 M26 11 l-8 8" class="s" style="stroke-width:2"/></svg><p><b>Exclusive Gateway</b><span>เลือกทางเดียวตามเงื่อนไข</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><polygon points="22,2 35,15 22,28 9,15" class="s" style="fill:var(--yel);stroke:#9a7a00"/><circle cx="22" cy="15" r="5" class="s" style="stroke-width:2"/></svg><p><b>Inclusive Gateway</b><span>ไปได้หนึ่งทางขึ้นไป</span></p></div></div>
+      <div class="col"><h3>Flow Objects</h3>
+        <div class="it"><svg viewBox="0 0 44 30"><path d="M3 15 H36" class="s"/><path d="M35 11 L42 15 L35 19 z" style="fill:var(--ink)"/></svg><p><b>Sequence Flow</b><span>ลำดับของงาน</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><path d="M3 15 H36" class="s" style="stroke-dasharray:5 3"/><path d="M35 11 L42 15 L35 19 z" style="fill:var(--ink)"/></svg><p><b>Message Flow</b><span>สื่อสารระหว่างกระบวนการ / ผู้มีส่วนร่วม</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><path d="M3 15 H36" class="s" style="stroke-dasharray:2 3"/><circle cx="39" cy="15" r="3" class="s"/></svg><p><b>Association</b><span>โยง artifact เช่น ข้อมูล หมายเหตุ เข้ากับงาน</span></p></div></div>
+      <div class="col"><h3>Swimlane Elements<small>(ความรับผิดชอบ)</small></h3>
+        <div class="it"><svg viewBox="0 0 44 30"><rect x="2" y="5" width="40" height="20" rx="2" class="s"/><path d="M9 5 V25" class="s"/></svg><p><b>Pool</b><span>ผู้มีส่วนร่วม เช่น ลูกค้า ธนาคาร พาร์ตเนอร์</span></p></div>
+        <div class="it"><svg viewBox="0 0 44 30"><rect x="2" y="3" width="40" height="24" rx="2" class="s"/><path d="M9 3 V27 M9 15 H42" class="s"/></svg><p><b>Lane</b><span>บทบาทใน pool เช่น เจ้าหน้าที่สินเชื่อ ระบบ</span></p></div></div>
+    </div></section>
+
+  <div class="r2">
+    <section class="box"><span class="hp" style="--c:var(--pur)">Key BPMN Artifacts</span>
+      <div class="art"><div><span class="ms" aria-hidden="true">description</span><b>Data Object</b>ข้อมูลธุรกิจ เช่น ใบสมัคร</div><div><span class="ms" aria-hidden="true">database</span><b>Data Store</b>ข้อมูลถาวร เช่น ฐานข้อมูลสินเชื่อ</div><div><span class="ms" aria-hidden="true">chat</span><b>Annotation</b>หมายเหตุ ข้อสมมติ</div><div><span class="ms" aria-hidden="true">mail</span><b>Message</b>ข้อมูลที่ส่งต่อกัน เช่น การอนุมัติ</div></div></section>
+    <section class="box"><span class="hp" style="--c:var(--tea)">BPMN Modeling Steps for BAs</span>
+      <div class="steps"><div><i>1</i><span class="ms" aria-hidden="true">description</span>เข้าใจกระบวนการ (AS-IS)</div><div><i>2</i><span class="ms" aria-hidden="true">groups</span>หาผู้มีส่วนร่วม (pool &amp; lane)</div><div><i>3</i><span class="ms" aria-hidden="true">settings</span>ลิสต์งานหลักและการตัดสินใจ</div><div><i>4</i><span class="ms" aria-hidden="true">account_tree</span>วาดด้วย BPMN 2.0</div><div><i>5</i><span class="ms" aria-hidden="true">task_alt</span>ตรวจกับผู้เกี่ยวข้องและขอ sign-off</div></div></section>
+    <section class="box"><span class="hp" style="--c:var(--grn)">Common Use Cases for BAs</span>
+      <ul class="uc"><li><span class="ms" aria-hidden="true">account_balance</span>Digital Loan Origination (LOS)</li><li><span class="ms" aria-hidden="true">badge</span>Customer Onboarding &amp; KYC</li><li><span class="ms" aria-hidden="true">payments</span>Card Issuance &amp; Card Activation</li><li><span class="ms" aria-hidden="true">sync_alt</span>Payment Processing &amp; Settlement</li><li><span class="ms" aria-hidden="true">receipt_long</span>Claims Processing (Healthcare)</li><li><span class="ms" aria-hidden="true">storefront</span>Order-to-Cash / Procure-to-Pay</li></ul></section>
+  </div>
+
+  <div class="r3">
+    <section class="box ex"><span class="hp" style="--c:var(--pur)">Example: Loan Application – BPMN (High-Level)</span>
+      <svg viewBox="0 0 640 230" role="img" aria-label="ตัวอย่างสินเชื่อตามภาพต้นฉบับ lane ลูกค้าและ lane ธนาคาร">
+        <rect x="4" y="4" width="632" height="222" rx="6" style="fill:var(--paper);stroke:var(--rule);stroke-width:1.5"/>
+        <rect x="4" y="4" width="96" height="100" style="fill:var(--sky);stroke:var(--rule)"/><rect x="4" y="104" width="96" height="122" style="fill:var(--sky);stroke:var(--rule)"/>
+        <line x1="100" y1="104" x2="636" y2="104" style="stroke:var(--rule);stroke-width:1.5"/>
+        <text x="52" y="62" font-size="13" font-weight="700" text-anchor="middle">Customer</text>
+        <text x="52" y="160" font-size="13" font-weight="700" text-anchor="middle">Bank</text><text x="52" y="176" font-size="11" text-anchor="middle">(Loan Team)</text>
+        <circle cx="122" cy="44" r="10" style="fill:var(--paper);stroke:var(--grn);stroke-width:2"/>
+        <rect x="148" y="28" width="96" height="34" rx="6" style="fill:var(--sky);stroke:var(--blue)"/><text x="196" y="42" font-size="11" text-anchor="middle">Submit Loan</text><text x="196" y="55" font-size="11" text-anchor="middle">Application</text>
+        <rect x="300" y="14" width="96" height="40" rx="6" style="fill:var(--sky);stroke:var(--blue)"/><text x="348" y="30" font-size="11" text-anchor="middle">Provide Additional</text><text x="348" y="43" font-size="11" text-anchor="middle">Documents</text>
+        <rect x="210" y="126" width="96" height="34" rx="6" style="fill:var(--sky);stroke:var(--blue)"/><text x="258" y="140" font-size="11" text-anchor="middle">Verify Application</text><text x="258" y="153" font-size="11" text-anchor="middle">&amp; KYC</text>
+        <polygon points="340,128 354,143 340,158 326,143" style="fill:var(--yel);stroke:#9a7a00"/><path d="M335 138 l10 10 M345 138 l-10 10" style="stroke:var(--ink);stroke-width:1.8"/>
+        <rect x="390" y="124" width="90" height="34" rx="6" style="fill:var(--sky);stroke:var(--blue)"/><text x="435" y="138" font-size="11" text-anchor="middle">Generate</text><text x="435" y="151" font-size="11" text-anchor="middle">Loan Offer</text>
+        <rect x="500" y="124" width="80" height="34" rx="6" style="fill:var(--sky);stroke:var(--blue)"/><text x="540" y="145" font-size="11" text-anchor="middle">Disburse Loan</text>
+        <circle cx="610" cy="141" r="10" style="fill:var(--paper);stroke:var(--red);stroke-width:2.4"/>
+        <rect x="390" y="180" width="90" height="30" rx="6" style="fill:var(--sky);stroke:var(--blue)"/><text x="435" y="199" font-size="11" text-anchor="middle">Notify Rejection</text>
+        <circle cx="530" cy="195" r="10" style="fill:var(--paper);stroke:var(--red);stroke-width:2.4"/>
+        <g style="stroke:var(--ink);stroke-width:1.4;fill:none">
+          <path d="M132 44 H146"/><path d="M196 62 V143 H208"/><path d="M270 126 V34 H298"/><path d="M306 143 H325"/><path d="M354 143 H388"/><path d="M480 141 H498"/><path d="M580 141 H598"/><path d="M340 158 V195 H388"/><path d="M480 195 H518"/>
+        </g>
+        <text x="370" y="135" font-size="10.5" text-anchor="middle">Approved</text><text x="362" y="208" font-size="10.5" text-anchor="middle">Rejected</text>
+      </svg>
+      <p class="cap2" style="font-size:11px;color:var(--muted)">วาดตามโครงในภาพต้นฉบับ (ลูกค้าและธนาคารเป็น lane) ดูฉบับที่แก้ตามสเปกในหน้าอธิบาย</p></section>
+    <section class="box"><span class="hp" style="--c:var(--org)">Benefits of BPMN 2.0</span>
+      <ul class="ben"><li>ภาพกระบวนการชัดและเป็นมาตรฐาน</li><li>ผู้เกี่ยวข้องสื่อสารกันดีขึ้น</li><li>เห็นคอขวดและช่องว่างของกระบวนการ</li><li>รองรับการออกแบบ AS-IS, TO-BE และสถานะอนาคต</li><li>ใช้กับ requirement, UAT และการประเมินผลกระทบของการเปลี่ยนแปลง</li></ul></section>
+    <section class="box"><span class="hp" style="--c:var(--navy)">Key Takeaways for BAs</span>
+      <ul class="kt"><li>ใช้สัญลักษณ์ BPMN 2.0 ที่เรียบง่ายและมาตรฐาน</li><li>วาดทั้ง AS-IS และ TO-BE เสมอ</li><li>ให้ผู้เกี่ยวข้องฝั่งธุรกิจร่วมตรวจ</li><li>เน้นคุณค่าทางธุรกิจและการปรับปรุงกระบวนการ</li><li>ผูกแผนภาพกับ requirement และ user story</li></ul></section>
+  </div>
+
+  <section class="tools">
+    <div class="tb"><span class="ms" aria-hidden="true">construction</span>Tools for BPMN Modeling</div>
+    <div class="tc"><b>Camunda</b><span>วาด automate และรันกระบวนการ</span></div>
+    <div class="tc"><b>Bizagi</b><span>วาดและจำลองกระบวนการ</span></div>
+    <div class="tc"><b>Lucidchart</b><span>วาด BPMN ง่าย ทำงานร่วมกัน</span></div>
+    <div class="tc"><b>Microsoft Visio</b><span>มาตรฐานองค์กรสำหรับแผนภาพ</span></div>
+    <div class="tc"><b>draw.io</b><span>(diagrams.net) ฟรี ใช้ง่าย</span></div>
+    <div class="tc"><b>ARIS</b><span>process modeling และ governance ระดับองค์กร</span></div>
+    <div class="tc"><b>BPMN.io</b><span>ตัววาด BPMN น้ำหนักเบา</span></div>
+  </section>
+
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีโดยประมาณของภาพ "BPMN 2.0 – Business Process Modeling for BAs: Cheat Sheet" (โพสต์โดย Venkat Kolluri) · โลโก้เครื่องมือแสดงเป็นข้อความ · ตัวอย่างสินเชื่อวาดตามต้นฉบับ ซึ่งมีจุดผิดตามสเปก</p>
+</main>
+
+</body>
+</html>

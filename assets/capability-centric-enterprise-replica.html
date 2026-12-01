@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capability-centric (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: portrait poster ~480 px, navy header over city + bridge artwork, white body, blue section headers)
+   header: left word list | centre series line, title 3 lines (white, gold, white) and subtitle | right word list + "from insight to impact"
+   nav strip: Previously (AI Governance) → Now (Business Capabilities, gold) → Next (Operating Models)
+   row: two panels — Technology-Centric (grey-blue) | Capability-Centric (blue), 3 icon rows each + footer line
+   gold quote banner
+   value bridge: navy header, 5 coloured round icons (navy, green, purple, teal, gold) joined by arrows on a bridge band
+   distinguish table: 3 rows tech → arrow → capability
+   row: Capability Architecture (4 numbered rows blue/green/purple/orange) | Design the Whole Capability (6 tiles 3×2)
+   question bar · navy footer: next part | author | AIEAF | people purpose progress */
+:root { --bg:#eef3f9; --panel:#ffffff; --pale:#e6edf7; --line:#cfdae8; --ink:#13213a; --muted:#4c5872;
+  --navy:#0b2a5a; --navy2:#1a4c9a; --gold:#f2b51c; --green:#2f9a4c; --purple:#6b3fc0; --teal:#1c97a8; --orange:#e3741c; --white:#ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d1424; --panel:#162036; --pale:#1d2a45; --line:#2b3a5a; --ink:#e6ecf6; --muted:#a3afc6;
+  --navy:#0a1f44; --navy2:#2a5bb3; --gold:#f5c03e; --green:#55b56d; --purple:#9b78e6; --teal:#3db3c6; --orange:#f08a45; --white:#ffffff; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0d1424; --panel:#162036; --pale:#1d2a45; --line:#2b3a5a; --ink:#e6ecf6; --muted:#a3afc6;
+  --navy:#0a1f44; --navy2:#2a5bb3; --gold:#f5c03e; --green:#55b56d; --purple:#9b78e6; --teal:#3db3c6; --orange:#f08a45; --white:#ffffff; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Google Sans", "Prompt", system-ui, sans-serif; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.poster { max-width: 760px; margin: 0 auto; }
+.pad { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { background: linear-gradient(180deg, #0b2a5a 0%, #1d4e94 70%, #6a8fbf 100%); color: var(--white); display: grid; grid-template-columns: 90px minmax(0, 1fr) 100px; gap: 10px; padding-block: 16px 22px; align-items: center; text-align: center; }
+.wl { font-size: 10.5px; letter-spacing: .06em; line-height: 1.6; text-align: left; opacity: .92; }
+.wr { font-size: 10.5px; letter-spacing: .06em; line-height: 1.6; text-align: right; opacity: .92; }
+.wr b { display: block; margin-top: 6px; }
+.ser { font-size: 12px; letter-spacing: .12em; opacity: .9; }
+.ser em { font-style: normal; color: var(--gold); font-weight: 700; }
+header h1 { margin: 4px 0; font-size: clamp(20px, 4.4vw, 30px); line-height: 1.18; font-weight: 800; }
+header h1 em { display: block; font-style: normal; color: var(--gold); }
+header p { margin: 0; font-size: 12.5px; opacity: .92; }
+.body { display: grid; gap: 10px; padding-block: 10px 12px; }
+.nav { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+.nav div { display: flex; gap: 6px; align-items: center; font-size: 12px; padding: 6px; border-radius: 6px; }
+.nav div .ms { font-size: 22px; color: var(--navy2); }
+.nav div small { display: block; color: var(--muted); font-size: 10.5px; }
+.nav .now { background: var(--gold); color: var(--navy); font-weight: 700; }
+.nav .now .ms { color: var(--navy); }
+.nav > .ms { color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pn { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; align-content: start; }
+.pn .hd { padding: 8px 10px; text-align: center; }
+.pn .hd b { display: block; font-size: 16px; font-weight: 800; letter-spacing: .02em; }
+.pn .hd span { font-size: 11.5px; color: var(--muted); }
+.pn.tech .hd { background: #dde5f0; color: var(--navy); }
+.pn.cap .hd { background: var(--navy2); color: var(--white); }
+.pn.cap .hd span { color: #dfe8f7; }
+.qs { display: grid; gap: 6px; padding: 8px; }
+.qs div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; background: var(--pale); border-radius: 6px; padding: 8px; font-size: 13px; }
+.qs .ms { font-size: 24px; color: var(--navy); }
+.pn .ft { margin: 0 8px 8px; padding: 7px; border-radius: 6px; font-size: 12px; font-weight: 700; text-align: center; background: #dde5f0; color: var(--navy); }
+.pn.cap .ft { background: #dbe7fb; }
+.banner { background: linear-gradient(90deg, #f7c94a, var(--gold)); border-radius: 8px; padding: 10px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: center; font-size: clamp(14px, 2.6vw, 18px); font-weight: 800; color: var(--navy); }
+.banner .ms { font-size: 30px; }
+.banner em { font-style: normal; color: #0f3d8a; }
+.sec { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sec .hd { background: linear-gradient(90deg, var(--navy2), var(--navy)); color: var(--white); padding: 8px 10px; text-align: center; }
+.sec .hd b { display: block; font-size: 15px; font-weight: 800; letter-spacing: .03em; }
+.sec .hd span { font-size: 11.5px; opacity: .9; }
+.bridge { position: relative; padding: 14px 8px 18px; background: linear-gradient(180deg, transparent 0 62%, #cfdcee 62% 70%, transparent 70%); }
+.bridge .row { display: grid; grid-template-columns: repeat(9, auto); justify-content: space-between; align-items: start; }
+.node { display: grid; justify-items: center; gap: 4px; width: 86px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.node i { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: var(--white); box-shadow: 0 3px 8px rgba(11,42,90,.3); }
+.node i .ms { font-size: 28px; }
+.arr { color: var(--navy2); font-size: 22px; margin-top: 16px; }
+.dist { padding: 8px; display: grid; gap: 6px; }
+.dist div { display: grid; grid-template-columns: 26px minmax(0, 1fr) 24px 26px minmax(0, 1fr); gap: 6px; align-items: center; background: var(--pale); border-radius: 6px; padding: 7px 8px; font-size: 13px; }
+.dist .ms { color: var(--navy2); font-size: 20px; }
+.dist .a { color: var(--navy); font-size: 18px; }
+.steps { padding: 8px; display: grid; gap: 6px; }
+.steps div { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; background: var(--pale); border-radius: 6px; padding: 7px; font-size: 13px; }
+.steps i { width: 28px; height: 28px; border-radius: 4px; color: var(--white); font-style: normal; font-weight: 800; display: grid; place-items: center; }
+.tiles { padding: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.tiles div { background: var(--pale); border-radius: 6px; padding: 8px 4px; display: grid; justify-items: center; gap: 4px; text-align: center; font-size: 12px; font-weight: 700; }
+.tiles .ms { font-size: 30px; }
+.ask { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; }
+.ask i { width: 38px; height: 38px; border-radius: 50%; background: var(--navy2); color: var(--white); display: grid; place-items: center; }
+.ask small { display: block; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+.ask b { font-size: 14px; color: var(--navy); }
+footer.bot { background: var(--navy); color: var(--white); display: grid; grid-template-columns: 1.2fr 1fr 1fr 70px; gap: 12px; padding-block: 12px; align-items: center; font-size: 11.5px; }
+footer.bot small { display: block; opacity: .8; letter-spacing: .06em; font-size: 10.5px; }
+footer.bot b { color: var(--gold); }
+footer.bot .ppp { border-left: 2px solid var(--gold); padding-left: 8px; letter-spacing: .06em; font-weight: 700; line-height: 1.6; font-size: 10.5px; }
+.credit { font-size: 11px; color: var(--muted); text-align: center; padding-block: 8px; }
+@media (max-width: 620px) {
+  header.top { grid-template-columns: 1fr; } .wl, .wr { display: none; }
+  .nav { grid-template-columns: 1fr; } .nav > .ms { display: none; }
+  .two { grid-template-columns: 1fr; }
+  .bridge { background: none; } .bridge .row { grid-template-columns: 1fr 1fr; gap: 10px; justify-items: center; } .arr { display: none; }
+  .dist div { grid-template-columns: 22px minmax(0, 1fr); } .dist .a { display: none; } .dist div > :nth-child(4) { grid-column: 1; }
+  footer.bot { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <header class="top pad">
+    <div class="wl">PEOPLE<br>STRATEGY<br>TECHNOLOGY<br>INTELLIGENCE<br>A BETTER<br>TOMORROW</div>
+    <div><div class="ser">ซีรีส์ ENTERPRISE ARCHITECTURE ยุค AI | <em>ตอนที่ 07</em></div>
+      <h1>ทำไมองค์กรที่ยึด capability<em>ทำได้ดีกว่า</em>องค์กรที่ยึดเทคโนโลยี</h1>
+      <p>ความได้เปรียบที่ยั่งยืนมาจาก capability ไม่ใช่เทคโนโลยีอย่างเดียว</p></div>
+    <div class="wr">INSIGHT<br>DECISIONS<br>EXECUTION<br>ADAPTATION<br>SUSTAINABLE VALUE<b>FROM INSIGHT<br>TO IMPACT</b></div>
+  </header>
+
+  <div class="body pad">
+    <div class="nav">
+      <div><span class="ms" aria-hidden="true">shield</span><span><small>ตอนก่อน</small>AI Governance</span></div>
+      <span class="ms" aria-hidden="true">arrow_forward</span>
+      <div class="now"><span class="ms" aria-hidden="true">settings</span><span><small style="color:var(--navy)">ตอนนี้</small>Business Capabilities</span></div>
+      <span class="ms" aria-hidden="true">arrow_forward</span>
+      <div><span class="ms" aria-hidden="true">groups</span><span><small>ตอนต่อไป</small>Operating Models</span></div>
+    </div>
+
+    <div class="two">
+      <div class="pn tech">
+        <div class="hd"><b>TECHNOLOGY-CENTRIC</b><span>คำถามสำคัญ แต่ยังไม่พอ</span></div>
+        <div class="qs">
+          <div><span class="ms" aria-hidden="true">shopping_cart</span>ซื้อเครื่องมือ AI ตัวไหน</div>
+          <div><span class="ms" aria-hidden="true">database</span>เปลี่ยนระบบไหน</div>
+          <div><span class="ms" aria-hidden="true">settings</span>เปิดใช้ feature อะไร</div>
+        </div>
+        <div class="ft">เริ่มจากการเลือกเทคโนโลยี</div>
+      </div>
+      <div class="pn cap">
+        <div class="hd"><b>CAPABILITY-CENTRIC</b><span>คำถามที่สร้างมูลค่ามากกว่า</span></div>
+        <div class="qs">
+          <div><span class="ms" aria-hidden="true">track_changes</span>ต้องได้ผลลัพธ์อะไร</div>
+          <div><span class="ms" aria-hidden="true">groups</span>ต้องทำอะไรได้</div>
+          <div><span class="ms" aria-hidden="true">diamond</span>capability ไหนทำให้เราต่าง</div>
+        </div>
+        <div class="ft">เริ่มจากผลลัพธ์เชิงกลยุทธ์และ capability</div>
+      </div>
+    </div>
+
+    <div class="banner"><span class="ms" aria-hidden="true">format_quote</span><span>เทคโนโลยีช่วยให้ทำได้ดีขึ้น <em>แต่ capability คือสิ่งที่สร้างมูลค่า</em></span></div>
+
+    <div class="sec">
+      <div class="hd"><b>สะพานมูลค่าขององค์กร</b><span>เชื่อมกลยุทธ์ การลงทุน การลงมือทำ และมูลค่า</span></div>
+      <div class="bridge"><div class="row">
+        <div class="node"><i style="background:var(--navy2)"><span class="ms" aria-hidden="true">track_changes</span></i>ผลลัพธ์เชิงกลยุทธ์</div><span class="ms arr" aria-hidden="true">arrow_forward</span>
+        <div class="node"><i style="background:var(--green)"><span class="ms" aria-hidden="true">deployed_code</span></i>Business Capabilities</div><span class="ms arr" aria-hidden="true">arrow_forward</span>
+        <div class="node"><i style="background:var(--purple)"><span class="ms" aria-hidden="true">settings</span></i>Operating Model</div><span class="ms arr" aria-hidden="true">arrow_forward</span>
+        <div class="node"><i style="background:var(--teal)"><span class="ms" aria-hidden="true">database</span></i>ข้อมูล, AI และเทคโนโลยี</div><span class="ms arr" aria-hidden="true">arrow_forward</span>
+        <div class="node"><i style="background:var(--gold)"><span class="ms" aria-hidden="true">bar_chart</span></i>มูลค่าที่วัดได้</div>
+      </div></div>
+    </div>
+
+    <div class="sec">
+      <div class="hd"><b>แยก ENABLER ออกจาก CAPABILITY</b><span>เทคโนโลยีเดียวกัน จุดประสงค์ต่างกัน</span></div>
+      <div class="dist">
+        <div><span class="ms" aria-hidden="true">database</span>CRM platform<span class="ms a" aria-hidden="true">arrow_forward</span><span class="ms" aria-hidden="true">groups</span>บริหารความสัมพันธ์ลูกค้า</div>
+        <div><span class="ms" aria-hidden="true">psychology</span>Generative AI tool<span class="ms a" aria-hidden="true">arrow_forward</span><span class="ms" aria-hidden="true">menu_book</span>จัดการความรู้</div>
+        <div><span class="ms" aria-hidden="true">account_tree</span>Workflow application<span class="ms a" aria-hidden="true">arrow_forward</span><span class="ms" aria-hidden="true">settings</span>ส่งมอบบริการ</div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="sec">
+        <div class="hd"><b>CAPABILITY ARCHITECTURE</b><span>แนวทางเป็นระบบเพื่อนำการลงทุนและ transformation</span></div>
+        <div class="steps">
+          <div><i style="background:var(--navy2)">1</i>แมป capability กับกลยุทธ์</div>
+          <div><i style="background:var(--green)">2</i>ประเมิน maturity และผลงาน</div>
+          <div><i style="background:var(--purple)">3</i>หา gap และ dependency</div>
+          <div><i style="background:var(--orange)">4</i>จัดลำดับการลงทุนและโอกาส AI</div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="hd"><b>ออกแบบ CAPABILITY ให้ครบ</b><span>หลายมิติทำงานร่วมกัน</span></div>
+        <div class="tiles">
+          <div><span class="ms" aria-hidden="true" style="color:var(--navy2)">groups</span>คน</div>
+          <div><span class="ms" aria-hidden="true" style="color:var(--teal)">settings</span>กระบวนการ</div>
+          <div><span class="ms" aria-hidden="true" style="color:var(--navy2)">database</span>ข้อมูลและความรู้</div>
+          <div><span class="ms" aria-hidden="true" style="color:var(--navy2)">computer</span>เทคโนโลยีและ AI</div>
+          <div><span class="ms" aria-hidden="true" style="color:var(--navy2)">shield</span>Governance</div>
+          <div><span class="ms" aria-hidden="true" style="color:var(--orange)">bar_chart</span>การวัดผล</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ask"><i><span class="ms" aria-hidden="true">chat</span></i><p style="margin:0"><small>คำถามถึงผู้นำ</small><b>การลงทุนของคุณจัดรอบเทคโนโลยี หรือรอบ capability ที่กลยุทธ์ต้องการ</b></p></div>
+  </div>
+
+  <footer class="bot pad">
+    <div><small>ตอนต่อไป</small><b>ตอนที่ 08</b><br>ทำไม operating model สำคัญกว่าผังองค์กร</div>
+    <div><b style="color:#fff">Gaitsewe Lenepa</b><br>Strategy &amp; Enterprise Transformation Management Leader</div>
+    <div><b>AIEAF</b><br>จากกลยุทธ์ สู่ intelligence สู่การปรับตัว</div>
+    <div class="ppp">PEOPLE<br>PURPOSE<br>PROGRESS</div>
+  </footer>
+  <p class="credit pad">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Why Capability-Centric Enterprises Outperform Technology-Centric Enterprises" (Part 07) โดย Gaitsewe Lenepa · ไม่ได้ใส่ภาพเมืองและสะพาน</p>
+</div>
+
+</body>
+</html>

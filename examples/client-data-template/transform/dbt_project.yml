@@ -1,0 +1,13 @@
+name: client_data
+version: "1.0"
+profile: client_data
+model-paths: ["models"]
+macro-paths: ["macros"]
+models:
+  client_data:
+    silver:
+      +schema: silver
+      +materialized: view
+    gold:
+      +schema: gold
+      +materialized: table

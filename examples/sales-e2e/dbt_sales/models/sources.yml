@@ -1,0 +1,14 @@
+version: 2
+# Bronze: ในเครื่องมาจาก seed (schema bronze) — บน Fabric คือตารางที่ Data Factory ดึงเข้า Lakehouse/Warehouse schema bronze
+sources:
+  - name: bronze
+    schema: bronze
+    description: ข้อมูลดิบตามต้นทาง ไม่แก้ไข
+    tables:
+      - name: pos_receipt_lines
+      - name: ecom_orders
+      - name: marketplace_orders
+      - name: returns
+      - name: sap_products
+      - name: sap_stores
+      - name: crm_members

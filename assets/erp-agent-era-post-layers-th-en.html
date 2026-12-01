@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>ERP Layers Post</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#d5dcda;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--red:#b3261e;--red-s:#f9e3e1;--dark:#232a2e}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:44px 56px 32px;height:1350px;display:flex;flex-direction:column;gap:26px}
+.eb{font-size:18px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:50px;line-height:1.14;font-weight:600}
+h1 .en{display:block;font-size:25px;margin-top:6px;font-weight:500}
+.lead{margin:10px 0 0;font-size:20px;line-height:1.5;color:var(--muted)}
+.lead .en{display:block;font-size:16px;margin-top:2px}
+.body{display:grid;grid-template-columns:1fr 350px;gap:20px;align-items:stretch}
+.layers{grid-template-rows:auto 1fr auto}
+.layers{display:grid;gap:12px}
+.ly{border-radius:16px;padding:16px 18px;display:grid;gap:8px}
+.ly .k{font-size:14px;font-weight:600;letter-spacing:.03em}
+.ly .k .en{font-size:13px}
+.ly b{font-size:25px;font-weight:600}
+.ly b .en{font-size:16px;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:16.5px;border-radius:999px;padding:4px 12px;background:var(--paper);border:1px solid var(--rule)}
+.ly .n{font-size:16px;color:var(--muted)} .ly .n .en{font-size:13.5px;display:block}
+.top{border:2px dashed #9aa7ab;background:#eceeef}
+.mid{border:2px solid var(--red);background:var(--red-s)} .mid .k{color:var(--red)}
+.bot{background:var(--dark);color:#fff} .bot .k{color:#c9d1d4} .bot .en{color:#aeb9bd}
+.bot .chips span{background:transparent;color:#fff;border-color:#7d8a8f}
+.bot .n{color:#c9d1d4}
+.side{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:18px;display:grid;gap:12px}
+.side h3{margin:0;font-size:19px;font-weight:600;line-height:1.3}
+.side h3 .en{display:block;font-size:14px;font-weight:400}
+.stp{display:grid;grid-template-columns:30px 1fr;gap:8px}
+.stp .ms{font-size:26px;color:var(--red)}
+.stp b{font-size:17px;font-weight:600;display:block}
+.stp p{margin:2px 0 0;font-size:15.5px;line-height:1.45}
+.stp .en{font-size:13px;display:block}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:38px}
+.pf div{border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
+.pf b{display:block;font-size:15px}
+.ok{background:var(--led-s);color:var(--led)} .no{background:var(--red-s);color:var(--red)}
+.ev{font-size:13.5px;color:var(--muted);margin-left:38px;line-height:1.45}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.fut{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fut>div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}
+.fut svg{width:104px;height:78px;background:var(--bg);border:1px solid var(--rule);border-radius:10px}
+.c{fill:var(--led-s);stroke:var(--led);stroke-width:2}.g{fill:#e1eafa;stroke:#2b5cad;stroke-width:1.6}.k{stroke:#8a979c;stroke-width:1.6;fill:none}.ap{fill:#fff;stroke:#8a979c;stroke-width:1.6}
+.fut b{display:block;font-size:17px;font-weight:600}.fut .en{display:block;font-size:14px}
+.fh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.fh h2{margin:0;font-size:22px;font-weight:600}.fh h2 .en{font-size:16px;margin-left:8px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.q{font-size:22px;font-weight:600;line-height:1.3;max-width:740px}.q .en{display:block;font-size:16px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">ERP ในยุค AI AGENT · แนวคิดจาก CORE BANKING</div>
+    <h1>หน้าจอ ERP อาจหายไป<br>แต่สมุดบัญชีกลางยังต้องอยู่<span class="en">ERP screens may fade. The central ledger stays.</span></h1>
+    <p class="lead">agent ตอบแบบความน่าจะเป็น แต่เงินต้องตรงทุกบาท จึงให้ agent เขียนลงบัญชีได้เฉพาะเมื่อผ่านกติกา<span class="en">Agents work on probabilities; money must be exact. Agents write to the books only through the rules.</span></p>
+  </div>
+
+  <div class="body">
+    <div class="layers">
+      <div class="ly top">
+        <span class="k">ชั้นบน · สร้างเร็ว ทิ้งได้ <span class="en">Top · build fast, replace freely</span></span>
+        <b>Agent · แอป · หน้าจอ<span class="en">Agents, apps, screens</span></b>
+        <div class="chips"><span>agent อ่านสลิป</span><span>LINE OA</span><span>แอปเซลส์</span><span>dashboard ลูกหนี้</span></div>
+        <span class="n">เสนอรายการได้ แต่เขียนลงบัญชีตรง ๆ ไม่ได้<span class="en">Can propose entries, cannot post directly</span></span>
+      </div>
+      <div class="ly mid">
+        <span class="k">ชั้นกลาง · มีเวอร์ชัน ทดสอบได้ เจ้าของคือธุรกิจ <span class="en">Middle · versioned, testable, owned by the business</span></span>
+        <b>Business contracts<span class="en">กติกาทางธุรกิจ</span></b>
+        <div class="chips"><span>ยอดต่างที่ยอมรับ</span><span>ภาษีหัก ณ ที่จ่าย 3%</span><span>ต้องมี 50 ทวิ</span><span>เงินเข้าจริงในธนาคาร</span><span>อำนาจอนุมัติ</span></div>
+        <span class="n">กติกาที่ระบบบังคับใช้เอง จำลองผลได้ก่อนเปลี่ยนจริง<span class="en">Rules the system enforces; simulate before changing</span></span>
+      </div>
+      <div class="ly bot">
+        <span class="k">ชั้นล่าง · นิ่ง ตรวจได้ ไม่ CUSTOMIZE <span class="en">Bottom · stable, auditable, no customisation</span></span>
+        <b>Ledger + master data + event<span class="en">One ledger</span></b>
+        <div class="chips"><span>ขาย</span><span>ตั้งหนี้</span><span>รับเงิน</span><span>ตัดหนี้</span><span>ภาษีค้างรับ</span></div>
+        <span class="n">ทุกการเคลื่อนไหวเป็น posting เห็นยอดลูกหนี้ real-time<span class="en">Every movement is one posting; AR balance in real time</span></span>
+      </div>
+    </div>
+
+    <div class="side">
+      <h3>เงินโอน 104,000 บาท เดินทางอย่างไร<span class="en">How one 104,000 THB transfer flows</span></h3>
+      <div class="stp"><span class="ms">smart_toy</span><div><b>Agent เสนอ · proposes</b><p>อ่านสลิป จับคู่ใบแจ้งหนี้ 107,000<span class="en">Reads the slip, matches invoice 107,000</span></p></div></div>
+      <div class="stp"><span class="ms">gavel</span><div><b>Contract ตรวจ · checks</b><p>เงินเข้าจริง · ส่วนต่าง 3,000 = WHT 3% · มี 50 ทวิ ไหม<span class="en">Money received · gap = 3% WHT · certificate?</span></p></div></div>
+      <div class="pf"><div class="ok"><b>ผ่าน · Pass</b>ตัดหนี้ + ภาษีค้างรับ</div><div class="no"><b>ไม่ผ่าน · Fail</b>ส่งให้บัญชีลูกหนี้ตัดสิน</div></div>
+      <div class="stp"><span class="ms">database</span><div><b>Ledger บันทึก · posts</b><p>รับเงิน · ตัดหนี้ · ภาษีค้างรับ ในรายการเดียว<span class="en">Cash, AR and WHT receivable in one posting</span></p></div></div>
+      <p class="ev">→ ส่ง event ให้ dashboard และ agent ตามเอกสาร 50 ทวิ โดยไม่ต้อง export Excel<br><span class="en">Events feed dashboards and the follow-up agent, no Excel</span></p>
+      <span><span class="tag">ตัวอย่างสมมติ · illustrative</span></span>
+    </div>
+  </div>
+
+  <div>
+    <div class="fh"><h2>ERP จะไปทางไหน<span class="en">Where ERP may go</span></h2><span class="tag">คาดเดา · speculation</span></div>
+    <div class="fut">
+      <div><svg viewBox="0 0 96 72"><rect class="g" x="8" y="8" width="22" height="16" rx="4"/><rect class="g" x="37" y="8" width="22" height="16" rx="4"/><rect class="g" x="66" y="8" width="22" height="16" rx="4"/><path class="k" d="M19 24V40M48 24V40M77 24V40"/><rect class="c" x="12" y="40" width="72" height="24" rx="6"/></svg><span><b>ERP เหลือแค่แกน</b><span class="en">Thin core, agents on top</span></span></div>
+      <div><svg viewBox="0 0 96 72"><rect class="c" x="34" y="24" width="28" height="24" rx="6"/><path class="k" stroke-dasharray="3 3" d="M34 30L18 16M34 42L18 56M62 30L78 16M62 42L78 56"/><rect class="g" x="4" y="6" width="22" height="14" rx="4"/><rect class="ap" x="4" y="52" width="22" height="14" rx="4"/><rect class="g" x="70" y="6" width="22" height="14" rx="4"/><rect class="ap" x="70" y="52" width="22" height="14" rx="4"/></svg><span><b>ERP ไร้หน้าจอ</b><span class="en">Headless: ledger, rules, API</span></span></div>
+      <div><svg viewBox="0 0 96 72"><rect class="ap" x="8" y="6" width="80" height="60" rx="10"/><rect class="g" x="16" y="16" width="30" height="16" rx="4"/><rect class="c" x="50" y="40" width="30" height="18" rx="4"/><path class="k" d="M46 26L58 40"/></svg><span><b>เกิดมาพร้อม agent</b><span class="en">Agent-native, ledger inside</span></span></div>
+    </div>
+    <p class="ev" style="margin:10px 0 0">สีเขียว = ledger และกติกา · สีน้ำเงิน = agent · สีเทา = แอป &nbsp;·&nbsp; <span class="en">Green = ledger and rules · Blue = agents · Grey = apps</span></p>
+  </div>
+
+  <div class="foot">
+    <div class="q">กติกาจับคู่เงินเข้าของคุณ อยู่ในระบบ หรืออยู่ในหัวคน<span class="en">Do your payment-matching rules live in the system, or in people's heads?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small></span></div>
+  </div>
+</div>
+</body></html>

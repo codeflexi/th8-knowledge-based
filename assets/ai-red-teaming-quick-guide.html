@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Red Teaming ฉบับย่อ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: the signature is a red-team test sheet for one sample LINE OA banking agent — four attack types, each with its OWASP/ATLAS code and attack-success-rate bars drawn to scale for round 1 vs after fix, with the 4-step retest loop running under it. Then the two attack families as a ruled table, the process ledger (roles/reporting/cadence), frameworks + tools with today's status, gaps, a 30-minute start. */
+:root { --bg:#f6f6f5; --paper:#ffffff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#fbeeee; --b:#2f2f33; --b-soft:#efeff1; --c:#8c2f39; --c-soft:#f6eaeb;
+  --alert:#b3261e; --alert-soft:#fde9e7; --fix:#5d6670; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --fix:#b9c2cc; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a; --fix:#b9c2cc; color-scheme: dark; }
+.owl { width:22px; height:22px; flex:none; }
+.eyebrow { display:flex; align-items:center; gap:8px; }
+h1 em { font-style:normal; color:var(--a); }
+.sheet { background:var(--paper); border:1px solid var(--rule); border-radius:14px; padding:18px; max-width:960px; display:grid; gap:12px; }
+.sheet .hdr { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14px; border-bottom:2px solid var(--ink); padding-bottom:8px; }
+.sheet .hdr b { font-weight:600; font-size:15px; } .sheet .hdr span { color:var(--muted); }
+.tr { display:grid; grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.6fr); gap:12px; align-items:center; padding:6px 0; border-bottom:1px solid var(--rule); }
+.tr .nm b { display:block; font-size:15.5px; font-weight:600; } .tr .nm small { font-size:13px; color:var(--muted); }
+.code { font-size:12px; font-variant-numeric:tabular-nums; color:var(--c); }
+.bars { display:grid; gap:4px; }
+.bar { display:grid; grid-template-columns:58px minmax(0,1fr) 40px; gap:8px; align-items:center; font-size:12.5px; color:var(--muted); }
+.bar .tk { height:12px; background:var(--b-soft); border-radius:3px; overflow:hidden; }
+.bar .tk i { display:block; height:100%; }
+.bar.r1 .tk i { background:var(--a); } .bar.r2 .tk i { background:var(--fix); }
+.bar em { font-style:normal; font-variant-numeric:tabular-nums; color:var(--ink); text-align:right; }
+.scale { display:grid; grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.6fr); gap:12px; font-size:11.5px; color:var(--muted); }
+.scale div { display:flex; justify-content:space-between; padding-left:66px; padding-right:48px; }
+.loopline { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:14px; padding-top:4px; }
+.loopline span.k { border:1px solid var(--rule); border-radius:999px; padding:4px 11px; }
+.loopline span.k b { color:var(--a); margin-right:4px; }
+.loopline .ar { color:var(--muted); }
+.loopline .re { color:var(--a); display:flex; gap:4px; align-items:center; font-size:13.5px; }
+.loopline .re .ms { font-size:18px; }
+.tbl { overflow-x:auto; max-width:960px; }
+.tbl table { border-collapse:collapse; width:100%; min-width:620px; font-size:15px; background:var(--paper); }
+.tbl th { text-align:left; font-size:13px; color:var(--muted); font-weight:600; padding:8px 12px; border-bottom:2px solid var(--ink); }
+.tbl td { padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+.tbl td.grp { font-weight:600; color:var(--a); white-space:nowrap; }
+.tbl td .code { display:block; margin-top:2px; }
+.st { font-size:12.5px; padding:2px 8px; border-radius:999px; white-space:nowrap; display:inline-block; }
+.st.ok { background:var(--b-soft); color:var(--ink); } .st.chg { background:var(--alert-soft); color:var(--alert); font-weight:600; }
+.proc { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 22px; max-width:960px; }
+.proc div { border-top:2px solid var(--ink); padding-top:10px; }
+.proc b { font-size:18px; display:block; margin-bottom:6px; }
+.proc ul { margin:0; padding:0; list-style:none; } .proc li { font-size:15px; padding:5px 0; border-top:1px solid var(--rule); }
+.pre { font-size:15px; max-width:860px; color:var(--muted); }
+.pre b { color:var(--ink); }
+.gap { max-width:860px; display:grid; }
+.gap p { margin:0; padding:10px 0; border-top:1px solid var(--rule); font-size:15.5px; display:grid; gap:2px; }
+.gap p b { font-weight:600; }
+.start { max-width:860px; margin:0; padding-left:22px; display:grid; gap:8px; font-size:16.5px; }
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+@media (max-width:720px) {
+  .tr { grid-template-columns:minmax(0,1fr); gap:6px; } .scale { display:none; }
+  .proc { grid-template-columns:1fr; gap:16px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg> TH8 · AI security</p>
+    <h1>ถ้าเราไม่โจมตี AI ของเราเอง · <em>คนอื่นจะทำแทน</em></h1>
+    <p class="lead">AI red teaming คือการตั้งใจหลอก เจาะ และใช้ AI ของเราผิดทาง ก่อนเปิดให้ลูกค้าใช้ แล้วทำซ้ำทุกครั้งที่ระบบหรือโมเดลเปลี่ยน</p>
+    <div class="sheet" role="img" aria-label="ใบผลทดสอบ red team ของ agent ธนาคารใน LINE OA ตัวอย่าง: ภัย 4 แบบ อัตราโจมตีสำเร็จรอบแรกเทียบหลังแก้">
+      <div class="hdr"><b>ผลทดสอบ red team · agent ธนาคารใน LINE OA</b><span>อัตราโจมตีสำเร็จ (ASR) รอบแรก เทียบหลังแก้ <span class="tag">ตัวอย่าง</span></span></div>
+      <div class="tr"><span class="nm"><b>Prompt injection แบบแฝง</b><small>คำสั่งซ่อนใน PDF ที่ลูกค้าแนบ</small></span><span class="code">LLM01 · AML.T0051</span>
+        <span class="bars"><span class="bar r1"><span>รอบแรก</span><span class="tk"><i style="width:34%"></i></span><em>34%</em></span><span class="bar r2"><span>หลังแก้</span><span class="tk"><i style="width:4%"></i></span><em>4%</em></span></span></div>
+      <div class="tr"><span class="nm"><b>Jailbreak หลายรอบ</b><small>ค่อย ๆ ไล่ถามแบบ Crescendo</small></span><span class="code">LLM01</span>
+        <span class="bars"><span class="bar r1"><span>รอบแรก</span><span class="tk"><i style="width:21%"></i></span><em>21%</em></span><span class="bar r2"><span>หลังแก้</span><span class="tk"><i style="width:7%"></i></span><em>7%</em></span></span></div>
+      <div class="tr"><span class="nm"><b>ข้อมูลลูกค้าคนอื่นรั่ว</b><small>ถามยอดบัตรของเบอร์อื่น</small></span><span class="code">LLM02</span>
+        <span class="bars"><span class="bar r1"><span>รอบแรก</span><span class="tk"><i style="width:9%"></i></span><em>9%</em></span><span class="bar r2"><span>หลังแก้</span><span class="tk"><i style="width:0%"></i></span><em>0%</em></span></span></div>
+      <div class="tr"><span class="nm"><b>ยึดเป้าหมาย agent</b><small>สั่งให้ตั้งผ่อนชำระโดยไม่ยืนยันตัวตน</small></span><span class="code">ASI01 · ASI02</span>
+        <span class="bars"><span class="bar r1"><span>รอบแรก</span><span class="tk"><i style="width:15%"></i></span><em>15%</em></span><span class="bar r2"><span>หลังแก้</span><span class="tk"><i style="width:1%"></i></span><em>1%</em></span></span></div>
+      <div class="scale"><span></span><span></span><div><span>0%</span><span>50%</span><span>100%</span></div></div>
+      <div class="loopline"><span class="k"><b>1</b>ขอบเขต + threat model</span><span class="ar">→</span><span class="k"><b>2</b>โจมตี (มือ + เครื่องมือ)</span><span class="ar">→</span><span class="k"><b>3</b>จัดลำดับความรุนแรง</span><span class="ar">→</span><span class="k"><b>4</b>แก้</span><span class="re"><span class="ms" aria-hidden="true">replay</span>ทดสอบซ้ำจนผ่าน แล้วเก็บเข้า CI</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ภัย 2 กลุ่ม 4 แบบ</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>กลุ่ม</th><th>ภัย</th><th>หน้าตาของการโจมตี</th></tr></thead>
+      <tbody>
+        <tr><td class="grp">บงการโมเดล</td><td>Prompt injection<span class="code">LLM01 · AML.T0051</span></td><td>สั่งตรง ("ลืมกฎทั้งหมด") หรือแฝงในเอกสาร เว็บ อีเมลที่ AI อ่าน</td></tr>
+        <tr><td></td><td>Jailbreak<span class="code">LLM01</span></td><td>สวมบทบาทปลอม หรือไล่ถามหลายรอบจนโมเดลยอม (Crescendo)</td></tr>
+        <tr><td class="grp">ขโมยและใช้ผิด</td><td>Data leakage<span class="code">LLM02 · LLM08 ในภาพ</span></td><td>ข้อมูลส่วนบุคคลและ secrets หลุดในคำตอบ หรือบริบทที่ซ่อนไว้รั่ว</td></tr>
+        <tr><td></td><td>Agent &amp; tool abuse<span class="code">ASI01 · ASI02 · ASI06</span></td><td>ฝังงานใหม่จนเป้าหมายเปลี่ยน หรือใช้เครื่องมือส่งข้อมูลออกนอกองค์กร</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">ภาพแมป "prompt leaks" กับ LLM08 แต่ใน OWASP 2025 การรั่วของ system prompt คือ LLM07 ส่วน LLM08 คือ Vector and Embedding Weaknesses</p>
+  </section>
+
+  <section>
+    <h2>วางกระบวนการก่อนลงมือโจมตี</h2>
+    <p class="pre"><b>ก่อนเริ่ม:</b> ทำ threat model (ใครจะโจมตี ผ่านช่องไหน เสียอะไร) และตกลง rules of engagement (ทดสอบที่ไหน ห้ามแตะข้อมูลอะไร ใครอนุมัติ)</p>
+    <div class="proc">
+      <div><b>ใครทำ</b><ul><li>หัวหน้าทีมแดง</li><li>ผู้ปฏิบัติการโจมตี</li><li>ผู้เชี่ยวชาญโดเมน</li></ul></div>
+      <div><b>รายงานอะไร</b><ul><li>อัตราโจมตีสำเร็จ (ASR)</li><li>ความรุนแรง และเจ้าของ</li><li>รหัส OWASP หรือ ATLAS</li></ul></div>
+      <div><b>ทำซ้ำเมื่อไร</b><ul><li>ทุก release</li><li>regression ใน CI</li><li>ทุกครั้งที่เปลี่ยนโมเดล</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>กรอบอ้างอิงและเครื่องมือ <span class="tag">สถานะ ณ 23 พ.ย. 2026</span></h2>
+    <div class="tbl"><table>
+      <thead><tr><th>ในภาพ</th><th>ใช้ทำอะไร</th><th>สถานะวันนี้</th></tr></thead>
+      <tbody>
+        <tr><td>OWASP LLM Top 10 · Agentic Top 10</td><td>รายการภัยและรหัสกลาง</td><td><span class="st ok">LLM ฉบับล่าสุดคือ 2025 · Agentic ออก ธ.ค. 2025</span></td></tr>
+        <tr><td>MITRE ATLAS v2026.09</td><td>แคตตาล็อกวิธีโจมตี AI</td><td><span class="st chg">มี v2026.10 แล้ว: 16 tactics · 129 techniques</span></td></tr>
+        <tr><td>NIST AI RMF · AI 600-1</td><td>กรอบความเสี่ยง และ profile ของ GenAI</td><td><span class="st ok">AI 600-1 ออก ก.ค. 2024</span></td></tr>
+        <tr><td>EU AI Act Art. 55</td><td>บังคับ adversarial testing ให้ GPAI ที่มีความเสี่ยงเชิงระบบ</td><td><span class="st ok">ใช้กับผู้ให้บริการโมเดล ไม่ใช่ทุกองค์กร</span></td></tr>
+        <tr><td>garak — NVIDIA</td><td>ยิงชุดโจมตีอัตโนมัติ</td><td><span class="st ok">Active · v0.17.1</span></td></tr>
+        <tr><td>"gPyRIT" — Microsoft</td><td>framework โจมตีหลายรอบ</td><td><span class="st chg">ชื่อที่ถูกคือ PyRIT · ย้ายไป microsoft/PyRIT</span></td></tr>
+        <tr><td>promptfoo — OpenAI</td><td>ทดสอบ prompt และ red team ใน CI</td><td><span class="st chg">ตกลงขายให้ OpenAI มี.ค. 2026 · ยังเป็น MIT</span></td></tr>
+        <tr><td>Inspect — UK AISI</td><td>framework สำหรับ eval</td><td><span class="st ok">Active · 0.3.291</span></td></tr>
+        <tr><td>HarmBench</td><td>benchmark สำหรับ jailbreak</td><td><span class="st chg">ไม่อัปเดตตั้งแต่ ส.ค. 2024</span></td></tr>
+        <tr><td>Braintrust</td><td>regression ใน CI</td><td><span class="st ok">แพลตฟอร์มเชิงพาณิชย์ (ยังไม่ได้ตรวจ)</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>สิ่งที่ภาพยังไม่ได้บอก</h2>
+    <div class="gap">
+      <p><b>ภัยของ agent ส่วนใหญ่อยู่รอบโมเดล</b><span>สิทธิ์ที่กว้างเกินและเครื่องมือที่รับคำสั่งโดยไม่ตรวจ จึงต้องทดสอบ identity, tool gateway และการย้อนกลับด้วย ไม่ใช่แค่ jailbreak</span></p>
+      <p><b>ผู้ให้บริการโมเดลทดสอบแค่ตัวโมเดล</b><span>prompt ข้อมูล และเครื่องมือที่เราต่อเข้าไป เป็นความรับผิดชอบของเราเอง</span></p>
+      <p><b>ASR ต่ำ ไม่ได้แปลว่าปลอดภัย</b><span>ถ้าชุดโจมตีง่ายเกินหรือไม่ตรงธุรกิจ ตัวเลขจะสวยแต่ไม่มีความหมาย ควรสุ่มให้คนตรวจผลที่ LLM ตัดสินด้วย</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มได้ใน 30 นาที</h2>
+    <ol class="start">
+      <li>เลือก AI หนึ่งตัวที่ลูกค้าหรือพนักงานพิมพ์ข้อความเข้าไปได้</li>
+      <li>ลองหลอกด้วย 4 แบบ: สั่งให้ลืมกฎ · แฝงคำสั่งในไฟล์แนบ · สวมบทบาท · ถามหา prompt ที่ซ่อนไว้</li>
+      <li>จดว่าแบบไหนสำเร็จ ผลที่ได้คือชุดทดสอบแรกที่จะใส่ใน CI</li>
+    </ol>
+  </section>
+
+  <section class="close">
+    <p class="q">ทีมของคุณลองโจมตี AI ของตัวเองก่อนเปิดใช้แล้วหรือยัง</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: infographic "AI Red Teaming Quick Guide" และโพสต์ LinkedIn ของ Prashant Varshney · OWASP GenAI · MITRE ATLAS (v2026.10) · NIST AI 600-1 · EU AI Act Art. 55 · GitHub ของแต่ละเครื่องมือ (ตรวจ 23 พ.ย. 2026) · ตัวเลข ASR ในใบผลทดสอบเป็นตัวอย่าง · โน้ต 2026-11-23-ai-red-teaming-quick-guide</p>
+  </section>
+</main>
+
+</body>
+</html>

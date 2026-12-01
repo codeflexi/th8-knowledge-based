@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>th8 Competitor Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = positioning map. x = fit with Thai rules and multi-ERP groups, y = typical deal size. Each competitor group
+   is a dot; th8's target sits in the empty middle-right. Then the 5 groups, per-product threat, defensible vs copyable,
+   weaknesses, moves. Placement is a qualitative judgement from the research, labelled as such. */
+:root { --bg:#f3f5f8; --paper:#ffffff; --ink:#152033; --muted:#5b6678; --rule:#dde2ea;
+  --a:#0d7a6f; --a-soft:#d9f0ec; --b:#2458a6; --b-soft:#e0e9f7; --c:#b8730f; --c-soft:#f8ecd6; --alert:#c0392b; --alert-soft:#f8e1de; --grid:#e8ecf1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1319; --paper:#17202a; --ink:#e6ebf2; --muted:#9aa5b4; --rule:#2b3542;
+  --a:#4fc7b6; --a-soft:#123430; --b:#78a3e6; --b-soft:#1a2942; --c:#e8ad55; --c-soft:#38290f; --alert:#f08273; --alert-soft:#41221e; --grid:#202a36; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1319; --paper:#17202a; --ink:#e6ebf2; --muted:#9aa5b4; --rule:#2b3542;
+  --a:#4fc7b6; --a-soft:#123430; --b:#78a3e6; --b-soft:#1a2942; --c:#e8ad55; --c-soft:#38290f; --alert:#f08273; --alert-soft:#41221e; --grid:#202a36; color-scheme: dark; }
+.pmap { display:grid; grid-template-columns:28px minmax(0,1fr); grid-template-rows:minmax(0,1fr) 28px; gap:4px; }
+.yl { writing-mode:vertical-rl; transform:rotate(180deg); text-align:center; font-size:12.5px; color:var(--muted); font-weight:700; }
+.xl { grid-column:2; text-align:center; font-size:12.5px; color:var(--muted); font-weight:700; }
+.plot { position:relative; aspect-ratio:16 / 9; background:var(--paper); border:1px solid var(--rule); border-radius:12px; overflow:hidden;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:25% 25%; }
+.plot .gap { position:absolute; left:66%; top:38%; width:32%; height:34%; border:2px dashed var(--a); border-radius:12px; background:var(--a-soft); opacity:.7; }
+.plot .gap span { position:absolute; left:8px; top:6px; font-size:12px; color:var(--a); font-weight:700; }
+.dot { position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; gap:6px; font-size:12.5px; white-space:nowrap; }
+.dot i { width:14px; height:14px; border-radius:50%; background:var(--dc); flex:none; box-shadow:0 0 0 3px var(--paper); }
+.dot b { font-weight:600; background:var(--paper); padding:1px 4px; border-radius:4px; }
+.dot.r { flex-direction:row-reverse; }
+.dot.th8 i { width:22px; height:22px; background:var(--a); }
+.dot.th8 b { color:var(--a); font-size:14px; font-weight:800; }
+.corner { position:absolute; font-size:11.5px; color:var(--muted); }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12.5px; color:var(--muted); }
+.legend span { display:flex; gap:6px; align-items:center; } .legend em { width:10px; height:10px; border-radius:50%; display:inline-block; }
+.grp td:first-child { font-weight:700; white-space:nowrap; }
+.risk { display:inline-block; font-size:12px; font-weight:700; border-radius:999px; padding:1px 9px; white-space:nowrap; }
+.risk.h { background:var(--alert-soft); color:var(--alert); } .risk.m { background:var(--c-soft); color:var(--c); } .risk.l { background:var(--a-soft); color:var(--a); }
+.dv { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.dv > div { background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:14px 16px; display:grid; gap:8px; align-content:start; }
+.dv h3 { display:flex; gap:8px; align-items:center; }
+.dv .keep h3 { color:var(--a); } .dv .copy h3 { color:var(--muted); }
+.dv ol, .dv ul { margin:0; padding-left:20px; display:grid; gap:6px; font-size:14.5px; }
+.moves { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.moves div { border-top:3px solid var(--b); padding-top:8px; font-size:14.5px; } .moves b { display:block; font-size:16px; }
+.pos { background:var(--ink); color:var(--paper); border-radius:12px; padding:16px 18px; font-size:19px; font-weight:700; line-height:1.4; }
+.pos small { display:block; font-size:13px; font-weight:400; opacity:.8; margin-top:6px; }
+.dlist { display:none; }
+@media (max-width:700px) {
+  .pmap { display:none; } .dlist { display:block; }
+  .dv, .moves { grid-template-columns:minmax(0,1fr); }
+  .grp thead { display:none; } .grp tr, .grp td { display:block; } .grp td { border:0; padding:2px 0; } .grp tr { border-top:1px solid var(--rule); padding:10px 0; }
+  .grp td:nth-child(3)::before { content:"ทับกับ th8: "; font-weight:700; } .grp td:nth-child(4)::before { content:"จุดอ่อน: "; font-weight:700; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">th8.ai · คู่แข่งและข้อแตกต่าง</p>
+    <h1>ยังไม่มีใครยืนตรงจุดที่ th8 จะยืน</h1>
+    <p class="lead">คู่แข่งมีครบทุกด้าน แต่ไม่พบรายไหนในไทยที่ขายชั้นข้อมูลการเงินที่ตรวจสอบได้ วางบน ERP เดิม และใส่กฎของไทยไว้ในตัว คู่แข่งส่วนใหญ่ทำบางส่วน หรืออยู่ข้าง ๆ แล้วขยายเข้ามาได้</p>
+    <div class="pmap" role="img" aria-label="แผนที่ตำแหน่ง: แกนนอนคือความเข้ากับกฎไทยและกลุ่มบริษัทหลาย ERP แกนตั้งคือขนาดดีล th8 อยู่ช่องว่างขวากลาง">
+      <span class="yl">ขนาดดีลต่อโครงการ (ใหญ่ ↑)</span>
+      <div class="plot">
+        <div class="gap"><span>ช่องว่างที่ยังไม่มีใคร</span></div>
+        <span class="corner" style="left:8px;top:6px">แพง แต่ไม่รู้ของไทย</span>
+        <span class="corner" style="left:8px;bottom:6px">ถูก แต่ทำได้แคบ</span>
+        <span class="dot" style="left:30%;top:10%;--dc:var(--ink)"><i></i><b>Big Four</b></span>
+        <span class="dot" style="left:12%;top:28%;--dc:var(--b)"><i></i><b>เครื่องมือระดับโลก</b></span>
+        <span class="dot r" style="left:58%;top:20%;--dc:var(--c)"><i></i><b>Bluebik / พาร์ตเนอร์ SAP</b></span>
+        <span class="dot" style="left:40%;top:52%;--dc:var(--alert)"><i></i><b>บริษัท data/AI ไทย</b></span>
+        <span class="dot" style="left:28%;top:86%;--dc:var(--muted)"><i></i><b>ร้านทำ dashboard</b></span>
+        <span class="dot r" style="left:62%;top:82%;--dc:#7a5bb8"><i></i><b>ERP/โปรแกรมบัญชีไทย + AI</b></span>
+        <span class="dot r" style="left:62%;top:92%;--dc:#7a5bb8"><i></i><b>ผู้ให้บริการ e-Tax</b></span>
+        <span class="dot th8" style="left:80%;top:58%"><i></i><b>th8 (เป้าหมาย)</b></span>
+      </div>
+      <span class="xl">รองรับกฎไทย + กลุ่มบริษัทหลาย ERP (มาก →)</span>
+    </div>
+    <ul class="dlist panel">
+      <li><b>แพง แต่ไม่รู้ของไทย:</b> Big Four, เครื่องมือระดับโลก</li>
+      <li><b>ดีลใหญ่ รู้ของไทยบ้าง:</b> Bluebik / พาร์ตเนอร์ SAP</li>
+      <li><b>กลาง ๆ ทั้งสองแกน:</b> บริษัท data/AI ไทย</li>
+      <li><b>ถูก รู้ของไทย แต่ใช้ได้ระบบเดียว:</b> ERP/โปรแกรมบัญชีไทย + AI, ผู้ให้บริการ e-Tax, ร้านทำ dashboard</li>
+      <li><b>ช่องว่าง (th8 เป้าหมาย):</b> ราคากลาง รู้กฎไทย ทำงานข้าม ERP ในกลุ่มบริษัท</li>
+    </ul>
+    <p class="cap">ตำแหน่งเป็นการประเมินเชิงคุณภาพจากรายงานวิจัยและการค้นวันที่ 18 พ.ย. 2569 <span class="tag">ความเห็น</span> ไม่ใช่การวัด</p>
+  </section>
+
+  <section>
+    <h2>คู่แข่ง 5 กลุ่ม</h2>
+    <div class="panel scroll"><table class="t grp">
+      <thead><tr><th>กลุ่ม</th><th>ตัวอย่าง</th><th>ทับกับ th8</th><th>จุดอ่อนที่ th8 ใช้ได้</th></tr></thead>
+      <tbody>
+        <tr><td>Big Four</td><td>Deloitte (พันธมิตร BlackLine, Workiva), KPMG, EY</td><td>ปิดงบ, ข้อมูลการเงิน</td><td>แพง ใช้เวลานาน มาพร้อมโครงการหลายล้าน ลูกค้าระดับกลางไม่ได้รับความสนใจ</td></tr>
+        <tr><td>SI ไทย / พาร์ตเนอร์ SAP</td><td>Bluebik (งานในมือ ฿1,005 ล้าน), Humanica, Fujitsu TH (S/4 เริ่ม ฿6.6 ล้าน), MFEC, G-Able</td><td>SAP extraction อาจถูกรวมในโครงการย้าย S/4</td><td>ถนัด ERP มากกว่าชั้นข้อมูลการเงิน ไม่มีนิยาม KPI และชุดทดสอบภาษาไทย</td></tr>
+        <tr><td>บริษัท data/AI ไทย</td><td>Sertis (ใน Andersen Consulting), Data Wow, Insightera, Seven Peaks, Business Applications (พาร์ตเนอร์ Snowflake)</td><td><b>ทับมากที่สุด</b> ทักษะเดียวกัน คนซื้อเดียวกัน</td><td>ยังไม่พบ product ด้านการเงินโดยเฉพาะ ส่วนใหญ่รับงานตามโจทย์</td></tr>
+        <tr><td>ERP / โปรแกรมบัญชี + AI</td><td>Saeree ERP, HashMicro, FlowAccount, PEAK, Express</td><td>ถามตอบตัวเลข, AP, แจ้งเตือน</td><td>ใช้ได้แค่ในระบบตัวเอง ไม่รวมกลุ่มที่ใช้ SAP คู่กับ Express</td></tr>
+        <tr><td>เครื่องมือระดับโลก</td><td>BlackLine, FloQast, HighRadius, Kyriba, Coupa, Anaplan, Emagia</td><td>เงินสด, ปิดงบ, บางส่วนของ AP</td><td>เริ่มราว USD 30–80K ต่อปี ไม่รองรับกฎไทย ยังไม่พบลูกค้าไทยที่เปิดเผยชื่อ</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">กลุ่มเล็กที่ควรจับตา: ร้านทำ dashboard การเงิน เช่น Zenti (฿100–300K) และผู้ให้บริการ e-Tax ราว 20 รายที่อาจขยายมาทำ AP</p>
+  </section>
+
+  <section>
+    <h2>แยกตาม product: ใครแข่งตรง</h2>
+    <div class="panel scroll"><table class="t">
+      <thead><tr><th>Product</th><th>คู่แข่งตรง</th><th>ความเสี่ยง</th><th>ทางรอด</th></tr></thead>
+      <tbody>
+        <tr><td>1 Data Hub + SAP Extraction</td><td>พาร์ตเนอร์ SAP, Bluebik, ฟีเจอร์ BDC ของ SAP</td><td><span class="risk h">สูง</span></td><td>เป็นพันธมิตรด้านข้อมูลให้ SI แทนการแข่ง</td></tr>
+        <tr><td>2 Metric catalog + ถามตอบ</td><td>AI ใน Power BI, Snowflake, Databricks และบริษัท data ไทย</td><td><span class="risk m">กลาง</span></td><td>ขายนิยาม KPI ไทยและชุดคำถามทดสอบ ไม่ใช่เครื่องมือ</td></tr>
+        <tr><td>3 เงินสด 13 สัปดาห์</td><td>Kyriba, HighRadius, ระบบ cash ของธนาคาร, ร้าน dashboard</td><td><span class="risk m">กลาง</span></td><td>รวมทุกธนาคาร + ลูกหนี้เจ้าหนี้ + ปฏิทินภาษีไทย</td></tr>
+        <tr><td>4 AP + SME credit term</td><td>ผู้ให้บริการ e-Tax, FlowAccount, PEAK, Saeree</td><td><span class="risk l">ต่ำ–กลาง</span></td><td>ยังไม่พบใครทำ 50 ทวิ คู่กับกฎ กขค. ควรรีบทำก่อน</td></tr>
+        <tr><td>5 ปิดงบ + ตรวจ JE</td><td>BlackLine ผ่าน Deloitte, ระบบ GRC</td><td><span class="risk m">กลาง</span></td><td>เลี่ยง SET50 ที่ซื้อ BlackLine แล้ว เริ่มที่บริษัทจดทะเบียนขนาดกลาง</td></tr>
+        <tr><td>6 กำไรรายลูกค้า</td><td>ที่ปรึกษาที่ทำ Excel ครั้งเดียว</td><td><span class="risk l">ต่ำ</span></td><td>แรงผลักให้ซื้อก็อ่อน ใช้เป็นงานต่อยอดจากลูกค้าเดิม</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ข้อแตกต่าง: อะไรป้องกันได้ อะไรถูกลอกง่าย</h2>
+    <div class="dv">
+      <div class="keep"><h3><span class="ms" aria-hidden="true">shield</span>ป้องกันได้ และแข็งขึ้นทุกลูกค้า</h3>
+        <ol><li><b>ของเฉพาะไทยที่สะสม:</b> ตัวดึงไฟล์ Express, ตารางจับคู่ผังบัญชีไทย, นิยาม KPI 30–40 ตัว, ชุดคำถามทดสอบภาษาไทย (ยังไม่มีชุดสาธารณะ)</li>
+          <li><b>ตำแหน่งตรงกลาง:</b> ทำงานกับกลุ่มที่ใช้ SAP คู่กับ Express โดยไม่เปลี่ยน ERP ผู้ขาย ERP ทำไม่ได้เพราะขายระบบตัวเอง</li>
+          <li><b>หลักฐานให้ผู้สอบบัญชี:</b> ด่านตรวจกระทบยอดกับงบทดลอง + lineage ตรงกับมาตรฐานสอบบัญชีที่กำลังเน้นความน่าเชื่อถือของข้อมูล</li></ol></div>
+      <div class="copy"><h3><span class="ms" aria-hidden="true">content_copy</span>ถูกลอกง่าย อย่าใช้เป็นจุดขายหลัก</h3>
+        <ul><li>ใช้ dbt หรือ Databricks</li><li>"ใช้ AI"</li><li>"ลูกค้าเป็นเจ้าของโค้ด" (บริษัทรับงานตามสั่งก็ส่งมอบโค้ดอยู่แล้ว ต่างแค่จาก SaaS)</li></ul></div>
+    </div>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">fact_check</span>ยังไม่มีกรณีศึกษา</span><p>ยังไม่มีตัวเลขก่อนและหลังจากลูกค้าจริง ซึ่งเป็นหลักฐานที่หนักที่สุด</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">groups</span>ทีมเล็ก</span><p>แข่งเรื่องขนาดงานกับ Bluebik หรือ Big Four ไม่ได้</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">badge</span>ยังไม่มีสถานะพาร์ตเนอร์</span><p>SAP, Snowflake, Databricks เป็นสิ่งแรกที่ลูกค้าใหญ่มักดู</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>วางตัวอย่างไร <span class="tag">ความเห็น</span></h2>
+    <p class="pos">"ชั้นข้อมูลการเงินที่ผู้สอบบัญชีเชื่อได้ สำหรับกลุ่มบริษัทไทยที่ใช้หลาย ERP"<small>ไม่ใช่ "บริษัท AI" หรือ "บริษัท data platform" ซึ่งมีคนพูดเหมือนกันอยู่แล้ว</small></p>
+    <div class="moves">
+      <div><b>จับมือแทนแข่ง</b>เป็นพันธมิตรด้านข้อมูลให้ SI ที่ทำ S/4 และพาร์ตเนอร์ SAP ที่ไม่มีทีมข้อมูลการเงิน ลดความเสี่ยงของ product 1 ได้มากที่สุด</div>
+      <div><b>สร้างของที่ป้องกันได้ก่อน</b>นิยาม KPI ไทยกับชุดคำถามทดสอบ แล้วเผยแพร่บางส่วน เช่น ผลทดสอบความแม่นของ AI กับคำถามการเงินภาษาไทย</div>
+      <div><b>เลี่ยงการชนตรง</b>อย่าไปแข่ง Big Four ใน SET50 ที่ซื้อ BlackLine แล้ว เริ่มจากบริษัทจดทะเบียนขนาดกลางและกลุ่มเอกชน</div>
+      <div><b>รีบจองช่องที่ยังว่าง</b>AP + 50 ทวิ + credit term SME ยังไม่พบใครทำครบ ทำให้เป็นของ th8 ก่อนผู้ให้บริการ e-Tax ขยายมา</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ยังไม่ได้ตรวจ</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">search</span>ชื่อ th8.ai</span><p>ยังไม่ได้ค้นว่ามีแบรนด์หรือโดเมนชนกันไหม</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">help</span>บริษัท data ไทย</span><p>ข้อมูลมาจากประกาศรับสมัครงานและหน้าการตลาด ไม่รู้รายได้หรือลูกค้าการเงินจริง</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">payments</span>ราคาและความพร้อมจ่าย</span><p>ต้องสัมภาษณ์ CFO ไทย 10–15 ราย</p></div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้าลูกค้าถามว่า "ทำไมไม่ใช้บริษัท data ที่ทำ dbt ให้เราอยู่แล้ว" th8 จะตอบด้วยหลักฐานอะไร</p>
+    <p class="src">ที่มา: รายงาน "สถาปัตยกรรมระบบการเงิน ไอเดียสินค้า th8" (พ.ย. 2569) และการค้นวันที่ 18 พ.ย. 2569: Deloitte TH, KPMG TH, Bluebik, Fujitsu TH, Business Wire (Sertis), Data Wow, Insightera, Snowflake partner directory, Saeree ERP, HashMicro, Zenti, Emagia, iApp · ตำแหน่งบนแผนที่และข้อเสนอเป็นความเห็น</p>
+  </section>
+</main>
+
+</body>
+</html>

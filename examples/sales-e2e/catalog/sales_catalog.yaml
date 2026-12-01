@@ -1,0 +1,157 @@
+# Catalog ของ domain การขาย — เขียนให้ทั้งคนและ AI อ่านได้
+# รอบแรกเว้นช่องไว้ รอบนี้เติมครบแล้ว (การตัดสินใจเป็นตัวอย่างสมมติ)
+
+domain: sales
+domain_owner: Head of Sales Operations
+
+# ---------- context ----------
+context:
+  glossary:
+    - term: ยอดขาย
+      meaning_by_audience:
+        executive: net_sales
+        marketing: gross_sales
+      note: ถ้าไม่รู้ว่าผู้ถามเป็นใคร ให้ตอบ net_sales และบอกว่าใช้นิยามนี้
+    - term: ออร์เดอร์
+      meaning: ออร์เดอร์ที่ชำระแล้วทุกช่องทาง ไม่รวมที่ยกเลิก
+    - term: ลูกค้า
+      synonyms: [สมาชิก, member, customer]
+      meaning: ทุกคนที่มีออร์เดอร์ชำระแล้ว รวมสมาชิกและ guest (รวมผู้ซื้อ marketplace) ลูกค้าหน้าร้านที่ไม่แจ้งเบอร์ถูกรวมเป็น G-WALKIN รายเดียว ตัวเลขลูกค้าจึงต่ำกว่าจริง
+      metric: active_customers
+      owner: Head of CRM
+  calendar: ปฏิทินเดือนตามเวลาไทย (UTC+7) ออร์เดอร์เว็บที่เวลา UTC เป็นวันที่ 31 ต.ค. แต่เวลาไทยเป็น 1 พ.ย. นับเป็นเดือน พ.ย.
+  vat: ทุกจำนวนเงินใน Gold และ metric ไม่รวม VAT 7%
+  caveats:
+    - ผู้ซื้อจาก marketplace ผูกกับสมาชิกไม่ได้ เพราะแพลตฟอร์มไม่ส่งเบอร์หรืออีเมล
+    - ลูกค้าหน้าร้านที่ไม่แจ้งเบอร์ถูกรวมเป็น G-WALKIN
+  ai_usage_policy: AI ใช้ได้เฉพาะตารางและ metric ที่ certified และห้ามคำนวณ metric เองจาก Silver
+
+# ---------- ontology ----------
+ontology:
+  - customer places order
+  - order contains order_line
+  - order_line refers_to product
+  - product belongs_to category
+  - order sold_at store
+  - store belongs_to region
+  - store has channel
+  - customer has tier (เปลี่ยนตามเวลา — ใช้ระดับ ณ วันที่ซื้อ)
+  - return refers_to order_line
+  # ยังไม่มี promotion และ supplier — เพิ่มเมื่อมี use case (ไม่ใช่ช่องที่ตัวตรวจบังคับ)
+
+# ---------- tables ----------
+tables:
+  - name: silver.customer
+    description: ลูกค้าที่รวมตัวตนข้ามช่องทางแล้ว ด้วย hash ของเบอร์โทรและอีเมล
+    owner: Head of CRM
+    certified: false
+    pii: hashed
+    freshness: ทุก 15 นาที
+  - name: silver.orders
+    description: หัวออร์เดอร์ทุกช่องทาง เวลาไทย มีสถานะ paid/cancelled
+    owner: Head of Sales Operations
+    certified: false
+    pii: none
+    freshness: ทุก 15 นาที
+  - name: silver.order_line
+    description: บรรทัดสินค้าในออร์เดอร์ มีทั้งยอดรวม VAT และไม่รวม VAT
+    owner: Head of Sales Operations
+    certified: false
+    pii: none
+    freshness: ทุก 15 นาที
+  - name: silver.product
+    description: สินค้าจาก SAP material master
+    owner: Head of Merchandising
+    certified: false
+    pii: none
+    freshness: รายวัน
+  - name: silver.store
+    description: สาขาและช่องทางขาย
+    owner: Head of Sales Operations
+    certified: false
+    pii: none
+    freshness: รายวัน
+  - name: silver.return_line
+    description: การคืนสินค้า มูลค่าคิดจากราคาสุทธิต่อชิ้นของบรรทัดเดิม
+    owner: Head of Customer Service
+    certified: false
+    pii: none
+    freshness: รายวัน
+
+  - name: gold.fact_sales
+    description: ยอดขายระดับบรรทัดสินค้า (grain = 1 บรรทัดในออร์เดอร์ที่ชำระแล้ว) ไม่รวม VAT
+    owner: Head of Sales Operations
+    certified: true
+    pii: none
+    freshness: ทุก 15 นาที
+    columns:
+      order_id: รหัสออร์เดอร์
+      line_no: ลำดับบรรทัดในออร์เดอร์
+      date_key: วันที่ซื้อตามเวลาไทย
+      customer_sk: ลูกค้าพร้อมระดับสมาชิก ณ วันที่ซื้อ
+      product_key: รหัสสินค้า
+      store_key: สาขาหรือช่องทาง
+      qty: จำนวนชิ้น
+      gross_amount: ราคาก่อนส่วนลด ไม่รวม VAT
+      discount_amount: ส่วนลด ไม่รวม VAT
+      net_amount: ยอดหลังส่วนลด ไม่รวม VAT ยังไม่หักการคืน
+      cost_amount: ต้นทุนสินค้า ไม่รวม VAT
+  - name: gold.fact_returns
+    description: การคืนสินค้าระดับบรรทัด (grain = 1 รายการคืน) ใช้ dimension ชุดเดียวกับ fact_sales มูลค่าคิดจากราคาสุทธิต่อชิ้นของบรรทัดเดิม ไม่รวม VAT นับตามวันที่คืน
+    owner: Head of Customer Service
+    certified: true
+    pii: none
+    freshness: รายวัน
+    columns:
+      return_id: รหัสรายการคืน
+      order_id: ออร์เดอร์เดิมที่ถูกคืน
+      date_key: วันที่คืนตามเวลาไทย
+      customer_sk: ลูกค้าพร้อมระดับสมาชิก ณ วันที่ซื้อเดิม
+      product_key: รหัสสินค้าที่คืน
+      store_key: สาขาหรือช่องทางของออร์เดอร์เดิม
+      qty: จำนวนชิ้นที่คืน
+      return_amount: มูลค่าที่คืน ไม่รวม VAT
+      return_cost: ต้นทุนของสินค้าที่คืน ไม่รวม VAT
+  - name: gold.dim_customer
+    description: ลูกค้าแบบ SCD Type 2 หนึ่งแถวต่อช่วงเวลาของระดับสมาชิก
+    owner: Head of CRM
+    certified: true
+    pii: none
+    columns:
+      customer_sk: surrogate key
+      customer_key: รหัสลูกค้า (M = สมาชิก, G = ไม่ใช่สมาชิก)
+      is_member: เป็นสมาชิกหรือไม่
+      identity_source: ที่มาของตัวตน own-channel / marketplace / walk-in
+      tier: ระดับสมาชิกในช่วงเวลานั้น (Non-member สำหรับ guest)
+      valid_from: วันที่ระดับนี้เริ่มมีผล
+      valid_to: วันสุดท้ายที่ระดับนี้มีผล (9999-12-31 = ปัจจุบัน)
+  - name: gold.dim_product
+    description: สินค้าและหมวด
+    owner: Head of Merchandising
+    certified: true
+    pii: none
+    columns:
+      product_key: รหัสสินค้า
+      product_name: ชื่อสินค้า
+      category: หมวดสินค้า
+      unit_cost_ex_vat: ต้นทุนต่อชิ้น ไม่รวม VAT
+  - name: gold.dim_store
+    description: สาขา ภาค และช่องทาง
+    owner: Head of Sales Operations
+    certified: true
+    pii: none
+    columns:
+      store_key: รหัสสาขาหรือช่องทาง
+      store_name: ชื่อสาขา
+      region: ภาค
+      channel: store / web / marketplace
+  - name: gold.dim_date
+    description: ปฏิทินรายวันตามเวลาไทย
+    owner: Data Platform
+    certified: true
+    pii: none
+    columns:
+      date_key: วันที่
+      year: ปี
+      month: เดือน
+      year_month: ปี-เดือน

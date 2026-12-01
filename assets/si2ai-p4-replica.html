@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SI2AI P4 (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: canvas ~1280 wide, white page.
+   Row A header: navy band, left #SI2AI|P4 of 12 + title + subtitle, right 3-line tagline over a dark-orange glow (photo not reproduced).
+   Row B: WHY strip heading, 4 bordered step boxes (blue, green, purple, orange) with arrows; guardrails line in dark red.
+   Row C: 3 panels — Current Process (grey header, 5-icon chain + risk bar) | AI Capabilities (navy header, 3 tinted cards) | AI-Enabled Process (teal header, 6-icon chain + outcome bar).
+   Row D: Architecture band (navy title strip) — stakeholders | Purdue pyramid L5–L0 (navy→brown) | data layer | IAM + security wrapper above AI platform (3 models) + API layer | IT/OT DMZ | external ecosystem.
+   Row E: 5 cards with coloured header strips (navy, green, purple, orange, teal), each with a signpost footer.
+   Row F: navy series bar Dynamic → Signpost → Decision Gate + P1…P12 (P4 highlighted); sources; DRAFT. */
+:root{--navy:#123a6b;--navy2:#0d2c55;--blue:#2c6fb7;--green:#2f9a6a;--purple:#7a52b3;--orange:#e07b22;--teal:#127a78;--red:#a5262b;--ink:#1d2430;--muted:#5a6473;--line:#d6dbe3;--bg:#ffffff;--soft:#f3f6fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif}
+.pg{max-width:1280px;margin:0 auto}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;line-height:1;display:inline-block;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+.hd{background:linear-gradient(90deg,var(--navy2) 0%,var(--navy) 58%,#5a2a14 82%,#d0601c 100%);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px))}
+.hd .ser{font-size:15px;font-weight:600;letter-spacing:.02em}
+.hd h1{margin:4px 0;font-size:clamp(22px,3vw,36px);font-weight:700;letter-spacing:.01em}
+.hd .sub{font-size:clamp(14px,1.6vw,19px);opacity:.92}
+.hd .tg{border-left:2px solid rgba(255,255,255,.6);padding-left:16px;font-size:15px;line-height:1.5;align-self:center}
+.why{padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.why h2{margin:0 0 8px;font-size:17px;color:var(--navy2);letter-spacing:.02em}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sb{border:2px solid;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:var(--muted);position:relative;background:#fff}
+.sb b{display:block;font-size:14.5px;margin-bottom:3px}
+.sb:not(:last-child)::after{content:"▶";position:absolute;right:-13px;top:45%;font-size:10px;color:var(--navy)}
+.s1{border-color:var(--blue)}.s1 b{color:var(--blue)}
+.s2{border-color:var(--green)}.s2 b{color:var(--green)}
+.s3{border-color:var(--purple)}.s3 b{color:var(--purple)}
+.s4{border-color:var(--orange)}.s4 b{color:var(--orange)}
+.guard{margin-top:8px;font-size:12.5px;color:var(--red);font-weight:600}
+.mid{display:grid;grid-template-columns:minmax(0,1.25fr) 22px minmax(0,.9fr) 22px minmax(0,1.6fr);gap:0;padding:12px 16px;align-items:stretch}
+.pn{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.pn .ph{color:#fff;font-weight:700;font-size:15px;padding:7px 10px}
+.pn .ph small{font-weight:500;opacity:.9}
+.pn .pb{padding:8px 10px;font-size:12.5px;display:grid;gap:8px;flex:1}
+.pn .intro{font-size:13px;color:var(--ink)}
+.chain{display:grid;gap:4px;align-items:start}
+.ch5{grid-template-columns:repeat(5,minmax(0,1fr))}.ch6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nd{text-align:center;font-size:11px;color:var(--muted);line-height:1.35;border-right:1px dashed var(--line);padding:0 3px}
+.nd:last-child{border-right:0}
+.nd .ms{font-size:28px;color:var(--navy)}
+.nd b{display:block;color:var(--ink);font-size:11.5px;margin:2px 0}
+.risk{background:#fbe4e4;border-radius:6px;padding:6px 8px;font-size:12px;color:var(--red);display:flex;gap:6px;align-items:center}
+.out{background:#e4f3ec;border-radius:6px;padding:6px 8px;font-size:12px;color:#1d5a40;display:flex;gap:6px;align-items:center}
+.ar{display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:18px}
+.cap{border-radius:6px;padding:7px 9px;font-size:11.5px;color:var(--muted);line-height:1.45}
+.cap b{display:block;font-size:13px;color:var(--ink)}
+.c1{background:#e6f4ec;border:1px solid #9fd2b6}.c2{background:#efe8f8;border:1px solid #c6b2e6}.c3{background:#e6eef9;border:1px solid #a9c3e8}
+.arch{margin:0 16px;border:1.5px solid var(--navy);border-radius:8px;overflow:hidden}
+.arch .ah{background:var(--navy);color:#fff;font-weight:700;font-size:15px;padding:6px 12px}
+.ab{display:grid;grid-template-columns:150px minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.3fr) 90px minmax(0,1fr);gap:10px;padding:10px;background:linear-gradient(180deg,#eef2f7,#f8f6f2)}
+.stk{display:grid;gap:8px;align-content:start}
+.stk div{background:#fff;border-radius:6px;padding:6px 8px;font-size:11.5px;color:var(--muted);display:grid;grid-template-columns:28px 1fr;gap:4px}
+.stk .ms{font-size:24px;color:var(--blue)}
+.stk b{color:var(--ink);font-size:12.5px;display:block}
+.pyr{background:#fff;border-radius:6px;padding:8px;display:grid;gap:3px;justify-items:center;align-content:start}
+.lv{color:#fff;font-size:11.5px;text-align:center;padding:3px 6px;border-radius:2px;line-height:1.25}
+.lv small{display:block;font-size:9.5px;opacity:.9}
+.pyr .nt{font-size:10.5px;color:var(--ink);justify-self:start;line-height:1.4;margin-top:4px}
+.dl{background:#fff;border-radius:6px;padding:8px;font-size:11.5px;color:var(--muted);display:grid;gap:4px;align-content:start}
+.dl b{color:var(--ink);font-size:13px}
+.plat{display:grid;gap:6px;align-content:start}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:600;display:flex;gap:6px;align-items:center;justify-self:start}
+.chip .ms{font-size:18px;color:var(--navy)}
+.aip{border:2px solid var(--purple);border-radius:8px;background:#fff;overflow:hidden}
+.aip .t{background:var(--purple);color:#fff;text-align:center;font-size:12.5px;font-weight:700;padding:3px}
+.aip .m{display:grid;grid-template-columns:repeat(3,1fr);font-size:11px;text-align:center;padding:6px}
+.aip .m .ms{font-size:26px;color:var(--purple);display:block}
+.api{background:#fff;border:1.5px solid var(--blue);border-radius:8px;padding:6px 8px;font-size:11.5px;display:flex;gap:6px;align-items:center}
+.api .ms{font-size:22px;color:var(--navy)}
+.dmz{background:#fff;border:1.5px solid var(--navy);border-radius:8px;text-align:center;font-size:12px;font-weight:700;color:var(--navy);display:grid;align-content:center;gap:6px;padding:6px}
+.dmz .ms{font-size:30px;color:var(--navy)}
+.ext{background:#fff;border-radius:6px;padding:8px;font-size:11.5px;color:var(--muted);display:grid;gap:8px;align-content:start}
+.ext b{color:var(--ink);font-size:13px;display:block}
+.ext .r{display:grid;grid-template-columns:28px 1fr;gap:4px}
+.ext .ms{font-size:24px;color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:12px 16px}
+.cd{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.cd .chh{color:#fff;font-weight:700;font-size:14px;padding:7px 10px;display:flex;gap:6px;align-items:center}
+.cd .chh .ms{font-size:20px}
+.cd .cb{padding:8px 10px;font-size:12px;line-height:1.5;color:var(--muted);flex:1;display:grid;gap:6px;align-content:start}
+.cd .cb b{color:var(--ink);font-size:12.5px}
+.cd ul{margin:0;padding-left:16px}
+.cd .sp{margin:0 8px 8px;border-radius:6px;padding:6px 8px;font-size:11.5px;color:#fff;font-weight:600}
+.k1{border-color:var(--navy)}.k1 .chh,.k1 .sp{background:var(--navy)}
+.k2{border-color:var(--green)}.k2 .chh,.k2 .sp{background:var(--green)}
+.k3{border-color:var(--purple)}.k3 .chh,.k3 .sp{background:var(--purple)}
+.k4{border-color:var(--orange)}.k4 .chh,.k4 .sp{background:var(--orange)}
+.k5{border-color:var(--teal)}.k5 .chh,.k5 .sp{background:var(--teal)}
+.ok::before{content:"✓ ";color:var(--green);font-weight:700}
+.no::before{content:"✕ ";color:var(--red);font-weight:700}
+.ft{background:var(--navy2);color:#fff;display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px}
+.ft .dsd{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.ft .dsd .ms{font-size:30px}
+.ser2{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;text-align:center;font-size:10.5px;line-height:1.3}
+.ser2 div{padding:4px 2px;border-radius:6px}
+.ser2 .ms{font-size:22px;display:block}
+.ser2 .on{border:1.5px solid #9ad0c6;background:rgba(255,255,255,.08)}
+.src{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);padding:6px 16px 4px;flex-wrap:wrap}
+.credit{font-size:11.5px;color:var(--muted);padding:2px 16px 18px;line-height:1.5}
+@media (max-width:1000px){
+  .hd{grid-template-columns:1fr}.hd .tg{border-left:0;padding-left:0}
+  .steps{grid-template-columns:1fr 1fr}.sb::after{display:none}
+  .mid{grid-template-columns:1fr;gap:10px}.ar{height:20px;font-size:0}.ar::after{content:"↓";font-size:18px}
+  .ab{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr}.ser2{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .steps,.ab,.cards{grid-template-columns:1fr}
+  .ch5,.ch6{grid-template-columns:repeat(2,1fr)}.nd{border-right:0;border-bottom:1px dashed var(--line);padding-bottom:6px}
+}
+</style>
+</head>
+<body>
+
+<div class="pg">
+  <div class="hd">
+    <div><div class="ser">#SI2AI &nbsp;|&nbsp; P4 of 12</div><h1>From AI Use Case to Enterprise Architecture</h1><div class="sub">ใช้ AI + Systems Integration ปรับปรุง OEE ในโรงเหล็ก (Pilot สมมติ)</div></div>
+    <div class="tg">ข้อมูลดีขึ้น insight ฉลาดขึ้น<br>วิจารณญาณของคน<br>การปฏิบัติงานที่ปลอดภัยและทนทานขึ้น</div>
+  </div>
+  <div class="why">
+    <h2>WHY — ปัญหาธุรกิจ → USE CASE ที่จัดลำดับแล้ว → หลักฐาน → DECISION GATE</h2>
+    <div class="steps">
+      <div class="sb s1"><b>1 ปัญหาธุรกิจและเจ้าของ</b>OEE หาย · downtime · ความเสี่ยงคุณภาพ<br>พลังงาน / ทรัพยากร · ความปลอดภัย</div>
+      <div class="sb s2"><b>2 จัดลำดับคุณค่าเทียบความพยายาม</b>ผลกระทบเทียบความพยายาม · baseline · KPI · ช่วงเวลา<br>ความพร้อมข้อมูล · OT/IT fit · ความปลอดภัย · compliance</div>
+      <div class="sb s3"><b>3 ตรวจหลักฐานจากโรงงาน</b>OT + MES + ERP + คุณภาพ / genealogy<br>สถานะ OP/OS · ID · timestamp · lineage</div>
+      <div class="sb s4"><b>4 กำหนด gate และการกู้คืน</b>ผู้ตัดสินใจระบุชื่อ + การอนุมัติโดยคน<br>ขอบเขตทดสอบ · จำกัดผลกระทบ · กระทบยอด</div>
+    </div>
+    <div class="guard">Guardrails: OEE เป็นสัญญาณ ไม่ใช่หลักฐานของสาเหตุ &nbsp;•&nbsp; คำแนะนำของ AI ≠ คำสั่งผลิต &nbsp;•&nbsp; ข้อความที่ AI สร้าง ≠ การปล่อยผ่านคุณภาพ &nbsp;•&nbsp; สิทธิ์ API ≠ อำนาจทางธุรกิจ</div>
+  </div>
+  <div class="mid">
+    <div class="pn"><div class="ph" style="background:#5d6878">กระบวนการเดิม <small>— ตั้งรับและไม่เชื่อมกัน</small></div><div class="pb">
+      <p class="intro" style="margin:0">มีสัญญาณการปฏิบัติงาน แต่ insight น้อย ทำให้ตัดสินใจช้าและเสี่ยงหยุดชะงักโดยไม่ได้วางแผน</p>
+      <div class="chain ch5">
+        <div class="nd"><span class="ms" aria-hidden="true">factory</span><b>สายการผลิต</b>OEE signals · ข้อมูลเครื่อง · พารามิเตอร์</div>
+        <div class="nd"><span class="ms" aria-hidden="true">computer</span><b>MES</b>บันทึกการผลิต · work orders · สถานะสาย</div>
+        <div class="nd"><span class="ms" aria-hidden="true">database</span><b>ERP</b>วางแผน · สินค้าคงคลัง · การเงิน</div>
+        <div class="nd"><span class="ms" aria-hidden="true">verified</span><b>คุณภาพ &amp; Genealogy</b>Coil ID · ประวัติกระบวนการ · ใบรับรอง</div>
+        <div class="nd"><span class="ms" aria-hidden="true">local_shipping</span><b>คู่ค้า OP/OS</b>แปรรูป · จัดเก็บ · อัปเดตสถานะ</div>
+      </div>
+      <div class="risk"><span class="ms" aria-hidden="true">warning</span>ความเสี่ยง: ตัดสินใจช้า OEE หาย เสี่ยงคุณภาพและ compliance คู่ค้าต้องทำซ้ำ</div></div></div>
+    <div class="ar" aria-hidden="true">➜</div>
+    <div class="pn"><div class="ph" style="background:var(--navy)">AI Capabilities <small>(ทำงานร่วมกัน)</small></div><div class="pb">
+      <div class="cap c1"><b>Predictive AI</b>ตรวจจับความล่าช้า · พยากรณ์ผลต่อ OEE · ชี้สัญญาณของสาเหตุ</div>
+      <div class="cap c2"><b>Generative AI</b>อธิบายทางเลือกและ trade-off · สรุปหลักฐาน · ช่วยผู้วางแผนวิเคราะห์</div>
+      <div class="cap c3"><b>Bounded Agent</b>ดึงข้อมูลและเครื่องมือที่อนุมัติ · เตรียมข้อเสนอ · อยู่ในข้อจำกัด</div></div></div>
+    <div class="ar" aria-hidden="true">➜</div>
+    <div class="pn"><div class="ph" style="background:var(--teal)">กระบวนการที่มี AI <small>— เชิงรุกและควบคุมได้</small></div><div class="pb">
+      <p class="intro" style="margin:0">AI เสริมการตัดสินใจของคนด้วย insight ที่เชื่อถือได้ เชื่อมระบบ คู่ค้า และคน โดยมีความปลอดภัยและ governance</p>
+      <div class="chain ch6">
+        <div class="nd"><span class="ms" aria-hidden="true">speed</span><b>สัญญาณ OEE &amp; การผลิต</b>real-time · ผ่านการตรวจ</div>
+        <div class="nd"><span class="ms" aria-hidden="true">psychology</span><b>AI วิเคราะห์ &amp; แนะนำ</b>predictive · generative · agent เสนอ</div>
+        <div class="nd"><span class="ms" aria-hidden="true">person</span><b>ผู้วางแผนตรวจ &amp; อนุมัติ</b>ตรวจ · ใส่บริบท · อนุมัติ/ปฏิเสธ</div>
+        <div class="nd"><span class="ms" aria-hidden="true">dashboard</span><b>MES/ERP ลงมือ</b>อัปเดตแผน · ออกคำสั่ง · บันทึก</div>
+        <div class="nd"><span class="ms" aria-hidden="true">handshake</span><b>OP/OS ยืนยัน</b>ยืนยันรับ · อัปเดตสถานะ · กระทบยอด</div>
+        <div class="nd"><span class="ms" aria-hidden="true">bar_chart</span><b>Feedback &amp; วัดผล</b>OEE / คุณภาพ · audit trail · ปรับปรุง</div>
+      </div>
+      <div class="out"><span class="ms" aria-hidden="true">task_alt</span>ผลลัพธ์: ตัดสินใจเร็วขึ้น มีข้อมูลประกอบดีขึ้น ตรวจย้อนได้ คู่ค้าเห็นตรงกัน และคุมความเสี่ยงได้</div></div></div>
+  </div>
+  <div class="arch"><div class="ah">AI Architecture &amp; Integration (Purdue / IT-OT / IDMZ)</div>
+    <div class="ab">
+      <div class="stk">
+        <div><span class="ms" aria-hidden="true">groups</span><span><b>ลูกค้า</b>คำสั่งซื้อและสเปก · กำหนดส่ง</span></div>
+        <div><span class="ms" aria-hidden="true">engineering</span><span><b>พนักงาน</b>ความปลอดภัยและทักษะ · feedback และการยอมรับ</span></div>
+        <div><span class="ms" aria-hidden="true">local_shipping</span><span><b>Vendor / OP/OS</b>แปรรูปและจัดเก็บ · สถานะและ compliance</span></div>
+      </div>
+      <div class="pyr" role="img" aria-label="ปิรามิด Purdue ระดับ L5 ถึง L0">
+        <div class="lv" style="width:62%;background:#1b3c6e">L5 Enterprise services<small>ERP / PLM / SCM ระดับองค์กร</small></div>
+        <div class="lv" style="width:70%;background:#1f5e9e">L4 Site planning / logistics<small>ERP / SCM / planning ระดับโรงงาน</small></div>
+        <div class="lv" style="width:78%;background:#13807a">L3 Manufacturing operations<small>MES / LIMS / Quality / EBR</small></div>
+        <div class="lv" style="width:86%;background:#2e9a62">L2 Supervisory control<small>PLC / RTU / DCS / SCADA / HMI</small></div>
+        <div class="lv" style="width:93%;background:#7fa33b">L1 Sensors / actuators<small>field instruments / I/O</small></div>
+        <div class="lv" style="width:100%;background:#b07a2c">L0 Physical process<small>อุปกรณ์ / บริบทกระบวนการ</small></div>
+        <p class="nt">*ตำแหน่งแอปต่างกันตามโรงงาน · Purdue กับ ISA-95 เกี่ยวกันแต่ไม่เหมือนกัน · L3.5 / IDMZ: เส้นทางที่ควบคุมและผ่านตัวกลาง</p>
+      </div>
+      <div class="dl"><b>Data Layer</b><span>• ข้อมูลการปฏิบัติงาน</span><span>• ข้อมูลธุรกิจ</span><span>• คุณภาพ &amp; genealogy</span><span>• ข้อมูลคู่ค้า</span><span>• ข้อมูลไม่มีโครงสร้าง</span></div>
+      <div class="plat">
+        <span class="chip"><span class="ms" aria-hidden="true">groups</span>Identity &amp; Access Management</span>
+        <span class="chip"><span class="ms" aria-hidden="true">shield</span>Security &amp; IP Control Wrapper</span>
+        <div class="aip"><div class="t">AI Platform</div><div class="m"><span><span class="ms" aria-hidden="true">insights</span>Predictive Model</span><span><span class="ms" aria-hidden="true">psychology</span>Generative Model</span><span><span class="ms" aria-hidden="true">smart_toy</span>Agents</span></div></div>
+        <div class="api"><span class="ms" aria-hidden="true">settings</span><span><b>APIs &amp; Integration Layer</b><br>(MES/ERP/OP/OS/ภายนอก)</span></div>
+      </div>
+      <div class="dmz"><span>IT/OT<br>DMZ</span><span class="ms" aria-hidden="true">lan</span></div>
+      <div class="ext"><b>External Ecosystem</b>
+        <div class="r"><span class="ms" aria-hidden="true">factory</span><span><b>คู่ค้า OP/OS</b>MES replica ต่างกัน · โมเดล/agent ต่างกัน · หลายลูกค้า</span></div>
+        <div class="r"><span class="ms" aria-hidden="true">lock</span><span><b>เชื่อมต่อปลอดภัย ≠ ผลลัพธ์ปลอดภัย</b>การทำงานร่วมกันและความปลอดภัยของกระบวนการยังต้องตรวจ ไม่ใช่แค่ link ที่ปลอดภัย</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="cd k1"><div class="chh"><span class="ms" aria-hidden="true">savings</span>Business Case &amp; Value</div><div class="cb"><b>ทำไมต้องตอนนี้</b><ul><li>OEE ผันผวน และ downtime ที่ไม่ได้วางแผน</li><li>ความเสี่ยงด้านคุณภาพและใบรับรอง</li><li>การพึ่งพา OP/OS ที่ซับซ้อน</li><li>แรงกดดันด้านต้นทุน เวลา และบริการ</li></ul><b>คุณค่า (ตัวอย่าง ไม่ใช่ผลที่อ้าง)</b><ul><li>ตัดสินใจเชิงรุกมากขึ้น</li><li>ใช้ข้อมูลที่มีอยู่ได้ดีขึ้น</li><li>เห็นกระบวนการชัดขึ้น</li></ul></div><div class="sp">Signpost: pilot ที่โฟกัสสายเดียวหรือสินค้ากลุ่มเดียว ช่วยลดความเสี่ยงของการลงทุน</div></div>
+    <div class="cd k2"><div class="chh"><span class="ms" aria-hidden="true">balance</span>Pros / Cons &amp; Trade-offs</div><div class="cb"><b>ข้อดี</b><span class="ok">ได้ insight เร็วขึ้น</span><span class="ok">ประสานงานดีขึ้น</span><span class="ok">ลดงานซ้ำ</span><span class="ok">คุณภาพการตัดสินใจดีขึ้น</span><b>ข้อเสีย / trade-off</b><span class="no">ช่องโหว่คุณภาพข้อมูลและ lineage</span><span class="no">ข้อจำกัดของโมเดลและ agent</span><span class="no">การบริหารการเปลี่ยนแปลง</span><span class="no">ความแตกต่างของคู่ค้า</span></div><div class="sp">Signpost: ไปต่อด้วยขอบเขตที่ควบคุมได้ และเกณฑ์ความสำเร็จที่ชัด</div></div>
+    <div class="cd k3"><div class="chh"><span class="ms" aria-hidden="true">shield</span>Frameworks &amp; Controls</div><div class="cb"><span><b>Systems Integration (SI)</b><br>เชื่อมคน กระบวนการ และระบบให้ต่อเนื่องตั้งแต่ต้นจนจบ</span><span><b>CMMI</b><br>วินัยกระบวนการและ capability maturity (ไม่ใช่มาตรฐานความปลอดภัย)</span><span><b>COBIT</b><br>governance ความเสี่ยงและการควบคุม</span><span><b>ITIL</b><br>ความต่อเนื่องของบริการ (เลือกใช้)</span></div><div class="sp">Signpost: ใช้กรอบที่ตรงกับเป้าหมายการควบคุม</div></div>
+    <div class="cd k4"><div class="chh"><span class="ms" aria-hidden="true">undo</span>CTS &amp; Rollback</div><div class="cb"><b>Cost | Schedule | Quality</b><span>ถ่วงคุณค่า ความเสี่ยง และขีดความสามารถ ตั้งแต่ pilot ถึงการขยาย</span><b>เรื่องที่ต้องคิดเมื่อ rollback</b><ul><li>ย้อนหรือแก้รายการ</li><li>กระทบยอดข้อมูลกับคู่ค้า</li><li>กลับสู่สถานะปฏิบัติการที่ปลอดภัย</li><li>ตรวจเวอร์ชันของข้อมูลและโมเดล/agent</li></ul></div><div class="sp">Signpost: ออกแบบการกู้คืนไว้ตั้งแต่แรก ไม่ใช่คิดทีหลัง</div></div>
+    <div class="cd k5"><div class="chh"><span class="ms" aria-hidden="true">account_tree</span>Decision Gate &amp; Next</div><div class="cb"><b>ไปต่อเมื่อ</b><ul><li>business case สมเหตุสมผล</li><li>สถาปัตยกรรมและความปลอดภัยแข็งแรง</li><li>ยืนยันความพร้อมของ integration และข้อมูลแล้ว</li><li>กำหนด governance และวิธี audit แล้ว</li></ul><b>ชวนคิด</b><span>ถ้าทำ pilot จะให้ความสำคัญกับอะไรก่อน ระหว่างความเร็ว การควบคุม หรือความพร้อมของการ audit</span></div><div class="sp">ต่อเนื่อง: เปิดทางสู่ P5 (RI/RO), P6 (ขอบเขต) และ P7 (สถาปัตยกรรม AI และ integration)</div></div>
+  </div>
+  <div class="ft">
+    <div class="dsd"><span class="ms" aria-hidden="true">explore</span>Dynamic → Signpost → Decision Gate</div>
+    <div class="ser2">
+      <div><span class="ms" aria-hidden="true">flag</span>Business Ambition (P1)</div>
+      <div><span class="ms" aria-hidden="true">database</span>Readiness &amp; Data (P2)</div>
+      <div><span class="ms" aria-hidden="true">bolt</span>Predict → Generate → Act (P3)</div>
+      <div class="on"><span class="ms" aria-hidden="true">psychology</span>AI Use Case &amp; Architecture (P4)</div>
+      <div><span class="ms" aria-hidden="true">shield</span>Risk &amp; Boundary (P5–P6)</div>
+      <div><span class="ms" aria-hidden="true">hub</span>Integration (P7–P8)</div>
+      <div><span class="ms" aria-hidden="true">gavel</span>Governance &amp; Audit (P9)</div>
+      <div><span class="ms" aria-hidden="true">trending_up</span>Maturity &amp; Portfolio (P10–P11)</div>
+      <div><span class="ms" aria-hidden="true">verified_user</span>Oversight &amp; Assurance (P12)</div>
+    </div>
+  </div>
+  <div class="src"><span>แหล่งในภาพต้นฉบับ: McKinsey (2023) · NIST AI RMF (2023) · ISACA COBIT 2019 · CMMI Institute CMMI V3.0 · Purdue Model (ISA-95)</span><span>DRAFT — สำหรับทบทวนและรับรอง</span></div>
+  <p class="credit">ฉบับภาษาไทยนี้ทำตามเลย์เอาต์และสีของภาพ "#SI2AI P4 of 12 — From AI Use Case to Enterprise Architecture" (ผู้เขียนไม่ระบุในข้อความที่ได้รับ) · ตัวอย่างโรงเหล็กเป็นกรณีสมมติ · ไม่ได้ทำซ้ำภาพถ่ายและโลโก้</p>
+</div>
+
+</body>
+</html>

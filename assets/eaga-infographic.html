@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EAGA ทางเดียวสู่สถานะองค์กร</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = one road into the vault: agent → six gates (identity, context, authorize, contract, execute, evidence)
+   → enterprise state vault; underneath, a red dashed "direct credential" shortcut drawn and struck through (invariant 1).
+   Then six domains as the questions each answers (ruled table), a one-time permit card (contract) with a stamp,
+   invariants turned into automated checks, failure path, first decisions, cautions.
+   Colours: registry navy, permit green, archive amber, alert red. */
+:root { --bg: #f3f4f7; --paper: #ffffff; --ink: #15192b; --muted: #5a6075; --rule: #d8dbe5;
+  --a: #1f3b78; --a-soft: #e2e8f5; --b: #1d7a55; --b-soft: #ddf1e7; --c: #a66a0e; --c-soft: #f7ead3; --alert: #be3a2f; --alert-soft: #f8e1de; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f1119; --paper: #181b28; --ink: #e6e8f0; --muted: #9ea3b8; --rule: #2c3043;
+  --a: #93aef0; --a-soft: #1d2749; --b: #6ed1a4; --b-soft: #143224; --c: #e8b45e; --c-soft: #382a12; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0f1119; --paper: #181b28; --ink: #e6e8f0; --muted: #9ea3b8; --rule: #2c3043;
+  --a: #93aef0; --a-soft: #1d2749; --b: #6ed1a4; --b-soft: #143224; --c: #e8b45e; --c-soft: #382a12; --alert: #f08579; --alert-soft: #3b201d; color-scheme: dark; }
+.road { display: grid; grid-template-columns: minmax(0,.8fr) repeat(6, minmax(0,1fr)) minmax(0,1.1fr); gap: 0; align-items: stretch; }
+.road .who, .road .vault { display: grid; justify-items: center; align-content: center; text-align: center; gap: 4px; padding: 10px 6px; font-size: 14px; }
+.road .who .ms { font-size: 30px; color: var(--muted); }
+.road .vault { background: var(--a); color: var(--paper); border-radius: 10px; font-weight: 600; }
+.road .vault .ms { font-size: 34px; } .road .vault small { font-weight: 400; font-size: 12px; opacity: .9; }
+.gate { border-left: 4px solid var(--a); padding: 10px 8px; display: grid; gap: 4px; align-content: start; background: var(--paper); position: relative; }
+.gate b { font-size: 12px; color: var(--a); letter-spacing: .03em; }
+.gate span { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.gate small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.gate.ev { border-left-color: var(--c); } .gate.ev b { color: var(--c); }
+.bypass { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,6fr) minmax(0,1.1fr); margin-top: 6px; }
+.bypass .ln { grid-column: 2; border: 2px dashed var(--alert); border-top: 0; height: 18px; border-radius: 0 0 8px 8px; position: relative; }
+.bypass .ln::after { content: "✕"; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); background: var(--paper); color: var(--alert); font-weight: 700; padding: 0 6px; font-size: 16px; }
+.bypass p { grid-column: 1 / -1; text-align: center; color: var(--alert); font-size: 14px; margin-top: 14px; }
+@media (max-width: 860px) { .road { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; } .road .who, .road .vault { grid-column: 1 / -1; } .bypass .ln { display: none; } .bypass { display: block; } }
+/* permit card */
+.permit { border: 2px solid var(--ink); border-radius: 6px; background: var(--paper); max-width: 640px; position: relative; overflow: hidden; }
+.permit .ph { padding: 10px 14px; border-bottom: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 600; }
+.permit .ph small { font-weight: 400; color: var(--muted); }
+.permit dl { margin: 0; display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr); }
+.permit dt, .permit dd { margin: 0; padding: 7px 14px; border-top: 1px solid var(--rule); font-size: 15px; }
+.permit dt { color: var(--muted); font-size: 13.5px; } .permit dl > dt:first-child, .permit dl > dt:first-child + dd { border-top: 0; }
+.stamp { position: absolute; right: 18px; bottom: 16px; border: 3px solid var(--b); color: var(--b); border-radius: 6px; padding: 4px 10px; font-weight: 700; transform: rotate(-8deg); font-size: 15px; background: color-mix(in srgb, var(--paper) 80%, transparent); }
+@media (max-width: 520px) { .permit dl { grid-template-columns: minmax(0,1fr); } .permit dd { border-top: 0; padding-top: 0; } .stamp { position: static; display: inline-block; margin: 8px 14px 12px; transform: none; } }
+.fail { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14.5px; }
+.fail span.s { border: 1.5px solid var(--rule); border-radius: 999px; padding: 3px 12px; background: var(--paper); }
+.fail span.s.r { border-color: var(--alert); color: var(--alert); } .fail .ms { color: var(--muted); font-size: 18px; }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ถอดจาก infographic "EAGA Constitutional Reference Implementation v1.0" · 17 พ.ย. 2026</div>
+    <h1>agent แตะข้อมูลองค์กรได้ทางเดียว และทุกด่านทิ้งหลักฐาน</h1>
+    <p class="lead">สิ่งที่ต้องปกป้องคือสถานะขององค์กร เงิน สต็อก สัญญา ข้อมูลคน ไม่ใช่ตัวโมเดล ทุกการเปลี่ยนสถานะผ่านเส้นเดียวกัน ไม่ว่าคนหรือ agent จะเป็นผู้สั่ง</p>
+    <div class="panel">
+      <div class="road">
+        <div class="who"><span class="ms" aria-hidden="true">smart_toy</span>คนหรือ agent<br>ส่งเจตนา</div>
+        <div class="gate"><b>1 IDENTITY</b><span>ยืนยันตัวตน</span><small>agent มีตัวตนของตัวเอง เพิกถอนได้</small></div>
+        <div class="gate"><b>2 CONTEXT</b><span>ตรวจบริบท</span><small>ข้อมูลมาจากไหน สดไหม ลับแค่ไหน</small></div>
+        <div class="gate"><b>3 DECISION</b><span>ตัดสินสิทธิ์</span><small>policy engine อยู่นอกโมเดล</small></div>
+        <div class="gate"><b>4 CONTRACT</b><span>ผูกสัญญา</span><small>ทำเรื่องเดียว ในวงเงิน มีวันหมดอายุ</small></div>
+        <div class="gate"><b>5 EXECUTION</b><span>ลงมือในขอบเขต</span><small>ผ่าน tool gateway ใน sandbox</small></div>
+        <div class="gate ev"><b>6 EVIDENCE</b><span>เก็บหลักฐาน</span><small>เพิ่มได้อย่างเดียว ตรวจได้ว่าไม่ถูกแก้</small></div>
+        <div class="vault"><span class="ms" aria-hidden="true">account_balance</span>Protected enterprise state<small>เงิน · สต็อก · สัญญา · คน · สินทรัพย์</small></div>
+      </div>
+      <div class="bypass"><div class="ln"></div><p>ทางลัด: agent ถือ credential เขียน ERP ตรง ผิดกฎข้อ 1 "Governance cannot be bypassed"</p></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>หก domain คือหกคำถาม</h2>
+    <p class="sub">ทุกการกระทำต้องตอบได้ครบก่อนสถานะเปลี่ยน</p>
+    <div class="panel scroll"><table class="t" style="min-width:620px">
+      <thead><tr><th>Domain</th><th>คำถามที่ตอบ</th><th>สิ่งที่รับประกันตามภาพ</th></tr></thead>
+      <tbody>
+        <tr><td>Governance</td><td>ใครมีสิทธิ์อนุมัติเรื่องนี้ ตามนโยบายไหน</td><td>authorized, compliant, accountable</td></tr>
+        <tr><td>Identity</td><td>ผู้สั่งคือใคร ยังเชื่อถือได้ตลอดการทำงานไหม</td><td>unique, valid, continuous, revocable</td></tr>
+        <tr><td>Context governance</td><td>ข้อมูลที่ใช้ตัดสิน มาจากไหน สดและถูกต้องไหม</td><td>trusted, relevant, valid context</td></tr>
+        <tr><td>Coordination</td><td>ลำดับงานถูกไหม ต้องรอคนอนุมัติตรงไหน</td><td>ordered, consistent, aligned</td></tr>
+        <tr><td>Execution</td><td>ทำเกินขอบเขตที่อนุญาตไหม</td><td>governed, bounded, evidence-backed</td></tr>
+        <tr><td>Assurance</td><td>พิสูจน์ย้อนหลังได้ไหมว่าเกิดอะไรขึ้น เพราะอะไร</td><td>traceable, explainable, auditable</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>อนุญาตทีละครั้ง ไม่ใช่ให้สิทธิ์ติดตัว</h2>
+    <p class="sub">constitutional contract ของเคลมค่ารักษาหนึ่งรายการ <span class="tag">ตัวอย่าง</span></p>
+    <div class="permit">
+      <div class="ph"><span>สัญญาอนุมัติเคลม</span><small>v3 · ผูกกับ decision #D-20811</small></div>
+      <dl>
+        <dt>ผู้กระทำ</dt><dd>agent เคลมค่ารักษา (identity ยืนยันแล้ว 09:41:02)</dd>
+        <dt>ทำได้</dt><dd>อนุมัติเคลม CL-55120 ครั้งเดียว</dd>
+        <dt>วงเงิน</dt><dd>ไม่เกิน 3,000 บาท</dd>
+        <dt>เงื่อนไขก่อน</dt><dd>กรมธรรม์มีผล · ไม่มีประวัติฉ้อฉล</dd>
+        <dt>เงื่อนไขหลัง</dt><dd>ยอดจ่ายตรงกับใบเสร็จ · แจ้งลูกค้าแล้ว</dd>
+        <dt>หมดอายุ</dt><dd>15 นาทีหลังออก</dd>
+        <dt>หลักฐาน</dt><dd>เหตุผล + เอกสาร เก็บใน evidence store</dd>
+      </dl>
+      <span class="stamp">AUTHORIZED</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>กฎเหล็กต้องเป็น check อัตโนมัติ</h2>
+    <p class="sub">invariants จากภาพ คู่กับวิธีตรวจที่ทำได้จริง (ความเห็น)</p>
+    <div class="panel scroll"><table class="t" style="min-width:600px">
+      <thead><tr><th>Invariant</th><th>ตรวจอย่างไร</th></tr></thead>
+      <tbody>
+        <tr><td>1 Governance cannot be bypassed</td><td>สแกนหา credential ที่เขียนระบบหลักได้โดยไม่ผ่านตัวกลาง</td></tr>
+        <tr><td>2 State changes only through governed transitions</td><td>เทียบ log การเขียน ERP กับ decision record ทุกรายการต้องจับคู่ได้</td></tr>
+        <tr><td>3 Every execution produces evidence</td><td>นับ execution ที่ไม่มี evidence record ต้องเป็นศูนย์</td></tr>
+        <tr><td>5 Every identity remains valid throughout execution</td><td>token อายุสั้น ตรวจซ้ำก่อนเขียนทุกครั้ง</td></tr>
+        <tr><td>6 Every contract is version-controlled</td><td>สัญญาและ policy อยู่ใน Git ทุก decision อ้างเวอร์ชัน</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>เมื่อด่านเองล่ม</h2>
+    <p class="sub">ภาพวาด lifecycle ไว้ แต่ไม่บอกว่าถ้า decision runtime ล่ม ระบบจะทำอะไร</p>
+    <div class="fail"><span class="s">Detect</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Degrade gracefully</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Contain</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Compensate</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Recover</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Restore</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Learn</span></div>
+    <p class="cap">ต้องตัดสินล่วงหน้า: งานเปลี่ยนเงินหรือสัญญา "ปิดไว้ก่อน" (fail closed) ส่วนงานอ่านอย่างเดียวทำต่อได้แบบลดระดับ และห้ามเปิดทางลัดชั่วคราวที่ไม่มีวันหมดอายุ</p>
+  </section>
+
+  <section>
+    <h2>เริ่มจากตัวกลางหนึ่งตัว</h2>
+    <div class="panel scroll"><table class="t" style="min-width:620px">
+      <thead><tr><th>ตัดสินใจ</th><th>ใครรับผิดชอบ</th><th>วัดอะไร</th></tr></thead>
+      <tbody>
+        <tr><td>นิยาม protected state และเจ้าของ decision rights</td><td>CDO + เจ้าของกระบวนการ</td><td>ประเภทการเปลี่ยนสถานะที่มีเจ้าของ</td></tr>
+        <tr><td>ตัด credential ตรงของ agent ให้ผ่านตัวกลาง</td><td>Security + platform team</td><td>% การเขียนที่ผ่านตัวกลาง (วัด baseline ก่อน)</td></tr>
+        <tr><td>เขียน invariant 3 ข้อแรกเป็น check อัตโนมัติ</td><td>Platform / SRE</td><td>จำนวนครั้งที่ละเมิดต่อเดือน</td></tr>
+        <tr><td>กำหนดพฤติกรรมเมื่อ decision runtime ล่ม</td><td>Architecture board</td><td>เวลาที่อยู่ในโหมดลดระดับ</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ก่อนนำไปใช้</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">search_off</span>EAGA ไม่ใช่มาตรฐานสาธารณะ</span><p>ค้นไม่พบแหล่งที่ใช้ชื่อนี้ แนวคิดแยก "ตัดสิน" กับ "บังคับใช้" ตรงกับ PDP/PEP ของ NIST ที่ใช้มานาน อ้างเป็นกรอบของผู้ทำภาพ</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">block</span>"คุมความเสี่ยงได้ 100%" เกินจริง</span><p>กรอบนี้จำกัดขอบเขตและทำให้ตรวจย้อนได้ agent ยังทำสิ่งที่ถูกอนุญาตแต่ผิดเจตนาได้</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">layers</span>ครบทุกชั้นเกินจำเป็นสำหรับช่วงแรก</span><p>มี agent ไม่กี่ตัว เริ่มจาก pseudo code 21 บรรทัดในภาพให้ทำงานจริง ใช้ IAM และ policy engine ที่มีอยู่</p></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="q">agent ตัวไหนในองค์กรคุณที่ถือสิทธิ์เขียนระบบหลักอยู่ โดยไม่มีด่านกลาง?</p>
+    <p class="src">ที่มา: โน้ต "EAGA — ให้ agent แตะข้อมูลองค์กรได้เฉพาะทางที่มีด่านและหลักฐาน" (2026-11-17) ถอดจาก infographic "EAGA Constitutional Reference Implementation v1.0" (ไม่ระบุผู้เขียน) · NIST CSRC glossary (PDP/PEP) · สัญญาเคลมเป็นตัวอย่างสมมติ</p>
+  </footer>
+</main>
+
+</body>
+</html>

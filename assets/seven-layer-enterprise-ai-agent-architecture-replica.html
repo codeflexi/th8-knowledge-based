@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Agent 7 ชั้น (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* REPLICATE MODE. Layout spec from the source (white, 1280x860):
+   - title navy bold; grey subtitle
+   - left column: "User Request" quote card → round AI Agent badge → "Outcome" checklist
+   - centre: 7 stacked slabs (isometric look, purple at 7 → light blue at 1), each slab has a white number and line icon; to its right a card with layer name, one-line description and tool chips (logos replaced by text chips)
+   - right column: "Example: Enterprise Procurement Agent" with 7 numbered steps joined by down arrows
+   - bottom band: navy pill "Cross-Cutting Capabilities (for Production)" + 6 items with icons */
+:root { color-scheme: light;
+  --page:#ffffff; --ink:#0f1f45; --muted:#4a5470; --line:#d4dcee; --pale:#eef3fd; --navy:#1d3f9a; --blue:#2f6fe0;
+  --s7:#7d5ad6; --s6:#8a6fe0; --s5:#7f86e6; --s4:#6a9be8; --s3:#5ea8ea; --s2:#69b5ec; --s1:#7cc2ef; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font-family:"Google Sans","Prompt",system-ui,sans-serif; font-size:13px; line-height:1.3; }
+.wrap { max-width:1320px; margin:0 auto; padding-block:18px 0; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+.ms { font-family:"Material Symbols Rounded"; font-weight:300; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; color:var(--navy); }
+h1 { margin:0; text-align:center; font-size:38px; font-weight:800; color:var(--ink); letter-spacing:-.01em; }
+.sub { text-align:center; color:var(--muted); font-size:19px; margin:4px 0 16px; }
+
+.grid { display:grid; grid-template-columns:240px minmax(0,1fr) 270px; gap:22px; align-items:start; }
+.left { display:grid; gap:12px; justify-items:center; }
+.req { background:var(--pale); border-radius:12px; padding:12px 14px; width:100%; }
+.req .h { display:flex; gap:8px; align-items:center; font-weight:700; font-size:16px; color:var(--navy); }
+.req .h .ms { background:var(--blue); color:#fff; border-radius:50%; font-size:18px; padding:3px; }
+.req p { margin:8px 0 0; font-size:15px; }
+.down { color:var(--navy); font-size:20px; }
+.bot { width:140px; height:140px; border-radius:50%; background:radial-gradient(circle at 50% 40%, #e9f1ff, #cfe0fb); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; box-shadow:0 0 0 8px #eef4ff; }
+.bot .ms { font-size:56px; color:var(--blue); }
+.bot b { background:#fff; border-radius:999px; padding:3px 12px; font-size:14px; }
+.outc { background:#eef8f0; border:1px solid #cfe9d6; border-radius:12px; padding:12px 14px; width:100%; }
+.outc .h { display:flex; gap:8px; align-items:center; font-weight:700; font-size:17px; color:#1f6b3b; }
+.outc .h .ms { color:#2f9e5b; }
+.outc div.i { display:flex; gap:6px; font-size:14px; margin-top:6px; }
+.outc div.i .ms { font-size:18px; color:#2f9e5b; }
+
+.stack { display:grid; gap:10px; }
+.row { display:grid; grid-template-columns:170px minmax(0,1fr); align-items:center; }
+.slab { height:70px; position:relative; margin-right:-14px; z-index:1; }
+.slab .top { position:absolute; inset:0 0 14px 0; border-radius:12px; transform:skewX(-18deg); transform-origin:bottom left; box-shadow:inset 0 -10px 0 rgba(0,0,0,.12); display:flex; align-items:center; justify-content:center; gap:16px; }
+.slab .top .ms { color:#fff; font-size:34px; transform:skewX(18deg); }
+.slab .num { position:absolute; left:6px; bottom:4px; color:#fff; font-size:22px; font-weight:800; z-index:2; text-shadow:0 1px 2px rgba(0,0,0,.25); }
+.l7 .top { background:var(--s7); } .l6 .top { background:var(--s6); } .l5 .top { background:var(--s5); } .l4 .top { background:var(--s4); } .l3 .top { background:var(--s3); } .l2 .top { background:var(--s2); } .l1 .top { background:var(--s1); }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px 10px 34px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:10px; align-items:center; box-shadow:0 1px 3px rgba(15,31,69,.06); }
+.card b { display:block; font-size:17px; }
+.card small { font-size:13px; color:var(--muted); }
+.chips { display:flex; flex-wrap:wrap; gap:6px; border-left:1px solid var(--line); padding-left:12px; }
+.chips span { background:var(--pale); border-radius:6px; padding:3px 8px; font-size:12.5px; font-weight:600; color:var(--ink); }
+
+.ex { background:#f7f9fe; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+.ex .h { display:flex; gap:10px; align-items:center; font-weight:800; font-size:17px; color:var(--navy); margin-bottom:8px; line-height:1.2; }
+.ex .h .ms { font-size:30px; }
+.st { display:grid; grid-template-columns:28px minmax(0,1fr); gap:8px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:13px; }
+.st .n { width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; font-size:12.5px; }
+.st small { color:var(--muted); }
+.ar { text-align:left; padding-left:12px; color:var(--blue); font-size:14px; line-height:1; margin:2px 0; }
+
+.xc { margin-top:20px; border:1px solid var(--line); border-radius:14px; display:grid; grid-template-columns:200px repeat(6,minmax(0,1fr)); align-items:center; padding:10px; gap:0; }
+.xc .lab { background:var(--navy); color:#fff; border-radius:10px; padding:10px; text-align:center; font-weight:800; font-size:15px; line-height:1.25; }
+.xc .lab small { display:block; font-weight:400; font-size:12.5px; opacity:.85; }
+.xc .it { text-align:center; border-left:1px solid var(--line); padding:4px 6px; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:13px; font-weight:600; }
+.xc .it small { font-weight:400; color:var(--muted); font-size:11.5px; }
+.credit { font-size:12px; color:var(--muted); padding:14px 0 26px; line-height:1.6; font-family:"Prompt",sans-serif; }
+
+@media (max-width:1100px) {
+  .grid { grid-template-columns:minmax(0,1fr); }
+  .xc { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .xc .lab { grid-column:1 / -1; }
+  .xc .it { border-left:0; }
+}
+@media (max-width:640px) {
+  h1 { font-size:28px; }
+  .row { grid-template-columns:90px minmax(0,1fr); }
+  .slab { height:56px; }
+  .slab .top .ms { font-size:24px; }
+  .card { grid-template-columns:1fr; padding-left:30px; }
+  .chips { border-left:0; padding-left:0; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <h1>สถาปัตยกรรม AI Agent ระดับองค์กร 7 ชั้น</h1>
+  <p class="sub">พิมพ์เขียวพร้อมใช้งานจริง สำหรับออกแบบ สร้าง และขยาย AI Agent</p>
+
+  <div class="grid">
+    <div class="left">
+      <div class="req"><span class="h"><span class="ms" aria-hidden="true">person</span>คำขอของผู้ใช้</span><p>"หาผู้ขาย เทียบใบเสนอราคา และเปิดใบขอซื้อ (PR)"</p></div>
+      <span class="down" aria-hidden="true">↓</span>
+      <div class="bot"><span class="ms" aria-hidden="true">smart_toy</span><b>AI Agent</b></div>
+      <span class="down" aria-hidden="true">↓</span>
+      <div class="outc"><span class="h"><span class="ms" aria-hidden="true">check_circle</span>ผลลัพธ์</span>
+        <div class="i"><span class="ms" aria-hidden="true">check</span>ระบุผู้ขายแล้ว</div>
+        <div class="i"><span class="ms" aria-hidden="true">check</span>เทียบใบเสนอราคาแล้ว</div>
+        <div class="i"><span class="ms" aria-hidden="true">check</span>ตรวจนโยบายแล้ว</div>
+        <div class="i"><span class="ms" aria-hidden="true">check</span>สร้างใบขอซื้อแล้ว</div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="row"><div class="slab l7"><div class="top"><span class="ms" aria-hidden="true">computer</span></div><span class="num">7</span></div><div class="card"><span><b>Interface Layer</b><small>ช่องทางที่ผู้ใช้และระบบติดต่อ</small></span><span class="chips"><span>React</span><span>FastAPI</span><span>Teams</span><span>Slack</span></span></div></div>
+      <div class="row"><div class="slab l6"><div class="top"><span class="ms" aria-hidden="true">account_tree</span></div><span class="num">6</span></div><div class="card"><span><b>Orchestration Layer</b><small>วางแผน ส่งต่อ และประสานงานข้าม agent</small></span><span class="chips"><span>LangGraph</span><span>CrewAI</span><span>Semantic Kernel</span></span></div></div>
+      <div class="row"><div class="slab l5"><div class="top"><span class="ms" aria-hidden="true">database</span></div><span class="num">5</span></div><div class="card"><span><b>Memory &amp; State Layer</b><small>เก็บบริบท ประวัติ และความรู้ระยะยาว</small></span><span class="chips"><span>Redis</span><span>PostgreSQL</span><span>Pinecone</span></span></div></div>
+      <div class="row"><div class="slab l4"><div class="top"><span class="ms" aria-hidden="true">construction</span></div><span class="num">4</span></div><div class="card"><span><b>Tool &amp; Action Layer</b><small>ลงมือและติดต่อระบบองค์กร</small></span><span class="chips"><span>MCP</span><span>REST API</span><span>SAP</span><span>Jira</span></span></div></div>
+      <div class="row"><div class="slab l3"><div class="top"><span class="ms" aria-hidden="true">psychology</span></div><span class="num">3</span></div><div class="card"><span><b>Model Layer</b><small>คิด วางแผน และสร้างคำตอบด้วย LLM และโมเดลเฉพาะทาง</small></span><span class="chips"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>Llama</span></span></div></div>
+      <div class="row"><div class="slab l2"><div class="top"><span class="ms" aria-hidden="true">settings</span></div><span class="num">2</span></div><div class="card"><span><b>Configuration Layer</b><small>พฤติกรรม prompt นโยบาย และค่าตั้งของ agent</small></span><span class="chips"><span>YAML</span><span>JSON</span><span>Langfuse</span><span>PromptLayer</span></span></div></div>
+      <div class="row"><div class="slab l1"><div class="top"><span class="ms" aria-hidden="true">cloud</span></div><span class="num">1</span></div><div class="card"><span><b>Infrastructure Layer</b><small>compute, deploy, ความปลอดภัย และ observability</small></span><span class="chips"><span>AWS</span><span>Azure</span><span>Kubernetes</span><span>Docker</span></span></div></div>
+    </div>
+
+    <div class="ex"><span class="h"><span class="ms" aria-hidden="true">shopping_cart</span>ตัวอย่าง: Agent จัดซื้อขององค์กร</span>
+      <div class="st"><span class="n">1</span><span>รับคำขอ <small>(Interface)</small></span></div><div class="ar" aria-hidden="true">↓</div>
+      <div class="st"><span class="n">2</span><span>โหลดนโยบายและค่าตั้ง agent <small>(Configuration)</small></span></div><div class="ar" aria-hidden="true">↓</div>
+      <div class="st"><span class="n">3</span><span>ตีความและสร้างแผนการทำงาน <small>(Model)</small></span></div><div class="ar" aria-hidden="true">↓</div>
+      <div class="st"><span class="n">4</span><span>ดึงข้อมูลผู้ขายจาก SAP เทียบใบเสนอราคา <small>(Tool)</small></span></div><div class="ar" aria-hidden="true">↓</div>
+      <div class="st"><span class="n">5</span><span>เก็บบริบทและสถานะงาน <small>(Memory)</small></span></div><div class="ar" aria-hidden="true">↓</div>
+      <div class="st"><span class="n">6</span><span>ประสานการประเมิน ตรวจนโยบาย และขออนุมัติ <small>(Orchestration)</small></span></div><div class="ar" aria-hidden="true">↓</div>
+      <div class="st"><span class="n">7</span><span>ดำเนินการและตอบกลับพร้อมผลลัพธ์ <small>(Interface)</small></span></div>
+    </div>
+  </div>
+
+  <div class="xc"><span class="lab">ความสามารถที่ครอบทุกชั้น<small>(สำหรับใช้งานจริง)</small></span>
+    <span class="it"><span class="ms" aria-hidden="true">shield</span>ความปลอดภัยและสิทธิ์</span>
+    <span class="it"><span class="ms" aria-hidden="true">tune</span>Guardrails และ Responsible AI</span>
+    <span class="it"><span class="ms" aria-hidden="true">bar_chart</span>Observability<small>(OTel, Prometheus)</small></span>
+    <span class="it"><span class="ms" aria-hidden="true">sync</span>ประเมินและปรับปรุงต่อเนื่อง<small>(RAGAS, Langfuse)</small></span>
+    <span class="it"><span class="ms" aria-hidden="true">bolt</span>Reliability<small>(retry, checkpointing)</small></span>
+    <span class="it"><span class="ms" aria-hidden="true">database</span>ต้นทุนและประสิทธิภาพ<small>(model routing, cache, batch)</small></span>
+  </div>
+
+  <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของภาพ "7-Layer Enterprise AI Agent Architecture" (ผู้เขียนไม่ระบุ) · โลโก้เครื่องมือแทนด้วยชื่อแบบข้อความ ไม่ใช้โลโก้จริง · รายชื่อเครื่องมือคงตามต้นฉบับ แม้บางตัวเปลี่ยนสถานะแล้ว (Semantic Kernel อยู่ในโหมดดูแลรักษา, Langfuse เป็นของ ClickHouse) ดูหน้าอธิบายและโน้ต · แผ่นซ้อนวาดด้วย CSS แทนภาพสามมิติ · ใกล้เคียงแต่ไม่เหมือนทุกพิกเซล · โน้ต 2026-11-23-seven-layer-enterprise-ai-agent-architecture</p>
+</main>
+
+</body>
+</html>

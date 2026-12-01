@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ontology-driven AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one agent question ("can this customer claim?") shown twice — without a meaning layer (three systems, three ids, the AI guesses) and with one (a small knowledge graph of customer → policy → rider → claim plus a rule) — then the four-step shift as a horizontal strip over the six layers, a start-small route, cautions and close. */
+:root { --bg:#f5f5f8; --paper:#fff; --ink:#1d2030; --muted:#5f6378; --rule:#e0e1ea;
+  --a:#1f3a68; --a-soft:#e3e9f4; --b:#6a4bc4; --b-soft:#ece7fa; --c:#2f7a55; --c-soft:#e2f2ea;
+  --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14151c; --paper:#1d1f29; --ink:#e8e9f0; --muted:#a5a8ba; --rule:#353849;
+  --a:#93b0e6; --a-soft:#1f2a40; --b:#b6a1f2; --b-soft:#2b2445; --c:#7fcfa8; --c-soft:#1b3328;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#14151c; --paper:#1d1f29; --ink:#e8e9f0; --muted:#a5a8ba; --rule:#353849;
+  --a:#93b0e6; --a-soft:#1f2a40; --b:#b6a1f2; --b-soft:#2b2445; --c:#7fcfa8; --c-soft:#1b3328;
+  --alert:#f08a80; --alert-soft:#3d2422; color-scheme: dark; }
+body{background:var(--bg);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+.brand .owl{width:44px;height:44px;flex:none}
+.brand b{display:block;font-size:15px}.brand span{font-size:13px;color:var(--muted)}
+.ask{display:inline-flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:8px 16px;font-size:16px;margin-top:16px}
+.ask .ms{color:var(--b)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pane{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.pane h3{margin:0;font-size:17px;display:flex;gap:8px;align-items:center}
+.pane.bad h3 .ms{color:var(--alert)} .pane.good{border:2px solid var(--b)} .pane.good h3 .ms{color:var(--b)}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sys div{border:1px dashed var(--muted);border-radius:8px;padding:8px;font-size:13px;display:grid;gap:3px}
+.sys b{font-size:14px}
+.sys code{font-size:12px;background:var(--alert-soft);color:var(--alert);border-radius:4px;padding:1px 5px;justify-self:start}
+.guess{background:var(--alert-soft);color:var(--alert);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.ok{background:var(--c-soft);color:var(--c);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.graph svg{width:100%;height:auto;display:block}
+.graph text{fill:var(--ink);font-family:"Prompt","Google Sans",sans-serif}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+@media (max-width:460px){.sys{grid-template-columns:1fr}}
+/* shift strip */
+.shift{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:6px}
+.sh{padding:14px 14px 14px 18px;position:relative;background:var(--paper);border:1px solid var(--rule);display:grid;gap:6px;align-content:start}
+.sh+.sh{border-left:0}
+.sh:first-child{border-radius:12px 0 0 12px}.sh:last-child{border-radius:0 12px 12px 0}
+.sh .k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.sh b{font-size:17px}
+.sh p{margin:0;font-size:14px;color:var(--muted)}
+.sh.mid{background:var(--b-soft);border-color:var(--b)}
+.sh.mid .k{color:var(--b)}
+.sh .lyr{font-size:12.5px;color:var(--a);font-weight:600}
+@media (max-width:820px){.shift{grid-template-columns:1fr}.sh+.sh{border-left:1px solid var(--rule);border-top:0}.sh:first-child{border-radius:12px 12px 0 0}.sh:last-child{border-radius:0 0 12px 12px}.sh.mid{border-color:var(--b)}}
+/* start small */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.st{position:relative;padding-right:14px}
+.st .dot{width:30px;height:30px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;position:relative;z-index:1}
+.st::before{content:"";position:absolute;top:15px;left:30px;right:0;height:2px;background:var(--b-soft)}
+.st:last-child::before{display:none}
+.st b{display:block;font-size:16px;margin-top:8px}
+.st p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+@media (max-width:760px){.route{grid-template-columns:1fr;gap:12px}.st::before{display:none}.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px}.st .dot{grid-row:span 2}.st b{margin-top:2px}}
+.miss{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.miss div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.miss .ms{color:var(--muted)}
+@media (max-width:700px){.miss{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">ถอดบทเรียน · Enterprise Ontology-Driven AI Reference Architecture</p>
+  <h1>AI ตอบตรงเมื่อข้อมูลมีความหมาย ไม่ใช่เมื่อข้อมูลมีมาก</h1>
+  <p class="lead">สถาปัตยกรรมนี้แทรกชั้นความหมาย (ontology + knowledge graph) ไว้ระหว่างฐานข้อมูลกับ AI ลองดูคำถามเดียวกันเมื่อไม่มีและมีชั้นนี้</p>
+  <div class="ask"><span class="ms" aria-hidden="true">smart_toy</span>ตัวแทนถาม agent: "คุณสมชายเคลมค่ารักษาครั้งนี้ได้ไหม" <span class="tag">ตัวอย่างสมมติ</span></div>
+  <div class="two">
+    <div class="pane bad">
+      <h3><span class="ms" aria-hidden="true">help</span>ไม่มีชั้นความหมาย</h3>
+      <div class="sys">
+        <div><b>CRM</b>ลูกค้า<code>cust_id 88120</code></div>
+        <div><b>ระบบกรมธรรม์</b>ผู้เอาประกัน<code>INSURED_NO A-5521</code></div>
+        <div><b>ระบบเคลม</b>ผู้ป่วย<code>patient 0042</code></div>
+      </div>
+      <div class="guess">AI เห็นสามรหัส ไม่รู้ว่าเป็นคนเดียวกันไหม RAG หาเงื่อนไขใน PDF เจอ แต่ไม่รู้ว่าคุณสมชายถือแบบไหน จึงเดาคำตอบ</div>
+    </div>
+    <div class="pane good">
+      <h3><span class="ms" aria-hidden="true">hub</span>มีชั้นความหมาย</h3>
+      <div class="graph">
+        <svg viewBox="0 0 460 210" role="img" aria-label="knowledge graph: ลูกค้าถือกรมธรรม์ กรมธรรม์มีสัญญาเพิ่มเติม ลูกค้ายื่นเคลม เคลมเกิดที่โรงพยาบาลคู่สัญญา">
+          <g stroke="var(--b)" stroke-width="2" fill="none">
+            <line x1="90" y1="105" x2="215" y2="45"/><line x1="265" y1="45" x2="345" y2="45"/>
+            <line x1="90" y1="105" x2="215" y2="165"/><line x1="265" y1="165" x2="345" y2="165"/>
+            <line x1="240" y1="65" x2="240" y2="145" stroke-dasharray="4 4"/>
+          </g>
+          <g font-size="11.5" fill="var(--muted)">
+            <text x="120" y="66" fill="var(--muted)">ถือ</text>
+            <text x="298" y="37" fill="var(--muted)">มี</text>
+            <text x="120" y="152" fill="var(--muted)">ยื่น</text>
+            <text x="300" y="157" fill="var(--muted)">เกิดที่</text>
+            <text x="248" y="109" fill="var(--muted)">กฎ: อยู่ในช่วงคุ้มครอง</text>
+          </g>
+          <g fill="var(--b-soft)" stroke="var(--b)" stroke-width="2">
+            <rect x="18" y="85" width="80" height="40" rx="20"/><rect x="200" y="25" width="80" height="40" rx="20"/>
+            <rect x="345" y="25" width="110" height="40" rx="20"/><rect x="200" y="145" width="80" height="40" rx="20"/>
+            <rect x="345" y="145" width="110" height="40" rx="20"/>
+          </g>
+          <g font-size="13" text-anchor="middle" font-weight="600">
+            <text x="58" y="110">ลูกค้า</text><text x="240" y="50">กรมธรรม์</text>
+            <text x="400" y="50">สัญญาเพิ่มเติม</text><text x="240" y="170">เคลม</text>
+            <text x="400" y="170">รพ. คู่สัญญา</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ok">ontology บอกว่าสามรหัสคือ "ลูกค้า" คนเดียวกัน และมีกฎอะไร knowledge graph โยงกรมธรรม์กับเคลมจริง agent ตอบพร้อมเหตุผล และส่งเคสที่ไม่แน่ใจให้เจ้าหน้าที่</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>การเปลี่ยนหลักของสถาปัตยกรรม</h2>
+  <div class="shift">
+    <div class="sh"><span class="k">1 · Data Integration</span><b>รวมข้อมูล</b><p>ดึงจาก ERP CRM เอกสาร IoT ทำความสะอาด เก็บ lineage</p><span class="lyr">แหล่งข้อมูล · รวมข้อมูล · lakehouse · MDM</span></div>
+    <div class="sh mid"><span class="k">2 · Knowledge Integration</span><b>เชื่อมความหมาย</b><p>ontology กำหนดแนวคิด ความสัมพันธ์ และกฎ knowledge graph เก็บความสัมพันธ์จริง</p><span class="lyr">ชั้น Semantic &amp; Knowledge</span></div>
+    <div class="sh"><span class="k">3 · Contextual Intelligence</span><b>AI ที่รู้บริบท</b><p>GenAI RAG agent ML และการค้นหาภาษาธรรมชาติ ดึงบริบทจากชั้นความหมาย</p><span class="lyr">ชั้น AI</span></div>
+    <div class="sh"><span class="k">4 · Business Impact</span><b>ผลทางธุรกิจ</b><p>การตัดสินใจ แอปธุรกิจ automation BI และนวัตกรรม</p><span class="lyr">ชั้นผลลัพธ์</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">ครอบทุกชั้นด้วย governance · security &amp; privacy · catalog · lineage · มาตรฐาน · scalability · monitoring</p>
+</section>
+
+<section>
+  <h2>เริ่มเล็ก ไม่ต้องทำ ontology ทั้งองค์กร</h2>
+  <p><span class="tag">ความเห็น</span></p>
+  <div class="route">
+    <div class="st"><span class="dot">1</span><b>เลือกคำถามที่ AI ตอบผิด</b><p>เพราะไม่รู้ว่าข้อมูลหลายระบบเป็นเรื่องเดียวกัน</p></div>
+    <div class="st"><span class="dot">2</span><b>ทำ ontology ชิ้นเล็ก</b><p>entity ความสัมพันธ์ และกฎของ domain นั้น ผูกกับ MDM ที่มีอยู่</p></div>
+    <div class="st"><span class="dot">3</span><b>ให้ agent ดึงบริบทผ่านชั้นนี้</b><p>RAG ใช้ทั้งเอกสารและ graph</p></div>
+    <div class="st"><span class="dot">4</span><b>วัดก่อนและหลัง</b><p>ชุดคำถามทดสอบ 100 ข้อ แล้วค่อยขยาย domain</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>สิ่งที่ภาพต้นฉบับยังไม่ได้พูด</h2>
+  <div class="miss">
+    <div><span class="ms" aria-hidden="true">sync</span><span>วงย้อนกลับ: agent เขียนผลกลับเข้าระบบ และ ontology ต้องปรับเมื่อธุรกิจเปลี่ยน</span></div>
+    <div><span class="ms" aria-hidden="true">person</span><span>เจ้าของ ontology และกระบวนการอนุมัติการเปลี่ยน</span></div>
+    <div><span class="ms" aria-hidden="true">payments</span><span>ต้นทุนและเวลาที่ใช้สร้าง</span></div>
+    <div><span class="ms" aria-hidden="true">fact_check</span><span>การวัดความถูกต้องของคำตอบ AI และจุดที่คนต้องอนุมัติ</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านอย่างระวัง</h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">local_hospital</span>ตัวอย่างเป็นบริบทสุขภาพ</span><p>Clinical, Drug Discovery และมาตรฐาน HL7 FHIR CDISC อุตสาหกรรมอื่นต้องเปลี่ยนมาตรฐานและ domain</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lightbulb</span>เป็นภาพแนวคิด</span><p>ไม่มีตัวเลขหรือกรณีศึกษา และสะกด "Steaming" ผิด (ควรเป็น Streaming)</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>อาจไม่ต้องใช้ทุกองค์กร</span><p>หลายเคสได้ผลเร็วกว่าด้วย semantic layer ของตัวชี้วัด และ RAG บนเอกสารที่จัดดี <span class="tag">ความเห็น</span></p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">คำถามไหนที่ AI ขององค์กรคุณตอบผิดบ่อย เพราะไม่รู้ว่าข้อมูลสองระบบเป็นเรื่องเดียวกัน</p>
+  <p class="src">ที่มา: ภาพและโพสต์ "Enterprise Ontology-Driven AI Reference Architecture" (ผู้เขียนไม่ระบุ) · <a href="https://hl7.org/fhir/uv/cdisc-mapping">HL7 FHIR to CDISC Joint Mapping IG</a> · ตัวอย่างประกันและขั้นเริ่มเล็กเป็นความเห็นของเรา · โน้ต 2026-11-30-ontology-driven-ai-reference-architecture</p>
+  <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
+</section>
+</main>
+
+</body>
+</html>

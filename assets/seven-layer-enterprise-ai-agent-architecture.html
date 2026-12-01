@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Agent 7 ชั้น</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature is a layer-by-step grid — the seven layers stacked as rows (7 at top), the procurement request's steps as columns, a numbered pin where each step lands so the path zigzags through the stack; the six cross-cutting capabilities run as a band under it; then tool freshness, what the stack leaves out, and a Thai example */
+:root { --bg:#f6f6f5; --paper:#fff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#f8e6e6; --b:#2f2f33; --b-soft:#ececee; --c:#8c2f39; --c-soft:#f3e4e6;
+  --ok:#3d6b55; --ok-soft:#e3eee8; --hold:#9a6a12; --hold-soft:#f6ecd6; --alert:#b3261e; --alert-soft:#f9e3e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --hold:#d9aa55; --hold-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1d1d20; --ink:#ececee; --muted:#a3a3aa; --rule:#33333a;
+  --a:#e0666a; --a-soft:#3a2224; --b:#d0d0d6; --b-soft:#2a2a30; --c:#d98a94; --c-soft:#36242a;
+  --ok:#7fb89b; --ok-soft:#1f3329; --hold:#d9aa55; --hold-soft:#3a2f1a; --alert:#f07a72; --alert-soft:#3d2120; color-scheme: dark; }
+
+.owl { width:22px; height:22px; flex:none; }
+
+/* layer x step grid */
+.ls { min-width:880px; display:grid; grid-template-columns:200px repeat(8,minmax(0,1fr)); }
+.ls > div { border-bottom:1px solid var(--rule); min-height:50px; display:flex; align-items:center; justify-content:center; position:relative; }
+.ls .h { min-height:auto; padding:6px 4px; font-size:12px; font-weight:600; color:var(--muted); border-bottom:2px solid var(--ink); text-align:center; }
+.ls .ly { justify-content:flex-start; padding:6px 8px; gap:8px; }
+.ls .ly .n { width:24px; height:24px; border-radius:6px; background:var(--ink); color:var(--paper); display:grid; place-items:center; font-weight:700; font-size:13px; flex:none; }
+.ls .ly b { font-size:14px; display:block; }
+.ls .ly small { font-size:11.5px; color:var(--muted); }
+.pin { width:32px; height:32px; border-radius:50%; background:var(--a); color:#fff; display:grid; place-items:center; font-weight:700; font-size:14px; z-index:1; }
+.pin.wait { background:var(--hold); }
+.ls .on { background:var(--a-soft); }
+.ls .on.w { background:var(--hold-soft); }
+.ls .cap2 { font-size:11.5px; color:var(--muted); position:absolute; bottom:2px; left:0; right:0; text-align:center; }
+.xc { margin-top:8px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+.xc div { background:var(--ink); color:var(--paper); border-radius:8px; padding:8px; font-size:12.5px; text-align:center; display:flex; flex-direction:column; gap:4px; align-items:center; }
+.xc .ms { color:var(--paper); font-size:20px; }
+.xc small { opacity:.75; font-size:11px; }
+
+/* freshness */
+.fr { display:grid; gap:0; }
+.fr .r { display:grid; grid-template-columns:200px 150px minmax(0,1fr); gap:14px; padding:10px 0; border-bottom:1px solid var(--rule); align-items:start; }
+.fr .r:last-child { border-bottom:0; }
+.pill { display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; white-space:nowrap; }
+.pill.wn { background:var(--hold-soft); color:var(--hold); }
+.pill.ok { background:var(--ok-soft); color:var(--ok); }
+.fr .why { color:var(--muted); font-size:14px; min-width:0; }
+
+/* gaps */
+.gaps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border-top:2px solid var(--ink); }
+.gaps .g { padding:14px; border-right:1px solid var(--rule); display:grid; gap:6px; align-content:start; }
+.gaps .g:last-child { border-right:0; }
+.gaps .g .ms { color:var(--a); font-size:24px; }
+.gaps b { font-size:16px; }
+.gaps small { color:var(--muted); font-size:13px; }
+
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+
+@media (max-width:900px) { .gaps { grid-template-columns:1fr 1fr; } .gaps .g:nth-child(2) { border-right:0; } .gaps .g:nth-child(-n+2) { border-bottom:1px solid var(--rule); } }
+@media (max-width:760px) {
+  .xc { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fr .r { grid-template-columns:1fr; gap:4px; }
+  .gaps { grid-template-columns:1fr; }
+  .gaps .g { border-right:0; border-bottom:1px solid var(--rule); }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Enterprise AI Agent Architecture · 7 Layers</p>
+    <h1>LLM ให้ความฉลาด สถาปัตยกรรมรอบมันให้ความน่าเชื่อถือ</h1>
+    <p class="lead">agent ต้นแบบคือ LLM ต่อกับเครื่องมือ agent ที่ใช้งานจริงต้องแยกการคิด การประสาน ความจำ และการลงมือออกจากกันเป็นชั้น แล้วครอบด้วยหกเรื่องที่ทำให้มันไว้ใจได้</p>
+  </section>
+
+  <section>
+    <h2>คำขอจัดซื้อหนึ่งครั้ง วิ่งผ่านชั้นไหนบ้าง</h2>
+    <p class="sub">พนักงานพิมพ์ "หาผู้ขาย 3 ราย เทียบราคา แล้วเปิด PR" · แถวคือ 7 ชั้น คอลัมน์คือขั้นของงาน หมุดสีเหลืองคือจุดที่งานหยุดรอคนอนุมัติ <span class="tag">ตัวอย่างจากภาพ ขยายเพิ่ม</span></p>
+    <div class="panel scroll">
+      <div class="ls" role="img" aria-label="ตารางชั้นกับขั้นงาน คำขอเริ่มที่ชั้น interface ลงไปชั้น configuration model tool memory orchestration และกลับขึ้น interface มีจุดรออนุมัติที่ชั้น orchestration">
+        <div class="h" style="justify-content:flex-start">ชั้น</div>
+        <div class="h">รับคำขอ</div><div class="h">โหลดนโยบาย</div><div class="h">วางแผน</div><div class="h">ดึงข้อมูล SAP</div><div class="h">เก็บสถานะ</div><div class="h">ตรวจนโยบาย</div><div class="h">รออนุมัติ</div><div class="h">สร้าง PR ตอบกลับ</div>
+
+        <div class="ly"><span class="n">7</span><span><b>Interface</b><small>LINE OA, Teams, เว็บ</small></span></div>
+        <div class="on"><span class="pin">1</span></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="on"><span class="pin">8</span></div>
+
+        <div class="ly"><span class="n">6</span><span><b>Orchestration</b><small>วางแผน ส่งต่อ อนุมัติ</small></span></div>
+        <div></div><div></div><div></div><div></div><div></div><div class="on"><span class="pin">6</span></div><div class="on w"><span class="pin wait">7</span><span class="cap2">checkpoint</span></div><div></div>
+
+        <div class="ly"><span class="n">5</span><span><b>Memory &amp; State</b><small>บริบท สถานะงาน</small></span></div>
+        <div></div><div></div><div></div><div></div><div class="on"><span class="pin">5</span></div><div></div><div></div><div></div>
+
+        <div class="ly"><span class="n">4</span><span><b>Tool &amp; Action</b><small>MCP, API, SAP</small></span></div>
+        <div></div><div></div><div></div><div class="on"><span class="pin">4</span></div><div></div><div></div><div></div><div></div>
+
+        <div class="ly"><span class="n">3</span><span><b>Model</b><small>คิด วางแผน</small></span></div>
+        <div></div><div></div><div class="on"><span class="pin">3</span></div><div></div><div></div><div></div><div></div><div></div>
+
+        <div class="ly"><span class="n">2</span><span><b>Configuration</b><small>prompt นโยบาย ค่าตั้ง</small></span></div>
+        <div></div><div class="on"><span class="pin">2</span></div><div></div><div></div><div></div><div></div><div></div><div></div>
+
+        <div class="ly"><span class="n">1</span><span><b>Infrastructure</b><small>รองรับทุกขั้น</small></span></div>
+        <div style="grid-column:2 / -1;background:var(--b-soft);font-size:12.5px;color:var(--muted)">compute · deploy · ความปลอดภัย · log ทำงานอยู่ใต้ทุกขั้น</div>
+      </div>
+    </div>
+    <div class="xc" aria-label="หกความสามารถที่ครอบทุกชั้น">
+      <div><span class="ms" aria-hidden="true">shield</span>Security &amp; Access<small>agent ใช้สิทธิ์ของใคร</small></div>
+      <div><span class="ms" aria-hidden="true">tune</span>Guardrails<small>ห้ามทำอะไร</small></div>
+      <div><span class="ms" aria-hidden="true">monitoring</span>Observability<small>OTel, Prometheus</small></div>
+      <div><span class="ms" aria-hidden="true">sync</span>Evaluation<small>ทดสอบหลังเปลี่ยน</small></div>
+      <div><span class="ms" aria-hidden="true">bolt</span>Reliability<small>retry, checkpoint</small></div>
+      <div><span class="ms" aria-hidden="true">savings</span>Cost<small>routing, cache, batch</small></div>
+    </div>
+    <p class="cap">ขั้น 7 รอผู้จัดการอนุมัติได้เป็นวัน checkpoint ทำให้ระบบล่มระหว่างรอแล้วกลับมาทำต่อจากจุดเดิมได้ · ภาพต้นฉบับมี 7 ขั้น ที่นี่แยก "รออนุมัติ" ออกมาเป็นขั้นของตัวเอง</p>
+  </section>
+
+  <section>
+    <h2>เครื่องมือในภาพ ตรวจสถานะแล้ว</h2>
+    <p class="sub">ตรวจกับแหล่งต้นทางเมื่อ 2026-11-23 รายชื่อเครื่องมือหมดอายุเร็วกว่าหน้าที่ของชั้น</p>
+    <div class="panel">
+      <div class="fr">
+        <div class="r"><span><b>Semantic Kernel</b><br><span class="cap">ชั้น 6</span></span><span><span class="pill wn">โหมดดูแลรักษา</span></span><span class="why">ไม่มีฟีเจอร์ใหม่ Microsoft ให้ย้ายไป Microsoft Agent Framework (RC ก.พ. 2026, GA เม.ย. 2026)</span></div>
+        <div class="r"><span><b>Azure AI Foundry</b><br><span class="cap">ชั้น 1 (ในโพสต์)</span></span><span><span class="pill wn">เปลี่ยนชื่อ</span></span><span class="why">เป็น Microsoft Foundry ตั้งแต่ Ignite พ.ย. 2025</span></div>
+        <div class="r"><span><b>Langfuse</b><br><span class="cap">ชั้น 2 และ eval</span></span><span><span class="pill wn">เปลี่ยนเจ้าของ</span></span><span class="why">ClickHouse ซื้อกิจการ (ม.ค. 2026) ยังเป็น MIT และ Langfuse Cloud ทำงานต่อ</span></div>
+        <div class="r"><span><b>GPT-4.1</b><br><span class="cap">ชั้น 3 (ในโพสต์)</span></span><span><span class="pill wn">ถอดจาก ChatGPT</span></span><span class="why">ถอดจาก ChatGPT 13 ก.พ. 2026 · API ยังใช้ได้ ณ ประกาศนั้น วันปิด API ยังไม่ได้ยืนยันจากหน้าทางการ</span></div>
+        <div class="r"><span><b>MCP</b><br><span class="cap">ชั้น 4</span></span><span><span class="pill ok">ใช้งานอยู่</span></span><span class="why">มาตรฐานเปิด อยู่ใต้ Agentic AI Foundation ของ Linux Foundation (ธ.ค. 2025)</span></div>
+      </div>
+    </div>
+    <p class="cap">ข้อแนะนำ: ออกแบบตามหน้าที่ของแต่ละชั้นก่อน แล้วค่อยเลือกเครื่องมือ เพื่อให้เปลี่ยนเครื่องมือได้โดยไม่รื้อชั้นอื่น <span class="tag">ความเห็น</span></p>
+  </section>
+
+  <section>
+    <h2>สิ่งที่ 7 ชั้นนี้ยังไม่ครอบ</h2>
+    <p class="sub">7 ชั้นเป็นมุมเทคนิค ต้องเติมจากโน้ตอื่นในคลัง <span class="tag">ความเห็น</span></p>
+    <div class="gaps">
+      <div class="g"><span class="ms" aria-hidden="true">badge</span><b>ตัวตนของ agent</b><small>agent ใช้สิทธิ์ของใคร มีบัญชีของตัวเองไหม (Zero Trust)</small></div>
+      <div class="g"><span class="ms" aria-hidden="true">gavel</span><b>สิทธิ์ตัดสินใจ</b><small>เปิด PR ได้เองถึงวงเงินเท่าไร ใครเป็นเจ้าของความเสี่ยง (TOM)</small></div>
+      <div class="g"><span class="ms" aria-hidden="true">route</span><b>ที่มาของข้อมูล</b><small>คำตอบมาจากข้อมูลผู้ขายฉบับไหน (data lineage)</small></div>
+      <div class="g"><span class="ms" aria-hidden="true">public</span><b>บริบทไทย</b><small>ช่องทาง LINE OA และทดสอบภาษาไทยในชั้น model</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="form">
+      <h3><span class="ms" aria-hidden="true">assignment</span>ไล่ agent ที่มีอยู่หนึ่งตัว ทีละชั้น</h3>
+      <div class="fields">
+        <div class="fd"><span>ชั้นที่ว่าง</span>ชั้นไหนยังผูกอยู่ในโค้ดก้อนเดียวกัน</div>
+        <div class="fd"><span>config</span>prompt และนโยบายอยู่ใน version control ไหม</div>
+        <div class="fd"><span>ล่มกลางงาน</span>กลับมาทำต่อได้ หรือต้องเริ่มใหม่</div>
+        <div class="fd"><span>หกเรื่องที่ครอบ</span>เรื่องไหนยังไม่มีเจ้าของ</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">agent ตัวแรกขององค์กรคุณ ถ้าล่มระหว่างรออนุมัติ กลับมาทำต่อได้ไหม?</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: "7-Layer Enterprise AI Agent Architecture" (infographic และโพสต์ LinkedIn ผู้เขียนไม่ระบุ) · Microsoft DevBlogs (Agent Framework, Foundry) · Langfuse · OpenAI · ตัวอย่าง LINE OA เป็นการปรับเข้าบริบทไทย · โน้ต 2026-11-23-seven-layer-enterprise-ai-agent-architecture</p>
+  </section>
+</main>
+
+</body>
+</html>

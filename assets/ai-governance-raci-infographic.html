@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ใครเป็นเจ้าของ AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: the RACI chip colors (A green, R blue, C orange, I grey) carry the whole page; accountability is followed as it moves down the AI lifecycle, then the full matrix, rules, Thai context and first step */
+:root {
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --ink: #17211d;
+  --muted: #55625c;
+  --line: #d7dfdb;
+  --a: #2f8a4c;        /* Accountable */
+  --a-tint: #e2f2e6;
+  --r: #2c63b8;        /* Responsible */
+  --r-tint: #e3ecf8;
+  --c: #c4671d;        /* Consulted */
+  --c-tint: #f8ebdf;
+  --i: #8a948f;        /* Informed */
+  --i-tint: #eceeed;
+  --gap: #b4442c;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1513; --surface: #17201c; --ink: #e6ede9; --muted: #9aa8a1; --line: #29352f;
+    --a: #63c37f; --a-tint: #183324; --r: #7aa7ee; --r-tint: #172540;
+    --c: #eb9a57; --c-tint: #382515; --i: #8f9a95; --i-tint: #232b28; --gap: #ef8a70;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1513; --surface: #17201c; --ink: #e6ede9; --muted: #9aa8a1; --line: #29352f;
+  --a: #63c37f; --a-tint: #183324; --r: #7aa7ee; --r-tint: #172540;
+  --c: #eb9a57; --c-tint: #382515; --i: #8f9a95; --i-tint: #232b28; --gap: #ef8a70;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 700; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lead { font-size: 18px; color: var(--muted); max-width: 62ch; }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+
+/* chips */
+.chip { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 13px; font-size: 13px; font-weight: 700; }
+.chip.A { background: var(--a); color: #fff; }
+.chip.R { background: var(--r); color: #fff; }
+.chip.C { background: var(--c-tint); color: var(--c); }
+.chip.I { background: var(--i-tint); color: var(--i); }
+.chip.AR { background: var(--a); color: #fff; box-shadow: inset 0 0 0 2px var(--r); }
+.dash { color: var(--line); font-weight: 700; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.hero-chips { display: flex; gap: 6px; }
+
+/* problem */
+.problem { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.ask { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 12px; align-content: start; }
+.ask .q { font-size: 20px; font-weight: 600; display: flex; gap: 10px; align-items: center; }
+.ask .q .ms { color: var(--gap); font-size: 28px; }
+.answers { display: flex; flex-wrap: wrap; gap: 8px; }
+.answers span { background: var(--bg); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
+.verdict { background: var(--a-tint); border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: center; }
+.verdict b { font-size: 18px; color: var(--a); }
+.verdict p { font-size: 15px; }
+
+/* RACI legend */
+.raci { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.letter { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.letter .big { font-size: 34px; font-weight: 700; line-height: 1; }
+.letter.A .big { color: var(--a); } .letter.R .big { color: var(--r); } .letter.C .big { color: var(--c); } .letter.I .big { color: var(--i); }
+.letter .en { font-weight: 600; }
+.letter p { font-size: 14px; color: var(--muted); }
+.letter.A { border-color: var(--a); border-width: 2px; }
+
+/* accountability journey */
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); position: relative; }
+.track { position: absolute; top: 21px; left: 22px; right: 22px; height: 2px; background: var(--line); }
+.step { padding-right: 12px; display: grid; gap: 10px; align-content: start; }
+.dot { width: 44px; height: 44px; border-radius: 50%; background: var(--a); color: #fff; display: grid; place-items: center; position: relative; z-index: 1; }
+.step .phase { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+.step .who { font-size: 18px; font-weight: 600; }
+.step p { font-size: 14px; color: var(--muted); }
+.note-line { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* matrix */
+.matrix-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--line); }
+thead th { font-weight: 600; font-size: 13px; vertical-align: bottom; line-height: 1.3; }
+thead th small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+th.act, td.act { text-align: left; padding-left: 16px; }
+tr.group td { text-align: left; padding: 12px 16px 6px; font-weight: 700; font-size: 13px; letter-spacing: .04em; color: var(--muted); border-bottom: none; background: var(--bg); }
+tr:last-child td { border-bottom: none; }
+.matrix-key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 12px; align-items: center; }
+
+/* rules */
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.rule .ms { font-size: 30px; color: var(--a); }
+.rule h3 { font-size: 18px; }
+.rule p { font-size: 14px; color: var(--muted); }
+
+/* three lines */
+.lines { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.line { border-top: 3px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
+.line:nth-child(1) { border-color: var(--r); } .line:nth-child(2) { border-color: var(--c); } .line:nth-child(3) { border-color: var(--a); }
+.line .lbl { font-size: 13px; color: var(--muted); font-weight: 500; }
+.line p { font-size: 14px; color: var(--muted); }
+.thai { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; }
+.fact .ms { font-size: 26px; }
+.fact.ok .ms { color: var(--a); } .fact.wait .ms { color: var(--c); }
+.fact p { font-size: 14px; color: var(--muted); }
+
+/* gaps */
+.gaps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.gapc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.gapc .ms { color: var(--gap); font-size: 26px; }
+.gapc p { font-size: 14px; color: var(--muted); }
+
+/* first step */
+.first { background: var(--a-tint); border-radius: 16px; padding: 22px; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 16px; align-items: start; }
+.first .ms { font-size: 36px; color: var(--a); }
+.first p { color: var(--ink); }
+.first .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+.close { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 10px; }
+.close blockquote { margin: 0; font-size: clamp(19px, 2.6vw, 24px); font-weight: 500; line-height: 1.45; max-width: 46ch; }
+.close .src { font-size: 13px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .problem { grid-template-columns: minmax(0,1fr); }
+  .raci { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .rules, .lines, .gaps, .thai { grid-template-columns: minmax(0,1fr); }
+  .journey { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .track { display: none; }
+  .step { grid-template-columns: 44px minmax(0,1fr); padding: 0; column-gap: 12px; }
+  .step .dot { grid-row: span 3; }
+}
+@media (max-width: 440px) {
+  .raci { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: grids with an implicit auto column grew to their widest child */
+.wrap, header.hero, .hero, .section-head, section { min-width: 0; }
+.wrap { grid-template-columns: minmax(0,1fr); }
+.wrap > *, .hero > *, .section-head > *, section > * { min-width: 0; }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-chips" aria-hidden="true"><span class="chip R">R</span><span class="chip A">A</span><span class="chip C">C</span><span class="chip I">I</span></div>
+    <span class="eyebrow">AI governance · RACI</span>
+    <h1>ใครเป็นเจ้าของ AI ในองค์กร</h1>
+    <p class="lead">AI governance อยู่ที่ความรับผิดชอบก่อนนโยบาย ทุกกิจกรรมมีเจ้าของผลคนเดียว ทุกระบบ AI ที่ใช้จริงมีเจ้าของที่มีชื่อ และคนตรวจไม่ใช่คนสร้าง</p>
+  </header>
+
+  <section aria-labelledby="h-problem">
+    <div class="section-head"><span class="eyebrow">ปัญหา</span><h2 id="h-problem">ถ้า AI ทำพลาดพรุ่งนี้ ใครต้องตอบ</h2></div>
+    <div class="problem">
+      <div class="ask">
+        <span class="q"><span class="ms" aria-hidden="true">help</span>AI ปฏิเสธสินเชื่อผิด หรือข้อมูลลูกค้ารั่ว</span>
+        <p style="color:var(--muted);font-size:15px">คำตอบที่มักได้ยินในองค์กร</p>
+        <div class="answers"><span>"ทีม AI"</span><span>"IT"</span><span>"Security"</span><span>"Legal"</span><span>"ทุกคนช่วยกัน"</span></div>
+      </div>
+      <div class="verdict">
+        <b>ทุกคนรับผิดชอบ = ไม่มีใครรับผิดชอบ</b>
+        <p>องค์กรมีนโยบาย AI แต่ไม่มีตารางว่าใครทำ ใครเป็นเจ้าของผล ใครให้ความเห็น และใครแค่รับทราบ</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-raci">
+    <div class="section-head"><span class="eyebrow">เครื่องมือ</span><h2 id="h-raci">RACI สี่ตัวอักษร</h2></div>
+    <div class="raci">
+      <div class="letter R"><span class="big">R</span><span class="en">Responsible</span><p>คนลงมือทำงาน มีหลายคนได้</p></div>
+      <div class="letter A"><span class="big">A</span><span class="en">Accountable</span><p>เจ้าของผล ต้องตอบเมื่อผลผิด มีได้คนเดียวต่อกิจกรรม</p></div>
+      <div class="letter C"><span class="big">C</span><span class="en">Consulted</span><p>ให้ความเห็นก่อนตัดสิน</p></div>
+      <div class="letter I"><span class="big">I</span><span class="en">Informed</span><p>รับทราบหลังทำแล้ว</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-journey">
+    <div class="section-head"><span class="eyebrow">4 หมวดตามวงจร AI</span><h2 id="h-journey">เจ้าของผลขยับตามช่วงชีวิตของ AI</h2></div>
+    <div class="journey">
+      <span class="track" aria-hidden="true"></span>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">flag</span></span><span class="phase">Strategy &amp; Policy</span><span class="who">Board</span><p>กำหนดกลยุทธ์ ระดับความเสี่ยงที่รับได้ และอนุมัตินโยบาย AI</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">build</span></span><span class="phase">Build &amp; Buy</span><span class="who">Chief AI Officer</span><p>อนุมัติ use case และระดับความเสี่ยง ตรวจ vendor ส่วน Model Owner เป็นคนทำ</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">monitoring</span></span><span class="phase">Run &amp; Monitor</span><span class="who">Model Owner</span><p>คนกำกับในระบบจริง เฝ้าดู drift เป็นทั้งเจ้าของผลและคนทำ</p></div>
+      <div class="step"><span class="dot"><span class="ms" aria-hidden="true">verified</span></span><span class="phase">Assurance</span><span class="who">Internal Audit</span><p>ตรวจ control ของ AI อย่างอิสระ ส่วน CAIO รายงานความเสี่ยงต่อบอร์ด</p></div>
+    </div>
+    <p class="note-line">ความรับผิดชอบอยู่ใกล้คนที่รู้เรื่องที่สุดในแต่ละช่วง ส่วน Model Owner คือคนที่ทำงานมากที่สุดในตาราง จึงต้องมีอำนาจทางธุรกิจ ไม่ใช่แค่คนเขียนโมเดล</p>
+  </section>
+
+  <section aria-labelledby="h-matrix">
+    <div class="section-head"><span class="eyebrow">ตารางเต็ม</span><h2 id="h-matrix">13 กิจกรรม × 7 บทบาท</h2></div>
+    <div class="matrix-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="act">กิจกรรม</th>
+            <th>Board<small>ความเสี่ยงที่รับได้</small></th>
+            <th>CAIO<small>ดูแลโปรแกรม AI</small></th>
+            <th>Model Owner<small>เจ้าของระบบ</small></th>
+            <th>CISO<small>security</small></th>
+            <th>DPO<small>ข้อมูลส่วนบุคคล</small></th>
+            <th>Legal &amp; Compliance<small>กฎหมาย</small></th>
+            <th>Internal Audit<small>ตรวจอิสระ</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="8">STRATEGY &amp; POLICY</td></tr>
+          <tr><td class="act">กำหนดกลยุทธ์และระดับความเสี่ยงที่รับได้</td><td><span class="chip A">A</span></td><td><span class="chip R">R</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip I">I</span></td></tr>
+          <tr><td class="act">อนุมัตินโยบาย AI</td><td><span class="chip A">A</span></td><td><span class="chip R">R</span></td><td><span class="chip I">I</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td></tr>
+          <tr><td class="act">ดูแลทะเบียน AI ให้เป็นปัจจุบัน</td><td><span class="dash">—</span></td><td><span class="chip A">A</span></td><td><span class="chip R">R</span></td><td><span class="chip C">C</span></td><td><span class="chip I">I</span></td><td><span class="chip I">I</span></td><td><span class="chip I">I</span></td></tr>
+          <tr class="group"><td colspan="8">BUILD &amp; BUY</td></tr>
+          <tr><td class="act">อนุมัติ use case และระดับความเสี่ยง</td><td><span class="chip I">I</span></td><td><span class="chip A">A</span></td><td><span class="chip R">R</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="dash">—</span></td></tr>
+          <tr><td class="act">ประเมินผลกระทบข้อมูลส่วนบุคคล (DPIA)</td><td><span class="dash">—</span></td><td><span class="chip I">I</span></td><td><span class="chip AR">A/R</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="dash">—</span></td></tr>
+          <tr><td class="act">ตรวจสอบ vendor และโมเดล</td><td><span class="dash">—</span></td><td><span class="chip A">A</span></td><td><span class="chip R">R</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="dash">—</span></td></tr>
+          <tr><td class="act">ทดสอบ security และ red teaming</td><td><span class="dash">—</span></td><td><span class="chip I">I</span></td><td><span class="chip C">C</span></td><td><span class="chip AR">A/R</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+          <tr><td class="act">ทดสอบ bias และประสิทธิภาพ</td><td><span class="dash">—</span></td><td><span class="chip A">A</span></td><td><span class="chip R">R</span></td><td><span class="dash">—</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="dash">—</span></td></tr>
+          <tr class="group"><td colspan="8">RUN &amp; MONITOR</td></tr>
+          <tr><td class="act">คนกำกับในระบบจริง</td><td><span class="dash">—</span></td><td><span class="chip C">C</span></td><td><span class="chip AR">A/R</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="chip I">I</span></td></tr>
+          <tr><td class="act">เฝ้าดู drift และประสิทธิภาพ</td><td><span class="dash">—</span></td><td><span class="chip I">I</span></td><td><span class="chip AR">A/R</span></td><td><span class="chip C">C</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="dash">—</span></td></tr>
+          <tr><td class="act">รับมือ AI incident</td><td><span class="chip I">I</span></td><td><span class="chip A">A</span></td><td><span class="chip R">R</span></td><td><span class="chip R">R</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip I">I</span></td></tr>
+          <tr class="group"><td colspan="8">ASSURANCE</td></tr>
+          <tr><td class="act">รายงานความเสี่ยง AI ต่อบอร์ด</td><td><span class="chip I">I</span></td><td><span class="chip AR">A/R</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td></tr>
+          <tr><td class="act">ตรวจ control ของ AI อย่างอิสระ</td><td><span class="chip I">I</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip C">C</span></td><td><span class="chip AR">A/R</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="matrix-key"><span class="chip A">A</span>เจ้าของผล <span class="chip R">R</span>คนทำ <span class="chip AR">A/R</span>เป็นทั้งสอง <span class="chip C">C</span>ให้ความเห็น <span class="chip I">I</span>รับทราบ <span class="dash">—</span>ไม่เกี่ยว · ทุกบรรทัดมี A คนเดียว ตรวจแล้วครบ 13 บรรทัด</div>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <div class="section-head"><span class="eyebrow">จำ 3 ข้อ</span><h2 id="h-rules">หนึ่ง A ต่อบรรทัด · ทุกโมเดลมีเจ้าของไข้ · คนตรวจไม่สร้าง</h2></div>
+    <div class="rules">
+      <div class="rule"><span class="ms" aria-hidden="true">person</span><h3>หนึ่ง A ต่อบรรทัด</h3><p>เป็นเจ้าของร่วมกันเท่ากับไม่มีเจ้าของ คนทำมีหลายคนได้ แต่คนที่ต้องตอบมีคนเดียว</p></div>
+      <div class="rule"><span class="ms" aria-hidden="true">badge</span><h3>ทุกระบบ AI มี Model Owner</h3><p>เหมือนแพทย์เจ้าของไข้ ไม่มีชื่อเจ้าของ ห้ามขึ้นใช้งานจริง</p></div>
+      <div class="rule"><span class="ms" aria-hidden="true">shield_lock</span><h3>Audit ตรวจ ไม่สร้าง</h3><p>ให้ความเห็นได้ แต่ไม่เป็นคนสร้างหรือเจ้าของผล ความเป็นอิสระจึงยังอยู่</p></div>
+    </div>
+    <p class="note-line">ทีมเล็กก็ใช้ได้ คนเดียวถือหลายบทบาทได้ แต่ทุกบรรทัดต้องมีชื่อคน</p>
+  </section>
+
+  <section aria-labelledby="h-thai">
+    <div class="section-head"><span class="eyebrow">บริบทไทย</span><h2 id="h-thai">ต่อเข้ากับ three lines ของธนาคารได้ตรง</h2></div>
+    <div class="lines">
+      <div class="line"><span class="lbl">Line 1 · ธุรกิจ</span><h3>Model Owner</h3><p>เจ้าของความเสี่ยงของระบบ AI</p></div>
+      <div class="line"><span class="lbl">Line 2 · คุมและท้วง</span><h3>CISO · DPO · Legal &amp; Compliance</h3><p>ให้ความเห็นและ challenge ก่อนตัดสิน</p></div>
+      <div class="line"><span class="lbl">Line 3 · ตรวจอิสระ</span><h3>Internal Audit</h3><p>ตรวจ control ของ AI โดยไม่อยู่ในสายสร้าง</p></div>
+    </div>
+    <div class="thai">
+      <div class="fact ok"><span class="ms" aria-hidden="true">account_balance</span><div><h3>แนวทาง AI ของ ธปท. (ก.ย. 2568)</h3><p>ผู้ให้บริการทางการเงิน: บอร์ดและผู้บริหารระดับสูงรับผิดชอบ ลูกค้าต้องรู้ว่ากำลังคุยกับ AI และติดต่อพนักงานได้</p></div></div>
+      <div class="fact wait"><span class="ms" aria-hidden="true">schedule</span><div><h3>ร่าง พ.ร.บ. AI</h3><p>ยังอยู่ระหว่างรับฟังความเห็นและผลักดัน (ข่าวกลางปี 2569) อย่าพูดว่ากฎหมายบังคับใช้แล้ว</p></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-gaps">
+    <div class="section-head"><span class="eyebrow">ก่อนใช้ตารางนี้</span><h2 id="h-gaps">สิ่งที่ตารางยังไม่มี ต้องเติมเอง</h2></div>
+    <div class="gaps">
+      <div class="gapc"><span class="ms" aria-hidden="true">warning</span><h3>ฝ่ายบริหารความเสี่ยง (CRO)</h3><p>ในธนาคารคือ line 2 หลัก แต่ไม่อยู่ในตาราง</p></div>
+      <div class="gapc"><span class="ms" aria-hidden="true">storefront</span><h3>Vendor · จัดซื้อ · HR</h3><p>AI ส่วนมากมากับ SaaS และพนักงานใช้เอง ตารางเน้นระบบที่ทีมสร้าง</p></div>
+      <div class="gapc"><span class="ms" aria-hidden="true">groups</span><h3>CAIO ถือ A หลายบรรทัด</h3><p>เสี่ยงเป็นคอขวด แบ่งอนุมัติตามระดับความเสี่ยง และเติมตำแหน่งที่มีจริงถ้ายังไม่มี CAIO</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-first">
+    <div class="first">
+      <span class="ms" aria-hidden="true">checklist</span>
+      <div>
+        <h2 id="h-first">ทำพรุ่งนี้ได้เลย</h2>
+        <p>ไล่ดูระบบ AI ที่ใช้งานจริงทุกตัว รวมที่ซื้อจาก vendor แล้วเขียนชื่อ Model Owner หนึ่งคนต่อหนึ่งระบบ</p>
+        <p class="sub">ระบบที่เขียนชื่อไม่ได้ คือความเสี่ยงอันดับแรก</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <blockquote>ถ้าโมเดลพังพรุ่งนี้ ต้องรู้ทันทีว่าโทรหาใคร</blockquote>
+    <p class="src">ที่มา: โน้ต "ใครเป็นเจ้าของ AI ในองค์กร — RACI สำหรับ AI governance" (คลังความรู้, 12 พ.ย. 2569) จาก infographic ของ Greg Coquillo · แนวทาง ธปท. ยืนยันผ่านบทสรุปของ Tilleke &amp; Gibbins · สถานะร่าง พ.ร.บ. AI ยังไม่ได้ยืนยัน</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

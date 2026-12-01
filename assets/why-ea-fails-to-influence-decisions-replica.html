@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why EA Fails to Influence (Replica)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Base styles reused from the EA–CEO/CIO/CFO replica (same author series). Layout spec for this page:
+   Navy band title (yellow tail "Fails to Influence Business Decisions"); badge right.
+   Row1 [1 context 24 | 2 why fails 25 (red x) | 3 impact 23 (warning) | 4 influential EA 28 (green check)]
+   Row2 [5 framework 21 (6 coloured icon tiles) | 6 strategy-to-execution 54 (5 chevrons, OKR box left, EA model + intelligence centre, impact box right) | 7 governance 25 (6 icon rows)]
+   Row3 [8 use cases 36 (table) | 9 financial 31 (table) | 10 roadmap 33 (4 chevrons + bullets)]
+   Row4 [11 KPI dashboard 62 (8 tiles) | 12 outcomes 38 (2-col checks)]; disclaimer bar yellow.
+   Old spec: wide landscape dashboard ~1670px, pale background.
+   Navy title band: white bold title with yellow tail "Influences the CEO, CIO and CFO", white subtitle; badge top-right (EA · Strategy & Business Alignment).
+   Row 1: [1 Context 25% | 2 Why 18% | 3 Expectations 24% (CEO green / CIO blue / CFO purple sub-cards) | 4 Value 33% (6 icon stats)]
+   Row 2: [5 Function design 39% (3 sub-columns: organization, capability model, operating model) | 6 Influence 27% (triangle CEO top green, CIO bottom-left blue, CFO bottom-right purple, yellow EA circle centre, labelled arrows) | 7 Maturity 34% (5 chevrons blue→green→green→orange→purple + KPI table)]
+   Row 3: [8 Financial 22% | 9 Roadmap 38% (4 chevrons blue, green, orange, purple + bullets) | 10 Scorecard 23% (table) | 11 Governance 17% (4 icon rows)]
+   Row 4: [12 Takeaways 32% | The Outcome 39% (yellow) | Indicative 24-Month Impact 29% (pale green)]
+   Navy disclaimer bar with warning icon. Every panel: rounded, thin blue border, navy gradient header bar with numbered title. */
+:root { --navy:#13295a; --hd1:#163a86; --hd2:#2a5cb8; --pan:#f4f8fe; --pb:#9db7e2; --ink:#0f1a2e; --muted:#3a4558; --ck:#1f8f3a;
+  --ceo:#1e7d32; --cio:#1f5fbf; --cfo:#6a35b8; --or:#e86a1c; --yel:#ffd83a; }
+* { box-sizing:border-box; }
+body { margin:0; background:#e8edf5; color:var(--ink); font-family:"Google Sans","Prompt",sans-serif; }
+.ms { font-family:"Material Symbols Rounded"; font-weight:400; font-style:normal; line-height:1; letter-spacing:normal; white-space:nowrap; -webkit-font-smoothing:antialiased; }
+.canvas { max-width:1680px; margin:0 auto; background:#fff; padding:0 max(10px,env(safe-area-inset-right,0px)) 10px max(10px,env(safe-area-inset-left,0px)); display:grid; gap:8px; }
+.band { background:var(--navy); color:#fff; margin:0 -10px; padding:10px 18px 10px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; }
+.band h1 { margin:0; font-size:34px; line-height:1.1; text-align:center; } .band h1 em { font-style:normal; color:var(--yel); }
+.band p { margin:4px 0 0; font-size:18px; text-align:center; }
+.badge { border:1.5px solid #fff; border-radius:8px; padding:6px 10px; display:flex; gap:8px; align-items:center; font-size:13px; line-height:1.2; }
+.badge .ms { font-size:30px; }
+.row { display:grid; gap:8px; align-items:stretch; }
+.r1 { grid-template-columns:25fr 18fr 24fr 33fr; } .r2 { grid-template-columns:39fr 27fr 34fr; } .r3 { grid-template-columns:22fr 38fr 23fr 17fr; } .r4 { grid-template-columns:32fr 39fr 29fr; }
+.p { border:1.5px solid var(--pb); background:var(--pan); border-radius:10px; overflow:hidden; display:grid; grid-template-rows:auto 1fr; min-width:0; }
+.p > h2 { margin:0; background:linear-gradient(90deg,var(--hd1),var(--hd2)); color:#fff; font-size:15.5px; font-weight:700; padding:5px 10px; }
+.p > h2 small { font-weight:400; font-size:13px; }
+.b { padding:8px; min-width:0; }
+.stats { display:grid; gap:4px; }
+.stats.s6 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.st { display:grid; justify-items:center; text-align:center; gap:2px; border-left:1px solid #cdd8ea; padding:2px; }
+.st:first-child { border-left:0; }
+.st .ms { font-size:34px; color:var(--hd1); }
+.st b { font-size:18px; font-variant-numeric:tabular-nums; line-height:1.1; } .st span { font-size:12px; color:var(--muted); line-height:1.2; }
+.st.c1 .ms, .st.c1 b { color:var(--ck); } .st.c2 .ms, .st.c2 b { color:var(--or); } .st.c3 .ms, .st.c3 b { color:#2f8a3e; } .st.c4 .ms, .st.c4 b { color:#e2452a; } .st.c5 .ms, .st.c5 b { color:var(--cio); } .st.c6 .ms, .st.c6 b { color:#1d8a45; }
+.cl { margin:0; padding:0; list-style:none; display:grid; gap:4px; font-size:13px; line-height:1.25; }
+.cl li { display:grid; grid-template-columns:18px minmax(0,1fr); gap:6px; }
+.cl li::before { content:"\2713"; width:16px; height:16px; border-radius:50%; background:var(--ck); color:#fff; font-size:11px; display:grid; place-items:center; }
+.exp { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.ex { border-radius:8px; padding:6px; background:#eef6ee; display:grid; gap:4px; align-content:start; }
+.ex.cio { background:#eaf1fc; } .ex.cfo { background:#f2ecfb; }
+.ex h3 { margin:0; text-align:center; font-size:14px; line-height:1.15; color:var(--ceo); } .ex.cio h3 { color:var(--cio); } .ex.cfo h3 { color:var(--cfo); }
+.ex h3 .ms { display:block; font-size:28px; }
+.ex ul { margin:0; padding-left:14px; font-size:12px; line-height:1.3; }
+.d3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.dc h3 { margin:0 0 6px; background:var(--hd1); color:#fff; border-radius:6px; text-align:center; font-size:14px; padding:4px; line-height:1.2; }
+.dc h3 small { display:block; font-weight:400; font-size:12px; }
+.dc.g h3 { background:var(--ceo); }
+.it { display:grid; grid-template-columns:28px minmax(0,1fr); gap:6px; align-items:center; font-size:12.5px; line-height:1.2; padding:4px; border-bottom:1px solid #d5dff0; background:#fff; border-radius:6px; margin-bottom:4px; }
+.it b { font-size:13px; } .it small { display:block; font-size:11.5px; color:var(--muted); }
+.it .ms { font-size:24px; color:var(--hd1); } .dc.g .it .ms { color:var(--ceo); }
+.tri { position:relative; height:100%; min-height:270px; }
+.node { position:absolute; color:#fff; border-radius:8px; text-align:center; padding:6px 12px; font-size:12.5px; line-height:1.2; }
+.node b { display:block; font-size:20px; }
+.node.ceo { background:var(--ceo); left:50%; top:4px; transform:translateX(-50%); }
+.node.cio { background:var(--cio); left:4px; bottom:4px; } .node.cfo { background:var(--cfo); right:4px; bottom:4px; }
+.ea { position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:118px; height:118px; border-radius:50%; background:var(--yel); border:4px solid #f0b400; display:grid; place-content:center; text-align:center; font-weight:800; font-size:16px; line-height:1.15; color:var(--hd1); }
+.lab { position:absolute; font-size:11.5px; text-align:center; line-height:1.2; font-weight:600; color:var(--ink); }
+.lab.a { left:50%; top:30%; transform:translateX(8px); } .lab.b { left:6%; top:44%; } .lab.c { right:5%; top:44%; }
+.tri svg { position:absolute; inset:0; width:100%; height:100%; }
+.chev { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; }
+.chev.c4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.cv { color:#fff; text-align:center; font-size:12.5px; line-height:1.15; padding:5px 14px 5px 10px; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%); font-weight:700; }
+.cv small { display:block; font-weight:400; font-size:11.5px; }
+.cv.k1 { background:#1f5fbf; } .cv.k2 { background:#2f8fd0; } .cv.k3 { background:#1f8f3a; } .cv.k4 { background:var(--or); } .cv.k5 { background:var(--cfo); }
+.under { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; font-size:11.5px; line-height:1.25; margin:4px 0 6px; }
+.under.u4 { grid-template-columns:repeat(4,minmax(0,1fr)); font-size:12px; }
+.under ul { margin:0; padding-left:12px; }
+table.k { width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+table.k th { background:var(--hd1); color:#fff; text-align:left; padding:3px 6px; font-weight:600; font-size:12px; }
+table.k td { padding:3px 6px; border-bottom:1px solid #d5dff0; background:#fff; }
+table.k td.imp { color:var(--ck); font-weight:700; }
+.fin { display:grid; gap:4px; }
+.fin div { display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:6px; align-items:center; font-size:13px; background:#fff; border-radius:6px; padding:4px 6px; }
+.fin .ms { font-size:22px; color:var(--ck); } .fin b { font-weight:700; text-align:right; font-size:13.5px; line-height:1.15; } .fin b small { display:block; color:var(--ck); font-size:11.5px; }
+.gv { display:grid; gap:6px; }
+.gv div { display:grid; grid-template-columns:30px minmax(0,1fr); gap:6px; align-items:center; font-size:13px; line-height:1.2; }
+.gv .ms { font-size:26px; color:var(--cfo); } .gv small { display:block; font-size:11.5px; color:var(--muted); }
+.out { border:2px solid #e9c43a; background:#fff7cf; border-radius:10px; display:grid; grid-template-columns:auto auto minmax(0,1fr); gap:12px; align-items:center; padding:10px 14px; }
+.out .ms { font-size:44px; color:#d63a2a; } .out b { font-size:22px; color:var(--navy); line-height:1.1; } .out span { font-size:14px; }
+.ind { border:2px solid #8dcb8f; background:#eff8ee; border-radius:10px; padding:8px 12px; display:grid; gap:4px; }
+.ind b { font-size:16px; } .ind ul { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:3px 12px; font-size:13px; }
+.ind li::before { content:"\2713  "; color:var(--ck); font-weight:700; }
+.disc { background:var(--navy); color:#fff; margin:0 -10px; padding:7px 18px; font-size:12.5px; display:flex; gap:8px; align-items:center; }
+.disc .ms { color:var(--yel); font-size:20px; } .disc b { font-size:14px; }
+.credit { margin:0; text-align:center; font-size:12px; color:#666; }
+
+@media (max-width:1100px) {
+  .r1, .r2, .r3, .r4 { grid-template-columns:1fr; }
+  .band { grid-template-columns:1fr; } .band h1 { font-size:24px; } .band p { font-size:14px; } .badge { justify-self:center; }
+  .stats.s6 { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:8px; } .st:nth-child(4) { border-left:0; }
+  .out { grid-template-columns:auto minmax(0,1fr); } .out span { grid-column:1 / -1; }
+}
+@media (max-width:600px) {
+  .exp, .d3 { grid-template-columns:1fr; }
+  .chev, .chev.c4 { grid-template-columns:1fr; } .cv { clip-path:none; border-radius:6px; }
+  .under, .under.u4 { grid-template-columns:1fr 1fr; }
+  .ind ul { grid-template-columns:1fr; }
+  .tbl-wrap { overflow-x:auto; }
+  .lab { display:none; } .tri { min-height:300px; } .ea { width:104px; height:104px; font-size:14px; }
+}
+</style>
+</head>
+<body>
+
+<style>
+.r1 { grid-template-columns:24fr 25fr 23fr 28fr; } .r2 { grid-template-columns:21fr 54fr 25fr; } .r3 { grid-template-columns:36fr 31fr 33fr; } .r4 { grid-template-columns:62fr 38fr; }
+.cl.x li::before { content:"\2715"; background:#d93025; }
+.cl.w li::before { content:"!"; background:none; color:#d93025; border:1.5px solid #d93025; border-radius:3px; font-weight:700; }
+.fw { display:grid; gap:5px; }
+.fw div { display:grid; grid-template-columns:36px minmax(0,1fr); gap:8px; align-items:center; font-size:12.5px; line-height:1.2; background:#fff; border-radius:6px; padding:4px; }
+.fw .tile { width:36px; height:36px; border-radius:7px; display:grid; place-items:center; color:#fff; } .fw .tile .ms { font-size:22px; }
+.fw b { font-size:13.5px; display:block; }
+.s2e .chev5 { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; margin-bottom:8px; }
+.s2e .cv.k6 { background:#e8722a; }
+.s2e .mid3 { display:grid; grid-template-columns:24% minmax(0,1fr) 24%; gap:8px; align-items:start; }
+.okr { border:1.5px solid var(--pb); background:#fff; border-radius:8px; padding:6px; display:grid; gap:4px; font-size:12.5px; }
+.okr h3 { margin:0; font-size:13.5px; text-align:center; color:var(--hd1); } .okr.g { border-color:#8dcb8f; } .okr.g h3 { color:var(--ck); }
+.okr div { display:grid; grid-template-columns:22px minmax(0,1fr); gap:4px; align-items:center; } .okr .ms { font-size:18px; color:var(--hd1); } .okr.g .ms { color:var(--ck); }
+.eam h3 { margin:0 0 4px; background:var(--hd1); color:#fff; border-radius:6px; text-align:center; font-size:13.5px; padding:4px; }
+.eam .q4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-bottom:8px; }
+.eam .q4 div, .eam .q7 div { background:#fff; border:1px solid var(--pb); border-radius:6px; text-align:center; font-size:11.5px; line-height:1.2; padding:4px 2px; display:grid; justify-items:center; gap:2px; }
+.eam .q4 b { font-size:12px; } .eam .ms { font-size:20px; color:var(--hd1); }
+.eam .q7 { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
+.eam h3.i { background:#2f6fd0; }
+table.k td.dn { color:var(--ck); font-weight:700; }
+.kp { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:0; }
+.kp div { display:grid; justify-items:center; text-align:center; gap:3px; border-left:1px solid #cdd8ea; padding:2px 4px; font-size:12.5px; line-height:1.2; }
+.kp div:first-child { border-left:0; } .kp .ms { font-size:28px; color:var(--ck); } .kp b { font-size:13px; } .kp small { color:var(--hd1); font-weight:700; font-size:12px; }
+.oc { display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; }
+.disc2 { background:#fff4cc; border:1.5px solid #e9c43a; border-radius:8px; padding:6px 14px; font-size:12.5px; display:flex; gap:8px; align-items:center; }
+.disc2 .ms { color:#d39b00; font-size:20px; }
+@media (max-width:1100px) { .r1,.r2,.r3,.r4 { grid-template-columns:1fr; } .s2e .mid3 { grid-template-columns:1fr; } .kp { grid-template-columns:repeat(4,minmax(0,1fr)); row-gap:10px; } .kp div:nth-child(5) { border-left:0; } }
+@media (max-width:600px) { .s2e .chev5 { grid-template-columns:1fr; } .eam .q4 { grid-template-columns:1fr 1fr; } .eam .q7 { grid-template-columns:repeat(4,minmax(0,1fr)); } .oc { grid-template-columns:1fr; } .kp { grid-template-columns:1fr 1fr; } .kp div { border-left:0; } }
+</style>
+<main class="canvas">
+  <header class="band">
+    <div><h1>Why Enterprise Architecture <em>Fails to Influence Business Decisions</em></h1>
+      <p>และวิธีแก้ด้วย Enterprise Architecture ที่สอดคล้องกับกลยุทธ์และขับเคลื่อนด้วยมูลค่า</p></div>
+    <div class="badge"><span class="ms" aria-hidden="true">track_changes</span><span>Enterprise Architecture Strategy &amp; Business Alignment<br>เชื่อมกลยุทธ์องค์กรกับสถาปัตยกรรมที่ลงมือได้</span></div>
+  </header>
+
+  <div class="row r1">
+    <section class="p"><h2>1. Executive Context <small>(องค์กรสมมติ)</small></h2><div class="b stats s6">
+      <div class="st"><span class="ms" aria-hidden="true">bar_chart</span><b>$3.8B</b><span>รายได้ต่อปี</span></div>
+      <div class="st"><span class="ms" aria-hidden="true">groups</span><b>52,000</b><span>พนักงาน</span></div>
+      <div class="st"><span class="ms" aria-hidden="true">layers</span><b>1,240</b><span>แอป</span></div>
+      <div class="st"><span class="ms" aria-hidden="true">cloud</span><b>$300M</b><span>งบ IT ต่อปี</span></div>
+      <div class="st"><span class="ms" aria-hidden="true">public</span><b>18</b><span>ประเทศ</span></div>
+      <div class="st"><span class="ms" aria-hidden="true">trending_up</span><b>12%</b><span>EBITDA margin</span></div>
+    </div></section>
+    <section class="p"><h2>2. Why EA Fails to Influence Business Decisions</h2><div class="b"><ul class="cl x">
+      <li>ถูกมองเป็นงานเอกสารเทคโนโลยี ไม่ใช่ผู้ช่วยธุรกิจ</li><li>ผูกกับกลยุทธ์ การเติบโต และผลการเงินน้อย</li><li>งานช้า ซับซ้อน และหนักทฤษฎี</li><li>ธุรกิจมีส่วนร่วมและเป็นเจ้าของร่วมน้อย</li><li>ไม่มีการวัดมูลค่าหรือ ROI ที่ชัด</li><li>ทำงานแยกจาก product การเงิน และปฏิบัติการ</li><li>ไม่มีข้อมูลสดเรื่องต้นทุน ความเสี่ยง มูลค่า และทางเลือกการลงทุน</li>
+    </ul></div></section>
+    <section class="p"><h2>3. Impact of Misaligned EA <small>(Typical)</small></h2><div class="b"><ul class="cl w">
+      <li>ต้นทุนปฏิบัติการเทคโนโลยีสูงขึ้น 10–20%</li><li>แอปซ้ำซ้อนและซับซ้อน 20–40%</li><li>ออกสู่ตลาดช้าลง 15–25%</li><li>ผลตอบแทนการลงทุนต่ำ (≤ 1.5×)</li><li>technical debt สูง (≥ 25% ของพอร์ต)</li><li>การเปลี่ยนแปลงล้มเหลวและความเสี่ยงสูงขึ้น</li><li>พลาดโอกาสรายได้และนวัตกรรม</li>
+    </ul></div></section>
+    <section class="p"><h2>4. What a Business-Influential EA Looks Like</h2><div class="b"><ul class="cl">
+      <li>ผูกกับกลยุทธ์องค์กรและ OKR โดยตรง</li><li>ขับเคลื่อนรายได้ ต้นทุน ความเสี่ยง และผลต่อลูกค้า</li><li>ให้ทางเลือกที่พร้อมตัดสินใจพร้อมผลกระทบ</li><li>ฝังอยู่ในการตัดสินใจลงทุน product และพอร์ต</li><li>ใช้ข้อมูลสถาปัตยกรรมและมูลค่าแบบ real-time</li><li>เป็นเจ้าของร่วมระหว่างธุรกิจ เทคโนโลยี และการเงิน</li><li>วัดด้วยมูลค่า ROI และผลต่อ EBITDA</li>
+    </ul></div></section>
+  </div>
+
+  <div class="row r2">
+    <section class="p"><h2>5. EA Strategy &amp; Business Alignment Framework</h2><div class="b fw">
+      <div><span class="tile" style="background:#1f5fbf"><span class="ms" aria-hidden="true">track_changes</span></span><span><b>1. Strategy Alignment</b>แปลงกลยุทธ์เป็นเจตนาด้านสถาปัตยกรรม</span></div>
+      <div><span class="tile" style="background:#6a35b8"><span class="ms" aria-hidden="true">account_tree</span></span><span><b>2. Business Capability Design</b>แมปและปรับ value stream กับ capability</span></div>
+      <div><span class="tile" style="background:#1d8aa0"><span class="ms" aria-hidden="true">hub</span></span><span><b>3. Target Architecture</b>สถาปัตยกรรมที่พร้อมอนาคตและสอดคล้องธุรกิจ</span></div>
+      <div><span class="tile" style="background:#1f8f3a"><span class="ms" aria-hidden="true">bar_chart</span></span><span><b>4. Investment &amp; Prioritization</b>ผูกกับ business case, ROI และ value realization</span></div>
+      <div><span class="tile" style="background:#e8722a"><span class="ms" aria-hidden="true">settings</span></span><span><b>5. Execution &amp; Adoption</b>ส่งมอบผ่าน roadmap ที่มี governance และวัดได้</span></div>
+      <div><span class="tile" style="background:#d93025"><span class="ms" aria-hidden="true">trending_up</span></span><span><b>6. Value Realization</b>ติดตามผลธุรกิจ การเงิน และปฏิบัติการ (เช่น EBITDA)</span></div>
+    </div></section>
+    <section class="p s2e"><h2>6. Strategy-to-Execution: EA Business Alignment Operating Model</h2><div class="b">
+      <div class="chev5"><div class="cv k1">Enterprise Strategy<small>(จะแข่งที่ไหน)</small></div><div class="cv k2">Business Objectives<small>(โต ต้นทุน ความเสี่ยง CX)</small></div><div class="cv k5">Architecture Strategy<small>(capability, platform, data, AI)</small></div><div class="cv k3">Execution<small>(program, product, platform)</small></div><div class="cv k6">Business Outcomes<small>(รายได้ margin EBITDA resilience)</small></div></div>
+      <div class="mid3">
+        <div class="okr"><h3>Enterprise Strategy &amp; OKRs<br><small>(สมมติ)</small></h3>
+          <div><span class="ms" aria-hidden="true">trending_up</span>Revenue growth: +5–10%</div><div><span class="ms" aria-hidden="true">database</span>EBITDA margin: 12% → 16%</div><div><span class="ms" aria-hidden="true">settings</span>Operating cost: −20–30%</div><div><span class="ms" aria-hidden="true">speed</span>Time-to-market: −40–60%</div><div><span class="ms" aria-hidden="true">shield</span>Risk &amp; compliance: ≥ 95%</div><div><span class="ms" aria-hidden="true">groups</span>Customer NPS: +10–15 pts</div></div>
+        <div class="eam"><h3>Enterprise Architecture Operating Model</h3>
+          <div class="q4"><div><span class="ms" aria-hidden="true">groups</span><b>Business Architecture</b>value stream, capability, operating model</div><div><span class="ms" aria-hidden="true">deployed_code</span><b>Application Architecture</b>พอร์ต ลดแอป modernization</div><div><span class="ms" aria-hidden="true">database</span><b>Data &amp; AI Architecture</b>data product, analytics, AI, governance</div><div><span class="ms" aria-hidden="true">hub</span><b>Technology Architecture</b>cloud, platform, integration, security</div></div>
+          <h3 class="i">Architecture Intelligence &amp; Decisioning</h3>
+          <div class="q7"><div><span class="ms" aria-hidden="true">database</span>Portfolio Insights</div><div><span class="ms" aria-hidden="true">share</span>Dependency &amp; Impact</div><div><span class="ms" aria-hidden="true">search</span>Scenario Analysis</div><div><span class="ms" aria-hidden="true">psychology</span>AI / GenAI Recs</div><div><span class="ms" aria-hidden="true">monitoring</span>Cost &amp; Value Analytics</div><div><span class="ms" aria-hidden="true">shield</span>Risk &amp; Compliance</div><div><span class="ms" aria-hidden="true">layers</span>Investment Prioritization</div></div></div>
+        <div class="okr g"><h3>Business Impact<br><small>(12–24 เดือน, สมมติ)</small></h3>
+          <div><span class="ms" aria-hidden="true">database</span>Revenue uplift: +5–10%</div><div><span class="ms" aria-hidden="true">trending_up</span>EBITDA: +3–6 pp</div><div><span class="ms" aria-hidden="true">settings</span>Technology cost: −20–30%</div><div><span class="ms" aria-hidden="true">fast_forward</span>Time-to-market: −40–60%</div><div><span class="ms" aria-hidden="true">verified_user</span>Compliance &amp; risk: ≥ 95%</div><div><span class="ms" aria-hidden="true">groups</span>Customer NPS: +10–15 pts</div></div>
+      </div>
+    </div></section>
+    <section class="p"><h2>7. Business-Aligned EA Governance</h2><div class="b gv">
+      <div><span class="ms" aria-hidden="true">account_tree</span><span><b>EA Steering Committee</b><small>CxO: CEO/CFO/CIO/COO กำกับกลยุทธ์ การลงทุน และมูลค่า</small></span></div>
+      <div><span class="ms" aria-hidden="true">groups</span><span><b>Architecture Review Board</b><small>ตัวแทนธุรกิจ การเงิน product และเทคโนโลยี</small></span></div>
+      <div><span class="ms" aria-hidden="true">track_changes</span><span><b>Architecture Decision Framework</b><small>เกณฑ์ value, cost, risk, speed, compliance</small></span></div>
+      <div><span class="ms" aria-hidden="true">settings</span><span><b>Portfolio &amp; Investment Linkage</b><small>ผูกกับ PPM, TBM และการจัดสรรเงินลงทุน</small></span></div>
+      <div><span class="ms" aria-hidden="true">bar_chart</span><span><b>Value Realization Office</b><small>ติดตาม ROI, EBITDA และผลธุรกิจ</small></span></div>
+      <div><span class="ms" aria-hidden="true">shield</span><span><b>Operating Model &amp; RACI</b><small>เจ้าของ ความรับผิด และการนำไปใช้ที่ชัด</small></span></div>
+    </div></section>
+  </div>
+
+  <div class="row r3">
+    <section class="p"><h2>8. Business Use Cases &amp; Value <small>(สมมติ)</small></h2><div class="b tbl-wrap"><table class="k"><thead><tr><th>Use Case</th><th>EA Focus</th><th>Investment</th><th>Business Impact (12–24M)</th></tr></thead><tbody>
+      <tr><td><b>Application rationalization</b></td><td>พอร์ตและ lifecycle</td><td>$10M</td><td>ลดแอป 30–50% · ประหยัด $12–18M</td></tr>
+      <tr><td><b>Cloud optimization</b></td><td>infra, platform, cost</td><td>$8M</td><td>ลดค่า cloud 20–35% · ประหยัด $8–14M</td></tr>
+      <tr><td><b>Data &amp; AI enablement</b></td><td>data, analytics, AI</td><td>$15M</td><td>รายได้ +5–10% · EBITDA +1–2 pp</td></tr>
+      <tr><td><b>Process reengineering</b></td><td>value stream, automation</td><td>$8M</td><td>cycle time −30–50% · ประหยัด $6–12M</td></tr>
+      <tr><td><b>Integration modernization</b></td><td>API, platform, ecosystem</td><td>$7M</td><td>เร็วขึ้น 40–60% · productivity +10–15%</td></tr>
+      <tr><td><b>Security &amp; compliance</b></td><td>risk, regulatory, Zero Trust</td><td>$5M</td><td>compliance ≥ 95% · ความเสี่ยง −30–50%</td></tr>
+    </tbody></table></div></section>
+    <section class="p"><h2>9. Financial Impact Summary <small>(สมมติ)</small></h2><div class="b tbl-wrap"><table class="k"><thead><tr><th>Metric</th><th>Current</th><th>Target (12–24M)</th><th>Impact</th></tr></thead><tbody>
+      <tr><td>Annual IT spend</td><td>$300M</td><td>$210M–$240M</td><td class="dn">20–30% ↓</td></tr>
+      <tr><td>EBITDA margin</td><td>12%</td><td>15%–18%</td><td class="dn">+3–6 pp ↑</td></tr>
+      <tr><td>Application portfolio</td><td>1,240</td><td>620–870</td><td class="dn">30–50% ↓</td></tr>
+      <tr><td>Technical debt (portfolio)</td><td>28%</td><td>≤ 12%</td><td class="dn">−16 pp ↓</td></tr>
+      <tr><td>Time-to-market (avg.)</td><td>12 weeks</td><td>6–8 weeks</td><td class="dn">40–60% ↓</td></tr>
+      <tr><td>Investment ROI (EA programs)</td><td>1.2×</td><td>2.5×–4.0×</td><td class="dn">≥ 2.1× ↑</td></tr>
+      <tr><td>Cost-to-serve (per transaction)</td><td>$1.00</td><td>$0.70–$0.80</td><td class="dn">20–30% ↓</td></tr>
+    </tbody></table></div></section>
+    <section class="p"><h2>10. 12–24 Month Execution Roadmap</h2><div class="b">
+      <div class="chev c4"><div class="cv k1">Phase 1 (0–3 M)<small>Align &amp; Baseline</small></div><div class="cv k5">Phase 2 (3–6 M)<small>Design &amp; Plan</small></div><div class="cv k3">Phase 3 (6–12 M)<small>Execute &amp; Deliver</small></div><div class="cv k4">Phase 4 (12–24 M)<small>Scale &amp; Optimize</small></div></div>
+      <div class="under u4">
+        <ul><li>ยืนยันกลยุทธ์และ OKR</li><li>ตั้ง EA operating model และ governance</li><li>ทำ baseline (แอป ข้อมูล infra ต้นทุน)</li><li>หาคันโยกมูลค่าและเรื่องที่ต้องทำก่อน</li></ul>
+        <ul><li>สถาปัตยกรรมเป้าหมายและ capability roadmap</li><li>ทำ business case พร้อม ROI และผลต่อ EBITDA</li><li>จัดลำดับโปรแกรม (แอป ข้อมูล cloud)</li><li>ตั้งตัวชี้วัดและการติดตามมูลค่า</li></ul>
+        <ul><li>ทำโปรแกรม modernization ลำดับแรก</li><li>ลดแอป ทำ cloud และ AI</li><li>ผูกกับการวางแผน product และการลงทุน</li><li>ติดตาม value realization</li></ul>
+        <ul><li>ขยายทั่วองค์กรและหน่วยธุรกิจ</li><li>ฝัง architecture intelligence แบบ real-time</li><li>ปรับต้นทุน ความเสี่ยง และประสิทธิภาพ</li><li>สร้างผลต่อ EBITDA และปรับปรุงต่อเนื่อง</li></ul>
+      </div>
+    </div></section>
+  </div>
+
+  <div class="row r4">
+    <section class="p"><h2>11. EA KPI Dashboard <small>(Baseline → Target)</small></h2><div class="b kp">
+      <div><span class="ms" aria-hidden="true">bar_chart</span><b>EBITDA Margin</b>12% → 15–18%<small>(+3–6 pp)</small></div>
+      <div><span class="ms" aria-hidden="true">database</span><b>Tech Cost / Revenue</b>7.9% → 5.5–6.5%<small>(−20–30%)</small></div>
+      <div><span class="ms" aria-hidden="true">layers</span><b>Apps in Portfolio</b>1,240 → ≤ 870<small>(−30–50%)</small></div>
+      <div><span class="ms" aria-hidden="true">bolt</span><b>Time-to-Market</b>12 wks → ≤ 6 wks<small>(−40–60%)</small></div>
+      <div><span class="ms" aria-hidden="true">settings</span><b>Process Automation</b>20% → 50–70%<small>(+30–50 pp)</small></div>
+      <div><span class="ms" aria-hidden="true">verified_user</span><b>Compliance Coverage</b>82% → ≥ 95%<small>(+13 pp)</small></div>
+      <div><span class="ms" aria-hidden="true">track_changes</span><b>Investment ROI</b>1.2x → 2.5–4.0x<small>(≥ 2.1x)</small></div>
+      <div><span class="ms" aria-hidden="true">groups</span><b>Customer NPS</b>+10–15 pts<small>(ดีขึ้น)</small></div>
+    </div></section>
+    <section class="p"><h2>12. Business Outcomes &amp; Strategic Impact</h2><div class="b"><ul class="cl oc">
+      <li>เปลี่ยนการลงทุนสถาปัตยกรรมเป็นผลต่อ EBITDA ที่วัดได้</li><li>รายได้และ gross margin โตขึ้น</li><li>ภูมิทัศน์เทคโนโลยีที่เรียบง่ายและคุ้มต้นทุน</li><li>ความเสี่ยง ความปลอดภัย และการกำกับดีขึ้น</li><li>ลงมือโครงการกลยุทธ์ได้เร็วขึ้น</li><li>คล่องตัว มีนวัตกรรม และ resilience มากขึ้น</li><li>องค์กรที่สอดคล้องกับกลยุทธ์และพร้อมอนาคต</li>
+    </ul></div></section>
+  </div>
+  <div class="disc2"><span class="ms" aria-hidden="true">warning</span><span><b>Disclaimer:</b> ตัวเลขการเงิน เปอร์เซ็นต์ ระยะเวลา และประโยชน์ทั้งหมดเป็นสถานการณ์สมมติขององค์กรขนาดใหญ่ทั่วไป ผลจริงขึ้นกับอุตสาหกรรม โมเดลธุรกิจ ความพร้อม และขอบเขตงาน</span></div>
+  <p class="credit">ฉบับภาษาไทย ตามเลย์เอาต์และสีของ "Why Enterprise Architecture Fails to Influence Business Decisions" · ผู้เขียนไม่ระบุ · ตัวเลขคงไว้ตามต้นฉบับ (บางจุดไม่ตรงกัน ดูหน้าอธิบาย)</p>
+</main>
+
+</body>
+</html>

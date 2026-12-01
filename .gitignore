@@ -1,0 +1,30 @@
+# macOS/editor noise
+.DS_Store
+Thumbs.db
+.obsidian/
+.vscode/
+
+# Python/runtime artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.duckdb
+*.gpickle
+*.msgpack
+*.log
+
+# Generated data/build output
+**/target/
+**/dist/
+content/
+public/
+node_modules/
+.quartz/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key

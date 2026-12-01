@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinOps Value Realization</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: utility-meter ledger — question shift, Inform→Optimize→Operate loop, one unit-economics worked example drawn to scale, showback vs chargeback, savings ladder in the right order, 6-step value realization, number checks, first moves */
+:root {
+  --bg: #f1f4f3;
+  --surface: #ffffff;
+  --ink: #17231f;
+  --muted: #59685f;
+  --line: #d4ddd8;
+  --spend: #2b5d8c;
+  --unit: #0d7d63;
+  --value: #8a5a0f;
+  --spend-tint: #e5edf5;
+  --unit-tint: #e0f2ec;
+  --value-tint: #f6ecda;
+  --good: #2e7d40;
+  --gap: #b4442c;
+  --warn: #b98112;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1513; --surface: #17201c; --ink: #e5eee9; --muted: #9db1a6; --line: #29362f;
+    --spend: #84b0dc; --unit: #52c7a4; --value: #e1ad5c;
+    --spend-tint: #172434; --unit-tint: #12302a; --value-tint: #33281a;
+    --good: #6cc27d; --gap: #ef8a70; --warn: #e5b955; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1513; --surface: #17201c; --ink: #e5eee9; --muted: #9db1a6; --line: #29362f;
+  --spend: #84b0dc; --unit: #52c7a4; --value: #e1ad5c;
+  --spend-tint: #172434; --unit-tint: #12302a; --value-tint: #33281a;
+  --good: #6cc27d; --gap: #ef8a70; --warn: #e5b955; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+
+/* hero */
+.hero { display: grid; gap: 14px; }
+.trio { display: flex; flex-wrap: wrap; gap: 8px; }
+.trio span { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 6px 12px 6px 8px; border-radius: 999px; background: var(--t); color: var(--c); }
+.trio .ms { font-size: 20px; }
+
+/* question shift */
+.shift { display: grid; grid-template-columns: minmax(0,0.8fr) 36px minmax(0,1.6fr); gap: 12px; align-items: stretch; }
+.oldq { display: grid; gap: 6px; align-content: center; text-align: left; }
+.oldq b { font-size: 20px; text-decoration: line-through; text-decoration-color: var(--gap); text-decoration-thickness: 2px; color: var(--muted); }
+.arrow { display: grid; place-items: center; color: var(--muted); }
+.newq { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.nq { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 8px; font-size: 14px; align-items: start; }
+.nq .ms { color: var(--unit); font-size: 22px; }
+
+/* loop */
+.loop { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; position: relative; }
+.ph { display: grid; gap: 8px; align-content: start; border-top: 5px solid var(--c); }
+.ph .hd { display: flex; align-items: center; gap: 8px; }
+.ph .hd .ms { color: var(--c); font-size: 26px; }
+.ph .hd b { font-size: 18px; }
+.ph .th { font-size: 14px; font-weight: 600; }
+.ph ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.loopnote { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.loopnote span { display: inline-flex; gap: 6px; align-items: center; }
+.loopnote .ms { font-size: 18px; }
+
+/* unit economics */
+.ue { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.bars { display: grid; gap: 14px; }
+.brow { display: grid; gap: 4px; }
+.brow .top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.brow .top b { font-variant-numeric: tabular-nums; }
+.track { height: 12px; background: var(--line); border-radius: 6px; position: relative; overflow: hidden; }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; display: block; }
+.track i.b { background: var(--muted); opacity: .5; }
+.track i.a { background: var(--c); }
+.ue .verdict { display: grid; gap: 10px; align-content: start; background: var(--unit-tint); border-radius: 12px; padding: 18px; }
+.ue .big { font-size: 40px; font-weight: 700; color: var(--unit); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ue .verdict p { font-size: 14px; }
+.keyrow { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+.keyrow i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+
+/* showback vs chargeback */
+.sc { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.scc { display: grid; gap: 8px; align-content: start; }
+.scc .hd { display: flex; gap: 10px; align-items: center; }
+.scc .hd .ms { font-size: 28px; color: var(--c); }
+.scc .hd b { font-size: 18px; }
+.scc p { font-size: 14px; color: var(--muted); }
+.scc .when { font-size: 13px; font-weight: 600; color: var(--c); }
+.principles { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+.principles .tag { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--ink); }
+
+/* ladder */
+.ladder { display: grid; gap: 8px; }
+.rung { display: grid; grid-template-columns: 36px minmax(0,1fr) 120px; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.rung .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--spend); color: var(--surface); font-weight: 700; font-size: 13px; font-variant-numeric: tabular-nums; }
+.rung b { font-size: 14px; display: block; }
+.rung span.d { font-size: 12px; color: var(--muted); display: block; }
+.rung .amt { display: grid; gap: 4px; justify-items: end; }
+.rung .amt b { font-variant-numeric: tabular-nums; font-size: 14px; }
+.rung .amt i { height: 6px; border-radius: 3px; background: var(--spend); display: block; }
+.order { margin-top: 10px; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 8px; font-size: 14px; padding: 12px 14px; border-radius: 10px; background: var(--value-tint); }
+.order .ms { color: var(--value); font-size: 22px; }
+
+/* value realization */
+.vr { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); position: relative; }
+.vr .line { position: absolute; top: 19px; left: 20px; right: 20px; height: 2px; background: var(--line); }
+.vstep { display: grid; gap: 6px; padding-right: 10px; align-content: start; }
+.vstep .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--value); color: var(--surface); position: relative; z-index: 1; }
+.vstep h3 { font-size: 14px; }
+.vstep p { font-size: 12px; color: var(--muted); }
+
+/* checks */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.chk { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.chk .ms { font-size: 24px; }
+.chk.bad .ms { color: var(--gap); } .chk.warn .ms { color: var(--warn); } .chk.ok .ms { color: var(--good); }
+.chk b { display: block; font-size: 15px; font-weight: 600; }
+.chk span { display: block; font-size: 13px; color: var(--muted); }
+
+/* moves */
+.moves { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.move { display: grid; gap: 6px; align-content: start; }
+.move .ms { font-size: 26px; color: var(--unit); }
+.move p { font-size: 13px; color: var(--muted); }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .shift { grid-template-columns: minmax(0,1fr); }
+  .shift .arrow { transform: rotate(90deg); height: 28px; }
+  .ue { grid-template-columns: minmax(0,1fr); }
+  .vr { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 18px; }
+  .vr .line { display: none; }
+  .moves { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .loop, .sc, .checks { grid-template-columns: minmax(0,1fr); }
+  .newq { grid-template-columns: minmax(0,1fr); }
+  .vr { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rung { grid-template-columns: 36px minmax(0,1fr); }
+  .rung .amt { grid-column: 2; justify-items: start; }
+}
+@media (max-width: 440px) {
+  .moves, .vr { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: rotated arrows were full-width and covered the boxes beside them */
+@media (max-width: 760px) { .arrow { justify-self: center; align-self: center; width: 28px; height: 28px; display: grid; place-items: center; flex: none; } }
+</style>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">FinOps &amp; Technology Economics</p>
+    <h1>ทุกบาทที่จ่ายให้เทคโนโลยี<br>ต้องมีเจ้าของและวัดผลได้</h1>
+    <p class="lead">FinOps ไม่ได้หยุดที่การลดบิล cloud ทำให้ค่าใช้จ่ายมีเจ้าของ วัดเป็นต้นทุนต่อหน่วยธุรกิจ และตามได้ว่าสร้างผลอะไรกลับมา</p>
+    <div class="trio">
+      <span style="--c: var(--spend); --t: var(--spend-tint)"><span class="ms" aria-hidden="true">visibility</span>เห็น</span>
+      <span style="--c: var(--unit); --t: var(--unit-tint)"><span class="ms" aria-hidden="true">calculate</span>ต่อหน่วย</span>
+      <span style="--c: var(--value); --t: var(--value-tint)"><span class="ms" aria-hidden="true">account_balance</span>ผูกพอร์ต</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">คำถามของผู้บริหารเปลี่ยนไป</p>
+      <h2>เลิกถามแค่ยอดรวม</h2>
+    </div>
+    <div class="shift">
+      <div class="card oldq"><span class="eyebrow">เดิม</span><b>เดือนนี้จ่ายไปเท่าไร</b></div>
+      <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="newq">
+        <div class="nq"><span class="ms" aria-hidden="true">insights</span><span>การลงทุนไหนให้มูลค่าธุรกิจมากที่สุด</span></div>
+        <div class="nq"><span class="ms" aria-hidden="true">receipt_long</span><span>ต้นทุนต่อธุรกรรม หรือต่อ AI inference เท่าไร</span></div>
+        <div class="nq"><span class="ms" aria-hidden="true">tune</span><span>ตรงไหนใช้เกินหรือใช้ไม่เต็ม</span></div>
+        <div class="nq"><span class="ms" aria-hidden="true">schedule</span><span>โครงการ modernize คืนทุนเร็วแค่ไหน</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">วงจร FinOps (FinOps Foundation)</p>
+      <h2>เห็น → ลด → ดำเนินการ แล้ววนซ้ำ</h2>
+    </div>
+    <div class="loop">
+      <article class="card ph" style="--c: var(--spend)">
+        <div class="hd"><span class="ms" aria-hidden="true">visibility</span><b>Inform</b></div>
+        <span class="th">ใครใช้ ใช้ไปทำอะไร</span>
+        <ul><li>tag และแบ่งค่าใช้จ่าย</li><li>benchmark และรายงาน</li><li>showback / chargeback</li></ul>
+      </article>
+      <article class="card ph" style="--c: var(--unit)">
+        <div class="hd"><span class="ms" aria-hidden="true">compress</span><b>Optimize</b></div>
+        <span class="th">ตัดของเสีย จ่ายถูกลง</span>
+        <ul><li>หาทรัพยากรว่าง</li><li>rightsizing</li><li>commitment / savings plan</li></ul>
+      </article>
+      <article class="card ph" style="--c: var(--value)">
+        <div class="hd"><span class="ms" aria-hidden="true">sync_alt</span><b>Operate</b></div>
+        <span class="th">ทำให้เป็นงานประจำ</span>
+        <ul><li>งบและพยากรณ์</li><li>แจ้ง anomaly</li><li>นโยบายและ governance</li></ul>
+      </article>
+    </div>
+    <div class="loopnote">
+      <span><span class="ms" aria-hidden="true">public</span>ขอบเขตปี 2025 ขยายเกิน cloud: SaaS · data center · license · AI</span>
+      <span><span class="ms" aria-hidden="true">info</span>ภาพต้นฉบับเพิ่มช่วง "Evolve" เอง Foundation ใช้สามช่วง</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Unit economics · ตัวอย่างคำนวณ</p>
+      <h2>ค่าใช้จ่ายขึ้น แต่ต้นทุนต่อหน่วยลด</h2>
+    </div>
+    <div class="ue">
+      <div class="card bars">
+        <div class="brow" style="--c: var(--spend)">
+          <div class="top"><span>ค่าเทคโนโลยีรวม</span><b>100 → 110 (+10%)</b></div>
+          <div class="track"><i class="b" style="width:76.9%"></i><i class="a" style="width:84.6%; opacity:.9"></i></div>
+        </div>
+        <div class="brow" style="--c: var(--spend)">
+          <div class="top"><span>จำนวนธุรกรรม</span><b>100 → 130 (+30%)</b></div>
+          <div class="track"><i class="b" style="width:76.9%"></i><i class="a" style="width:100%; opacity:.9"></i></div>
+        </div>
+        <div class="brow" style="--c: var(--unit)">
+          <div class="top"><span>ต้นทุนต่อธุรกรรม</span><b>1.00 → 0.85 (−15%)</b></div>
+          <div class="track"><i class="b" style="width:76.9%"></i><i class="a" style="width:65.1%"></i></div>
+        </div>
+        <div class="keyrow"><span><i style="background:var(--muted); opacity:.5"></i>ก่อน</span><span><i style="background:var(--spend)"></i>หลัง</span><span>แท่ง "ก่อน" ยาวเท่ากันทุกแถว แท่ง "หลัง" ยาวตามสัดส่วนที่เปลี่ยน</span></div>
+      </div>
+      <div class="verdict">
+        <span class="eyebrow">ผล</span>
+        <span class="big">−15%</span>
+        <p>ยอดบิลรวมขึ้น 10% แต่ธุรกิจโต 30% ต้นทุนต่อธุรกรรมจึงลดลง นี่คือการโตแบบคุ้ม</p>
+        <p class="keyrow">ตัวเลขสมมติเพื่ออธิบาย</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ทำให้ค่าใช้จ่ายมีเจ้าของ</p>
+      <h2>Showback ก่อน แล้วค่อย chargeback</h2>
+    </div>
+    <div class="sc">
+      <article class="card scc" style="--c: var(--spend)">
+        <div class="hd"><span class="ms" aria-hidden="true">visibility</span><b>Showback</b></div>
+        <p>ส่งบิลให้แต่ละหน่วยงานดูว่าใช้ไปเท่าไร แต่ส่วนกลางยังจ่าย</p>
+        <span class="when">เริ่มที่นี่ ใช้ทำความเข้าใจและแก้ข้อมูลแบ่งให้ถูก</span>
+      </article>
+      <article class="card scc" style="--c: var(--value)">
+        <div class="hd"><span class="ms" aria-hidden="true">payments</span><b>Chargeback</b></div>
+        <p>หักค่าใช้จ่ายเข้างบของหน่วยงานจริง ตามการใช้ ตามกิจกรรม หรือตามมูลค่า</p>
+        <span class="when">ทำเมื่อข้อมูลแบ่งน่าเชื่อถือ ไม่งั้นเถียงกันแทนที่จะลด</span>
+      </article>
+    </div>
+    <div class="principles"><span>หลักการแบ่ง:</span><span class="tag">เป็นธรรมและโปร่งใส</span><span class="tag">สม่ำเสมอ</span><span class="tag">เข้าใจได้</span><span class="tag">ลงมือได้</span><span class="tag">ตรวจสอบได้</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ลดตรงไหนก่อน · ตัวเลขตัวอย่างจากภาพต้นฉบับ (ล้านดอลลาร์ต่อปี)</p>
+      <h2>เจ็ดวิธีที่ประหยัดได้เร็ว</h2>
+    </div>
+    <div class="ladder">
+      <div class="rung"><span class="n">1</span><div><b>Rightsizing compute</b><span class="d">ปรับขนาดเครื่องให้พอดีการใช้จริง</span></div><div class="amt"><b>$9.8M</b><i style="width:100%"></i></div></div>
+      <div class="rung"><span class="n">2</span><div><b>Savings plans &amp; reservations</b><span class="d">สัญญาใช้ล่วงหน้าแลกส่วนลด</span></div><div class="amt"><b>$7.6M</b><i style="width:77.6%"></i></div></div>
+      <div class="rung"><span class="n">3</span><div><b>ล้างทรัพยากรที่ว่าง</b><span class="d">ปิดของที่เปิดทิ้งไว้</span></div><div class="amt"><b>$5.2M</b><i style="width:53.1%"></i></div></div>
+      <div class="rung"><span class="n">4</span><div><b>Storage tiering</b><span class="d">ย้ายข้อมูลเก่าไปชั้นราคาถูก</span></div><div class="amt"><b>$4.3M</b><i style="width:43.9%"></i></div></div>
+      <div class="rung"><span class="n">5</span><div><b>License optimization</b><span class="d">ตัด license ที่ไม่ได้ใช้</span></div><div class="amt"><b>$3.9M</b><i style="width:39.8%"></i></div></div>
+      <div class="rung"><span class="n">6</span><div><b>ปิด environment อัตโนมัติ</b><span class="d">ปิด dev/test นอกเวลาทำงาน</span></div><div class="amt"><b>$2.8M</b><i style="width:28.6%"></i></div></div>
+      <div class="rung"><span class="n">7</span><div><b>Network &amp; data transfer</b><span class="d">ลดการส่งข้อมูลข้ามภูมิภาค</span></div><div class="amt"><b>$2.6M</b><i style="width:26.5%"></i></div></div>
+    </div>
+    <div class="order"><span class="ms" aria-hidden="true">warning</span><span>ทำ rightsizing ก่อนซื้อ commitment ถ้ากลับลำดับ จะผูกสัญญาระยะยาวกับขนาดเครื่องที่ใหญ่เกิน</span></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ผูกกับพอร์ตลงทุน</p>
+      <h2>Value realization หกขั้น</h2>
+    </div>
+    <div class="vr">
+      <div class="line" aria-hidden="true"></div>
+      <div class="vstep"><span class="dot"><span class="ms" aria-hidden="true">flag</span></span><h3>กำหนดมูลค่า</h3><p>ผลลัพธ์ · baseline · สมมติฐาน</p></div>
+      <div class="vstep"><span class="dot"><span class="ms" aria-hidden="true">description</span></span><h3>วางแผนลงทุน</h3><p>business case · อนุมัติงบ</p></div>
+      <div class="vstep"><span class="dot"><span class="ms" aria-hidden="true">build</span></span><h3>ดำเนินการ</h3><p>milestone · ติดตามงบและความเสี่ยง</p></div>
+      <div class="vstep"><span class="dot"><span class="ms" aria-hidden="true">analytics</span></span><h3>วัดมูลค่า</h3><p>KPI · ยืนยันผลประโยชน์</p></div>
+      <div class="vstep"><span class="dot"><span class="ms" aria-hidden="true">task_alt</span></span><h3>รับรู้มูลค่า</h3><p>การใช้งานจริง · process เปลี่ยน</p></div>
+      <div class="vstep"><span class="dot"><span class="ms" aria-hidden="true">autorenew</span></span><h3>ปรับต่อเนื่อง</h3><p>นำเงินที่ประหยัดไปลงทุนต่อ</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตรวจก่อนเอาไปอ้าง</p>
+      <h2>ภาพต้นฉบับดูเหมือน dashboard จริง แต่ตัวเลขขัดกันเอง</h2>
+    </div>
+    <div class="checks">
+      <div class="card chk bad"><span class="ms" aria-hidden="true">calculate</span><div><b>ค่า cloud สองค่า</b><span>หัวภาพและ donut เขียน $112M แต่ตารางต้นทุนรวมได้ $121.9M และสัดส่วนใน donut ตรงกับ $121.9M</span></div></div>
+      <div class="card chk bad"><span class="ms" aria-hidden="true">calculate</span><div><b>รายได้สองค่า</b><span>cloud/revenue 3.2% คิดเป็นรายได้ราว $3.5B แต่ IT/revenue 4.7% คิดได้ราว $6.1B</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">warning</span><div><b>สีสถานะไม่ตรงตัวเลข</b><span>ต้นทุนต่อหน่วยทั้ง 6 ตัวยังสูงกว่าเป้า แต่ 5 ตัวติดเขียว · ช่วงผลลัพธ์ในโพสต์ไม่มีแหล่ง</span></div></div>
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>สิ่งที่ตรงกับ FinOps Foundation</b><span>วงจร Inform → Optimize → Operate และขอบเขตที่ขยายเกิน cloud · maturity 5 ระดับในภาพเป็นของผู้เขียนเอง</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">เริ่มจากตรงไหน</p>
+      <h2>สี่อย่างที่ทำได้ในเดือนแรก</h2>
+    </div>
+    <div class="moves">
+      <article class="card move"><span class="ms" aria-hidden="true">label</span><h3>Tag ค่าใช้จ่ายให้มีเจ้าของ</h3><p>วัด % ที่แบ่งได้เป็น baseline</p></article>
+      <article class="card move"><span class="ms" aria-hidden="true">visibility</span><h3>Showback รายเดือน</h3><p>เริ่มบริการเดียว ยังไม่ต้อง chargeback</p></article>
+      <article class="card move"><span class="ms" aria-hidden="true">calculate</span><h3>ต้นทุนต่อหน่วยตัวแรก</h3><p>ค่าเทคโนโลยีรายเดือน ÷ จำนวนธุรกรรม</p></article>
+      <article class="card move"><span class="ms" aria-hidden="true">smart_toy</span><h3>แยกค่า AI ต่อ use case</h3><p>ต้นทุนต่อ 1K inference ของแต่ละงาน</p></article>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">องค์กรที่นำในยุค AI ไม่จำเป็นต้องจ่ายมากที่สุด แต่รู้ว่าทุกบาทไปไหน และได้อะไรกลับมา</p>
+    <p class="src">ที่มา: โน้ต “FinOps &amp; Economics — กรอบการรับรู้มูลค่าทางการเงินจากการลงทุนเทคโนโลยี” (13 พ.ย. 2026) จาก infographic และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · ตรวจกับ FinOps Foundation (2025 Framework) และ Microsoft Learn · ตัวอย่างต้นทุนต่อหน่วยเป็นตัวเลขสมมติ · ยอดประหยัดเจ็ดรายการเป็นข้อมูลตัวอย่างจากภาพต้นฉบับ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

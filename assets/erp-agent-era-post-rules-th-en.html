@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>ERP Rules Post</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#d5dcda;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--red:#b3261e;--red-s:#f9e3e1;--agt:#2b5cad;--agt-s:#e1eafa;--dark:#232a2e}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:44px 56px 32px;height:1350px;display:flex;flex-direction:column;gap:24px}
+.eb{font-size:18px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:48px;line-height:1.14;font-weight:600}
+h1 .en{display:block;font-size:24px;margin-top:6px;font-weight:500}
+.lead{margin:10px 0 0;font-size:19px;line-height:1.5;color:var(--muted)}
+.lead .en{display:block;font-size:15.5px}
+.body{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+.h2{font-size:20px;font-weight:600;margin:0 0 10px}.h2 .en{font-size:15px;margin-left:6px}
+/* left chain */
+.chain{display:grid;gap:0}
+.cs{display:grid;grid-template-columns:34px 1fr;gap:10px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+.cs .ms{font-size:24px;color:var(--led);margin-top:2px}
+.cs .k{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.cs b{display:block;font-size:16.5px;font-weight:500;line-height:1.35}
+.cs .en{display:block;font-size:13px}
+.dn{height:16px;display:grid;place-items:center;color:#8a979c;font-size:18px}
+.cs.rule{border:2px solid var(--red);background:var(--red-s)} .cs.rule .ms,.cs.rule .k{color:var(--red)}
+.cs.led{background:var(--dark);border-color:var(--dark);color:#fff} .cs.led .ms,.cs.led .k{color:#c9d1d4} .cs.led .en{color:#aeb9bd}
+/* right rules table */
+.rt{background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.rr{display:grid;grid-template-columns:132px 1fr 150px;gap:12px;padding:12px 14px;border-top:1px solid var(--rule);align-items:start}
+.rr:first-child{border-top:0}
+.rr.hd{background:var(--bg);font-size:13px;font-weight:600;color:var(--muted);padding:9px 14px}
+.rr.hd .en{font-size:12px;display:block}
+.ty b{display:block;font-size:17px;font-weight:600}.ty .en{font-size:13px;display:block}
+.ex{font-size:15px;line-height:1.45}.ex .en{display:block;font-size:13px}
+.ow{font-size:14px;line-height:1.4}.ow .src{display:block;font-size:12.5px;color:var(--muted)}
+.mv{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;flex-wrap:wrap}
+.mv .from{background:var(--wht-s);color:var(--wht);border-radius:6px;padding:2px 8px}
+.mv .to{background:var(--red-s);color:var(--red);border-radius:6px;padding:2px 8px}
+.mv .ms{font-size:16px;color:#8a979c}
+/* roles strip */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ro{border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.ro .t{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600}
+.ro .t .ms{font-size:26px}
+.ro p{margin:0;font-size:15px;line-height:1.45}.ro .en{display:block;font-size:13px}
+.r1{background:var(--paper);border:1px solid var(--rule)} .r1 .ms{color:var(--ink)}
+.r2{background:var(--red-s);border:2px solid var(--red)} .r2 .t{color:var(--red)}
+.r3{background:var(--agt-s);border:1px solid #b9cbee} .r3 .t{color:var(--agt)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.q{font-size:22px;font-weight:600;line-height:1.3;max-width:740px}.q .en{display:block;font-size:16px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">จากเป้าธุรกิจถึงกติกา · FROM BUSINESS GOAL TO RULES</div>
+    <h1>กติกาทุกข้อ ต้องตอบได้ว่ามาจากเป้าไหน</h1>
+    <h1 style="margin-top:0"><span class="en" style="margin-top:0">Every rule should trace back to a business goal</span></h1>
+    <p class="lead">ไล่จากเป้าธุรกิจลงมาจนถึงชั้นกติกา แล้วดูว่ากติกาแต่ละประเภทมาจากไหน ใครเป็นเจ้าของ และวันนี้อยู่ที่ไหน<span class="en">Trace the goal down to the rule layer: where each rule comes from, who owns it, where it lives today.</span></p>
+  </div>
+
+  <div class="body">
+    <div>
+      <p class="h2">ไล่ลงมา<span class="en">Trace down</span></p>
+      <div class="chain">
+        <div class="cs"><span class="ms">flag</span><div><span class="k">เป้าหมาย · GOAL</span><b>เงินสดเข้าเร็ว บัญชีถูก ไม่เสียเครดิตภาษี</b><span class="en">Faster cash, correct books, full tax credit</span></div></div>
+        <div class="dn">↓</div>
+        <div class="cs"><span class="ms">monitoring</span><div><span class="k">VALUE DRIVER</span><b>DSO · วันจนตัดหนี้ถูกใบ · 50 ทวิ ค้างรับ</b><span class="en">DSO, days to match, open certificates</span></div></div>
+        <div class="dn">↓</div>
+        <div class="cs"><span class="ms">route</span><div><span class="k">VALUE STREAM · STAGE</span><b>Order-to-Cash ช่วงรับเงินและตัดหนี้</b><span class="en">Receive and apply cash</span></div></div>
+        <div class="dn">↓</div>
+        <div class="cs"><span class="ms">layers</span><div><span class="k">CAPABILITY</span><b>Cash Application · Tax Compliance</b><span class="en">What the business must be able to do</span></div></div>
+        <div class="dn">↓</div>
+        <div class="cs"><span class="ms">account_tree</span><div><span class="k">PROCESS</span><b>รับสลิป → ตรวจธนาคาร → จับคู่ →<br>ตัดหนี้ → ตาม 50 ทวิ</b><span class="en">Slip, bank check, match, apply, chase certificate</span></div></div>
+        <div class="dn">↓</div>
+        <div class="cs rule"><span class="ms">gavel</span><div><span class="k">BUSINESS CONTRACTS</span><b>กติกา 5 ประเภท (ตารางขวา)</b><span class="en">Five kinds of rules, right</span></div></div>
+        <div class="dn">↓</div>
+        <div class="cs led"><span class="ms">database</span><div><span class="k">LEDGER</span><b>รับเงิน · ตัดหนี้ · ภาษีค้างรับ ใน posting เดียว</b><span class="en">One posting</span></div></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="h2">กติกา 5 ประเภท<span class="en">Five kinds of rules</span></p>
+      <div class="rt">
+        <div class="rr hd"><span>ประเภท<span class="en">Type</span></span><span>ตัวอย่างในเคสนี้<span class="en">In this case</span></span><span>เจ้าของ · ที่มา<span class="en">Owner · source</span></span></div>
+        <div class="rr"><span class="ty"><b>ภาษี</b><span class="en">Tax</span></span><span class="ex">WHT 3% ของค่าบริการก่อน VAT · ต้องมี 50 ทวิ<span class="en">3% WHT on the fee · certificate required</span><span class="mv"><span class="from">หัวคนทำบัญชี</span><span class="ms">arrow_forward</span><span class="to">ชั้นกติกา</span></span></span><span class="ow">ฝ่ายภาษี/บัญชี<span class="src">ประมวลรัษฎากร</span></span></div>
+        <div class="rr"><span class="ty"><b>การค้า</b><span class="en">Commercial</span></span><span class="ex">เงื่อนไขชำระ · ส่วนลดจ่ายเร็ว · ยอดต่างที่ยอมรับ<span class="en">Terms, early-pay discount, tolerance</span><span class="mv"><span class="from">PDF สัญญา · Excel</span><span class="ms">arrow_forward</span><span class="to">ชั้นกติกา</span></span></span><span class="ow">Sales + Credit<span class="src">สัญญากับลูกค้า</span></span></div>
+        <div class="rr"><span class="ty"><b>นโยบายบัญชี</b><span class="en">Accounting</span></span><span class="ex">บันทึก WHT เป็นภาษีค้างรับ · ส่วนต่างเล็กตัดได้ไม่เกินเท่าไร<span class="en">WHT receivable, small-difference limit</span><span class="mv"><span class="from">ERP config บางส่วน</span><span class="ms">arrow_forward</span><span class="to">ชั้นกติกา</span></span></span><span class="ow">CFO<span class="src">คู่มือบัญชี</span></span></div>
+        <div class="rr"><span class="ty"><b>หลักฐาน</b><span class="en">Evidence</span></span><span class="ex">สลิปตรง statement · ไม่ซ้ำ · ชื่อผู้โอนตรงลูกค้า<span class="en">Slip matches bank, no duplicates, payer matches</span><span class="mv"><span class="from">ตาคน</span><span class="ms">arrow_forward</span><span class="to">ชั้นกติกา</span></span></span><span class="ow">AR · Treasury<span class="src">การควบคุมภายใน</span></span></div>
+        <div class="rr"><span class="ty"><b>อำนาจ</b><span class="en">Authority</span></span><span class="ex">ใครยืนยัน · เกินเท่าไรต้องหัวหน้า · คนทำไม่ใช่คนอนุมัติ<span class="en">Who confirms, limits, maker ≠ checker</span><span class="mv"><span class="from">เอกสารนโยบาย</span><span class="ms">arrow_forward</span><span class="to">ชั้นกติกา</span></span></span><span class="ow">CFO · governance<span class="src">ตารางอำนาจอนุมัติ</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="roles">
+    <div class="ro r1"><span class="t"><span class="ms">groups</span>คนตัดสินกติกา</span><p>CFO ฝ่ายภาษี และ Sales กำหนดและอนุมัติการเปลี่ยน<span class="en">Governance: people set and approve rule changes</span></p></div>
+    <div class="ro r2"><span class="t"><span class="ms">gavel</span>ชั้นกติกาตรวจทุกครั้ง</span><p>ทุกคำขอของ agent ต้องผ่าน มีเวอร์ชัน ทดสอบได้<span class="en">Control: every request is checked, versioned, testable</span></p></div>
+    <div class="ro r3"><span class="t"><span class="ms">smart_toy</span>agent เสนอ แก้กติกาไม่ได้</span><p>อ่านสลิป จับคู่ เสนอผล แต่เปลี่ยนกติกาเองไม่ได้<span class="en">Agents propose, never edit the rules</span></p></div>
+  </div>
+
+  <div class="foot">
+    <div class="q">กติกาข้อไหนในองค์กรคุณ ยังอยู่ในหัวคนคนเดียว<span class="en">Which of your rules still lives in one person's head?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ตัวอย่างสมมติ</small></span></div>
+  </div>
+</div>
+</body></html>

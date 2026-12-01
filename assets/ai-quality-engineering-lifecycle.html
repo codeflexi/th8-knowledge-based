@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI ในงาน Quality Engineering</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: signature = one night of CI failures (40, sample) drawn as a single stacked bar to scale and split into the five failure classes, each with its owner and next action — only the product slice is a real bug. Then the six-step lifecycle with its feedback loop, test layers, the four-role split + guardrails, metrics, caveats, a first step. */
+:root { --bg:#f6f6f5; --paper:#ffffff; --ink:#232326; --muted:#66666c; --rule:#e4e4e6;
+  --a:#c23b3f; --a-soft:#fbeeee; --b:#2f2f33; --b-soft:#efeff1; --c:#8c2f39; --c-soft:#f6eaeb;
+  --alert:#b3261e; --alert-soft:#fde9e7;
+  --env:#5d6670; --fl:#9a7a14; --dt:#3d6b55; --dp:#8a8f98; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a;
+  --env:#b9c2cc; --fl:#e6c55a; --dt:#8fc7a8; --dp:#7d828b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141416; --paper:#1c1c1f; --ink:#ececee; --muted:#a2a2a8; --rule:#2e2e33;
+  --a:#f08a8c; --a-soft:#3a2022; --b:#d8d8dc; --b-soft:#26262a; --c:#e7a3ab; --c-soft:#33242a;
+  --alert:#ff9b92; --alert-soft:#3b1c1a;
+  --env:#b9c2cc; --fl:#e6c55a; --dt:#8fc7a8; --dp:#7d828b; color-scheme: dark; }
+.owl { width:22px; height:22px; flex:none; }
+.eyebrow { display:flex; align-items:center; gap:8px; }
+h1 em { font-style:normal; color:var(--a); }
+.tri { background:var(--paper); border:1px solid var(--rule); border-radius:14px; padding:18px; max-width:1000px; display:grid; gap:12px; }
+.tri .hdr { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14px; }
+.tri .hdr b { font-size:15px; font-weight:600; } .tri .hdr span { color:var(--muted); }
+.stack { display:flex; height:40px; border-radius:6px; overflow:hidden; }
+.stack span { display:grid; place-items:center; color:#fff; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+.s-env { background:var(--env); } .s-fl { background:var(--fl); } .s-dt { background:var(--dt); } .s-dp { background:var(--dp); } .s-pr { background:var(--a); }
+.axis { display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; margin-top:-6px; }
+.cls { display:grid; gap:0; }
+.cl { display:grid; grid-template-columns:14px 150px 46px minmax(0,1fr) minmax(0,1fr); gap:10px; align-items:baseline; padding:8px 0; border-top:1px solid var(--rule); font-size:14.5px; }
+.cl i { width:12px; height:12px; border-radius:3px; display:inline-block; align-self:center; }
+.cl b { font-weight:600; } .cl .n { font-variant-numeric:tabular-nums; color:var(--muted); }
+.cl .who { color:var(--muted); }
+.cl.pr b, .cl.pr .n { color:var(--a); }
+.cl.h { font-size:12.5px; color:var(--muted); border-top:0; padding-bottom:2px; }
+.tri .foot { font-size:14px; color:var(--muted); border-top:1px solid var(--rule); padding-top:10px; }
+.tri .foot b { color:var(--ink); }
+.life { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; max-width:1000px; position:relative; }
+.st { border-top:3px solid var(--ink); padding-top:8px; display:grid; gap:3px; align-content:start; }
+.st .k { font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.st b { font-size:15.5px; font-weight:600; line-height:1.25; } .st span.d { font-size:13.5px; color:var(--muted); line-height:1.35; }
+.st.td { border-top-color:var(--a); }
+.loop { max-width:1000px; font-size:14px; color:var(--a); display:flex; gap:6px; align-items:center; }
+.loop .ms { font-size:18px; }
+.tbl { overflow-x:auto; max-width:1000px; }
+.tbl table { border-collapse:collapse; width:100%; min-width:600px; font-size:15px; background:var(--paper); }
+.tbl th { text-align:left; font-size:13px; color:var(--muted); font-weight:600; padding:8px 12px; border-bottom:2px solid var(--ink); }
+.tbl td { padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+.tbl td:first-child { font-weight:600; white-space:nowrap; }
+.roles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 18px; max-width:1000px; }
+.roles div { border-top:2px solid var(--ink); padding-top:10px; display:grid; gap:4px; }
+.roles .w { font-size:13px; color:var(--muted); } .roles b { font-size:19px; } .roles span.d { font-size:14px; color:var(--muted); }
+.roles div:last-child { border-top-color:var(--a); } .roles div:last-child b { color:var(--a); }
+.guard { max-width:860px; margin:0; padding:0; list-style:none; display:grid; }
+.guard li { padding:9px 0; border-top:1px solid var(--rule); font-size:15.5px; display:flex; gap:10px; align-items:flex-start; }
+.guard .ms { font-size:20px; color:var(--muted); }
+.met { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0 14px; max-width:1000px; }
+.met div { border-top:2px solid var(--ink); padding-top:8px; display:grid; gap:3px; }
+.met b { font-size:15.5px; } .met span { font-size:13px; color:var(--muted); line-height:1.35; }
+.gap { max-width:860px; display:grid; }
+.gap p { margin:0; padding:10px 0; border-top:1px solid var(--rule); font-size:15.5px; display:grid; gap:2px; }
+.gap p b { font-weight:600; }
+.brand { display:flex; align-items:center; gap:12px; border-top:1px solid var(--rule); padding-top:14px; }
+.brand .owl { width:44px; height:44px; }
+.brand b { font-size:20px; letter-spacing:.04em; } .brand b i { font-style:normal; color:var(--a); }
+.brand span { font-size:13px; color:var(--muted); }
+.first { max-width:860px; font-size:16.5px; margin:0; }
+@media (max-width:820px) {
+  .life { grid-template-columns:1fr 1fr; gap:14px; }
+  .roles { grid-template-columns:1fr 1fr; gap:16px; }
+  .met { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .cl { grid-template-columns:14px minmax(0,1fr) 40px; } .cl .who, .cl .nx { grid-column:2 / -1; } .cl.h { display:none; }
+  .stack span { font-size:11px; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg> TH8 · Quality engineering</p>
+    <h1>อย่าใช้ AI แค่เขียนเทสต์เพิ่ม · <em>ให้ช่วยบอกว่าอะไรพังจริง</em></h1>
+    <p class="lead">ใช้ AI ได้ทั้งวงจร QA ตั้งแต่อ่าน requirement ไปจนถึงวิเคราะห์ความล้มเหลวจากหลักฐาน โดย AI เป็นผู้เสนอ assertion ที่ให้ผลแน่นอนเป็นตัวตัดสิน และคนเป็นผู้ตัดสินใจปล่อยงาน</p>
+    <div class="tri" role="img" aria-label="เทสต์ที่พังใน CI หนึ่งคืน 40 รายการ แบ่งตามสาเหตุ 5 ประเภท มีเพียง 5 รายการที่เป็น bug จริง">
+      <div class="hdr"><b>เทสต์ที่พังใน CI คืนเดียว: 40 รายการ</b><span>จัดประเภทจาก trace, log, screenshot และ API response <span class="tag">ตัวอย่าง</span></span></div>
+      <div class="stack" aria-hidden="true">
+        <span class="s-env" style="width:35%">14</span><span class="s-fl" style="width:30%">12</span><span class="s-dt" style="width:15%">6</span><span class="s-dp" style="width:7.5%">3</span><span class="s-pr" style="width:12.5%">5</span>
+      </div>
+      <div class="axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+      <div class="cls">
+        <div class="cl h"><span></span><span>ประเภท</span><span>จำนวน</span><span>ส่งให้</span><span>ทำต่อ</span></div>
+        <div class="cl"><i style="background:var(--env)"></i><b>Environment</b><span class="n">14</span><span class="who">ทีม platform</span><span class="nx">service ทดสอบล่ม หรือ API ตอบ 503</span></div>
+        <div class="cl"><i style="background:var(--fl)"></i><b>Test (flaky)</b><span class="n">12</span><span class="who">ทีม QA</span><span class="nx">แก้ locator และการรอ หรือกักเทสต์ไว้</span></div>
+        <div class="cl"><i style="background:var(--dt)"></i><b>Data</b><span class="n">6</span><span class="who">เจ้าของข้อมูลทดสอบ</span><span class="nx">รีเซ็ตชุดข้อมูลทดสอบ</span></div>
+        <div class="cl"><i style="background:var(--dp)"></i><b>Dependency</b><span class="n">3</span><span class="who">เจ้าของ integration</span><span class="nx">ระบบภายนอกตอบช้า</span></div>
+        <div class="cl pr"><i style="background:var(--a)"></i><b>Product (bug จริง)</b><span class="n">5</span><span class="who">ทีมพัฒนา</span><span class="nx">เปิด ticket แนบ trace</span></div>
+      </div>
+      <p class="foot">AI ช่วย<b>เสนอ</b>ประเภทได้เร็ว แต่ต้องมีคนสุ่มตรวจ เพราะถ้ามันจัด bug จริงไปเป็น "flaky" bug นั้นจะหลุดถึงลูกค้า</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>6 ขั้นของวงจร</h2>
+    <div class="life">
+      <div class="st"><span class="k">1</span><b>Context ingestion</b><span class="d">user story · AC · API spec · architecture · โค้ดที่เปลี่ยน</span></div>
+      <div class="st"><span class="k">2</span><b>Requirement intelligence</b><span class="d">หาจุดคลุมเครือ · ประเมินความเสี่ยง · แตก AC เป็นสถานการณ์ที่ทดสอบได้</span></div>
+      <div class="st td"><span class="k">3</span><b>Test design</b><span class="d">เลือกชั้นทดสอบที่ถูก แทนการทำทุกอย่างเป็น E2E</span></div>
+      <div class="st"><span class="k">4</span><b>Execution</b><span class="d">Playwright / Pytest · CI · เครื่องมือผ่าน MCP</span></div>
+      <div class="st"><span class="k">5</span><b>Evidence analysis</b><span class="d">trace · log · screenshot · API response → จัดประเภทความล้มเหลว</span></div>
+      <div class="st"><span class="k">6</span><b>Feedback</b><span class="d">coverage gap · flaky pattern · เพิ่ม แก้ หรือเลิกใช้ regression</span></div>
+    </div>
+    <p class="loop"><span class="ms" aria-hidden="true">replay</span>ผลจากขั้น 5–6 ย้อนกลับไปปรับ test design (ขั้น 3)</p>
+  </section>
+
+  <section>
+    <h2>เลือกชั้นทดสอบ ไม่ใช่เพิ่มจำนวนเทสต์</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>ชั้น</th><th>ใช้ทดสอบอะไร</th><th>ตัวอย่าง: แอปธนาคาร</th></tr></thead>
+      <tbody>
+        <tr><td>UI</td><td>เส้นทางผู้ใช้สำคัญ</td><td>หน้าจอโอนเงินแสดงยอดและปุ่มถูกต้อง</td></tr>
+        <tr><td>API</td><td>contract และกฎธุรกิจ</td><td>คิดค่าธรรมเนียมโอนต่างธนาคารถูกทุกเงื่อนไข</td></tr>
+        <tr><td>Database</td><td>ความถูกต้องของข้อมูล</td><td>ยอดหักบัญชีต้นทางเท่ากับยอดเข้าปลายทาง</td></tr>
+        <tr><td>Integration</td><td>การคุยกันระหว่างบริการ</td><td>บริการโอนเงินเรียกระบบตรวจทุจริตครบ</td></tr>
+        <tr><td>E2E</td><td>เส้นทางธุรกิจที่สำคัญที่สุดเท่านั้น</td><td>เปิดบัญชีจนโอนเงินครั้งแรกได้</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">หลักเดียวกับ test pyramid: เทสต์ชั้นล่างเร็วและเสถียรกว่า จึงควรมีมากกว่า</p>
+  </section>
+
+  <section>
+    <h2>แบ่งหน้าที่ให้ชัด</h2>
+    <div class="roles">
+      <div><span class="w">AI</span><b>เสนอ</b><span class="d">ร่างเทสต์ หา AC ที่ขาด เสนอประเภทความล้มเหลว</span></div>
+      <div><span class="w">เครื่องมือ</span><b>รัน</b><span class="d">Playwright, Pytest และ CI รันตามโค้ด</span></div>
+      <div><span class="w">Assertion</span><b>ตัดสิน</b><span class="d">ผ่านหรือไม่ผ่าน ตรวจด้วยค่าที่แน่นอน ไม่ใช่ถาม LLM</span></div>
+      <div><span class="w">คน</span><b>ปล่อยงาน</b><span class="d">ตรวจ requirement, assertion, ความเสี่ยง และหลักฐาน</span></div>
+    </div>
+    <ul class="guard">
+      <li><span class="ms" aria-hidden="true">merge</span>ห้าม merge การเปลี่ยนเทสต์ที่ยังไม่ได้ review</li>
+      <li><span class="ms" aria-hidden="true">lock</span>ปกป้อง secrets และข้อมูล production ห้าม agent ใช้ข้อมูลจริง</li>
+      <li><span class="ms" aria-hidden="true">balance</span>วัด false positive และ false negative ทั้งของเทสต์และของตัวจัดประเภทที่ใช้ AI</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>วัด 6 ตัวนี้ ก่อนและหลังใช้ AI</h2>
+    <div class="met">
+      <div><b>Traceability</b><span>เทสต์โยงกลับไปหา AC ได้กี่ %</span></div>
+      <div><b>Defect detection</b><span>bug ที่จับได้ก่อน release</span></div>
+      <div><b>Flaky rate</b><span>% เทสต์ที่ผลไม่คงที่</span></div>
+      <div><b>Review effort</b><span>เวลาที่คนใช้ตรวจงานของ AI</span></div>
+      <div><b>Runtime</b><span>เวลารัน regression</span></div>
+      <div><b>Cost</b><span>ค่าโมเดล รวมค่า CI</span></div>
+    </div>
+    <p class="src">ภาพไม่ได้ให้ baseline ไว้ ต้องวัดค่าของทีมตัวเองก่อนเริ่ม</p>
+  </section>
+
+  <section>
+    <h2>ก่อนเอาไปใช้</h2>
+    <div class="gap">
+      <p><b>ยังเป็นวิสัยทัศน์ ไม่ใช่ผลลัพธ์</b><span>โพสต์ไม่มีตัวเลขก่อน-หลัง ว่าลด flaky rate หรือเวลารันได้เท่าไร</span></p>
+      <p><b>agent ที่สั่ง CI ได้ ต้องคุมสิทธิ์</b><span>MCP ทำให้ agent แตะ environment และ log ได้ ซึ่งใน log อาจมี secrets ปนอยู่</span></p>
+      <p><b>ต้องมีพื้นฐานก่อน</b><span>ถ้ายังไม่มี AC ที่เขียนเป็นระบบ หรือ CI ยังไม่เก็บ trace ขั้น 2 และขั้น 5 จะยังทำไม่ได้</span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้</h2>
+    <p class="first">เอาเทสต์ที่พังใน CI สัปดาห์ที่แล้วมา 20 รายการ แล้วจัดประเภทด้วยมือ ถ้าเกินครึ่งไม่ใช่ bug จริง จุดลงทุนแรกคือ flaky test และ environment ไม่ใช่การให้ AI เขียนเทสต์เพิ่ม</p>
+  </section>
+
+  <section class="close">
+    <p class="q">ทีมคุณใช้ AI ใน QA ถึงขั้นไหนแล้ว: เขียนเทสต์ ช่วยพัฒนา สั่งรันเอง หรือทั้งวงจร</p>
+    <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH<i>8</i></b><br><span>AI ที่วัดผลได้ สำหรับองค์กรไทย · th8.ai</span></div></div>
+    <p class="src">ที่มา: infographic "AI Should Engineer the QA Lifecycle" และโพสต์ LinkedIn (ผู้เขียนไม่ระบุ) · Playwright docs · Martin Fowler, Practical Test Pyramid · Google Testing Blog 2016 · ตัวเลข 40 รายการเป็นตัวอย่าง · โน้ต 2026-11-23-ai-quality-engineering-lifecycle</p>
+  </section>
+</main>
+
+</body>
+</html>

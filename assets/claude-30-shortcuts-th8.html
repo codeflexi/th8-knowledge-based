@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30 คำสั่งสั้นสำหรับ Claude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: a prompt bar shows one command in use, then 30 commands grouped by what they change — length & format, who speaks to whom, how deep it thinks */
+:root { --bg:#f5f6f4; --paper:#ffffff; --ink:#18212b; --muted:#5c6773; --rule:#dce1e4;
+  --a:#1e5a7a; --a-soft:#e2edf3; --b:#2f7d4f; --b-soft:#e2f1e8; --c:#b7791f; --c-soft:#f7ecd9;
+  --alert:#b3261e; --alert-soft:#fbe5e3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11161a; --paper:#182027; --ink:#e7ecef; --muted:#9ba7b2; --rule:#2b353d;
+  --a:#7fb8d8; --a-soft:#1a2b36; --b:#78c79a; --b-soft:#16291f; --c:#e3b25e; --c-soft:#36291a;
+  --alert:#f08a80; --alert-soft:#3b1c1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#11161a; --paper:#182027; --ink:#e7ecef; --muted:#9ba7b2; --rule:#2b353d;
+  --a:#7fb8d8; --a-soft:#1a2b36; --b:#78c79a; --b-soft:#16291f; --c:#e3b25e; --c-soft:#36291a;
+  --alert:#f08a80; --alert-soft:#3b1c1a; color-scheme: dark; }
+.bar { background:var(--paper); border:1px solid var(--rule); border-radius:14px; padding:16px 18px; display:grid; gap:12px; max-width:720px; }
+.bar .in { display:flex; gap:10px; align-items:center; font-size:17px; border:1.5px solid var(--a); border-radius:10px; padding:10px 14px; }
+.bar .in code { font-family:ui-monospace,"SF Mono",Menlo,monospace; background:var(--a-soft); color:var(--a); padding:2px 8px; border-radius:6px; font-weight:600; }
+.bar .out { font-size:15px; color:var(--muted); display:grid; gap:4px; padding-left:4px; }
+.bar .out b { color:var(--ink); font-weight:600; }
+.groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 26px; align-items:start; }
+.grp { display:grid; gap:0; min-width:0; }
+.grp h3 { margin:0 0 4px; font-size:18px; display:flex; gap:8px; align-items:center; padding-bottom:8px; border-bottom:3px solid var(--k); color:var(--k); }
+.grp h3 small { margin-left:auto; font-size:13px; color:var(--muted); font-weight:500; }
+.grp .r { display:grid; grid-template-columns:minmax(0,1fr); gap:2px; padding:9px 0; border-bottom:1px solid var(--rule); }
+.grp code { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:14px; font-weight:600; color:var(--k); overflow-wrap:anywhere; }
+.grp span { font-size:14.5px; color:var(--ink); }
+.g1 { --k:var(--a); } .g2 { --k:var(--b); } .g3 { --k:var(--c); }
+.truth { border-left:3px solid var(--alert); background:var(--alert-soft); padding:14px 16px; border-radius:0 10px 10px 0; display:grid; gap:6px; max-width:760px; }
+.truth b { font-size:17px; }
+.pick { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; }
+.pick div { border-top:2px solid var(--ink); padding-top:10px; display:grid; gap:4px; }
+.pick code { font-family:ui-monospace,"SF Mono",Menlo,monospace; font-weight:700; font-size:16px; color:var(--a); }
+.pick span { font-size:15px; color:var(--muted); }
+.brand { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; border-top:1px solid var(--rule); padding-top:14px; }
+.brand b { font-size:20px; letter-spacing:.04em; color:var(--a); }
+@media (max-width:860px) { .groups, .pick { grid-template-columns:1fr; gap:22px; } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">TH8 · ใช้ AI ในงานจริง</p>
+    <h1>30 คำสั่งสั้น ที่ทำให้ Claude ตอบตรงใจขึ้น</h1>
+    <p class="lead">ไม่ต้องพิมพ์คำอธิบายยาวทุกครั้ง พิมพ์คำสั้น ๆ นำหน้าคำขอ แล้วบอกเรื่องที่ต้องการต่อท้าย</p>
+    <div class="bar" role="img" aria-label="ตัวอย่างการพิมพ์คำสั่ง PITFALLS นำหน้าคำขอ">
+      <div class="in"><span class="ms" aria-hidden="true">chat</span><span><code>/PITFALLS</code> แผนย้ายระบบบัญชีในไตรมาสหน้า</span></div>
+      <div class="out"><b>ได้คำตอบแบบไหน</b><span>รายการจุดเสี่ยง เช่น ข้อมูลยอดยกมาไม่ตรง ช่วงปิดงบชนกับวันย้าย ไม่มีแผนถอยกลับ</span><span class="cap">ตัวอย่างคำตอบ <span class="tag">ตัวอย่าง</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>30 คำ แบ่งตามสิ่งที่มันเปลี่ยน</h2>
+    <div class="groups">
+      <div class="grp g1">
+        <h3><span class="ms" aria-hidden="true">format_list_numbered</span>ความยาวและรูปแบบ<small>10</small></h3>
+        <div class="r"><code>/ELI5</code><span>อธิบายแบบง่าย</span></div>
+        <div class="r"><code>/TLDR</code><span>สรุปประเด็นหลักสั้น ๆ</span></div>
+        <div class="r"><code>/BRIEFLY</code><span>ตอบกระชับ ตรงประเด็น</span></div>
+        <div class="r"><code>/EXEC SUMMARY</code><span>สรุปสำหรับผู้บริหาร</span></div>
+        <div class="r"><code>/STEP-BY-STEP</code><span>แตกเป็นขั้นตอนมีเลขลำดับ</span></div>
+        <div class="r"><code>/CHECKLIST</code><span>เปลี่ยนแผนเป็นเช็กลิสต์</span></div>
+        <div class="r"><code>/SCHEMA</code><span>ทำเป็นโครงสร้างหรือโมเดล</span></div>
+        <div class="r"><code>/BEGIN WITH</code><span>กำหนดประโยคเปิด</span></div>
+        <div class="r"><code>/END WITH</code><span>ปิดด้วยข้อสรุปหรือสิ่งที่ต้องทำต่อ</span></div>
+        <div class="r"><code>/ROLE-TASK:FORMAT:</code><span>ระบุบทบาท งาน และรูปแบบให้ชัด</span></div>
+      </div>
+      <div class="grp g2">
+        <h3><span class="ms" aria-hidden="true">groups</span>ใครพูด พูดกับใคร<small>8</small></h3>
+        <div class="r"><code>/ACT AS</code><span>สวมบทบาทผู้เชี่ยวชาญหรือโค้ช</span></div>
+        <div class="r"><code>/AUDIENCE</code><span>ปรับให้เหมาะกับคนอ่าน</span></div>
+        <div class="r"><code>/TONE</code><span>ทางการ สบาย ๆ หรือหนักแน่น</span></div>
+        <div class="r"><code>/JARGON</code><span>ใช้ศัพท์เฉพาะทาง</span></div>
+        <div class="r"><code>/DEV MODE</code><span>ตรง ๆ เชิงเทคนิค ไม่อ้อมค้อม</span></div>
+        <div class="r"><code>/PM MODE</code><span>เน้นการลงมือ ไทม์ไลน์ ผลลัพธ์</span></div>
+        <div class="r"><code>/REWRITE AS</code><span>เขียนใหม่ในสไตล์อื่น</span></div>
+        <div class="r"><code>/NO AUTOPILOT</code><span>เลี่ยงสำนวนสำเร็จรูปแบบ AI</span></div>
+      </div>
+      <div class="grp g3">
+        <h3><span class="ms" aria-hidden="true">psychology</span>คิดให้ลึกและตรวจ<small>12</small></h3>
+        <div class="r"><code>/WHY</code><span>อธิบายเหตุผลเบื้องหลัง</span></div>
+        <div class="r"><code>/FIRST PRINCIPLES</code><span>คิดจากพื้นฐาน ไม่ใช่สมมติฐาน</span></div>
+        <div class="r"><code>/MULTI-PERSPECTIVE</code><span>มองจากหลายฝ่ายที่เกี่ยวข้อง</span></div>
+        <div class="r"><code>/PARALLEL LENSES</code><span>ใช้หลายกรอบคิดพร้อมกัน</span></div>
+        <div class="r"><code>/COMPARE</code><span>เทียบทางเลือก ข้อดีข้อเสีย</span></div>
+        <div class="r"><code>/SWOT</code><span>จุดแข็ง จุดอ่อน โอกาส ความเสี่ยง</span></div>
+        <div class="r"><code>/PITFALLS</code><span>หาจุดเสี่ยงและความผิดพลาด</span></div>
+        <div class="r"><code>/METRICS MODE</code><span>ใช้ตัวเลขและ KPI ประกอบ</span></div>
+        <div class="r"><code>/DEBATE</code><span>ค้านสมมติฐานของเรา</span></div>
+        <div class="r"><code>/DELIBERATE THINKING</code><span>คิดช้า ๆ อย่างรอบคอบ</span></div>
+        <div class="r"><code>/REFLECTIVE MODE</code><span>ทบทวนและปรับคำตอบหลายรอบ</span></div>
+        <div class="r"><code>/GUARDRAIL</code><span>ตั้งกฎและขอบเขตของคำตอบ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="truth"><b>คำเหล่านี้ไม่ใช่ปุ่มลัดในระบบ</b><span>มันได้ผลเพราะเป็นคำที่สื่อความหมายชัด โมเดลอ่านแล้วเข้าใจว่าเราต้องการอะไร พิมพ์ว่า "ตอบสั้น ๆ" ก็ได้ผลใกล้กัน ข้อดีคือทีมใช้คำชุดเดียวกัน ไม่ต้องคิดคำสั่งใหม่ทุกครั้ง</span></div>
+  </section>
+
+  <section>
+    <h2>ถ้าเริ่มในองค์กร ลองสามคำนี้ก่อน</h2>
+    <div class="pick">
+      <div><code>/PITFALLS</code><span>ก่อนส่งแผนให้ผู้บริหาร</span></div>
+      <div><code>/AUDIENCE</code><span>เล่าเรื่องเดียวกันให้คนสองกลุ่ม</span></div>
+      <div><code>/NO AUTOPILOT</code><span>เมื่อคำตอบเริ่มอ่านแล้วรู้ว่า AI เขียน</span></div>
+    </div>
+    <p class="cap">ใช้บ่อยทั้งทีม รวมไว้เป็นคำสั่งของ Project หรือทำเป็น skill คนใหม่ใช้ต่อได้ทันที <span class="tag">ความเห็น</span></p>
+  </section>
+
+  <section class="close">
+    <p class="q">ทีมของคุณใช้คำไหนบ่อยที่สุด หรือมีคำที่ตั้งขึ้นเองบ้างไหม</p>
+    <div class="brand"><b>TH8</b><span class="cap">AI ที่วัดผลได้สำหรับองค์กร · #th8ai</span></div>
+    <p class="src">รายการ 30 คำรวบรวมจากภาพ "30 Claude Shortcut Hacks" โดย Josh Warren · จัดกลุ่มและอธิบายใหม่โดย TH8</p>
+  </section>
+</main>
+
+</body>
+</html>

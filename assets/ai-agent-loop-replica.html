@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How an AI Agent Works (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — light portrait sheet.
+   title: "How an AI Agent Works" blue + "End-to-End" black, author line, subtitle, dashed rule.
+   six bands stacked: coloured header bar (title left, number right; green, blue, purple, green, purple, blue), a row of labelled columns joined by →,
+   italic caption. A vertical "Agent Loop" line on the left spans bands 02–05. Footer line in purple italics.
+   Phone ≤ 760: columns stack inside each band, loop line hidden. */
+:root { --bg: #eef1f5; --paper: #ffffff; --ink: #121a2e; --muted: #4f5875; --line: #cfd6e4; --green: #2f8a32; --blue: #2156b0; --purple: #6a2fb0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --green: #7dd07d; --blue: #86a8f5; --purple: #bb9af2; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --green: #7dd07d; --blue: #86a8f5; --purple: #bb9af2; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12.5px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+h1, h2, h4, p, ul { margin: 0; }
+.sheet { max-width: 880px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; }
+.ttl { text-align: center; border-bottom: 1.5px dashed var(--line); padding-bottom: 10px; }
+.ttl h1 { font-size: clamp(22px, 4.4vw, 40px); font-weight: 800; line-height: 1.1; } .ttl h1 span { color: var(--blue); }
+.au { font-size: 12px; font-weight: 700; color: var(--blue); margin-top: 4px; } .s { font-weight: 700; font-size: clamp(13px, 1.8vw, 17px); margin-top: 4px; }
+.body { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 4px; margin-top: 12px; }
+.loop { position: relative; } .loop::before { content: ""; position: absolute; left: 13px; top: 23%; bottom: 31%; border-left: 2.5px solid var(--ink); border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); width: 14px; }
+.loop span { position: absolute; left: -4px; top: 50%; transform: rotate(-90deg) translateX(50%); transform-origin: left top; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.stack { display: grid; gap: 14px; }
+.bd { border: 2px solid var(--c); border-radius: 6px; overflow: hidden; position: relative; }
+.bd + .bd::before { content: "↓"; position: absolute; top: -17px; left: 50%; font-size: 14px; }
+.bd.g { --c: var(--green); } .bd.b { --c: var(--blue); } .bd.p { --c: var(--purple); }
+.bd header { background: var(--c); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 3px 10px; }
+@dark { }
+.bd header h2 { font-size: clamp(14px, 2vw, 18px); font-weight: 800; } .bd header b { font-size: 18px; font-weight: 800; }
+.row { display: flex; align-items: center; gap: 4px; padding: 8px 10px 4px; }
+.cc { flex: 1; min-width: 0; display: grid; gap: 4px; justify-items: center; text-align: center; }
+.cc h4 { color: var(--c); font-size: 11.5px; font-weight: 800; }
+.ar { font-style: normal; font-weight: 700; flex: none; }
+.bx { border: 1.5px solid var(--c); border-radius: 4px; padding: 5px 8px; font-size: 11px; background: color-mix(in srgb, var(--c) 6%, var(--paper)); text-align: left; width: 100%; }
+.bx.c { text-align: center; } .bx.w { background: color-mix(in srgb, var(--c) 10%, var(--paper)); }
+.bx.mono { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; }
+.bx ul { padding-left: 14px; }
+.q { font-size: 11.5px; }
+.pl { display: grid; gap: 3px; width: 100%; } .pl span { border: 1.5px solid var(--c); border-radius: 4px; padding: 2px 6px; font-size: 10.5px; background: var(--paper); }
+.ex { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 100%; } .ex span { border: 1.5px solid var(--c); border-radius: 3px; font-size: 10px; padding: 2px; } .ex .wide { grid-column: 1 / -1; justify-self: center; width: 50%; }
+.bars { display: grid; gap: 3px; } .bars div { display: grid; grid-template-columns: 54px minmax(0,1fr); gap: 4px; align-items: center; font-size: 10.5px; }
+.bars i { height: 9px; border: 1px solid var(--c); border-radius: 2px; display: block; } .bars b { display: block; height: 100%; background: var(--c); }
+.nm { display: grid; gap: 4px; width: 100%; } .nm span { border: 1.5px solid var(--c); border-radius: 4px; padding: 4px 6px; font-size: 11px; background: color-mix(in srgb, var(--c) 10%, var(--paper)); }
+.cap { text-align: center; font-style: italic; font-size: 11.5px; padding: 2px 10px 6px; }
+.foot { text-align: center; font-weight: 800; font-style: italic; color: var(--purple); margin-top: 10px; font-size: 13.5px; }
+.credit { margin-top: 8px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 760px) {
+  .body { grid-template-columns: minmax(0,1fr); } .loop { display: none; }
+  .row { flex-direction: column; align-items: stretch; } .row .ar { transform: rotate(90deg); align-self: center; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<header class="ttl"><h1><span>How an AI Agent Works</span> End-to-End</h1><p class="au">Prashant Rathi</p><p class="s">จากเป้าหมายของผู้ใช้ สู่งานที่เสร็จและตรวจแล้ว</p></header>
+<div class="body"><div class="loop" aria-hidden="true"><span>Agent Loop</span></div><div class="stack"><section class="bd g n01"><header><h2>Input and Context</h2><b>01</b></header><div class="row"><div class="cc"><h4>User Goal</h4><p class="q">"ส่งอีเมลรายชื่อลูกค้า 3 อันดับแรกของไตรมาสก่อนให้ผม"</p></div><i class="ar">→</i><div class="cc"><h4>System Prompt</h4><div class="bx "><b>Role:</b> sales analyst<br><b>Rules:</b> read-only dat[a]<br><b>Tone:</b> short and clear</div></div><i class="ar">→</i><div class="cc"><h4>Tool Definitions</h4><div class="pl"><span>run_sql</span><span>search_crm</span><span>send_email</span></div></div><i class="ar">→</i><div class="cc"><h4>Memory + Knowledge</h4><div class="pl"><span>chat history</span><span>user preferences</span><span>retrieved docs</span></div></div><i class="ar">→</i><div class="cc"><h4>Context Window</h4><div class="pl"><span>system prompt</span><span>tools</span><span>memory</span><span>user goal</span></div></div></div><p class="cap">ทุกอย่างที่โมเดลเห็นถูกแพ็กรวมใน context window เดียว</p></section><section class="bd b n02"><header><h2>Reason and Plan</h2><b>02</b></header><div class="row"><div class="cc"><h4>LLM Reads Context</h4><div class="bx c">LLM<br>reasoning<br>engine</div></div><i class="ar">→</i><div class="cc"><h4>Reason</h4><div class="bx w">"ต้องได้ยอดขายก่อน แล้วค่อยเขียนอีเมลได้"</div></div><i class="ar">→</i><div class="cc"><h4>Plan</h4><div class="bx "><ul><li>Query sales data</li><li>Draft summary</li><li>Rank customers</li><li>Draft summary</li></ul></div></div><i class="ar">→</i><div class="cc"><h4>Decide Next Step</h4><div class="pl"><span>Call a tool</span><span>Give final answer</span></div></div></div><p class="cap">โมเดลไม่ลงมือเอง มันส่งออกคำขอเรียกเครื่องมือหรือคำตอบ</p></section><section class="bd p n03"><header><h2>Act: Tool Calling</h2><b>03</b></header><div class="row"><div class="cc"><h4>Tool Call</h4><div class="bx mono">run_sql({<br>"quarter": "Q3",<br>"top": 3 })</div></div><i class="ar">→</i><div class="cc"><h4>Safety Check</h4><div class="bx w"><ul><li>Agent identity</li><li>Allowed scope</li><li>Human approval if risky</li></ul></div></div><i class="ar">→</i><div class="cc"><h4>Execute</h4><div class="ex"><span class="wide">API</span><span>Database</span><span>Code</span><span>Web search</span><span>MCP server</span></div></div><i class="ar">→</i><div class="cc"><h4>Tool Result</h4><div class="bx "><div class="bars"><div><span>Acme</span><i><b style="width:88%"></b></i></div><div><span>Zence</span><i><b style="width:68%"></b></i></div><div><span>Nova</span><i><b style="width:52%"></b></i></div></div></div></div></div><p class="cap">แอปของคุณเป็นคนรันเครื่องมือ ไม่ใช่โมเดล แล้วส่งผลกลับ</p></section><section class="bd g n04"><header><h2>Observe and Remember</h2><b>04</b></header><div class="row"><div class="cc"><h4>Observation</h4><div class="pl"><span>context so far</span><span>+ tool result</span></div></div><i class="ar">→</i><div class="cc"><h4>Short-Term Memory</h4><div class="bx w">งานนี้เท่านั้น: ขั้นที่ทำ ผลลัพธ์ สิ่งที่เหลือ</div></div><i class="ar">→</i><div class="cc"><h4>Long-Term Memory</h4><div class="bx ">ข้าม session: ความชอบ งานก่อนหน้า ขั้นตอนที่เรียนรู้</div></div><i class="ar">→</i><div class="cc"><h4>Reflect</h4><div class="bx "><ul><li>Data is complete</li><li>Email not sent yet</li></ul></div></div></div><p class="cap">ผลแต่ละรอบกลายเป็น context ใหม่ของรอบคิดถัดไป</p></section><section class="bd p n05"><header><h2>Loop Control</h2><b>05</b></header><div class="row"><div class="cc"><h4>Goal Met?</h4><p class="q">งานทั้งหมดเสร็จหรือยัง?</p></div><i class="ar">→</i><div class="cc"><h4>Stop Limits</h4><div class="bx w"><div class="pl"><span>max steps</span><span>token budget</span><span>time limit</span><span>repeated errors</span></div></div></div><i class="ar">→</i><div class="cc"><h4>Next Move</h4><div class="nm"><span>ยังไม่เสร็จ และยังไม่ชนลิมิต: วนกลับขั้น 2</span><span>เสร็จ หรือชนลิมิต: ไปขั้น 6</span></div></div></div><p class="cap">งานจริงส่วนใหญ่ใช้หลายรอบของ reason, act และ observe</p></section><section class="bd b n06"><header><h2>Respond and Oversee</h2><b>06</b></header><div class="row"><div class="cc"><h4>Output Guardrails</h4><div class="bx ">ไม่มีเนื้อหาอันตราย<br>ไม่มีข้อมูลส่วนตัวรั่ว<br>อิงกับผลที่ได้</div></div><i class="ar">→</i><div class="cc"><h4>Final Answer</h4><div class="bx ">"ส่งแล้ว Top 3: Acme, Zence, Nova"</div></div><i class="ar">→</i><div class="cc"><h4>Trace</h4><div class="bx ">บันทึกทุกขั้น: prompt, tool call, ผลลัพธ์</div></div><i class="ar">→</i><div class="cc"><h4>Evaluate</h4><div class="bx w"><div class="bars"><div><span>Task success</span><i><b style="width:90%"></b></i></div><div><span>Cost</span><i><b style="width:55%"></b></i></div><div><span>Latency</span><i><b style="width:70%"></b></i></div></div></div></div></div><p class="cap">trace และการประเมินป้อนกลับไปปรับ prompt เครื่องมือ และ guardrail</p></section></div></div>
+<p class="foot">ขั้น 2 ถึง 5 วนซ้ำจนบรรลุเป้าหมาย หรือชนลิมิต</p>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "How an AI Agent Works End-to-End" โดย Prashant Rathi · ไม่ได้ใส่รูปโปรไฟล์ของผู้เขียน · แถบในกล่อง tool result และ evaluate ไม่มีตัวเลขในต้นฉบับ วาดตามความยาวโดยประมาณ</p>
+</main>
+
+</body>
+</html>

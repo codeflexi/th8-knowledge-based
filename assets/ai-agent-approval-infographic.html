@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI ช่วยงานบัญชี ใครอนุมัติ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: an office form on paper. Four numbered form sections (problem → six parts → approval matrix → your own table), black ink on ruled lines, ballpoint blue for what AI does, one red stamp colour for approval and risk.
+   Single paper look by choice: every colour set explicitly, no dark variant. */
+:root {
+  --paper: #fbfaf7;
+  --ink: #1a1a1a;
+  --muted: #66645e;
+  --rule: #1a1a1a;
+  --hair: #cfccc3;
+  --pen: #1f4e8c;
+  --stamp: #c0392b;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 56px 56px; }
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2 { margin: 0; text-wrap: balance; }
+.top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; color: var(--muted); border-bottom: 2px solid var(--rule); padding-bottom: 10px; }
+header { display: grid; gap: 22px; }
+h1 { font-size: clamp(36px, 6.6vw, 64px); line-height: 1.18; font-weight: 600; letter-spacing: -0.01em; }
+h1 span { display: block; }
+.lead { margin: 0; font-size: 19px; color: var(--muted); max-width: 60ch; }
+
+section { display: grid; gap: 18px; }
+.sh { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 16px; align-items: baseline; border-top: 3px solid var(--rule); padding-top: 12px; }
+.sh .no { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh h2 { font-size: 27px; font-weight: 600; }
+.sh p { grid-column: 2; margin: 0; color: var(--muted); font-size: 16px; }
+
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { font-weight: 500; font-size: 14px; color: var(--muted); text-align: left; padding: 8px 10px; border-bottom: 1.5px solid var(--rule); }
+td { padding: 16px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; line-height: 1.45; }
+tr:last-child td { border-bottom: 2px solid var(--rule); }
+td small { display: block; font-size: 14px; color: var(--muted); }
+.q td:first-child { width: 46%; font-weight: 500; }
+.q td:nth-child(2) { color: var(--stamp); }
+.q td:last-child { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.bottomline { margin: 0; font-size: 21px; font-weight: 600; }
+
+/* six parts */
+.side { font-size: 14px; font-weight: 600; letter-spacing: .04em; }
+.side.ai { color: var(--pen); }
+.side.sys { color: var(--stamp); }
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; border-top: 1px solid var(--hair); }
+.part { padding: 14px 16px 16px 0; display: grid; gap: 4px; align-content: start; }
+.part + .part { padding-left: 16px; border-left: 1px solid var(--hair); }
+.part b { font-size: 19px; }
+.part i { font-style: normal; font-size: 13px; color: var(--muted); letter-spacing: .03em; }
+.part span { font-size: 15px; color: var(--muted); line-height: 1.5; }
+.ai-part b { color: var(--pen); }
+.line { position: relative; border-top: 2px dashed var(--stamp); margin-block: 16px 12px; }
+.line > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); background: var(--paper); padding: 0 14px; color: var(--stamp); font-weight: 600; font-size: 15px; white-space: nowrap; }
+
+/* approval matrix */
+.mx { position: relative; }
+.mx th:not(:first-child), .mx td.m { text-align: center; width: 18%; }
+.mx td.m { font-size: 24px; font-weight: 700; line-height: 1.1; }
+.mx td.m.ai { color: var(--pen); }
+.mx td.m.ap { color: var(--stamp); }
+.stamp { justify-self: end; transform: rotate(-6deg); border: 4px solid var(--stamp); color: var(--stamp); border-radius: 8px; padding: 6px 18px; font-size: 26px; font-weight: 700; text-align: center; line-height: 1.3; margin-top: -4px; margin-right: 12px; }
+.stamp small { display: block; font-size: 14px; font-weight: 500; }
+
+/* your table */
+.mine td { height: 54px; }
+.mine .ex td { color: var(--ink); }
+.circled { display: inline-block; border: 2.5px solid var(--stamp); border-radius: 999px; padding: 0 12px; color: var(--stamp); font-weight: 600; }
+.note { color: var(--stamp); font-size: 14px; font-weight: 500; }
+.blank { color: var(--hair); }
+
+.close { display: grid; gap: 10px; border-top: 3px solid var(--rule); padding-top: 22px; }
+.close p { margin: 0; font-size: clamp(26px, 4.4vw, 38px); font-weight: 600; line-height: 1.3; }
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+
+@media (max-width: 680px) {
+  body { font-size: 16px; padding-block: 36px 40px; }
+  .parts { grid-template-columns: minmax(0,1fr); }
+  .part, .part + .part { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--hair); }
+  .line > span { white-space: normal; width: max-content; max-width: 92%; text-align: center; }
+  .sh { grid-template-columns: minmax(0,1fr); }
+  .sh p { grid-column: 1; }
+  .q thead { display: none; }
+  .q tr { display: grid; gap: 4px; padding-block: 14px; border-bottom: 1px solid var(--hair); }
+  .q tr:last-child { border-bottom: 2px solid var(--rule); }
+  .q td, .q tr:last-child td { padding: 0; border: 0; width: auto; }
+  .q td:last-child { white-space: normal; }
+  .q td:last-child::before { content: "ขาด: "; }
+  .mx { min-width: 520px; }
+  .stamp { justify-self: center; margin-right: 0; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header>
+    <div class="top"><span>งานบัญชีเจ้าหนี้</span><span>เมื่อมี AI agent ช่วยงาน</span></div>
+    <h1><span>AI ช่วยงานบัญชีได้แล้ว</span><span>แต่ใครเป็นคนอนุมัติ</span></h1>
+    <p class="lead">AI agent อ่านใบแจ้งหนี้ เทียบกับใบสั่งซื้อและใบรับของ แล้วบันทึกเข้า ERP ช่วงทดลองผลออกมาดี งานคีย์ทั้งสัปดาห์เหลือแค่ตรวจรายการที่ไม่ตรงกัน ปัญหามาตอนจะเปิดใช้จริง</p>
+  </header>
+
+  <section>
+    <div class="sh"><span class="no">ส่วนที่ 1</span><h2>ปัญหา: คำถามจากผู้ตรวจสอบภายใน</h2><p>สี่คำถามที่ทำให้โครงการค้างอยู่ที่ช่วงทดลอง</p></div>
+    <div class="tw">
+      <table class="q">
+        <thead><tr><th>คำถาม</th><th>สิ่งที่เจอเมื่อไล่ดู</th><th>ขาดอะไร</th></tr></thead>
+        <tbody>
+          <tr><td>รายการที่ AI บันทึก ใครเป็นคนอนุมัติ</td><td>ไม่มีใคร AI ใช้ user ที่ IT ตั้งไว้ตอนทดลอง ซึ่งมีสิทธิ์ครบทุกอย่าง</td><td>สิทธิ์อยู่ในตัว AI</td></tr>
+          <tr><td>อีเมลปลอมขอเปลี่ยนเลขบัญชีรับเงิน AI แก้ข้อมูลผู้ขายเองได้ไหม</td><td>ได้ กฎห้ามแก้เขียนไว้แค่ในคำสั่งที่พิมพ์ให้ AI</td><td>ไม่มีด่านอนุมัติ</td></tr>
+          <tr><td>คนบันทึกกับคนปล่อยจ่ายเป็นคนละคนไหม</td><td>AI เป็นทั้งสองคน</td><td>ไม่แบ่งแยกหน้าที่</td></tr>
+          <tr><td>ถ้าบันทึกผิด กลับรายการยังไง เดือนนี้บันทึกอะไรไปบ้าง</td><td>ตอบไม่ได้ ไม่มีบันทึกว่าทำอะไรไปและใครอนุมัติ</td><td>ย้อนไม่ได้ ไม่มีหลักฐาน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bottomline">ตัว AI ทำงานได้ดีอยู่แล้ว ที่ยังไม่มีคือระบบรอบตัวมัน</p>
+  </section>
+
+  <section>
+    <div class="sh"><span class="no">ส่วนที่ 2</span><h2>ทางแก้: agent ในองค์กรมี 6 ส่วน</h2><p>ส่วนบนช่วยคิดและเสนอ ส่วนล่างอนุญาต ลงมือ และตรวจสอบ เส้นตรงกลาง AI ข้ามเองไม่ได้</p></div>
+    <div>
+      <div class="side ai">AI เสนอ</div>
+      <div class="parts">
+        <div class="part ai-part"><i>REASONING</i><b>คิดและเสนอ</b><span>อ่านใบแจ้งหนี้ เทียบข้อมูล แล้วเสนอว่าควรบันทึกอะไร</span></div>
+        <div class="part ai-part"><i>MEMORY</i><b>ความจำ</b><span>ใบสั่งซื้อ สัญญา ประวัติผู้ขาย นโยบายการจ่ายเงิน</span></div>
+        <div class="part ai-part"><i>TOOLS</i><b>เครื่องมือ</b><span>ระบบที่เข้าไปทำงาน เช่น ERP ระบบเจ้าหนี้ ใช้ได้เท่าที่กำหนด</span></div>
+      </div>
+      <div class="line"><span>เส้นอนุมัติ: AI อนุมัติให้ตัวเองไม่ได้</span></div>
+      <div class="side sys">ระบบอนุญาต ลงมือ ตรวจสอบ</div>
+      <div class="parts">
+        <div class="part"><i>POLICY</i><b>อำนาจอนุมัติ</b><span>ใครอนุมัติอะไรได้ วงเงินเท่าไร ตั้งไว้ในระบบที่ AI แก้เองไม่ได้</span></div>
+        <div class="part"><i>EXECUTION</i><b>การลงมือ</b><span>ทำตามที่อนุมัติ กลับรายการได้ถ้าผิด เรื่องเสี่ยงส่งให้คน</span></div>
+        <div class="part"><i>OBSERVABILITY</i><b>การตรวจสอบ</b><span>บันทึกว่าทำอะไรไป ใครอนุมัติ และผลออกมาเป็นยังไง</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="no">ส่วนที่ 3</span><h2>ตารางอำนาจอนุมัติ ฉบับที่มี AI อยู่ในงาน</h2><p>ความอิสระไล่ตามความเสี่ยงของงาน ใช้ตารางและหลักแบ่งแยกหน้าที่ชุดเดียวกับพนักงาน</p></div>
+    <div class="tw">
+      <table class="mx">
+        <thead><tr><th>งาน</th><th>AI ทำเองได้</th><th>ส่งให้คนตัดสิน</th><th>ต้องอนุมัติ</th></tr></thead>
+        <tbody>
+          <tr><td>อ่านใบแจ้งหนี้ เทียบกับ PO และใบรับของ</td><td class="m ai">✓</td><td class="m"></td><td class="m"></td></tr>
+          <tr><td>บันทึกรายการที่ตรงครบ<small>และอยู่ในวงเงินที่กำหนด</small></td><td class="m ai">✓</td><td class="m"></td><td class="m"></td></tr>
+          <tr><td>รายการที่ไม่ตรงกัน<small>AI ชี้จุดที่น่าจะผิด</small></td><td class="m"></td><td class="m">✓</td><td class="m"></td></tr>
+          <tr><td>แก้เลขบัญชีรับเงินของผู้ขาย</td><td class="m"></td><td class="m"></td><td class="m ap">✓</td></tr>
+          <tr><td>ปล่อยรายการจ่ายเงิน</td><td class="m"></td><td class="m"></td><td class="m ap">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stamp">AI อนุมัติเองไม่ได้<small>ใช้ตารางเดียวกับพนักงาน</small></div>
+  </section>
+
+  <section>
+    <div class="sh"><span class="no">ส่วนที่ 4</span><h2>เริ่มพรุ่งนี้: เขียนตารางของคุณเอง</h2><p>เอางานที่ AI ทำอยู่มาใส่ทีละแถว ช่องไหนตอบว่า "AI ตัดสินเอง" ให้แก้ช่องนั้นก่อน</p></div>
+    <div class="tw">
+      <table class="mine">
+        <thead><tr><th>ทำงานอะไร</th><th>ทำเองได้แค่ไหน</th><th>ใครเป็นคนอนุมัติ</th></tr></thead>
+        <tbody>
+          <tr class="ex"><td>แก้ข้อมูลผู้ขายตามอีเมลที่ได้รับ</td><td>ทำเองได้ทั้งหมด</td><td><span class="circled">AI ตัดสินเอง</span> <span class="note">แก้ช่องนี้ก่อน</span></td></tr>
+          <tr><td class="blank">…</td><td class="blank">…</td><td class="blank">…</td></tr>
+          <tr><td class="blank">…</td><td class="blank">…</td><td class="blank">…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="close">
+    <p>AI ในองค์กรของคุณ มีสิทธิ์ในระบบเท่ากับใคร?</p>
+  </div>
+
+  <footer>
+    <span>ตัวอย่างงานบัญชีเจ้าหนี้เป็นสถานการณ์สมมติเพื่อประกอบการอธิบาย</span>
+    <span>แนวคิด 6 ส่วนอ้างอิงจากภาพ "AI Agent Reference Architecture" (ผู้เขียนไม่ระบุ)</span>
+  </footer>
+</main>
+
+</body>
+</html>

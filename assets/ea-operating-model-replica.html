@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA และ Operating Model (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — "Enterprise Architecture and Operating Model Transformation". Portrait-ish, light blue-grey sheet.
+   12-col grid; areas:
+   row1: why (1-3) | from strategy to outcomes (4-12, 8 coloured chevrons + captions)
+   row2: operating model (1-6, 7 coloured circles + questions) | why EA matters (7-9, without/with columns) | EA's role (10-12, 6 rows)
+   row3: traditional → modern (1-7, grey stack + red x list, big arrow, blue stack + green check list) | target architecture stack (8-10) | key benefits (11-12)
+   row4: transformation roadmap (1-7, 6 numbered coloured chevrons) | key success metrics (8-12, 5 rows)
+   header band navy with "Align Transform Enable Deliver"; footer band navy with quote. Phone ≤ 900 px: one column. */
+:root { --bg: #e8edf3; --sheet: #f3f6fa; --panel: #ffffff; --ink: #172238; --muted: #4d5a70; --line: #d3dbe6; --navy: #1b3566; --soft: #eaf2fb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0f131a; --sheet: #151b24; --panel: #1b222d; --ink: #e5e9f0; --muted: #a2acbb; --line: #2f3846; --navy: #2b4b8c; --soft: #1d2836; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0f131a; --sheet: #151b24; --panel: #1b222d; --ink: #e5e9f0; --muted: #a2acbb; --line: #2f3846; --navy: #2b4b8c; --soft: #1d2836; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12.5px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
+.sheet { max-width: 1180px; margin: 0 auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 0 0 12px; overflow: hidden; }
+.top { background: var(--navy); color: #fff; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 16px; padding: 14px 22px; align-items: center; }
+.top h1 { font-size: clamp(18px, 2.4vw, 30px); font-weight: 700; } .top p { font-size: clamp(13px, 1.4vw, 18px); color: #dbe6f7; margin-top: 4px; }
+.atd { font-size: 11px; line-height: 1.35; letter-spacing: .06em; }
+.g { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 10px; padding: 12px 14px 0; }
+.b { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.b > h2 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.sp { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.why { grid-column: 1 / 4; } .s2o { grid-column: 4 / 13; }
+.opm { grid-column: 1 / 7; } .wea { grid-column: 7 / 10; } .role { grid-column: 10 / 13; }
+.t2m { grid-column: 1 / 8; } .tae { grid-column: 8 / 11; } .ben { grid-column: 11 / 13; }
+.rmp { grid-column: 1 / 8; } .ksm { grid-column: 8 / 13; }
+.wh { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; } .wh .ms { font-size: 34px; color: var(--navy); } .wh h2 { font-size: 17px; }
+.why p { font-size: 13px; }
+.ch { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 2px; }
+.cv { display: grid; gap: 6px; justify-items: center; text-align: center; }
+.cb { background: var(--cc); color: #fff; width: 100%; min-height: 64px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 6px 14px 6px 10px;
+  clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 10% 50%); font-size: 11px; line-height: 1.15; }
+.cv:first-child .cb { clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
+.cb .ms { color: #fff; font-size: 20px; }
+.cv small { color: var(--muted); font-size: 11px; }
+.og { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+.oc { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.ci { width: 48px; height: 48px; border-radius: 50%; background: var(--cc); display: grid; place-items: center; flex: none; }
+.ci .ms { color: #fff; font-size: 24px; }
+.oc b { font-size: 11.5px; } .oc small { color: var(--muted); font-size: 10.5px; }
+.wg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wc { display: grid; justify-items: center; text-align: center; gap: 2px; font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding-bottom: 6px; }
+.wc b { width: 100%; color: #fff; padding: 4px; font-size: 11.5px; }
+.wc.no b { background: #6b7280; } .wc.yes b { background: #3a9a3c; }
+.wc .ar { color: var(--muted); }
+.rr { display: grid; grid-template-columns: 38px minmax(0,1fr); gap: 8px; align-items: center; padding: 4px 0; }
+.rr .ci { width: 34px; height: 34px; } .rr .ci .ms { font-size: 18px; }
+.rr b { display: block; font-size: 12px; color: var(--navy); } .rr small { color: var(--muted); font-size: 10.5px; }
+.tm { display: grid; grid-template-columns: minmax(0,.9fr) 40px minmax(0,1.3fr); gap: 6px; align-items: center; }
+.lbl { color: #fff; font-weight: 600; text-align: center; padding: 4px; font-size: 11.5px; border-radius: 3px; margin-bottom: 6px; }
+.lbl.gray { background: #7a828e; } .lbl.blue { background: #2c66b8; }
+.trw { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 6px; }
+.stk { display: grid; gap: 4px; } .stk span { background: #dfe3e8; color: #333; text-align: center; padding: 4px; border-radius: 3px; font-size: 11px; }
+.xs li, .ok li { font-size: 10.5px; padding: 3px 0 3px 18px; position: relative; }
+.xs li::before { content: "✕"; position: absolute; left: 0; color: #d6432f; font-weight: 700; }
+.ok li::before { content: "✓"; position: absolute; left: 0; color: #3a9a3c; font-weight: 700; }
+.big .ms { font-size: 38px; color: #2c66b8; }
+.mdw { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 6px; }
+.mstk { display: grid; gap: 4px; text-align: center; font-size: 11px; }
+.mstk span { padding: 4px; border-radius: 3px; }
+.l1 { background: #d8e8fb; } .l2 { background: #d8f0dc; } .l3 { background: #ece0fb; } .l4 { background: #e2e5ea; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); justify-items: center; font-size: 10px; row-gap: 0; }
+.trio .ms { color: #2c66b8; font-size: 22px; grid-row: 1; } .trio small { grid-row: 2; }
+.tal { display: grid; gap: 5px; text-align: center; font-size: 11px; }
+.tal > span, .t4 { border-radius: 4px; padding: 5px; }
+.t1 { background: var(--navy); color: #fff; } .t2 { background: #cfe9de; } .t3 { background: #dfe6fb; }
+.t3x { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; } .t3x span { padding: 5px 2px; border-radius: 4px; }
+.pa { background: #e8dbf8; } .pb { background: #d5efd7; } .pc { background: #fde6c8; }
+.t4 { background: #e2f1fb; border: 1px solid #b9dcf2; } .t4 b { display: block; margin-bottom: 4px; }
+.t4x { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; } .t4x span { background: var(--panel); border-radius: 4px; padding: 4px 2px; display: grid; justify-items: center; font-size: 10px; } .t4x .ms { color: #2c66b8; }
+.t5 { background: #f9e2ec; } .t6 { background: #dcefe1; } .t7 { background: #fbefc4; }
+.t5 .ms, .t6 .ms, .t7 .ms { font-size: 16px; vertical-align: -3px; }
+.rg { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 2px; }
+.rs { display: grid; gap: 6px; }
+.rc { background: var(--cc); color: #fff; min-height: 58px; padding: 6px 16px 6px 12px; display: grid; align-content: center; gap: 2px; font-size: 11px; line-height: 1.15;
+  clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%, 8% 50%); }
+.rs:first-child .rc { clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%); }
+.rc .n { width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--cc); font-weight: 700; display: grid; place-items: center; font-size: 11px; }
+.rs small { color: var(--muted); font-size: 10.5px; }
+.mr { display: grid; grid-template-columns: 26px 90px minmax(0,1fr); gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+.mr:last-child { border-bottom: 0; } .mr b { font-size: 12px; } .mr span:last-child { color: var(--muted); }
+.foot { margin: 12px 14px 0; background: var(--navy); color: #fff; border-radius: 6px; display: grid; grid-template-columns: 50px minmax(0,1fr) auto auto; gap: 16px; align-items: center; padding: 12px 18px; }
+.foot > .ms { font-size: 38px; color: #fff; } .foot p { font-weight: 600; font-size: 13.5px; text-align: center; }
+.foot .pc2 { font-size: 11px; font-weight: 500; letter-spacing: .04em; border-left: 1px solid rgba(255,255,255,.35); padding-left: 16px; }
+.foot .st { font-size: 10.5px; display: flex; gap: 8px; align-items: center; text-align: left; } .foot .st .ms { color: #fff; font-size: 30px; }
+.credit { margin: 10px 14px 0; text-align: center; color: var(--muted); font-size: 11.5px; }
+@media (max-width: 900px) {
+  body { font-size: 13px; }
+  .top { grid-template-columns: minmax(0,1fr); } .atd { display: none; }
+  .g { grid-template-columns: minmax(0,1fr); }
+  .g > .b { grid-column: auto !important; }
+  .ch { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; } .cb, .cv:first-child .cb { clip-path: none; border-radius: 6px; }
+  .og { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .tm { grid-template-columns: minmax(0,1fr); } .big { justify-self: center; transform: rotate(90deg); }
+  .mdw { grid-template-columns: minmax(0,1fr); }
+  .rg { grid-template-columns: minmax(0,1fr); gap: 8px; } .rc, .rs:first-child .rc { clip-path: none; border-radius: 6px; }
+  .mr { grid-template-columns: 26px minmax(0,1fr); } .mr span:last-child { grid-column: 2; }
+  .foot { grid-template-columns: minmax(0,1fr); } .foot > .ms { display: none; } .foot .pc2 { border-left: 0; padding-left: 0; text-align: center; } .foot .st { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+  <header class="top"><div><h1>Enterprise Architecture and Operating Model Transformation</h1><p>ออกแบบเงื่อนไขเชิงโครงสร้างที่ทำให้กลยุทธ์กลายเป็นความจริง</p></div>
+    <div class="atd">ALIGN<br>TRANSFORM<br>ENABLE<br>DELIVER</div></header>
+  <div class="g">
+    <section class="b why"><div class="wh"><span class="ms" aria-hidden="true">track_changes</span><h2>Why It Matters</h2></div>
+      <p>EA และ operating model ทำงานคู่กันเพื่อเปลี่ยนกลยุทธ์เป็นผลลัพธ์ธุรกิจที่วัดได้ EA กำหนดว่าองค์กรต้องมีอะไร operating model กำหนดว่าทำงานอย่างไร</p></section>
+    <section class="b s2o"><h2>From Strategy to Outcomes</h2>
+      <div class="ch"><div class="cv"><div class="cb" style="--cc:#1f5fae"><span class="ms" aria-hidden="true">track_changes</span><b>Strategy</b></div><small>จะไปที่ไหน</small></div><div class="cv"><div class="cb" style="--cc:#1592a0"><span class="ms" aria-hidden="true">bar_chart</span><b>Business<br>Outcomes</b></div><small>ตั้งเป้าอะไร</small></div><div class="cv"><div class="cb" style="--cc:#3a9a3c"><span class="ms" aria-hidden="true">hub</span><b>Capabilities</b></div><small>ต้องทำอะไรได้</small></div><div class="cv"><div class="cb" style="--cc:#e9a917"><span class="ms" aria-hidden="true">sync_alt</span><b>Value<br>Streams</b></div><small>คุณค่าไหลอย่างไร</small></div><div class="cv"><div class="cb" style="--cc:#ee7a1c"><span class="ms" aria-hidden="true">settings</span><b>Operating<br>Model</b></div><small>ทำงานร่วมกันอย่างไร</small></div><div class="cv"><div class="cb" style="--cc:#d6432f"><span class="ms" aria-hidden="true">layers</span><b>Architecture</b></div><small>อะไรรองรับ</small></div><div class="cv"><div class="cb" style="--cc:#6a3fa0"><span class="ms" aria-hidden="true">assignment</span><b>Transformation<br>Roadmap</b></div><small>ไปถึงอย่างไร</small></div><div class="cv"><div class="cb" style="--cc:#1f3d7a"><span class="ms" aria-hidden="true">bar_chart</span><b>Measured<br>Outcomes</b></div><small>คุณค่าที่ส่งมอบ</small></div></div></section>
+
+    <section class="b opm"><h2>The Operating Model</h2><p class="sp">องค์กรเปลี่ยนกลยุทธ์ให้เป็นการทำงานที่ทำซ้ำได้อย่างไร</p>
+      <div class="og"><div class="oc"><span class="ci" style="--cc:#1f5fae"><span class="ms" aria-hidden="true">settings</span></span><b>Capabilities</b><small>ต้องทำอะไรได้?</small></div><div class="oc"><span class="ci" style="--cc:#3a9a3c"><span class="ms" aria-hidden="true">account_tree</span></span><b>Value Streams<br>/ Processes</b><small>ส่งคุณค่าครบเส้นอย่างไร?</small></div><div class="oc"><span class="ci" style="--cc:#1aa3c4"><span class="ms" aria-hidden="true">groups</span></span><b>Organization<br>&amp; Roles</b><small>ใครทำงาน?</small></div><div class="oc"><span class="ci" style="--cc:#7b45b5"><span class="ms" aria-hidden="true">computer</span></span><b>Technology<br>&amp; Platforms</b><small>อะไรรองรับการทำงาน?</small></div><div class="oc"><span class="ci" style="--cc:#ee7a1c"><span class="ms" aria-hidden="true">database</span></span><b>Data &amp;<br>Information</b><small>ข้อมูลอะไรขับการตัดสินใจ?</small></div><div class="oc"><span class="ci" style="--cc:#d6432f"><span class="ms" aria-hidden="true">shield</span></span><b>Governance &amp;<br>Decision Rights</b><small>ใครตัดสิน อนุมัติ ให้งบ ควบคุม?</small></div><div class="oc"><span class="ci" style="--cc:#1592a0"><span class="ms" aria-hidden="true">psychology</span></span><b>Automation<br>&amp; AI</b><small>งานไหนให้คน งานไหนให้ agent?</small></div></div></section>
+    <section class="b wea"><h2>Why Enterprise Architecture Matters</h2><p class="sp">EA แปลความต้องการธุรกิจเป็นการเปลี่ยนแปลงเชิงโครงสร้าง</p>
+      <div class="wg"><div class="wc no"><b>Without EA</b><span>Strategy</span><span class='ar'>↓</span><span>Projects</span><span class='ar'>↓</span><span>ซื้อเทคโนโลยี</span><span class='ar'>↓</span><span>Integration ซับซ้อน</span><span class='ar'>↓</span><span>การทำงานกระจัดกระจาย</span></div>
+        <div class="wc yes"><b>With EA</b><span>Strategic intent</span><span class='ar'>↓</span><span>Business outcomes</span><span class='ar'>↓</span><span>Capabilities</span><span class='ar'>↓</span><span>Operating model</span><span class='ar'>↓</span><span>Target architecture</span><span class='ar'>↓</span><span>Transformation initiatives</span><span class='ar'>↓</span><span>Measured outcomes</span></div></div></section>
+    <section class="b role"><h2>EA's Role in Transformation</h2><div class="rr"><span class="ci" style="--cc:#1f5fae"><span class="ms" aria-hidden="true">track_changes</span></span><div><b>Strategic Architecture</b><small>เข้าใจเป้าธุรกิจและปัจจัยภายนอก</small></div></div><div class="rr"><span class="ci" style="--cc:#3a9a3c"><span class="ms" aria-hidden="true">hub</span></span><div><b>Capability Architecture</b><small>แปลงกลยุทธ์เป็น capability</small></div></div><div class="rr"><span class="ci" style="--cc:#ee7a1c"><span class="ms" aria-hidden="true">sync_alt</span></span><div><b>Value Stream Analysis</b><small>เห็นคุณค่าไหลและคอขวด</small></div></div><div class="rr"><span class="ci" style="--cc:#6a3fa0"><span class="ms" aria-hidden="true">account_balance</span></span><div><b>Target Operating Model</b><small>ออกแบบวิธีทำงานใหม่</small></div></div><div class="rr"><span class="ci" style="--cc:#d6432f"><span class="ms" aria-hidden="true">layers</span></span><div><b>Target Architecture</b><small>กำหนดสิ่งที่รองรับเชิงโครงสร้าง</small></div></div><div class="rr"><span class="ci" style="--cc:#1592a0"><span class="ms" aria-hidden="true">settings</span></span><div><b>Transformation Portfolio</b><small>จัดลำดับโครงการและติดตามผล</small></div></div></section>
+
+    <section class="b t2m"><h2>From Traditional to Modern Operating Model</h2>
+      <div class="tm"><div class="tr"><p class="lbl gray">Traditional Operating Model</p>
+          <div class="trw"><div class="stk"><span>Business</span><span>Requirements</span><span>Projects</span><span>Architecture</span><span>Development</span><span>Infrastructure</span><span>Operations</span></div><ul class="xs"><li>ฝ่ายแยกเป็นไซโล</li><li>งบรายโครงการ</li><li>อนุมัติจากส่วนกลาง</li><li>ส่งต่องานด้วยมือ</li><li>เครื่องมือกระจัดกระจาย</li><li>platform ซ้ำซ้อน</li><li>ตัดสินใจช้า</li></ul></div></div>
+        <span class="big"><span class="ms" aria-hidden="true">arrow_forward</span></span>
+        <div class="md"><p class="lbl blue">Modern Product / Platform Operating Model</p>
+          <div class="mdw"><div class="mstk"><span class="l1">Business Outcomes</span><span class="l2">Value Streams</span><span class="l3">Product Teams</span>
+            <div class="trio"><span class="ms" aria-hidden="true">apps</span><small>Applications</small><span class="ms" aria-hidden="true">database</span><small>Data</small><span class="ms" aria-hidden="true">cloud</span><small>Digital Services</small></div>
+            <span class="l1">Enterprise Platforms</span><div class="trio"><span class="ms" aria-hidden="true">cloud</span><small>Cloud</small><span class="ms" aria-hidden="true">database</span><small>Data Platform</small><span class="ms" aria-hidden="true">hub</span><small>Integration</small></div>
+            <span class="l4">Automated Governance</span></div><ul class="ok"><li>ทีมผลิตภัณฑ์ถาวร</li><li>Platform engineering</li><li>API-first integration</li><li>Capability ใช้ซ้ำได้</li><li>Self-service infrastructure</li><li>Policy-as-code</li><li>DevSecOps / FinOps / SRE</li><li>AI-assisted operations</li><li>งบตามผลลัพธ์</li></ul></div></div></div></section>
+    <section class="b tae"><h2>Target Architecture Enables the Operating Model</h2>
+      <div class="tal"><span class="t1">Business Strategy &amp; Outcomes</span><span class="t2">Value Streams</span><span class="t3">Business Capabilities</span>
+        <div class="t3x"><span class="pa">Product<br>Teams</span><span class="pb">Platform<br>Teams</span><span class="pc">Shared<br>Services</span></div>
+        <div class="t4"><b>Digital Platform Layer</b><div class="t4x"><span><span class="ms" aria-hidden="true">hub</span>API<br>Platform</span><span><span class="ms" aria-hidden="true">database</span>Data<br>Platform</span><span><span class="ms" aria-hidden="true">sync_alt</span>Event<br>Platform</span></div></div>
+        <span class="t5"><span class="ms" aria-hidden="true">cloud</span> Cloud / Infrastructure Platform</span><span class="t6"><span class="ms" aria-hidden="true">settings</span> Automation &amp; AIOps</span><span class="t7"><span class="ms" aria-hidden="true">shield</span> Governance / Security / FinOps</span></div></section>
+    <section class="b ben"><h2>Key Benefits</h2><div class="rr"><span class="ci" style="--cc:#3a9a3c"><span class="ms" aria-hidden="true">bar_chart</span></span><div><b>Faster time-to-market</b><small>ส่งมอบคุณค่าเร็วขึ้น</small></div></div><div class="rr"><span class="ci" style="--cc:#6a3fa0"><span class="ms" aria-hidden="true">groups</span></span><div><b>Better customer outcomes</b><small>ลูกค้าพึงพอใจและภักดีขึ้น</small></div></div><div class="rr"><span class="ci" style="--cc:#1f5fae"><span class="ms" aria-hidden="true">settings</span></span><div><b>Operational efficiency</b><small>อัตโนมัติมากขึ้น ต้นทุนต่ำลง</small></div></div><div class="rr"><span class="ci" style="--cc:#ee7a1c"><span class="ms" aria-hidden="true">lightbulb</span></span><div><b>Informed decisions</b><small>ใช้ข้อมูลและ AI</small></div></div><div class="rr"><span class="ci" style="--cc:#1592a0"><span class="ms" aria-hidden="true">shield</span></span><div><b>Greater resilience</b><small>ปลอดภัยและ compliant</small></div></div><div class="rr"><span class="ci" style="--cc:#d6432f"><span class="ms" aria-hidden="true">database</span></span><div><b>Rationalized investments</b><small>ซ้ำซ้อนน้อยลง ใช้ซ้ำมากขึ้น</small></div></div></section>
+
+    <section class="b rmp"><h2>Transformation Roadmap</h2>
+      <div class="rg"><div class="rs"><div class="rc" style="--cc:#1f5fae"><span class="n">1</span><b>Strategic<br>Intent</b></div><small>กำหนดผลลัพธ์ธุรกิจและเป้า</small></div><div class="rs"><div class="rc" style="--cc:#1592a0"><span class="n">2</span><b>Enterprise<br>Design</b></div><small>map value stream, capability, ข้อมูล, decision rights</small></div><div class="rs"><div class="rc" style="--cc:#3a9a3c"><span class="n">3</span><b>Current-State<br>Architecture</b></div><small>ประเมินแอป platform ข้อมูล หนี้เทคนิค</small></div><div class="rs"><div class="rc" style="--cc:#e9a917"><span class="n">4</span><b>Target Operating<br>Model</b></div><small>product model, platform model, governance, ทีม, งบ, automation</small></div><div class="rs"><div class="rc" style="--cc:#ee7a1c"><span class="n">5</span><b>Target<br>Architecture</b></div><small>platform, API, data, security, observability, AI</small></div><div class="rs"><div class="rc" style="--cc:#d6432f"><span class="n">6</span><b>Transformation<br>Portfolio</b></div><small>จัดลำดับตามคุณค่า ความเสี่ยง งบ ความเป็นไปได้</small></div></div></section>
+    <section class="b ksm"><h2>Key Success Metrics</h2><div class="mr"><span class="mi" style="color:#1f5fae"><span class="ms" aria-hidden="true">bar_chart</span></span><b>Business</b><span>รายได้เติบโต | ความพึงพอใจลูกค้า | time-to-market</span></div><div class="mr"><span class="mi" style="color:#3a9a3c"><span class="ms" aria-hidden="true">settings</span></span><b>Technology</b><span>deployment frequency | การใช้ platform | หนี้เทคนิค</span></div><div class="mr"><span class="mi" style="color:#6a3fa0"><span class="ms" aria-hidden="true">groups</span></span><b>Operations</b><span>MTTR | จำนวน incident | อัตรางานอัตโนมัติ</span></div><div class="mr"><span class="mi" style="color:#ee7a1c"><span class="ms" aria-hidden="true">account_tree</span></span><b>Architecture</b><span>การใช้ capability ซ้ำ | การทำตามมาตรฐาน</span></div><div class="mr"><span class="mi" style="color:#d6432f"><span class="ms" aria-hidden="true">database</span></span><b>Financial</b><span>cost-to-serve | ประสิทธิภาพ cloud | ความซ้ำซ้อนที่เลี่ยงได้</span></div></section>
+  </div>
+  <footer class="foot"><span class="ms" aria-hidden="true">landscape</span><p>Enterprise Architecture ไม่ควรแค่บันทึกองค์กร<br>ควรออกแบบเงื่อนไขเชิงโครงสร้างที่ทำให้กลยุทธ์ทำได้จริง</p>
+    <p class="pc2">PEOPLE | CAPABILITIES | PLATFORMS<br>GOVERNANCE | OUTCOMES</p><p class="st"><span class="ms" aria-hidden="true">landscape</span>A STRONGER<br>TOMORROW<br>TOGETHER</p></footer>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "Enterprise Architecture and Operating Model Transformation" (ผู้เขียนไม่ระบุ) · ไอคอนเป็นชุดที่ใกล้เคียงที่สุด ไม่ใช่ภาพต้นฉบับ</p>
+</main>
+
+</body>
+</html>

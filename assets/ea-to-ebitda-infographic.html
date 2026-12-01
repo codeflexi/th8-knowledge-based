@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA ถึง EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: an auditor's working paper. Signature = the five-link value chain traced for one line item, with the auditor's red-pen
+   correction on the last link. Then: the five conditions as a ruled checklist, EBITDA's two levers as a two-column ledger,
+   the audit of the source's numbers drawn to scale, three kinds of benefit, the roadmap, a Thai-baht worked example, and a worksheet.
+   Colours: ledger ink, money green (benefit), cost blue (investment), audit red (correction), paper neutrals. Mono for figures. */
+:root {
+  --bg: #f4f4f1; --paper: #ffffff; --ink: #1b2129; --muted: #5f6670; --rule: #d9d8d0;
+  --cost: #2c5c8f; --cost-soft: #e3ebf4;
+  --gain: #26774a; --gain-soft: #e1f0e6;
+  --audit: #c0392b; --audit-soft: #f8e3df;
+  --amber: #b07c12; --amber-soft: #f8eed8;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161b; --paper: #1a2027; --ink: #e8ebee; --muted: #9fa7b1; --rule: #2e3540;
+  --cost: #7fa9d9; --cost-soft: #1c2a3b; --gain: #6cc394; --gain-soft: #16301f; --audit: #ec8070; --audit-soft: #3a201d;
+  --amber: #e2b552; --amber-soft: #352a17; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161b; --paper: #1a2027; --ink: #e8ebee; --muted: #9fa7b1; --rule: #2e3540;
+  --cost: #7fa9d9; --cost-soft: #1c2a3b; --gain: #6cc394; --gain-soft: #16301f; --audit: #ec8070; --audit-soft: #3a201d;
+  --amber: #e2b552; --amber-soft: #352a17; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+section { display: grid; gap: 18px; }
+h2 { font-size: 26px; font-weight: 600; }
+.sub { margin: -8px 0 0; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 1px 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; vertical-align: 1px; font-weight: 400; font-family: var(--font); }
+
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.15; font-weight: 600; }
+.hero h1 span { color: var(--gain); }
+.hero p { margin: 0; font-size: 19px; color: var(--muted); max-width: 64ch; }
+
+/* signature: the traced chain */
+.paper { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; }
+.paper .hd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 13px; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding-bottom: 8px; }
+.paper .hd b { color: var(--ink); font-size: 14px; }
+.chain { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0; }
+.lk { position: relative; padding: 0 14px; border-left: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; }
+.lk:first-child { border-left: 0; padding-left: 0; }
+.lk:not(:last-child)::after { content: "→"; position: absolute; right: -9px; top: 2px; color: var(--muted); font-weight: 700; background: var(--paper); padding: 0 2px; }
+.lk .st { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lk b { font-size: 16px; line-height: 1.3; }
+.lk span.v { font-family: var(--mono); font-size: 14px; }
+.lk.inv b { color: var(--cost); }
+.lk.fin b { color: var(--gain); }
+.strike { text-decoration: line-through; text-decoration-color: var(--audit); text-decoration-thickness: 2px; color: var(--muted); }
+.redpen { font-family: var(--mono); color: var(--audit); font-weight: 600; font-size: 15px; }
+.redpen small { display: block; font-family: var(--font); font-weight: 500; font-size: 12px; }
+.paper .ft { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; }
+
+/* conditions checklist */
+.checks { display: grid; gap: 0; }
+.ck { display: grid; grid-template-columns: 34px minmax(0,200px) minmax(0,1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--rule); }
+.ck:last-child { border-bottom: 1px solid var(--rule); }
+.ck .ms { color: var(--gain); font-size: 26px; align-self: center; }
+.ck b { font-size: 17px; }
+.ck span { font-size: 15px; color: var(--muted); }
+
+/* two levers */
+.levers { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 28px; }
+.lv h3 { display: flex; gap: 8px; align-items: center; font-size: 18px; padding-bottom: 8px; border-bottom: 2px solid var(--c); color: var(--c); }
+.lv ul { margin: 0; padding: 0; list-style: none; }
+.lv li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.lv li span { color: var(--muted); font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+.up { --c: var(--gain); } .dn { --c: var(--cost); }
+.formula { text-align: center; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.formula b { color: var(--ink); }
+
+/* audit charts */
+.audit { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; display: grid; gap: 16px; }
+.audit h3 { font-size: 17px; display: flex; gap: 8px; align-items: center; }
+.audit h3 .ms { color: var(--audit); }
+.scale { display: grid; grid-template-columns: 150px minmax(0,1fr) 120px; gap: 10px; font-size: 12px; color: var(--muted); }
+.scale .ax { position: relative; height: 16px; }
+.scale .ax span { position: absolute; transform: translateX(-50%); font-family: var(--mono); }
+.row { display: grid; grid-template-columns: 150px minmax(0,1fr) 120px; gap: 10px; align-items: center; font-size: 14px; }
+.track { position: relative; height: 22px; background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px calc(100% / 7)); border-radius: 4px; }
+.track.m { background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px calc(100% / 7)); }
+.track i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.row b { font-family: var(--mono); font-size: 14px; text-align: right; }
+.claim i { background: var(--rule); border: 2px dashed var(--audit); }
+.real i { background: var(--gain); }
+.it i { background: var(--cost); }
+.leak i { background: var(--audit-soft); border: 2px solid var(--audit); }
+.ebit i { background: var(--gain); opacity: .55; }
+.verdict { margin: 0; font-size: 15px; border-left: 3px solid var(--audit); padding-left: 12px; }
+.verdict b { color: var(--audit); }
+
+/* three kinds */
+.kinds { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.kd { background: var(--paper); border: 1px solid var(--rule); border-top: 4px solid var(--c); border-radius: 0 0 12px 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.kd b { font-size: 17px; color: var(--c); }
+.kd p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.kd .tr { font-size: 13px; font-weight: 600; }
+.k-real { --c: var(--gain); } .k-avoid { --c: var(--amber); } .k-rev { --c: var(--cost); }
+
+/* route */
+.route { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 5%; right: 5%; top: 22px; border-top: 3px solid var(--ink); opacity: .25; }
+.stop { position: relative; display: grid; gap: 4px; justify-items: start; align-content: start; }
+.pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); display: grid; place-items: center; font-family: var(--mono); font-weight: 600; }
+.stop b { font-size: 16px; }
+.stop .t { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.stop span.d { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.stop.last .pin { border-color: var(--gain); color: var(--gain); }
+
+/* thai calc */
+.calc { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; display: grid; gap: 4px; font-size: 15px; }
+.calc .l { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--rule); }
+.calc .l b { font-family: var(--mono); }
+.calc .l.tot { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 600; }
+.calc .l.tot b { color: var(--gain); }
+
+/* worksheet */
+.form { background: var(--paper); border: 2px dashed var(--gain); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { display: flex; gap: 10px; align-items: center; font-size: 19px; }
+.form h3 .ms { color: var(--gain); }
+.tw { overflow-x: auto; }
+.form table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 14px; }
+.form th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: .04em; padding: 6px 8px; border-bottom: 1.5px solid var(--ink); }
+.form td { padding: 12px 8px; border-bottom: 1px solid var(--rule); color: var(--muted); }
+
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 860px) { .route { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 20px; } .route::before { display: none; } }
+@media (max-width: 760px) {
+  .chain { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .lk, .lk:first-child { padding: 10px 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .lk:first-child { border-top: 0; }
+  .lk:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -12px; }
+  .levers, .kinds { grid-template-columns: minmax(0,1fr); }
+  .ck { grid-template-columns: 34px minmax(0,1fr); row-gap: 2px; align-items: start; }
+  .ck .ms { grid-row: 1 / 3; grid-column: 1; align-self: start; }
+  .ck b { grid-column: 2; grid-row: 1; }
+  .ck span { grid-column: 2; grid-row: 2; }
+  .scale .ax span:nth-child(2), .scale .ax span:nth-child(3) { display: none; }
+  .scale, .row { grid-template-columns: 92px minmax(0,1fr) 82px; font-size: 12.5px; }
+  .row b { font-size: 12.5px; }
+}
+@media (max-width: 560px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .stop .pin { grid-row: 1 / 4; }
+}
+</style>
+</head>
+<body>
+
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Enterprise Architecture → EBITDA</div>
+    <h1>เงินที่ลงกับเทคโนโลยี<br><span>ต้องตามได้ถึงกำไร</span></h1>
+    <p>ทุกงานสถาปัตยกรรมควรไล่ได้ห้าข้อ ตั้งแต่เงินที่ลงไปจนถึง EBITDA และให้ฝ่ายการเงินเป็นคนยืนยัน</p>
+    <div class="paper" aria-label="ตัวอย่างการไล่โซ่คุณค่าห้าข้อของงาน application rationalization">
+      <div class="hd"><b>กระดาษทำการ: application rationalization</b><span>บริษัทสมมติ รายได้ $3.8B · EBITDA 12% <span class="tag">ตัวเลขสมมติจากภาพต้นฉบับ</span></span></div>
+      <div class="chain">
+        <div class="lk inv"><span class="st">1 · ลงทุน</span><b>ลดแอปซ้ำซ้อน</b><span class="v">$20–30M</span></div>
+        <div class="lk"><span class="st">2 · การทำงาน</span><b>ค่าดูแลลด ปัญหาลด</b><span class="v">400 → 280 แอป</span></div>
+        <div class="lk"><span class="st">3 · ธุรกิจ</span><b>ต้นทุนแอปลดลง</b><span class="v">↓25–40%</span></div>
+        <div class="lk fin"><span class="st">4 · การเงิน</span><b>ลดต้นทุน</b><span class="v">$15–25M / ปี</span></div>
+        <div class="lk"><span class="st">5 · EBITDA</span><span class="v strike">+0.8–1.3 จุด</span><span class="redpen">+0.4–0.7 จุด<small>$15–25M ÷ $3.8B</small></span></div>
+      </div>
+      <div class="ft">ปากกาแดง = ตัวเลขที่คำนวณใหม่ · ภาพต้นฉบับใส่ผลต่อ EBITDA สูงเกินราว 2 เท่าในทุกแถว</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>ห้าเงื่อนไขก่อนนับเป็นผลประโยชน์</h2>
+    <div class="checks">
+      <div class="ck"><span class="ms" aria-hidden="true">check_box</span><b>Financial baseline</b><span>ตัวเลขก่อนเริ่ม เช่น ค่า license และค่าดูแลต่อปี</span></div>
+      <div class="ck"><span class="ms" aria-hidden="true">check_box</span><b>Business owner</b><span>เจ้าของผลประโยชน์ฝั่งธุรกิจที่ยอมรับเป้า ไม่ใช่ IT รับแทน</span></div>
+      <div class="ck"><span class="ms" aria-hidden="true">check_box</span><b>Investment case</b><span>เงินลงทุน ผลที่คาด และช่วงเวลาที่จะได้ผล</span></div>
+      <div class="ck"><span class="ms" aria-hidden="true">check_box</span><b>KPI ที่วัดได้</b><span>วัดก่อนและหลังด้วยวิธีเดียวกัน</span></div>
+      <div class="ck"><span class="ms" aria-hidden="true">check_box</span><b>Finance ยืนยัน</b><span>เงินที่ลดหรือเพิ่มต้องปรากฏในงบจริง</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>EBITDA มีสองขา</h2>
+    <p class="formula"><b>EBITDA</b> = รายได้ − ต้นทุนดำเนินงาน</p>
+    <div class="levers">
+      <div class="lv up"><h3><span class="ms" aria-hidden="true">trending_up</span>เพิ่มขึ้นจาก</h3><ul><li>รายได้เติบโต<span>+5–10%</span></li><li>Gross margin<span>+1–2 จุด</span></li><li>ใช้สินทรัพย์คุ้มขึ้น<span>+20–40%</span></li><li>Productivity<span>+30–50%</span></li><li>Time-to-market เร็วขึ้น<span>−30–50%</span></li></ul></div>
+      <div class="lv dn"><h3><span class="ms" aria-hidden="true">trending_down</span>ลดลงจาก</h3><ul><li>ค่า run และ support<span>−20–30%</span></li><li>Technology TCO<span>−20–30%</span></li><li>ต้นทุนกระบวนการ<span>−30–50%</span></li><li>ความเสี่ยงและค่าปรับ<span>−40%</span></li><li>หนี้เทคนิค<span>−30–50%</span></li></ul></div>
+    </div>
+    <p class="sub" style="margin:0">ตัวเลขทั้งหมดเป็นเป้าสมมติในภาพต้นฉบับ <span class="tag">ตัวอย่าง</span></p>
+  </section>
+
+  <section>
+    <h2>ตรวจเลขของภาพก่อนยกไปใช้</h2>
+    <div class="audit">
+      <h3><span class="ms" aria-hidden="true">rule</span>EBITDA เพิ่มกี่จุด</h3>
+      <div class="scale"><span></span><div class="ax"><span style="left:0%;transform:none">0</span><span style="left:28.57%">2</span><span style="left:57.14%">4</span><span style="left:85.71%">6</span></div><span>จุด</span></div>
+      <div class="row claim"><span>ภาพเขียนไว้</span><div class="track"><i style="left:42.86%;width:42.86%"></i></div><b>+3.0–6.0</b></div>
+      <div class="row real"><span>คำนวณจากผลประโยชน์</span><div class="track"><i style="left:24.29%;width:18.57%"></i></div><b>+1.7–3.0</b></div>
+      <p class="verdict">ผลประโยชน์ $65–115M บนรายได้ $3.8B ได้ <b>1.7–3.0 จุด</b> · ถ้าจะได้ 3–6 จุดต้องได้ $114–228M</p>
+    </div>
+    <div class="audit">
+      <h3><span class="ms" aria-hidden="true">water_drop</span>"value leakage" รวมแล้วเท่าไร</h3>
+      <div class="scale"><span></span><div class="ax"><span style="left:0%;transform:none">$0</span><span style="left:28.57%">$200M</span><span style="left:57.14%">$400M</span><span style="left:85.71%">$600M</span></div><span></span></div>
+      <div class="row it"><span>งบ IT ทั้งปี</span><div class="track m"><i style="left:0;width:42.86%"></i></div><b>$300M</b></div>
+      <div class="row ebit"><span>EBITDA ปัจจุบัน</span><div class="track m"><i style="left:0;width:65.14%"></i></div><b>$456M</b></div>
+      <div class="row leak"><span>leakage 6 ข้อรวม</span><div class="track m"><i style="left:43.43%;width:54.29%"></i></div><b>$304–684M</b></div>
+      <p class="verdict">ภาพบอกว่าเงินรั่ว 8–18% ของรายได้ <b>มากกว่างบ IT ทั้งปี</b> และอาจมากกว่า EBITDA ทั้งก้อน · ไม่สมเหตุผล</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>แยกผลประโยชน์เป็นสามแบบ</h2>
+    <div class="kinds">
+      <div class="kd k-real"><b>ลดต้นทุนจริง</b><p>license ที่ไม่ต่อ สัญญา outsource ที่ลดลง</p><span class="tr" style="color:var(--gain)">เห็นในงบ · CFO เชื่อมากที่สุด</span></div>
+      <div class="kd k-avoid"><b>หลีกเลี่ยงต้นทุน / ความเสี่ยง</b><p>ค่าปรับที่ไม่เกิด งบที่ไม่ต้องจ่ายเพิ่ม</p><span class="tr" style="color:var(--amber)">ไม่เห็นในงบ · ต้องมีหลักฐานประกอบ</span></div>
+      <div class="kd k-rev"><b>เพิ่มรายได้</b><p>ราคาดีขึ้น ขายได้มากขึ้นจาก data &amp; AI</p><span class="tr" style="color:var(--cost)">ยกให้ EA ได้ยาก · ต้องมีกลุ่มเปรียบเทียบ</span></div>
+    </div>
+    <p class="sub" style="margin:0">productivity ที่เพิ่มขึ้นเป็นเงินก็ต่อเมื่อลดค่าใช้จ่ายได้ หรือได้งานที่สร้างรายได้เพิ่ม</p>
+  </section>
+
+  <section>
+    <h2>ลำดับงาน 12–24 เดือน</h2>
+    <div class="route">
+      <div class="stop"><span class="pin">0</span><b>Mobilize</b><span class="t">เดือน 0–1</span><span class="d">กำหนดเป้า EBITDA ตั้ง control tower</span></div>
+      <div class="stop"><span class="pin">1</span><b>Assess &amp; baseline</b><span class="t">เดือน 1–3</span><span class="d">baseline แอป ต้นทุน capability</span></div>
+      <div class="stop"><span class="pin">2</span><b>Design &amp; build</b><span class="t">เดือน 3–9</span><span class="d">target architecture และ business case</span></div>
+      <div class="stop"><span class="pin">3</span><b>Execute &amp; realize</b><span class="t">เดือน 9–18</span><span class="d">ลดแอป automate ติดตามผล</span></div>
+      <div class="stop last"><span class="pin">4</span><b>Scale &amp; sustain</b><span class="t">เดือน 18–24</span><span class="d">ขยายผล ติดตามมูลค่าต่อเนื่อง</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ลองคิดเป็นเงินบาท</h2>
+    <div class="calc" aria-label="ตัวอย่างการคำนวณสำหรับองค์กรไทย">
+      <div class="l"><span>รายได้ต่อปี</span><b>5,000 ล้านบาท</b></div>
+      <div class="l"><span>EBITDA margin 10%</span><b>500 ล้านบาท</b></div>
+      <div class="l"><span>EBITDA เพิ่ม 1 จุด เท่ากับ</span><b>50 ล้านบาท</b></div>
+      <div class="l"><span>รวม ERP ซ้ำซ้อน 2 ระบบ: license และ outsource ลดลงต่อปี</span><b>8 ล้านบาท</b></div>
+      <div class="l tot"><span>ผลต่อ EBITDA margin</span><b>+0.16 จุด</b></div>
+    </div>
+    <p class="sub" style="margin:0">ตัวอย่างประกอบ · ใช้ตรวจว่าตัวเลขใน business case ของเราสมเหตุผลไหม</p>
+  </section>
+
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">edit_note</span>เริ่มพรุ่งนี้: เขียนโซ่ห้าข้อของโครงการหนึ่งตัว</h3>
+    <div class="tw"><table>
+      <thead><tr><th>ลงทุน</th><th>การทำงานเปลี่ยน</th><th>ธุรกิจได้</th><th>เงิน (แบบไหน)</th><th>EBITDA</th><th>เจ้าของ · baseline</th></tr></thead>
+      <tbody><tr><td>…</td><td>…</td><td>…</td><td>ลดจริง / หลีกเลี่ยง / รายได้</td><td>… จุด</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody>
+    </table></div>
+  </div>
+
+  <footer>
+    <span>ที่มา: โน้ต "เชื่อมการลงทุน EA เข้ากับ EBITDA" (2026-11-17) จาก infographic "Connecting Enterprise Architecture Investments Directly to EBITDA" (ผู้เขียนไม่ระบุในภาพ)</span>
+    <span>ตัวเลขดอลลาร์ทั้งหมดเป็นสถานการณ์สมมติในภาพต้นฉบับ · การคำนวณใหม่ (ปากกาแดง) และตัวอย่างเงินบาทเป็นของโน้ต</span>
+  </footer>
+</main>
+
+</body>
+</html>

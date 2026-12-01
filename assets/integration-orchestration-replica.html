@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Integration สู่ Orchestration (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — light poster, rounded sheet. grid: left col (problems red · budget blue · tech approach orange) |
+   centre (navy banner + tagline · fabric: domains list | ring of 6 nodes around navy engine | outcomes list · pillars ·
+   order-to-cash 8 steps · yesterday/tomorrow) | right (KPI table green · financial purple · skills gold).
+   Ring = 3×3 grid: [gov api evt] [. engine .] [obs agt can] over a dashed circle. Navy bottom band: role · 4-step flow · future.
+   Phone ≤ 1000: one column; ring stays 3×3 but smaller; tables scroll. */
+:root { --bg: #eef1f6; --paper: #ffffff; --ink: #1a2440; --muted: #56607a; --line: #d8dee9; --navy: #13235b; --blue: #1f5fbf;
+  --red: #d42a2a; --orange: #ef8a17; --green: #2f9a4c; --purple: #7b3fb8; --gold: #e8a21b; --teal: #0e8a9a; --navybg: #13235b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0d1322; --paper: #151d30; --ink: #e6eaf3; --muted: #a0aac0; --line: #2c3650; --navy: #9db2f2; --blue: #7aa7f2;
+  --red: #f07a72; --orange: #f4a85a; --green: #6dcf8a; --purple: #b994ee; --gold: #f2c25a; --navybg: #1d2f6e; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0d1322; --paper: #151d30; --ink: #e6eaf3; --muted: #a0aac0; --line: #2c3650; --navy: #9db2f2; --blue: #7aa7f2;
+  --red: #f07a72; --orange: #f4a85a; --green: #6dcf8a; --purple: #b994ee; --gold: #f2c25a; --navybg: #1d2f6e; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+.sheet { max-width: 1500px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 18px 20px 14px; }
+.ttl { text-align: center; margin-bottom: 12px; }
+.ttl h1 { color: var(--navy); font-size: clamp(22px, 2.6vw, 38px); font-weight: 800; line-height: 1.1; }
+.ttl p { color: var(--blue); font-style: italic; font-size: clamp(12px, 1.2vw, 15px); margin-top: 4px; }
+.g { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.3fr) minmax(0,1.05fr); gap: 12px; }
+.cl, .cm, .cr { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.bx { border: 1.5px solid var(--line); border-radius: 4px; padding: 0 0 10px; min-width: 0; background: var(--paper); }
+.bx > h2 { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 13.5px; padding: 8px; border-bottom: 1.5px solid var(--line); margin-bottom: 8px; }
+.bx > *:not(h2) { margin-left: 10px; margin-right: 10px; }
+.red { border-color: var(--red); } .red > h2 { color: var(--red); border-color: var(--red); }
+.blue { border-color: var(--blue); } .blue > h2 { color: var(--navy); border-color: var(--blue); }
+.orange { border-color: var(--orange); } .orange > h2 { color: var(--orange); border-color: var(--orange); }
+.green { border-color: var(--green); } .green > h2 { color: var(--navy); border-color: var(--green); } .green > h2 .ms { color: var(--green); }
+.purple { border-color: var(--purple); } .purple > h2 { color: var(--purple); border-color: var(--purple); }
+.gold { border-color: var(--gold); } .gold > h2 { color: var(--orange); border-color: var(--gold); }
+.plain { padding-top: 8px; } .c { text-align: center; color: var(--navy); font-size: 12px; margin-bottom: 8px; } h2.c { font-size: 14px; }
+.pr { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 12.5px; }
+.pr:first-of-type { border-top: 0; } .pr .ms { color: var(--red); font-size: 28px; }
+.fr { color: var(--navy); font-weight: 700; font-size: 11.5px; margin-top: 4px; }
+.bx ul { padding-left: 16px; font-size: 11.5px; line-height: 1.55; }
+.down { text-align: center; color: var(--red); } .down .ms { font-size: 22px; }
+.big { margin-top: 8px; border: 1px solid var(--blue); background: color-mix(in srgb, var(--blue) 9%, var(--paper)); border-radius: 4px; text-align: center; padding: 6px; }
+.big b { display: block; color: var(--navy); font-size: 20px; } .big span { color: var(--blue); font-size: 11px; }
+ol.num { padding-left: 20px; font-size: 11.5px; line-height: 1.5; } ol.num li { padding: 2px 0; } ol.num li::marker { color: var(--orange); font-weight: 700; }
+.banner { background: var(--navybg); color: #fff; text-align: center; font-weight: 700; font-size: clamp(12px, 1.25vw, 15.5px); padding: 9px; border-radius: 3px; display: flex; gap: 8px; justify-content: center; align-items: center; }
+.tri { text-align: center; color: var(--navy); font-weight: 700; font-style: italic; font-size: clamp(11px, 1.05vw, 13.5px); }
+.fab { display: grid; grid-template-columns: minmax(0,.62fr) minmax(0,1.9fr) minmax(0,.62fr); gap: 10px; border: 1.5px solid var(--line); border-radius: 4px; padding: 10px; }
+.lab { background: var(--navybg); color: #fff; text-align: center; font-weight: 700; font-size: 10.5px; padding: 5px; margin-bottom: 6px; }
+.dom, .out { border: 1px solid var(--line); border-radius: 4px; padding: 0 0 4px; align-self: start; }
+.di, .oi { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; align-items: center; padding: 5px 6px; border-top: 1px solid var(--line); font-size: 10.5px; }
+.di:nth-child(2), .oi:nth-child(2) { border-top: 0; }
+.di .ms { color: var(--orange); font-size: 24px; } .di:nth-child(2) .ms, .di:nth-child(5) .ms { color: var(--green); } .di:nth-child(4) .ms, .di:nth-child(8) .ms { color: var(--blue); }
+.di:nth-child(9) .ms { color: var(--blue); } .di:nth-child(6) .ms { color: var(--green); }
+.oi { padding: 9px 6px; color: var(--blue); } .oi .ms { color: var(--navy); font-size: 26px; }
+.mid h2 { text-align: center; color: var(--blue); font-size: clamp(14px, 1.4vw, 18px); }
+.mid .st { text-align: center; font-size: 11px; margin: 2px 0 8px; }
+.ring { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); grid-template-rows: auto auto auto; gap: 4px 6px; align-items: center; justify-items: center; padding: 6px 0; }
+.ring::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(64%, 330px); aspect-ratio: 1; transform: translate(-50%,-50%); border: 2px dashed color-mix(in srgb, var(--navy) 35%, transparent); border-radius: 50%; }
+.rn { display: grid; justify-items: center; gap: 5px; text-align: center; position: relative; z-index: 1; }
+.rn b { font-size: 10px; line-height: 1.25; }
+.dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; box-shadow: 0 0 0 4px var(--paper); }
+.dot .ms { font-size: 26px; }
+.dot.blue { background: #1f6fd0; } .dot.green { background: #3fae4f; } .dot.orange { background: #f07d14; } .dot.navy { background: #1d3f8f; } .dot.purple { background: #8a4fc9; } .dot.gold { background: #f2b21b; }
+.gov { grid-area: 1/1; align-self: end; } .api { grid-area: 1/2; } .evt { grid-area: 1/3; align-self: end; }
+.obs { grid-area: 3/1; align-self: start; } .agt { grid-area: 3/2; } .can { grid-area: 3/3; align-self: start; }
+.eng { grid-area: 2/2; width: 150px; aspect-ratio: 1; border-radius: 50%; background: #13235b; color: #fff; display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; position: relative; z-index: 1; box-shadow: 0 0 0 5px color-mix(in srgb, #13235b 25%, transparent); }
+.eng .ms { font-size: 30px; } .eng b { font-size: 12px; line-height: 1.2; } .eng small { font-size: 8.5px; opacity: .9; }
+.pil { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; }
+.pil div { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; align-items: center; font-size: 10.5px; color: var(--navy); }
+.pil .ms { font-size: 26px; color: var(--navy); }
+.o2c { display: grid; grid-template-columns: repeat(15, auto); justify-content: space-between; align-items: start; gap: 2px; }
+.o2c div { display: grid; justify-items: center; text-align: center; gap: 4px; font-size: 9.5px; color: var(--navy); }
+.o2c .ms { font-size: 28px; color: var(--navy); } .o2c .ar, .f4 .ar { font-style: normal; color: var(--muted); align-self: center; }
+.bar { margin-top: 6px; background: color-mix(in srgb, var(--blue) 12%, var(--paper)); text-align: center; font-weight: 700; font-size: 10.5px; color: var(--navy); padding: 4px; }
+.yt { display: grid; grid-template-columns: minmax(0,1fr) 60px minmax(0,1fr); gap: 6px; border: 1px solid var(--line); padding: 8px; }
+.yh { color: var(--red); font-weight: 700; font-size: 11px; margin-bottom: 4px; } .th { color: var(--green); font-weight: 700; font-size: 11px; margin-bottom: 4px; }
+ul.x, ul.ok { list-style: none; padding-left: 0; } ul.x li::before { content: "✕"; color: var(--red); margin-right: 8px; font-weight: 700; } ul.ok li::before { content: "✓"; color: #fff; background: var(--green); border-radius: 50%; font-size: 9px; padding: 0 3px; margin-right: 8px; }
+.sw { align-self: center; justify-self: center; } .sw .ms { font-size: 44px; color: var(--navy); }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 10px; min-width: 340px; }
+th, td { border: 1px solid var(--line); padding: 5px; text-align: center; } th { color: var(--green); font-size: 9px; }
+td:first-child { text-align: left; font-weight: 600; } td.to { color: var(--green); font-weight: 700; font-size: 11px; } td.im { color: var(--green); font-size: 9.5px; }
+.fi { display: grid; grid-template-columns: 26px 64px minmax(0,1fr); gap: 6px; align-items: center; padding: 6px 0; font-size: 11px; }
+.fi .ms { color: var(--purple); } .fi b { color: var(--purple); font-size: 16px; }
+.roi { border: 1.5px dashed var(--purple); color: var(--purple); text-align: center; font-weight: 700; font-size: 11px; padding: 6px; margin-top: 4px; }
+.sk { display: grid; grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr); gap: 4px; }
+.fr2 { color: var(--orange); font-weight: 700; font-size: 11px; } .sk ul { font-size: 10.5px; padding-left: 14px; }
+.sa { align-self: center; } .sa .ms { font-size: 32px; color: var(--gold); }
+.mind { background: var(--gold); color: #fff; text-align: center; font-weight: 700; font-size: 11px; padding: 4px; margin: 8px 30px 0 !important; border-radius: 3px; }
+.ms2 { display: grid; grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr); align-items: center; text-align: center; color: var(--orange); font-weight: 700; font-size: 11px; background: color-mix(in srgb, var(--gold) 10%, var(--paper)); padding: 6px; }
+.ms2 small { font-weight: 400; } .ms2 .ms { font-size: 26px; color: var(--orange); }
+.band { margin-top: 12px; background: #13235b; color: #fff; border-radius: 4px; padding: 12px 16px; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,2.2fr) minmax(0,1.5fr); gap: 16px; align-items: center; }
+.role, .fut { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 10px; align-items: center; }
+.role > .ms, .fut > .ms { font-size: 40px; color: #f2b21b; } .fut > .ms { color: #8fb4ff; }
+.band b { display: block; font-size: 13px; } .band span { font-size: 11px; opacity: .92; }
+.f4 { display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; align-items: center; border-left: 1px solid #3a4c88; border-right: 1px solid #3a4c88; padding: 0 14px; }
+.f4 div { display: grid; justify-items: center; gap: 4px; font-size: 10px; font-weight: 700; } .f4 .ms { font-size: 36px; } .f4 .ar { color: #b8c4e6; font-size: 18px; }
+.credit { margin-top: 8px; text-align: center; color: var(--muted); font-size: 11px; }
+@media (max-width: 1000px) {
+  body { font-size: 13px; }
+  .g { grid-template-columns: minmax(0,1fr); }
+  .fab { grid-template-columns: minmax(0,1fr); }
+  .eng { width: 140px; padding: 6px; } .eng small { font-size: 8px; } .ring::before { width: min(78%, 280px); }
+  .pil { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .o2c { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } .o2c .ar { display: none; }
+  .yt { grid-template-columns: minmax(0,1fr); } .sw { transform: rotate(90deg); }
+  .band { grid-template-columns: minmax(0,1fr); } .f4 { border: 0; padding: 0; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; } .f4 .ar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<header class="ttl"><h1>From Integration Architecture to Autonomous Enterprise Orchestration</h1>
+  <p>EAI Practice Heads: ออกแบบ Enterprise Behavior Architecture สำหรับองค์กรที่ทำงานเองได้ในอนาคต</p></header>
+<div class="g">
+ <div class="cl">
+  <section class="bx red"><h2><span class="ms" aria-hidden="true">warning</span>CORE BUSINESS PROBLEMS</h2><div class="pr"><span class="ms" aria-hidden="true">link</span><span>Order-to-Cash และ Procure-to-Pay ขาดเป็นท่อน</span></div><div class="pr"><span class="ms" aria-hidden="true">schedule</span><span>ตัดสินใจช้าข้ามหน่วยงาน (เป็นชั่วโมง/วัน แทนที่จะเป็นวินาที/นาที)</span></div><div class="pr"><span class="ms" aria-hidden="true">payments</span><span>30–40% ของงบ IT จมอยู่กับการดูแล integration ที่เปราะ</span></div><div class="pr"><span class="ms" aria-hidden="true">database</span><span>ข้อมูลไม่ตรงกันระหว่าง ERP / CRM / SCM</span></div><div class="pr"><span class="ms" aria-hidden="true">person</span><span>คนต้องเข้าไปแก้ข้อยกเว้นและ workflow ที่ล้ม</span></div></section>
+  <section class="bx blue"><h2><span class="ms" aria-hidden="true">balance</span>BUDGET SHIFT PATTERN</h2>
+    <p class="fr">FROM (งบ integration แบบเดิม)</p><ul><li>integration แบบโครงการ จุดต่อจุด</li><li>ใช้ CAPEX หนัก ผูกกับ hardware และ license</li><li>ส่งมอบกระจัดกระจายแยกโครงการ</li><li>ดูแลและแก้งานซ้ำสูง</li></ul><p class="down"><span class="ms" aria-hidden="true">arrow_downward</span></p>
+    <p class="fr">TO (ลงทุนในแพลตฟอร์ม orchestration)</p><ul><li>แพลตฟอร์มนำ integration asset ใช้ซ้ำได้</li><li>OPEX จ่ายตามการใช้งาน</li><li>ส่งมอบและ governance เป็นมาตรฐาน</li><li>เน้นนวัตกรรมและความคล่องตัว</li></ul>
+    <div class="big"><b>40–60%</b><span>ของงบ integration ย้ายไปที่<br>API + Event Platforms + AI Orchestration Layers</span></div></section>
+  <section class="bx orange"><h2><span class="ms" aria-hidden="true">settings</span>TECHNICAL TRANSFORMATION APPROACH</h2><ol class="num"><li>Event-driven architecture แทน integration แบบ batch</li><li>API-led connectivity พร้อม domain API ที่มี governance</li><li>Real-time streaming (business event backbone)</li><li>Canonical data contracts ข้าม domain</li><li>Agentic AI workflows สำหรับ route การตัดสินใจและแก้ข้อยกเว้น</li><li>Observability layer เห็นกระบวนการตั้งแต่ต้นจนจบ</li><li>Governance, security และ policy control ฝังในระบบ</li></ol></section>
+ </div>
+ <div class="cm">
+  <div class="banner"><span class="ms" aria-hidden="true">hub</span> EAI ไม่ใช่การเชื่อมแอปอีกต่อไป แต่คือระบบประสาทขององค์กร</div>
+  <p class="tri">From Connectivity to Cognition &nbsp;|&nbsp; From Integration to Intelligence &nbsp;|&nbsp; From Systems of Record to Systems of Action</p>
+  <section class="fab">
+    <div class="dom"><p class="lab">DOMAINS</p><div class="di"><span class="ms" aria-hidden="true">bar_chart</span><span>Sales &amp;<br>Order Management</span></div><div class="di"><span class="ms" aria-hidden="true">shopping_cart</span><span>Procurement &amp;<br>Sourcing</span></div><div class="di"><span class="ms" aria-hidden="true">local_shipping</span><span>Inventory &amp;<br>Supply Chain</span></div><div class="di"><span class="ms" aria-hidden="true">factory</span><span>Manufacturing<br>Operations</span></div><div class="di"><span class="ms" aria-hidden="true">attach_money</span><span>Finance &amp;<br>Accounting</span></div><div class="di"><span class="ms" aria-hidden="true">support_agent</span><span>Customer Service<br>&amp; Experience</span></div><div class="di"><span class="ms" aria-hidden="true">groups</span><span>Human Capital<br>Management</span></div><div class="di"><span class="ms" aria-hidden="true">construction</span><span>Asset &amp; Field<br>Service</span></div></div>
+    <div class="mid"><h2>THE ENTERPRISE ORCHESTRATION FABRIC</h2><p class="st">ชั้นควบคุมการตัดสินใจชั้นเดียวที่รับรู้ ตัดสินใจ และลงมือแบบ real time ทั่วองค์กร</p>
+      <div class="ring"><div class="rn gov"><span class="dot orange"><span class="ms" aria-hidden="true">shield</span></span><b>GOVERNANCE,<br>SECURITY &amp;<br>POLICY CONTROL</b></div><div class="rn api"><span class="dot blue"><span class="ms" aria-hidden="true">cloud_sync</span></span><b>API-LED<br>CONNECTIVITY</b></div><div class="rn evt"><span class="dot green"><span class="ms" aria-hidden="true">monitor_heart</span></span><b>EVENT STREAMING<br>(BUSINESS EVENT<br>BACKBONE)</b></div><div class="rn obs"><span class="dot navy"><span class="ms" aria-hidden="true">monitoring</span></span><b>OBSERVABILITY<br>INTELLIGENCE<br>LAYER</b></div><div class="rn agt"><span class="dot purple"><span class="ms" aria-hidden="true">smart_toy</span></span><b>AGENTIC AI<br>WORKFLOWS</b></div><div class="rn can"><span class="dot gold"><span class="ms" aria-hidden="true">description</span></span><b>CANONICAL<br>DATA<br>CONTRACTS</b></div><div class="eng"><span class="ms" aria-hidden="true">neurology</span><b>AI-DRIVEN<br>ORCHESTRATION<br>ENGINE</b><small>Sense • Decide • Act<br>Learn • Adapt • Optimize</small></div></div></div>
+    <div class="out"><p class="lab">INTELLIGENT OUTCOMES</p><div class="oi"><span class="ms" aria-hidden="true">psychology</span><span>Autonomous<br>Decisioning</span></div><div class="oi"><span class="ms" aria-hidden="true">alt_route</span><span>Dynamic Workflow<br>Rerouting</span></div><div class="oi"><span class="ms" aria-hidden="true">task_alt</span><span>Real-time Exception<br>Resolution</span></div><div class="oi"><span class="ms" aria-hidden="true">insights</span><span>Predictive Insights<br>&amp; Actions</span></div><div class="oi"><span class="ms" aria-hidden="true">rocket_launch</span><span>Business Agility<br>at Scale</span></div></div>
+  </section>
+  <section class="bx plain"><h2 class="c">FOUNDATION PILLARS</h2><div class="pil"><div><span class="ms" aria-hidden="true">cloud</span><span>Cloud-Native<br>Infrastructure</span></div><div><span class="ms" aria-hidden="true">database</span><span>Data Platform<br>&amp; Lakehouse</span></div><div><span class="ms" aria-hidden="true">hub</span><span>Master Data<br>Management</span></div><div><span class="ms" aria-hidden="true">menu_book</span><span>Metadata &amp;<br>Data Catalog</span></div><div><span class="ms" aria-hidden="true">verified_user</span><span>Security &amp;<br>Zero Trust</span></div><div><span class="ms" aria-hidden="true">fact_check</span><span>Compliance<br>&amp; Audit</span></div></div></section>
+  <section class="bx plain"><h3 class="c">AUTONOMOUS ORCHESTRATION IN ACTION (ตัวอย่าง: ORDER-TO-CASH)</h3>
+    <div class="o2c"><div><span class="ms" aria-hidden="true">shopping_cart</span><span>Order<br>Received</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">monitor_heart</span><span>Event Captured<br>(Real-time)</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">psychology</span><span>AI Risk &amp; Demand<br>Assessment</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">shuffle</span><span>Dynamic Workflow<br>Orchestration</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">smart_toy</span><span>Automated<br>Execution</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">task_alt</span><span>Exception<br>Handled<br>Autonomously</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">payments</span><span>Settlement &amp;<br>Reconciliation</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">bar_chart</span><span>Insights &amp;<br>Continuous<br>Optimization</span></div></div>
+    <p class="bar">REAL-TIME VISIBILITY &amp; INTELLIGENCE ตลอด VALUE CHAIN</p></section>
+  <section class="bx plain"><h3 class="c">FROM TRADITIONAL INTEGRATION TO AUTONOMOUS ORCHESTRATION</h3>
+    <div class="yt"><div><p class="yh">TRADITIONAL INTEGRATION (YESTERDAY)</p><ul class="x"><li>Point-to-Point Connections</li><li>Batch Processing</li><li>Static Workflows</li><li>Manual Exception Handling</li><li>Siloed Visibility</li><li>High Maintenance &amp; Technical Debt</li></ul></div><span class="sw"><span class="ms" aria-hidden="true">trending_flat</span></span>
+    <div><p class="th">AUTONOMOUS ORCHESTRATION (TOMORROW)</p><ul class="ok"><li>Platform-led Connectivity</li><li>Real-time Event-driven</li><li>Adaptive &amp; Self-optimizing Workflows</li><li>AI-driven Exception Resolution</li><li>End-to-End Observability</li><li>Reusable Assets &amp; Scalable Governance</li></ul></div></div></section>
+ </div>
+ <div class="cr">
+  <section class="bx green"><h2><span class="ms" aria-hidden="true">bar_chart</span>KPIs &amp; METRICS SHIFT</h2><div class="tw"><table>
+    <thead><tr><th>METRIC</th><th>FROM (Traditional)</th><th>TO (Autonomous Orchestration)</th><th>IMPACT</th></tr></thead>
+    <tbody><tr><td>Decision Latency</td><td>Hours / Days</td><td class='to'>&lt; 5 Seconds</td><td class='im'>10x – 100x<br>Faster</td></tr><tr><td>Process Automation Rate</td><td>~ 35%</td><td class='to'>80%+</td><td class='im'>2x+<br>Improvement</td></tr><tr><td>Integration Failure Recovery Time</td><td>Hours</td><td class='to'>Minutes</td><td class='im'>90%+<br>Improvement</td></tr><tr><td>Order-to-Cash Cycle Time</td><td>Baseline</td><td class='to'>20–45% Reduction</td><td class='im'>Significant Cycle<br>Time Reduction</td></tr><tr><td>Event Resolution Accuracy</td><td>Manual / Rule-based</td><td class='to'>90%+ Autonomous</td><td class='im'>High Accuracy</td></tr><tr><td>System-to-System Latency</td><td>Baseline</td><td class='to'>25–60% Reduction</td><td class='im'>Faster<br>Performance</td></tr><tr><td>Business Transaction Throughput</td><td>Baseline</td><td class='to'>2–3x Improvement</td><td class='im'>Higher<br>Throughput</td></tr></tbody></table></div></section>
+  <section class="bx purple"><h2><span class="ms" aria-hidden="true">savings</span>FINANCIAL IMPACT &amp; COST MODEL</h2><div class="fi"><span class="ms" aria-hidden="true">payments</span><b>20–35%</b><span>ลดต้นทุนรวมของ integration (TCO)</span></div><div class="fi"><span class="ms" aria-hidden="true">payments</span><b>15–25%</b><span>ลดต้นทุนงาน support ด้วย automation</span></div><div class="fi"><span class="ms" aria-hidden="true">payments</span><b>10–18%</b><span>ลด overhead จากระบบและกระบวนการซ้ำซ้อน</span></div><div class="fi"><span class="ms" aria-hidden="true">payments</span><b>2–3x</b><span>throughput ธุรกรรมเพิ่ม โดยงบ IT ไม่ต้องโตตาม</span></div>
+    <p class="roi">ROI มักเห็นผลใน 12–18 เดือน ในองค์กรขนาดใหญ่</p></section>
+  <section class="bx gold"><h2><span class="ms" aria-hidden="true">person</span>SKILLS &amp; CAPABILITIES EVOLUTION</h2>
+    <div class="sk"><div><p class="fr2">FROM (Legacy Skills)</p><ul><li>Middleware Engineering</li><li>API Development</li><li>ETL / Data Mapping</li><li>Infrastructure Management</li><li>Point-to-Point Integration</li><li>Technical Troubleshooting</li></ul></div><span class="sa"><span class="ms" aria-hidden="true">arrow_forward</span></span><div><p class="fr2">TO (Future Skills)</p><ul><li>AI-driven Orchestration Engineering</li><li>Event-driven &amp; Stream Processing</li><li>Domain-driven Architecture</li><li>Autonomous Workflow Modeling</li><li>Enterprise Intelligence Mapping</li><li>Behavioral Design &amp; Optimization</li></ul></div></div>
+    <p class="mind">MINDSET SHIFT</p>
+    <div class="ms2"><span>Integration Executor<br><small>(Build &amp; Connect)</small></span><span class="ms" aria-hidden="true">arrow_forward</span><span>Enterprise Behavior Architect<br><small>(Design Intelligence &amp; Outcomes)</small></span></div></section>
+ </div>
+</div>
+<footer class="band">
+  <div class="role"><span class="ms" aria-hidden="true">lightbulb</span><div><b>THE ROLE OF AN EAI PRACTICE HEAD</b><span>ไม่ใช่ผู้ลงมือต่อระบบ แต่เป็น Enterprise Behavior Architect ที่ออกแบบว่าข้อมูลไหล การตัดสินใจเกิด และการกระทำเกิดที่ไหนในองค์กร</span></div></div>
+  <div class="f4"><div><span class="ms" aria-hidden="true">psychology</span><span>INTELLIGENCE FLOWS</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">track_changes</span><span>DECISIONS TRIGGER</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">rocket_launch</span><span>ACTIONS EXECUTE</span></div><i class="ar">→</i><div><span class="ms" aria-hidden="true">emoji_events</span><span>BUSINESS OUTCOMES</span></div></div>
+  <div class="fut"><span class="ms" aria-hidden="true">travel_explore</span><div><b>THE FUTURE OF ENTERPRISE INTEGRATION</b><span>Integration กำลังกลายเป็น autonomy<br>Connectivity กำลังกลายเป็น cognition</span></div></div>
+</footer>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "From Integration Architecture to Autonomous Enterprise Orchestration" (ผู้เขียนไม่ระบุ) · ตัวเลข KPI และผลทางการเงินเป็นของภาพต้นฉบับ ไม่มีแหล่งอ้าง · "30–40% ของงบ IT" ไม่พบตามที่เขียน</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สไลด์เขียวทั้งแผ่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Social post image 1080 × 1350 (4:5). Left: the all-green status slide. Right: what the business actually wants to know. Bottom: three things to agree before starting. Single fixed light look. */
+:root {
+  --bg: #f4f2ee;
+  --ink: #1c1f24;
+  --muted: #5f6570;
+  --line: #dcd8d0;
+  --green: #2f8a4a;
+  --green-tint: #e4f2e8;
+  --amber: #b5650f;
+  --amber-tint: #fbeedd;
+  --surface: #ffffff;
+  --font: 'Google Sans', 'Prompt', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1350px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); padding: 72px 72px 60px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+
+.top { display: grid; gap: 18px; }
+.eyebrow { font-size: 22px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: 78px; line-height: 1.18; font-weight: 700; letter-spacing: -0.01em; }
+h1 .q { color: var(--amber); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+.col { border-radius: 24px; padding: 30px 30px 26px; display: grid; gap: 18px; align-content: start; }
+.col .lab { font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.col .lab .ms { font-size: 30px; }
+.slide { background: var(--surface); border: 2px solid var(--line); }
+.slide .lab { color: var(--muted); }
+.row { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 25px; line-height: 1.35; }
+.slide .row .ms { font-size: 32px; color: var(--green); font-variation-settings: 'FILL' 1; }
+.chip { justify-self: start; display: inline-flex; align-items: center; gap: 8px; background: var(--green-tint); color: var(--green); font-weight: 600; font-size: 22px; border-radius: 999px; padding: 6px 16px 6px 10px; margin-top: 4px; }
+.chip .ms { font-size: 26px; font-variation-settings: 'FILL' 1; }
+.dots { display: flex; gap: 8px; margin-top: 4px; }
+.dots i { width: 34px; height: 14px; border-radius: 7px; background: var(--green); display: block; }
+.biz { background: var(--amber-tint); }
+.biz .lab { color: var(--amber); }
+.biz .row .ms { font-size: 32px; color: var(--amber); }
+
+.mid { display: grid; place-items: center; text-align: center; }
+.mid p { font-size: 54px; font-weight: 600; line-height: 1.35; max-width: 860px; }
+.mid p span { color: var(--muted); font-weight: 500; }
+
+.agree { background: var(--ink); color: var(--bg); border-radius: 24px; padding: 30px 34px; display: grid; gap: 18px; }
+.agree .lab { font-size: 22px; font-weight: 500; letter-spacing: .06em; color: #c9cdd4; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.three div { display: grid; gap: 8px; align-content: start; }
+.three b { font-size: 40px; font-weight: 700; color: #f2c27a; font-variant-numeric: tabular-nums; line-height: 1; }
+.three span { font-size: 24px; line-height: 1.35; }
+
+.foot { font-size: 18px; color: var(--muted); text-align: right; }
+</style>
+</head>
+<body>
+
+  <div class="top">
+    <span class="eyebrow">Application modernization</span>
+    <h1>สไลด์เขียวทั้งแผ่น<br><span class="q">แล้วธุรกิจได้อะไร?</span></h1>
+  </div>
+
+  <div class="cols">
+    <div class="col slide">
+      <span class="lab"><span class="ms">slideshow</span>สิ่งที่รายงาน</span>
+      <div class="row"><span class="ms">check_circle</span><span>ย้ายระบบขึ้น cloud ไปร้อยกว่าตัว</span></div>
+      <div class="row"><span class="ms">check_circle</span><span>SAP go-live ตามแผน</span></div>
+      <div class="row"><span class="ms">check_circle</span><span>ใช้งบตามที่ตั้งไว้</span></div>
+      <div class="row"><span class="ms">check_circle</span><span>ปิด sprint ครบทุกรอบ</span></div>
+      <div class="chip"><span class="ms">verified</span>สถานะ: ตามแผน</div>
+    </div>
+    <div class="col biz">
+      <span class="lab"><span class="ms">storefront</span>สิ่งที่ธุรกิจอยากรู้</span>
+      <div class="row"><span class="ms">help</span><span>ปิดงบเร็วขึ้นกี่วัน</span></div>
+      <div class="row"><span class="ms">help</span><span>ฝ่ายขายเห็นตัวเลข<br>ชุดเดียวกันหรือยัง</span></div>
+      <div class="row"><span class="ms">help</span><span>ต้นทุนระบบต่อออเดอร์ลดลงไหม</span></div>
+      <div class="row"><span class="ms">help</span><span>ระบบไหนปิดทิ้งได้เลย</span></div>
+    </div>
+  </div>
+
+  <div class="mid">
+    <p>ระบบใหม่แล้ว<br><span>แต่วิธีทำงานยังเก่าอยู่</span></p>
+  </div>
+
+  <div class="agree">
+    <span class="lab">ก่อนเริ่มโครงการ ตกลงกันให้ได้สามเรื่อง</span>
+    <div class="three">
+      <div><b>1</b><span>ลงเงินเพื่อแก้<br>ปัญหาอะไรของธุรกิจ</span></div>
+      <div><b>2</b><span>วัดด้วยตัวเลขอะไร<br>วันนี้อยู่ที่เท่าไร</span></div>
+      <div><b>3</b><span>ใครเป็นเจ้าของ<br>ตัวเลขหลังระบบขึ้น</span></div>
+    </div>
+  </div>
+
+  <div class="foot">#th8ai</div>
+
+</body>
+</html>

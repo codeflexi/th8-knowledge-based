@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Government intelligence value chain (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: dark; }
+
+/* Layout spec (source: portrait poster ~800 px, deep navy ground, glowing panels, gold accents)
+   header: title white + gold lines, subtitle (white + gold bold) | right gold-ruled tagline (parliament photo omitted)
+   row 1: "The reality" panel (data is not… ✕ list) | value chain: 8 coloured circles with labels + descriptions
+   row 2: "why AI falls short" (5 ringed icons + gold conclusion) | intelligence layer: 5 glowing nodes in a ring around a centre | "in action" 8 coloured label bars + text
+   row 3: "question is changing" (3 boxes, last gold) | "what it takes" (7 icon rows) | "the result" (text, gold pyramid, gold outcome box)
+   footer band: gold/white statement | signature + Intelligence | Innovation | Impact */
+:root { --bg:#071a3a; --panel:#0d2753; --panel2:#11305f; --line:#2b4f86; --ink:#eaf1ff; --muted:#b7c7e6; --gold:#f4c430; --white:#ffffff;
+  --c1:#1f5fd0; --c2:#1a9ec0; --c3:#2c9a4b; --c4:#6b44c9; --c5:#d9a21c; --c6:#1797a6; --c7:#2c66d6; --c8:#173a7a; --red:#e04a3c; color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Google Sans", "Prompt", system-ui, sans-serif; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+.poster { max-width: 1000px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 12px; background: radial-gradient(ellipse at 70% 0%, #1b3f7d 0, var(--bg) 55%); }
+header { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; align-items: center; }
+header h1 { margin: 0; font-size: clamp(22px, 4vw, 38px); font-weight: 800; line-height: 1.1; }
+header h1 em { display: block; font-style: normal; color: var(--gold); }
+header p { margin: 6px 0 0; font-size: clamp(14px, 2.2vw, 19px); }
+header p b { display: block; color: var(--gold); }
+header .tag { border-left: 3px solid var(--gold); padding-left: 10px; font-size: 15px; line-height: 1.5; }
+.pn { background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 10px; padding: 12px; box-shadow: 0 0 14px rgba(70,130,230,.18); min-width: 0; }
+.pn h2 { margin: 0 0 10px; font-size: 15px; font-weight: 800; letter-spacing: .04em; }
+.r1 { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; }
+.real .big { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+.real .big .ms { font-size: 36px; color: var(--c1); }
+.real b { display: block; font-size: 14px; letter-spacing: .04em; margin-bottom: 4px; }
+.real li { list-style: none; font-size: 13.5px; padding: 3px 0; }
+.real li::before { content: "✕"; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--red); color: #fff; font-size: 9px; margin-right: 8px; vertical-align: 1px; }
+.real ul { margin: 0; padding: 0; }
+.real p { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.real p u { color: var(--ink); }
+.chain { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.cn { display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.cn b { overflow-wrap: anywhere; }
+.cn i { width: 54px; height: 54px; border-radius: 50%; background: var(--cc); display: grid; place-items: center; color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.15), 0 0 12px var(--cc); }
+.cn i .ms { font-size: 28px; }
+.cn b { font-size: 11.5px; letter-spacing: .04em; }
+.cn span { font-size: 10.5px; color: var(--muted); line-height: 1.3; border-top: 2px solid var(--cc); padding-top: 4px; }
+.r2 { display: grid; grid-template-columns: 210px minmax(0, 1fr) 270px; gap: 12px; }
+.short div { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; padding: 6px 0; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+.short .ms { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; font-size: 17px; color: var(--muted); }
+.short p { margin: 10px 0 0; font-size: 15px; font-weight: 700; }
+.short p em { font-style: normal; color: var(--gold); display: block; }
+.short small { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; font-weight: 400; }
+.layer h2 { text-align: center; } .layer .sub { text-align: center; font-size: 12px; color: var(--muted); margin: -6px 0 6px; }
+.ring { position: relative; width: 100%; max-width: 330px; aspect-ratio: 1; margin: 0 auto; }
+.ring::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 2px dashed rgba(180,200,240,.35); }
+.node { position: absolute; width: 27%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .04em; background: radial-gradient(circle, color-mix(in srgb, var(--nc) 70%, #000) 0, color-mix(in srgb, var(--nc) 40%, #000) 100%); border: 3px solid var(--nc); box-shadow: 0 0 16px var(--nc); }
+.node .ms { display: block; font-size: 26px; }
+.core { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, #1d4fa6, #0a2350); border: 3px solid #5d93ec; box-shadow: 0 0 22px #3d7ae0; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .03em; padding: 6px; }
+.core .ms { display: block; font-size: 26px; color: #9cc3ff; }
+.act div { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px; align-items: center; margin-bottom: 5px; }
+.act span.l { background: var(--ac); color: #fff; font-size: 10.5px; min-width: 0; overflow-wrap: anywhere; font-weight: 700; letter-spacing: .04em; padding: 6px 8px; border-radius: 4px; display: flex; gap: 6px; align-items: center; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%); }
+.act span.l .ms { font-size: 15px; }
+.act span.d { font-size: 11.5px; color: var(--muted); background: rgba(255,255,255,.06); border-radius: 4px; padding: 6px; }
+.r3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.qch div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; border-radius: 8px; padding: 9px; margin-bottom: 8px; background: rgba(255,255,255,.07); font-size: 13.5px; }
+.qch div i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--qc); font-style: normal; }
+.qch div i .ms { font-size: 20px; }
+.qch small { display: block; font-size: 12px; color: var(--muted); }
+.qch div.y { background: #f6e3a6; color: #1a2440; font-weight: 700; }
+.qch div.y small { color: #5a4a12; }
+.take p { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+.take div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.take .ms { font-size: 20px; color: #9cc3ff; }
+.take b { color: var(--white); }
+.res p { font-size: 13.5px; margin: 0 0 10px; }
+.res p b { color: var(--gold); font-size: 16px; }
+.pyr { width: 100%; max-width: 220px; margin: 0 auto; aspect-ratio: 2 / 1; background: linear-gradient(180deg, #ffe08a, #c99412); clip-path: polygon(50% 0, 100% 100%, 0 100%); display: grid; align-items: end; justify-items: center; padding-bottom: 8px; color: #10204a; font-weight: 800; font-size: 11.5px; text-align: center; }
+.goal { margin-top: 8px; background: linear-gradient(90deg, #f6c947, #e2a815); color: #10204a; border-radius: 8px; padding: 10px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; }
+.goal .ms { font-size: 30px; }
+.goal small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+.goal b { font-size: 19px; letter-spacing: .03em; }
+footer { margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); background: linear-gradient(180deg, #071a3a, #030c1e); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; align-items: end; }
+footer p { margin: 0; font-size: 13px; letter-spacing: .03em; }
+footer p b { display: block; color: var(--gold); font-size: clamp(15px, 2.4vw, 20px); letter-spacing: .02em; margin-top: 4px; }
+footer .sig { text-align: right; }
+footer .sig i { font-family: "Brush Script MT", cursive; font-size: 26px; font-style: normal; display: block; }
+footer .sig small { display: block; font-size: 10.5px; letter-spacing: .1em; }
+footer .sig span { display: inline-block; margin-top: 8px; border: 1px solid var(--gold); color: var(--gold); padding: 3px 10px; font-size: 11px; letter-spacing: .08em; }
+.credit { font-size: 11px; color: var(--muted); text-align: center; padding: 8px 0 12px; }
+@media (max-width: 900px) {
+  header { grid-template-columns: 1fr; }
+  .r1, .r2, .r3 { grid-template-columns: 1fr; }
+  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px; }
+  .cn b { font-size: 10px; letter-spacing: 0; }
+  footer { grid-template-columns: 1fr; } footer .sig { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <header>
+    <div><h1>จากข้อมูลสู่ intelligence:<em>ห่วงโซ่คุณค่าข้อมูลของภาครัฐ</em></h1><p>รัฐไม่ได้มีปัญหาเรื่องข้อมูล<b>แต่มีปัญหาเรื่องการแปลงข้อมูล</b></p></div>
+    <div class="tag">ข้อมูลที่ดีกว่า<br>ตัดสินใจฉลาดกว่า<br>คุณค่าสาธารณะมากกว่า</div>
+  </header>
+
+  <div class="r1">
+    <div class="pn real"><h2>ความจริง</h2>
+      <div class="big"><span class="ms" aria-hidden="true">database</span><div><b>ข้อมูลยังไม่ใช่…</b><ul><li>สารสนเทศ</li><li>ความรู้</li><li>Intelligence</li><li>คุณค่าสาธารณะ</li></ul></div></div>
+      <p>ความท้าทายเชิงกลยุทธ์จริงคือ <u>การสร้างห่วงโซ่ที่เชื่อมทั้งหมดเข้าด้วยกัน</u></p>
+    </div>
+    <div class="pn"><h2>ห่วงโซ่คุณค่าข้อมูลของภาครัฐ</h2>
+      <div class="chain">
+        <div class="cn" style="--cc:var(--c1)"><i><span class="ms" aria-hidden="true">database</span></i><b>DATA</b><span>ข้อเท็จจริง บันทึก ธุรกรรม และสัญญาณ</span></div>
+        <div class="cn" style="--cc:var(--c2)"><i><span class="ms" aria-hidden="true">description</span></i><b>INFORMATION</b><span>ข้อมูลที่จัดระเบียบและมีบริบท</span></div>
+        <div class="cn" style="--cc:var(--c3)"><i><span class="ms" aria-hidden="true">lightbulb</span></i><b>KNOWLEDGE</b><span>สารสนเทศ + ความเชี่ยวชาญ หลักฐาน ความทรงจำองค์กร</span></div>
+        <div class="cn" style="--cc:var(--c4)"><i><span class="ms" aria-hidden="true">psychology</span></i><b>INTELLIGENCE</b><span>วิเคราะห์จนเห็นแบบแผน ความเสี่ยง โอกาส ผลที่ตามมา</span></div>
+        <div class="cn" style="--cc:var(--c5)"><i><span class="ms" aria-hidden="true">track_changes</span></i><b>DECISION</b><span>ลำดับความสำคัญ ทางเลือก และมาตรการ</span></div>
+        <div class="cn" style="--cc:var(--c6)"><i><span class="ms" aria-hidden="true">settings</span></i><b>ACTION</b><span>โครงการ บริการ กฎระเบียบ และการปฏิบัติ</span></div>
+        <div class="cn" style="--cc:var(--c7)"><i><span class="ms" aria-hidden="true">sync</span></i><b>LEARNING</b><span>ผลลัพธ์และ feedback ปรับการตัดสินใจครั้งหน้า</span></div>
+        <div class="cn" style="--cc:var(--c8)"><i><span class="ms" aria-hidden="true">groups</span></i><b>PUBLIC VALUE</b><span>ผลและบริการดีขึ้น ความไว้วางใจ ใช้ทรัพยากรคุ้มขึ้น</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="r2">
+    <div class="pn short"><h2>ทำไม AI หลายโครงการไปไม่ถึง</h2>
+      <div><span class="ms" aria-hidden="true">database</span>ข้อมูลเพิ่ม</div>
+      <div><span class="ms" aria-hidden="true">monitoring</span>dashboard เพิ่ม</div>
+      <div><span class="ms" aria-hidden="true">cloud</span>platform เพิ่ม</div>
+      <div><span class="ms" aria-hidden="true">psychology</span>โมเดล AI เพิ่ม</div>
+      <div><span class="ms" aria-hidden="true">settings</span>automation เพิ่ม</div>
+      <p>แต่ก็ยัง<em>ไม่ฉลาดขึ้น</em><small>เพราะเทคโนโลยีไม่ได้สร้างความฉลาดขององค์กรเอง</small></p>
+    </div>
+    <div class="pn layer"><h2>GOVERNMENT INTELLIGENCE LAYER</h2><p class="sub">เชื่อมทั้งองค์กร และทำให้เกิดวงจรต่อเนื่อง</p>
+      <div class="ring" role="img" aria-label="วงจร Sense Understand Decide Act Learn รอบ Government Intelligence Layer">
+        <div class="node" style="--nc:#3d8bf0; left:50%; top:14%"><span><span class="ms" aria-hidden="true">visibility</span>SENSE</span></div>
+        <div class="node" style="--nc:#22b3a6; left:86%; top:40%"><span><span class="ms" aria-hidden="true">psychology</span>UNDERSTAND</span></div>
+        <div class="node" style="--nc:#8a5cf0; left:72%; top:84%"><span><span class="ms" aria-hidden="true">track_changes</span>DECIDE</span></div>
+        <div class="node" style="--nc:#e0a51f; left:28%; top:84%"><span><span class="ms" aria-hidden="true">settings</span>ACT</span></div>
+        <div class="node" style="--nc:#3d6bf0; left:14%; top:40%"><span><span class="ms" aria-hidden="true">sync</span>LEARN</span></div>
+        <div class="core"><span><span class="ms" aria-hidden="true">memory</span>GOVERNMENT INTELLIGENCE LAYER</span></div>
+      </div>
+    </div>
+    <div class="pn act"><h2>ห่วงโซ่นี้ในการทำงานจริง</h2>
+      <div><span class="l" style="--ac:var(--c1)"><span class="ms" aria-hidden="true">database</span>DATA</span><span class="d">คุณภาพและที่มา</span></div>
+      <div><span class="l" style="--ac:var(--c2)"><span class="ms" aria-hidden="true">description</span>INFORMATION</span><span class="d">บริบทและความเกี่ยวข้อง</span></div>
+      <div><span class="l" style="--ac:var(--c3)"><span class="ms" aria-hidden="true">lightbulb</span>KNOWLEDGE</span><span class="d">คัดสรรและความทรงจำองค์กร</span></div>
+      <div><span class="l" style="--ac:var(--c4)"><span class="ms" aria-hidden="true">psychology</span>INTELLIGENCE</span><span class="d">กำกับและรับรอง</span></div>
+      <div><span class="l" style="--ac:var(--c5)"><span class="ms" aria-hidden="true">track_changes</span>DECISION</span><span class="d">รับผิดและโปร่งใส</span></div>
+      <div><span class="l" style="--ac:var(--c6)"><span class="ms" aria-hidden="true">settings</span>ACTION</span><span class="d">ขีดความสามารถและการส่งมอบ</span></div>
+      <div><span class="l" style="--ac:var(--c7)"><span class="ms" aria-hidden="true">sync</span>LEARNING</span><span class="d">เก็บและใช้ซ้ำ</span></div>
+      <div><span class="l" style="--ac:var(--c8)"><span class="ms" aria-hidden="true">groups</span>VALUE</span><span class="d">วัดผลและผลกระทบ</span></div>
+    </div>
+  </div>
+
+  <div class="r3">
+    <div class="pn qch"><h2>คำถามเชิงกลยุทธ์กำลังเปลี่ยน</h2>
+      <div style="--qc:var(--c1)"><i><span class="ms" aria-hidden="true">database</span></i><span><small>ไม่ใช่</small>"เรามีข้อมูลเท่าไร"</span></div>
+      <div style="--qc:var(--c6)"><i><span class="ms" aria-hidden="true">psychology</span></i><span><small>และไม่ใช่</small>"เรามี AI เท่าไร"</span></div>
+      <div class="y" style="--qc:var(--c5)"><i><span class="ms" aria-hidden="true">track_changes</span></i><span><small>แต่คือ</small>"เราแปลงความรู้เป็น intelligence intelligence เป็นการตัดสินใจ และการตัดสินใจเป็นคุณค่าสาธารณะได้ดีแค่ไหน"</span></div>
+    </div>
+    <div class="pn take"><h2>ต้องมีอะไร</h2><p>ทั้งห่วงโซ่ต้องออกแบบและกำกับ</p>
+      <div><span class="ms" aria-hidden="true">database</span><span><b>ข้อมูล</b> — คุณภาพและที่มา</span></div>
+      <div><span class="ms" aria-hidden="true">menu_book</span><span><b>ความรู้</b> — คัดสรรและความทรงจำ</span></div>
+      <div><span class="ms" aria-hidden="true">smart_toy</span><span><b>AI</b> — กำกับและรับรอง</span></div>
+      <div><span class="ms" aria-hidden="true">shield</span><span><b>การตัดสินใจ</b> — มีคนรับผิด</span></div>
+      <div><span class="ms" aria-hidden="true">settings</span><span><b>การลงมือ</b> — ขีดความสามารถในการทำ</span></div>
+      <div><span class="ms" aria-hidden="true">sync</span><span><b>การเรียนรู้</b> — เก็บและใช้ซ้ำ</span></div>
+      <div><span class="ms" aria-hidden="true">bar_chart</span><span><b>คุณค่า</b> — วัดผลและผลกระทบ</span></div>
+    </div>
+    <div class="pn res"><h2>ผลลัพธ์</h2>
+      <p>ทุกรอบเพิ่ม <b>Enterprise Intelligence Capital</b> คือความสามารถสะสมขององค์กรในการเข้าใจ ตัดสิน ลงมือ และเรียนรู้</p>
+      <div class="pyr">ENTERPRISE<br>INTELLIGENCE CAPITAL</div>
+      <div class="goal"><span class="ms" aria-hidden="true">groups</span><span><small>ผลลัพธ์สูงสุด</small><b>คุณค่าสาธารณะ</b></span></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>รัฐที่เชี่ยวชาญห่วงโซ่นี้จะมีมากกว่าเทคโนโลยี<b>คือขีดความสามารถเชิงสถาบันที่เรียนรู้ได้ต่อเนื่อง</b></p>
+    <div class="sig"><i>Gaitsewe Lenepa</i><small>ENTERPRISE TRANSFORMATION ARCHITECT</small><span>INTELLIGENCE | INNOVATION | IMPACT</span></div>
+  </footer>
+  <p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของภาพ "From Data to Intelligence: The Government Intelligence Value Chain" โดย Gaitsewe Lenepa · ไม่ได้ใส่ภาพอาคารรัฐสภา ธง และภาพเมือง</p>
+</div>
+
+</body>
+</html>

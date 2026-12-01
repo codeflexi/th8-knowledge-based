@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Workforce System (ฉบับแปล)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE — white sheet, no vendor logo (corner kept as a plain navy shape).
+   header: navy corner · centred title (navy) + subtitle (red "challenges", green "objectives") · navy tag box right.
+   two panels side by side with a red→green chevron between: left 7 challenge rows (red circle icon, title, 2 bullets, pink impact box),
+   right 7 objective rows (green circle icon, title, text, pale-green metric box). Business impact row of 6, navy footer band of 4.
+   Phone ≤ 900: one column, chevron hidden. */
+:root { --bg: #eef0f4; --paper: #ffffff; --ink: #141c3c; --muted: #4f5875; --line: #e2e5ee; --navy: #13265e; --red: #b8232a; --green: #1f7a32; --blue: #1f6fe0; --pink: #fbecec; --mint: #ecf6ee; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --navy: #a3b4f2; --red: #f2847a; --green: #7dd08c; --blue: #86a8f5; --pink: #3a201f; --mint: #15301d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0e1120; --paper: #161a2c; --ink: #e6e9f4; --muted: #a2a9c4; --line: #2d3552; --navy: #a3b4f2; --red: #f2847a; --green: #7dd08c; --blue: #86a8f5; --pink: #3a201f; --mint: #15301d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; line-height: 1.35;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3, h4, p, ul { margin: 0; }
+.sheet { max-width: 1400px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; padding-bottom: 14px; }
+.top { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.6fr) minmax(0,1.1fr); gap: 14px; align-items: center; padding: 0 20px 0 0; }
+.corner { align-self: stretch; background: #13265e; clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%); min-height: 110px; }
+.ttl { text-align: center; } .ttl h1 { color: var(--navy); font-size: clamp(22px, 3.2vw, 46px); font-weight: 800; line-height: 1.05; } .ttl h2 { color: var(--navy); font-size: clamp(16px, 2.2vw, 32px); font-weight: 800; margin-top: 4px; }
+.ttl p { font-size: clamp(12px, 1.3vw, 17px); font-weight: 600; margin-top: 6px; } .r { color: var(--red); } .g { color: var(--green); } .b { color: var(--blue); }
+.tag2 { background: #13265e; color: #fff; border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 10px; align-items: center; font-size: 12.5px; font-weight: 600; } .tag2 .ms { font-size: 30px; } .tag2 span { color: #7fb2ff; }
+.two { display: grid; grid-template-columns: minmax(0,1fr) 60px minmax(0,1.1fr); gap: 0 6px; padding: 26px 14px 0; align-items: stretch; }
+.pn { border: 1.5px solid var(--line); border-radius: 12px; padding: 30px 12px 10px; position: relative; min-width: 0; }
+.ch { border-color: color-mix(in srgb, var(--red) 25%, var(--line)); } .ob { border-color: color-mix(in srgb, var(--green) 25%, var(--line)); }
+.tab { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); color: #fff; font-size: clamp(14px, 1.6vw, 22px); font-weight: 800; padding: 6px 26px; border-radius: 6px; display: flex; gap: 10px; align-items: center; white-space: nowrap; }
+.ch .tab { background: #b8232a; } .ob .tab { background: #1f7a32; } .tab .ms { font-size: 26px; }
+.intro { text-align: center; font-weight: 600; font-size: 12.5px; margin-bottom: 10px; }
+.row { display: grid; gap: 12px; align-items: center; padding: 7px 4px; border-top: 1px solid var(--line); }
+.row:first-of-type { border-top: 0; }
+.ch .row { grid-template-columns: 50px minmax(0,1.5fr) minmax(0,1fr); } .ob .row { grid-template-columns: 50px minmax(0,1.8fr) minmax(0,.8fr); }
+.ci { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; } .ci .ms { font-size: 26px; }
+.ch .ci { background: #b8232a; } .ob .ci { background: #1f7a32; }
+h4 { font-size: 12.5px; font-weight: 800; } .ch h4 { color: var(--red); } .ob h4 { color: var(--green); }
+.row ul { padding-left: 14px; font-size: 12px; } .ob .row p { font-size: 12px; }
+.imp, .met { border-radius: 8px; padding: 6px 8px; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px; align-items: center; font-size: 11px; }
+.imp { background: var(--pink); } .imp .ms { color: var(--red); } .imp b { color: var(--red); }
+.met { background: var(--mint); } .met .ms { color: var(--green); font-size: 28px; } .met b { display: block; color: var(--green); font-size: 16px; } .met span { color: var(--ink); font-size: 10.5px; }
+.ob .met p:not(:has(b)) span { color: var(--green); font-weight: 600; }
+.arr { display: grid; place-items: center; font-style: normal; } .arr i { font-style: normal; font-weight: 800; font-size: 60px; line-height: 1; } .a1 { color: var(--red); } .a2 { color: var(--green); }
+.arr { display: flex; align-items: center; justify-content: center; }
+.bi { margin: 24px 14px 0; border: 1.5px solid var(--line); border-radius: 12px; padding: 24px 10px 12px; position: relative; }
+.bi h3 { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: #13265e; color: #fff; padding: 5px 40px; border-radius: 4px; font-size: clamp(13px, 1.4vw, 19px); white-space: nowrap; }
+.bi > div { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); }
+.bi > div > div { display: grid; grid-template-columns: 56px minmax(0,1fr); gap: 8px; align-items: center; padding: 0 8px; border-left: 1px solid var(--line); } .bi > div > div:first-child { border-left: 0; }
+.bc { width: 54px; height: 54px; border-radius: 50%; background: var(--k); color: #fff; display: grid; place-items: center; } .bc .ms { font-size: 30px; }
+.bi small { display: block; color: var(--k); font-size: 9.5px; font-weight: 700; } .bi b { display: block; font-size: clamp(14px, 1.5vw, 20px); color: var(--k); } .bi em { font-style: normal; font-size: 11.5px; font-weight: 600; }
+.ft { margin: 14px 14px 0; background: #13265e; color: #fff; border-radius: 12px; display: grid; grid-template-columns: minmax(0,1.5fr) repeat(3, minmax(0,1fr)); padding: 14px 10px; }
+.ft > div { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 10px; align-items: center; padding: 0 12px; border-left: 1px solid rgba(255,255,255,.25); font-size: 12px; } .ft > div:first-child { border-left: 0; } .ft .ms { font-size: 34px; } .ft b { font-size: 11.5px; }
+.credit { margin-top: 10px; text-align: center; color: var(--muted); font-size: 11px; padding: 0 14px; }
+@media (max-width: 900px) {
+  body { font-size: 13.5px; }
+  .top { grid-template-columns: minmax(0,1fr); padding: 0 14px 14px; } .corner { min-height: 18px; margin: 0 -14px; clip-path: none; }
+  .two { grid-template-columns: minmax(0,1fr); gap: 40px; } .arr { display: none; }
+  .ch .row, .ob .row { grid-template-columns: 44px minmax(0,1fr); } .imp, .met { grid-column: 2; } .ci { width: 42px; height: 42px; }
+  .bi > div { grid-template-columns: minmax(0,1fr) minmax(0,1fr); row-gap: 14px; } .bi > div > div { border-left: 0; }
+  .ft { grid-template-columns: minmax(0,1fr); gap: 12px; } .ft > div { border-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<main class="sheet">
+<header class="top"><div class="corner" aria-hidden="true"></div>
+  <div class="ttl"><h1>DIGITAL WORKFORCE SYSTEM (DWS)</h1><h2>BUSINESS <span class="r">CHALLENGES</span> &amp; <span class="g">OBJECTIVES</span></h2><p>แก้ <span class="r">ปัญหา</span>ของวันนี้ สร้าง<span class="b">องค์กรอัจฉริยะ</span>ของวันพรุ่งนี้</p></div>
+  <div class="tag2"><span class="ms" aria-hidden="true">smart_toy</span><p>AI Digital Workers.<br>Always On. <span>Always Adding Value.</span></p></div></header>
+<div class="two">
+  <section class="pn ch"><h3 class="tab"><span class="ms" aria-hidden="true">warning</span> BUSINESS CHALLENGES</h3><p class="intro">องค์กรวันนี้เจอการดำเนินงานซับซ้อน ต้นทุนสูง ระบบไม่เชื่อมกัน<br>และแรงกดดันให้ทำได้มากขึ้นด้วยทรัพยากรน้อยลง</p>
+    <div class="row"><span class="ci"><span class="ms" aria-hidden="true">groups</span></span><div><h4>HIGH MANPOWER DEPENDENCY</h4><ul><li>พึ่งแรงงานคนเป็นหลัก</li><li>คนไม่พอและลาออกบ่อย</li></ul></div><div class="imp"><span class="ms" aria-hidden="true">trending_up</span><p><b>Impact:</b><br>ต้นทุนดำเนินงานสูง<br>ผลิตภาพต่ำ</p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">settings</span></span><div><h4>PROCESS INEFFICIENCIES</h4><ul><li>กระบวนการทำมือและซ้ำ ๆ</li><li>ส่งต่อและอนุมัติหลายทอด</li></ul></div><div class="imp"><span class="ms" aria-hidden="true">hourglass_empty</span><p><b>Impact:</b><br>ล่าช้า ผิดพลาด<br>ประสิทธิภาพต่ำ</p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">database</span></span><div><h4>DATA SILOS &amp; POOR UTILIZATION</h4><ul><li>ข้อมูลแยกอยู่หลายระบบ</li><li>ไม่มี insight แบบ real-time</li></ul></div><div class="imp"><span class="ms" aria-hidden="true">database_off</span><p><b>Impact:</b><br>ตัดสินใจไม่ดี<br>พลาดโอกาส</p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">description</span></span><div><h4>KNOWLEDGE LOSS</h4><ul><li>ความรู้สำคัญอยู่ในไซโล</li><li>เอกสารไม่สม่ำเสมอ</li></ul></div><div class="imp"><span class="ms" aria-hidden="true">psychology_alt</span><p><b>Impact:</b><br>ทำซ้ำ ซ้ำซ้อน<br>คุณภาพไม่คงที่</p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">assignment</span></span><div><h4>MANUAL APPROVALS &amp; BOTTLENECKS</h4><ul><li>อนุมัติและส่งต่อเรื่องช้า</li><li>ติดตามสถานะได้น้อย</li></ul></div><div class="imp"><span class="ms" aria-hidden="true">schedule</span><p><b>Impact:</b><br>รอบเวลายาว<br>ลูกค้าไม่พอใจ</p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">share</span></span><div><h4>MULTIPLE DISCONNECTED SYSTEMS</h4><ul><li>solution และ integration แยกจุด</li><li>ภูมิทัศน์ IT ซับซ้อน</li></ul></div><div class="imp"><span class="ms" aria-hidden="true">extension</span><p><b>Impact:</b><br>ค่าดูแลสูง<br>เชื่อมระบบยาก</p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">shield</span></span><div><h4>LIMITED AUTOMATION MATURITY</h4><ul><li>automation ครอบคลุมน้อย</li><li>ตั้งรับแทนการทำงานเชิงรุก</li></ul></div><div class="imp"><span class="ms" aria-hidden="true">bar_chart</span><p><b>Impact:</b><br>ต้นทุนสูง คล่องตัวต่ำ<br>ขยายไม่ได้</p></div></div></section>
+  <div class="arr" aria-hidden="true"><i class="a1">›</i><i class="a2">››</i></div>
+  <section class="pn ob"><h3 class="tab"><span class="ms" aria-hidden="true">track_changes</span> OUR OBJECTIVES</h3><p class="intro">DWS มุ่งสร้างองค์กรที่ทำงานเองได้<br>ฉลาด และพร้อมสำหรับอนาคต</p>
+    <div class="row"><span class="ci"><span class="ms" aria-hidden="true">settings</span></span><div><h4>AUTOMATE REPETITIVE BUSINESS FUNCTIONS</h4><p>ใช้ AI agent ทำงานตามกฎและงานซ้ำทุกฝ่าย</p></div><div class="met"><span class="ms" aria-hidden="true">smart_toy</span><p><b>60–70%</b><span>Automation<br>Coverage</span></p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">person_play</span></span><div><h4>ENHANCE EMPLOYEE PRODUCTIVITY</h4><p>ให้พนักงานมี AI copilot และ digital worker ช่วยทำงานเร็วและฉลาดขึ้น</p></div><div class="met"><span class="ms" aria-hidden="true">trending_up</span><p><b>180–250%</b><span>Productivity<br>Improvement</span></p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">neurology</span></span><div><h4>IMPROVE DECISION-MAKING</h4><p>ใช้ข้อมูล real-time, analytics และ AI insight ตัดสินใจ</p></div><div class="met"><span class="ms" aria-hidden="true">track_changes</span><p><span>AI-Assisted<br>Intelligent<br>Decisions</span></p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">paid</span></span><div><h4>REDUCE OPERATIONAL COSTS</h4><p>ลดงานมือ ลดข้อผิดพลาด ใช้ทรัพยากรให้คุ้ม</p></div><div class="met"><span class="ms" aria-hidden="true">south</span><p><b>40–60%</b><span>Operational Cost<br>Reduction</span></p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">account_tree</span></span><div><h4>ENABLE AUTONOMOUS WORKFLOWS</h4><p>สร้าง workflow อัจฉริยะ end-to-end ด้วย multi-agent orchestration</p></div><div class="met"><span class="ms" aria-hidden="true">lan</span><p><span>Faster Cycle<br>Times &amp; Zero<br>Downtime</span></p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">cloud_upload</span></span><div><h4>CREATE A SCALABLE AI OPERATING MODEL</h4><p>วางโมเดลที่ใช้ซ้ำ กำกับดูแลได้ และขยายได้ เพื่อใช้ AI agent ทั่วองค์กร</p></div><div class="met"><span class="ms" aria-hidden="true">all_inclusive</span><p><span>Unlimited<br>Scalability</span></p></div></div><div class="row"><span class="ci"><span class="ms" aria-hidden="true">rocket_launch</span></span><div><h4>BUILD A FUTURE-READY ENTERPRISE</h4><p>เปลี่ยนเป็นองค์กร AI-native ที่ปรับตัว สร้างนวัตกรรม และนำได้</p></div><div class="met"><span class="ms" aria-hidden="true">hotel_class</span><p><span>Sustainable<br>Growth &amp;<br>Competitive Edge</span></p></div></div></section>
+</div>
+<section class="bi"><h3>THE BUSINESS IMPACT</h3><div><div style="--k:#6b2fb8"><span class="bc"><span class="ms" aria-hidden="true">groups</span></span><p><small>HIGHER PRODUCTIVITY</small><b>180–250%</b><em>Improvement</em></p></div><div style="--k:#1f5fc8"><span class="bc"><span class="ms" aria-hidden="true">paid</span></span><p><small>OPERATIONAL COST REDUCTION</small><b>40–60%</b><em>Reduction</em></p></div><div style="--k:#ef7b1a"><span class="bc"><span class="ms" aria-hidden="true">schedule</span></span><p><small>FASTER RESPONSE TIME</small><b>Hours → Seconds</b></p></div><div style="--k:#17807e"><span class="bc"><span class="ms" aria-hidden="true">settings</span></span><p><small>AUTOMATION COVERAGE</small><b>60–70%</b><em>Enterprise Wide</em></p></div><div style="--k:#a3289e"><span class="bc"><span class="ms" aria-hidden="true">database</span></span><p><small>DATA UTILIZATION</small><b>Low →</b><em>Enterprise Wide</em></p></div><div style="--k:#1f5fc8"><span class="bc"><span class="ms" aria-hidden="true">neurology</span></span><p><small>DECISION SUPPORT</small><b>Manual →</b><em>AI Assisted</em></p></div></div></section>
+<footer class="ft"><div><span class="ms" aria-hidden="true">ads_click</span><p>DWS เปลี่ยนปัญหาให้เป็นโอกาส<br>ด้วย Agentic AI และเทคโนโลยี Microsoft</p></div><div><span class="ms" aria-hidden="true">smart_toy</span><p><b>AUTONOMOUS AGENTS</b><br>Working 24x7</p></div><div><span class="ms" aria-hidden="true">diversity_3</span><p><b>INTELLIGENT COLLABORATION</b><br>Humans + AI Agents</p></div><div><span class="ms" aria-hidden="true">verified_user</span><p><b>SECURE &amp; GOVERNED</b><br>Built on Microsoft Security</p></div></footer>
+<p class="credit">ฉบับภาษาไทยที่ทำตามโครงและสีของ infographic "Digital Workforce System (DWS)" ของ Addatto · ไม่ได้ใส่โลโก้และแบรนด์ของบริษัท · ตัวเลขทั้งหมดเป็นของภาพต้นฉบับและไม่มีแหล่งอ้าง</p>
+</main>
+
+</body>
+</html>

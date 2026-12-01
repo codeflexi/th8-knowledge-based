@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capability and Value Stream</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout: a woven grid — order chain, two views (customer journey track + 10 capability tiles), a value-stream × capability cross-map that finds the bottleneck, impact × maturity heat map, maturity vs CMMI, naming drift, KPI families, checks, example */
+:root {
+  --bg: #f3f3f6;
+  --surface: #ffffff;
+  --ink: #1b1d2b;
+  --muted: #5d6075;
+  --line: #d9dae4;
+  --cap: #3d4fa3;
+  --vs: #0f7a6e;
+  --cx: #a5521b;
+  --cap-tint: #e8ebf8;
+  --vs-tint: #e0f2ef;
+  --cx-tint: #f8ebe0;
+  --hot: #c0402c;
+  --warm: #c58b16;
+  --cool: #2f7d43;
+  --hot-tint: #fae6e1;
+  --warm-tint: #faf0d9;
+  --cool-tint: #e2f2e6;
+  --font: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101119; --surface: #181a25; --ink: #e7e8f1; --muted: #a1a4ba; --line: #2b2e3f;
+    --cap: #9aa8ec; --vs: #55c3b6; --cx: #e8a066;
+    --cap-tint: #1c2140; --vs-tint: #12302c; --cx-tint: #33231a;
+    --hot: #f08b74; --warm: #e8b752; --cool: #72c486;
+    --hot-tint: #3a1f1a; --warm-tint: #36290f; --cool-tint: #17301e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101119; --surface: #181a25; --ink: #e7e8f1; --muted: #a1a4ba; --line: #2b2e3f;
+  --cap: #9aa8ec; --vs: #55c3b6; --cx: #e8a066;
+  --cap-tint: #1c2140; --vs-tint: #12302c; --cx-tint: #33231a;
+  --hot: #f08b74; --warm: #e8b752; --cool: #72c486;
+  --hot-tint: #3a1f1a; --warm-tint: #36290f; --cool-tint: #17301e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 44px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5.4vw, 48px); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.section-head { display: grid; gap: 6px; margin-bottom: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* chain */
+.chain { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 6px; }
+.ch { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; position: relative; }
+.ch .ms { font-size: 22px; color: var(--muted); }
+.ch b { font-size: 14px; }
+.ch span { font-size: 12px; color: var(--muted); }
+.ch.lead1 { background: var(--cap-tint); border-color: transparent; }
+.ch.lead1 .ms { color: var(--cap); }
+.ch.app { border-style: dashed; }
+.chainnote { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* two views */
+.views { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.journey { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.js { background: var(--cx-tint); border-radius: 8px; padding: 8px; display: grid; gap: 2px; }
+.js b { font-size: 13px; color: var(--cx); }
+.js span { font-size: 11px; }
+.principles { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.principles span { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.caps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.cp { background: var(--cap-tint); border-radius: 8px; padding: 8px 10px; display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 6px; align-items: center; font-size: 13px; font-weight: 500; }
+.cp .n { font-size: 11px; font-weight: 700; color: var(--cap); font-variant-numeric: tabular-nums; }
+.views h3 { margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+.views h3 .ms { font-size: 22px; }
+.v-cx h3 .ms { color: var(--cx); }
+.v-cap h3 .ms { color: var(--cap); }
+.views .q { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+
+/* cross map */
+.xm { overflow-x: auto; }
+.xm table { border-collapse: separate; border-spacing: 4px; width: 100%; min-width: 600px; font-size: 13px; }
+.xm th { font-weight: 500; color: var(--muted); font-size: 12px; text-align: center; vertical-align: bottom; padding: 4px; }
+.xm th.row { text-align: left; color: var(--vs); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.xm td { text-align: center; height: 34px; border-radius: 6px; background: var(--bg); }
+.xm td.on { background: var(--vs-tint); }
+.xm td.on::after { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--vs); vertical-align: middle; }
+.xm td.weak { background: var(--hot-tint); }
+.xm td.weak::after { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--hot); vertical-align: middle; }
+.xm th.bn { color: var(--hot); font-weight: 700; }
+.xm tfoot td { background: transparent; font-size: 12px; color: var(--muted); height: auto; }
+.xm tfoot td.bn { color: var(--hot); font-weight: 700; }
+.xkey { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); align-items: center; }
+.xkey i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.xinsight { margin-top: 10px; display: grid; grid-template-columns: 26px minmax(0,1fr); gap: 8px; padding: 12px 14px; border-radius: 10px; background: var(--hot-tint); font-size: 14px; }
+.xinsight .ms { color: var(--hot); font-size: 22px; }
+
+/* heat + maturity */
+.hm { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 16px; align-items: start; }
+.heat { display: grid; grid-template-columns: 22px repeat(3, minmax(0,1fr)); grid-template-rows: repeat(3, 64px) 22px; gap: 4px; }
+.heat .cell { border-radius: 8px; display: grid; place-items: center; text-align: center; font-size: 12px; font-weight: 600; padding: 4px; }
+.heat .ax { font-size: 11px; color: var(--muted); display: grid; place-items: center; }
+.heat .ax.v { writing-mode: vertical-rl; transform: rotate(180deg); grid-row: 1 / 4; }
+.heat .ax.h { grid-column: 2 / 5; }
+.c-hot { background: var(--hot); color: var(--surface); }
+.c-hotl { background: var(--hot-tint); color: var(--hot); }
+.c-warm { background: var(--warm-tint); color: var(--warm); }
+.c-cool { background: var(--cool-tint); color: var(--cool); }
+.mat table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mat th, .mat td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.mat th { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mat td:first-child { font-weight: 700; font-variant-numeric: tabular-nums; width: 40px; }
+.mat tr.diff td { background: var(--hot-tint); }
+.mat tr.diff td:nth-child(2), .mat tr.diff td:nth-child(3) { color: var(--hot); font-weight: 600; }
+.mat .note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+/* naming */
+.names { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; }
+.nm { border-radius: 8px; padding: 8px; display: grid; gap: 4px; font-size: 12px; background: var(--surface); border: 1px solid var(--line); }
+.nm .a, .nm .b { font-weight: 600; }
+.nm .lab { font-size: 10px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.nm.diff { border-color: var(--warm); background: var(--warm-tint); }
+.nm.diff .b { color: var(--warm); }
+
+/* kpi */
+.kpi { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.k { display: grid; gap: 6px; align-content: start; }
+.k .ms { font-size: 24px; color: var(--cap); }
+.k ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+
+/* checks */
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.chk { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; }
+.chk .ms { font-size: 24px; }
+.chk.bad .ms { color: var(--hot); } .chk.warn .ms { color: var(--warm); } .chk.ok .ms { color: var(--cool); }
+.chk b { display: block; font-size: 15px; font-weight: 600; }
+.chk span { display: block; font-size: 13px; color: var(--muted); }
+
+/* example */
+.ex { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; }
+.exs { display: grid; gap: 6px; align-content: start; border-top: 4px solid var(--c); }
+.exs .t { font-size: 12px; font-weight: 600; color: var(--c); }
+.exs p { font-size: 13px; }
+
+.close { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.close .quote { font-size: clamp(20px, 3vw, 26px); font-weight: 600; line-height: 1.4; max-width: 36ch; text-wrap: balance; }
+.close .src { font-size: 12px; color: var(--muted); max-width: 92ch; }
+
+@media (max-width: 900px) {
+  .chain { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .views, .hm { grid-template-columns: minmax(0,1fr); }
+  .names { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .kpi { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .ex { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  .chain { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .names { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .kpi, .checks { grid-template-columns: minmax(0,1fr); }
+  .journey { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 440px) {
+  .caps, .ex { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+
+<style id="phone-fix">
+/* phone fix 2026-11-17: grids with an implicit auto column grew to their widest child */
+.wrap, header.hero, .hero, .section-head, section { min-width: 0; }
+.wrap { grid-template-columns: minmax(0,1fr); }
+.wrap > *, .hero > *, .section-head > *, section > * { min-width: 0; }
+</style>
+<main class="wrap">
+
+  <header style="display:grid;gap:14px">
+    <p class="eyebrow">Business capability &amp; value stream architecture</p>
+    <h1>Modernize เริ่มที่ capability<br>ไม่ใช่เริ่มที่แอป</h1>
+    <p class="lead">หาก่อนว่าความสามารถไหนสร้างความได้เปรียบและคุณค่าให้ลูกค้า แล้วค่อยปรับเทคโนโลยีเพื่อเสริมความสามารถนั้น วัดด้วยผลธุรกิจ ไม่ใช่จำนวนแอปที่ย้าย</p>
+  </header>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ลำดับ</p>
+      <h2>แอปอยู่เกือบท้ายสุด</h2>
+    </div>
+    <div class="chain">
+      <div class="ch lead1"><span class="ms" aria-hidden="true">flag</span><b>กลยุทธ์</b><span>vision · objectives · business model</span></div>
+      <div class="ch lead1"><span class="ms" aria-hidden="true">grid_view</span><b>Capability</b><span>ทำอะไรได้</span></div>
+      <div class="ch"><span class="ms" aria-hidden="true">route</span><b>Value stream</b><span>ส่งคุณค่ายังไง</span></div>
+      <div class="ch"><span class="ms" aria-hidden="true">account_tree</span><b>Process</b><span>ทำยังไง</span></div>
+      <div class="ch app"><span class="ms" aria-hidden="true">apps</span><b>แอป</b><span>เครื่องมือที่ช่วยทำ</span></div>
+      <div class="ch"><span class="ms" aria-hidden="true">insights</span><b>KPI</b><span>ผลที่วัดได้</span></div>
+    </div>
+    <p class="chainnote">ถ้าเริ่มที่แอป จะย้ายของเก่าไปที่ใหม่โดยไม่รู้ว่าช่วยธุรกิจตรงไหน</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">สองมุมที่ต้องใช้คู่กัน</p>
+      <h2>มุมลูกค้า และมุมองค์กร</h2>
+    </div>
+    <div class="views">
+      <div class="card v-cx">
+        <h3><span class="ms" aria-hidden="true">person</span>Customer journey</h3>
+        <p class="q">ลูกค้ารู้สึกยังไงในแต่ละขั้น</p>
+        <div class="journey">
+          <div class="js"><b>Discover</b><span>หาความต้องการ</span></div>
+          <div class="js"><b>Evaluate</b><span>เทียบ ประเมิน</span></div>
+          <div class="js"><b>Onboard</b><span>ลงทะเบียน</span></div>
+          <div class="js"><b>Purchase</b><span>ซื้อ ทำธุรกรรม</span></div>
+          <div class="js"><b>Use</b><span>ใช้สินค้า บริการ</span></div>
+          <div class="js"><b>Support</b><span>ขอความช่วยเหลือ</span></div>
+          <div class="js"><b>Retain</b><span>อยู่ต่อ ซื้อเพิ่ม</span></div>
+          <div class="js"><b>Advocate</b><span>แนะนำต่อ</span></div>
+        </div>
+        <div class="principles"><span>simple</span><span>seamless</span><span>personalized</span><span>consistent</span><span>proactive</span><span>reliable</span><span>trustworthy</span></div>
+      </div>
+      <div class="card v-cap">
+        <h3><span class="ms" aria-hidden="true">grid_view</span>Capability L1 ในภาพ (10 กลุ่ม)</h3>
+        <p class="q">องค์กรต้องทำอะไรได้ ไม่ขึ้นกับผังองค์กรหรือระบบ</p>
+        <div class="caps">
+          <div class="cp"><span class="n">1</span>Customer management</div>
+          <div class="cp"><span class="n">2</span>Product &amp; service</div>
+          <div class="cp"><span class="n">3</span>Marketing &amp; sales</div>
+          <div class="cp"><span class="n">4</span>Order &amp; fulfillment</div>
+          <div class="cp"><span class="n">5</span>Operations &amp; service</div>
+          <div class="cp"><span class="n">6</span>Supply chain</div>
+          <div class="cp"><span class="n">7</span>Financial management</div>
+          <div class="cp"><span class="n">8</span>People &amp; workforce</div>
+          <div class="cp"><span class="n">9</span>Technology management</div>
+          <div class="cp"><span class="n">10</span>Enterprise management</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">Cross-mapping · ตัวอย่างประกอบ</p>
+      <h2>หา capability ที่เป็นคอขวดของหลายเส้นทาง</h2>
+    </div>
+    <div class="card xm">
+      <table>
+        <thead>
+          <tr><th></th><th>Customer</th><th>Marketing &amp; sales</th><th>Order &amp; fulfillment</th><th class="bn">Supply chain</th><th>Financial</th><th>Technology</th></tr>
+        </thead>
+        <tbody>
+          <tr><th class="row">Lead to Cash</th><td class="on"></td><td class="on"></td><td class="on"></td><td class="weak"></td><td class="on"></td><td></td></tr>
+          <tr><th class="row">Serve to Satisfy</th><td class="on"></td><td></td><td class="on"></td><td class="weak"></td><td></td><td class="on"></td></tr>
+          <tr><th class="row">Plan to Deliver</th><td></td><td></td><td class="on"></td><td class="weak"></td><td class="on"></td><td class="on"></td></tr>
+          <tr><th class="row">Record to Report</th><td></td><td></td><td></td><td></td><td class="on"></td><td class="on"></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td></td><td>2 เส้น</td><td>1 เส้น</td><td>3 เส้น</td><td class="bn">3 เส้น · อ่อน</td><td>3 เส้น</td><td>3 เส้น</td></tr>
+        </tfoot>
+      </table>
+      <div class="xkey"><span><i style="background:var(--vs)"></i>value stream ใช้ capability นี้</span><span><i style="background:var(--hot)"></i>ใช้ และ maturity ต่ำ</span><span>หนึ่ง value stream ใช้หลาย capability · หนึ่ง capability อยู่ในหลาย value stream</span></div>
+      <div class="xinsight"><span class="ms" aria-hidden="true">priority_high</span><span>Supply chain อยู่ในสามเส้นทางและยังอ่อน แก้ตัวเดียวช่วยสามเส้นทางพร้อมกัน ภาพต้นฉบับวาดเป็นชั้นซ้อน จึงไม่เห็นตารางนี้</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ลงทุนตรงไหน</p>
+      <h2>Heat map และสเกล maturity</h2>
+    </div>
+    <div class="hm">
+      <div class="card">
+        <div class="heat">
+          <span class="ax v">ผลกระทบ →</span>
+          <div class="cell c-hot">ลงทุนก่อน</div><div class="cell c-hotl">ลงทุนต่อ</div><div class="cell c-cool">รักษาไว้</div>
+          <div class="cell c-hotl">วางแผน</div><div class="cell c-warm">เฝ้าดู</div><div class="cell c-cool">รักษาไว้</div>
+          <div class="cell c-warm">ทำตามมาตรฐาน</div><div class="cell c-cool">พอแล้ว</div><div class="cell c-cool">อาจลงทุนเกิน</div>
+          <span class="ax h">maturity →</span>
+        </div>
+      </div>
+      <div class="card mat">
+        <table>
+          <thead><tr><th>ระดับ</th><th>ภาพต้นฉบับ</th><th>CMMI</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Initial</td><td>Initial</td></tr>
+            <tr class="diff"><td>2</td><td>Developing</td><td>Managed</td></tr>
+            <tr><td>3</td><td>Defined</td><td>Defined</td></tr>
+            <tr class="diff"><td>4</td><td>Managed</td><td>Quantitatively Managed</td></tr>
+            <tr><td>5</td><td>Optimized</td><td>Optimizing</td></tr>
+          </tbody>
+        </table>
+        <p class="note">แนวคิดใกล้กัน แต่ระดับ 2 และ 4 ต่างจาก CMMI ถ้าใช้สเกลในภาพ ให้บอกว่าเป็นสเกลขององค์กรเอง</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ชื่อ value stream ในซีรีส์เดียวกัน</p>
+      <h2>ภาพ #2 กับภาพ #4 ใช้ชื่อไม่ตรงกัน 4 จาก 7 เส้น</h2>
+    </div>
+    <div class="names">
+      <div class="nm"><span class="lab">#2</span><span class="a">Lead to Cash</span><span class="lab">#4</span><span class="b">Lead to Cash</span></div>
+      <div class="nm diff"><span class="lab">#2</span><span class="a">Serve to Satisfy</span><span class="lab">#4</span><span class="b">Request to Service</span></div>
+      <div class="nm"><span class="lab">#2</span><span class="a">Source to Pay</span><span class="lab">#4</span><span class="b">Source to Pay</span></div>
+      <div class="nm diff"><span class="lab">#2</span><span class="a">Plan to Deliver</span><span class="lab">#4</span><span class="b">Order to Fulfill</span></div>
+      <div class="nm diff"><span class="lab">#2</span><span class="a">Recruit to Retire</span><span class="lab">#4</span><span class="b">Hire to Retire</span></div>
+      <div class="nm"><span class="lab">#2</span><span class="a">Record to Report</span><span class="lab">#4</span><span class="b">Record to Report</span></div>
+      <div class="nm diff"><span class="lab">#2</span><span class="a">Idea to Innovation</span><span class="lab">#4</span><span class="b">Idea to Market</span></div>
+    </div>
+    <p class="chainnote">ในองค์กรควรมีรายชื่อ value stream ชุดเดียวที่ทุกฝ่ายใช้</p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">วัดผล</p>
+      <h2>KPI ห้ากลุ่ม (จากภาพต้นฉบับ)</h2>
+    </div>
+    <div class="kpi">
+      <div class="card k"><span class="ms" aria-hidden="true">payments</span><h3>การเงิน</h3><ul><li>revenue growth</li><li>EBITDA margin</li><li>cost to serve</li><li>cash conversion</li></ul></div>
+      <div class="card k"><span class="ms" aria-hidden="true">sentiment_satisfied</span><h3>ลูกค้า</h3><ul><li>NPS</li><li>retention</li><li>customer effort score</li><li>share of wallet</li></ul></div>
+      <div class="card k"><span class="ms" aria-hidden="true">settings</span><h3>Process</h3><ul><li>cycle time</li><li>first time right</li><li>SLA achievement</li><li>process cost</li></ul></div>
+      <div class="card k"><span class="ms" aria-hidden="true">groups</span><h3>คน</h3><ul><li>engagement</li><li>productivity</li><li>turnover</li><li>training hours</li></ul></div>
+      <div class="card k"><span class="ms" aria-hidden="true">lightbulb</span><h3>นวัตกรรม</h3><ul><li>new revenue %</li><li>time to market</li><li>idea conversion</li><li>pipeline health</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตรวจก่อนเอาไปอ้าง</p>
+      <h2>ส่วนไหนเชื่อได้</h2>
+    </div>
+    <div class="checks">
+      <div class="card chk bad"><span class="ms" aria-hidden="true">stairs</span><div><b>Maturity ในภาพไม่ใช่ CMMI</b><span>ระดับ 2 และ 4 ต่างกัน อย่าอ้างว่าเป็นมาตรฐาน</span></div></div>
+      <div class="card chk ok"><span class="ms" aria-hidden="true">verified</span><div><b>Value stream ใช้หลาย capability</b><span>ตรงกับ TOGAF: แต่ละขั้นของ value stream ทำได้ด้วย business capability</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">sync_problem</span><div><b>ชื่อ value stream ไม่คงที่</b><span>ต่างกัน 4 จาก 7 เส้นในซีรีส์เดียวกัน</span></div></div>
+      <div class="card chk warn"><span class="ms" aria-hidden="true">warning</span><div><b>ตัวเลขผลลัพธ์ไม่มีแหล่ง</b><span>รายได้ +10–20% · NPS +20–40 จุด · cost-to-serve −15–30%</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <p class="eyebrow">ตัวอย่างสมมติ · สยามฟู้ดส์</p>
+      <h2>จากเสียงลูกค้า ไปถึงจุดที่ควรลงทุน</h2>
+    </div>
+    <div class="ex">
+      <article class="card exs" style="--c: var(--cx)"><span class="t">Customer journey</span><p>ร้านค้าส่งบ่นมากที่ขั้น purchase และ support เพราะสั่งแล้วของไม่ครบ</p></article>
+      <article class="card exs" style="--c: var(--vs)"><span class="t">Value stream</span><p>Lead to Cash และ Order to Fulfill สะดุดที่ขั้นจัดของ</p></article>
+      <article class="card exs" style="--c: var(--hot)"><span class="t">Capability คอขวด</span><p>พยากรณ์ความต้องการ และข้อมูลหลักสินค้า maturity ต่ำ</p></article>
+      <article class="card exs" style="--c: var(--cap)"><span class="t">ตัดสินใจ</span><p>ลงทุนสองตัวนี้ก่อน ย้ายเว็บสั่งซื้อขึ้น cloud ไว้ทีหลัง</p></article>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="quote">วัด modernization ด้วย capability ที่ดีขึ้นและผลต่อลูกค้า ไม่ใช่จำนวนแอปที่ย้าย</p>
+    <p class="src">ที่มา: โน้ต “Business Capability &amp; Value Stream Architecture” (13 พ.ย. 2026) จาก infographic #2 และโพสต์ LinkedIn ที่ไม่ระบุผู้เขียน · ตรวจกับ CMMI Institute และ TOGAF Value Streams · ตาราง cross-mapping การตีความ heat map และสยามฟู้ดส์เป็นตัวอย่างประกอบ</p>
+  </footer>
+
+</main>
+
+</body>
+</html>

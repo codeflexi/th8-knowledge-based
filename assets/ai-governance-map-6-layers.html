@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI governance map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one GenAI request traced left-to-right through the six layers (the signature), stamped with layer numbers; then rules vs evidence halves, the six layers as a ruled table, comparison with the earlier six-layer map, a claims-chatbot checklist */
+:root { --bg:#f6f7f1; --paper:#ffffff; --ink:#1a2318; --muted:#5b6556; --rule:#dbe0d2;
+  --a:#2f7d32; --a-soft:#e3f1e2; --b:#b78f0c; --b-soft:#fbf2cf; --c:#2b5b8c; --c-soft:#e1eaf4; --alert:#c0392b; --alert-soft:#fae3df; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121510; --paper:#1a1f18; --ink:#e6eae2; --muted:#a0a998; --rule:#2e352a;
+  --a:#7cc67f; --a-soft:#18301a; --b:#e3c055; --b-soft:#362c10; --c:#8ab4e0; --c-soft:#1b2a3a; --alert:#ee8176; --alert-soft:#3b1d1a; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121510; --paper:#1a1f18; --ink:#e6eae2; --muted:#a0a998; --rule:#2e352a;
+  --a:#7cc67f; --a-soft:#18301a; --b:#e3c055; --b-soft:#362c10; --c:#8ab4e0; --c-soft:#1b2a3a; --alert:#ee8176; --alert-soft:#3b1d1a; color-scheme: dark; }
+.trace { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+.hop { position: relative; display: grid; gap: 6px; align-content: start; padding: 10px 10px 10px 0; border-top: 4px solid var(--hc); }
+.hop:not(:last-child)::after { content: "→"; position: absolute; right: 2px; top: 6px; color: var(--muted); }
+.hop .n { font-size: 12px; font-weight: 600; color: var(--hc); letter-spacing: .04em; }
+.hop b { font-size: 15px; font-weight: 600; }
+.hop span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.hop .ms { font-size: 26px; color: var(--hc); }
+.trace-cap { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.halves { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+.halves div { border-top: 3px solid var(--hc); padding-top: 8px; }
+.halves b { display: block; font-size: 18px; font-weight: 600; color: var(--hc); }
+.halves span { font-size: 15px; color: var(--muted); }
+.cmp td:first-child { color: var(--muted); }
+.cmp td.new { color: var(--a); font-weight: 600; }
+.check { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.check div { display: grid; grid-template-columns: 30px minmax(0, 8em) minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px; }
+.check .ms { color: var(--a); font-size: 20px; }
+.check b { font-weight: 600; min-width: 0; }
+.check > div > * { min-width: 0; }
+.check span { color: var(--muted); font-size: 14px; }
+@media (max-width: 860px) {
+  .trace { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .hop::after { display: none; }
+  .halves { grid-template-columns: 1fr; gap: 12px; }
+  .check div { grid-template-columns: 1fr; gap: 2px; } .check .ms { display: none; } .check span { grid-column: auto; }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">AI governance · GenAI</span>
+    <h1>PDF นโยบายไม่ใช่ AI governance</h1>
+    <p class="lead">governance ที่ใช้ได้จริงคือ control ที่ทำงานทุกครั้งที่มีคนหรือ agent ถาม AI ลองไล่ดูว่าคำถามหนึ่งข้อต้องผ่านอะไรบ้าง ตั้งแต่ส่งเข้าไปจนได้คำตอบกลับมา</p>
+    <div class="trace" role="img" aria-label="เส้นทางของคำถามหนึ่งข้อผ่าน 6 ชั้นของ governance">
+      <div class="hop" style="--hc:var(--b)"><span class="n">ชั้น 01</span><span class="ms" aria-hidden="true">rule</span><b>รู้ว่ากฎไหนใช้</b><span>use case นี้เสี่ยงระดับไหน อยู่ใต้ PDPA, NIST, ISO 42001 หรือ EU AI Act</span></div>
+      <div class="hop" style="--hc:var(--c)"><span class="n">ชั้น 03</span><span class="ms" aria-hidden="true">badge</span><b>ใครถาม</b><span>คนใช้ SSO + MFA ส่วน agent ใช้ identity ของตัวเองและ scoped key</span></div>
+      <div class="hop" style="--hc:var(--a)"><span class="n">ชั้น 02</span><span class="ms" aria-hidden="true">shield</span><b>กรองขาเข้า</b><span>injection, jailbreak, หัวข้อต้องห้าม</span></div>
+      <div class="hop" style="--hc:var(--a)"><span class="n">ชั้น 04</span><span class="ms" aria-hidden="true">lock</span><b>ปิดบังข้อมูล</b><span>mask ชื่อ เลขบัตร ข้อมูลอยู่ใน region และ tenant ของมัน</span></div>
+      <div class="hop" style="--hc:var(--a)"><span class="n">ชั้น 02</span><span class="ms" aria-hidden="true">fact_check</span><b>กรองขาออก</b><span>toxicity, PII, คำตอบที่ไม่มีหลักฐาน</span></div>
+      <div class="hop" style="--hc:var(--b)"><span class="n">ชั้น 05</span><span class="ms" aria-hidden="true">receipt_long</span><b>จดไว้แบบแก้ไม่ได้</b><span>prompt, คำตอบ, เวอร์ชันโมเดล, ผู้อนุมัติ</span></div>
+      <div class="hop" style="--hc:var(--alert)"><span class="n">ชั้น 06</span><span class="ms" aria-hidden="true">monitoring</span><b>เฝ้าดูและพร้อมหยุด</b><span>drift alert, human in the loop, kill switch</span></div>
+    </div>
+    <p class="trace-cap">ชั้น 06 ยังมีงานก่อนเปิดใช้ด้วย คือประเมินความเสี่ยงและให้ red team ลองโจมตีก่อนที่คนอื่นจะทำ</p>
+  </section>
+
+  <section>
+    <h2>ครึ่งบนตั้งกติกา ครึ่งล่างพิสูจน์ว่าทำตาม</h2>
+    <div class="halves">
+      <div style="--hc:var(--b)"><b>กติกาและ control</b><span>ชั้น 01–04: กฎที่ใช้ การกรอง สิทธิ์ การปกป้องข้อมูล</span></div>
+      <div style="--hc:var(--a)"><b>หลักฐานและการทดสอบ</b><span>ชั้น 05–06: log ที่แก้ไม่ได้ ระดับความเสี่ยง การเฝ้าดู และการโจมตีทดสอบ</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6 ชั้นและสิ่งที่ต้องมี</h2>
+    <div class="panel scroll"><table class="t">
+      <thead><tr><th>ชั้น</th><th>ต้องมี</th><th>ข้อเตือนจากโพสต์</th></tr></thead>
+      <tbody>
+        <tr><td>01 Rules &amp; Standards</td><td>แมปทุก use case กับกรอบที่ใช้</td><td>แมป use case ก่อน แล้วค่อยเลือกกรอบ</td></tr>
+        <tr><td>02 Prompt Guardrails</td><td>เข้า: injection, jailbreak, topics · ออก: toxicity, grounding, PII</td><td>ขาออกก็หลุดข้อมูลส่วนบุคคลได้</td></tr>
+        <tr><td>03 Human &amp; Agent Access</td><td>คน: SSO, MFA, role · agent: scoped keys, tool limits</td><td>อย่าให้ agent ยืมล็อกอินของคน</td></tr>
+        <tr><td>04 Data Protection</td><td>label, mask, retention, residency, tenant isolation</td><td>ข้อมูลที่ส่งไป API ภายนอกยังเป็นความรับผิดชอบของเรา</td></tr>
+        <tr><td>05 Traceability &amp; Audit</td><td>prompt/response log, model version, data lineage, sign-off</td><td>ถ้าใครก็แก้ log ได้ ก็ไม่ใช่หลักฐาน</td></tr>
+        <tr><td>06 Risk Control &amp; Testing</td><td>Assess · Watch · Attack</td><td>งานเสี่ยงสูงต้องมี kill switch และคนตรวจ</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ต่างจาก "AI governance 6 ชั้น" ที่ถอดไว้ก่อนอย่างไร</h2>
+    <p class="sub">ชุดก่อนพูดในระดับองค์กร ส่วนชุดนี้พูดในระดับ control ของระบบ GenAI สองชุดจึงใช้เสริมกันได้</p>
+    <div class="panel scroll"><table class="t cmp">
+      <thead><tr><th>ชุดก่อน (องค์กร)</th><th>ชุดนี้ (GenAI control)</th></tr></thead>
+      <tbody>
+        <tr><td>AI Inventory</td><td>ไม่มี (แต่ต้องรู้ use case ก่อนแมปกรอบ)</td></tr>
+        <tr><td>Data Foundation · Data Security &amp; Access</td><td>Human &amp; Agent Access · Data Protection</td></tr>
+        <tr><td>Model Assurance · Human Oversight</td><td>Risk Control &amp; Testing</td></tr>
+        <tr><td>Compliance &amp; Audit</td><td>Rules &amp; Standards · Traceability &amp; Audit</td></tr>
+        <tr><td>—</td><td class="new">Prompt Guardrails (ชุดก่อนไม่มี)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>ก่อนเปิด chatbot ตอบเรื่องเคลมประกัน</h2>
+    <p class="sub">ตัวอย่างสมมติของบริษัทประกันไทย <span class="tag">ตัวอย่าง</span></p>
+    <div class="check">
+      <div><span class="ms" aria-hidden="true">check_circle</span><b>01 กรอบ</b><span>PDPA และแนวทางของหน่วยงานกำกับ จัดเป็นความเสี่ยงสูงเพราะเกี่ยวกับข้อมูลสุขภาพ</span></div>
+      <div><span class="ms" aria-hidden="true">check_circle</span><b>02 guardrail</b><span>กรองเลขบัตรประชาชนไม่ให้หลุดในคำตอบ</span></div>
+      <div><span class="ms" aria-hidden="true">check_circle</span><b>03 สิทธิ์</b><span>agent ใช้ service identity ที่อ่านสถานะเคลมได้อย่างเดียว</span></div>
+      <div><span class="ms" aria-hidden="true">check_circle</span><b>04 ข้อมูล</b><span>mask ชื่อลูกค้าก่อนเอา log ไปปรับโมเดล</span></div>
+      <div><span class="ms" aria-hidden="true">check_circle</span><b>05 log</b><span>เก็บแบบ append-only นาน 1 ปี</span></div>
+      <div><span class="ms" aria-hidden="true">check_circle</span><b>06 ทดสอบ</b><span>ให้ทีมภายนอก red team 2 สัปดาห์ และกำหนดผู้มีสิทธิ์กด kill switch</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ข้อควรระวัง</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">shield</span>guardrail กันได้ไม่หมด</span><p>prompt injection ยังไม่มีวิธีกันได้สมบูรณ์ การจำกัดสิทธิ์ของ agent (ชั้น 03) จึงสำคัญกว่าตัวกรอง</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">public</span>GDPR ไม่ใช่กฎหลักของไทย</span><p>องค์กรไทยต้องยึด PDPA ส่วน EU AI Act มีข้อตกลงเลื่อนกฎ high-risk ไป ธ.ค. 2027 / ส.ค. 2028</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">inventory_2</span>ภาพไม่มี inventory</span><p>ต้องรู้ก่อนว่ามี use case อะไรบ้าง และภาพไม่ได้พูดถึงความเสี่ยงจากผู้ให้บริการโมเดลภายนอก</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>เริ่มพรุ่งนี้</h2>
+    <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เลือก GenAI use case ที่ใช้กับลูกค้า 1 ตัว แล้วตอบ</h3>
+      <div class="fields">
+        <div class="fd"><span>agent ใช้บัญชีของใคร</span>ถ้าเป็นบัญชีคน ให้แก้เป็นอันดับแรก</div>
+        <div class="fd"><span>log อยู่ที่ไหน ใครแก้ได้</span>ถ้า admin แก้ได้ ยังไม่ใช่หลักฐาน</div>
+        <div class="fd"><span>ก่อนเปิดใช้ มีใครลองโจมตีไหม</span>ถ้ายัง ให้ red team ก่อนขยายผล</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="q">ถ้า regulator ขอดูว่า chatbot ตอบลูกค้ารายหนึ่งว่าอะไรเมื่อเดือนก่อน คุณหาเจอภายในกี่ชั่วโมง</p>
+    <p class="src">ที่มา: ภาพและโพสต์ "AI Governance Map: 6 Layers Enterprises Need" จาก QuantumEdgeX LLC · ISO/IEC 42001:2023 · OECD AI Principles (ปรับปรุง 2024) · NIST AI RMF</p>
+  </section>
+</main>
+
+</body>
+</html>

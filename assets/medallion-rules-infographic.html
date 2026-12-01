@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medallion สามชั้น สามกติกา</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: the signature visual is a three-gate strip (Bronze · Silver · Gold as stamped medals, each with its one rule
+   and its "never"), one-way arrows between them and a blocked back-arrow. Then mistakes as a ledger (wrong → instead),
+   interview Q&A as ruled rows, the evolution as a route with corrected dates, a retail example, cautions, close. */
+:root { --bg: #f3f3f0; --paper: #ffffff; --ink: #1d2126; --muted: #5d636b; --rule: #d8d8d2;
+  --bronze: #9a5a24; --bronze-soft: #f3e4d6; --silver: #66707a; --silver-soft: #e8ebee; --gold: #a37a07; --gold-soft: #f7edcf;
+  --a: #2f6a52; --a-soft: #e0efe7; --b: #9a5a24; --b-soft: #f3e4d6; --c: #2f6a52; --c-soft: #e0efe7; --alert: #b3392b; --alert-soft: #f6e0dc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121416; --paper: #1b1e22; --ink: #e8eaec; --muted: #9ba2aa; --rule: #30353b;
+  --bronze: #d9965c; --bronze-soft: #35251a; --silver: #b4bcc4; --silver-soft: #262b30; --gold: #e2bd4e; --gold-soft: #352c12;
+  --a: #7cc9a4; --a-soft: #15302a; --b: #d9965c; --b-soft: #35251a; --c: #7cc9a4; --c-soft: #15302a; --alert: #ee8576; --alert-soft: #3b201c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #121416; --paper: #1b1e22; --ink: #e8eaec; --muted: #9ba2aa; --rule: #30353b;
+  --bronze: #d9965c; --bronze-soft: #35251a; --silver: #b4bcc4; --silver-soft: #262b30; --gold: #e2bd4e; --gold-soft: #352c12;
+  --a: #7cc9a4; --a-soft: #15302a; --b: #d9965c; --b-soft: #35251a; --c: #7cc9a4; --c-soft: #15302a; --alert: #ee8576; --alert-soft: #3b201c; color-scheme: dark; }
+/* three gates */
+.gates { display: grid; grid-template-columns: 110px 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr); align-items: stretch; gap: 0; min-width: 820px; }
+.end { display: grid; place-content: center; text-align: center; font-size: 13px; color: var(--muted); gap: 6px; }
+.end .ms { font-size: 30px; color: var(--ink); justify-self: center; }
+.arrow { display: grid; place-items: center; color: var(--muted); }
+.arrow .ms { font-size: 28px; }
+.gate { border: 2px solid var(--c1); background: var(--paper); border-radius: 10px; padding: 14px 14px 12px; display: grid; gap: 8px; align-content: start; }
+.gate .top { display: flex; gap: 10px; align-items: center; }
+.medal { width: 40px; height: 40px; border-radius: 50%; background: var(--c2); border: 3px solid var(--c1); display: grid; place-items: center; color: var(--c1); font-weight: 700; font-size: 16px; flex: none; }
+.gate h3 { color: var(--c1); font-size: 19px; }
+.gate h3 small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.gate .rule { font-size: 16px; font-weight: 600; }
+.gate ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+.gate .never { border-top: 1px dashed var(--rule); padding-top: 8px; font-size: 14px; color: var(--alert); display: flex; gap: 6px; align-items: flex-start; }
+.gate .never .ms { font-size: 18px; vertical-align: 0; }
+.br { --c1: var(--bronze); --c2: var(--bronze-soft); } .sv { --c1: var(--silver); --c2: var(--silver-soft); } .gd { --c1: var(--gold); --c2: var(--gold-soft); }
+.oneway { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--muted); }
+.oneway b { color: var(--alert); font-weight: 600; }
+/* ledger tweaks */
+.ledger .from { color: var(--alert); } .ledger .to { color: var(--c); }
+/* interview */
+.qa { display: grid; gap: 0; }
+.qa div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.qa div:first-child { border-top: 0; }
+.qa b { font-weight: 600; }
+.qa span { color: var(--muted); }
+@media (max-width: 640px) { .qa div { grid-template-columns: minmax(0,1fr); gap: 4px; } .route .yr { grid-column: 2; } }
+/* route with 5 stops */
+@media (min-width: 641px) { .route { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+.route .yr { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.route .here .pin { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+/* retail strip */
+.shop { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; }
+.shop div { padding: 12px 14px; border-left: 4px solid var(--c1); background: var(--c2); display: grid; gap: 4px; font-size: 14.5px; }
+.shop div b { color: var(--c1); }
+.shop .src { --c1: var(--muted); --c2: var(--paper); border: 1px solid var(--rule); border-left-width: 4px; }
+@media (max-width: 640px) { .shop { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">ถอดจาก infographic สามภาพ · Databricks / Delta Lake · 17 พ.ย. 2026</div>
+    <h1>Medallion: สามชั้น สามกติกา</h1>
+    <p class="lead">ปัญหาตัวเลขไม่ตรงกันส่วนใหญ่เกิดจากการล้างและคำนวณข้อมูลผิดที่ medallion แก้ด้วยการให้แต่ละชั้นทำงานเดียว และข้อมูลไหลทางเดียว</p>
+    <div class="panel scroll">
+      <div class="gates" role="img" aria-label="Bronze เก็บไม่แก้ ไป Silver ล้างที่เดียว ไป Gold นับที่เดียว ข้อมูลไหลทางเดียว">
+        <div class="end"><span class="ms" aria-hidden="true">database</span>ERP · POS · CRM<br>ไฟล์ · Kafka · API</div>
+        <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="gate br"><div class="top"><span class="medal">B</span><h3>Bronze<small>ข้อมูลดิบ</small></h3></div>
+          <p class="rule">เก็บครบ ไม่แก้</p>
+          <ul><li>เก็บตามต้นทางทุกฟิลด์</li><li>schema-on-read</li><li>ใช้ย้อนตรวจ ประมวลผลใหม่</li></ul>
+          <p class="never"><span class="ms" aria-hidden="true">block</span>ห้ามแก้ข้อมูล · ห้าม dashboard อ่าน</p></div>
+        <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="gate sv"><div class="top"><span class="medal">S</span><h3>Silver<small>สะอาด เชื่อมกัน</small></h3></div>
+          <p class="rule">ล้างที่นี่ที่เดียว</p>
+          <ul><li>ตัดซ้ำ จัดการ null</li><li>มาตรฐานรหัส ชนิดข้อมูล</li><li>schema-on-write + ตรวจคุณภาพ</li></ul>
+          <p class="never"><span class="ms" aria-hidden="true">block</span>ห้ามใส่สูตร KPI</p></div>
+        <div class="arrow"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="gate gd"><div class="top"><span class="medal">G</span><h3>Gold<small>พร้อมใช้ทางธุรกิจ</small></h3></div>
+          <p class="rule">นับที่นี่ที่เดียว</p>
+          <ul><li>KPI ยอดรวม data mart</li><li>ML feature · ข้อมูลให้ AI</li><li>แยกตาม use case</li></ul>
+          <p class="never"><span class="ms" aria-hidden="true">block</span>ห้ามล้างข้อมูลซ้ำอีกรอบ</p></div>
+      </div>
+      <div class="oneway"><span><span class="ms" aria-hidden="true">east</span> ข้อมูลไหลทางเดียว</span><span><b>Silver อ่านจาก Gold ไม่ได้</b> · ถ้าต้องใช้ แปลว่าสูตรอยู่ผิดชั้น</span><span>ตรวจคุณภาพทุกชั้น ไม่ใช่ตอนท้าย</span></div>
+    </div>
+  </header>
+
+  <section>
+    <h2>ความผิดพลาดที่พบบ่อย และทำอะไรแทน</h2>
+    <p class="sub">หกข้อจากภาพแรก ทั้งหมดคือการข้ามกติกาของชั้น</p>
+    <div class="ledger">
+      <div class="r"><span class="dim">Bronze</span><span class="from">แก้ข้อมูลใน Bronze</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">เพิ่มแถวแก้ไขใหม่ แล้วแก้ผลที่ Silver</span></div>
+      <div class="r"><span class="dim">ข้ามชั้น</span><span class="from">ข้าม Silver ไป Gold</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ล้างใน Silver ก่อน Gold จะได้ไม่ต้องล้างซ้ำทุกตาราง</span></div>
+      <div class="r"><span class="dim">รายงาน</span><span class="from">dashboard อ่าน Bronze</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">dashboard อ่าน Gold เท่านั้น ปิดสิทธิ์ Bronze</span></div>
+      <div class="r"><span class="dim">ไฟล์</span><span class="from">ไฟล์เล็กจำนวนมาก</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">โหลดตามความสดที่จำเป็น และรวมไฟล์เป็นระยะ</span></div>
+      <div class="r"><span class="dim">คุณภาพ</span><span class="from">ไม่ตรวจคุณภาพ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ตรวจ schema ตอนเข้า · กฎธุรกิจที่ Silver · กระทบยอดที่ Gold</span></div>
+      <div class="r"><span class="dim">ชื่อ</span><span class="from">ตั้งชื่อตามใจ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ชื่อ schema บอกชั้น ชื่อตารางบอก domain</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>คำถามสัมภาษณ์ พร้อมแนวตอบ</h2>
+    <p class="sub">ภาพแรกให้แต่คำถาม แนวตอบด้านขวาเรียบเรียงจากกติกาข้างบน <span class="tag">ความเห็น</span></p>
+    <div class="panel"><div class="qa">
+      <div><b>ทำไมต้องมี Silver</b><span>ให้มีที่เดียวที่ทำความสะอาด ไม่งั้นทุกตาราง Gold ต้องล้างเอง และล้างไม่เหมือนกัน</span></div>
+      <div><b>Silver อ่านจาก Gold ได้ไหม</b><span>ไม่ควร ข้อมูลต้องไหลทางเดียว ถ้าจำเป็นให้ย้ายสูตรลง Silver หรือแยกเป็นตาราง Gold ใหม่</span></div>
+      <div><b>ทำไม Bronze ต้องแก้ไม่ได้</b><span>เป็นหลักฐาน ใช้ย้อนตรวจและประมวลผลใหม่เมื่อสูตรเปลี่ยน</span></div>
+      <div><b>ตรวจคุณภาพที่ไหน</b><span>ทุกชั้น: schema ตอนเข้า กฎธุรกิจที่ Silver ตัวเลขกระทบยอดที่ Gold</span></div>
+      <div><b>ML feature สร้างที่ไหน</b><span>ที่ Gold หรือ feature store ที่อ่านจาก Gold เพื่อให้ตอน train กับตอนใช้งานใช้สูตรเดียวกัน</span></div>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>medallion อยู่ตรงไหนในวิวัฒนาการ</h2>
+    <p class="sub">จากภาพที่สาม ปีเป็นช่วงโดยประมาณ ปีที่แก้แล้วติดป้ายไว้</p>
+    <div class="route">
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">storage</span></span><b>Data warehouse</b><span class="d">ข้อมูลมีโครงสร้าง สำหรับรายงาน · ETL · batch</span><span class="yr">1990–2010</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">layers</span></span><b>Data lake</b><span class="d">เก็บดิบทุกรูปแบบ schema-on-read</span><span class="yr">2010–2018 <span class="tag">ยังไม่ยืนยัน</span></span></div>
+      <div class="stop here"><span class="pin"><span class="ms" aria-hidden="true">workspace_premium</span></span><b>Lakehouse + medallion</b><span class="d">lake ราคาถูก + ACID ของ warehouse จัดชั้น B/S/G</span><span class="yr">Delta Lake OSS 2019 · บทความ 2021</span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">groups</span></span><b>Data mesh</b><span class="d">แต่ละ domain เป็นเจ้าของ data product</span><span class="yr">เสนอปี 2019 <span class="tag">ภาพเขียน 2022</span></span></div>
+      <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">smart_toy</span></span><b>Intelligent ecosystem</b><span class="d">AI + real-time บนข้อมูลที่เชื่อได้</span><span class="yr">อนาคต</span></div>
+    </div>
+    <p class="cap">ขั้นเหล่านี้อยู่ร่วมกันในองค์กรจริง: medallion คือวิธีจัดชั้นข้อมูล ส่วน mesh คือวิธีแบ่งความเป็นเจ้าของ</p>
+  </section>
+
+  <section>
+    <h2>ตัวอย่าง: ร้านค้าปลีก 40 สาขา</h2>
+    <p class="sub">ดัดแปลงจากตัวอย่างร้านค้าหลายเมืองในภาพที่สอง <span class="tag">ตัวอย่าง</span></p>
+    <div class="shop">
+      <div class="src"><b>POS ทุกสาขา</b>ส่งไฟล์ยอดขายทุกคืน บางสาขาส่งซ้ำ</div>
+      <div class="br"><b>Bronze</b>เก็บทุกไฟล์ตามที่ได้รับ พร้อมชื่อไฟล์และเวลารับ</div>
+      <div class="sv"><b>Silver</b>ตัดบิลซ้ำ แปลงรหัสสาขาเก่าเป็นรหัสใหม่ ตรวจยอดติดลบ</div>
+      <div class="gd"><b>Gold</b>ยอดขายรายวันต่อสาขา และ KPI ที่ผู้บริหารดูทุกเช้า</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ก่อนยกภาพเหล่านี้ไปใช้</h2>
+    <div class="cautions">
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">block</span>"ดีขึ้น 30–50%" ไม่มีแหล่ง</span><p>เอกสารของ Databricks อธิบายประโยชน์โดยไม่มีตัวเลข ห้ามอ้างตัวเลขนี้</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync_alt</span>Delta Live Tables เปลี่ยนชื่อแล้ว</span><p>ตอนนี้คือ Lakeflow Declarative Pipelines โค้ดเดิมยังรันได้</p></div>
+      <div class="caution"><span class="h"><span class="ms" aria-hidden="true">help</span>ไม่ต้องใช้ Databricks</span><p>กติกาสามชั้นทำได้ด้วย DuckDB + dbt หรือ Postgres ภาพทั้งสองผูกกับผู้ขายรายเดียว</p></div>
+    </div>
+  </section>
+
+  <footer class="close">
+    <p class="q">ที่บริษัทคุณ ตอนนี้ข้อมูลถูกล้างกี่ที่ และตัวเลขผู้บริหารถูกนับที่ไหน?</p>
+    <p class="src">ที่มา: โน้ต "Medallion architecture จากสามภาพ" (2026-11-17) · ภาพ "Medallion Architecture" (AI &amp; Data Engineering Insights #04, ไม่ระบุผู้เขียน) · "Delta Lake Medallion Architecture Explained" (Ramya B) · "The Evolution of Data Architecture" (ไม่ระบุผู้เขียน) · ตรวจกับเอกสาร Databricks และบทความ Delta Lake (VLDB 2020) / Lakehouse (CIDR 2021)</p>
+  </footer>
+</main>
+
+</body>
+</html>
