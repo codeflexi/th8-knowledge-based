@@ -1,0 +1,380 @@
+ID,Level,Parent,Capability (EN),ความสามารถ (TH),Customer App,Store / POS / Handheld,Partner API,Ops Web Portal,AI Agent,SAP S/4HANA,POS,WMS,TMS,Prediction,Core / system of record,Status
+A,L1,,"Strategy, Merchandising & Pricing",กลยุทธ์ การจัดสินค้า และราคา,,,,,,,,,,,,ตัวอย่าง / draft
+A1,L2,A,Strategy & Performance,กลยุทธ์และผลการดำเนินงาน,,,,,,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.1,L3,A1,Store Network Strategy,กลยุทธ์เครือข่ายสาขา,,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.1.1,L4,A1.1,"Store Format Strategy (supermarket, mini, express)",กลยุทธ์รูปแบบร้าน (ซูเปอร์มาร์เก็ต มินิ express),,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.1.2,L4,A1.1,New Store Site Selection,เลือกทำเลสาขาใหม่,,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.1.3,L4,A1.1,Store Cannibalisation Analysis,วิเคราะห์การแย่งยอดขายกันเองของสาขา,,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.2,L3,A1,Performance Management,บริหารผลการดำเนินงาน,,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.2.1,L4,A1.2,KPI & Store Scorecard,KPI และ scorecard สาขา,,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.2.2,L4,A1.2,Daily Sales Flash,รายงานยอดขายรายวัน,,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.2.3,L4,A1.2,Profitability by Store & Category,กำไรรายสาขาและหมวดสินค้า,,,,Y,Y,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.3,L3,A1,Change & Investment Portfolio,พอร์ตโครงการและการลงทุน,,,,Y,,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.3.1,L4,A1.3,Initiative Prioritisation,จัดลำดับโครงการ,,,,Y,,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.3.2,L4,A1.3,Benefit Tracking,ติดตามผลประโยชน์,,,,Y,,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A1.3.3,L4,A1.3,Architecture Governance,กำกับสถาปัตยกรรม,,,,Y,,Y,Y,,,,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS,ตัวอย่าง / draft
+A2,L2,A,Category & Assortment Management,บริหารหมวดและกลุ่มสินค้า,,,,,,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.1,L3,A2,Category Strategy,กลยุทธ์หมวดสินค้า,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.1.1,L4,A2.1,Category Role & Targets,บทบาทและเป้าของหมวดสินค้า,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.1.2,L4,A2.1,Category Review with Suppliers,ทบทวนหมวดสินค้ากับคู่ค้า,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.1.3,L4,A2.1,New Item Introduction,นำสินค้าใหม่เข้าร้าน,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.2,L3,A2,Assortment Planning,วางแผนกลุ่มสินค้า,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.2.1,L4,A2.2,Store Cluster Assortment,จัดกลุ่มสินค้าตามกลุ่มสาขา,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.2.2,L4,A2.2,Localised Range by Trade Area,ปรับสินค้าตามย่านและลูกค้าท้องถิ่น,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.2.3,L4,A2.2,Delisting & SKU Rationalisation,ตัดสินค้าและลดจำนวน SKU,,,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.3,L3,A2,Space & Planogram,พื้นที่และผังชั้นวาง,,Y,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.3.1,L4,A2.3,Planogram Design,ออกแบบผังชั้นวาง,,Y,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.3.2,L4,A2.3,Planogram Compliance Check (photo),ตรวจชั้นวางตามผังด้วยภาพถ่าย,,Y,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A2.3.3,L4,A2.3,Shelf Capacity Sync to Replenishment,ส่งความจุชั้นวางให้ระบบเติมสินค้า,,Y,,Y,Y,Y,,,,Y,SAP S/4HANA: article master และ assortment ต่อสาขา,ตัวอย่าง / draft
+A3,L2,A,Pricing & Promotion,ราคาและโปรโมชัน,,,,,,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.1,L3,A3,Price Management,บริหารราคา,,,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.1.1,L4,A3.1,Base Price Setting,ตั้งราคาปกติ,,,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.1.2,L4,A3.1,Competitor Price Monitoring,ติดตามราคาคู่แข่ง,,,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.1.3,L4,A3.1,Price Change Publishing to POS & Shelf Labels,ส่งราคาใหม่ไป POS และป้ายราคา,,,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.2,L3,A3,Promotion Management,บริหารโปรโมชัน,Y,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.2.1,L4,A3.2,Promotion Planning & Calendar,วางแผนและปฏิทินโปรโมชัน,Y,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.2.2,L4,A3.2,"Promotion Mechanics (bundle, member price, coupon)",รูปแบบโปรฯ (ซื้อคู่ ราคาสมาชิก คูปอง),Y,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.2.3,L4,A3.2,Promotion Uplift Prediction,พยากรณ์ยอดที่เพิ่มจากโปรฯ,Y,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.3,L3,A3,Markdown & Clearance,ลดราคาและระบายสินค้า,,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.3.1,L4,A3.3,Fresh End-of-day Markdown,ลดราคาของสดช่วงปิดวัน,,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.3.2,L4,A3.3,Short-dated Clearance,ระบายสินค้าใกล้หมดอายุ,,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A3.3.3,L4,A3.3,Markdown Effectiveness,วัดผลการลดราคา,,Y,,Y,Y,Y,Y,,,Y,SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS,ตัวอย่าง / draft
+A4,L2,A,Private Label,สินค้าแบรนด์ของร้าน,,,,,,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.1,L3,A4,Private Label Development,พัฒนาสินค้าแบรนด์ของร้าน,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.1.1,L4,A4.1,Product Concept & Spec,แนวคิดและสเปกสินค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.1.2,L4,A4.1,Manufacturer Selection,เลือกผู้ผลิต,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.1.3,L4,A4.1,Packaging & Label Approval,อนุมัติบรรจุภัณฑ์และฉลาก,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.2,L3,A4,Product Quality,คุณภาพสินค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.2.1,L4,A4.2,Product Testing,ทดสอบสินค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.2.2,L4,A4.2,Quality Complaint Tracking,ติดตามข้อร้องเรียนด้านคุณภาพ,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+A4.2.3,L4,A4.2,Recall Readiness,เตรียมพร้อมเรียกคืนสินค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: article + vendor · PLM นอก SAP,ตัวอย่าง / draft
+B,L1,,"Customer, Loyalty & Omnichannel",ลูกค้า สมาชิก และ omnichannel,,,,,,,,,,,,ตัวอย่าง / draft
+B1,L2,B,Customer & Loyalty,ลูกค้าและสมาชิก,,,,,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.1,L3,B1,Membership Management,บริหารสมาชิก,Y,Y,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.1.1,L4,B1.1,"Member Registration (app, POS)",สมัครสมาชิก (แอป และที่ POS),Y,Y,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.1.2,L4,B1.1,Points Earn at POS,สะสมแต้มที่ POS,Y,Y,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.1.3,L4,B1.1,Points Redemption,แลกแต้ม,Y,Y,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.2,L3,B1,Customer Insight,ข้อมูลเชิงลึกลูกค้า,,,,Y,Y,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.2.1,L4,B1.2,Basket Analysis,วิเคราะห์ตะกร้าสินค้า,,,,Y,Y,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.2.2,L4,B1.2,Customer Segmentation,แบ่งกลุ่มลูกค้า,,,,Y,Y,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.2.3,L4,B1.2,Churn & Next-best-offer Prediction,พยากรณ์ลูกค้าเลิกซื้อและข้อเสนอถัดไป,,,,Y,Y,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.3,L3,B1,Consent & Privacy (PDPA),ความยินยอมและข้อมูลส่วนบุคคล (PDPA),Y,,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.3.1,L4,B1.3,Consent Capture & Revocation,รับและเพิกถอนความยินยอม,Y,,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.3.2,L4,B1.3,Data Subject Requests,คำขอของเจ้าของข้อมูล,Y,,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B1.3.3,L4,B1.3,Marketing Preferences,ความต้องการรับข่าวสาร,Y,,,Y,,,Y,,,,CRM / loyalty นอก SAP · POS ส่งรายการซื้อ,ตัวอย่าง / draft
+B2,L2,B,Digital Commerce & Delivery,ขายออนไลน์และส่งถึงบ้าน,,,,,,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.1,L3,B2,Online Ordering,สั่งซื้อออนไลน์,Y,,,,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.1.1,L4,B2.1,Catalogue & Store Stock View,แคตตาล็อกและสต็อกของสาขาใกล้บ้าน,Y,,,,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.1.2,L4,B2.1,Cart & Checkout,ตะกร้าและชำระเงิน,Y,,,,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.1.3,L4,B2.1,Order Status Tracking,ติดตามสถานะคำสั่งซื้อ,Y,,,,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.2,L3,B2,Order Fulfilment from Store,จัดคำสั่งซื้อออนไลน์จากสาขา,,Y,,Y,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.2.1,L4,B2.2,Store Picking for Online Orders,หยิบสินค้าออนไลน์ในสาขา,,Y,,Y,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.2.2,L4,B2.2,Substitution Handling,จัดการสินค้าทดแทน,,Y,,Y,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.2.3,L4,B2.2,Hand-off to Rider,ส่งต่อให้ไรเดอร์,,Y,,Y,Y,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.3,L3,B2,Delivery Platform Partners,พันธมิตรแพลตฟอร์มส่งอาหารและของ,,,Y,Y,,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.3.1,L4,B2.3,Partner Catalogue & Stock Sync,ส่งรายการสินค้าและสต็อกให้พันธมิตร,,,Y,Y,,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.3.2,L4,B2.3,Partner Order Intake,รับคำสั่งซื้อจากพันธมิตร,,,Y,Y,,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B2.3.3,L4,B2.3,Partner Settlement,กระทบยอดและรับเงินจากพันธมิตร,,,Y,Y,,Y,Y,,Y,,e-commerce / OMS นอก SAP · stock จาก SAP และ POS,ตัวอย่าง / draft
+B3,L2,B,Marketing & Retail Media,การตลาดและสื่อในร้าน,,,,,,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.1,L3,B3,Campaign Management,บริหารแคมเปญ,Y,,,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.1.1,L4,B3.1,Campaign Targeting,เลือกกลุ่มเป้าหมายแคมเปญ,Y,,,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.1.2,L4,B3.1,Coupon Issuance,ออกคูปอง,Y,,,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.1.3,L4,B3.1,Campaign Measurement,วัดผลแคมเปญ,Y,,,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.2,L3,B3,Retail Media,สื่อโฆษณาในร้านและในแอป,,,Y,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.2.1,L4,B3.2,In-store Screen & App Ad Slots,พื้นที่โฆษณาบนจอในร้านและในแอป,,,Y,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.2.2,L4,B3.2,Supplier-funded Campaigns,แคมเปญที่คู่ค้าออกเงิน,,,Y,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B3.2.3,L4,B3.2,Ad Performance Reporting for Suppliers,รายงานผลโฆษณาให้คู่ค้า,,,Y,Y,Y,,,,,,นอก SAP: marketing platform + ข้อมูลสมาชิก,ตัวอย่าง / draft
+B4,L2,B,Customer Service,บริการลูกค้า,,,,,,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.1,L3,B4,Customer Contact,ติดต่อลูกค้า,Y,,,Y,Y,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.1.1,L4,B4.1,Chat & Call Centre,แชทและคอลเซ็นเตอร์,Y,,,Y,Y,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.1.2,L4,B4.1,Complaint Handling,จัดการข้อร้องเรียน,Y,,,Y,Y,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.1.3,L4,B4.1,Refund & Return Approval,อนุมัติคืนเงินและคืนสินค้า,Y,,,Y,Y,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.2,L3,B4,In-store Services,บริการเสริมในร้าน,,Y,,,,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.2.1,L4,B4.2,Bill Payment & Top-up,รับชำระบิลและเติมเงิน,,Y,,,,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.2.2,L4,B4.2,Parcel Drop-off & Pickup,ฝากและรับพัสดุ,,Y,,,,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+B4.2.3,L4,B4.2,Banking Agent Services,บริการตัวแทนธนาคาร,,Y,,,,,Y,,,,case management นอก SAP · ข้อมูลรายการจาก POS,ตัวอย่าง / draft
+C,L1,,Store Operations & POS,งานสาขาและ POS,,,,,,,,,,,,ตัวอย่าง / draft
+C1,L2,C,Point of Sale,ระบบขายหน้าร้าน (POS),,,,,,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.1,L3,C1,Checkout,ชำระเงินที่แคชเชียร์,,Y,,,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.1.1,L4,C1.1,Item Scan & Price Lookup,สแกนสินค้าและดึงราคา,,Y,,,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.1.2,L4,C1.1,Self-checkout,จุดชำระเงินด้วยตนเอง,,Y,,,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.1.3,L4,C1.1,"Age-restricted Item Check (alcohol, tobacco)",ตรวจอายุเมื่อขายเหล้าและบุหรี่,,Y,,,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.2,L3,C1,Payments at POS,รับชำระที่ POS,Y,Y,,,,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.2.1,L4,C1.2,Cash Handling,รับเงินสดและทอน,Y,Y,,,,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.2.2,L4,C1.2,"Card, QR (PromptPay) & e-Wallet",บัตร QR (PromptPay) และ e-Wallet,Y,Y,,,,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.2.3,L4,C1.2,Government Welfare & Co-payment Schemes,บัตรสวัสดิการและโครงการรัฐ,Y,Y,,,,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.3,L3,C1,POS Platform Management,บริหารแพลตฟอร์ม POS,,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.3.1,L4,C1.3,"POS Master Data Download (price, promo, article)",ส่งข้อมูลหลักลง POS (ราคา โปรฯ สินค้า),,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.3.2,L4,C1.3,Offline Mode & Store Sync,ขายได้ตอนเน็ตล่มและ sync ทีหลัง,,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.3.3,L4,C1.3,POS Device & Software Rollout,ติดตั้งและอัปเดตเครื่อง POS,,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.4,L3,C1,Sales Audit,ตรวจยอดขาย,,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.4.1,L4,C1.4,Transaction Log (TLog) Validation,ตรวจ transaction log,,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.4.2,L4,C1.4,"Void, Refund & Exception Review",ตรวจรายการยกเลิก คืนเงิน และผิดปกติ,,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C1.4.3,L4,C1.4,Sales Posting to SAP,ลงยอดขายเข้า SAP,,,,Y,Y,Y,Y,,,,POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง,ตัวอย่าง / draft
+C2,L2,C,Store Inventory,สต็อกในสาขา,,,,,,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.1,L3,C2,Store Receiving,รับสินค้าเข้าสาขา,,Y,,,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.1.1,L4,C2.1,"Receiving from DC (scan, ASN match)",รับของจาก DC (สแกนเทียบ ASN),,Y,,,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.1.2,L4,C2.1,Direct Store Delivery from Suppliers,รับของที่คู่ค้าส่งตรงสาขา,,Y,,,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.1.3,L4,C2.1,Receiving Discrepancy Claims,แจ้งของขาดเกินตอนรับ,,Y,,,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.2,L3,C2,Stock Control,ควบคุมสต็อก,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.2.1,L4,C2.2,Cycle Count,นับสต็อกหมุนเวียน,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.2.2,L4,C2.2,Stock Adjustment & Shrink Recording,ปรับสต็อกและบันทึกของหาย,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.2.3,L4,C2.2,"Out-of-shelf Detection (camera, sales gap)",ตรวจของหมดชั้น (กล้อง หรือยอดขายหายผิดปกติ),,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.3,L3,C2,Fresh & Expiry,ของสดและวันหมดอายุ,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.3.1,L4,C2.3,Expiry Date Tracking,ติดตามวันหมดอายุ,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.3.2,L4,C2.3,Waste Recording,บันทึกของเสีย,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C2.3.3,L4,C2.3,"Fresh Production Planning (bakery, ready meals)",วางแผนผลิตของสดในร้าน (เบเกอรี่ อาหารพร้อมทาน),,Y,,Y,Y,Y,Y,,,,SAP S/4HANA: stock ต่อสาขา · แอป handheld,ตัวอย่าง / draft
+C3,L2,C,Store Workforce & Tasks,พนักงานและงานในสาขา,,,,,,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.1,L3,C3,Labour Scheduling,จัดตารางพนักงาน,,,,Y,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.1.1,L4,C3.1,Traffic-based Staffing Forecast,พยากรณ์จำนวนพนักงานตามจำนวนลูกค้า,,,,Y,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.1.2,L4,C3.1,Shift Roster,ตารางกะ,,,,Y,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.1.3,L4,C3.1,Time & Attendance,ลงเวลาทำงาน,,,,Y,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.2,L3,C3,Task Management,บริหารงานในสาขา,,Y,,,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.2.1,L4,C3.2,HQ-to-store Task Push,ส่งงานจากสำนักงานใหญ่ถึงสาขา,,Y,,,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.2.2,L4,C3.2,Store Checklist & Audit,เช็กลิสต์และตรวจสาขา,,Y,,,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C3.2.3,L4,C3.2,Task Completion Tracking,ติดตามงานที่ทำเสร็จ,,Y,,,Y,Y,,,,,workforce management นอก SAP · HR ใน SAP หรือ HCM,ตัวอย่าง / draft
+C4,L2,C,Store Network & Facilities,เครือข่ายสาขาและอาคาร,,,,,,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.1,L3,C4,Store Development,พัฒนาสาขา,,,,Y,,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.1.1,L4,C4.1,Site Acquisition & Lease,หาทำเลและทำสัญญาเช่า,,,,Y,,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.1.2,L4,C4.1,Store Build & Opening,สร้างและเปิดสาขา,,,,Y,,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.1.3,L4,C4.1,Store Refit,ปรับปรุงสาขา,,,,Y,,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.2,L3,C4,Facilities & Energy,อาคารและพลังงาน,,,,Y,Y,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.2.1,L4,C4.2,"Equipment Maintenance (fridges, POS)",ซ่อมบำรุงอุปกรณ์ (ตู้เย็น POS),,,,Y,Y,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.2.2,L4,C4.2,Energy Monitoring & Solar,ติดตามพลังงานและโซลาร์,,,,Y,Y,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+C4.2.3,L4,C4.2,Cold Equipment Alarm Response,รับมือสัญญาณเตือนตู้แช่,,,,Y,Y,Y,,,,,real estate / facility นอก SAP · ทรัพย์สินใน SAP,ตัวอย่าง / draft
+D,L1,,Supply Chain Planning & Prediction,วางแผนซัพพลายเชนและการพยากรณ์,,,,,,,,,,,,ตัวอย่าง / draft
+D1,L2,D,Demand Prediction,พยากรณ์ความต้องการ,,,,,,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.1,L3,D1,Demand Forecasting,พยากรณ์ยอดขาย,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.1.1,L4,D1.1,Store × SKU × Day Forecast,พยากรณ์รายสาขา รายสินค้า รายวัน,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.1.2,L4,D1.1,Promotion & Event Uplift,ผลของโปรฯ และเทศกาล,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.1.3,L4,D1.1,"Weather, Holiday & Payday Effects",ผลของอากาศ วันหยุด และวันเงินเดือนออก,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.2,L3,D1,New Item & New Store Forecast,พยากรณ์สินค้าใหม่และสาขาใหม่,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.2.1,L4,D1.2,Like-item Forecast,พยากรณ์จากสินค้าที่คล้ายกัน,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.2.2,L4,D1.2,New Store Ramp-up Curve,เส้นยอดขายช่วงเปิดสาขาใหม่,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.2.3,L4,D1.2,Seasonal Item Forecast,พยากรณ์สินค้าตามฤดูกาล,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.3,L3,D1,Forecast Quality,คุณภาพการพยากรณ์,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.3.1,L4,D1.3,"Forecast Accuracy Tracking (MAPE, bias)",ติดตามความแม่นยำ (MAPE และ bias),,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.3.2,L4,D1.3,Forecast Exception Alerts,แจ้งเตือนเมื่อพยากรณ์ผิดปกติ,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D1.3.3,L4,D1.3,Model Retraining & Drift Check,ฝึกโมเดลใหม่และตรวจการเพี้ยน,,,,Y,Y,Y,Y,,,Y,Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP,ตัวอย่าง / draft
+D2,L2,D,Replenishment & Allocation,เติมและกระจายสินค้า,,,,,,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.1,L3,D2,Store Replenishment,เติมสินค้าสาขา,,Y,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.1.1,L4,D2.1,Automatic Store Orders,สั่งเติมสาขาอัตโนมัติ,,Y,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.1.2,L4,D2.1,Order Proposal Review by Store,สาขาตรวจข้อเสนอสั่งซื้อ,,Y,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.1.3,L4,D2.1,Shelf Capacity & Pack-size Rules,กฎความจุชั้นวางและขนาดแพ็ก,,Y,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.2,L3,D2,DC Replenishment,เติมสินค้าเข้า DC,,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.2.1,L4,D2.2,Supplier Orders to DC,สั่งคู่ค้าส่งเข้า DC,,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.2.2,L4,D2.2,"Constrained Ordering (truck, budget, supplier capacity)",สั่งซื้อภายใต้ข้อจำกัด (รถ งบ กำลังผลิตคู่ค้า),,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.2.3,L4,D2.2,Lead-time Management,บริหาร lead time,,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.3,L3,D2,Allocation & Push,จัดสรรและส่งสินค้าล่วงหน้า,,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.3.1,L4,D2.3,New Item Allocation,จัดสรรสินค้าใหม่ลงสาขา,,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.3.2,L4,D2.3,Promotion Push to Stores,ส่งสินค้าโปรฯ ล่วงหน้า,,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D2.3.3,L4,D2.3,Fair-share Allocation in Shortage,แบ่งสินค้าเมื่อของขาด,,,,Y,Y,Y,,,,Y,Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA,ตัวอย่าง / draft
+D3,L2,D,Inventory Optimisation,ปรับระดับสต็อก,,,,,,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.1,L3,D3,Service Level & Stock Targets,ระดับบริการและเป้าสต็อก,,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.1.1,L4,D3.1,Safety Stock Setting,ตั้ง safety stock,,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.1.2,L4,D3.1,Days-on-hand Targets,เป้าจำนวนวันของสต็อก,,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.1.3,L4,D3.1,Availability vs Stock Trade-off,ชั่งของพร้อมขายกับเงินจมในสต็อก,,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.2,L3,D3,Fresh & Waste Prediction,พยากรณ์ของสดและของเสีย,,Y,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.2.1,L4,D3.2,Spoilage Prediction,พยากรณ์ของเสีย,,Y,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.2.2,L4,D3.2,Fresh Order Optimisation,ปรับคำสั่งซื้อของสด,,Y,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.2.3,L4,D3.2,Waste-to-markdown Recommendation,แนะนำลดราคาก่อนเป็นของเสีย,,Y,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.3,L3,D3,Supply Chain Diagnostics,วินิจฉัยซัพพลายเชน,,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.3.1,L4,D3.3,Out-of-stock Root Cause,หาต้นเหตุของหมด,,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.3.2,L4,D3.3,Excess Stock Alerts,แจ้งเตือนสต็อกเกิน,,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D3.3.3,L4,D3.3,Network Inventory Visibility (DC + store),เห็นสต็อกทั้งเครือข่าย (DC และสาขา),,,,Y,Y,Y,,Y,,Y,Prediction platform + stock จาก SAP และ WMS,ตัวอย่าง / draft
+D4,L2,D,Sales & Operations Planning,วางแผนขายและปฏิบัติการ (S&OP),,,,,,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.1,L3,D4,Capacity Planning,วางแผนกำลังการรองรับ,,,,Y,Y,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.1.1,L4,D4.1,"DC Capacity Forecast (labour, space)",พยากรณ์กำลัง DC (คน พื้นที่),,,,Y,Y,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.1.2,L4,D4.1,Transport Capacity Forecast,พยากรณ์จำนวนรถที่ต้องใช้,,,,Y,Y,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.1.3,L4,D4.1,Peak Season Planning,วางแผนช่วงขายสูง,,,,Y,Y,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.2,L3,D4,S&OP Cycle,รอบ S&OP,,,,Y,,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.2.1,L4,D4.2,Demand Review,ทบทวนความต้องการ,,,,Y,,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.2.2,L4,D4.2,Supply Review,ทบทวนการจัดหา,,,,Y,,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+D4.2.3,L4,D4.2,Executive S&OP Decision,ผู้บริหารตัดสินแผน,,,,Y,,Y,,Y,Y,Y,planning นอก SAP + แผนใน SAP,ตัวอย่าง / draft
+E,L1,,Procurement & Supplier,จัดซื้อและคู่ค้า,,,,,,,,,,,,ตัวอย่าง / draft
+E1,L2,E,Supplier Management,บริหารคู่ค้า,,,,,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.1,L3,E1,Supplier Onboarding,รับคู่ค้าใหม่,,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.1.1,L4,E1.1,Supplier Registration & Documents,ลงทะเบียนและเอกสารคู่ค้า,,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.1.2,L4,E1.1,Vendor Master Creation in SAP,สร้างข้อมูลผู้ขายใน SAP,,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.1.3,L4,E1.1,"Supplier Compliance (FDA, halal, licences)",ตรวจใบอนุญาตคู่ค้า (อย. ฮาลาล ใบอนุญาตอื่น),,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.2,L3,E1,Supplier Performance,ผลงานคู่ค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.2.1,L4,E1.2,Fill Rate & On-time Tracking,ติดตามส่งครบและตรงเวลา,,,,Y,Y,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.2.2,L4,E1.2,Supplier Scorecard,scorecard คู่ค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.2.3,L4,E1.2,Supplier Issue Resolution,แก้ปัญหากับคู่ค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.3,L3,E1,Supplier Collaboration Portal,พอร์ทัลทำงานร่วมกับคู่ค้า,,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.3.1,L4,E1.3,Forecast & Order Sharing,แชร์พยากรณ์และคำสั่งซื้อกับคู่ค้า,,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.3.2,L4,E1.3,ASN & Delivery Appointment Booking,ส่ง ASN และจองเวลาส่งของ,,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E1.3.3,L4,E1.3,Sales & Stock Data Sharing,แชร์ยอดขายและสต็อกให้คู่ค้า,,,Y,Y,,Y,,,,,SAP S/4HANA: business partner (vendor),ตัวอย่าง / draft
+E2,L2,E,Purchasing,การสั่งซื้อ,,,,,,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.1,L3,E2,Purchase Order Management,บริหารใบสั่งซื้อ,,,Y,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.1.1,L4,E2.1,PO Creation from Replenishment,สร้าง PO จากระบบเติมสินค้า,,,Y,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.1.2,L4,E2.1,PO Changes & Cancellation,แก้ไขและยกเลิก PO,,,Y,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.1.3,L4,E2.1,PO Confirmation from Supplier (EDI / API),คู่ค้ายืนยัน PO (EDI หรือ API),,,Y,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.2,L3,E2,Invoice Matching & Payables,ตรวจใบแจ้งหนี้และจ่ายเงิน,,,,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.2.1,L4,E2.2,"Three-way Match (PO, GR, invoice)",เทียบสามทาง (PO รับของ ใบแจ้งหนี้),,,,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.2.2,L4,E2.2,e-Tax Invoice Receipt,รับใบกำกับภาษีอิเล็กทรอนิกส์,,,,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E2.2.3,L4,E2.2,Payment Run,รอบจ่ายเงินคู่ค้า,,,,Y,Y,Y,,,,Y,SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้,ตัวอย่าง / draft
+E3,L2,E,Trade Terms & Rebates,เงื่อนไขการค้าและเงินคืนจากคู่ค้า,,,,,,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.1,L3,E3,Trade Agreement,ข้อตกลงการค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.1.1,L4,E3.1,Annual Term Negotiation,ต่อรองเงื่อนไขประจำปี,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.1.2,L4,E3.1,Listing & Display Fees,ค่าวางสินค้าและค่าพื้นที่,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.1.3,L4,E3.1,Promotion Funding Agreements,ข้อตกลงเงินสนับสนุนโปรฯ,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.2,L3,E3,Rebate Settlement,เคลียร์เงินคืน,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.2.1,L4,E3.2,Rebate Accrual,ตั้งค้างรับเงินคืน,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.2.2,L4,E3.2,Rebate Claim to Supplier,เรียกเก็บเงินคืนจากคู่ค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+E3.2.3,L4,E3.2,Supplier Dispute Resolution,แก้ข้อโต้แย้งกับคู่ค้า,,,,Y,Y,Y,,,,,SAP S/4HANA: condition contract และ settlement,ตัวอย่าง / draft
+F,L1,,Warehouse & Transportation,คลังสินค้าและขนส่ง,,,,,,,,,,,,ตัวอย่าง / draft
+F1,L2,F,DC Inbound,รับสินค้าเข้าคลัง,,,,,,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.1,L3,F1,Dock & Appointment,ท่าเทียบและนัดหมาย,,,Y,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.1.1,L4,F1.1,Supplier Appointment Scheduling,จัดตารางนัดคู่ค้า,,,Y,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.1.2,L4,F1.1,Yard & Dock Door Assignment,จัดลานจอดและประตูท่า,,,Y,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.1.3,L4,F1.1,Gate Check-in,ลงทะเบียนรถเข้าประตู,,,Y,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.2,L3,F1,Receiving & Quality Check,รับสินค้าและตรวจคุณภาพ,,Y,,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.2.1,L4,F1.2,ASN-based Receiving,รับของตาม ASN,,Y,,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.2.2,L4,F1.2,Quality & Temperature Check,ตรวจคุณภาพและอุณหภูมิ,,Y,,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.2.3,L4,F1.2,Expiry Date Capture,บันทึกวันหมดอายุ,,Y,,Y,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.3,L3,F1,Putaway,จัดเก็บเข้าตำแหน่ง,,Y,,,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.3.1,L4,F1.3,System-directed Putaway,ระบบสั่งตำแหน่งจัดเก็บ,,Y,,,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.3.2,L4,F1.3,Slotting Optimisation,จัดตำแหน่งสินค้าให้หยิบเร็ว,,Y,,,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F1.3.3,L4,F1.3,Cross-dock Flagging,ระบุของที่ส่งต่อทันที (cross-dock),,Y,,,Y,Y,,Y,,,WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA,ตัวอย่าง / draft
+F2,L2,F,DC Inventory & Fulfilment,สต็อกในคลังและจัดสินค้า,,,,,,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.1,L3,F2,DC Inventory Control,ควบคุมสต็อกในคลัง,,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.1.1,L4,F2.1,Location Stock & Cycle Count,สต็อกรายตำแหน่งและนับหมุนเวียน,,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.1.2,L4,F2.1,Lot & Expiry Control (FEFO),คุมล็อตและวันหมดอายุ (FEFO),,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.1.3,L4,F2.1,Damage & Write-off,ของเสียหายและตัดจำหน่าย,,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.2,L3,F2,Order Picking,หยิบสินค้า,,Y,,,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.2.1,L4,F2.2,Store Order Wave Planning,จัดรอบหยิบตามคำสั่งสาขา,,Y,,,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.2.2,L4,F2.2,"Pick-by-scan, Voice or Light",หยิบด้วยสแกน เสียง หรือไฟ,,Y,,,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.2.3,L4,F2.2,Pick Productivity Tracking,ติดตามผลิตภาพการหยิบ,,Y,,,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.3,L3,F2,Cross-dock & Flow-through,cross-dock และ flow-through,,,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.3.1,L4,F2.3,Supplier-to-store Cross-dock,ส่งต่อจากคู่ค้าถึงสาขาโดยไม่เก็บ,,,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.3.2,L4,F2.3,Fresh Flow-through,ของสดผ่านคลังภายในวัน,,,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.3.3,L4,F2.3,Sortation by Store Route,คัดแยกตามเส้นทางสาขา,,,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.4,L3,F2,Packing & Dispatch,แพ็กและปล่อยรถ,,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.4.1,L4,F2.4,Roll Cage & Tote Build,จัดลงกรงและลัง,,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.4.2,L4,F2.4,Load Sequencing by Drop Order,เรียงขึ้นรถตามลำดับส่ง,,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F2.4.3,L4,F2.4,Dispatch Confirmation to SAP,ยืนยันปล่อยของเข้า SAP,,Y,,Y,Y,Y,,Y,,,WMS + stock ใน SAP S/4HANA,ตัวอย่าง / draft
+F3,L2,F,Transportation Management,บริหารการขนส่ง,,,,,,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.1,L3,F3,Route & Load Planning,วางแผนเส้นทางและการบรรทุก,,,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.1.1,L4,F3.1,Store Delivery Route Optimisation,จัดเส้นทางส่งสาขา,,,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.1.2,L4,F3.1,Truck Load Optimisation,จัดของเต็มรถ,,,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.1.3,L4,F3.1,Delivery Window by Store,ช่วงเวลารับของของแต่ละสาขา,,,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.2,L3,F3,Carrier & Fleet Management,บริหารผู้ขนส่งและรถ,,,Y,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.2.1,L4,F3.2,Own Fleet & 3PL Allocation,แบ่งงานรถตัวเองและ 3PL,,,Y,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.2.2,L4,F3.2,Freight Cost Calculation,คำนวณค่าขนส่ง,,,Y,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.2.3,L4,F3.2,Carrier Performance,ผลงานผู้ขนส่ง,,,Y,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.3,L3,F3,Delivery Execution,การส่งของ,Y,Y,,,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.3.1,L4,F3.3,Driver App & Proof of Delivery,แอปคนขับและหลักฐานการส่ง,Y,Y,,,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.3.2,L4,F3.3,Real-time Tracking & ETA to Store,ติดตามรถและเวลาถึงสาขา,Y,Y,,,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.3.3,L4,F3.3,Delivery Exception Handling,จัดการปัญหาระหว่างส่ง,Y,Y,,,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.4,L3,F3,Cold Chain,ห่วงโซ่ความเย็น,,Y,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.4.1,L4,F3.4,Temperature Logging in Truck,บันทึกอุณหภูมิในรถ,,Y,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.4.2,L4,F3.4,Cold Chain Breach Alert,เตือนเมื่ออุณหภูมิหลุด,,Y,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F3.4.3,L4,F3.4,Chilled & Frozen Handling Rules,กฎจัดการของแช่เย็นและแช่แข็ง,,Y,,Y,Y,Y,,,Y,,TMS (เช่น SAP TM หรือ TMS อื่น) + GPS,ตัวอย่าง / draft
+F4,L2,F,Reverse Logistics,โลจิสติกส์ย้อนกลับ,,,,,,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.1,L3,F4,Returns from Stores,รับคืนจากสาขา,,Y,,Y,,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.1.1,L4,F4.1,Return Request & Approval,ขอคืนและอนุมัติ,,Y,,Y,,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.1.2,L4,F4.1,Backhaul Planning,วางแผนรถขากลับ,,Y,,Y,,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.1.3,L4,F4.1,Return Receiving at DC,รับของคืนที่ DC,,Y,,Y,,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.2,L3,F4,Return to Supplier & Disposal,คืนคู่ค้าและทำลาย,,,,Y,Y,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.2.1,L4,F4.2,Return-to-vendor Claims,เรียกเก็บคืนจากคู่ค้า,,,,Y,Y,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.2.2,L4,F4.2,Recycling & Packaging Return,รีไซเคิลและคืนบรรจุภัณฑ์,,,,Y,Y,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+F4.2.3,L4,F4.2,Disposal Records,บันทึกการทำลาย,,,,Y,Y,Y,,Y,Y,,WMS + TMS + การคืนของใน SAP,ตัวอย่าง / draft
+G,L1,,"Finance, Compliance & People",การเงิน การกำกับ และบุคลากร,,,,,,,,,,,,ตัวอย่าง / draft
+G1,L2,G,Finance & Accounting,การเงินและบัญชี,,,,,,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.1,L3,G1,General Ledger & Close,บัญชีแยกประเภทและปิดงบ,,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.1.1,L4,G1.1,Daily Sales Posting from POS,ลงยอดขายรายวันจาก POS,,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.1.2,L4,G1.1,Month-end Close,ปิดงบสิ้นเดือน,,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.1.3,L4,G1.1,Store & Category P&L,กำไรขาดทุนรายสาขาและหมวด,,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.2,L3,G1,Store Cash & Banking,เงินสดสาขาและธนาคาร,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.2.1,L4,G1.2,Cash Pickup & Deposit Reconciliation,กระทบยอดรถรับเงินและเงินฝาก,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.2.2,L4,G1.2,Card & QR Settlement Reconciliation,กระทบยอดบัตรและ QR,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.2.3,L4,G1.2,Cash Variance Investigation,ตรวจเงินขาดเกิน,,Y,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.3,L3,G1,Tax,ภาษี,,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.3.1,L4,G1.3,VAT & e-Tax Invoice / e-Receipt,VAT และใบกำกับภาษีหรือใบรับอิเล็กทรอนิกส์,,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.3.2,L4,G1.3,"Licence Fees (alcohol, tobacco)",ค่าใบอนุญาต (สุรา ยาสูบ),,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G1.3.3,L4,G1.3,Withholding Tax,ภาษีหัก ณ ที่จ่าย,,,,Y,Y,Y,Y,,,,SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA,ตัวอย่าง / draft
+G2,L2,G,Regulatory Compliance,การกำกับตามกฎหมาย,,,,,,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.1,L3,G2,Restricted Product Rules,กฎสินค้าควบคุม,,Y,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.1.1,L4,G2.1,Alcohol Sale-hour Blocking at POS,ล็อกเวลาขายเหล้าที่ POS,,Y,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.1.2,L4,G2.1,Tobacco Display & Sales Rules,กฎการแสดงและขายบุหรี่,,Y,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.1.3,L4,G2.1,Licence Tracking per Store,ติดตามใบอนุญาตรายสาขา,,Y,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.2,L3,G2,Food Safety & Labelling,ความปลอดภัยอาหารและฉลาก,,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.2.1,L4,G2.2,Thai FDA Label Check,ตรวจฉลากตาม อย.,,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.2.2,L4,G2.2,Food Safety Audit,ตรวจความปลอดภัยอาหาร,,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.2.3,L4,G2.2,Product Recall Execution,เรียกคืนสินค้าจากทุกสาขา,,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.3,L3,G2,Data Protection,คุ้มครองข้อมูล,,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.3.1,L4,G2.3,PDPA Record of Processing,บันทึกกิจกรรมการประมวลผล (PDPA),,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.3.2,L4,G2.3,CCTV & Customer Data Retention,เก็บและลบข้อมูล CCTV และลูกค้า,,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G2.3.3,L4,G2.3,Data Breach Response,รับมือข้อมูลรั่ว,,,,Y,Y,,Y,,,,ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS,ตัวอย่าง / draft
+G3,L2,G,People,บุคลากร,,,,,,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.1,L3,G3,Recruitment & Onboarding,สรรหาและรับพนักงานใหม่,Y,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.1.1,L4,G3.1,Store Staff Hiring,รับพนักงานสาขา,Y,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.1.2,L4,G3.1,Onboarding & Training,ปฐมนิเทศและอบรม,Y,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.1.3,L4,G3.1,Staff Mobile App,แอปพนักงาน,Y,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.2,L3,G3,Performance & Pay,ผลงานและค่าตอบแทน,,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.2.1,L4,G3.2,Incentive by Store KPI,ค่าตอบแทนตาม KPI สาขา,,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.2.2,L4,G3.2,Payroll,เงินเดือน,,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+G3.2.3,L4,G3.2,Staff Turnover Prediction,พยากรณ์พนักงานลาออก,,,,Y,Y,Y,,,,,SAP HCM / SuccessFactors หรือระบบ HR อื่น,ตัวอย่าง / draft
+H,L1,,"Data, Technology & AI",ข้อมูล เทคโนโลยี และ AI,,,,,,,,,,,,ตัวอย่าง / draft
+H1,L2,H,SAP S/4HANA Platform,แพลตฟอร์ม SAP S/4HANA,,,,,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.1,L3,H1,Master Data Management,บริหารข้อมูลหลัก,,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.1.1,L4,H1.1,"Article Master (SKU, barcode, unit)",ข้อมูลสินค้า (SKU บาร์โค้ด หน่วย),,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.1.2,L4,H1.1,"Site Master (store, DC)",ข้อมูลสาขาและ DC,,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.1.3,L4,H1.1,Vendor & Customer Master,ข้อมูลคู่ค้าและลูกค้า,,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.2,L3,H1,SAP Configuration & Release,ตั้งค่าและปล่อยเวอร์ชัน SAP,,,,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.2.1,L4,H1.2,"Retail Configuration (site, assortment, pricing)",ตั้งค่าค้าปลีก (สาขา กลุ่มสินค้า ราคา),,,,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.2.2,L4,H1.2,Transport & Release Management,บริหาร transport และรอบปล่อย,,,,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.2.3,L4,H1.2,Clean-core Extensions (BTP),ส่วนขยายแบบ clean core (BTP),,,,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.3,L3,H1,SAP Integration,เชื่อม SAP,,,Y,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.3.1,L4,H1.3,OData / API for Apps,OData และ API ให้แอป,,,Y,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.3.2,L4,H1.3,IDoc & Event Integration with POS and WMS,เชื่อม POS และ WMS ด้วย IDoc หรือ event,,,Y,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.3.3,L4,H1.3,Business Events to Data Platform,ส่ง business event ไป data platform,,,Y,Y,,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.4,L3,H1,SAP Operations,ดูแลระบบ SAP,,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.4.1,L4,H1.4,Batch Job Monitoring,เฝ้างาน batch,,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.4.2,L4,H1.4,HANA Performance & Sizing,ประสิทธิภาพและขนาด HANA,,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H1.4.3,L4,H1.4,Upgrade & Patch Planning,วางแผนอัปเกรดและแพตช์,,,,Y,Y,Y,,,,,SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record,ตัวอย่าง / draft
+H2,L2,H,Integration & Store Connectivity,การเชื่อมระบบและเครือข่ายสาขา,,,,,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.1,L3,H2,API & Event Management,บริหาร API และ event,,,Y,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.1.1,L4,H2.1,API Gateway,API gateway,,,Y,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.1.2,L4,H2.1,Event Streaming,event streaming,,,Y,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.1.3,L4,H2.1,Partner API Onboarding,รับพันธมิตรเข้าใช้ API,,,Y,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.2,L3,H2,Store IT & Network,ไอทีและเครือข่ายสาขา,,Y,,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.2.1,L4,H2.2,Store Network & SD-WAN,เครือข่ายสาขาและ SD-WAN,,Y,,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.2.2,L4,H2.2,"Device Management (POS, handheld)",บริหารอุปกรณ์ (POS handheld),,Y,,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H2.2.3,L4,H2.2,Store IT Helpdesk,helpdesk ไอทีสาขา,,Y,,Y,,Y,Y,Y,Y,,integration platform กลางระหว่าง SAP POS WMS TMS,ตัวอย่าง / draft
+H3,L2,H,Data & Prediction Platform,ข้อมูลและแพลตฟอร์มพยากรณ์,,,,,,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.1,L3,H3,Data Platform,แพลตฟอร์มข้อมูล,,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.1.1,L4,H3.1,Sales & Stock Data Lake,data lake ยอดขายและสต็อก,,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.1.2,L4,H3.1,Near-real-time POS Feed,ข้อมูล POS ใกล้เวลาจริง,,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.1.3,L4,H3.1,Data Quality Monitoring,เฝ้าคุณภาพข้อมูล,,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.2,L3,H3,Prediction Models (ML),โมเดลพยากรณ์ (ML),,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.2.1,L4,H3.2,Model Development,พัฒนาโมเดล,,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.2.2,L4,H3.2,"Feature Store (sales, weather, events)",คลัง feature (ยอดขาย อากาศ เทศกาล),,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.2.3,L4,H3.2,Model Monitoring,เฝ้าโมเดล,,,,Y,Y,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.3,L3,H3,Data Governance,กำกับข้อมูล,,,,Y,,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.3.1,L4,H3.3,Data Ownership & Glossary,เจ้าของข้อมูลและอภิธานศัพท์,,,,Y,,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.3.2,L4,H3.3,Data Access Control,ควบคุมสิทธิ์เข้าถึงข้อมูล,,,,Y,,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H3.3.3,L4,H3.3,Data Sharing with Suppliers,แชร์ข้อมูลกับคู่ค้า,,,,Y,,Y,Y,Y,Y,Y,data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ,ตัวอย่าง / draft
+H4,L2,H,AI & Agent Management,บริหาร AI และ agent,,,,,,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.1,L3,H4,Agent Registry & Identity,ทะเบียนและตัวตนของ agent,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.1.1,L4,H4.1,Agent Catalogue & Owner,แคตตาล็อก agent และเจ้าของ,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.1.2,L4,H4.1,Agent Permissions,สิทธิ์ของ agent,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.1.3,L4,H4.1,Tool Access Policy (read vs write to SAP),นโยบายเครื่องมือ (อ่าน หรือเขียนเข้า SAP),,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.2,L3,H4,Agent Control & Guardrails,ควบคุม agent และ guardrail,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.2.1,L4,H4.2,"Human Approval Routing (PO, price, markdown)",ส่งให้คนอนุมัติ (PO ราคา ลดราคา),,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.2.2,L4,H4.2,Action Audit Trail,บันทึกการกระทำของ agent,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.2.3,L4,H4.2,Kill Switch & Rollback,ปุ่มหยุดและย้อนกลับ,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.3,L3,H4,Model & Agent Quality,คุณภาพโมเดลและ agent,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.3.1,L4,H4.3,Evaluation Sets,ชุดทดสอบ,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.3.2,L4,H4.3,Cost & Drift Monitoring,ติดตามค่าใช้จ่ายและการเพี้ยน,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H4.3.3,L4,H4.3,Business KPI Check,ตรวจผลต่อ KPI ธุรกิจ,,,,Y,Y,,,,,,agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์,ตัวอย่าง / draft
+H5,L2,H,Security,ความปลอดภัย,,,,,,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.1,L3,H5,Identity & Access,ตัวตนและสิทธิ์,,,,Y,,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.1.1,L4,H5.1,Staff SSO & Roles,SSO และบทบาทพนักงาน,,,,Y,,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.1.2,L4,H5.1,Segregation of Duties in SAP,แบ่งแยกหน้าที่ใน SAP,,,,Y,,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.1.3,L4,H5.1,Privileged Access,สิทธิ์ผู้ดูแลระบบ,,,,Y,,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.2,L3,H5,Security Operations,ปฏิบัติการความปลอดภัย,,,,Y,Y,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.2.1,L4,H5.2,Card Data Protection at POS (PCI DSS),ปกป้องข้อมูลบัตรที่ POS (PCI DSS),,,,Y,Y,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.2.2,L4,H5.2,Threat Monitoring,เฝ้าระวังภัย,,,,Y,Y,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft
+H5.2.3,L4,H5.2,Incident Response,รับมือเหตุ,,,,Y,Y,Y,Y,,,,IAM และ SOC · ข้อมูลบัตรที่ POS,ตัวอย่าง / draft

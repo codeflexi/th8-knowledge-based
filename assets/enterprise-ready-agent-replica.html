@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise-Ready Agent Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec: 800x1000 portrait. Title row (black + green pill). Subtitle. Five translucent rings (green TL, red TR, pink ML, lime MR, orange bottom) around black centre "Agent Orchestrator".
+   Nodes are small circles coloured by type; solid lines = direct control, dashed coloured = feedback. Four callout boxes at corners with dashed leaders. Legend bar (node type + relationship) and author footer bar. */
+:root{--bg:#fff;--ink:#111;--muted:#555}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#fff;--ink:#111;--muted:#555; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#fff;--ink:#111;--muted:#555; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font-family:"Google Sans",Prompt,sans-serif}
+.pg{max-width:900px;margin:0 auto;padding:16px 12px 24px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.hd h1{margin:0;font-size:clamp(22px,3.6vw,36px);font-weight:900;letter-spacing:-.01em}
+.hd .gp{background:#2e9b5f;color:#fff;font-weight:900;font-size:clamp(22px,3.6vw,36px);padding:2px 14px;border-radius:12px;border:3px solid #111}
+.th1{text-align:center;font-family:Prompt;font-weight:600;font-size:clamp(15px,2vw,20px);margin:4px 0}
+.sub{text-align:center;font-size:clamp(13px,1.6vw,16px);margin:4px 0 0}
+.sub .th{display:block;font-family:Prompt;color:var(--muted);font-size:.9em}
+.scroll{overflow-x:auto}
+.cv{position:relative;width:100%;min-width:640px;aspect-ratio:800/920}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.ln{stroke:#222;stroke-width:1.6}
+.dl{stroke-width:1.8;stroke-dasharray:3 5;stroke-linecap:round;fill:none}
+.nd{font-size:11px;font-weight:700;text-anchor:middle;fill:#111}
+.nt{font-family:Prompt;font-size:8.5px;text-anchor:middle;fill:#444}
+.core{fill:#fff;font-size:22px;font-weight:800;text-anchor:middle}
+.coreth{fill:#ddd;font-family:Prompt;font-size:11px;text-anchor:middle}
+.pill{fill:#fff;font-size:17px;font-weight:800;text-anchor:middle}
+.psub{font-size:12px;text-anchor:middle;fill:#111}
+.pth{font-family:Prompt;font-size:10.5px;text-anchor:middle;fill:#444}
+.co{position:absolute;width:20%;background:#fff;border:2px solid #f3b5a8;padding:6px 8px;font-size:11.5px;line-height:1.3;text-align:center}
+.co b{display:block;font-size:13.5px;font-weight:800}
+.co .th{display:block;font-family:Prompt;color:#555;font-size:10.5px;margin-top:2px}
+.leg{margin-top:8px;border:2px solid #f3b5a8;display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 12px;align-items:center}
+.leg h3{margin:0 0 6px;font-size:16px;background:#f08a70;color:#111;display:inline-block;padding:2px 12px;border-radius:4px}
+.types{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px}
+.types span{display:flex;gap:6px;align-items:center}
+.types i{width:18px;height:18px;border-radius:50%;border:1.3px solid #222}
+.types small,.rel small{font-family:Prompt;color:#555}
+.rel{border-left:1px solid #f3b5a8;padding-left:12px;font-size:12px}
+.rel b{color:#e0634f;display:block}
+.rel div{display:flex;gap:8px;align-items:center}
+.rel i{width:34px;border-top:2px solid #111} .rel i.d{border-top-style:dashed}
+.ft{margin-top:8px;background:#1c4f3a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:13px;gap:12px;flex-wrap:wrap}
+.credit{margin-top:10px;font-family:Prompt;font-size:11.5px;color:#555;text-align:center}
+.hint{display:none;font-family:Prompt;font-size:12px;color:#555;text-align:center;margin:6px 0}
+@media (max-width:700px){.hint{display:block}.leg{grid-template-columns:1fr}.rel{border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+
+<div class="pg">
+<div class="hd"><h1>HOW AN AI AGENT BECOMES</h1><span class="gp">ENTERPRISE-READY</span></div>
+<p class="th1">AI agent พร้อมใช้ในองค์กรได้อย่างไร</p>
+<p class="sub">How data, tools, security, oversight, and monitoring come together before an agent is trusted in production.<span class="th">ข้อมูล เครื่องมือ ความปลอดภัย การกำกับ และการติดตาม ต้องมาครบก่อนไว้ใจ agent ในงานจริง</span></p>
+<p class="hint">เลื่อนซ้ายขวาเพื่อดูทั้งภาพ</p>
+<div class="scroll"><div class="cv"><svg viewBox="0 80 800 920" role="img" aria-label="ห้าวงรอบ Agent Orchestrator พร้อมโหนดในแต่ละวง"><circle cx="250" cy="300" r="170" fill="#bfe6cc" fill-opacity=".55"/>
+<circle cx="560" cy="300" r="170" fill="#f6c3bd" fill-opacity=".55"/>
+<circle cx="185" cy="575" r="175" fill="#f8cfcf" fill-opacity=".55"/>
+<circle cx="625" cy="575" r="170" fill="#e7efb8" fill-opacity=".55"/>
+<circle cx="425" cy="745" r="165" fill="#fbd88f" fill-opacity=".55"/>
+<line x1="180" y1="290" x2="262" y2="268" class="ln"/>
+<line x1="180" y1="290" x2="176" y2="374" class="ln"/>
+<line x1="262" y1="268" x2="305" y2="380" class="ln"/>
+<line x1="176" y1="374" x2="305" y2="380" class="ln"/>
+<line x1="180" y1="290" x2="305" y2="380" class="ln"/>
+<line x1="563" y1="272" x2="511" y2="380" class="ln"/>
+<line x1="644" y1="333" x2="511" y2="380" class="ln"/>
+<line x1="511" y1="380" x2="622" y2="410" class="ln"/>
+<line x1="218" y1="555" x2="96" y2="565" class="ln"/>
+<line x1="218" y1="555" x2="136" y2="650" class="ln"/>
+<line x1="218" y1="555" x2="245" y2="660" class="ln"/>
+<line x1="136" y1="650" x2="194" y2="735" class="ln"/>
+<line x1="580" y1="565" x2="673" y2="555" class="ln"/>
+<line x1="580" y1="565" x2="627" y2="668" class="ln"/>
+<line x1="673" y1="555" x2="706" y2="637" class="ln"/>
+<line x1="398" y1="650" x2="311" y2="747" class="ln"/>
+<line x1="398" y1="650" x2="431" y2="775" class="ln"/>
+<line x1="398" y1="650" x2="540" y2="760" class="ln"/>
+<line x1="627" y1="668" x2="540" y2="760" class="ln"/>
+<line x1="305" y1="380" x2="405" y2="500" class="ln"/>
+<line x1="511" y1="380" x2="405" y2="500" class="ln"/>
+<line x1="622" y1="410" x2="405" y2="500" class="ln"/>
+<line x1="218" y1="555" x2="405" y2="500" class="ln"/>
+<line x1="580" y1="565" x2="405" y2="500" class="ln"/>
+<line x1="398" y1="650" x2="405" y2="500" class="ln"/>
+<line x1="262" y1="268" x2="475" y2="268" stroke="#2e9b5f" class="dl"/>
+<line x1="475" y1="268" x2="511" y2="380" stroke="#e0634f" class="dl"/>
+<line x1="194" y1="735" x2="283" y2="818" stroke="#9a6b2f" class="dl"/>
+<line x1="311" y1="747" x2="431" y2="775" stroke="#555" class="dl"/>
+<line x1="431" y1="775" x2="540" y2="760" stroke="#555" class="dl"/>
+<line x1="136" y1="650" x2="194" y2="735" stroke="#c0392b" class="dl"/>
+<path d="M110 185 Q 104.0 370.0 218 555" stroke="#2e9b5f" class="dl" fill="none"/>
+<path d="M700 185 Q 545.5 282.5 511 380" stroke="#e0634f" class="dl" fill="none"/>
+<path d="M150 875 Q 156.5 846.5 283 818" stroke="#c0392b" class="dl" fill="none"/>
+<path d="M640 850 Q 530.0 805.0 540 760" stroke="#555" class="dl" fill="none"/>
+<circle cx="405" cy="500" r="98" fill="#0d0d0d"/><rect x="380" y="440" width="50" height="44" rx="10" fill="#7b7fe0"/><circle cx="395" cy="462" r="6" fill="#ffd24a"/><circle cx="415" cy="462" r="6" fill="#ffd24a"/>
+<text x="405" y="520" class="core">Agent</text><text x="405" y="545" class="core">Orchestrator</text><text x="405" y="566" class="coreth">ตัวกลางประสานงาน agent</text>
+<circle cx="180" cy="290" r="38" fill="#fbf6dc" stroke="#222" stroke-width="1.3"/>
+<text x="180" y="279.0" class="nd">Data</text>
+<text x="180" y="292.0" class="nd">Catalog</text>
+<text x="180" y="306.0" class="nt">แคตตาล็อกข้อมูล</text>
+<circle cx="262" cy="268" r="37" fill="#fbf6dc" stroke="#222" stroke-width="1.3"/>
+<text x="262" y="257.0" class="nd">Vector</text>
+<text x="262" y="270.0" class="nd">Index</text>
+<text x="262" y="284.0" class="nt">ดัชนีเวกเตอร์</text>
+<circle cx="176" cy="374" r="40" fill="#fbf6dc" stroke="#222" stroke-width="1.3"/>
+<text x="176" y="363.0" class="nd">Systems</text>
+<text x="176" y="376.0" class="nd">of Record</text>
+<text x="176" y="390.0" class="nt">ระบบบันทึกหลัก</text>
+<circle cx="305" cy="380" r="46" fill="#ffffff" stroke="#222" stroke-width="1.3"/>
+<text x="305" y="369.0" class="nd">Retrieval</text>
+<text x="305" y="382.0" class="nd">Layer</text>
+<text x="305" y="396.0" class="nt">ชั้นดึงข้อมูล</text>
+<circle cx="475" cy="268" r="37" fill="#ffffff" stroke="#222" stroke-width="1.3"/>
+<text x="475" y="257.0" class="nd">Sandbox</text>
+<text x="475" y="270.0" class="nd">Test</text>
+<text x="475" y="284.0" class="nt">ทดสอบในกระบะ</text>
+<circle cx="563" cy="272" r="37" fill="#fbf6dc" stroke="#222" stroke-width="1.3"/>
+<text x="563" y="261.0" class="nd">Enterprise</text>
+<text x="563" y="274.0" class="nd">APIs</text>
+<text x="563" y="288.0" class="nt">API องค์กร</text>
+<circle cx="644" cy="333" r="40" fill="#fbf6dc" stroke="#222" stroke-width="1.3"/>
+<text x="644" y="322.0" class="nd">Workflow</text>
+<text x="644" y="335.0" class="nd">Engine</text>
+<text x="644" y="349.0" class="nt">เครื่องมือ workflow</text>
+<circle cx="511" cy="380" r="46" fill="#ffffff" stroke="#222" stroke-width="1.3"/>
+<text x="511" y="369.0" class="nd">Tool</text>
+<text x="511" y="382.0" class="nd">Registry</text>
+<text x="511" y="396.0" class="nt">ทะเบียนเครื่องมือ</text>
+<circle cx="622" cy="410" r="36" fill="#f7d3d0" stroke="#222" stroke-width="1.3"/>
+<text x="622" y="399.0" class="nd">Action</text>
+<text x="622" y="412.0" class="nd">Limits</text>
+<text x="622" y="426.0" class="nt">เพดาน action</text>
+<circle cx="96" cy="565" r="36" fill="#f7d3d0" stroke="#222" stroke-width="1.3"/>
+<text x="96" y="554.0" class="nd">Least</text>
+<text x="96" y="567.0" class="nd">Privilege</text>
+<text x="96" y="581.0" class="nt">สิทธิ์น้อยที่สุด</text>
+<circle cx="218" cy="555" r="46" fill="#f7d3d0" stroke="#222" stroke-width="1.3"/>
+<text x="218" y="544.0" class="nd">Agent</text>
+<text x="218" y="557.0" class="nd">Identity</text>
+<text x="218" y="571.0" class="nt">ตัวตน agent</text>
+<circle cx="136" cy="650" r="40" fill="#f7d3d0" stroke="#222" stroke-width="1.3"/>
+<text x="136" y="639.0" class="nd">Prompt</text>
+<text x="136" y="652.0" class="nd">Guardrails</text>
+<text x="136" y="666.0" class="nt">กันคำสั่งอันตราย</text>
+<circle cx="245" cy="660" r="38" fill="#f7d3d0" stroke="#222" stroke-width="1.3"/>
+<text x="245" y="649.0" class="nd">PII</text>
+<text x="245" y="662.0" class="nd">Redaction</text>
+<text x="245" y="676.0" class="nt">ปิดข้อมูลส่วนบุคคล</text>
+<circle cx="194" cy="735" r="36" fill="#f7d3d0" stroke="#222" stroke-width="1.3"/>
+<text x="194" y="724.0" class="nd">Audit</text>
+<text x="194" y="737.0" class="nd">Trail</text>
+<text x="194" y="751.0" class="nt">ร่องรอยตรวจสอบ</text>
+<circle cx="580" cy="565" r="46" fill="#ffffff" stroke="#222" stroke-width="1.3"/>
+<text x="580" y="554.0" class="nd">Eval</text>
+<text x="580" y="567.0" class="nd">Harness</text>
+<text x="580" y="581.0" class="nt">ชุดทดสอบ</text>
+<circle cx="673" cy="555" r="36" fill="#ffffff" stroke="#222" stroke-width="1.3"/>
+<text x="673" y="544.0" class="nd">Trace</text>
+<text x="673" y="557.0" class="nd">Logs</text>
+<text x="673" y="571.0" class="nt">บันทึกการทำงาน</text>
+<circle cx="706" cy="637" r="36" fill="#ffffff" stroke="#222" stroke-width="1.3"/>
+<text x="706" y="626.0" class="nd">Cost</text>
+<text x="706" y="639.0" class="nd">Tracker</text>
+<text x="706" y="653.0" class="nt">ติดตามต้นทุน</text>
+<circle cx="627" cy="668" r="36" fill="#f7d3d0" stroke="#222" stroke-width="1.3"/>
+<text x="627" y="657.0" class="nd">Drift</text>
+<text x="627" y="670.0" class="nd">Alerts</text>
+<text x="627" y="684.0" class="nt">เตือนเมื่อเพี้ยน</text>
+<circle cx="516" cy="650" r="36" fill="#ffffff" stroke="#222" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="516" y="639.0" class="nd">Red-Team</text>
+<text x="516" y="652.0" class="nd">Run</text>
+<text x="516" y="666.0" class="nt">ซ้อมโจมตี</text>
+<circle cx="398" cy="650" r="48" fill="#fde7c4" stroke="#222" stroke-width="1.3"/>
+<text x="398" y="639.0" class="nd">Approval</text>
+<text x="398" y="652.0" class="nd">Queue</text>
+<text x="398" y="666.0" class="nt">คิวอนุมัติ</text>
+<circle cx="311" cy="747" r="38" fill="#fde7c4" stroke="#222" stroke-width="1.3"/>
+<text x="311" y="736.0" class="nd">Process</text>
+<text x="311" y="749.0" class="nd">Owner</text>
+<text x="311" y="763.0" class="nt">เจ้าของกระบวนการ</text>
+<circle cx="431" cy="775" r="40" fill="#fde7c4" stroke="#222" stroke-width="1.3"/>
+<text x="431" y="764.0" class="nd">Escalation</text>
+<text x="431" y="777.0" class="nd">Desk</text>
+<text x="431" y="791.0" class="nt">จุดส่งต่อ</text>
+<circle cx="540" cy="760" r="40" fill="#fde7c4" stroke="#222" stroke-width="1.3"/>
+<text x="540" y="749.0" class="nd">Risk</text>
+<text x="540" y="762.0" class="nd">Committee</text>
+<text x="540" y="776.0" class="nt">กรรมการความเสี่ยง</text>
+<circle cx="283" cy="818" r="36" fill="#ffffff" stroke="#222" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="283" y="807.0" class="nd">Incident</text>
+<text x="283" y="820.0" class="nd">Review</text>
+<text x="283" y="834.0" class="nt">ทบทวนเหตุการณ์</text>
+<rect x="190.0" y="176" width="150" height="32" rx="6" fill="#2e9b5f"/><text x="265" y="198" class="pill">Data Access</text>
+<text x="265" y="227" class="psub">Grounding, retrieval, and permissions</text><text x="265" y="242" class="pth">ข้อมูล · ดึงข้อมูลและสิทธิ์</text>
+<rect x="458.0" y="176" width="190" height="32" rx="6" fill="#e0634f"/><text x="553" y="198" class="pill">Tools &amp; Actions</text>
+<text x="553" y="227" class="psub">APIs, workflows, and permitted actions</text><text x="553" y="242" class="pth">เครื่องมือ · API งาน และ action ที่อนุญาต</text>
+<rect x="118.0" y="445" width="120" height="32" rx="6" fill="#e0634f"/><text x="178" y="467" class="pill">Security</text>
+<text x="178" y="496" class="psub">Identity, guardrails, and audit</text><text x="178" y="511" class="pth">ความปลอดภัย · ตัวตน guardrail และ audit</text>
+<rect x="544.0" y="453" width="140" height="32" rx="6" fill="#2e9b5f"/><text x="614" y="475" class="pill">Monitoring</text>
+<text x="614" y="504" class="psub">Evaluation, telemetry, and cost</text><text x="614" y="519" class="pth">ติดตาม · ประเมิน telemetry และต้นทุน</text>
+<rect x="315.0" y="818" width="190" height="32" rx="6" fill="#e8873a"/><text x="410" y="840" class="pill">Human Oversight</text>
+<text x="410" y="869" class="psub">Approval, escalation, and accountability</text><text x="410" y="884" class="pth">คนกำกับ · อนุมัติ ส่งต่อ รับผิด</text></svg><div class="co" style="left:2.25%;top:2%"><b style="color:#2e9b5f">Agent Identity</b>Every agent acts under its own identity, so it sees only what its user is allowed to.<span class="th">agent ทำงานในนามตัวเอง เห็นเท่าที่ผู้ใช้มีสิทธิ์</span></div><div class="co" style="left:78.5%;top:2%"><b style="color:#e0634f">Tool Registry</b>Agents act only through tools that are registered, scoped, and owned.<span class="th">ลงมือผ่านเครื่องมือที่ลงทะเบียน มีขอบเขตและเจ้าของ</span></div><div class="co" style="left:1.75%;top:77%"><b style="color:#e0634f">Risk Committee</b>Decides which actions an agent may take without a human in the loop.<span class="th">ตัดสินว่า action ไหนทำได้โดยไม่ต้องมีคน</span></div><div class="co" style="left:78.25%;top:77%"><b style="color:#2e9b5f">Incident Review</b>Each incident tightens the guardrails and the eval set for the next release.<span class="th">ทุกเหตุการณ์ทำให้ guardrail และชุดทดสอบแน่นขึ้น</span></div></div></div>
+<div class="leg"><div><h3>Node Type · ชนิดโหนด</h3><div class="types">
+<span><i style="background:#fff"></i>Agent component <small>ส่วนของ agent</small></span>
+<span><i style="background:#fbf6dc"></i>Enterprise system <small>ระบบองค์กร</small></span>
+<span><i style="background:#f7d3d0"></i>Control <small>การควบคุม</small></span>
+<span><i style="background:#fde7c4"></i>Human role <small>บทบาทคน</small></span>
+<span><i style="background:#fff;border-style:dashed"></i>Recurring check <small>ตรวจเป็นรอบ</small></span></div></div>
+<div class="rel"><b>Relationship · ความสัมพันธ์</b><div><i></i>Direct control <small>คุมตรง</small></div><div><i class="d"></i>Feedback / coordination <small>ป้อนกลับ</small></div></div></div>
+<div class="ft"><span>https://www.linkedin.com/in/digitalprocessarchitect/</span><b>Vaibhav Aggarwal</b></div>
+<p class="credit">ฉบับไทย–อังกฤษ ทำตามเลย์เอาต์และสีของ "How an AI Agent Becomes Enterprise-Ready" โดย Vaibhav Aggarwal · ไม่ใช้รูปถ่ายของผู้เขียน · ไอคอนหุ่นยนต์วาดใหม่แบบเรียบ</p>
+</div>
+
+</body>
+</html>

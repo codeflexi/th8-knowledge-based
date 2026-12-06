@@ -1,0 +1,12 @@
+#!/bin/zsh
+# แปลงวิดีโอเป็น GIF ด้วยเครื่องมือในตัว macOS
+# ใช้: mov2gif "<video.mov>" [fps=10] [กว้าง=960] [วินาทีเริ่ม] [วินาทีจบ]
+# ไฟล์ GIF จะอยู่ข้างวิดีโอ ชื่อเดียวกัน
+if [[ -z "$1" ]]; then
+  echo 'ใช้: mov2gif "<ไฟล์วิดีโอ>" [fps] [กว้าง] [วินาทีเริ่ม] [วินาทีจบ]'
+  echo 'ใส่ path: พิมพ์ mov2gif เว้นวรรค แล้วลากไฟล์จาก Finder มาวาง'
+  exit 1
+fi
+in="$1"; out="${in%.*}.gif"
+swift -suppress-warnings "${0:A:h}/mov2gif.swift" "$in" "$out" "${2:-10}" "${3:-960}" ${4:+"$4"} ${5:+"$5"} 2>&1 | grep -v -e 'warning' -e '^ *[0-9]* |' -e '^ *|' -e 'DeprecatedDeclaration' -e '^$'
+[[ -f "$out" ]] && ls -lh "$out" | awk '{print "ขนาด " $5}'

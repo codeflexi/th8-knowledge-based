@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FDE vs Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--ink:#1d1d1f}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: light; } }
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d1d1f;font-family:"Google Sans",Prompt,sans-serif}.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}.th{font-family:Prompt;font-weight:400}.credit{margin-top:14px;text-align:center;font-family:Prompt;font-size:11.5px;color:#666}
+.pg{max-width:980px;margin:0 auto;padding:16px 12px;background:#fff}
+h1{margin:0;text-align:center;color:#1f2a6b;font-size:clamp(22px,4vw,38px);font-weight:900;line-height:1.1}
+h1 small{display:block;color:#2f7d4f;font-size:.72em}h1 .th{display:block;font-size:.38em;font-weight:500;color:#555}
+.by{text-align:center;margin:6px 0}.by b{display:block;color:#1f2a6b}.by span{font-size:13px;color:#555}
+.vn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);align-items:center;margin-top:10px;position:relative}
+.cir{border-radius:50%;aspect-ratio:1;padding:12% 10%;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.eg{background:#d9eedd;margin-right:-9%}.cs{background:#dcdaf3;margin-left:-9%}
+.cir h3{margin:0;display:flex;gap:6px;align-items:center;font-size:20px}.cir h3 .ms{background:#2f7d4f;color:#fff;border-radius:6px;padding:3px;font-size:20px}
+.cs h3 .ms{background:#1f2a6b}
+.cir small{font-style:italic;color:#555;font-size:12px}
+.cir .wb{align-self:flex-start;background:#2f7d4f;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px}.cs .wb{background:#5a55a8}
+.cir span.i{background:#fff;border-radius:6px;padding:4px 8px;font-size:12.5px;box-shadow:0 1px 2px #0002}
+.cir span.i .th{display:block;font-size:10.5px;color:#666}
+.mid{z-index:1;position:relative;text-align:center;font-size:13px;padding:0 4%}
+.mid .fde{display:inline-block;background:#3d4a7a;color:#fff;border-radius:999px;padding:10px 24px;font-weight:800;font-size:22px;border:4px solid #c7cbe6}
+.mid b{display:block;margin-top:8px}.mid .th{display:block;font-size:11px;color:#555}
+.eq{display:flex;justify-content:center;align-items:center;gap:10px;margin:16px auto;background:#eef0f6;border-radius:999px;padding:8px 14px;width:fit-content;max-width:100%;flex-wrap:wrap}
+.eq span{border-radius:999px;padding:6px 14px;color:#fff;font-weight:700}.eq .a{background:#2f7d4f}.eq .b{background:#1f2a6b}.eq .c{background:#3d4a7a}
+.eq b{font-size:22px}
+.sh{text-align:center;font-weight:800;font-size:18px;color:#1f2a6b;margin:6px 0}.sh .th{display:block;font-size:11.5px;font-weight:400;color:#555}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cd{border:1px solid #d6d6e4;border-radius:10px;padding:10px;box-shadow:0 2px 6px #0001}
+.cd h4{margin:0 0 8px;display:flex;gap:8px;align-items:center;font-size:17px}.cd h4 .ms{background:#2f7d4f;color:#fff;border-radius:6px;padding:4px;font-size:22px}
+.cd h4 small{display:block;font-size:11px;color:#666;letter-spacing:.1em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);gap:6px;align-items:center;background:linear-gradient(90deg,#e3f2e6,#ecebf8);border-radius:8px;padding:8px;font-size:12.5px}
+.row b{display:block;font-size:11.5px;letter-spacing:.06em}.row .th{display:block;font-size:10.5px;color:#666}
+.row .f{width:52px;height:52px;border-radius:50%;background:#3d4a7a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;border:3px solid #c7cbe6}
+.fs{margin-top:6px;background:#1f2a6b;color:#fff;border-radius:6px;padding:6px 8px;font-size:12.5px;font-weight:600}.fs .th{display:block;font-size:10.5px;color:#d8dcf5;font-weight:400}
+.fm{margin-top:14px;border-top:1px solid #ddd;padding-top:8px}
+.fm small{font-weight:800;letter-spacing:.08em;font-size:11px}
+.fm p{margin:2px 0;font-weight:900;font-size:clamp(14px,2.2vw,20px)}.fm .th{display:block;font-size:12px;font-weight:400;color:#555}
+.fm .m{font-size:12.5px}.fm .m i{font-style:normal;font-weight:700}.fm .m .e{color:#2f7d4f}.fm .m .d{color:#1f2a6b}.fm .m .c{color:#5a55a8}
+@media (max-width:760px){.vn{grid-template-columns:1fr}.eg,.cs{margin:0;border-radius:18px;aspect-ratio:auto}.mid{order:-1;margin-bottom:8px}.st{grid-template-columns:1fr}}
+.vn>*,.st>*,.row>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<div class="pg"><h1>What Is a Forward Deployed Engineer, Really?<small>How FDEs Differ from Engineers and Consultants</small><span class="th">FDE คืออะไรกันแน่ และต่างจากวิศวกรกับที่ปรึกษาอย่างไร</span></h1>
+<div class="by"><b>Prem Natarajan</b><span>Helps Business &amp; Leaders Adopt AI</span></div>
+<div class="vn"><div class="cir eg"><h3><span class="ms" aria-hidden="true">code</span>Engineer</h3><small>Regular software engineer · วิศวกรซอฟต์แวร์ทั่วไป</small><span class="wb">What they bring</span><span class="i">➤ Writes production code<span class="th">เขียนโค้ด production</span></span><span class="i">➤ Works from tickets &amp; specs<span class="th">ทำตามตั๋วและสเปก</span></span><span class="i">➤ Ships one product<span class="th">ส่งผลิตภัณฑ์เดียว</span></span><span class="i">➤ Rarely meets customers<span class="th">แทบไม่พบลูกค้า</span></span></div>
+<div class="mid">Where they overlap<span class="th">ส่วนที่ทับกัน</span><br><span class="fde">FDE</span><b>Codes inside the customer's world, and owns the outcome</b><span class="th">เขียนโค้ดในโลกของลูกค้า และรับผิดชอบผลลัพธ์</span></div>
+<div class="cir cs"><h3><span class="ms" aria-hidden="true">work</span>Consultant</h3><small>Strategy or IT consultant · ที่ปรึกษากลยุทธ์หรือ IT</small><span class="wb">What they bring</span><span class="i">➤ Owns the client relationship<span class="th">ดูแลความสัมพันธ์ลูกค้า</span></span><span class="i">➤ Scopes problems &amp; advises<span class="th">วางขอบเขตและให้คำแนะนำ</span></span><span class="i">➤ Delivers decks, not code<span class="th">ส่งสไลด์ ไม่ส่งโค้ด</span></span><span class="i">➤ Leaves after the handoff<span class="th">จากไปหลังส่งมอบ</span></span></div></div>
+<div class="eq"><span class="a">Regular Engineer</span><b>+</b><span class="b">Consultant</span><b>=</b><span class="c">FDE</span></div>
+<div class="sh">The same stage, done three ways<span class="th">ขั้นเดียวกัน ทำสามแบบ</span></div>
+<div class="st"><div class="cd"><h4><span class="ms" aria-hidden="true">search</span><span><small>STAGE 1</small>Discovery <span class="th" style="font-size:11px;font-weight:400;color:#666">ค้นหาปัญหา</span></span></h4><div class="row"><div><b>ENGINEER</b>Gets a spec from the PM<span class="th">รับสเปกจาก PM</span></div><span class="f">FDE</span><div><b>CONSULTANT</b>Interviews stakeholders for weeks<span class="th">สัมภาษณ์ผู้เกี่ยวข้องหลายสัปดาห์</span></div></div><div class="fs">FDE: Sits with users, finds the real problem in days<span class="th">นั่งกับผู้ใช้ เจอปัญหาจริงในไม่กี่วัน</span></div></div>
+<div class="cd"><h4><span class="ms" aria-hidden="true">build</span><span><small>STAGE 2</small>Build <span class="th" style="font-size:11px;font-weight:400;color:#666">สร้าง</span></span></h4><div class="row"><div><b>ENGINEER</b>Builds the feature in the product repo<span class="th">สร้างฟีเจอร์ใน repo ผลิตภัณฑ์</span></div><span class="f">FDE</span><div><b>CONSULTANT</b>Writes the recommendation and roadmap<span class="th">เขียนข้อเสนอและ roadmap</span></div></div><div class="fs">FDE: Prototypes on the customer's real data and stack<span class="th">ทำต้นแบบบนข้อมูลและระบบจริงของลูกค้า</span></div></div>
+<div class="cd"><h4><span class="ms" aria-hidden="true">rocket_launch</span><span><small>STAGE 3</small>Deploy <span class="th" style="font-size:11px;font-weight:400;color:#666">ขึ้นระบบ</span></span></h4><div class="row"><div><b>ENGINEER</b>Ships through the release train<span class="th">ปล่อยตามรอบ release</span></div><span class="f">FDE</span><div><b>CONSULTANT</b>Hands off to the client's IT team<span class="th">ส่งต่อให้ทีม IT ของลูกค้า</span></div></div><div class="fs">FDE: Ships into their systems: SSO, security, evals<span class="th">ขึ้นระบบลูกค้าพร้อม SSO ความปลอดภัย evals</span></div></div>
+<div class="cd"><h4><span class="ms" aria-hidden="true">bar_chart</span><span><small>STAGE 4</small>Scale <span class="th" style="font-size:11px;font-weight:400;color:#666">ขยาย</span></span></h4><div class="row"><div><b>ENGINEER</b>Maintains one shared codebase<span class="th">ดูแล codebase กลาง</span></div><span class="f">FDE</span><div><b>CONSULTANT</b>Sells the next engagement<span class="th">ขายงานถัดไป</span></div></div><div class="fs">FDE: Turns repeat fixes into product features<span class="th">เปลี่ยนสิ่งที่แก้ซ้ำเป็นฟีเจอร์</span></div></div></div>
+<div class="fm"><small>FORMULA · สูตร</small><p>FDE = ENGINEER'S HANDS × CONSULTANT'S EARS × A LOOP BACK TO PRODUCT<span class="th">FDE = มือของวิศวกร × หูของที่ปรึกษา × วงย้อนกลับเข้าผลิตภัณฑ์</span></p>
+<div class="m"><small>MEASURED BY · วัดด้วย</small> <i class="e">Engineer:</i> velocity · <i class="d">FDE:</i> customer outcome in production · <i class="c">Consultant:</i> billable hours</div></div>
+<p class="credit">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของ "What Is a Forward Deployed Engineer, Really?" โดย Prem Natarajan · ไอคอนเปลี่ยนเป็น Material Symbols · บนมือถือวงกลม Venn แสดงเป็นการ์ด</p></div>
+
+</body>
+</html>

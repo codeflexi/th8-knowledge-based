@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#data-architecture, #data-mesh, #data-fabric, #knowledge-graph, #data-governance]
-related: [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]]
+related: [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-04-genai-databases-nine-types]]
 ---
 
 # Data fabric vs data mesh vs knowledge graph — สามปัญหาที่ต่างกัน ทางที่ไหล ใครเป็นเจ้าของ และความหมาย
@@ -106,6 +106,9 @@ related: [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-12-conte
 - [[2026-11-17-medallion-architecture-three-infographics]] — วิวัฒนาการ warehouse → lake → lakehouse → mesh วางตำแหน่ง mesh ในประวัติศาสตร์
 - [[2026-11-17-gcp-lakehouse-reference-architecture]] — platform services ใน lakehouse นั้นทำหน้าที่แบบ fabric (governance, lineage, access)
 - [[2026-11-23-data-modelling-architecture-wheel]] — ลงลึกซี่ Data Mesh และเทียบกับ data fabric
+- [[2026-12-01-semantic-model-ontology-knowledge-graph]] — knowledge graph ใน data fabric
+- [[2026-12-02-end-to-end-data-mesh-architecture]] — mesh เทียบ fabric: mesh เน้นเจ้าของ fabric เน้นชั้นเชื่อมด้วย metadata
+- [[2026-12-04-genai-databases-nine-types]] — knowledge graph ในองค์กร
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

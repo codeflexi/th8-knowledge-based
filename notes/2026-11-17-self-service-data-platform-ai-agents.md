@@ -5,7 +5,7 @@ source_date: ไม่ทราบ
 captured: 2026-11-17
 type: image
 tags: [#data-architecture, #data-mesh, #self-service, #AI-agent, #data-governance, #lakehouse, #AI-ready-data]
-related: [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-strategic-information-architecture]]
+related: [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-strategic-information-architecture]], [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-anatomy-of-a-data-product]]
 ---
 
 # Data platform สองมุม — ใครเป็นเจ้าของ และใครช่วยทำงาน
@@ -225,6 +225,10 @@ related: [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-modern-
 - [[2026-11-18-enterprise-ai-platform-before-use-cases]] — ชั้น 1 ในมุม data platform ที่ผู้ใช้ต่อยอดเองได้
 - [[2026-11-18-six-layers-ai-governance]] — ชั้น 2 Data Foundation ในรูปเครื่องมือ
 - [[2026-11-19-strategic-information-architecture]] — platform ที่รองรับ curation และ semantic layer
+- [[2026-12-01-data-engineering-vs-ai-engineering]] — แพลตฟอร์มข้อมูลที่ป้อน AI agent
+- [[2026-12-02-end-to-end-data-mesh-architecture]] — ภาพแรกของโน้ตนั้นคือ mesh + marketplace ภาพนี้ขยายเป็น 4 โดเมนพร้อมการใช้ซ้ำข้ามโดเมน
+- [[2026-12-03-etl-elt-dbt-what-changed]] — self-service ต้องมีเจ้าของการแปลงที่ชัด
+- [[2026-12-04-anatomy-of-a-data-product]] — แพลตฟอร์มข้อมูลที่ agent ใช้เอง
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

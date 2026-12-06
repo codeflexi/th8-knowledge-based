@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6 agent design patterns · Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 1080×1350 white poster)
+   title centred: "6" black + "agent design patterns" blue; grey subtitle with the ticket
+   2 columns × 3 rows of panels: number badge (blue/teal/navy/light-blue/green-teal/blue) + coloured title, black one-liner, outlined "Use when" pill, then a flow:
+   1 oval #2048 → Classify → Draft reply → diamond tone OK? → yes Send / no stop
+   2 #2048 → diamond which type? → Refund flow · Tech support · Billing
+   3 #2048 → black split bar → Policy check · Sentiment · Fraud check → merge circle → Combine
+   4 oval #2048 → Orchestrator LLM → workers Look up order · Check policy · Draft reply → merge → Merged reply
+   5 generator Draft reply v1 → diamond evaluator pass? → yes Send; no loops back; critique text
+   6 #2048 → LLM Plan next step → Call a tool orders_api(2048) → Observe item: broken → diamond done? → yes Reply; no loop
+   legend row; rounded "Start simple" bar; source line; author footer */
+/* Shared look of the four AI Coach John posters: white, navy ink, royal blue + teal, soft blue fills, mono labels, gradient top rule, author footer */
+:root { --ink:#121c33; --muted:#5b6579; --bl:#2563d4; --bl-d:#1d4fb0; --bl-bg:#e7eefc; --te:#1597ad; --te-bg:#e1f3f6; --gr:#2a8f87; --gr-bg:#e0f2ef; --nv:#1d3a6e; --rule:#c9d3e3; --soft:#f3f6fb }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; color:var(--ink); background:#fff; font:14px/1.4 'Google Sans','Prompt',system-ui,sans-serif }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; display:inline-block; white-space:nowrap; font-feature-settings:'liga'; vertical-align:-4px; flex:none }
+.mono { font-family:ui-monospace,'SF Mono',Menlo,monospace }
+.th { display:block; font-size:.84em; color:var(--muted); font-weight:400; font-style:normal; letter-spacing:0; text-transform:none; font-family:'Google Sans','Prompt',system-ui,sans-serif }
+.topbar { height:8px; background:linear-gradient(90deg,#1b2b52,#2563d4 45%,#5bc3e0) }
+.page { max-width:1080px; margin:0 auto; padding:22px 22px 0 }
+h1 { margin:0; font-weight:800; letter-spacing:-.02em; line-height:1.02; font-size:clamp(32px,5.4vw,56px) }
+h1 .bl { color:var(--bl) }
+h1 .th { font-size:.4em; font-weight:600; margin-top:6px; color:var(--ink); letter-spacing:0 }
+.lead { color:var(--muted); font-size:19px; font-weight:500; margin:6px 0 0 }
+.pill { display:inline-block; border:1.5px solid var(--bl); color:var(--bl-d); background:#fff; border-radius:999px; padding:2px 10px; font-weight:600; font-size:13px; white-space:nowrap }
+.badge { width:30px; height:30px; border-radius:50%; background:var(--k,var(--bl)); color:#fff; display:inline-grid; place-items:center; font-weight:700; font-size:16px; flex:none }
+.foot { border-top:1px solid var(--rule); margin-top:18px; padding:12px 22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; max-width:1080px; margin-left:auto; margin-right:auto }
+.foot .av { width:46px; height:46px; border-radius:50%; background:var(--bl-bg); color:var(--bl); display:grid; place-items:center; border:2px solid var(--bl) }
+.foot b { font-size:19px }
+.foot .fl { background:var(--bl-bg); border-radius:999px; padding:6px 16px; font-weight:600 }
+.foot .rp { margin-left:auto; display:flex; gap:6px; align-items:center; font-size:17px }
+.credit { font-size:11.5px; color:var(--muted); text-align:center; margin:4px auto 16px; max-width:900px; padding:0 16px }
+
+h1 { text-align:center } h1 .k6 { color:var(--ink) }
+.lead { text-align:center }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 34px; margin-top:24px }
+.pn { display:grid; gap:6px; align-content:start }
+.pn .t { display:flex; gap:10px; align-items:center } .pn .t h2 { margin:0; font-size:25px; color:var(--k); font-weight:700 }
+.pn p { margin:0 } .pn .d { font-size:16.5px; padding-left:40px } .pn .d .th { font-size:.82em }
+.use { margin-left:40px; justify-self:start; border:1.5px solid var(--k); color:var(--k); background:var(--kb); border-radius:14px; padding:2px 14px; font-weight:600; font-size:14px }
+.use .th { display:inline; margin-left:6px }
+.fl { display:flex; align-items:center; gap:0; margin-top:12px; flex-wrap:wrap; row-gap:10px }
+.ov, .rc { border:2.5px solid var(--ink); border-radius:999px; padding:5px 10px; font-weight:700; background:#fff; text-align:center; font-size:14.5px }
+.rc { border-radius:6px; border-color:var(--k); background:var(--kb); border-width:2px }
+.rc small, .ov small { display:block; font-weight:500; font-size:11.5px; color:var(--muted) }
+.rc .mono { color:var(--bl-d); font-size:12.5px; display:block }
+.ar { width:16px; height:2px; background:var(--ink); position:relative; flex:none } .ar::after { content:""; position:absolute; right:-1px; top:-5px; border:6px solid transparent; border-left:7px solid var(--ink) }
+.dm { width:88px; height:62px; flex:none; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); background:var(--k); display:grid; place-items:center; position:relative }
+.dm::before { content:""; position:absolute; inset:3px; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); background:var(--kb) }
+.dm span { position:relative; font-size:12.5px; font-weight:700; text-align:center; line-height:1.1 }
+.yn { font-size:12px; color:var(--muted); font-weight:600; margin:0 2px }
+.qt { font-family:ui-monospace,monospace; color:var(--k); font-size:12.5px }
+.col { display:grid; gap:8px }
+.split { width:7px; align-self:stretch; background:var(--ink); border-radius:2px; flex:none; margin:0 4px }
+.merge { width:22px; height:22px; border-radius:50%; border:2.5px solid var(--ink); background:#fff; flex:none }
+.lb { font-weight:700; font-size:13px }
+.wk { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100% }
+.vstack { display:grid; justify-items:center; gap:6px; width:100% }
+.vstack .dn { color:var(--ink); font-size:20px }
+.crit { color:var(--k); font-weight:600; font-size:14px; margin-top:6px }
+.loop { color:var(--k); font-size:13px; font-weight:600; display:flex; gap:4px; align-items:center }
+.para { border:2px solid var(--k); background:var(--kb); transform:skewX(-12deg); padding:6px 16px; text-align:center }
+.para > * { transform:skewX(12deg); display:block }
+.stop { color:var(--k); font-weight:600; font-size:14px; margin-top:6px }
+.legend { display:flex; gap:26px; flex-wrap:wrap; justify-content:center; margin-top:28px; font-size:16px; align-items:center }
+.legend span { display:flex; gap:8px; align-items:center }
+.legend .o { width:44px; height:22px; border:2px solid var(--ink); border-radius:50% } .legend .r { width:44px; height:22px; border:2px solid var(--ink); border-radius:4px }
+.legend .d { width:24px; height:24px; border:2px solid var(--ink); transform:rotate(45deg) } .legend .s { width:7px; height:24px; background:var(--ink) } .legend .c { width:18px; height:18px; border:2px solid var(--ink); border-radius:50% }
+.simple { margin-top:18px; border:2px solid var(--bl); border-radius:22px; padding:10px 24px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center; align-items:center; font-size:21px; font-weight:700; color:var(--bl-d); background:#f5f8ff }
+.simple .s2 { color:var(--te) } .simple .s3 { color:var(--nv) } .simple .s4 { color:#3b9ad9 } .simple .s5 { color:var(--gr) } .simple i { font-style:normal; color:var(--ink); font-weight:400 }
+.src { text-align:center; color:var(--muted); font-size:13.5px; margin:12px 0 0 }
+@media (max-width:820px) { .grid { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:480px) { .pn .d, .use { margin-left:0; padding-left:0 } .wk { grid-template-columns:minmax(0,1fr) } .dm { width:84px; height:60px } }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+<main class="page">
+<h1><span class="k6">6</span> <span class="bl">agent design patterns</span><span class="th">6 รูปแบบออกแบบ agent</span></h1>
+<p class="lead">One support ticket through all six: "Order #2048 arrived broken"<span class="th">ตั๋วบริการลูกค้าใบเดียว ผ่านทั้งหกแบบ: "ออร์เดอร์ #2048 มาถึงแล้วแตก"</span></p>
+
+<div class="grid">
+ <div class="pn" style="--k:var(--bl);--kb:var(--bl-bg)">
+  <div class="t"><span class="badge">1</span><h2>Prompt chaining</h2></div>
+  <p class="d">Fixed steps, one after another<span class="th">ขั้นตายตัว ทำทีละขั้น</span></p>
+  <span class="use">Use when: the steps never change<span class="th">ใช้เมื่อขั้นตอนไม่เคยเปลี่ยน</span></span>
+  <div class="fl"><span class="ov">#2048</span><i class="ar"></i><span class="rc">Classify<small>จัดประเภท</small><span class="qt">"damaged"</span></span><i class="ar"></i><span class="rc">Draft reply<small>ร่างคำตอบ</small><span class="qt">"Sorry…"</span></span><i class="ar"></i><span class="dm"><span>tone OK?<br><small>น้ำเสียงโอเค?</small></span></span><span class="yn">yes</span><i class="ar"></i><span class="ov" style="border-color:var(--bl);background:var(--bl-bg)">Send<small>ส่ง</small></span></div>
+  <div class="fl" style="margin-top:4px;padding-left:46%"><span class="yn">no ↓</span><span class="ov">stop<small>หยุด</small></span></div>
+ </div>
+
+ <div class="pn" style="--k:var(--te);--kb:var(--te-bg)">
+  <div class="t"><span class="badge">2</span><h2>Routing</h2></div>
+  <p class="d">Sort it, then send to a specialist<span class="th">คัดแยก แล้วส่งให้ผู้เชี่ยวชาญ</span></p>
+  <span class="use">Use when: inputs fall into types<span class="th">ใช้เมื่อเรื่องแบ่งเป็นประเภท</span></span>
+  <div class="fl"><b class="lb">#2048</b><i class="ar"></i><span class="dm"><span>which type?<br><small>ประเภทไหน?</small></span></span><i class="ar"></i><span class="split" style="width:3px"></span>
+   <div class="col"><span class="rc">Refund flow<small>ทางคืนเงิน</small></span><span class="rc">Tech support<small>ฝ่ายเทคนิค</small></span><span class="rc">Billing<small>ฝ่ายบิล</small></span></div></div>
+ </div>
+
+ <div class="pn" style="--k:var(--nv);--kb:#e9edf6">
+  <div class="t"><span class="badge">3</span><h2>Parallelisation</h2></div>
+  <p class="d">Your code splits it; parts run at once<span class="th">code ของเราแยกงาน ทุกส่วนรันพร้อมกัน</span></p>
+  <span class="use">Use when: checks are independent<span class="th">ใช้เมื่องานตรวจไม่พึ่งกัน</span></span>
+  <div class="fl"><b class="lb">#2048</b><i class="ar"></i><span class="split"></span>
+   <div class="col"><span class="rc">Policy check<small>ตรวจนโยบาย</small></span><span class="rc">Sentiment<small>อารมณ์ลูกค้า</small></span><span class="rc">Fraud check<small>ตรวจการโกง</small></span></div><i class="ar"></i><span class="merge"></span><i class="ar"></i><span class="ov" style="border-color:var(--nv);background:#e9edf6">Combine<small>รวมผล</small></span></div>
+ </div>
+
+ <div class="pn" style="--k:#3b9ad9;--kb:#e5f1fa">
+  <div class="t"><span class="badge">4</span><h2>Orchestrator-workers</h2></div>
+  <p class="d">An LLM decides the subtasks as it goes<span class="th">LLM ตัดสินงานย่อยระหว่างทำ</span></p>
+  <span class="use">Use when: subtasks can't be known up front<span class="th">ใช้เมื่อรู้งานย่อยล่วงหน้าไม่ได้</span></span>
+  <div class="vstack"><div class="fl" style="margin:8px 0 0"><span class="ov">#2048</span><i class="ar" style="width:50px"></i><span class="rc" style="padding:8px 28px;font-size:16px">Orchestrator LLM<small>LLM หัวหน้า</small></span></div>
+   <span class="dn ms" aria-hidden="true">south</span><span class="lb" style="color:#3b9ad9;justify-self:start">workers · ผู้ทำงานย่อย</span>
+   <div class="wk"><span class="rc">Look up order<small>ค้นออร์เดอร์</small></span><span class="rc">Check policy<small>เช็กนโยบาย</small></span><span class="rc">Draft reply<small>ร่างคำตอบ</small></span></div>
+   <span class="merge"></span><span class="ov" style="border-color:#3b9ad9;background:#e5f1fa;padding:6px 40px">Merged reply<small>คำตอบรวม</small></span></div>
+ </div>
+
+ <div class="pn" style="--k:var(--gr);--kb:var(--gr-bg)">
+  <div class="t"><span class="badge">5</span><h2>Evaluator-optimizer</h2></div>
+  <p class="d">Draft, critique, redraft until it passes<span class="th">ร่าง วิจารณ์ ร่างใหม่ จนผ่าน</span></p>
+  <span class="use">Use when: there's a clear pass / fail bar<span class="th">ใช้เมื่อมีเกณฑ์ผ่าน/ไม่ผ่านชัด</span></span>
+  <div class="fl"><span class="rc"><small style="color:var(--gr)">generator</small>Draft reply v1<small>ร่างคำตอบ v1</small></span><i class="ar"></i><small style="color:var(--gr);font-weight:600;margin-right:4px">evaluator</small><span class="dm"><span>pass?<br><small>ผ่าน?</small></span></span><span class="yn">yes</span><i class="ar"></i><span class="ov" style="border-color:var(--gr);background:var(--gr-bg)">Send<small>ส่ง</small></span></div>
+  <span class="loop"><span class="ms" aria-hidden="true">undo</span>no → back to draft · ไม่ผ่าน กลับไปร่างใหม่</span>
+  <span class="crit">critique: "missing refund amount"<span class="th">คำวิจารณ์: "ลืมใส่ยอดเงินคืน"</span></span>
+ </div>
+
+ <div class="pn" style="--k:var(--bl);--kb:var(--bl-bg)">
+  <div class="t"><span class="badge">6</span><h2>Autonomous agent</h2></div>
+  <p class="d">The LLM loops: plan → tool → observe<span class="th">LLM วนเอง: วางแผน → ใช้เครื่องมือ → ดูผล</span></p>
+  <span class="use">Use when: steps can't be predicted<span class="th">ใช้เมื่อเดาขั้นตอนไม่ได้</span></span>
+  <div class="fl"><span class="ov">#2048</span><i class="ar"></i><span class="rc"><small style="color:var(--bl)">LLM</small>Plan next step<small>วางแผนขั้นถัดไป</small></span><i class="ar"></i><span class="rc">Call a tool<span class="mono">orders_api(2048)</span></span></div>
+  <div class="fl"><span class="ov" style="border-color:var(--bl);background:var(--bl-bg)">Reply<small>ตอบ</small></span><span class="yn">yes ←</span><span class="dm"><span>done?<br><small>เสร็จ?</small></span></span><span class="yn">←</span><span class="para"><b>Observe</b><span class="mono" style="color:var(--bl-d);font-size:12.5px">item: broken</span></span></div>
+  <span class="loop"><span class="ms" aria-hidden="true">undo</span>no → loop to plan · ยังไม่เสร็จ วนกลับไปวางแผน</span>
+  <span class="stop">stop rule: done, or max 10 turns<span class="th">กฎหยุด: เสร็จ หรือครบ 10 รอบ</span></span>
+ </div>
+</div>
+
+<div class="legend"><span><i class="o"></i>start / end · เริ่ม/จบ</span><span><i class="r"></i>step · ขั้น</span><span><i class="d"></i>check · ตรวจ</span><span><i class="s"></i>split · แยก</span><span><i class="c"></i>merge · รวม</span><span><span class="ms" aria-hidden="true">undo</span>loop back · วนกลับ</span></div>
+<div class="simple">Start simple: <span>chain</span><i>→</i><span class="s2">route</span><i>→</i><span class="s3">parallel</span><i>→</i><span class="s4">orchestrate</span><i>→</i><span class="s5">evaluate</span><i>→</i><span>agent</span><span class="th" style="width:100%;text-align:center">เริ่มจากง่าย: ต่อขั้น → คัดแยก → ทำพร้อมกัน → มีหัวหน้า → ตรวจแล้วแก้ → agent</span></div>
+<p class="src">Source: Anthropic, "Building effective agents" (Dec 2024) · example is illustrative<span class="th">แหล่ง: Anthropic (ธ.ค. 2024) · ตัวอย่างประกอบเท่านั้น</span></p>
+</main>
+<footer class="foot"><span class="av ms" aria-hidden="true">person</span><b>AI Coach John</b><span class="fl">Follow</span><span class="rp"><span class="ms" aria-hidden="true">repeat</span>Repost</span></footer>
+<p class="credit">ฉบับไทย–อังกฤษตามโครงและสีของ "6 agent design patterns" โดย AI Coach John (ProITBridge) · คำแปลไทยเป็นของเรา · ไม่ได้ใช้รูปถ่ายและโลโก้จริง</p>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GenAI Databases Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d1d1f;font-family:"Google Sans",Prompt,sans-serif}.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}.th{font-family:Prompt;font-weight:400}/* Layout spec (image 117, 800x960 portrait, cream #fbf9f1):
+ title "GENAI DATABASES" navy+teal heavy caps, subtitle "9 Database Types Used in AI Systems", teal rule.
+ 3-col grid: row1 = 01 Graph (green) | — | 02 Time-Series (blue); rows 2-3 = 09 Vector (yellow), 08 Streaming (navy) | centre circle with cloud+database | 03 Document (green), 04 Relational (cyan);
+ row4 = 07 Key-Value (green) | 06 Feature Stores (yellow) | 05 Data Warehouses (navy). Each card: rounded, 2px coloured border, tinted bg, number circle, title, icon top-right, rule, description. */
+body{background:#fbf9f1}
+.pg{max-width:900px;margin:0 auto;padding:32px 28px 26px}
+h1{text-align:center;margin:0;font-size:52px;font-weight:900;letter-spacing:1px;color:#13285a;line-height:1}
+h1 em{font-style:normal;color:#1f8f8a}
+.st{text-align:center;font-size:24px;font-weight:600;color:#13285a;margin-top:6px}
+.st .th{display:block;font-size:16px;color:#3d4c6b}
+.rule{width:260px;height:3px;background:#1f8f8a;margin:12px auto 22px;border-radius:2px}
+.gd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:16px}
+.cd{border:2px solid var(--k);background:var(--t);border-radius:14px;padding:12px 14px;position:relative}
+.cd .hd{display:flex;align-items:center;gap:10px}
+.cd .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--k);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+.cd h2{margin:0;font-size:21px;line-height:1.1;color:#13285a;flex:1}
+.cd h2 .th{display:block;font-size:13px;font-weight:500;color:#3d4c6b}
+.cd .ms{font-size:36px;color:var(--k)}
+.cd p{margin:10px 0 0;padding-top:8px;border-top:2px solid var(--k);font-size:15px;color:#1e2b45;line-height:1.35}
+.cd p .th{display:block;font-size:13px;color:#3d4c6b;margin-top:3px}
+.g1{--k:#2aa876;--t:#eef8f2}.g2{--k:#1f63c6;--t:#eef4fc}.g3{--k:#f0b400;--t:#fdf7e3}.g4{--k:#13285a;--t:#eef1f8}.g5{--k:#1fa3c9;--t:#eaf7fb}
+.hub{grid-column:2;grid-row:2/4;align-self:center;justify-self:center;width:100%;aspect-ratio:1;max-width:230px;border-radius:50%;border:3px solid #2aa876;background:#fff;display:grid;place-items:center;position:relative}
+.hub .ms{font-size:120px;color:#1f63c6}
+.hub .ms.db{position:absolute;font-size:70px;color:#f0b400;bottom:18%}
+.hub small{position:absolute;bottom:12%;font-family:Prompt;font-size:12px;color:#3d4c6b}
+.cr{margin-top:20px;font-family:Prompt;font-size:12.5px;color:#55607a;text-align:center}
+@media (max-width:760px){h1{font-size:34px}.gd{grid-template-columns:1fr}.gd>*{grid-column:1!important;grid-row:auto!important;order:var(--o)}.hub{max-width:160px}.hub .ms{font-size:80px}.hub .ms.db{font-size:46px}}
+.gd>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main class="pg"><h1>GENAI <em>DATABASES</em></h1><div class="st">9 Database Types Used in AI Systems<span class="th">ฐานข้อมูล 9 แบบที่ใช้ในระบบ AI</span></div><div class="rule"></div><div class="gd"><div class="cd g1" style="grid-column:1;grid-row:1;--o:2"><div class="hd"><span class="n">01</span><h2>Graph Databases<span class="th">ฐานข้อมูลกราฟ</span></h2><span class="ms" aria-hidden="true">hub</span></div><p>Capture relationships between entities for connected data reasoning.<span class="th">เก็บความสัมพันธ์ระหว่าง entity เพื่อให้เหตุผลบนข้อมูลที่เชื่อมกัน</span></p></div><div class="cd g2" style="grid-column:3;grid-row:1;--o:3"><div class="hd"><span class="n">02</span><h2>Time-Series Databases<span class="th">ฐานข้อมูลอนุกรมเวลา</span></h2><span class="ms" aria-hidden="true">schedule</span></div><p>Handle time-based data for monitoring trends and metrics.<span class="th">จัดการข้อมูลตามเวลา ติดตามแนวโน้มและ metric</span></p></div><div class="cd g3" style="grid-column:1;grid-row:2;--o:10"><div class="hd"><span class="n">09</span><h2>Vector Databases<span class="th">ฐานข้อมูลเวกเตอร์</span></h2><span class="ms" aria-hidden="true">scatter_plot</span></div><p>Store and retrieve embeddings for semantic similarity search.<span class="th">เก็บและค้น embedding ตามความหมาย</span></p></div><div class="cd g1" style="grid-column:3;grid-row:2;--o:4"><div class="hd"><span class="n">03</span><h2>Document Databases<span class="th">ฐานข้อมูลเอกสาร</span></h2><span class="ms" aria-hidden="true">description</span></div><p>Manage flexible, semi-structured data like JSON documents.<span class="th">จัดการข้อมูลกึ่งโครงสร้างที่ยืดหยุ่น เช่น JSON</span></p></div><div class="cd g4" style="grid-column:1;grid-row:3;--o:9"><div class="hd"><span class="n">08</span><h2>Streaming Databases<span class="th">ฐานข้อมูลสตรีมมิง</span></h2><span class="ms" aria-hidden="true">sensors</span></div><p>Process real-time data streams for instant insights and actions.<span class="th">ประมวลผลข้อมูลไหลแบบ real-time เพื่อเห็นและลงมือทันที</span></p></div><div class="cd g5" style="grid-column:3;grid-row:3;--o:5"><div class="hd"><span class="n">04</span><h2>Relational Databases<span class="th">ฐานข้อมูลเชิงสัมพันธ์</span></h2><span class="ms" aria-hidden="true">table_rows</span></div><p>Organize structured data with strong consistency and transactions.<span class="th">จัดข้อมูลมีโครงสร้าง ความสอดคล้องสูง รองรับธุรกรรม</span></p></div><div class="cd g1" style="grid-column:1;grid-row:4;--o:8"><div class="hd"><span class="n">07</span><h2>Key-Value Stores<span class="th">คลังคีย์-ค่า</span></h2><span class="ms" aria-hidden="true">key</span></div><p>Provide ultra-fast access to simple data using key mappings.<span class="th">เข้าถึงข้อมูลง่าย ๆ ได้เร็วมากด้วยกุญแจ</span></p></div><div class="cd g3" style="grid-column:2;grid-row:4;--o:7"><div class="hd"><span class="n">06</span><h2>Feature Stores<span class="th">คลัง feature</span></h2><span class="ms" aria-hidden="true">stacks</span></div><p>Serve and manage machine learning features for models.<span class="th">ให้บริการและจัดการ feature ของโมเดล ML</span></p></div><div class="cd g4" style="grid-column:3;grid-row:4;--o:6"><div class="hd"><span class="n">05</span><h2>Data Warehouses<span class="th">คลังข้อมูล</span></h2><span class="ms" aria-hidden="true">warehouse</span></div><p>Aggregate and analyze large-scale historical business data.<span class="th">รวมและวิเคราะห์ข้อมูลธุรกิจย้อนหลังปริมาณมาก</span></p></div><div class="hub" style="--o:1"><span class="ms" aria-hidden="true">cloud</span><span class="ms" aria-hidden="true" class="ms db">database</span></div></div><p class="cr">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของภาพ "GenAI Databases: 9 Database Types Used in AI Systems" ผู้เขียนไม่ระบุ · ไอคอนเปลี่ยนเป็น Material Symbols · TH8 · วัดก่อน ค่อยขยาย</p></main>
+
+</body>
+</html>

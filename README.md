@@ -6,6 +6,8 @@
 
 - **[เริ่มที่หน้าเว็บ TH8 Knowledge](https://codeflexi.github.io/th8-knowledge-based/)** — เข้าเส้นทางเรียนรู้, ทำงานกับทีม หรือดูข้อมูลสำหรับลูกค้า
 - **[แผนที่คลังฉบับต้นฉบับ](index.md)** — ดัชนีโน้ตและ hub ทั้งหมด
+- **[ROUTING.md](ROUTING.md)** — แผนที่คลังสำหรับคนและ AI: อ่านอะไรก่อน โฟลเดอร์ไหนแก้ได้ งานไหนใช้ skill ไหน
+- **[DECISIONS.md](DECISIONS.md)** — การตัดสินใจเรื่องวิธีทำงาน พร้อมวันที่และเหตุผล
 - **[หน้า TH8 สำหรับลูกค้า](portal/clients.md)** — บริการ, use cases และตัวอย่างที่ระบุสถานะหลักฐาน
 
 เว็บไซต์สร้างจากไฟล์ Markdown และ assets ใน repository นี้ด้วย Quartz และ GitHub Pages; ไฟล์ `content/` เป็น output ชั่วคราวที่สร้างตอน build

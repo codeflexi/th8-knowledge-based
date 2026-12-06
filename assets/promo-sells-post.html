@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>Which Promotion Sells</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#d5dcda;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--red:#b3261e;--red-s:#f9e3e1;--agt:#2b5cad;--agt-s:#e1eafa;--dark:#232a2e}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:44px 56px 32px;height:1350px;display:flex;flex-direction:column;gap:24px}
+.eb{font-size:18px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:52px;line-height:1.12;font-weight:600}
+h1 .en{display:block;font-size:26px;margin-top:6px;font-weight:500}
+.lead{margin:10px 0 0;font-size:19px;line-height:1.5;color:var(--muted)}
+.lead .en{display:block;font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--paper)}
+
+
+.pg{gap:18px}
+.bar{display:flex;flex-direction:column;gap:8px}
+.bar .cap{display:flex;justify-content:space-between;font-size:17px;font-weight:600}
+.bar .cap .en{font-size:13.5px;font-weight:400;margin-left:8px}
+.bar .tot{font-family:Inter;font-weight:700;font-size:22px}
+.track{display:flex;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.seg{display:flex;align-items:center;gap:12px;padding:0 18px;font-size:16px;font-weight:600}
+.seg b{font-family:Inter;font-size:26px}
+.seg .en{font-size:12.5px;display:block;font-weight:400}
+.s1{width:75%;background:var(--led-s);color:var(--led)}
+.s2{width:25%;background:var(--wht-s);color:var(--wht);border-left:2px dashed var(--wht)}
+.s2 .ms{font-size:34px}
+
+
+.pg{gap:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pnl{position:relative;height:540px;background:var(--paper);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.pnl svg{position:absolute;inset:0}
+.pt{position:absolute;left:20px;top:16px;font-size:21px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pt .en{font-size:14px;font-weight:500}.pt .dot{width:11px;height:11px;border-radius:50%}
+.nd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cir{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink)}
+.cir .ms{font-size:40px;color:var(--ink)}
+.cir .bd{position:absolute;top:-6px;right:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 16px Inter;color:#fff}
+.lb{font-size:15px;font-weight:600;white-space:nowrap;text-align:center;line-height:1.2}.lb .en{display:block;font-size:12px;font-weight:400}
+.tbl{position:absolute;left:50%;top:300px;transform:translate(-50%,-50%);width:360px;height:150px;border-radius:75px;background:#e9edec;border:1px solid var(--rule)}
+.cd{position:absolute;transform:translate(-50%,-50%);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 15px Inter,Prompt}
+.cd .ms{font-size:34px}
+.cd.a{width:86px;height:80px;background:var(--wht-s);border:2px solid var(--wht);color:var(--wht)}
+.cd.one{width:230px;height:104px;background:var(--led-s);border:2px solid var(--led);color:var(--led);flex-direction:row;gap:12px;font-size:17px;line-height:1.2}
+.cd.one .ms{font-size:48px}.cd.one .en{display:block;font-size:12.5px;color:var(--led)}
+.doc{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--led);color:var(--led);border-radius:999px;padding:6px 14px 6px 10px;font:600 14px Inter,Prompt;white-space:nowrap}
+.doc .ms{font-size:22px}
+.res{position:absolute;left:16px;right:16px;bottom:16px;border-radius:12px;padding:12px 14px;font-size:17px;font-weight:600;line-height:1.3;text-align:center}
+.res .en{display:block;font-size:13px;font-weight:400;margin-top:2px}
+.band{background:var(--dark);border-radius:18px;padding:20px 22px 24px;color:#fff}
+.band .h{font-size:24px;font-weight:600;margin:0 4px 16px;line-height:1.25}.band .h .en{display:block;color:#aeb9bd;font-size:14px;font-weight:400}
+.band .g{display:grid;grid-template-columns:repeat(4,1fr)}
+.band .g div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:17px;font-weight:500;line-height:1.25;border-left:1px solid #3c464b;padding:0 6px}
+.band .g div:first-child{border-left:0}
+.band .g .ms{font-size:42px;color:#9fd3bf}.band .g b{font-family:Inter;font-size:19px;font-weight:600}.band .g .en{display:block;font-size:12.5px;color:#aeb9bd;font-weight:400}
+
+.pg{gap:30px}
+.rw{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:16px 22px 20px}
+.pt{position:static;font-size:22px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pt .en{font-size:14px;font-weight:500}.pt .dot{width:11px;height:11px;border-radius:50%}
+.flow{display:grid;grid-template-columns:270px 50px 1fr;align-items:center}
+.ask{display:flex;align-items:center;gap:12px}
+.ask .av{flex:none;width:72px;height:72px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center}
+.ask .av .ms{font-size:42px}
+.bub{position:relative;background:var(--bg);border:1.5px solid var(--rule);border-radius:14px;padding:12px 14px;font-size:19px;font-weight:600;line-height:1.3}
+.bub .en{display:block;font-size:12px;font-weight:400}
+.bub small{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:2px}
+.arr{display:grid;place-items:center}.arr .ms{font-size:40px;color:#8a979c}
+.old{display:flex;align-items:center;gap:16px;background:var(--wht-s);border:2px solid var(--wht);border-radius:16px;padding:28px 20px}
+.tri{display:flex;gap:8px}
+.tri span.c{width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--wht);display:grid;place-items:center}
+.tri .ms{font-size:30px;color:var(--wht)}
+.old .ms.big{font-size:44px;color:var(--wht)}
+.old .t{font-size:20px;font-weight:600;color:var(--ink);line-height:1.3}.old .t .en{display:block;font-size:14px}
+.old .t b{color:var(--wht);font-family:Inter,Prompt}
+.scr{border:2px solid var(--led);border-radius:16px;padding:14px 16px 14px;background:var(--paper)}
+.scr .hd{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.pr{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--rule)}
+.pr .nm{font-size:17px;font-weight:600;line-height:1.2}.pr .nm .en{display:block;font-size:11.5px;font-weight:400}
+.pr .bar{height:22px;border-radius:11px;background:var(--bg);overflow:hidden}.pr .bar i{display:block;height:100%;border-radius:9px}
+.pr .tg{font-size:15.5px;font-weight:600;text-align:center;border-radius:999px;padding:3px 0;line-height:1.15}
+.pr .tg .en{display:block;font-size:10.5px;font-weight:400;color:inherit}
+.dec{margin-top:14px;display:flex;align-items:center;gap:10px;background:var(--led);color:#fff;border-radius:12px;padding:13px 16px;font-size:18px;font-weight:600}
+.dec .ms{font-size:26px}.dec .en{font-size:13px;color:#d6efe5;font-weight:400;margin-left:6px}
+.band{background:var(--dark);border-radius:18px;padding:20px 22px 24px;color:#fff}
+.band .h{font-size:24px;font-weight:600;margin:0 4px 16px;line-height:1.25}.band .h .en{display:block;color:#aeb9bd;font-size:14px;font-weight:400}
+.band .g{display:grid;grid-template-columns:repeat(4,1fr)}
+.band .g div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:17px;font-weight:500;line-height:1.25;border-left:1px solid #3c464b;padding:0 6px}
+.band .g div:first-child{border-left:0}
+.band .g .ms{font-size:42px;color:#9fd3bf}.band .g b{font-family:Inter;font-size:19px;font-weight:600}.band .g .en{display:block;font-size:12.5px;color:#aeb9bd;font-weight:400}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.q{font-size:23px;font-weight:600;line-height:1.3;max-width:760px}.q .en{display:block;font-size:16px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">TRADE SPEND · ยุค AI</div>
+    <h1 style="font-size:54px">เงินโปรโมชันก้อนไหน<br>ช่วยขายได้จริง<span class="en" style="font-size:25px">Which promotion money actually sells?</span></h1>
+  </div>
+  <div class="rw">
+    <div class="pt"><span class="dot" style="background:var(--wht)"></span>แบบเดิม<span class="en">Before</span></div>
+    <div class="flow"><div class="ask"><div class="av"><span class="ms">person</span></div><div class="bub"><small>CFO ถาม</small>โปรเดือนก่อน<br>คุ้มไหม<span class="en">Did last month&#39;s promos pay off?</span></div></div><div class="arr"><span class="ms">arrow_forward</span></div>
+      <div class="old">
+        <div class="tri"><span class="c"><span class="ms">handshake</span></span><span class="c"><span class="ms">campaign</span></span><span class="c"><span class="ms">account_balance</span></span></div>
+        <span class="ms big">hourglass_top</span>
+        <div class="t">แต่ละฝ่ายมีตัวเลขคนละมุม<br>รวมกันเสร็จใน <b>~1 สัปดาห์</b><span class="en">Each team holds part of the picture. A week to piece it together.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rw">
+    <div class="pt"><span class="dot" style="background:var(--led)"></span>ตอนนี้ ข้อมูลต่อกันครบ<span class="en">Now, data connected end to end</span></div>
+    <div class="flow"><div class="ask"><div class="av"><span class="ms">person</span></div><div class="bub"><small>CFO ถาม</small>โปรเดือนก่อน<br>คุ้มไหม<span class="en">Did last month&#39;s promos pay off?</span></div></div><div class="arr"><span class="ms" style="color:var(--led)">arrow_forward</span></div>
+      <div class="scr">
+        <div class="hd"><span>ยอดขายที่เพิ่มขึ้นต่อเงินที่จ่าย · lift per baht</span><span class="tag">ตัวอย่าง</span></div>
+        <div class="pr"><div class="nm">ซื้อ 2 ลดเพิ่ม<span class="en">Buy-2 discount</span></div><div class="bar"><i style="width:88%;background:var(--led)"></i></div><div class="tg" style="background:var(--led-s);color:var(--led)">คุ้ม<span class="en">pays off</span></div></div>
+        <div class="pr"><div class="nm">ขยายโปร 1 สัปดาห์<span class="en">1-week extension</span></div><div class="bar"><i style="width:45%;background:var(--wht)"></i></div><div class="tg" style="background:var(--wht-s);color:var(--wht)">พอตัว<span class="en">break-even</span></div></div>
+        <div class="pr"><div class="nm">ของแถม<span class="en">Free gift</span></div><div class="bar"><i style="width:14%;background:var(--red)"></i></div><div class="tg" style="background:var(--red-s);color:var(--red)">ไม่คุ้ม<span class="en">loses money</span></div></div>
+        <div class="dec"><span class="ms">event_available</span>ปีหน้า เพิ่มงบตัวแรก หยุดตัวสุดท้าย<span class="en">Fund the winner, stop the loser</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="h">งานของ IT ยุคนี้ วัดด้วยผลทางธุรกิจ<span class="en">IT in the AI era is measured by business outcomes</span></div>
+    <div class="g">
+      <div><span class="ms">trending_up</span><b>Net revenue</b>รายได้สุทธิโต<span class="en">grows</span></div>
+      <div><span class="ms">percent</span><b>Margin</b>กำไรดีขึ้น<span class="en">improves</span></div>
+      <div><span class="ms">payments</span><b>Cash</b>เงินกลับเร็วขึ้น<span class="en">comes back faster</span></div>
+      <div><span class="ms">handshake</span><b>Partner</b>คู่ค้าอยากทำงานด้วย<span class="en">wants to work with us</span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="q">ถ้าพรุ่งนี้ buyer ขอขยายโปรโมชัน<br>ทีมของคุณใช้ข้อมูลอะไรตัดสินใจ<span class="en">If a buyer asks to extend a promotion tomorrow, what data does your team decide with?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ตัวอย่างสมมติ</small></span></div>
+  </div>
+</div>
+</body></html>

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#quality-engineering, #AI-agent, #SDLC]
-related: [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-governance-stack-reliable-ai-agents]]
+related: [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-12-04-sdlc-to-adlc-artifact-chain]]
 ---
 
 # AI ใน Quality Engineering — ใช้ทั้งวงจร QA ไม่ใช่แค่เขียนเทสต์
@@ -229,6 +229,7 @@ AI ใน QA ควรทำหน้าที่แบบเดียวกั�
 - [[2026-11-16-levi-strauss-17-agents-sdlc]]: กรณีจริงของการใช้ agent ทั่ว SDLC
 - [[2026-11-23-ai-red-teaming-quick-guide]]: red teaming คือการทดสอบด้านความปลอดภัยของ AI ส่วนโน้ตนี้คือการใช้ AI ช่วยทดสอบซอฟต์แวร์ ทั้งสองใช้หลักเดียวกันว่าการทดสอบที่เคยจับปัญหาได้ต้องกลายเป็น regression ใน CI
 - [[2026-11-23-governance-stack-reliable-ai-agents]]: agent ที่สั่ง CI และอ่าน log ได้ ต้องอยู่ใต้ governance เดียวกัน
+- [[2026-12-04-sdlc-to-adlc-artifact-chain]] — ขยายขั้น Test เป็นวงจรคุณภาพเต็ม
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

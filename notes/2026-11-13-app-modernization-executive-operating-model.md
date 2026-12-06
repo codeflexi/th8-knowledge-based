@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-13
 type: infographic
 tags: [#enterprise-architecture, #modernization, #operating-model, #governance, #DevSecOps]
-related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-ea-operating-model-transformation]]
+related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-ea-operating-model-transformation]], [[2026-12-01-enterprise-agile-delivery-model]]
 ---
 
 # Enterprise Application Modernization — Executive Operating Model (ภาพ #1 ของซีรีส์)
@@ -205,6 +205,7 @@ portfolio rationalization 25–40% · technical debt index ลด 30–60% · de
 - **[[2026-11-13-first-30-days-diagnose-organisation]]:** scorecard ของการวินิจฉัย 30 วัน ใช้ KPI เทคนิค + ธุรกิจชุดเดียวกัน
 - **[[2026-11-13-ea-enterprise-operating-system]]:** operating model ของ EA เอง: ห้าชั้นสถาปนิก ของกลาง 8 อย่าง วงตัดสินใจ
 - [[2026-11-17-ea-operating-model-transformation]] — operating model ฝั่ง modernization เป็นกรณีเฉพาะของภาพนี้
+- [[2026-12-01-enterprise-agile-delivery-model]] — operating model ระดับผู้บริหารที่ครอบภาพนี้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Answer Path</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: three sample questions pass a router to the graph, the document base, or both; then the four cheaper steps and the person+agent layers */
+:root{--bg:#f3f5fa;--paper:#fff;--ink:#141b2d;--muted:#56607a;--rule:#d6dbe8;--alert:#b3261e;--alert-soft:#f9e3e1;--a:#2f55c8;--a-soft:#e3e9fb;--b:#1f7a78;--b-soft:#dff2f1;--c:#7a4bb5;--c-soft:#efe7f9}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1322;--paper:#161d30;--ink:#e6eaf5;--muted:#9fa8c2;--rule:#2b3450;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#8fa9f3;--a-soft:#1c2648;--b:#7fd0cd;--b-soft:#123030;--c:#c3a2ef;--c-soft:#2a2140; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1322;--paper:#161d30;--ink:#e6eaf5;--muted:#9fa8c2;--rule:#2b3450;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#8fa9f3;--a-soft:#1c2648;--b:#7fd0cd;--b-soft:#123030;--c:#c3a2ef;--c-soft:#2a2140; color-scheme: dark; }
+.en{display:block;font-family:"Google Sans",sans-serif;font-weight:400;color:var(--muted);font-size:.78em;line-height:1.35;margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em} .lead .en{font-size:.85em}
+.t{table-layout:fixed;width:100%}.t td,.t th{overflow-wrap:anywhere}
+.arr{text-align:center;color:var(--muted)}.arr .ms{font-size:28px}
+.rt{display:grid;grid-template-columns:minmax(0,1.2fr) 30px minmax(0,.7fr) 30px minmax(0,1fr);gap:8px;align-items:center;margin-top:12px}
+.qs,.dst{display:grid;gap:8px}
+.qs div{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--k);padding:8px 10px;font-size:14px}
+.qs small{display:block;color:var(--muted);font-size:12px}
+.k1{--k:var(--a)}.k2{--k:var(--b)}.k3{--k:var(--c)}
+.rtr{background:var(--ink);color:var(--paper);border-radius:12px;padding:14px;text-align:center;font-size:14px}
+.rtr .ms{font-size:30px}
+.rtr b{display:block;font-size:16px}
+.dst div{border:2px solid var(--k);background:var(--s);border-radius:10px;padding:8px 10px;font-size:14px}
+.dst b{display:block;color:var(--k)}
+.s1{--k:var(--a);--s:var(--a-soft)}.s2{--k:var(--b);--s:var(--b-soft)}.s3{--k:var(--c);--s:var(--c-soft)}
+.steps{list-style:none;margin:10px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps li{counter-increment:s;padding:12px 10px;border-right:1px solid var(--rule);font-size:14.5px}
+.steps li:last-child{border-right:0}
+.steps li::before{content:counter(s);display:block;font-weight:700;font-size:22px;color:var(--a)}
+@media (max-width:820px){.rt{grid-template-columns:1fr}.arr .ms{transform:rotate(90deg)}.steps{grid-template-columns:1fr 1fr}.steps li{border-bottom:1px solid var(--rule)}}
+@media (max-width:600px){.lay th:nth-child(2),.lay td:nth-child(2){display:none}}
+.rt>*,.steps>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero"><span class="eyebrow">Ontology KG · Content KB · Query router</span>
+<h1>คำถามต่างแบบ ต้องตอบคนละทาง<span class="en">The right answer path for every question</span></h1>
+<p class="lead">แชตบอตฝ่ายเคลมของบริษัทประกันตอบเรื่องเงื่อนไขได้ แต่รวมยอดเคลมผิด เพราะใช้ทางค้นเอกสารกับทุกคำถาม <span class="tag">ตัวอย่างสมมติ</span><span class="en">Relationships and totals need a graph; passages need a document index.</span></p>
+<div class="rt" role="img" aria-label="คำถามสามแบบผ่าน router ไปที่ ontology graph คลังเอกสาร หรือทั้งสองทาง">
+<div class="qs"><div class="k1">"ลูกค้ารายนี้มีกรมธรรม์ที่มีผลกี่ฉบับ ยอดเคลมรวมปีนี้เท่าไร"<small>ตัวตน ความสัมพันธ์ ยอดรวม · identity, relations, totals</small></div><div class="k2">"เงื่อนไขข้อไหนพูดเรื่องน้ำท่วม"<small>ข้อความในเอกสาร · single facts, passages</small></div><div class="k3">"ลูกค้ารายนี้เคลมน้ำท่วมได้ไหม"<small>ต้องใช้ทั้งสอง · needs both</small></div></div>
+<div class="arr" aria-hidden="true"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+<div class="rtr"><span class="ms" aria-hidden="true">alt_route</span><b>Query router</b>ส่งคำถามไปทางที่ตอบได้ดีที่สุด ตามสิทธิ์ผู้ถาม</div>
+<div class="arr" aria-hidden="true"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+<div class="dst"><div class="s1"><b>Ontology KG</b>กราฟความสัมพันธ์ ยอดรวม กฎ</div><div class="s2"><b>Content KB</b>เอกสารที่ตัดท่อนและแท็กแล้ว</div><div class="s3"><b>ทั้งสอง ผ่าน entity tags</b>เอกสารติดป้ายด้วยสิ่งในกราฟ</div></div>
+</div></section>
+<section><h2>ทำให้ถูกลง จนอยู่ในเฟสแรกได้<span class="en">Cheaper to build, so it isn't pushed to phase 2</span></h2>
+<ol class="steps"><li>เริ่มจาก ontology template ที่เข้ากับองค์กร<span class="en">Start from a template</span></li><li>ใส่คำและความสัมพันธ์จาก business glossary<span class="en">Seed from the glossary</span></li><li>ดึงความสัมพันธ์เชิงเทคนิคจาก schema metadata lineage<span class="en">Pull from schemas and lineage</span></li><li>Ontology Agent ตรวจและสร้างกราฟ SME อนุมัติ<span class="en">Agent validates, SMEs sign off</span></li></ol></section>
+<section><h2>ทุกชั้น คนคู่กับ agent<span class="en">Every layer pairs a person with an agent</span></h2>
+<table class="t lay"><thead><tr><th>ชั้น</th><th>คน · agent</th><th>ประตูควบคุม</th></tr></thead><tbody>
+<tr><td>Execution<span class="en">agents act</span></td><td>Policy owners · Consuming agents</td><td>Approval gate</td></tr>
+<tr><td>Context / router</td><td>Data stewards · Router agent</td><td>Access policy</td></tr>
+<tr><td>Ontology KG + Content KB</td><td>SME reviewers · Ontology Agent</td><td>Review → approve</td></tr>
+<tr><td>Knowledge sources</td><td>Business SMEs (Excel) · Authoring agent</td><td>SME edits the draft</td></tr>
+<tr><td>Ingestion pipeline</td><td>Data owners · Ingestion agents</td><td>Source sign-off</td></tr></tbody></table>
+<p class="cap">คนถือความหมายและทุกการตัดสินใจ agent ทำงานปริมาณ เกณฑ์ผ่านมาจากกฎของโดเมน ไม่ใช่จากโมเดล</p></section>
+<section><h2>ระวัง<span class="en">Watch out</span></h2><div class="cautions"><div class="caution"><span class="h"><span class="ms" aria-hidden="true">alt_route</span>router ส่งผิดทาง</span><p>รวมยอดจากเอกสารได้คำตอบผิดแบบเนียน ทดสอบ router แยก<span class="en">Test the router on its own</span></p></div><div class="caution"><span class="h"><span class="ms" aria-hidden="true">event_busy</span>เลื่อนไปเฟสสอง</span><p>เฟสสองมักไม่มา เริ่มขอบเขตเล็กในเฟสแรก<span class="en">Phase 2 rarely comes</span></p></div><div class="caution"><span class="h"><span class="ms" aria-hidden="true">person_off</span>ไม่มีเจ้าของ</span><p>สร้างครั้งเดียวต้องมีคนดูแลต่อ<span class="en">Build once, someone owns it</span></p></div></div></section>
+<section><div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ · คำถามจริง 20 ข้อ<span class="en">Start tomorrow</span></h3><div class="fields"><div class="fd"><span>ต้องการกราฟ</span>ความสัมพันธ์ ยอดรวม</div><div class="fd"><span>ต้องการเอกสาร</span>ข้อความ เงื่อนไข</div><div class="fd"><span>ต้องการทั้งสอง</span>กองไหนตอบผิดบ่อย</div></div></div></section>
+<section class="close"><p class="q">โครงการ AI ถัดไปของคุณ จะเริ่มจากชั้นความรู้ที่มีอยู่ หรือเริ่มใหม่อีกครั้ง<span class="en">Will your next AI project start with a knowledge layer, or rebuild it again?</span></p><p class="src">ที่มา: "The right answer path for every question" ผู้เขียนไม่ระบุ (ภาพ + โพสต์ LinkedIn) · ฉากประกันเป็นตัวอย่างสมมติ · TH8 · วัดก่อน ค่อยขยาย</p></section>
+</main>
+
+</body>
+</html>

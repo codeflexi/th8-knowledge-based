@@ -1,7 +1,7 @@
 ---
 title: Hub — ทำงานกับ AI agent ให้ไว้ใจได้
 type: hub
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [#hub, #agentic-AI, #AI-coding, #AI-governance, #observability]
 ---
 
@@ -179,6 +179,8 @@ tags: [#hub, #agentic-AI, #AI-coding, #AI-governance, #observability]
 - reviewer agent ควรส่งเรื่องให้คนในอัตราเท่าไรจึงจะไว้ใจได้ ต้องวัดจากงานจริง
 
 ## หัวข้อที่เกี่ยวข้อง
+- [[2026-12-04-agent-wrong-answers-three-context-gaps]] — agent ตอบผิดเพราะขาด context สามชั้น: ความหมาย ความเชื่อถือ ขั้นตอน
+- [[2026-12-04-workflow-vs-agent-refund]] — เลือก workflow หรือ agent: ใครเลือกขั้นถัดไป และขั้นที่ขยับเงินต้องเป็นโค้ดกับคน
 [[hub-ai-adoption]] · [[hub-system-design]] · [[hub-data-platform]] · [[hub-banking]]
 
 ## แหล่ง
@@ -194,3 +196,25 @@ IBM Technology (YouTube, พ.ย. 2026)
 - [[2026-11-30-project-planning-6-steps-ai-era]] — 6 ขั้นวางแผนโครงการ — ยังใช้ได้ในยุค AI แต่เปลี่ยนจังหวะ
 - [[2026-11-30-fde-decision-making-framework]] — กรอบตัดสินใจของ Forward Deployed Engineer — จากโจทย์ยุ่ง ๆ สู่ระบบ AI ที่ใช้งานจริง
 - [[2026-12-01-supply-chain-agentic-architecture]] — Supply-chain-centric agentic architecture — ทำ AI S&OP ให้ถึง production ด้วยสูตรล็อก ข้อมูลหลัก และด่านกระทบยอด
+- [[2026-12-01-assess-before-building-ai-agent]] — ก่อนสร้าง AI agent ประเมินก่อนว่าองค์กรแก้อะไรไปแล้ว — 5 ความสามารถ และ Reuse · Adapt · Build · Acquire
+- [[2026-12-01-ai-guardrails-working-layers]] — AI Guardrails ทำงานอย่างไร — 6 ด่านจาก prompt เสี่ยงถึงคำตอบที่ปลอดภัย และเทคนิค 4 แบบ
+- [[2026-12-01-agentic-sandbox-pattern]] — Sandbox pattern: แยก · แคบ · ทิ้ง · ดู — จำกัดความเสียหายเมื่อ agent รันโค้ดและเรียกเครื่องมือ
+- [[2026-12-01-what-is-agentic-ai-loop]] — เป้า · หา · แผน · วน · ออก: วง agent 7 ขั้นพร้อม memory, guardrails, human review
+- [[2026-12-01-controlling-hallucinations-agentic-ai]] — หา · คิด · ตรวจ · กั้น · ดู · เรียน: 6 ชั้นคุม hallucination ใน agent
+- [[2026-12-02-agentic-memory-short-long-term]] — Agentic Memory: ความจำระยะสั้น (context window) กับระยะยาว 4 แบบ ภายใน harness พร้อมตัวเลขต้นทุนทบต้น
+- [[2026-12-02-agentic-harness-case-study]] — Agentic Harness: วงสั่ง เรียก ตรวจ ลองใหม่ รอบ LLM และกับดักของการให้โมเดลตรวจตัวเอง
+- [[2026-12-02-agent-evolution-mcp-api-identity]] — จาก chatbot สู่ agent: harness, MCP บน API, ตัวตนของ agent (3 ภาพ)
+- [[2026-12-02-ai-skills-context-engineering-data-architecture]] — สามชั้นของ AI ที่ใช้ได้จริง: ทักษะ · บริบทหกช่องสี่ท่า · สถาปัตยกรรมข้อมูลเจ็ดแบบ (ตัวอย่างผู้ช่วยเลื่อนนัด รพ.)
+- [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — จาก AS-IS สู่ TO-BE แล้วสร้างด้วย harness กลางและ RAG ที่กรองสิทธิ์ในขั้นค้น (ตัวอย่างระบบเบิกค่าใช้จ่าย)
+- [[2026-12-03-systematic-ai-backend-solo-work]] — ระบบหลังบ้าน AI ของคนทำงานคนเดียว — รับงานจุดเดียว ความจำอยู่ในโฟลเดอร์ รสนิยมเป็น agent ตรวจ
+- [[2026-12-03-second-brain-para-code-ai-era]] — Second Brain ยุค AI — PARA และ CODE ต้องปรับอะไร เมื่อ AI อ่านโน้ตแทนเรา
+- [[2026-12-03-ontology-connective-tissue-agentic-ai]] — Ontology เป็น connective tissue: ความหมายร่วมที่ทำให้ RAG, knowledge graph, MCP, skills เข้าใจองค์กรเดียวกัน
+- [[2026-12-03-enterprise-ready-ai-agent]] — Enterprise-ready AI agent (Vaibhav Aggarwal): ห้าวงรอบ orchestrator และ controlled autonomy
+- [[2026-12-03-agent-delegation-architecture]] — Agent Delegation Architecture: ส่งงาน ไม่ส่งกุญแจทั้งพวง
+- [[2026-12-03-agent-policy-decision-point]] — Agent Policy Decision Point: agent เสนอ PDP ตัดสิน PEP บังคับ
+- [[2026-12-03-ai-agent-security-control-map]] — AI Agent Security Control Map — ตรวจสามประตูและแปดด้านก่อนให้สิทธิ์ agent เพิ่ม
+- [[2026-12-03-shared-enterprise-ontology-agents]] — Shared enterprise ontology สำหรับ agent (Josephine Joyce & Prashanth Bhat): protocol เชื่อม ontology จัดความหมาย · เส้นทางคำขอเจ็ดขั้น
+- [[2026-12-03-ontology-knowledge-layer-answer-path]] — Answer path: ontology KG สำหรับความสัมพันธ์ KB สำหรับเอกสาร router เลือกทาง
+- [[2026-12-04-six-agent-design-patterns]] — 6 agent design patterns — เลือกแบบที่ง่ายที่สุดที่งานยังผ่าน
+- [[2026-12-04-sdlc-to-adlc-artifact-chain]] — From SDLC to ADLC — artifact chain เป็นหลักฐานตรวจสอบ
+- [[2026-12-04-context-engineering-one-page]] — Context engineering หน้าเดียว — หกช่องในหน้าต่าง และสี่วิธีคุม

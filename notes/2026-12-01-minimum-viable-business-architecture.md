@@ -146,6 +146,9 @@ tags: [#business-architecture, #value-stream, #capability-map, #data, #organizat
 - [[hub-enterprise-architecture]]
 
 ---
+- [[2026-12-02-ea-reference-model-smart-manufacturing]] — ถ้าทำไม่ไหวทั้งหกชั้น เริ่มจากสี่ชั้นขั้นต่ำ
+- [[2026-12-02-ea-reference-model-cj-express]] — เริ่มสี่ชั้นขั้นต่ำถ้าหกชั้นหนักเกิน
+- [[2026-12-03-who-defines-value-stakeholders]] — ร่างธุรกิจแรกที่เริ่มจาก value stream
 
 ## ภาคผนวก
 

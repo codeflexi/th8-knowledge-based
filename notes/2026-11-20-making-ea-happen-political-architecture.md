@@ -5,7 +5,7 @@ source_date: 2026
 captured: 2026-11-20
 type: infographic + article
 tags: [#enterprise-architecture, #business-architecture, #architecture-governance, #ARB, #stakeholder-management, #decision-rights]
-related: [[2026-11-12-architecture-lifecycle-management]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-20-ea-enabled-ai-architecture-overview]]
+related: [[2026-11-12-architecture-lifecycle-management]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-04-ai-enabled-ea-practice]]
 ---
 
 # Making EA Happen — สถาปัตยกรรมที่ดีพังเพราะคน ต้องแมป "ระบบที่ทำให้เปลี่ยนได้" ด้วย
@@ -174,6 +174,7 @@ Strategy → Business outcomes → Value streams → Business capabilities → G
 - [[2026-11-20-capability-based-initiative-roadmap]] — ห่วงโซ่ strategy → capability → roadmap ลงทุน
 - [[2026-11-19-value-stream-in-enterprise-architecture]] — ชั้น value stream ในห่วงโซ่ business architecture
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — EA ต้องเร่ง ไม่ใช่แค่คุม; โน้ตนี้บอกว่าการเร่งต้องผ่านคน
+- [[2026-12-04-ai-enabled-ea-practice]] — ทำ workflow ได้ แต่ EA จะถูกใช้หรือไม่ยังขึ้นกับการเมืองในองค์กร
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

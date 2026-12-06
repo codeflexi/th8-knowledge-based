@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-13
 type: infographic
 tags: [#FinOps, #governance, #investment, #enterprise-architecture, #AI-adoption]
-related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-finance-systems-modernization]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-why-ea-fails-to-influence-decisions]]
+related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-finance-systems-modernization]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-why-ea-fails-to-influence-decisions]], [[2026-12-03-ea-value-realization-governance]]
 ---
 
 # FinOps & Economics — กรอบการรับรู้มูลค่าทางการเงินจากการลงทุนเทคโนโลยี
@@ -209,6 +209,7 @@ rightsizing compute $9.8M · savings plans & reservations $7.6M · ล้าง�
 - [[2026-11-20-ai-agent-cost-context-engineering]] — หลักต้นทุนต่อหน่วย ตรงกับ cost per successful task
 - [[2026-11-23-ea-function-influences-ceo-cio-cfo]] — ฝั่ง EA ที่ต้องผูกกับ value realization ที่ฝ่ายการเงินรับรอง
 - [[2026-11-23-why-ea-fails-to-influence-decisions]] — ฝั่ง FinOps/TBM ที่ภาพบอกให้ผูก
+- [[2026-12-03-ea-value-realization-governance]] — วิธีวัดเงินต่อหน่วยและผูกพอร์ต ใช้เติม KPI ฝั่งผลลัพธ์
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

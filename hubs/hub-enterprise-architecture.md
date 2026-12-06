@@ -1,7 +1,7 @@
 ---
 title: Hub — Enterprise Architecture
 type: hub
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [#hub, #enterprise-architecture]
 ---
 
@@ -13,6 +13,8 @@ tags: [#hub, #enterprise-architecture]
 
 **Infographic:** [enterprise-architecture-infographic.html](../assets/enterprise-architecture-infographic.html) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)
 
+**Capability map รายอุตสาหกรรม L1–L4 (ร่างของเรา, ไทย/อังกฤษ):** [การผลิต](../assets/2026-12-04-manufacturing-capability-map.html) · [ธนาคารในเอเชีย + Thought Machine](../assets/asia-bank-capability-map-l1-l4.html) · [ซื้อมาขายไป / นำเข้าเครื่องดื่ม + ERP](../assets/trading-distribution-capability-map-l1-l4.html) ([CSV](../assets/trading-distribution-capability-map-l1-l4.csv)) · [ค้าปลีกแบบ CJ Express + SAP S/4HANA, POS, WMS, TMS, Prediction](../assets/cj-retail-capability-map-l1-l4.html) ([CSV](../assets/cj-retail-capability-map-l1-l4.csv) · [ออนไลน์](https://claude.ai/artifact/RkuifXGs3MCPUe6gHVMo96)) · [ผลิตและจำหน่ายอาหาร/เครื่องดื่มแบบโอวัลติน + SAP, MES, QMS, WMS, TMS, DMS, Prediction](../assets/ovaltine-fnb-capability-map-l1-l4.html) ([CSV](../assets/ovaltine-fnb-capability-map-l1-l4.csv) · [ออนไลน์](https://claude.ai/artifact/Mw1pp7UHSDxxHQXrGJhqUc)) · [Biotech / biopharma + SAP, ELN, LIMS, MES, eQMS, CTMS, RIM, Prediction](../assets/biotech-capability-map-l1-l4.html) ([CSV](../assets/biotech-capability-map-l1-l4.csv) · [ออนไลน์](https://claude.ai/artifact/DApoUUaFWWFTaDsbsvXo1n)) · [รับเหมาก่อสร้าง + SAP, BIM/CDE, P6, Estimating, Field & QHSE, EAM, Prediction](../assets/construction-capability-map-l1-l4.html) ([CSV](../assets/construction-capability-map-l1-l4.csv) · [ออนไลน์](https://claude.ai/artifact/MVCmhWGj3S4jCEjXhcsAE7)) · [โรงพยาบาลเอกชน + HIS/EMR, LIS, RIS/PACS, Pharmacy, Billing & claims, SAP, CRM, Prediction](../assets/healthcare-capability-map-l1-l4.html) ([CSV](../assets/healthcare-capability-map-l1-l4.csv) · [ออนไลน์](https://claude.ai/artifact/D6iBpTyUZ9mf3uH2JsmDeS)) — ป้ายช่องทาง Mobile / Open API / Ops Portal / AI Agent / core
+
 ## ภาพรวมจากทุกโน้ตในหัวข้อนี้
 EA ที่ได้ผลมี 4 ชิ้นต่อกัน (ความเห็น จากการรวมโน้ตด้านล่าง)
 ```
@@ -23,6 +25,7 @@ EA ที่ได้ผลมี 4 ชิ้นต่อกัน (ความ
 **ซีรีส์ย่อย:** [[hub-aieaf-esms-series]] — 6 ตอนของ AIEAF/ESMS อ่านต่อกันพร้อมจุดที่ขัดกัน
 
 ## ลำดับการอ่านที่แนะนำ
+- [[2026-12-04-ba-60-questions-by-stage]] — 60 คำถามของ BA ตามช่วงโครงการ ใช้เติมงาน AS-IS → TO-BE และ workshop requirement
 1. [[2026-11-11-eea-part20-capability-maturity-coherence]] — หลักคิด: แต่ละ capability โตคนละจังหวะได้ แต่ต้องยืนบนฐานเดียวกัน
 2. [[2026-11-11-retail-business-capability-architecture-pl]] — ใช้จริง: ไล่จากปัญหากำไรลงไปถึงระบบ แล้วกลับขึ้นมาเป็นตัวเลข P&L
 3. [[2026-11-11-ea-15-second-pitch-boardroom]] — สื่อสารขึ้น: อธิบาย EA ให้บอร์ดเข้าใจใน 15 วินาที
@@ -83,6 +86,17 @@ EA ที่ได้ผลมี 4 ชิ้นต่อกัน (ความ
 - [[2026-12-01-gears-of-business-value]] — The Gears of Business Value — จากคุณค่าที่สัญญา สู่คุณค่าที่ส่งมอบจริง
 - [[2026-12-01-ea-bpm-principles-in-ai-era]] — หลักการ EA และ BPM ยังใช้ได้ในยุค AI ไหม — สังเคราะห์ 14 กรอบที่ถอดบทเรียน
 - [[2026-12-01-ea-technology-blueprint-value-engineering]] — Enterprise Architecture & Technology Blueprint — จาก 400 แอป สู่เครื่องมือสร้างมูลค่าที่วัดได้
+- [[2026-12-01-five-ways-assess-ea-maturity]] — ประเมิน EA: คำถาม · หลักฐาน · ซ้ำ — แยก maturity ของทีม EA กับของสถาปัตยกรรมองค์กร
+- [[2026-12-01-enterprise-agile-delivery-model]] — Enterprise Agile Delivery: แกน · เส้น · เจ้าของ — แกน Scrum เล็ก รอบนอกกว้าง เจ้าของเดียวต่อการตัดสินใจ
+- [[2026-12-02-agile-bpm-framework]] — Agile BPM: เลิกทำ BPM ให้แข็ง ทำงานปรับกระบวนการเป็นคิวและรอบ พร้อม governance เบา
+- [[2026-12-02-ea-reference-model-smart-manufacturing]] — EA reference model โรงงานอัจฉริยะ: ผลลัพธ์บนหัว · หกชั้นต่อกัน · ฐานรากคือการตัดสินใจ
+- [[2026-12-02-ea-reference-model-cj-express]] — EA reference model ฉบับร้านค้าปลีก (ตัวอย่าง CJ Express): ผลลัพธ์ที่ชั้นวาง · สาขาต่อสำนักงานใหญ่ · เปิดเร็วต้องตัดสินใจชัด
+- [[2026-12-03-ai-native-enterprise-h2l-ontology]] — AI-Native Enterprise: แปลงความรู้คนเป็นบริบทให้ AI ด้วย enterprise ontology ก่อนปรับระบบเก่า
+- [[2026-12-03-ea-value-realization-governance]] — EA value realization framework: ผูกการตัดสินใจสถาปัตยกรรมกับเงินลงทุนและผลที่วัดได้ · 11 KPI · แผนกู้ 90 วัน
+- [[2026-12-03-who-defines-value-stakeholders]] — Who Defines Value? — stakeholder และ value proposition ก่อนปรับ value stream (ตัวอย่าง AP)
+- [[2026-12-04-capability-based-budgeting]] — Capability-Based Budgeting — เชื่อมกลยุทธ์กับงบด้วย capability
+- [[2026-12-04-ai-enabled-ea-practice]] — AI ใน EA practice: workflow ครบวง · agent เฉพาะทาง · digital twin 7 ชั้น
+- [[2026-12-04-manufacturing-ea-ai-agents]] — EA โรงงานผลิต + AI agent: Why-What-How · Applications & Fit · ร่าง capability L1–L4
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Business capability]] · [[glossary#Technical maturity]] · [[glossary#Enterprise coherence]] · [[glossary#Shared enterprise foundations]] · [[glossary#Local vs enterprise optimization]] · [[glossary#KPI evidence]] · [[glossary#Business capability architecture]] · [[glossary#Capability heatmap]] · [[glossary#Economics of transformation]] · [[glossary#Enterprise Architect vs Solution Architect]] · [[glossary#Governance as a Service / Shift-left]] · [[glossary#Gold layer]] · [[glossary#Semantic model]] · [[glossary#Data mesh]] · [[glossary#Federated governance]] · [[glossary#Architecture Review Board (ARB)]] · [[glossary#Architecture Decision Record (ADR)]] · [[glossary#Idempotency]] · [[glossary#Saga / Compensating transaction]]

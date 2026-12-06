@@ -299,6 +299,9 @@ tags: [#AI-adoption, #leadership, #AI-native, #change-management, #organization-
 - [[2026-11-16-ai-agent-reference-architecture]] — โครง agent ระดับองค์กร: โมเดลเสนอ policy นอกโมเดลอนุญาต
 
 ---
+- [[2026-12-01-nine-ai-pilot-debts-fde]] — AI theater คืออาการของหนี้ demo-driven scope
+- [[2026-12-01-accountability-without-authority-ai-handoff]] — DRI และ AI theater: เจ้าของที่ไม่มีอำนาจคือการแสดง
+- [[2026-12-04-ai-shaped-organization-roles-merge]] — องค์กร AI-native และสัดส่วนคน กระบวนการ เทคโนโลยี
 
 ## ภาคผนวก
 

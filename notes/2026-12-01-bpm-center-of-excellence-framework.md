@@ -163,6 +163,8 @@ tags: [#BPM, #center-of-excellence, #operating-model, #process-governance, #busi
 - [[hub-enterprise-architecture]]
 
 ---
+- [[2026-12-02-agile-bpm-framework]] — CoE เป็นคนตั้งกติกาเบา ๆ และทีมข้ามฝ่ายในภาพนี้
+- [[2026-12-03-digital-twin-simulation-agent]] — มี simulation และ digital twin ขององค์กรเป็นเครื่องมือหนึ่ง
 
 ## ภาคผนวก
 

@@ -376,6 +376,12 @@ tags: [#data-governance, #AI-ready-data, #data-mesh, #semantic-layer, #AI-govern
 - [[2026-11-24-ai-build-order-pilot-production-scale]] — ลำดับสร้าง AI 3 stage: semantic layer และ DQ ถูกเลื่อนไป stage scale เพราะต้องรอ owner (A3)
 
 ---
+- [[2026-12-02-end-to-end-data-mesh-architecture]] — federated computational governance คือ governance ที่บังคับด้วยระบบ
+- [[2026-12-02-judgement-work-agent-governance-controls]] — หัวข้อ data governance ที่ business case ต้องเลือก
+- [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] — data governance ยุค AI ที่ master data เป็นหนึ่งหัวข้อ
+- [[2026-12-03-data-governance-to-ai-governance]] — data governance ฐานเดิมรองรับชั้น AI แนวคิดเดียวกัน
+- [[2026-12-03-five-pillars-modern-data-career]] — เสา Governance ละเอียดขึ้น
+- [[2026-12-04-anatomy-of-a-data-product]] — governance ยุค AI
 
 ## ภาคผนวก
 

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic AI Loop Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source 800x960 portrait, white). Title "What is [Agentic AI] ?" with green bar left and blue highlight box; brand top-right (not reproduced).
+   Main column: 7 rounded boxes with a grey left tile (number in black circle + label), coloured border/fill: 1 green, 2 blue, 3 purple, 4 green, 5 blue, 6 purple, 7 green; dotted down arrows between.
+   Boxes 4–7 sit inside a dashed rounded frame labelled "AGENT LOOP" (black pill); dashed back-arrow from 7 to 4 on the left ("next step"). Labels: "plan", "repeats until exit", "not yet".
+   Right column cards with dark headers aligned to rows: Memory (row 4, read/write ↔), Guardrails (row 5, constrains ←), Goal completion (row 6, "goal met" green arrow), Human review (row 7, red dashed "blocked" / "resume"). */
+:root{--bg:#ffffff;--ink:#141414;--muted:#555;--g:#e8f3ec;--gB:#3f8a5a;--b:#e9f1fb;--bB:#3a6fb0;--p:#f2ecfa;--pB:#7b55b8;--tile:#d8e3dc;--blue:#2f63c4}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111;--ink:#eee;--muted:#aaa;--g:#16301f;--b:#162338;--p:#251c36;--tile:#2a3a30; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#111;--ink:#eee;--muted:#aaa;--g:#16301f;--b:#162338;--p:#251c36;--tile:#2a3a30; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:13px;line-height:1.3}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.th{display:block;font-family:"Prompt",sans-serif;color:var(--muted);font-size:.84em;font-weight:400;margin-top:1px}
+.rp{max-width:820px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-right,0px)) 18px max(14px,env(safe-area-inset-left,0px));display:grid;gap:10px}
+h1{margin:0;font-size:40px;font-weight:800;border-left:5px solid #2e9a62;padding-left:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+h1 mark{background:var(--blue);color:#fff;border-radius:6px;padding:0 10px}
+h1 .th{font-size:15px;width:100%;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 150px;column-gap:14px;row-gap:0;align-items:center}
+.box{grid-column:1;display:grid;grid-template-columns:96px minmax(0,1fr);border:1.5px solid var(--bc);background:var(--bf);border-radius:8px;overflow:hidden;min-height:88px}
+.g{--bc:var(--gB);--bf:var(--g)}.b{--bc:var(--bB);--bf:var(--b)}.p{--bc:var(--pB);--bf:var(--p)}
+.tile{background:var(--tile);display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;font-size:13.5px;margin:6px;border-radius:6px}
+.tile .n{width:30px;height:30px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-weight:700}
+.tile .th{font-size:10.5px}
+.ct{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px;flex-wrap:wrap;font-size:14px}
+.ct .ms{font-size:34px;color:#2b5d8f}
+.ct .it{display:grid;justify-items:center;gap:3px;font-size:12.5px;text-align:center}
+.ct .it .th{font-size:10px}
+.ct .tc{width:100%;text-align:center;color:var(--gB);font-weight:600;font-size:12.5px;margin-top:-6px}
+.chk{display:grid;gap:4px;font-size:14px}
+.chk span::before{content:"☐ ";color:var(--pB)}
+.dia{border:2px solid var(--pB);background:#e6dcf6;color:#141414;padding:10px 22px;clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);font-weight:700}
+.arw{grid-column:1;text-align:center;font-size:11px;color:var(--muted);height:24px;display:flex;align-items:center;justify-content:center;gap:8px}
+.arw::before{content:"⋮";font-size:16px;color:var(--ink)}
+.loop{grid-column:1/-1;border:1.5px dashed #888;border-radius:14px;padding:22px 0 10px 26px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;column-gap:14px;align-items:center}
+.loop .tag{position:absolute;top:-14px;left:12px;background:#141414;color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px}
+.loop .back{position:absolute;left:6px;top:60px;bottom:40px;width:14px;border:1.5px dashed var(--ink);border-right:0;border-radius:6px 0 0 6px}
+.loop .back em{position:absolute;left:-2px;top:58%;font-size:9.5px;font-style:normal;color:var(--muted);transform:rotate(-90deg);transform-origin:left;white-space:nowrap}
+.side{grid-column:2;border:1.5px solid var(--sc);border-radius:8px;overflow:hidden;text-align:center;font-size:11.5px;position:relative;background:var(--bg)}
+.side b{display:block;background:var(--sc);color:#fff;padding:5px;font-size:13px}
+.side .ms{font-size:30px;margin:6px 0 2px;color:#2b5d8f}
+.side p{margin:0 6px 6px}
+.side .th{font-size:9.5px}
+.side i{position:absolute;left:-14px;top:50%;font-style:normal;font-size:10px}
+.mem{--sc:#5d4f7c}.gr{--sc:#2f5b4d}.gc{--sc:#2f5b4d}.hr{--sc:#7a3b2b}
+.hr .row{display:flex;justify-content:center;gap:6px}.hr .row .ms{font-size:24px}
+.link{grid-column:2;font-size:10.5px;text-align:center;color:var(--muted);padding:2px 0}
+.link.ok{color:var(--gB);font-weight:700}.link.bad{color:#c0392b;font-weight:700}
+.credit{margin:0;font-size:11px;color:var(--muted)}
+@media (max-width:760px){
+ h1{font-size:28px}
+ .grid,.loop{grid-template-columns:1fr}
+ .loop{padding-left:10px}
+ .loop .back{display:none}
+ .side,.link{grid-column:1}
+ .box{grid-template-columns:78px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<h1>What is <mark>Agentic AI</mark> ?<span class="th">Agentic AI คืออะไร</span></h1>
+<div class="grid">
+  <div class="box g"><div class="tile"><span class="n">1</span>Goal<span class="th">เป้าหมาย</span></div><div class="ct"><span class="ms">person_pin</span><span style="font-size:16px">Weekly sales dashboard<span class="th">dashboard ยอดขายประจำสัปดาห์</span></span></div></div>
+  <span></span>
+  <div class="arw"></div><span></span>
+  <div class="box b"><div class="tile"><span class="n">2</span>Gather context<span class="th">เก็บบริบท</span></div><div class="ct"><span class="it" style="text-align:left;justify-items:start">Salesforce ⇢<br>Sales targets ⇢<span class="th">ยอดขาย · เป้าขาย</span></span><span class="it"><span class="ms">folder</span>Context<span class="th">บริบท</span></span></div></div>
+  <span></span>
+  <div class="arw"></div><span></span>
+  <div class="box p"><div class="tile"><span class="n">3</span>Draft plan<span class="th">ร่างแผน</span></div><div class="ct"><span class="ms">checklist</span><span class="chk"><span>Query</span><span>Chart</span><span>Dashboard</span></span></div></div>
+  <span></span>
+  <div class="arw">plan · แผน</div><span></span>
+
+  <div class="loop"><span class="tag">AGENT LOOP</span><span class="back" aria-hidden="true"><em>next step</em></span>
+    <div class="box g"><div class="tile"><span class="n">4</span>Act<span class="th">ลงมือ</span></div><div class="ct"><span class="it"><span class="ms">terminal</span>Terminal</span><span class="it"><span class="ms">query_stats</span>BigQuery</span><span class="it"><span class="ms">code</span>Python</span><span class="it"><span class="ms">bar_chart</span>Power BI</span><span class="tc">Tool calls · เรียกเครื่องมือ</span></div></div>
+    <div class="side mem"><i>⇠⇢</i><b>Memory</b><span class="ms">database</span><p>State, decisions<span class="th">สถานะ การตัดสินใจ</span></p></div>
+    <div class="arw">repeats until exit · วนจนกว่าจะออก</div><span class="link">read / write</span>
+    <div class="box b"><div class="tile"><span class="n">5</span>Collect results<span class="th">เก็บผล</span></div><div class="ct"><span class="it"><span class="ms">table</span>Data</span><span class="it"><span class="ms">show_chart</span>Chart</span><span class="it"><span class="ms" style="color:#2e9a62">check_circle</span>Status</span><span class="it"><span class="ms" style="color:#d9534f">cancel</span>Error</span></div></div>
+    <div class="side gr"><i>⇠</i><b>Guardrails</b><span class="ms">shield_lock</span><p>Permissions, policies<span class="th">สิทธิ์ นโยบาย</span></p></div>
+    <div class="arw"></div><span class="link">constrains · จำกัด</span>
+    <div class="box p"><div class="tile"><span class="n">6</span>Evaluate<span class="th">ประเมิน</span></div><div class="ct"><span class="ms">search</span>⇢<span class="dia">Goal met?</span><span class="th" style="width:100%;text-align:center">บรรลุเป้าหรือยัง</span></div></div>
+    <div class="side gc"><i style="color:#3f8a5a">⇢</i><b>Goal completion</b><span class="ms">monitoring</span><p>Dashboard delivered<span class="th">ส่ง dashboard</span></p></div>
+    <div class="arw">not yet · ยังไม่ถึง</div><span class="link ok">↑ goal met · บรรลุ &nbsp; <span class="bad">↓ blocked · ติดขัด</span></span>
+    <div class="box g"><div class="tile"><span class="n">7</span>Update plan<span class="th">ปรับแผน</span></div><div class="ct"><span class="ms">fact_check</span><span class="it">Retry<span class="th">ลองใหม่</span></span><span class="it">Swap tool<span class="th">เปลี่ยนเครื่องมือ</span></span><span class="it">Human input<span class="th">ขอคนช่วย</span></span><span class="it">Stop<span class="th">หยุด</span></span></div></div>
+    <div class="side hr"><i style="color:#c0392b">⇠</i><b>Human review</b><span class="row"><span class="ms">person_check</span><span class="ms" style="color:#2e9a62">check_circle</span><span class="ms" style="color:#d9534f">cancel</span></span><p>Resolve, approve<span class="th">แก้ อนุมัติ → resume ทำต่อ</span></p></div>
+  </div>
+</div>
+<p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "What is Agentic AI?" โดย ByteByteGo · ไม่ใช้โลโก้ ByteByteGo และโลโก้เครื่องมือ (ใช้ชื่อและไอคอนทั่วไปแทน) · Thai–English rebuild of the original layout</p>
+</main>
+
+</body>
+</html>

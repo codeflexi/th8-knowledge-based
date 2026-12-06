@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills Context Data</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: one patient request travels down three floors — people's skills, the context window (six slots drawn to token scale), the data platform —
+   then each floor opens up: 9-skill climb, 4 context moves, 7 data patterns chosen by workload. Hospital-teal, slot-blue, data-amber. */
+:root{--bg:#f2f6f6;--paper:#ffffff;--ink:#14272b;--muted:#566a6e;--rule:#d3dfe0;
+ --a:#0f766e;--a-soft:#dcf1ee;--b:#2f5fb3;--b-soft:#e2ebfa;--c:#b06d12;--c-soft:#f8ecd9;--alert:#b3261e;--alert-soft:#fbe4e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1a1c;--paper:#172426;--ink:#e6f0f0;--muted:#9fb3b6;--rule:#2b3d40;
+ --a:#5cc8bb;--a-soft:#163a37;--b:#8fb0ee;--b-soft:#1c2a45;--c:#e3a95a;--c-soft:#3a2c17;--alert:#ef7a6c;--alert-soft:#3d1f1b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f1a1c;--paper:#172426;--ink:#e6f0f0;--muted:#9fb3b6;--rule:#2b3d40;
+ --a:#5cc8bb;--a-soft:#163a37;--b:#8fb0ee;--b-soft:#1c2a45;--c:#e3a95a;--c-soft:#3a2c17;--alert:#ef7a6c;--alert-soft:#3d1f1b; color-scheme: dark; }
+.en{display:block;font-size:.8em;color:var(--muted);font-weight:400;font-family:'Google Sans',system-ui,sans-serif}
+h1 .en{font-size:.5em;margin-top:8px;line-height:1.3}
+h2 .en{font-size:.6em;margin-top:2px}
+.ask{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 16px;margin:18px 0 10px;flex-wrap:wrap}
+.ask .ms{font-size:28px;color:var(--a)}
+.ask b{font-size:18px}
+.ask .meta{margin-left:auto;font-size:13px;color:var(--muted)}
+.floors{display:grid;gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--paper)}
+.fl{display:grid;grid-template-columns:200px minmax(0,1fr);border-top:1px solid var(--rule)}
+.fl:first-child{border-top:0}
+.fl .nm{padding:14px 16px;background:var(--fs);border-right:3px solid var(--fc)}
+.fl .nm .k{font-size:12px;font-weight:700;color:var(--fc);letter-spacing:.03em}
+.fl .nm b{display:block;font-size:18px;line-height:1.3}
+.fl .bd{padding:14px 16px;font-size:15px}
+.fl .bd p{margin:0 0 6px}
+.slots{display:grid;gap:5px;margin-top:6px}
+.slot{display:grid;grid-template-columns:22px 170px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px}
+.slot .n{width:22px;height:22px;border-radius:50%;background:var(--b);color:#fff;font-size:12px;display:grid;place-items:center;font-weight:700}
+.slot .bar{height:14px;border-radius:4px;background:var(--b-soft);position:relative;overflow:hidden}
+.slot .bar i{position:absolute;inset:0 auto 0 0;background:var(--b);border-radius:4px}
+.slot .v{font-variant-numeric:tabular-nums;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+.result{display:inline-flex;gap:8px;align-items:center;margin-top:8px;background:var(--a-soft);border:1px solid var(--a);border-radius:999px;padding:4px 12px;font-size:14px}
+.result .ms{color:var(--a);font-size:18px}
+.climb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.tier{border-radius:12px;padding:14px;background:var(--ts);border:1px solid var(--tc)}
+.tier .k{font-size:12px;font-weight:700;color:var(--tc);letter-spacing:.03em}
+.tier h3{margin:2px 0 10px;font-size:17px}
+.tier ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tier li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;font-size:14.5px;line-height:1.35}
+.tier li .no{font-weight:700;color:var(--tc);font-variant-numeric:tabular-nums}
+.tier li small{display:block;color:var(--muted);font-size:12.5px}
+.t1{min-height:0}.t2{min-height:0}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.mv{padding:12px 14px 14px;border-right:1px solid var(--rule)}
+.mv:last-child{border-right:0}
+.mv .ms{font-size:26px;color:var(--b)}
+.mv b{display:block;font-size:18px;margin-top:4px}
+.mv p{margin:6px 0 0;font-size:14.5px}
+.mv .sc{margin-top:8px;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:6px}
+.pick{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper)}
+.pick th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink);padding:8px}
+.pick td{border-bottom:1px solid var(--rule);padding:9px 8px;vertical-align:top}
+.pick td:first-child b{display:block;font-size:15.5px}
+.pick .grp td{background:var(--c-soft);font-weight:700;color:var(--c);font-size:13px;padding:6px 8px}
+.pick .hos{color:var(--muted);font-size:13.5px}
+.scroll{overflow-x:auto}
+.warns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.warn{border:1px solid var(--alert);background:var(--alert-soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.warn b{display:block;color:var(--alert);margin-bottom:4px}
+.check{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:6px 16px}
+.check .row{display:grid;grid-template-columns:28px 190px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline;font-size:14.5px}
+.check .row:last-child{border-bottom:0}
+.check .box{width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;display:inline-block}
+.check .row b{font-size:15px}
+.close{border-top:2px solid var(--ink);padding-top:14px;font-size:17px}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+@media(max-width:860px){.climb{grid-template-columns:minmax(0,1fr)}.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.mv:nth-child(2){border-right:0}.mv:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+@media(max-width:620px){.fl{grid-template-columns:minmax(0,1fr)}.fl .nm{border-right:0;border-bottom:3px solid var(--fc)}.slot{grid-template-columns:22px minmax(0,1fr) 44px}.slot .bar{grid-column:2/4;grid-row:2}.slot .v{grid-row:1;grid-column:3}.moves{grid-template-columns:minmax(0,1fr)}.mv{border-right:0;border-bottom:1px solid var(--rule)}.warns{grid-template-columns:minmax(0,1fr)}.check .row{grid-template-columns:28px minmax(0,1fr)}.check .row span:last-child{grid-column:2}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">AI skills · Context engineering · Data architecture</p>
+ <h1>prompt ดีแล้ว แต่ AI ยังพลาด ให้ดูสามชั้นนี้<span class="en">A good prompt is not enough: check these three layers</span></h1>
+ <p class="lead">โรงพยาบาลเอกชนให้ AI ช่วยคนไข้เลื่อนนัดผ่าน LINE คำขอเดียววิ่งผ่านสามชั้น ชั้นไหนพร่อง คำตอบก็พลาด <span class="tag">ตัวอย่างสมมติ</span><span class="en">One patient request passes through three layers. A gap in any layer shows up as a wrong answer.</span></p>
+ <div class="ask"><span class="ms" aria-hidden="true">chat</span><div><b>"ขอเลื่อนนัดทันตกรรมเป็นวันศุกร์"</b><span class="en">"Please move my dental appointment to Friday"</span></div><span class="meta">คำขอเดียว · One ask</span></div>
+ <div class="floors">
+  <div class="fl" style="--fc:var(--a);--fs:var(--a-soft)"><div class="nm"><span class="k">ชั้น 1 · PEOPLE</span><b>ทักษะของทีม<span class="en">Team skills</span></b></div><div class="bd"><p>ทีมเขียนได้ไหมว่าผู้ช่วยมีบทบาทอะไร ห้ามทำอะไร และใครตรวจกรณีพิเศษ เช่น คนไข้ที่ต้องงดยาก่อนทำฟัน</p><span class="en">Can the team state the assistant's role, its limits, and who reviews the exceptions?</span></div></div>
+  <div class="fl" style="--fc:var(--b);--fs:var(--b-soft)"><div class="nm"><span class="k">ชั้น 2 · CONTEXT</span><b>สิ่งที่โมเดลเห็น<span class="en">What the model reads</span></b></div><div class="bd"><p>หกช่องในหน้าต่างบริบท ยาวตามสัดส่วน token รวม 6.2K จาก 128K <span class="tag">ตัวเลขตัวอย่างจากต้นฉบับ</span></p>
+   <div class="slots" id="slots"></div>
+   <span class="result"><span class="ms" aria-hidden="true">check_circle</span>จองศุกร์ 9:30 · Booked Fri 9:30</span></div></div>
+  <div class="fl" style="--fc:var(--c);--fs:var(--c-soft)"><div class="nm"><span class="k">ชั้น 3 · DATA</span><b>สถาปัตยกรรมข้อมูล<span class="en">Data architecture</span></b></div><div class="bd"><p>ช่องว่างนัดต้องสดทันที ส่วนรายงานอัตราเลื่อนนัดรายเดือนรอได้ งานต่างกันจึงเก็บข้อมูลต่างกัน</p><span class="en">Free slots must be live; the monthly reschedule report can wait. Different workloads, different storage.</span></div></div>
+ </div>
+ <p class="cap">คำช่วยจำ: ฐานก่อนเครื่องมือ · ข้อมูลพอดีช่อง · เลือกสถาปัตยกรรมตามงาน · Remember: foundations before tools · the right info at the right size · architecture by workload</p>
+</section>
+
+<section>
+ <h2>ชั้น 1: เก้าทักษะ ปีนจากฐานขึ้นยอด<span class="en">Layer 1: nine skills, climbed from the base</span></h2>
+ <p>เครื่องมือเปลี่ยนทุกเดือน ทักษะเบื้องหลังอยู่นานกว่า ต้นฉบับเรียงให้เรียนสามขั้น <span class="tag">ลำดับเป็นความเห็นผู้ทำ</span><span class="en">Tools change monthly; the skills behind them last. The source orders them in three tiers (author's opinion).</span></p>
+ <div class="climb">
+  <div class="tier" style="--tc:var(--c);--ts:var(--c-soft)"><span class="k">FOUNDATION</span><h3>ฐาน<span class="en">Foundation</span></h3><ol>
+   <li><span class="no">01</span><span>เขียนคำสั่งให้ชัด: บทบาท ข้อจำกัด รูปแบบคำตอบ<small>Advanced Prompt Engineering</small></span></li>
+   <li><span class="no">02</span><span>ตรวจข้อมูลก่อนเชื่อและก่อนลงมือ<small>AI-Powered Research &amp; Qualification</small></span></li>
+   <li><span class="no">03</span><span>คนตรวจ เติมบริบท และตัดสินสุดท้าย<small>Human-AI Collaboration &amp; Judgment</small></span></li></ol></div>
+  <div class="tier" style="--tc:var(--b);--ts:var(--b-soft)"><span class="k">SYSTEMS</span><h3>ระบบ<span class="en">Systems</span></h3><ol>
+   <li><span class="no">04</span><span>ต่อเครื่องมือเป็นงานที่ทำซ้ำได้<small>AI Workflow Automation</small></span></li>
+   <li><span class="no">05</span><span>มอบงานหลายขั้นที่ต้องใช้เครื่องมือและการคิด<small>AI Agents</small></span></li>
+   <li><span class="no">06</span><span>ให้ AI อ่านเอกสารของบริษัทเอง<small>RAG &amp; Private Knowledge Bases</small></span></li></ol></div>
+  <div class="tier" style="--tc:var(--alert);--ts:var(--alert-soft)"><span class="k">GROWTH + TRUST</span><h3>เติบโตและความไว้ใจ<span class="en">Growth + trust</span></h3><ol>
+   <li><span class="no">07</span><span>เล่าข้อมูลเป็นเรื่องธุรกิจ<small>Data Analysis &amp; Storytelling</small></span></li>
+   <li><span class="no">08</span><span>เนื้อหาที่คนและ AI search หาเจอและเชื่อ (AEO)<small>AI Content Creation &amp; AEO</small></span></li>
+   <li><span class="no">09</span><span>ปกป้องข้อมูล ลดคำตอบมั่ว ใช้อย่างรับผิดชอบ<small>Ethics, Privacy &amp; Risk Awareness</small></span></li></ol></div>
+ </div>
+ <p class="cap">ในฉากโรงพยาบาล ข้อ 09 เริ่มพร้อมข้อ 01 เพราะเป็นข้อมูลคนไข้ภายใต้ PDPA (ความเห็น) · In a hospital, skill 09 starts with skill 01 (our view).</p>
+</section>
+
+<section>
+ <h2>ชั้น 2: สี่ท่าคุมหน้าต่างบริบท<span class="en">Layer 2: four moves that manage the window</span></h2>
+ <p>ใส่ทุกอย่างไม่ได้ เพราะแพงขึ้น ช้าลง และของสำคัญจมหาย สี่ท่านี้มาจากการจัดกลุ่มของ LangChain (2025)<span class="en">Adding everything raises cost, slows replies and buries what matters. The four moves follow LangChain (2025).</span></p>
+ <div class="moves">
+  <div class="mv"><span class="ms" aria-hidden="true">edit_note</span><b>Write · จดไว้ข้างนอก</b><p>เก็บโน้ตไว้นอกหน้าต่าง เรียกใช้ทีหลัง<span class="en">Save notes outside the window.</span></p><p class="sc">จด "คนไข้ชอบช่วงเช้า" ลงความจำ</p></div>
+  <div class="mv"><span class="ms" aria-hidden="true">filter_alt</span><b>Select · หยิบที่เกี่ยว</b><p>ดึงเฉพาะข้อมูลที่งานนี้ใช้<span class="en">Pull in only what's relevant.</span></p><p class="sc">นโยบาย 1 จาก 12 ส่วน: แจ้งก่อน 24 ชม.</p></div>
+  <div class="mv"><span class="ms" aria-hidden="true">compress</span><b>Compress · ย่อ</b><p>สรุปบทสนทนาเก่า เก็บสิ่งที่ตัดสินแล้ว<span class="en">Summarise old turns, keep decisions.</span></p><p class="sc">18 รอบ → 1 สรุป (9.6K → 1.3K ในภาพ)</p></div>
+  <div class="mv"><span class="ms" aria-hidden="true">call_split</span><b>Isolate · แยกงาน</b><p>งานที่ทำแยกได้ ให้ sub-agent มีบริบทของตัวเอง<span class="en">Give separate tasks their own context.</span></p><p class="sc">sub-agent เช็กสิทธิ์ประกันแยกต่างหาก</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>ชั้น 3: เลือกสถาปัตยกรรมข้อมูลตามงาน<span class="en">Layer 3: pick the data pattern by workload</span></h2>
+ <p>เจ็ดแบบไม่ได้แข่งกัน หลายแบบใช้ร่วมกันได้ เช่น mesh บน lakehouse<span class="en">The seven patterns are not rivals; many combine, such as a mesh built on a lakehouse.</span></p>
+ <div class="scroll"><table class="pick">
+  <thead><tr><th>แบบ · Pattern</th><th>เหมาะกับงาน · Fits</th><th>ในโรงพยาบาล (ตัวอย่าง)</th></tr></thead>
+  <tbody>
+  <tr class="grp"><td colspan="3">เก็บและวิเคราะห์ · Store &amp; analyse</td></tr>
+  <tr><td><b>Data Warehouse</b>คลังข้อมูลที่จัดแล้ว</td><td>รายงาน BI ด้วย schema และ SQL</td><td class="hos">รายงานอัตราเลื่อนนัดรายเดือน</td></tr>
+  <tr><td><b>Data Lake</b>ทะเลสาบข้อมูลดิบ</td><td>ข้อมูลดิบทุกชนิด log ไฟล์ ML</td><td class="hos">บันทึกแชตและไฟล์สแกนเก็บไว้ใช้ภายหลัง</td></tr>
+  <tr><td><b>Data Lakehouse</b>รวมสองอย่าง</td><td>BI และ ML บนที่เดียว ใช้ Delta Lake / Iceberg</td><td class="hos">ลดการก๊อปข้อมูลระหว่าง lake กับ warehouse</td></tr>
+  <tr class="grp"><td colspan="3">เจ้าของและการเชื่อม · Ownership &amp; connection</td></tr>
+  <tr><td><b>Data Mesh</b>แต่ละฝ่ายเป็นเจ้าของ</td><td>องค์กรใหญ่หลายทีม ข้อมูลเป็น product</td><td class="hos">ฝ่ายนัดหมายดูแลข้อมูลนัดของตัวเอง</td></tr>
+  <tr><td><b>Data Fabric</b>เชื่อมหลายแหล่ง</td><td>ข้อมูลกระจาย cloud on-prem SaaS</td><td class="hos">เชื่อม HIS ระบบนัด และ CRM ผ่าน metadata</td></tr>
+  <tr class="grp"><td colspan="3">ความเร็ว · Speed</td></tr>
+  <tr><td><b>Lambda</b>batch + stream</td><td>ต้องทั้งประวัติแม่นและผลเร็ว</td><td class="hos">ยอดรายวันแม่น และสถานะคิวสด</td></tr>
+  <tr><td><b>Kappa</b>stream ทางเดียว</td><td>event-driven เล่น event เก่าซ้ำได้</td><td class="hos">ช่องว่างนัดอัปเดตทุกครั้งที่มีคนจอง</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+ <h2>ระวังก่อนเอาไปใช้<span class="en">Before you use it</span></h2>
+ <div class="warns">
+  <div class="warn"><b>ภาพทักษะเป็นโฆษณาหลักสูตร</b>ลำดับเก้าข้อเป็นความเห็นของผู้ทำ ไม่ใช่ผลวิจัย<span class="en">The skills image advertises a certification; the order is opinion.</span></div>
+  <div class="warn"><b>ตัวเลข token เป็นตัวอย่าง</b>6.2K จาก 128K ผู้ทำระบุเองว่าสมมติ ปัญหาจริงเกิดเมื่อ agent ทำงานหลายสิบรอบ<span class="en">Token figures are illustrative; real pressure comes from long agent runs.</span></div>
+ </div>
+</section>
+
+<section>
+ <h2>ลองกับ AI หนึ่งตัวพรุ่งนี้<span class="en">Try it on one AI tomorrow</span></h2>
+ <div class="check">
+  <div class="row"><span class="box"></span><b>1 คำสั่งระบบ · System prompt</b><span>บทบาทและกฎเขียนไว้ที่ไหน ใครอนุมัติ</span></div>
+  <div class="row"><span class="box"></span><b>2 ความจำ · Memory</b><span>ความชอบของผู้ใช้เก็บที่ไหน ลบได้ไหม</span></div>
+  <div class="row"><span class="box"></span><b>3 เอกสาร · Retrieved docs</b><span>ดึงจากระบบไหน ฉบับล่าสุดหรือเปล่า</span></div>
+  <div class="row"><span class="box"></span><b>4 เครื่องมือ · Tools + results</b><span>ข้อมูลสดแค่ไหน มาจาก stream หรือ batch</span></div>
+  <div class="row"><span class="box"></span><b>5 ประวัติ · History</b><span>ย่อแล้วยังเก็บสิ่งที่ตกลงกันไว้ไหม</span></div>
+  <div class="row"><span class="box"></span><b>6 คำขอ · User's question</b><span>วางท้ายสุดและชัดพอไหม</span></div>
+ </div>
+ <p class="close">ช่องไหนตอบไม่ได้ คือจุดที่ต้องแก้ก่อนแก้ prompt<span class="en">Any slot you can't answer is the thing to fix before the prompt.</span></p>
+</section>
+
+<p class="foot">ที่มา: "9 AI Skills You Should Not Ignore" (Chief AI Leader) · "Context engineering, on one page" (AI Coach John / ProITbridge อ้าง LangChain 2025 และ Anthropic 2025) · "Top 7 Data Architecture Patterns For Modern Companies" (Sumit Gupta) · ฉากโรงพยาบาลเป็นตัวอย่างสมมติ · บันทึก 2 ธ.ค. 2026</p>
+</main>
+<script>
+{const S=[["role + rules","บทบาทและกฎ",1.1],["prefers mornings","ชอบช่วงเช้า",0.2],["24h notice","นโยบายแจ้งก่อน 24 ชม.",1.4],["3 free Fri slots","ช่องว่างศุกร์ 3 ช่อง",2.1],["18-turn summary","สรุปสนทนา 18 รอบ",1.3],["move it to Friday","คำขอ: ย้ายเป็นศุกร์",0.1]];
+const m=Math.max(...S.map(s=>s[2]));
+document.getElementById('slots').innerHTML=S.map((s,i)=>`<div class="slot"><span class="n">${i+1}</span><span>${s[1]}<span class="en">${s[0]}</span></span><span class="bar"><i style="width:${(s[2]/m*100).toFixed(1)}%"></i></span><span class="v">${s[2].toFixed(1)}K</span></div>`).join('');}
+</script>
+
+</body>
+</html>

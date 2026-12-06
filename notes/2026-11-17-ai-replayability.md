@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#AI-governance, #AI-architecture, #audit, #LLMOps]
-related: [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]]
+related: [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 ---
 
 # Replayability — log บอกว่าเกิดอะไร แต่ replay พิสูจน์ว่าทำไม
@@ -115,6 +115,8 @@ related: [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-1
 - [[2026-11-18-ai-agent-operating-foundation]] — decision traceability ที่ลึกถึงขั้นเล่นซ้ำได้
 - [[2026-11-19-government-intelligence-value-chain]] — ตรวจย้อนการตัดสินใจของ AI
 - [[2026-11-19-ai-governance-map-6-layers]] — log ที่เล่นซ้ำการตัดสินใจได้
+- [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — การเล่นซ้ำผลของ AI เป็นหลักฐานแบบหนึ่งของ assurance
+- [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — เล่าย้อนการตัดสินใจของ AI ได้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

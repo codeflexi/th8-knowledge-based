@@ -5,7 +5,7 @@ source_date: 2026-11-12
 captured: 2026-11-12
 type: synthesis
 tags: [#data-architecture, #medallion, #star-schema, #semantic-layer, #ontology, #context-engineering, #AI-ready-data]
-related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]]
+related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-01-semantic-model-ontology-knowledge-graph]]
 ---
 
 # Modern data platform — Medallion, star schema, semantic layer, ontology, context ทำงานด้วยกันยังไง
@@ -246,6 +246,7 @@ measures:
 - [[2026-11-17-enterprise-context-fabric]] — ห้าคำถามของ data platform เป็นฐานข้อมูลที่ context fabric ต่อยอด
 - [[2026-11-17-gcp-lakehouse-reference-architecture]] — หลัก "แต่ละชั้นต้องมีหน้าที่" ตรงกับ key takeaway ของบทความนี้
 - [[2026-11-23-data-modelling-architecture-wheel]] — data platform ห้าชั้นเติมสิ่งที่วงล้อขาด คือ semantic layer และความหมายของข้อมูล
+- [[2026-12-01-semantic-model-ontology-knowledge-graph]] — ชั้นความหมายในแพลตฟอร์มข้อมูล
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

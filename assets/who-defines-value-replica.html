@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Defines Value Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (image 102, ~800x530 landscape, white page):
+   top-left navy pill "Value Stream Management | 03"; centred title "Who Defines Value?" (Value in blue), subtitle, thin rule.
+   3x3 grid: top-centre Internal Customers (light blue) · mid-left Suppliers (green) · centre Value Stream (dark blue, gear + diagram icon) · mid-right Finance Management (purple)
+   · bottom-left Procurement (amber) · bottom-right AP Team (teal). Each card: icon + name left | divider | coloured "Value Proposition" pill + ✓ list. Arrows point to the centre.
+   Key Takeaway bar: navy left block with bulb, light blue right with text, "before" underlined. Footer italic line between rules. */
+:root{--nv:#14306b;--bl:#1f6fd1;--ink:#14213a;--mu:#56627a}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --nv:#14306b;--bl:#1f6fd1;--ink:#14213a;--mu:#56627a; color-scheme: dark; } }
+:root[data-theme="dark"] { --nv:#14306b;--bl:#1f6fd1;--ink:#14213a;--mu:#56627a; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Google Sans",Prompt,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}
+.pg{max-width:1040px;margin:0 auto;padding:14px 14px 20px;background:#fff}
+.th{font-family:Prompt;color:var(--mu);font-weight:400}
+.pill{display:inline-block;background:var(--nv);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px}
+h1{margin:2px 0 0;text-align:center;font-size:clamp(28px,4.4vw,46px);font-weight:900;color:var(--nv)}
+h1 em{font-style:normal;color:var(--bl)}
+h1 .th{display:block;font-size:.42em;font-weight:600;color:var(--mu)}
+.sub{text-align:center;margin:2px 0 8px;font-size:clamp(14px,1.9vw,18px)}
+.sub .th{display:block;font-size:.85em}
+hr{border:0;border-top:1.5px solid #9fb6d8;margin:0 0 12px}
+.map{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);grid-template-rows:auto 26px auto auto;gap:6px 0;align-items:center}
+.sk{border:1.5px solid var(--k);background:var(--s);border-radius:10px;padding:10px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10px;align-items:center}
+.sk .who{display:grid;justify-items:center;text-align:center;gap:4px;font-weight:700;font-size:14px;border-right:1.5px solid var(--k);padding-right:8px}
+.sk .who .ms{font-size:40px;color:var(--nv)}
+.sk .who i{font-style:italic;font-weight:400;font-size:11px}
+.sk .who .th{font-size:11.5px;display:block}.sk .who i{display:block}
+.vp{display:inline-block;background:var(--k);color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700}
+.vp .th{color:#fff;opacity:.85}
+.sk ul{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px;display:grid;gap:3px}
+.sk li{display:grid;grid-template-columns:16px 1fr;gap:4px}
+.sk li::before{content:"✓";color:var(--nv);font-weight:800}
+.sk li .th{display:block;font-size:11px}
+.ic{--k:#4f87cf;--s:#e5f0fd}.su{--k:#2f9a6a;--s:#e5f6ee}.fi{--k:#7c5cc4;--s:#efe9fb}.pr{--k:#d39a1f;--s:#fdf3dc}.ap{--k:#2a9a9a;--s:#e2f5f4}
+.vs{grid-column:3;grid-row:3;background:var(--nv);color:#fff;border-radius:12px;padding:16px;text-align:center}
+.vs .ms{font-size:42px}
+.vs b{display:block;font-size:26px;line-height:1.1}
+.vs i{display:block;font-size:13px;margin-top:6px}
+.vs .th{color:#cfdcf2;display:block;font-style:normal}
+.a{color:#8aa6cc;font-size:22px;text-align:center;line-height:1}
+.c1{grid-column:3;grid-row:1}.a1{grid-column:3;grid-row:2}
+.c2{grid-column:1;grid-row:3}.a2{grid-column:2;grid-row:3}
+.c3{grid-column:5;grid-row:3}.a3{grid-column:4;grid-row:3}
+.c4{grid-column:1/3;grid-row:4;margin-top:8px}.c5{grid-column:4/6;grid-row:4;margin-top:8px}
+.kt{margin-top:14px;display:grid;grid-template-columns:220px minmax(0,1fr);border-radius:10px;overflow:hidden;border:1.5px solid #9fb6d8}
+.kt .l{background:var(--nv);color:#fff;display:flex;gap:10px;align-items:center;padding:12px 16px;font-weight:800;font-size:20px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+.kt .l .ms{font-size:34px;color:#f2c14e}
+.kt .l .th{display:block;color:#cfdcf2;font-size:12px;font-weight:400}
+.kt .r{background:#e6effb;padding:10px 14px;font-size:15px;font-weight:600}
+.kt .r u{color:var(--bl);text-decoration-thickness:2px}
+.kt .r .th{display:block;font-size:13px;margin-top:3px}
+.ft{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:12px;font-style:italic;font-size:13px}
+.ft::before,.ft::after{content:"";height:1.5px;background:#9fb6d8}
+.ft .th{font-style:normal}
+.credit{margin-top:8px;text-align:center;font-family:Prompt;font-size:11.5px;color:var(--mu)}
+@media (max-width:820px){.map{grid-template-columns:1fr;grid-template-rows:none}.map>*{grid-column:1!important;grid-row:auto!important;margin-top:0!important}.a{display:none}.vs{order:-1}.kt{grid-template-columns:1fr}.kt .l{clip-path:none}}
+</style>
+</head>
+<body>
+
+<div class="pg"><span class="pill">Value Stream Management &nbsp;|&nbsp; 03</span><h1>Who Defines <em>Value</em>?<span class="th">ใครเป็นคนนิยามคุณค่า</span></h1><p class="sub">A value stream creates value by meeting the needs of its stakeholders.<span class="th">value stream สร้างคุณค่าด้วยการตอบความต้องการของ stakeholder</span></p><hr><div class="map"><div class="sk ic c1"><div class="who"><span class="ms" aria-hidden="true">groups</span><span>Internal Customers<i>e.g. Business Users</i><span class="th">ผู้ใช้ภายใน</span></span></div><div><span class="vp">Value Proposition <span class="th">· คุณค่าที่ต้องการ</span></span><ul><li><span>Accurate and timely service<span class="th">บริการถูกต้องและตรงเวลา</span></span></li><li><span>Great user experience<span class="th">ใช้งานได้ดี</span></span></li></ul></div></div><div class="a a1" aria-hidden="true">↓</div><div class="sk su c2"><div class="who"><span class="ms" aria-hidden="true">handshake</span><span>Suppliers<span class="th">ผู้ขาย</span></span></div><div><span class="vp">Value Proposition <span class="th">· คุณค่าที่ต้องการ</span></span><ul><li><span>Predictable payment cycles<span class="th">รอบจ่ายเงินที่คาดเดาได้</span></span></li><li><span>Clear communication<span class="th">สื่อสารชัดเจน</span></span></li></ul></div></div><div class="a a2" aria-hidden="true">→</div><div class="vs"><span class="ms" aria-hidden="true">account_tree</span><b>Value<br>Stream</b><i>Delivering the right value to the right people<span class="th">ส่งคุณค่าที่ใช่ ให้คนที่ใช่</span></i></div><div class="a a3" aria-hidden="true">←</div><div class="sk fi c3"><div class="who"><span class="ms" aria-hidden="true">savings</span><span>Finance Management<span class="th">ฝ่ายบริหารการเงิน</span></span></div><div><span class="vp">Value Proposition <span class="th">· คุณค่าที่ต้องการ</span></span><ul><li><span>Healthy cash flow<span class="th">กระแสเงินสดดี</span></span></li><li><span>Financial control<span class="th">ควบคุมการเงินได้</span></span></li><li><span>Compliance<span class="th">ทำตามกฎ</span></span></li></ul></div></div><div class="sk pr c4"><div class="who"><span class="ms" aria-hidden="true">shopping_cart</span><span>Procurement<span class="th">ฝ่ายจัดซื้อ</span></span></div><div><span class="vp">Value Proposition <span class="th">· คุณค่าที่ต้องการ</span></span><ul><li><span>Accurate PO matching<span class="th">จับคู่ใบสั่งซื้อถูกต้อง</span></span></li><li><span>Effective supplier coordination<span class="th">ประสานผู้ขายได้ดี</span></span></li></ul></div></div><div class="sk ap c5"><div class="who"><span class="ms" aria-hidden="true">group</span><span>AP Team<span class="th">ทีมบัญชีเจ้าหนี้</span></span></div><div><span class="vp">Value Proposition <span class="th">· คุณค่าที่ต้องการ</span></span><ul><li><span>Clear workflows<span class="th">ขั้นตอนงานชัด</span></span></li><li><span>Accurate information<span class="th">ข้อมูลถูกต้อง</span></span></li><li><span>Fewer manual corrections<span class="th">แก้มือน้อยลง</span></span></li></ul></div></div></div><div class="kt"><div class="l"><span class="ms" aria-hidden="true">lightbulb</span><span>Key Takeaway<span class="th">ข้อคิดหลัก</span></span></div><div class="r">Understand your stakeholders, identify their value propositions, and align them with your business goals <u>before</u> improving the value stream.<span class="th">เข้าใจ stakeholder ระบุคุณค่าที่แต่ละกลุ่มต้องการ แล้วเทียบกับเป้าหมายธุรกิจ <u>ก่อน</u> ปรับปรุง value stream</span></div></div><p class="ft"><span>My notes from PMI's Value Stream Management course<span class="th"> · บันทึกจากคอร์ส Value Stream Management ของ PMI</span></span></p><p class="credit">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของ "Value Stream Management | 03 — Who Defines Value?" · ผู้เขียนไม่ระบุ</p></div>
+
+</body>
+</html>

@@ -220,6 +220,7 @@ tags: [#ai-adoption, #enterprise-architecture, #application-portfolio, #product-
 - [[hub-ai-agent-engineering]] — คนอยู่ที่ต้นและปลาย
 
 ---
+- [[2026-12-04-de-re-organization-six-shifts-2570]] — ต่อจากข้อ 1 และ 5: สร้างถูกแต่ดูแลไม่ถูก และ cognitive debt คือราคาของการสร้างเร็วกว่าเข้าใจ
 
 ## ภาคผนวก
 

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise Agile Delivery Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source 1280x916 landscape, pale lavender background, white rounded cards with a coloured top border per group).
+   Header: navy title; legend pills: Direction (red line) · Collaboration (indigo) · Consultation (grey dashed) · Approval (green with check) · Escalation/reporting (dark) · Handover (teal dotted).
+   Row 1: Business & Executive Stakeholders (pink top, 6 people) | Governance & Support (blue top, PMO, Program Manager).
+   Connector row: "Progress reports & escalation" ↑ · "Direction, priorities & business needs" ↓ (red) · "Standards & monitoring" (dashed) to the right.
+   Rows 2–3, 3 columns: Product & Analysis (lilac) | Delivery Core (lavender fill, PO ⇄ PM ⇄ SM with "Collaborate" pills) | Solution Architecture (blue-grey);
+   Quality Assurance (pink) | Development Team (amber title icon) | DevOps & Infrastructure (teal). A dashed frame "Formal Scrum Team: PO + SM + Developers" wraps Delivery Core and Development Team; ⇄ arrows between columns.
+   Connector row: "Approval at every gate" ↑ (green) · "Capacity & budget" ⇅ · "Handover to operations" (teal dotted) · "Audit & oversight" ↑.
+   Row 4: Security, Risk & Compliance (purple) · Finance & Resourcing (orange, with In-house tip box) · Operations & Support (green) · Other Key Roles (grey).
+   Bottom: Project Lifecycle strip with 8 numbered circles on a gradient line; "Deliver value to" band with three items. */
+:root{--bg:#f1f1fa;--card:#ffffff;--ink:#23264f;--muted:#5d6185;--rule:#e0e0ee;
+ --pink:#e98a9a;--blue:#8fb3e6;--lilac:#a9a6e8;--indigo:#5b5bd6;--slate:#9aa7c7;--teal:#5cc6c9;--amber:#f2b45c;--purple:#a77ad9;--orange:#f0a35e;--green:#76c49a;--grey:#b9bccb;--red:#d9475f;--ok:#2f9e63;--core:#e7e6fb}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15162b;--card:#1e2039;--ink:#e9eaf8;--muted:#a8abc9;--rule:#33365a;--core:#2a2b52; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#15162b;--card:#1e2039;--ink:#e9eaf8;--muted:#a8abc9;--rule:#33365a;--core:#2a2b52; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:12px;line-height:1.3}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.th{display:block;font-family:"Prompt",sans-serif;color:var(--muted);font-size:.86em;font-weight:400;margin-top:1px}
+.rp{max-width:1300px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-right,0px)) 18px max(14px,env(safe-area-inset-left,0px));display:grid;gap:10px}
+h1{margin:0;font-size:32px;font-weight:800;color:var(--ink)}
+h1 .th{font-size:15px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend span{background:var(--card);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:28px;border-top:2.5px solid}
+.lg-dir{border-color:var(--red)!important}.lg-col{border-color:var(--indigo)!important}.lg-con{border-color:var(--grey)!important;border-top-style:dashed!important}
+.lg-app{border-color:var(--ok)!important}.lg-esc{border-color:var(--ink)!important}.lg-hand{border-color:var(--teal)!important;border-top-style:dotted!important}
+.card{background:var(--card);border-radius:12px;border-top:3px solid var(--c);padding:10px 12px;box-shadow:0 1px 3px #23264f12;min-width:0}
+.hd{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.hd .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.hd .ic .ms{font-size:18px;color:var(--ink)}
+.hd b{font-size:14.5px;display:block}
+.hd small{color:var(--muted);font-size:11px}
+.ppl{display:grid;gap:8px 12px}
+.p{display:grid;grid-template-columns:26px minmax(0,1fr);gap:7px;align-items:start}
+.av{width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--c) 30%,transparent);display:grid;place-items:center}
+.av .ms{font-size:17px;color:var(--ink)}
+.p{min-width:0}.p>span{min-width:0}
+.p b{font-size:11.5px;display:block;overflow-wrap:anywhere}
+.p span{font-size:10.5px;color:var(--muted)}
+.p .th{font-size:10px}
+.row1{display:grid;grid-template-columns:3fr 1fr;gap:12px}
+.biz{--c:var(--pink)}.biz .ppl{grid-template-columns:repeat(6,minmax(0,1fr))}
+.gov{--c:var(--blue)}.gov .ppl{grid-template-columns:1fr 1fr}
+.con{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;font-size:10.5px}
+.con span{background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:3px 10px}
+.con .r{border-color:var(--red);color:var(--red)}.con .g{border-color:var(--ok);color:var(--ok)}.con .t{border-color:var(--teal);border-style:dotted}.con .d{border-style:dashed}
+.mid{display:grid;grid-template-columns:1fr 18px 1.3fr 18px 1.1fr;grid-template-rows:auto auto;gap:10px 4px;align-items:stretch;position:relative}
+.mid .x{display:grid;place-items:center;color:var(--indigo);font-size:16px;font-weight:700}
+.scrum{grid-column:3;grid-row:1/3;border:1.5px dashed var(--lilac);border-radius:14px;margin:-6px;pointer-events:none}
+.scrum em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--bg);font-size:10px;font-style:normal;padding:0 8px;color:var(--indigo);white-space:nowrap;border:1px solid var(--lilac);border-radius:999px}
+.pa{--c:var(--lilac);grid-column:1;grid-row:1}.pa .ppl{grid-template-columns:repeat(5,minmax(0,1fr));text-align:center}
+.pa .p{grid-template-columns:1fr;justify-items:center}
+.pa .ppl{gap:8px 4px}.pa .p b{font-size:10.5px}
+.pa .av{width:40px;height:40px}.pa .av .ms{font-size:24px}
+.dc{--c:var(--indigo);grid-column:3;grid-row:1;background:var(--core);border-top-color:var(--lilac)}
+.dc .trio{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4px;align-items:center;text-align:center}
+.dc .r3{display:grid;justify-items:center;gap:3px}
+.dc .r3 .av{width:46px;height:46px;background:var(--card);border:2px solid var(--c2)}
+.dc .r3 .av .ms{font-size:28px}
+.dc .r3 b{font-size:12.5px}
+.dc .r3 span{font-size:10.5px;color:var(--muted)}
+.dc .cl{font-size:9.5px;color:var(--indigo);border:1px solid var(--lilac);background:var(--card);border-radius:999px;padding:1px 6px}
+.sa{--c:var(--slate);grid-column:5;grid-row:1}.sa .wrap2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.sa .lead{display:grid;justify-items:center;text-align:center;gap:3px;font-size:11.5px}
+.sa .lead .av{width:44px;height:44px}.sa .lead .av .ms{font-size:26px}
+.sa .ppl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qa{--c:var(--pink);grid-column:1;grid-row:2}.qa .ppl{grid-template-columns:1fr 1fr}
+.dev{--c:var(--amber);grid-column:3;grid-row:2}.dev .ppl{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ops1{--c:var(--teal);grid-column:5;grid-row:2}.ops1 .ppl{grid-template-columns:1fr 1fr}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sec{--c:var(--purple)}.fin{--c:var(--orange)}.ops{--c:var(--green)}.oth{--c:var(--grey)}
+.row4 .ppl{grid-template-columns:1fr 1fr}
+.tip{margin-top:8px;background:#fff4e6;border:1px solid #f3c89a;border-radius:8px;padding:6px 8px;font-size:10.5px;color:#8a4b12}
+.tip b{display:block;color:#b3541e}
+.tip .th{color:#8a6a4a}
+.life{background:var(--card);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}
+.life h3{margin:0;font-size:14.5px}.life h3 small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.life .fb{font-size:10.5px;color:var(--indigo);margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;position:relative;text-align:center}
+.steps::before{content:"";position:absolute;top:13px;left:6%;right:6%;height:3px;background:linear-gradient(90deg,#8fb3e6,#a77ad9)}
+.steps div{position:relative;display:grid;justify-items:center;gap:2px;font-size:10.5px;color:var(--muted)}
+.steps .n{width:28px;height:28px;border-radius:50%;background:var(--card);border:2px solid var(--lilac);display:grid;place-items:center;font-weight:700;color:var(--indigo);font-size:12px}
+.steps b{color:var(--ink);font-size:12px}
+.val{background:linear-gradient(90deg,#dfe3f8,#dcf1f2);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:12px;align-items:center;color:#23264f}
+.val>b{font-size:15px}
+.val div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;font-size:11px}
+.val div .ms{font-size:22px;color:#23264f}
+.val div b{display:block;font-size:12.5px}
+.val .th{color:#4b4f76}
+.credit{margin:0;font-size:11px;color:var(--muted)}
+@media (max-width:980px){
+ .row1,.row4{grid-template-columns:1fr}
+ .biz .ppl{grid-template-columns:1fr 1fr}
+ .mid{grid-template-columns:1fr}
+ .mid>*{grid-column:auto!important;grid-row:auto!important}
+ .mid .x,.scrum{display:none}
+ .pa .ppl{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dc .trio{grid-template-columns:1fr}
+ .dc .cl{display:none}
+ .sa .wrap2{grid-template-columns:1fr}
+ .sa .ppl{grid-template-columns:1fr 1fr}
+ .dev .ppl{grid-template-columns:1fr 1fr}
+ .life{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}
+ .steps::before{display:none}
+ .val{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<header style="display:grid;gap:10px">
+  <h1>Enterprise Agile Delivery Model<span class="th">โมเดลการส่งมอบแบบ Agile ระดับองค์กร</span></h1>
+  <div class="legend"><span><i class="lg-dir"></i>Direction · สั่งทิศ</span><span><i class="lg-col"></i>Collaboration · ร่วมมือ</span><span><i class="lg-con"></i>Consultation · ปรึกษา</span><span><i class="lg-app"></i>Approval · อนุมัติ</span><span><i class="lg-esc"></i>Escalation / reporting · รายงาน</span><span><i class="lg-hand"></i>Handover · ส่งมอบ</span></div>
+</header>
+
+<div class="row1">
+  <section class="card biz"><div class="hd"><span class="ic"><span class="ms">work</span></span><span><b>Business &amp; Executive Stakeholders</b><small>Why we run this project · ทำไมต้องทำโครงการนี้</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Executive Sponsor</b><span>Vision, funding &amp; strategic direction. Removes blockers.<span class="th">วิสัยทัศน์ งบ ทิศทาง</span></span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Steering Committee</b><span>Decides strategy, approves scope, budget &amp; changes.<span class="th">อนุมัติขอบเขต งบ</span></span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Business Owner</b><span>Owns business outcome &amp; value.<span class="th">เจ้าของผลลัพธ์</span></span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Process Owner</b><span>Owns the business process being changed.<span class="th">เจ้าของกระบวนการ</span></span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Business Stakeholder</b><span>Represents business interests &amp; gives feedback.<span class="th">ตัวแทนธุรกิจ</span></span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>End User / User Rep.</b><span>Real input, joins UAT &amp; confirms needs.<span class="th">ผู้ใช้จริง ร่วม UAT</span></span></span></div>
+    </div></section>
+  <section class="card gov"><div class="hd"><span class="ic"><span class="ms">account_balance</span></span><span><b>Governance &amp; Support</b><small>Keep the project aligned &amp; in control · กำกับและติดตาม</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>PMO</b><span>Standards, monitoring &amp; reporting<span class="th">มาตรฐาน ติดตาม</span></span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Program Manager</b><span>Coordinates projects (multi-project only)<span class="th">ประสานหลายโครงการ</span></span></span></div>
+    </div></section>
+</div>
+
+<div class="con"><span>↑ Progress reports &amp; escalation · รายงานและยกระดับ</span><span class="r">↓ Direction, priorities &amp; business needs · ทิศและลำดับความสำคัญ</span><span class="d">Standards &amp; monitoring · มาตรฐาน</span></div>
+
+<div class="mid">
+  <div class="scrum"><em>Formal Scrum Team: PO + SM + Developers</em></div>
+  <section class="card pa"><div class="hd"><span class="ic"><span class="ms">lightbulb</span></span><span><b>Product &amp; Analysis</b><small>Understand &amp; design requirements · เข้าใจและออกแบบความต้องการ</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Product Manager</b><span>Vision &amp; roadmap</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Business Analyst</b><span>Requirements analysis</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>System Analyst</b><span>System specification</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>UX Researcher</b><span>User research</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>UI/UX Designer</b><span>UI &amp; UX design</span></span></div>
+    </div></section>
+  <span class="x" style="grid-column:2;grid-row:1">⇄</span>
+  <section class="card dc"><div class="hd"><span class="ic"><span class="ms">hub</span></span><span><b>Delivery Core</b><small>The three roles steering delivery every day · สามบทบาทที่กำหนดทิศรายวัน</small></span></div>
+    <div class="trio">
+      <div class="r3" style="--c2:var(--pink)"><span class="av"><span class="ms">person</span></span><b>Product Owner</b><span>What to build first: backlog &amp; priorities<span class="th">สร้างอะไรก่อน</span></span></div>
+      <span class="cl">Collaborate ⇄</span>
+      <div class="r3" style="--c2:var(--teal)"><span class="av"><span class="ms">person</span></span><b>Project Manager</b><span>Scope, schedule, cost, risk &amp; stakeholders<span class="th">ขอบเขต เวลา ต้นทุน ความเสี่ยง</span></span></div>
+      <span class="cl">Collaborate ⇄</span>
+      <div class="r3" style="--c2:var(--lilac)"><span class="av"><span class="ms">person</span></span><b>Scrum Master</b><span>Effective Agile ways of working, removes blockers<span class="th">วิธีทำงาน ปลดสิ่งกีดขวาง</span></span></div>
+    </div></section>
+  <span class="x" style="grid-column:4;grid-row:1">⇄</span>
+  <section class="card sa"><div class="hd"><span class="ic"><span class="ms">layers</span></span><span><b>Solution Architecture</b><small>Design the solution · ออกแบบโซลูชัน</small></span></div>
+    <div class="wrap2">
+      <div class="lead"><span class="av"><span class="ms">person</span></span><b>Solution Architect</b><span>End-to-end design</span></div>
+      <div class="ppl">
+        <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Enterprise</b><span>Architect</span></span></div>
+        <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Application</b><span>Architect</span></span></div>
+        <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Integration</b><span>Architect</span></span></div>
+        <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Data</b><span>Architect</span></span></div>
+        <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Security</b><span>Architect</span></span></div>
+        <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Infra / Cloud</b><span>Architect</span></span></div>
+      </div>
+    </div></section>
+
+  <section class="card qa"><div class="hd"><span class="ic"><span class="ms">task_alt</span></span><span><b>Quality Assurance</b><small>Ensure quality · รับประกันคุณภาพ</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>QA / Test Lead</b><span>Test strategy &amp; coordination</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>QA Engineer</b><span>Functional &amp; regression</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Test Automation</b><span>Automated testing</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Performance Engineer</b><span>Load &amp; performance test</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>UAT Tester</b><span>Business acceptance testing</span></span></div>
+    </div></section>
+  <span class="x" style="grid-column:2;grid-row:2">⇄</span>
+  <section class="card dev"><div class="hd"><span class="ic"><span class="ms">code</span></span><span><b>Development Team</b><small>Build the solution · สร้างโซลูชัน</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Technical Lead</b><span>Technical direction</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Backend Dev</b><span>Services &amp; APIs</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Frontend Dev</b><span>Web interface</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Mobile Dev</b><span>Mobile apps</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Full-stack Dev</b><span>Front &amp; back</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Integration Dev</b><span>System integration</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Data Engineer</b><span>Data pipelines</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>DBA</b><span>Database admin</span></span></div>
+    </div></section>
+  <span class="x" style="grid-column:4;grid-row:2">⇄</span>
+  <section class="card ops1"><div class="hd"><span class="ic"><span class="ms">all_inclusive</span></span><span><b>DevOps &amp; Infrastructure</b><small>Deploy &amp; run the solution · deploy และรันระบบ</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>DevOps Engineer</b><span>CI/CD &amp; deployment</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Platform Engineer</b><span>Platform &amp; container</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>SRE</b><span>Reliability &amp; observability</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Infrastructure Eng.</b><span>Server &amp; storage</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Network Engineer</b><span>Network &amp; firewall</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Release Manager</b><span>Release coordination</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Change Mgr / CAB</b><span>Change governance</span></span></div>
+    </div></section>
+</div>
+
+<div class="con"><span class="g">↑ Approval at every gate · อนุมัติทุก gate</span><span>⇅ Capacity &amp; budget · กำลังคนและงบ</span><span class="t">↓ Handover to operations · ส่งมอบให้ทีมดูแลระบบ</span><span>↑ Audit &amp; oversight · ตรวจสอบและกำกับ</span></div>
+
+<div class="row4">
+  <section class="card sec"><div class="hd"><span class="ic"><span class="ms">shield</span></span><span><b>Security, Risk &amp; Compliance</b><small>Safe &amp; compliant · ปลอดภัยและถูกกฎ</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Security Engineer</b><span>Security controls</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Penetration Tester</b><span>Independent vuln. testing</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>InfoSec Reviewer</b><span>Security standards review</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>IT Risk</b><span>Technology risk</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Operational Risk</b><span>Operational risk</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Compliance</b><span>Regulatory compliance</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Legal / Privacy</b><span>Contracts &amp; data privacy</span></span></div>
+    </div></section>
+  <section class="card fin"><div class="hd"><span class="ic"><span class="ms">receipt_long</span></span><span><b>Finance &amp; Resourcing</b><small>Manage budget &amp; internal capacity · งบและกำลังคน</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Finance / Controller</b><span>Budget &amp; cost control</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Procurement</b><span>Licenses, cloud &amp; tools</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Engineering Manager</b><span>Team capacity &amp; growth</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Technology Principal</b><span>Platform &amp; license support</span></span></div>
+    </div>
+    <div class="tip"><b>In-house tip</b>Reduce key-person dependency with pairing, documentation &amp; cross-skilling.<span class="th">ลดการพึ่งคนสำคัญคนเดียว ด้วยการทำงานคู่ เอกสาร และฝึกข้ามสาย</span></div></section>
+  <section class="card ops"><div class="hd"><span class="ic"><span class="ms">monitor</span></span><span><b>Operations &amp; Support</b><small>Keep the system running · ดูแลระบบให้ทำงานต่อเนื่อง</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Application Owner</b><span>Owns the production app</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Service Owner</b><span>Owns the IT service</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>App Support L2/L3</b><span>Application support</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Service Desk L1</b><span>First-line support</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Incident Manager</b><span>Incident coordination</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Problem Manager</b><span>Root cause analysis</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>NOC / SOC</b><span>Monitoring 24/7</span></span></div>
+    </div></section>
+  <section class="card oth"><div class="hd"><span class="ic"><span class="ms">groups</span></span><span><b>Other Key Roles</b><small>Enable successful delivery · สนับสนุนให้ส่งมอบสำเร็จ</small></span></div>
+    <div class="ppl">
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>HR</b><span>Resource &amp; talent</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Training &amp; Change</b><span>User adoption</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Communications</b><span>Internal &amp; external comms</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Quality Mgmt</b><span>Quality governance</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Arch. Review Board</b><span>Design approval</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Internal Audit</b><span>Independent audit</span></span></div>
+      <div class="p"><span class="av"><span class="ms">person</span></span><span><b>Regulator</b><span>If applicable</span></span></div>
+    </div></section>
+</div>
+
+<section class="life">
+  <div><h3>Project Lifecycle<small>Agile SDLC · วงจรโครงการ</small></h3><div class="fb"><b>Continuous feedback</b> &amp; improvement every sprint<span class="th">เก็บ feedback ทุก sprint</span></div></div>
+  <div class="steps">
+    <div><span class="n">1</span><b>Initiate</b>Idea &amp; business case<span class="th">ไอเดีย</span></div>
+    <div><span class="n">2</span><b>Plan</b>Planning &amp; backlog<span class="th">วางแผน</span></div>
+    <div><span class="n">3</span><b>Design</b>Architecture &amp; design<span class="th">ออกแบบ</span></div>
+    <div><span class="n">4</span><b>Build</b>Development (sprints)<span class="th">พัฒนา</span></div>
+    <div><span class="n">5</span><b>Test</b>SIT, UAT, perf, security<span class="th">ทดสอบ</span></div>
+    <div><span class="n">6</span><b>Release</b>Deploy to production<span class="th">ขึ้นระบบจริง</span></div>
+    <div><span class="n">7</span><b>Operate</b>Hypercare &amp; support<span class="th">ดูแล</span></div>
+    <div><span class="n">8</span><b>Close</b>PIR, handover, benefit<span class="th">ปิดและวัดผล</span></div>
+  </div>
+</section>
+
+<section class="val">
+  <b>Deliver value to<span class="th">ส่งมอบคุณค่าให้</span></b>
+  <div><span class="ms">group</span><span><b>Business Users</b>Use the solution in their daily work<span class="th">ใช้ในงานประจำ</span></span></div>
+  <div><span class="ms">verified</span><span><b>Business Value</b>Better processes, revenue, efficiency &amp; customer satisfaction<span class="th">กระบวนการ รายได้ ประสิทธิภาพ ความพึงพอใจ</span></span></div>
+  <div><span class="ms">account_balance</span><span><b>Organization</b>Achieve the bank's strategic goals<span class="th">เป้าหมายเชิงกลยุทธ์ของธนาคาร</span></span></div>
+</section>
+<p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "Enterprise Agile Delivery Model" (ผู้เขียนไม่ระบุในภาพ) · ใช้ไอคอนคนแทนภาพการ์ตูนบุคคล · เส้นเชื่อมแสดงเป็นป้ายและลูกศรสั้น · Thai–English rebuild of the original layout</p>
+</main>
+
+</body>
+</html>

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#AI-architecture, #AI-agent, #LLMOps, #AI-governance]
-related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-12-ai-agent-context-types]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-ai-replayability]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-gartner-boat-orchestration]]
+related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-12-ai-agent-context-types]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-ai-replayability]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-02-agentic-harness-case-study]]
 ---
 
 # Enterprise AI orchestration engine — สิ่งที่แยก demo ออกจากระบบจริงคือชั้นรอบโมเดล
@@ -118,6 +118,7 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-eaga-const
 - [[2026-11-20-enterprise-ai-gateway-architecture]] — orchestrator ที่อยู่หน้า agent gateway
 - [[2026-11-23-kafka-llm-event-driven-backbone]] — agent orchestrator ที่เป็น consumer ในภาพนี้
 - [[2026-11-23-gartner-boat-orchestration]] — orchestration engine สำหรับ AI ส่วนหนึ่งของ BOAT Core
+- [[2026-12-02-agentic-harness-case-study]] — orchestration engine ระดับองค์กร ใหญ่กว่า harness ของ agent ตัวเดียว
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Guardrails Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source 800x1000 portrait, white): centred black title with orange highlight on "AI Guardrails", subtitle with red "risky" and green "safe", author chip.
+   Row of 5 numbered tabs (01–04 dark outline, 05 orange glow) each with a grey description box; underneath, the conveyor: funnel "All User Prompts" on the left, four machines (blue shield, green brain, purple lock, orange magnifier) on a dark belt, phone "Safe & Helpful" with green border at the right.
+   Under the belt: bin "Blocked" (col 1), person "Human approves risky actions" (col 3), bin "Blocked or Redacted" (col 4). Box 06 Monitoring & Feedback centred below with red dashed loop arrows to both ends.
+   Bottom: left panel "Where Do the Techniques Fit?" (4 columns + yellow note + 3 toolkit chips), right panel "Key Takeaway" (4 items). */
+:root{--bg:#fbfbf9;--paper:#fff;--ink:#121417;--muted:#575d66;--rule:#dcdfe4;--blue:#2f66c9;--green:#2e9c5b;--purple:#7b4bc4;--orange:#e08a1e;--red:#c0392b;--hl:#f7b733;--soft:#f1f3f6;--yellow:#fff4d6;
+ --a:#2f66c9;--a-soft:#e3ecfa;--b:#e08a1e;--b-soft:#fbeedd;--c:#2e9c5b;--c-soft:#e2f3e9;--alert:#c0392b;--alert-soft:#fbe7e4}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121314;--paper:#1c1e22;--ink:#eceef1;--muted:#a6acb5;--rule:#33363d;--soft:#24272d;--yellow:#3a3014;
+ --a:#8fb2f2;--a-soft:#1b2840;--b:#f0b27a;--b-soft:#3a2918;--c:#7fd1a2;--c-soft:#173328;--alert:#f08a80;--alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121314;--paper:#1c1e22;--ink:#eceef1;--muted:#a6acb5;--rule:#33363d;--soft:#24272d;--yellow:#3a3014;
+ --a:#8fb2f2;--a-soft:#1b2840;--b:#f0b27a;--b-soft:#3a2918;--c:#7fd1a2;--c-soft:#173328;--alert:#f08a80;--alert-soft:#3d2422; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:13.5px;line-height:1.35}
+.rp{max-width:900px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-right,0px)) 18px max(14px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.th{display:block;font-family:"Prompt",sans-serif;font-weight:400;color:var(--muted);font-size:.8em;margin-top:2px}
+header{text-align:center;display:grid;gap:6px;justify-items:center}
+h1{margin:0;font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+h1 mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 4px}
+h1 .th{font-size:20px;font-weight:600;margin-top:6px}
+.sub{margin:0;font-size:19px;color:var(--muted)}.sub .r{color:var(--red);font-weight:700}.sub .g{color:var(--green);font-weight:700}
+.sub .th{font-size:14px}
+.author{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.author .av{width:34px;height:34px;border-radius:50%;background:var(--a-soft);color:var(--blue);display:grid;place-items:center;font-weight:700}
+.author b{color:var(--blue);display:block;font-size:14px}.author span{font-size:12px;color:var(--muted)}
+.line{display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+.tab{display:grid;gap:6px}
+.tab .t{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);padding:4px 6px;font-weight:700;font-size:13px;line-height:1.1}
+.tab .t .n{background:var(--ink);color:var(--paper);border-radius:5px;padding:4px 6px;font-size:14px}
+.tab .t .th{font-size:10.5px;font-weight:400}
+.tab.s5 .t{border-color:var(--orange);box-shadow:0 0 0 4px #f7b73355}
+.tab .d{background:var(--soft);border-radius:8px;padding:7px;font-size:12px;text-align:center;min-height:84px}
+.tab .d b{display:block;font-size:12.5px;margin-bottom:2px}
+.tab .d .th{font-size:10.5px}
+.funnel{grid-row:span 2;display:grid;justify-items:center;gap:6px}
+.funnel .cloud{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;width:100px}
+.funnel .cloud .ms{font-size:16px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:2px;color:var(--blue)}
+.funnel .cloud .ms.w{color:var(--red)}
+.funnel .fl{font-size:11.5px;text-align:center;line-height:1.2}
+.funnel .f{width:100px;height:70px;background:var(--a-soft);clip-path:polygon(0 0,100% 0,62% 62%,62% 100%,38% 100%,38% 62%);display:grid;place-items:start center;padding-top:14px;font-size:11.5px;font-weight:700;text-align:center;color:var(--ink)}
+.machines{display:contents}
+.mc{display:grid;justify-items:center;gap:0}
+.mc .ant{width:2px;height:12px;background:var(--muted)}
+.mc .knob{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.mc .body{width:84%;aspect-ratio:1/1.05;border-radius:12px;display:grid;place-items:center;gap:6px;padding:10px;color:#fff;position:relative}
+.mc .body .scr{background:#fff;border-radius:8px;width:64%;aspect-ratio:1.5;display:grid;place-items:center}
+.mc .body .scr .ms{font-size:28px}
+.mc .body .slot{width:70%;height:16px;border-radius:5px;background:#1f2329}
+.m1 .body{background:var(--blue)}.m1 .scr .ms{color:var(--blue)}
+.m2 .body{background:var(--green)}.m2 .scr .ms{color:#d14d8a}
+.m3 .body{background:var(--purple)}.m3 .scr .ms{color:#222}
+.m4 .body{background:var(--orange)}.m4 .scr .ms{color:#222}
+.phone{border:4px solid var(--green);border-radius:18px;background:var(--paper);display:grid;gap:6px;padding:12px 8px;justify-items:center;box-shadow:0 0 12px #2e9c5b55}
+.phone .bub{height:12px;border-radius:6px;background:var(--a-soft);width:80%}
+.phone .bub.b{background:var(--c-soft);width:66%}
+.phone .ms{font-size:38px;color:var(--green)}
+.phone b{color:var(--green);font-size:13px}
+.belt{grid-column:2/-1;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,#1f2329 0 30px,#3d434d 30px 34px)}
+.under{display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-size:12px}
+.under span{display:grid;justify-items:center;gap:2px}
+.under .bin{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.under .bin .ms{font-size:22px;color:var(--muted)}
+.under .r{color:var(--red);font-weight:600}.under .p{color:var(--purple);font-weight:600}
+.under .p .bin .ms{color:var(--blue)}
+.loop{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0}
+.loop .dash{height:2px;border-top:2px dashed var(--red);position:relative}
+.loop .dash.l::before{content:"↑";position:absolute;left:-6px;top:-22px;color:var(--red);font-size:16px}
+.loop .dash.r::after{content:"↑";position:absolute;right:-6px;top:-22px;color:var(--red);font-size:16px}
+.b06{background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;max-width:470px}
+.b06 .n{background:var(--ink);color:var(--paper);border-radius:5px;padding:4px 7px;font-weight:700}
+.b06 b{font-size:15px}.b06 p{margin:2px 0 0;font-size:12.5px}
+.b06 .ms{font-size:26px;color:var(--red);background:var(--alert-soft);border-radius:50%;padding:8px}
+.bottom{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.pane{border:1.5px solid var(--rule);border-radius:12px;background:var(--soft);padding:50px 14px 14px;position:relative;display:grid;gap:10px}
+.pane .ptab{position:absolute;top:-16px;left:14px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:4px 12px;font-size:17px;font-weight:700}
+.pane .ptab .th{font-size:11px;font-weight:400}
+.pane .note{margin:0;text-align:center;font-size:12.5px}
+.techs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.tq{display:grid;gap:6px;justify-items:center;align-content:start}
+.tq b{font-size:13.5px}
+.tq .ic{width:46px;height:46px;border-radius:10px;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center}
+.tq .ic .ms{font-size:26px;color:var(--blue)}
+.tq p{margin:0;font-size:11.5px}
+.tq .pill{font-size:11.5px;border:1.5px solid #9fc0e8;background:#eef5ff;color:#1d4f9a;border-radius:999px;padding:2px 10px}
+.ybar{background:var(--yellow);border:1.5px solid var(--hl);border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:12.5px}
+.ybar .ms{color:var(--orange);font-size:22px}
+.kits{display:grid;gap:6px;justify-items:center}
+.kits b{font-size:13.5px}
+.kits div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.kits span{background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;padding:6px 14px;font-weight:700;font-size:12.5px}
+.kt{display:grid;gap:12px}
+.kt div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.kt .ms{width:40px;height:40px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kt u{text-decoration:none;background:linear-gradient(transparent 60%,#f7b73388 60%);font-weight:700}
+.kt .th{font-size:11.5px}
+.credit{margin:0;font-size:11.5px;color:var(--muted)}
+@media (max-width:760px){
+ h1{font-size:30px}
+ .line,.under{grid-template-columns:1fr 1fr}
+ .funnel{grid-row:auto;grid-column:1/-1}
+ .belt,.under span:empty,.mc,.funnel .cloud,.funnel .f{display:none}
+ .under span:first-child{display:none}
+ .bottom{grid-template-columns:1fr}
+ .techs{grid-template-columns:1fr 1fr}
+ .loop{grid-template-columns:1fr}.loop .dash{display:none}
+}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<header>
+  <h1>The Working of <mark>AI Guardrails</mark><span class="th">AI guardrails ทำงานอย่างไร</span></h1>
+  <p class="sub">From a <span class="r">risky</span> raw prompt to a <span class="g">safe</span>, trusted response<span class="th">จาก prompt ดิบที่เสี่ยง สู่คำตอบที่ปลอดภัยและเชื่อถือได้</span></p>
+  <div class="author"><span class="av">RD</span><div><b>Raju Dandigam</b><span>@raju-dandigam</span></div></div>
+</header>
+
+<section class="line" aria-label="สายพาน guardrail">
+  <div class="funnel"><div class="cloud"><span class="ms">description</span><span class="ms w">warning</span><span class="ms">chat</span><span class="ms">settings</span><span class="ms w">warning</span><span class="ms">description</span><span class="ms">chat</span><span class="ms">settings</span></div><div class="f"></div><b class="fl">All User Prompts<span class="th">prompt ทั้งหมด</span></b></div>
+  <div class="tab"><div class="t"><span class="n">01</span><span>Input Guardrails<span class="th">ด่านขาเข้า</span></span></div><div class="d"><b>Screen the Prompt</b>Jailbreaks, prompt injection, PII, toxicity<span class="th">คัดกรอง prompt</span></div></div>
+  <div class="tab"><div class="t"><span class="n">02</span><span>Model + Policies<span class="th">โมเดล + นโยบาย</span></span></div><div class="d"><b>LLM Drafts a Reply</b>Steered by system prompt &amp; usage policy<span class="th">โมเดลร่างคำตอบตามนโยบาย</span></div></div>
+  <div class="tab"><div class="t"><span class="n">03</span><span>Action Guardrails<span class="th">ด่านการกระทำ</span></span></div><div class="d"><b>Check Tool Calls</b>Allow-listed tools, least privilege<span class="th">ตรวจการเรียกเครื่องมือ</span></div></div>
+  <div class="tab"><div class="t"><span class="n">04</span><span>Output Guardrails<span class="th">ด่านขาออก</span></span></div><div class="d"><b>Check the Answer</b>Hallucinations, leaks, toxicity, bad format<span class="th">ตรวจคำตอบ</span></div></div>
+  <div class="tab s5"><div class="t"><span class="n">05</span><span>Safe Response<span class="th">คำตอบที่ปลอดภัย</span></span></div><div class="d"><b>What the User Finally Sees</b><span class="th">สิ่งที่ผู้ใช้เห็นในที่สุด</span></div></div>
+  <div class="mc m1"><span class="knob"></span><span class="ant"></span><div class="body"><span class="scr"><span class="ms">shield</span></span><span class="slot"></span></div></div>
+  <div class="mc m2"><span class="knob"></span><span class="ant"></span><div class="body"><span class="scr"><span class="ms">psychology</span></span><span class="slot"></span></div></div>
+  <div class="mc m3"><span class="knob"></span><span class="ant"></span><div class="body"><span class="scr"><span class="ms">lock</span></span><span class="slot"></span></div></div>
+  <div class="mc m4"><span class="knob"></span><span class="ant"></span><div class="body"><span class="scr"><span class="ms">search</span></span><span class="slot"></span></div></div>
+  <div class="phone"><span class="bub"></span><span class="bub b"></span><span class="ms">verified_user</span><b>Safe &amp; Helpful<span class="th">ปลอดภัยและเป็นประโยชน์</span></b></div>
+  <div class="belt"></div>
+</section>
+<div class="under">
+  <span></span>
+  <span class="r"><span class="bin"><span class="ms">delete</span></span>Blocked<span class="th">ถูกบล็อก</span></span>
+  <span></span>
+  <span class="p"><span class="bin"><span class="ms">person</span></span>Human approves risky actions<span class="th">คนอนุมัติการกระทำเสี่ยง</span></span>
+  <span class="r"><span class="bin"><span class="ms">delete</span></span>Blocked or Redacted<span class="th">บล็อกหรือปิดบัง</span></span>
+  <span></span>
+</div>
+<div class="loop"><span class="dash l"></span><div class="b06"><span class="n">06</span><div><b>Monitoring &amp; Feedback</b><p>Logs, flagged cases, red-team tests &amp; user reports update the rules and classifiers<span class="th">log, เคสที่ถูกจับ, red team และรายงานผู้ใช้ ใช้ปรับกติกาและ classifier</span></p></div><span class="ms">sync</span></div><span class="dash r"></span></div>
+
+<section class="bottom">
+  <div class="pane">
+    <span class="ptab">Where Do the Techniques Fit?<span class="th">เทคนิคแต่ละแบบใช้ตรงไหน</span></span>
+    <p class="note">These techniques power individual checkpoints, not the entire system.<span class="th">เทคนิคเหล่านี้ใช้ที่ด่านใดด่านหนึ่ง ไม่ใช่ทั้งระบบ</span></p>
+    <div class="techs">
+      <div class="tq"><b>Rule-Based Filters</b><span class="ic"><span class="ms">rule</span></span><p>Regex, keyword and allow/deny lists (e.g., block card numbers)<span class="th">กติกาคำและรูปแบบ เช่น บล็อกเลขบัตร</span></p><span class="pill">Fast &amp; Cheap</span></div>
+      <div class="tq"><b>ML Classifiers</b><span class="ic"><span class="ms">speed</span></span><p>Small models score text for toxicity, PII or injection risk<span class="th">โมเดลเล็กให้คะแนนความเสี่ยง</span></p><span class="pill">Input + Output</span></div>
+      <div class="tq"><b>LLM-as-a-Judge</b><span class="ic"><span class="ms">smart_toy</span></span><p>A second model checks relevance, grounding &amp; policy<span class="th">โมเดลที่สองตรวจซ้ำ</span></p><span class="pill">High-Risk Cases</span></div>
+      <div class="tq"><b>Schema &amp; Tool Limits</b><span class="ic"><span class="ms">data_object</span></span><p>Validate JSON, allow-list tools, cap permissions<span class="th">ตรวจรูปแบบ จำกัดเครื่องมือและสิทธิ์</span></p><span class="pill">Agents &amp; APIs</span></div>
+    </div>
+    <div class="ybar"><span class="ms">layers</span><span><b>Most teams layer them:</b> cheap rules first, smarter (slower) checks only where the risk is higher.<span class="th">ส่วนใหญ่ใช้ซ้อนกัน: กติกาถูก ๆ ก่อน การตรวจที่ฉลาดแต่ช้าเฉพาะจุดเสี่ยงสูง</span></span></div>
+    <div class="kits"><b>Popular Toolkits · ชุดเครื่องมือที่นิยม</b><div><span>NeMo Guardrails</span><span>Guardrails AI</span><span>Llama Guard</span></div></div>
+  </div>
+  <div class="pane">
+    <span class="ptab">Key Takeaway<span class="th">ข้อสรุป</span></span>
+    <div class="kt">
+      <div><span class="ms" style="color:#7b4bc4">radio_button_checked</span><span>Guardrails are <u>layers of checks</u>, not one single filter.<span class="th">guardrail คือหลายชั้นของการตรวจ ไม่ใช่ตัวกรองเดียว</span></span></div>
+      <div><span class="ms" style="color:#2f66c9">compare_arrows</span><span>Check <u>what goes in</u> and <u>what comes out</u> of the model.<span class="th">ตรวจทั้งสิ่งที่เข้าและสิ่งที่ออกจากโมเดล</span></span></div>
+      <div><span class="ms" style="color:#121417">timer</span><span>Every check adds latency, so <u>match strictness to risk</u>.<span class="th">ทุกด่านเพิ่มเวลา จึงต้องปรับความเข้มตามความเสี่ยง</span></span></div>
+      <div><span class="ms" style="color:#c0392b">sync</span><span>Monitoring helps guardrails <u>learn and improve</u> over time.<span class="th">การเฝ้าดูช่วยให้ guardrail ดีขึ้นเรื่อย ๆ</span></span></div>
+    </div>
+  </div>
+</section>
+<p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "The Working of AI Guardrails" โดย Raju Dandigam · ไม่ใช้รูปผู้เขียนและโลโก้ของชุดเครื่องมือ (ใช้ชื่อแทน) · Thai–English rebuild of the original layout</p>
+</main>
+
+</body>
+</html>

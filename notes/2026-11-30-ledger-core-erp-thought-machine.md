@@ -255,6 +255,9 @@ tags: [#enterprise-architecture, #ERP, #ledger, #agentic-AI, #system-design, #co
 - [[2026-11-24-ai-use-case-to-enterprise-architecture-steel-oee]] — สิทธิ์ API ≠ อำนาจธุรกิจ และ MES/ERP เป็น system of record
 
 ---
+- [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — แนวคิด ledger core ที่อยู่เบื้องหลัง Thin-Core Agent–Ledger Decoupling
+- [[2026-12-03-core-banking-to-ai-first-banking]] — หลักเดียวกันฝั่ง ERP: ledger เป็นแกน กติกามีเวอร์ชัน agent เสนอ ระบบตัดสิน
+- [[2026-12-03-agent-policy-decision-point]] — agent เสนอ business contract ตัดสิน หลักเดียวกันฝั่งการเงิน
 
 ## ภาคผนวก
 

@@ -145,6 +145,72 @@ tags: [#review]
 | [[2026-12-01-ea-technology-blueprint-value-engineering]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
 | [[2026-12-01-supply-chain-agentic-architecture]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
 | [[2026-12-01-ai-theater-10-20-70-ai-native]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-assess-before-building-ai-agent]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-ai-guardrails-working-layers]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-agentic-sandbox-pattern]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-nine-ai-pilot-debts-fde]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-five-ways-assess-ea-maturity]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-enterprise-agile-delivery-model]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-semantic-model-ontology-knowledge-graph]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-what-is-agentic-ai-loop]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-controlling-hallucinations-agentic-ai]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-data-engineering-vs-ai-engineering]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-01-accountability-without-authority-ai-handoff]] | [ ] 2026-12-01 | [ ] 2026-12-03 | [ ] 2026-12-07 | [ ] 2026-12-30 |
+| [[2026-12-02-agentic-memory-short-long-term]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-agile-bpm-framework]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-agentic-harness-case-study]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-end-to-end-data-mesh-architecture]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-data-analyst-portfolio-retail-data-science]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-agent-evolution-mcp-api-identity]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-ea-reference-model-smart-manufacturing]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-ea-reference-model-cj-express]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-ai-skills-context-engineering-data-architecture]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-judgement-work-agent-governance-controls]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-eight-ai-risks-cto-owners]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] | [ ] 2026-12-02 | [ ] 2026-12-04 | [ ] 2026-12-08 | [ ] 2026-12-31 |
+| [[2026-12-03-systematic-ai-backend-solo-work]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-second-brain-para-code-ai-era]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-ai-native-enterprise-h2l-ontology]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-ea-value-realization-governance]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-ontology-connective-tissue-agentic-ai]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-core-banking-to-ai-first-banking]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-enterprise-ready-ai-agent]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-human-ai-organization-capability-not-value]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-agent-delegation-architecture]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-agent-policy-decision-point]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-digital-twin-simulation-agent]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-gcc-tech-opportunities-2027]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-who-defines-value-stakeholders]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-data-governance-to-ai-governance]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-ai-agent-security-control-map]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-shared-enterprise-ontology-agents]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-kafka-consumption-patterns]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-etl-elt-dbt-what-changed]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-descriptive-predictive-prescriptive]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-ontology-knowledge-layer-answer-path]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-data-ai-roles-2027]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-internal-fde-team-six-layers]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-five-pillars-modern-data-career]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-03-fde-vs-engineer-consultant]] | [ ] 2026-12-03 | [ ] 2026-12-05 | [ ] 2026-12-09 | [ ] 2027-01-01 |
+| [[2026-12-04-ai-shaped-organization-roles-merge]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-anatomy-of-a-data-product]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-genai-databases-nine-types]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-capability-based-budgeting]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-ai-enabled-ea-practice]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-manufacturing-ea-ai-agents]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-ba-60-questions-by-stage]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-workflow-vs-agent-refund]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-seven-cloud-native-patterns]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-de-re-organization-six-shifts-2570]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-agent-wrong-answers-three-context-gaps]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-data-stack-one-order-journey]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-six-agent-design-patterns]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-sdlc-to-adlc-artifact-chain]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
+| [[2026-12-04-context-engineering-one-page]] | [ ] 2026-12-04 | [ ] 2026-12-06 | [ ] 2026-12-10 | [ ] 2027-01-02 |
 
 ## คำถามทบทวน
 
@@ -2441,3 +2507,1091 @@ tags: [#review]
 
 > [!question]- คำถามกระดุมเม็ดแรก
 > ถ้าสร้างบริษัทใหม่วันนี้ด้วยเครื่องมือที่มี ยังจะออกแบบแบบเดิมไหม
+
+### ประเมินก่อนสร้าง AI agent (5 ความสามารถ)
+
+> [!question]- ห้าความสามารถที่ต้องประเมินคืออะไร
+> Knowledge · Execution · Governance · Reliability · Verification
+
+> [!question]- AI ควรเพิ่มคุณค่าตรงไหน
+> ตีความข้อมูล · สืบสวนข้อยกเว้น · สรุป insight · ประสานการกระทำ
+
+> [!question]- สี่ทางเลือกต่อความสามารถหนึ่งคือ
+> reuse · adapt · build · acquire
+
+> [!question]- คำถามประเมินของ Reliability คือ
+> กู้การทำงานที่ถูกขัดจังหวะได้โดยไม่ทำซ้ำและไม่เสียบริบทไหม
+
+> [!question]- ทำไม "ทำได้" ไม่เท่ากับ "จำเป็น"
+> แรงที่ประหยัดตอนสร้างอาจย้ายไปเป็นงานตรวจ และ workflow อาจซับซ้อนเกินจำเป็น
+
+### AI guardrails 6 ด่าน
+
+> [!question]- หกด่านมีอะไรบ้าง
+> Input · Model + Policies · Action · Output · Safe Response · Monitoring & Feedback
+
+> [!question]- Action guardrail ตรวจอะไร
+> tool call: เครื่องมือที่อนุญาต สิทธิ์น้อยที่สุด และคนอนุมัติงานเสี่ยง
+
+> [!question]- เทคนิคสี่แบบคือ
+> rule-based filters · ML classifiers · LLM-as-a-Judge · schema & tool limits
+
+> [!question]- ทำไมต้องปรับความเข้มตามความเสี่ยง
+> ทุกด่านเพิ่ม latency และต้นทุน
+
+> [!question]- ชุดเครื่องมือที่ภาพยกตัวอย่าง
+> NeMo Guardrails · Guardrails AI · Llama Guard
+
+### Agentic sandbox pattern
+
+> [!question]- sandbox ทำอะไร และไม่ทำอะไร
+> จำกัดว่าความผิดพลาดลามไปได้ไกลแค่ไหน ไม่ได้ทำให้ agent ฉลาดขึ้นและไม่แก้ prompt injection
+
+> [!question]- container ต่างจาก microVM อย่างไร
+> container แชร์ kernel กับเครื่องหลัก microVM (Firecracker, Kata) มี kernel ของตัวเอง
+
+> [!question]- วงหกขั้นในกล่องคือ
+> Plan → Check policy → Execute → Observe → Validate → Decide (Allow · Block · Escalate)
+
+> [!question]- ความลับควรอยู่ที่ไหน
+> นอกกล่อง ใช้ token อายุสั้นที่จำกัดขอบเขต
+
+> [!question]- สี่สิ่งที่ sandbox ไม่แก้
+> secrets ในกล่อง · egress เปิด · prompt injection · repo/DB ที่เขียนได้
+
+### 9 AI pilot debts
+
+> [!question]- หนี้ 3 กลุ่มคือ
+> Discovery (ปัญหาถูก) · Integration (ระบบจริง) · Adoption (ใช้ทุกวัน)
+
+> [!question]- หนี้กลุ่ม Discovery มีอะไร
+> ไม่มีตัววัด · ขอบเขตเพื่อโชว์ · เลือกงานผิด
+
+> [!question]- หนี้กลุ่ม Integration มีอะไร
+> ต้นแบบบน CSV · ไม่มี SSO/สิทธิ์ · ไม่มี eval/trace
+
+> [!question]- หนี้กลุ่ม Adoption มีอะไร
+> ไม่อยู่ในงานประจำ · ความไว้ใจต่ำ · ไม่มีเจ้าของหลังส่งมอบ
+
+> [!question]- ทำไมต้องจ่ายหนี้เร็ว
+> หนี้ที่เลื่อนออกไปแพงขึ้นเรื่อย ๆ ยิ่งใกล้ production
+
+### 5 ways to assess EA maturity
+
+> [!question]- ห้าวิธีประเมิน EA มีอะไร
+> CMMI · ACMM · EAVF · OMB EAAF · สี่ขั้นของ Ross, Weill, Robertson
+
+> [!question]- ACMM วัดอะไร
+> ความ maturity ของงาน EA 6 ระดับ (0–5) × 9 องค์ประกอบ เช่น business linkage, senior management involvement
+
+> [!question]- EAVF จัดประโยชน์ EA อย่างไร
+> Balanced Scorecard 4 มุม × กิจกรรม EA (development, implementation, exploitation)
+
+> [!question]- EAAF ถามสามคำถามอะไร
+> Completion (เสร็จไหม) · Use (ใช้ไหม) · Results (ได้ผลไหม)
+
+> [!question]- สี่ขั้นของ Ross คือ
+> Business silos → Standardised technology → Optimised core → Business modularity
+
+### Enterprise Agile Delivery Model
+
+> [!question]- Delivery Core มีใครบ้าง
+> Product Owner · Project Manager · Scrum Master
+
+> [!question]- เส้นเชื่อมหกแบบคือ
+> Direction · Collaboration · Consultation · Approval · Escalation/reporting · Handover
+
+> [!question]- สามหลักที่ทำให้เร็วและคุมได้
+> ขอบเขตชัด · เจ้าของเดียวต่อการตัดสินใจ · การตรวจที่เป็นอิสระ
+
+> [!question]- วงจร 8 ขั้นคือ
+> Initiate · Plan · Design · Build · Test · Release · Operate · Close
+
+> [!question]- Scrum Guide 2020 มีความรับผิดชอบอะไรบ้าง
+> Product Owner · Scrum Master · Developers (ไม่มี Project Manager)
+
+### Semantic model vs ontology vs knowledge graph
+
+> [!question]- Semantic model ตอบคำถามอะไร
+> ตัวเลขและ KPI ตีความและคำนวณอย่างไร (Trusted Metrics)
+
+> [!question]- Ontology ตอบคำถามอะไร
+> แนวคิดและความสัมพันธ์หมายถึงอะไร (Shared Meaning)
+
+> [!question]- Knowledge graph ตอบคำถามอะไร
+> อะไรมีอยู่จริงและเชื่อมกันอย่างไร (Connected Context)
+
+> [!question]- ใครต้องการแต่ละอย่าง
+> Analytics ต้องการตัวเลขตรงกัน · AI ต้องการความหมายชัด · Agent ต้องการบริบทที่มีการกำกับ
+
+> [!question]- ประโยคปิดของภาพคือ
+> ข้อมูลที่เชื่อมกันมีค่า ข้อมูลที่เชื่อมกันพร้อมความหมายร่วมคือความสามารถระดับองค์กร
+
+### What is Agentic AI loop
+
+> [!question]- Agentic AI ต่างจาก Generative AI อย่างไร
+> GenAI รับ prompt สร้างเนื้อหา Agentic AI รับเป้าหมายแล้ววนคิดและลงมือจนบรรลุ
+
+> [!question]- สามขั้นก่อนเข้าวงคือ
+> Goal · Gather context · Draft plan
+
+> [!question]- สี่ขั้นในวงคือ
+> Act · Collect results · Evaluate · Update plan
+
+> [!question]- ปรับแผนได้กี่แบบ
+> Retry · Swap tool · Human input · Stop
+
+> [!question]- อะไรอยู่ข้างวง
+> Memory (สถานะ การตัดสินใจ) · Guardrails (สิทธิ์ นโยบาย) · ทางออก Goal completion และ Human review
+
+### Controlling hallucinations in agentic AI
+
+> [!question]- หกชั้นคุม hallucination คือ
+> Grounding · Reasoning · Verification · Guardrails · Observability · Eval loop
+
+> [!question]- ชั้นไหนหยุดการเดาอย่างมั่นใจ
+> Reasoning: ต่ำกว่าเกณฑ์ความมั่นใจให้ถามหรืองดตอบ
+
+> [!question]- ชั้นไหนหยุดตัวเลขที่แต่งขึ้น
+> Verification: ตรวจข้ออ้างด้วยเครื่องมือหรือ schema
+
+> [!question]- Eval loop ทำอะไร
+> เปลี่ยนทุกความผิดพลาดเป็นข้อสอบใน gold set ที่ต้องผ่านก่อนปล่อย
+
+> [!question]- ห้าคุณสมบัติพร้อม production
+> grounded · verifiable · constrained · observable · escalatable
+
+### Data engineering vs AI engineering
+
+> [!question]- ต้นเหตุที่พังของสองฝั่งต่างกันอย่างไร
+> Data: ข้อมูลต้นทางไม่ดี (null, ซ้ำ, ช้า) · AI: บริบทไม่ดี (เอกสารผิด, prompt เสี่ยง)
+
+> [!question]- Data controls มีอะไร
+> Data tests · Data contracts · Lineage · Access control · Schema validation
+
+> [!question]- AI controls มีอะไร
+> Evals · Guardrails · Grounding (RAG) · Access control · Red teaming
+
+> [!question]- ความล้มเหลวที่พบบ่อยของ AI
+> Hallucination · Prompt injection · Data leakage · Model drift · Agent loops
+
+> [!question]- ประโยคปิดของโพสต์คือ
+> AI ที่เชื่อถือได้ต้องอยู่บนฐานข้อมูลที่เชื่อถือได้
+
+### Accountability without authority — AI handoff
+
+> [!question]- ปัญหาที่ภาพชี้คืออะไร
+> ผู้บริหารรับผิดชอบผล AI แต่ไม่มีอำนาจตัดสินใจ เป็นปัญหาการออกแบบองค์กร
+
+> [!question]- AI Handoff Date คืออะไร
+> วันที่ผู้บริหารตัดสินว่าความเป็นเจ้าของการดำเนินงานพร้อมย้ายไปธุรกิจหรือยัง
+
+> [!question]- อะไรคงไว้ส่วนกลาง
+> มาตรฐานข้อมูลและความปลอดภัย · สิทธิ์และผู้ขาย · AI governance · โครงสร้างพื้นฐานร่วม
+
+> [!question]- สิทธิ์ที่โอนให้ธุรกิจ
+> ออกแบบ workflow ใหม่ · ใช้งบ · จัดลำดับการปรับปรุง · หยุดหรือยกเลิก
+
+> [!question]- สี่ทางเลือกในวันตัดสิน
+> Transfer · Defer · Retain · Stop
+
+### Agile BPM
+
+> [!question]- ทำไมผู้เขียนเรียก "Agile BPM" ว่าอาจเป็นคำฟุ่มเฟือย
+> เพราะ BPM มีความคล่องตัว ปรับต่อเนื่อง และยึดลูกค้าอยู่ในตัวแล้ว
+
+> [!question]- อะไรทำให้ BPM แข็ง
+> governance แบบราชการ เอกสารเกิน รอบ modeling ยาว การนำไปใช้ที่ตายตัว
+
+> [!question]- วงจรเจ็ดขั้นในภาพคืออะไร
+> Discover · Model · Plan · Implement · Validate · Measure · Improve
+
+> [!question]- รอบส่งมอบเรียงอย่างไร
+> pilot → rollout → scale แล้วผลจริงวนกลับเข้า backlog
+
+> [!question]- ทำเร็วแล้วเสี่ยงอะไร และกันอย่างไร
+> ข้ามการคุมความเสี่ยง กันด้วยเจ้าของคนเดียว ฝ่ายกำกับร่วมตั้งแต่ Plan และ conformance ทุกรอบ
+
+### Agentic Harness
+
+> [!question]- ทำไมเรียก LLM ครั้งเดียวไม่พอสำหรับงานจริง
+> คำตอบอาจไม่ครบ ผิด หรือหลุดขั้นตอน และไม่มีใครตรวจก่อนใช้
+
+> [!question]- executor ทำอะไร
+> ตั้งคำสั่ง บริบท รูปแบบคำตอบ timeout และกลยุทธ์ลองใหม่ก่อนเรียกโมเดล
+
+> [!question]- ขั้นตรวจถามอะไรสามข้อ
+> ถูกไหม ครบไหม ตรงข้อกำหนดไหม
+
+> [!question]- Pass 2 ต่างจากเรียกซ้ำธรรมดาอย่างไร
+> บอกโมเดลว่าผิดตรงไหนและอัปเดตบริบท
+
+> [!question]- กับดักของวงตรวจแล้วลองใหม่คืออะไร
+> ให้โมเดลตรวจตัวเองอย่างเดียว และไม่มีเพดานรอบหรือทางส่งต่อให้คน
+
+### End-to-End Data Mesh — ให้แต่ละฝ่ายเป็นเจ้าของข้อมูลเป็น "สินค้า" บนแพลตฟอร์มและกติกากลาง
+
+> [!question]- data mesh แก้ปัญหาอะไร
+> ทีม data กลางเป็นคอขวด และนิยามข้อมูลขัดกันเพราะแต่ละฝ่ายทำท่อเอง
+
+> [!question]- data product ต้องมีอะไร
+> เจ้าของ สเปก (data contract) การตรวจคุณภาพ และ SLO
+
+> [!question]- ฝ่ายการเงินในภาพทำ Revenue จากอะไร
+> Orders ของฝ่ายขาย + Billing + Payments ของตัวเอง
+
+> [!question]- "computational" ใน governance หมายถึงอะไร
+> กติกาเขียนเป็นนโยบายที่ระบบบังคับอัตโนมัติ
+
+> [!question]- กับดักที่พบบ่อยคืออะไร
+> ซื้อเครื่องมือแล้วคิดว่ามี mesh ทั้งที่ฝ่ายธุรกิจยังไม่มีเจ้าของข้อมูลจริง
+
+### 5 โปรเจกต์ของนักวิเคราะห์ข้อมูล กับ 6 งาน data science เบื้องหลัง Black Friday
+
+> [!question]- ห้าโปรเจกต์ในพอร์ตคืออะไร
+> Dashboard · Customer Segmentation · A/B Testing · Time-Series Forecasting · Classification
+
+> [!question]- แต่ละโปรเจกต์ต้องเขียนอะไรให้ครบ
+> ปัญหาธุรกิจ วิธีวิเคราะห์ เหตุผลที่เลือกเทคนิค สิ่งที่พบ ข้อแนะนำ
+
+> [!question]- ปัญหาค้าปลีกต่อกันอย่างไร
+> โปรโมชัน → ดีมานด์ → สต็อก → การเติมของและจัดส่ง
+
+> [!question]- งานไหนใน Black Friday ที่พอร์ตห้าโปรเจกต์ไม่ครอบคลุม
+> Inventory และ Fulfillment Optimization (LP/MIP, queueing)
+
+> [!question]- ความยากจริงของ data science ค้าปลีกคืออะไร
+> แปลงผลทำนายเป็นการตัดสินใจในงานปฏิบัติการที่วัดผลได้
+
+### จาก chatbot สู่ agent ที่ทำงานกับระบบหลักได้ — harness, MCP บน API และตัวตนของ agent
+
+> [!question]- LLM กลายเป็น agent ผ่านสามขั้นอะไร
+> ACT (ลงมือ) · CONNECT (ต่อระบบ) · RUN (ทำเองเป็นวง) แล้วคุมด้วย harness
+
+> [!question]- MCP กับ API ต่างกันอย่างไร
+> API เปิดบริการให้แอปที่รู้ endpoint ล่วงหน้า MCP เปิดความสามารถให้ agent หาเองตอนทำงาน
+
+> [!question]- งานแบบไหนควรผ่าน API ไม่ใช่ MCP
+> ธุรกรรมที่ต้องแน่นอน ตรวจสอบได้ เช่น เบิกจ่ายเงิน
+
+> [!question]- ลำดับการคุม agent แบบมีตัวตนคืออะไร
+> Agent → Identity → Policy → Tool/Data → Action → Audit
+
+> [!question]- กับดักเรื่องสิทธิ์ของ agent คืออะไร
+> ใช้ API key ร่วม หรือให้ agent สืบทอดสิทธิ์ทั้งหมดของคนที่สั่ง
+
+### โมเดลอ้างอิงสถาปัตยกรรมองค์กรสำหรับโรงงานอัจฉริยะ — ผลลัพธ์บนหัว หกชั้นต่อกัน ฐานรากคือการตัดสินใจ
+
+> [!question]- โมเดลนี้มีกี่ส่วนหลัก
+> ผลลัพธ์บนหัว · หกชั้น · ฐานราก EA · หลักนำทางซ้าย · ปัจจัยตัดผ่านขวา
+
+> [!question]- หกชั้นคืออะไร
+> ธุรกิจ · ข้อมูล · แอป · การเชื่อมต่อ · OT · เทคโนโลยี
+
+> [!question]- ชั้นไหนที่ต่างจากกรอบ EA ทั่วไป
+> ชั้นการเชื่อมต่อ (IT–OT) และชั้น OT
+
+> [!question]- ฐานรากมีอะไรบ้าง
+> governance · สิทธิ์ตัดสินใจ · มาตรฐาน · การลงทุน · กฎระเบียบและความเสี่ยง · วงจรชีวิตและ vendor
+
+> [!question]- "มาตรฐานที่ยืดหยุ่น" หมายถึงอะไร
+> คุมเฉพาะสิ่งที่สำคัญ ปล่อยให้โรงงานต่างกันในเรื่องที่เหลือ
+
+### โมเดลอ้างอิงสถาปัตยกรรมองค์กร ฉบับร้านค้าปลีกชุมชน (ตัวอย่าง CJ Express)
+
+> [!question]- ผลลัพธ์บนหัวของฉบับร้านค้าปลีกคืออะไร
+> สินค้ามีบนชั้น · ของเสียและสูญหาย · ยอดขายต่อสาขา · เปิดสาขาเร็ว · ค่าไฟ · ช่องทางใหม่
+
+> [!question]- ชั้น OT ของโรงงานกลายเป็นอะไร
+> เทคโนโลยีหน้าร้าน (POS ตู้แช่ เซนเซอร์ edge)
+
+> [!question]- รอยต่อ IT–OT กลายเป็นอะไร
+> สาขา ↔ สำนักงานใหญ่ และร้าน ↔ supplier
+
+> [!question]- ทำไมต้องทำรหัสของเสียก่อน AI
+> AI เรียนจากตัวเลขที่นับต่างกันจะสั่งผิด
+
+> [!question]- เปิดสาขาเร็วทำให้อะไรสำคัญขึ้น
+> ชุดระบบมาตรฐานของสาขาใหม่และสิทธิ์ตัดสินใจ
+
+### Governance · Risk · Compliance · Assurance · Audit — ห้าคำที่ตอบคนละคำถาม
+
+> [!question]- Governance ตอบคำถามอะไร
+> ใครอนุมัติ ใครรับผิดชอบ
+
+> [!question]- Compliance ต่างจาก risk management อย่างไร
+> compliance ดูว่าทำตามข้อกำหนดครบ risk ดูทุกความไม่แน่นอนที่กระทบเป้า รวมเรื่องที่กฎยังไม่ครอบคลุม
+
+> [!question]- Assurance ต้องมีอะไร
+> หลักฐานว่าการควบคุมได้ผลและระบบเหมาะกับงาน
+
+> [!question]- Audit 20 แบบแบ่งได้กี่แกน
+> สองแกน: ใครตรวจ และตรวจเรื่องอะไร
+
+> [!question]- ใน NIST AI RMF governance อยู่ตรงไหน
+> Govern เป็นหนึ่งในสี่ฟังก์ชัน (Govern · Map · Measure · Manage) และตัดผ่านอีกสามฟังก์ชัน
+
+### ให้ agent ทำงานตัดสินใจ แล้วคุมให้ตรวจได้
+
+> [!question]- กระบวนการสองด้านคืออะไร และ agent เหมาะกับด้านไหน
+> งานตามกฎ (ERP, RPA) กับงานดุลยพินิจ · agent เหมาะกับงานดุลยพินิจ
+
+> [!question]- คำถามหลักของการออกแบบเพื่อ agent คืออะไร
+> คนต้องตัดสินใจตรงไหน
+
+> [!question]- business case ของ data governance มีสามขั้นอะไร
+> Baseline · Invest · Prove value
+
+> [!question]- สามด่านหลักของความปลอดภัย AI ตามภาพสามคืออะไร
+> AI gateway · vault เก็บ secret · คนอนุมัติการกระทำเสี่ยง
+
+> [!question]- ITGC แบ่งหมวดหลักอย่างไร
+> สิทธิ์เข้าถึง · การเปลี่ยนแปลง · การปฏิบัติงาน (และการพัฒนาโปรแกรม)
+
+### 8 ความเสี่ยง AI ที่ CTO ต้องมีเจ้าของ
+
+> [!question]- ความเสี่ยงสี่ข้อที่อยู่ในตัวระบบมีอะไร
+> prompt injection · ข้อมูลรั่วข้ามลูกค้า · คำตอบที่แต่งขึ้น · โมเดลถูกเปลี่ยนเงียบ
+
+> [!question]- ข้อมูลลูกค้ารั่วข้ามรายแก้อย่างไร
+> หนึ่ง index ต่อลูกค้า และเช็กสิทธิ์ก่อนดึงเอกสาร
+
+> [!question]- ใครเป็นเจ้าของค่าใช้จ่ายบานปลาย และใช้อะไรคุม
+> ฝ่ายการเงิน · งบและแจ้งเตือนต่อลูกค้า กับเพดานลองซ้ำของ agent
+
+> [!question]- Shadow AI แก้อย่างไร
+> ให้เครื่องมือที่อนุมัติ และกติกาว่าข้อมูลลูกค้าใส่ได้แค่ไหน
+
+> [!question]- คำถามเดียวที่ถามเจ้าของทุกข้อในการทบทวนก่อนเปิดตัวคืออะไร
+> ทดสอบครั้งล่าสุดเมื่อไร
+
+### สถาปัตยกรรม agent ในธนาคาร 8 ชั้น และ Agent Skills ต่างจาก MCP อย่างไร
+
+> [!question]- ภาพแรกมีกี่ชั้นหลักและกี่เสาข้าง
+> หกชั้นหลัก (Model กับ Data อยู่แถวเดียวกัน) กับสองเสา: Security และ GRC รวมเป็นแปด
+
+> [!question]- ชั้นไหนเป็นประตูเดียวที่ทุกคำขอถึงโมเดลต้องผ่าน และทำอะไร
+> AI Gateway · ปิด PII คิดต้นทุนรายทีม จำกัดอัตรา เก็บ log
+
+> [!question]- Agent Skills โหลดเข้าหน้าต่างบริบทอย่างไร
+> ชื่อ+คำอธิบายเสมอ · SKILL.md เต็มเมื่องานตรง · ผลสคริปต์เท่านั้น
+
+> [!question]- MCP ทำงานกี่ขั้นหลัก
+> initialize + tools/list · ได้ schema · tools/call พร้อมอาร์กิวเมนต์ · ได้ผล JSON
+
+> [!question]- สรุป skill กับ MCP ในประโยคเดียว
+> MCP ให้การเข้าถึง skill ให้ความเชี่ยวชาญ
+
+### จาก AS-IS สู่ TO-BE แล้วสร้างด้วย AI harness และ RAG ที่คุมสิทธิ์
+
+> [!question]- หกขั้นของ BA ในภาพแรก
+> เข้าใจโจทย์ · AS-IS · สาเหตุรากและช่องว่าง · TO-BE · ความต้องการ (MoSCoW) · ทดสอบและวัด
+
+> [!question]- harness สร้างครั้งเดียว ส่วน sub-harness นำอะไรมาเอง
+> prompt · เครื่องมือ · ขอบเขตความจำ · เกณฑ์ประเมิน
+
+> [!question]- วงทำงานของ agent ใน harness
+> Plan → Select Tool → Execute → Verify → Iterate
+
+> [!question]- ทำไมไม่ควรกรองสิทธิ์หลังได้ top-K
+> ผลอาจขาด และเผยว่ามีเอกสารที่ไม่มีสิทธิ์อยู่
+
+> [!question]- สี่ชั้นของ secure RAG ในประโยคเดียว
+> vector DB หาสิ่งที่เกี่ยว · ชั้นสิทธิ์ตัดสินว่าเปิดได้ · LLM เขียน · governance ตัดสินว่าบอกได้
+
+### จากนโยบายสู่การลงมือ: AI governance หกชั้นที่มีหลักฐาน และสถาปัตยกรรมการตัดสินใจ
+
+> [!question]- หกชั้นของภาพแรก
+> See · Classify · Secure · Trace · Stop · Prove
+
+> [!question]- ทำไมผู้เขียนให้เริ่มที่ Classify
+> ระดับความเสี่ยงของงานบอกว่าการควบคุมชั้นไหนต้องใช้
+
+> [!question]- override rate ใกล้ 0% บอกอะไร
+> สัญญาณ automation bias: คนอนุมัติโดยไม่ตรวจ
+
+> [!question]- วงจรหลักฐานการตัดสินใจสามช่วง
+> ก่อน: ข้อมูลพร้อม · ระหว่าง: ความถูกต้องของการตัดสิน · หลัง: ความจำองค์กร
+
+> [!question]- องค์กรอัจฉริยะต้องทำอะไรกับการตัดสินใจได้สี่อย่าง (ภาพสอง)
+> อธิบาย · เล่าย้อน · แก้ต่าง · เรียนรู้
+
+### ข้อมูลสะอาด กติกาชัด ด่านต่อกัน: สี่ภาพเรื่องข้อมูล มาตรฐาน AI guardrails และ privacy
+
+> [!question]- reference data ต่างจาก master data อย่างไร
+> reference = ค่ามาตรฐานที่ใช้จัดกลุ่มและตรวจ · master = สิ่งหลักที่ธุรกิจดูแล เช่น ลูกค้า สินค้า ผู้ขาย
+
+> [!question]- สี่ประเภทของกติกา AI ตามโพสต์ภาพสอง
+> กฎหมาย · กฎหน่วยกำกับ · มาตรฐานรับรองได้ · กรอบที่หยิบไปใช้
+
+> [!question]- สามสิ่งที่ guardrails ครอบ
+> สิ่งที่ AI เห็น · พูด · ทำ
+
+> [!question]- สี่คำถามต่อการควบคุม privacy หนึ่งข้อ
+> มีไหม · ใครเป็นเจ้าของ · ทำงานจริงไหม · พิสูจน์ได้ไหม
+
+> [!question]- EU AI Act กฎ high-risk เริ่มเมื่อไร
+> ธ.ค. 2027 (Annex III) และ ส.ค. 2028 (AI ในผลิตภัณฑ์ Annex I)
+
+### ระบบหลังบ้าน AI ของคนทำงานคนเดียว — รับงานจุดเดียว ความจำอยู่ในโฟลเดอร์ รสนิยมเป็น agent ตรวจ
+
+> [!question]- ทำไมต้องรับงานผ่านจุดเดียว
+> เพื่อให้ทุกงานมี Job ID และสถานะกลาง ไม่หลุดและย้อนดูได้
+
+> [!question]- ความจำของระบบนี้อยู่ที่ไหน
+> ในโฟลเดอร์ Second brain ที่ AI อ่านก่อนเริ่มและจดกลับ ไม่อยู่ในโมเดล
+
+> [!question]- ทำไมสลับ Claude Code กับ Antigravity ได้
+> เพราะทั้งสองอ่านโครงบริบทชุดเดียวกัน
+
+> [!question]- คนตรวจกี่จุด ตรงไหน
+> สองจุด: อนุมัติแผนก่อนลงมือ และตรวจงานก่อนกดส่งเอง
+
+> [!question]- กับดักของการเชื่อผลลัพธ์ในโพสต์นี้คืออะไร
+> ตัวเลขเป็นคำบอกเล่าคนเดียว ต้องวัดงานของเราเองก่อน
+
+### Second Brain ยุค AI — PARA และ CODE ต้องปรับอะไร เมื่อ AI อ่านโน้ตแทนเรา
+
+> [!question]- Second Brain เดิมออกแบบให้ใคร และวันนี้ต้องออกแบบให้ใครเพิ่ม
+> ให้คนไม่ต้องจำ วันนี้ต้องให้ AI รู้ว่าอ่านอะไรก่อนด้วย
+
+> [!question]- PARA ต้องเพิ่มอะไรสองอย่าง
+> ไฟล์ ROUTING และวันหมดอายุใน Archive
+
+> [!question]- ขั้น Distill เปลี่ยนไปอย่างไร
+> จากย่อโน้ต เป็นเก็บการตัดสินใจ วิธีทำงาน และรสนิยม
+
+> [!question]- ขั้นที่ห้าที่ต้องเพิ่มให้ CODE คืออะไร
+> Write back จดกลับว่าอะไรได้ผล งานถึงไหน
+
+> [!question]- กับดักเมื่อ AI จับข้อมูลเข้าเอง
+> เก็บเยอะจนรก ต้องผูกทุกชิ้นกับโปรเจกต์หรือ Area
+
+### AI-Native Enterprise — H2L: แปลงความรู้คนเป็นบริบทที่ AI ใช้ได้ ด้วย enterprise ontology
+
+> [!question]- H2L คืออะไร
+> การแปลงความรู้และเหตุผลของคนให้เป็นบริบทที่ LLM ใช้ได้
+
+> [!question]- อะไรที่โมเดลอนุมานเองได้ไม่แม่น
+> เหตุผลของการตัดสินใจ เจตนาของผลิตภัณฑ์ และผลกระทบข้ามระบบ
+
+> [!question]- vector · GraphRAG · ontology ทำหน้าที่ต่างกันอย่างไร
+> หาหลักฐาน · หาความสัมพันธ์ · ให้ความหมายร่วม
+
+> [!question]- วง validate & contribute มีกี่ขั้น อะไรบ้าง
+> สี่ขั้น: ดึงบริบท · agent เสนอ · คนยืนยัน · ผลที่ยืนยันกลับเข้ากราฟ
+
+> [!question]- MCP และ Skills อยู่ตรงไหนของภาพ
+> ชั้น enterprise orchestration ส่งบริบทที่กำกับแล้วเข้า workflow ของ AI
+
+### EA ต้องวัดด้วยมูลค่าธุรกิจ ไม่ใช่แค่ตรวจมาตรฐาน
+
+> [!question]- ภาพนี้บอกว่างาน EA ต้องขยับจากอะไรไปเป็นอะไร
+> จากตรวจว่าถูกแบบ ไปเป็นช่วยเลือกว่าเงินลงตรงไหนและตามดูว่าได้ผล
+
+> [!question]- ทำไมระบบที่ "ถูกมาตรฐาน" ทุกตัวยังทำให้เสียเงินได้
+> เพราะมูลค่ารั่วที่การตัดสินใจแยกกัน เช่น ระบบซ้ำ ไม่ใช่ที่ตัวเทคโนโลยี
+
+> [!question]- KPI สองตัวที่บอกอาการเร็วคืออะไร
+> architecture decision lead time และ benefits realization
+
+> [!question]- แผน 90 วันมีสามช่วงอะไร
+> ดูของจริง (Stabilize & Assess) · ตั้งฐานใหม่ (Realign & Reset) · ส่งมอบพร้อมวัดผล (Recover & Deliver)
+
+> [!question]- กับดักเมื่อเอาภาพนี้ไปใช้คืออะไร
+> เอาตัวเลขเป้าในภาพไปอ้างเป็น benchmark ทั้งที่ผู้เขียนบอกว่าเป็นสมมติ
+
+### Ontology เนื้อเยื่อที่เชื่อมชิ้นส่วนของ Agentic AI
+
+> [!question]- ทำไม agent ที่ต่อข้อมูลและเครื่องมือได้ครบยังทำงานผิด
+> เพราะแต่ละชิ้นนิยามองค์กรคนละแบบ ไม่มีความหมายร่วม
+
+> [!question]- ontology ตอบสี่คำถามอะไร ตามลำดับ
+> มีอะไร · หมายถึงอะไร · ต่อกันอย่างไร · ทำอะไรได้
+
+> [!question]- ontology แบบใช้งานจริงต่างจากพจนานุกรมตรงไหน
+> ผูกการกระทำและสิทธิ์ไว้ด้วย
+
+> [!question]- ontology ช่วย MCP อย่างไร
+> ให้ MCP เปิดข้อมูลและการกระทำที่มีความหมายและกติกาชัด
+
+> [!question]- กับดักเมื่อเริ่มทำ ontology คืออะไร
+> ทำทั้งองค์กรทีเดียว หรือตกลงนิยามแล้วไม่มีเจ้าของดูแล
+
+### จาก Core Banking สู่ AI-First Banking — ปรับทีละขั้น แกนบัญชียังเป็นตัวจริง
+
+> [!question]- ทำไมธนาคารไม่ต้องรื้อ core ก่อนใช้ AI
+> ห่อด้วย API แล้วย้ายทีละส่วน ledger เดิมยังเป็นตัวจริง
+
+> [!question]- เมื่อไรใช้ API เมื่อไรใช้ event
+> ต้องได้คำตอบตอนนี้ใช้ API, เรื่องที่เกิดแล้วและหลายระบบต้องรู้ใช้ event
+
+> [!question]- outbox แก้ปัญหาอะไร
+> ข้อมูลเปลี่ยนแต่ event ไม่ออก หรือ event ออกแต่ข้อมูลไม่ถูกบันทึก
+
+> [!question]- agent เปลี่ยนสัญญาเงินกู้ได้เองไหม
+> เสนอได้ ต้องผ่าน policy gate และ domain API แล้วลงบัญชีผ่าน core adapter
+
+> [!question]- กับดักเรื่อง MCP คืออะไร
+> คิดว่าต่อผ่าน MCP แล้วปลอดภัย ทั้งที่สิทธิ์และการตรวจต้องออกแบบแยก
+
+### AI agent ที่พร้อมใช้ในองค์กร — ห้าวงรอบตัว orchestrator
+
+> [!question]- ห้าวงรอบ orchestrator มีอะไรบ้าง
+> Data Access · Tools & Actions · Security · Monitoring · Human Oversight
+
+> [!question]- agent ควรเห็นข้อมูลแค่ไหน
+> เท่าที่ผู้ใช้ที่มันทำงานให้มีสิทธิ์เห็น ผ่านตัวตนของ agent เอง
+
+> [!question]- ใครตัดสินว่า action ไหน agent ทำเองได้
+> คณะกรรมการความเสี่ยงและเจ้าของกระบวนการ
+
+> [!question]- incident review ทำให้เกิดอะไร
+> guardrail และชุดทดสอบที่แน่นขึ้นในรุ่นถัดไป
+
+> [!question]- กับดักของ controlled autonomy คืออะไร
+> ให้คนอนุมัติทุกงานจนคิวกลายเป็นคอขวด
+
+### AI เก่งขึ้น แต่ผลธุรกิจไม่ขยับ — องค์กรที่คนกับ AI ทำงานร่วมกัน
+
+> [!question]- ทำไม AI เก่งขึ้นแต่ผลธุรกิจไม่ขยับ
+> ไม่มีระบบปฏิบัติการที่เปลี่ยนความสามารถเป็นผลลัพธ์ เช่น เจ้าของทั้งเส้น ต้นทุนครบ การตรวจ บทบาทคน
+
+> [!question]- เร่งแผนกเดียวเกิดอะไร
+> คอขวดย้ายไปที่ขั้นถัดไป ผลรวมไม่ขยับ
+
+> [!question]- ตัววัดต้นทุนที่ถูกคืออะไร
+> ต้นทุนต่อผลลัพธ์ที่ตรวจแล้วและธุรกิจยอมรับ
+
+> [!question]- ตรวจผลสุดท้ายอย่างเดียวพอไหม
+> ไม่พอ ต้องรู้ว่า AI ทำอะไรไปและได้รับอนุญาตไหม
+
+> [!question]- ผลรองที่มองไม่เห็นคืออะไร
+> ความรู้องค์กรหาย คนใหม่ไม่ได้ฝึก กู้งานไม่ได้เมื่อ AI ล่ม
+
+### Agent Delegation Architecture — ส่งงาน ไม่ส่งกุญแจทั้งพวง
+
+> [!question]- หลักของการส่งงานระหว่าง agent คืออะไร
+> ส่งงาน ไม่ส่งสิทธิ์ทั้งชุด
+
+> [!question]- สิทธิ์ของทอดถัดไปเทียบกับทอดก่อนเป็นอย่างไร
+> เท่าเดิมหรือแคบลง ไม่ขยาย
+
+> [!question]- token ของแต่ละทอดต้องระบุอะไร
+> ผู้รับ ขอบเขต action อายุ จำนวนทอดที่ส่งต่อได้ trace ID
+
+> [!question]- ในเหตุ CloudOps ทำไมต้องแยก agent วินิจฉัยกับ agent แก้ไข
+> ตัวหาสาเหตุอ่านอย่างเดียว การแก้ต้องผ่านคนอนุมัติและใช้ runbook เดียว
+
+> [!question]- กับดักที่พบบ่อยคืออะไร
+> ใช้ service account ร่วมหรือเขียนกติกาใน prompt แทนการบังคับนอกโมเดล
+
+### Agent Policy Decision Point (PDP) — agent เสนอ PDP ตัดสิน PEP บังคับ
+
+> [!question]- ทำไมต้องมี PDP แยกจากโมเดล
+> โมเดลสร้างความตั้งใจ แต่การอนุญาตต้องตัดสินโดยระบบที่โมเดลแก้ไม่ได้
+
+> [!question]- สี่บทบาท PAP PIP PDP PEP ทำอะไร
+> เขียน policy · ให้บริบท · ตัดสิน · ดักและบังคับ
+
+> [!question]- คำตัดสินมีกี่แบบ
+> ALLOW · DENY · REQUIRE APPROVAL
+
+> [!question]- restart production workload ในภาพได้คำตอบอะไร
+> ต้องมี change ที่อนุมัติแล้ว
+
+> [!question]- กับดักที่ทำให้ทั้งระบบไร้ผลคืออะไร
+> agent เรียกเครื่องมือตรงโดยข้าม PEP
+
+### Digital Twin · Simulation · AI Agent — สามคำถาม สามชั้นของระบบเดียว
+
+> [!question]- Digital twin ตอบคำถามอะไร
+> ตอนนี้กำลังเกิดอะไร (what IS happening)
+
+> [!question]- Simulation ตอบคำถามอะไร
+> อะไรอาจเกิดขึ้น ลองก่อนโดยไม่แตะของจริง (what COULD happen)
+
+> [!question]- AI agent ตอบคำถามอะไร
+> จะทำอะไร โดยมีคนอนุมัติงานเสี่ยงสูง (what to DO)
+
+> [!question]- ลำดับที่ผู้เขียนแนะนำคืออะไร
+> ข้อมูลถูกก่อน แล้วลอง แล้วค่อยให้ทำอัตโนมัติ
+
+> [!question]- agent ที่อ่าน twin ข้อมูลไม่ดีจะเป็นอย่างไร
+> ตัดสินผิดอย่างมั่นใจ
+
+### 10 โอกาสธุรกิจเทคโนโลยีใน GCC ปี 2027 — เงินลงแล้ว ใครส่งมอบได้คือผู้ชนะ
+
+> [!question]- แก่นของภาพ GCC 2027 คืออะไร
+> เงินลงแล้ว ปี 2027 เป็นปีของการส่งมอบ ใครส่งมอบในพื้นที่ได้คือผู้ชนะ
+
+> [!question]- คุณค่ากำลังย้ายจากอะไรไปอะไร (มุมนักลงทุน)
+> จากการสร้างความจุ ไปสู่บริการและแอปที่ใช้ความจุนั้น
+
+> [!question]- กุญแจเข้าตลาดสี่ข้อ
+> พาร์ทเนอร์ท้องถิ่น · โฮสต์ในประเทศ · พิสูจน์ในสภาพจริง · ภาษาอาหรับ
+
+> [!question]- โมเดลภาษาอาหรับระดับชาติที่ภาพยกมี
+> Falcon, ALLaM, Jais, Fanar
+
+> [!question]- ผู้เขียนบอกว่าคนแบบไหนจะเป็นที่ต้องการที่สุด
+> คนที่ส่งมอบ ดูแลความปลอดภัย และ operate ได้ ไม่ใช่แค่ออกแบบ
+
+### Who Defines Value? — ถามว่าใครได้คุณค่า ก่อนถามว่าทำให้เร็วขึ้นยังไง
+
+> [!question]- คำถามแรกก่อนปรับ value stream คืออะไร
+> ใครได้คุณค่า เขาต้องการอะไรจริง และจะวัดยังไงว่าส่งมอบได้
+
+> [!question]- stakeholder ห้ากลุ่มในตัวอย่าง AP
+> Internal customers · Suppliers · Finance management · Procurement · AP team
+
+> [!question]- ผู้ขายต้องการอะไรในภาพ
+> รอบจ่ายที่คาดเดาได้และการสื่อสารชัด
+
+> [!question]- ทำไม "จ่ายเร็วที่สุด" อาจผิด
+> ขัดกับกระแสเงินสดของการเงินและการจับคู่ใบสั่งซื้อของจัดซื้อ
+
+> [!question]- วิเคราะห์ stakeholder ควรทำเมื่อไร
+> ก่อนออกแบบใหม่หรือ optimize value stream
+
+### Turn Data Governance Into AI Governance — ต่อยอดหกตัวควบคุมที่มีอยู่แล้ว
+
+> [!question]- แก่นของภาพคืออะไร
+> AI governance ไม่ใช่หน้ากระดาษเปล่า ต่อยอดหกตัวควบคุมข้อมูลที่มีอยู่
+
+> [!question]- Data catalog อัปเกรดเป็นอะไร
+> AI inventory ที่รวม shadow AI
+
+> [!question]- จัดระดับความเสี่ยงตามอะไร
+> ตาม use case ไม่ใช่ตามโมเดล
+
+> [!question]- Access control อัปเกรดเป็นอะไร
+> agent guardrails: RAG ตามสิทธิ์ต้นทาง agent มีขีดจำกัดการกระทำ
+
+> [!question]- Audit logs แมปกับมาตรฐานอะไร
+> ISO/IEC 42001
+
+### AI Agent Security Control Map — ตรวจก่อนให้สิทธิ์ agent เพิ่ม
+
+> [!question]- สามประตูที่ต้องตรวจก่อนเปิดใช้ agent
+> ตัวตนและสิทธิ์ · สิทธิ์ใช้เครื่องมือ · ข้อมูลขาเข้าและบริบท
+
+> [!question]- สามเรื่องที่ต้อง "แก้ก่อน"
+> สิทธิ์เกิน · เครื่องมือไม่จำกัด · ข้อมูลอ่อนไหวรั่ว
+
+> [!question]- สามเรื่องที่ต้อง "สืบต่อ"
+> prompt injection · ความจำและบริบทถูกปั่น · พฤติกรรมผิดปกติ
+
+> [!question]- อีเมลและเอกสารจากภายนอกควรถูกถืออย่างไร
+> ไม่น่าเชื่อถือ เป็นข้อมูล ไม่ใช่คำสั่ง
+
+> [!question]- ความรับผิดชอบขั้นแรกคืออะไร
+> กำหนดเจ้าของให้ agent ทุกตัว
+
+### Why AI Agents Need a Shared Enterprise Ontology — protocol เชื่อม agent แต่ ontology ทำให้เข้าใจตรงกัน
+
+> [!question]- protocol กับ ontology ต่างกันอย่างไร
+> protocol เชื่อมให้ส่งถึงกัน ontology ทำให้เข้าใจความหมายตรงกัน
+
+> [!question]- ภาพมี node กี่ชนิด
+> 9: Agent, Capability, Business Entity, Organization/Team, Domain, Policy, Tool/Service, Data, Constraint
+
+> [!question]- เส้นทางของคำขอมีกี่ขั้น
+> 7: Request → Intent → Capability → Eligible Agents → Policy Evaluation → Selection → Execution
+
+> [!question]- Capability
+> Policy ใช้ความสัมพันธ์อะไร → governedBy
+
+> [!question]- ผู้เขียนให้เริ่มจากอะไร
+> สิ่งสำคัญไม่กี่อย่าง agent ที่ใช้มัน และนโยบายที่คุม
+
+### Top 6 Kafka Consumption Patterns — อ่าน ขยาย กู้คืน และ commit บน Kafka
+
+> [!question]- topic มี 3 partition consumer ในกลุ่มเดียวกันทำงานพร้อมกันได้สูงสุดกี่ตัว
+> 3 ตัวที่เหลือว่างรอ
+
+> [!question]- จะให้ event ของคำสั่งซื้อเดียวกันเรียงลำดับ ทำอย่างไร
+> ใช้เลขคำสั่งซื้อเป็น key
+
+> [!question]- compacted topic เก็บอะไร และลบ key อย่างไร
+> ค่าล่าสุดต่อ key · ส่ง null value (tombstone)
+
+> [!question]- ข้อแลกของ retry topic คืออะไร
+> ลำดับต่อ key หาย
+
+> [!question]- exactly-once ของ Kafka ครอบถึงไหน
+> Kafka → Kafka เท่านั้น
+
+### ETL vs ELT vs dbt — What Actually Changed? จากย้ายข้อมูล สู่ขยาย สู่ข้อมูลที่เชื่อได้
+
+> [!question]- ETL กับ ELT ต่างกันที่อะไร
+> ที่แปลง: ก่อนโหลดด้วยเครื่องมือภายนอก vs หลังโหลดในคลัง
+
+> [!question]- dbt ทำขั้นไหน
+> T (transform) ในคลัง ไม่ทำ extract/load
+
+> [!question]- dbt เปลี่ยนอะไรมากที่สุดตามผู้เขียน
+> ใครเป็นเจ้าของการแปลง และวิธีสร้างงานวิเคราะห์
+
+> [!question]- วิวัฒนาการสามขั้นตามผู้เขียน
+> ย้ายข้อมูล → ขยายข้อมูล → ทำให้ข้อมูลเชื่อได้
+
+> [!question]- ภาพให้ ETL เหมาะกับอะไร
+> ระบบเก่าที่ต้องเตรียมข้อมูลก่อนเก็บ
+
+### Descriptive vs Predictive vs Prescriptive — ข้อมูลชุดเดียว สามคำถาม สามคำตอบ
+
+> [!question]- สามแบบตอบคำถามอะไร
+> เกิดอะไร · จะเกิดอะไร · ควรทำอะไร
+
+> [!question]- Predictive ให้ผลแบบไหน
+> ความน่าจะเป็นและการพยากรณ์
+
+> [!question]- Prescriptive ต้องมีอะไรสามอย่างเข้าเครื่อง
+> ผลทำนาย · ข้อจำกัด · เป้าหมาย
+
+> [!question]- ผลลัพธ์ของสามแบบในภาพ
+> hindsight · foresight · decision
+
+> [!question]- เครื่องมือ optimise ที่ภาพยก
+> Gurobi, OR-Tools
+
+### The right answer path for every question — ชั้นความรู้ ontology + knowledge base ที่สร้างครั้งเดียวแล้วมีเจ้าของ
+
+> [!question]- คำถามแบบไหนไปที่ ontology KG
+> ตัวตน ความสัมพันธ์ ยอดรวม กฎ
+
+> [!question]- คำถามที่ต้องใช้ทั้งสองแหล่งเชื่อมกันด้วยอะไร
+> entity tags
+
+> [!question]- สี่ขั้นที่ทำให้สร้าง ontology ถูกลง
+> template · glossary · schema/metadata/lineage · Ontology Agent + SME sign-off
+
+> [!question]- เกณฑ์ผ่าน/ไม่ผ่านมาจากไหน
+> กฎของโดเมน ไม่ใช่โมเดล
+
+> [!question]- ห้าชั้นของภาพ
+> Ingestion · Knowledge sources · Ontology KG + Content KB · Context/router · Execution
+
+### Data & AI Roles 2027 — ห้าบทบาท ทักษะและเครื่องมือที่ต่างกัน
+
+> [!question]- ห้าบทบาทในภาพ
+> Data Analyst · Data Scientist · Data Engineer · ML Engineer · AI Engineer
+
+> [!question]- ฐานร่วมทุกบทบาท
+> Python · SQL · Git · Cloud · Communication
+
+> [!question]- ทักษะเด่นของ AI Engineer
+> LLM apps & RAG · agent design (MCP) · context engineering · evals · guardrails
+
+> [!question]- ภาพบอกว่าอะไร fading สำหรับ ML Engineer
+> LLM fine-tuning
+
+> [!question]- คำแนะนำหลักของผู้เขียน
+> ไม่ต้องเรียนทุกเครื่องมือ เลือกบทบาทแล้วลงลึก
+
+### 6 Layers of an Internal FDE Team — ทีม FDE ภายในที่ไม่กลายเป็นคิวตั๋ว
+
+> [!question]- หกชั้นของทีม FDE ภายใน
+> Intake · Discovery · Build · Deploy · Adoption · Ownership
+
+> [!question]- คัดโจทย์ด้วยอะไร
+> ผลกระทบ · ความพร้อมของข้อมูล · ผู้สนับสนุน
+
+> [!question]- ทีมส่วนใหญ่ติดชั้นไหน
+> Adoption และ Ownership
+
+> [!question]- ถ้าข้าม Discovery จะเกิดอะไร
+> ทำระบบอัตโนมัติให้กระบวนการที่ผิด
+
+> [!question]- ตัวชี้วัดความสำเร็จของ FDE ตามผู้เขียน
+> จำนวนที่ยังสร้างคุณค่าหลังทีมย้ายไป
+
+### The 5 Pillars of a Modern Data Career — ห้าเสาของอาชีพข้อมูล เลือกเสาก่อนเลือกเครื่องมือ
+
+> [!question]- ห้าเสา
+> Data Engineering · Analytics & BI · Cloud & Data Platforms · ML & AI · Data Governance & Quality
+
+> [!question]- ตำแหน่งในเสา Governance
+> Data Steward · Governance Analyst · Data Quality Engineer
+
+> [!question]- Analytics engineer อยู่เสาไหน
+> Analytics & BI
+
+> [!question]- ผู้เขียนบอกว่ามือใหม่พลาดอะไร
+> เรียนทุกอย่างพร้อมกัน
+
+> [!question]- Lakehouse ที่ภาพยกตัวอย่าง
+> Iceberg, Delta
+
+### What Is a Forward Deployed Engineer, Really? — FDE ต่างจากวิศวกรและที่ปรึกษาอย่างไร
+
+> [!question]- สูตร FDE ของผู้เขียน
+> มือของวิศวกร × หูของที่ปรึกษา × วงย้อนกลับเข้าผลิตภัณฑ์
+
+> [!question]- FDE ทำ Discovery อย่างไร
+> นั่งกับผู้ใช้ หาปัญหาจริงในไม่กี่วัน
+
+> [!question]- ตอน Deploy FDE ต้องมีอะไร
+> SSO ความปลอดภัย evals
+
+> [!question]- วัดผลสามบทบาทอย่างไร
+> Engineer: velocity · Consultant: billable hours · FDE: customer outcome in production
+
+> [!question]- ขั้น Scale ของ FDE
+> เปลี่ยนสิ่งที่แก้ซ้ำเป็นฟีเจอร์ของผลิตภัณฑ์
+
+### The AI-Shaped Organization — บทบาทรวมกัน ทีมใหม่เกิดขึ้น
+
+> [!question]- คำถามที่ Gartner ให้เปลี่ยนคืออะไร
+> จาก "ใครทำงาน" เป็น "งานไหนสร้างคุณค่า"
+
+> [!question]- ทีมใหม่สามทีมในภาพ
+> Product engineering · Forward-deployed engineering · AI platform team
+
+> [!question]- Platform engineer + DevOps/SRE รวมเป็นอะไร
+> AI agent ops
+
+> [!question]- ออกแบบองค์กรอนาคตควรเริ่มจากอะไร
+> value driver แล้วไล่ย้อนไปหา workflow
+
+> [!question]- บทบาทหัวหน้าเปลี่ยนเป็นอะไร
+> โค้ช ไม่ใช่คนส่งต่อข้อมูล
+
+### Anatomy of a data product — 7 คำที่ต้องตกลงกันก่อนปล่อย data product ตัวแรก
+
+> [!question]- 7 คำในภาพ
+> Data product · Owner · Consumer · Outputs · Inputs · Data contract · Quality status
+
+> [!question]- Consumer ในภาพรวมใครบ้าง
+> Analysts และ their agents
+
+> [!question]- เช็กของ payments ในภาพ
+> fresh within 24h
+
+> [!question]- Quality status ต้องบอกอะไรสามอย่าง
+> เช็กไหนผ่าน/ตก · บนชุดไหน · รันล่าสุดเมื่อไร
+
+> [!question]- บทเรียนจากวิศวกรซอฟต์แวร์
+> มองเลยปุ่มเขียวไปดูเทสต์ข้างหลัง
+
+### GenAI Databases — ฐานข้อมูล 9 แบบที่อยู่ใต้ระบบ AI
+
+> [!question]- สามแบบที่โพสต์บอกว่าระบบจริงมักผสม
+> vector (ความหมาย) · graph (ความสัมพันธ์) · stream (บริบทปัจจุบัน)
+
+> [!question]- ฐานข้อมูลแบบไหนเก็บ embedding
+> vector database
+
+> [!question]- งานที่ต้องธุรกรรมถูกต้องใช้แบบไหน
+> relational
+
+> [!question]- feature store ช่วยอะไร
+> ให้บริการ feature ของโมเดล ML
+
+> [!question]- การเลือกฐานข้อมูลกระทบอะไรสามอย่าง
+> ความเร็ว ความแม่นยำ ต้นทุน
+
+### Capability-Based Budgeting — เชื่อมกลยุทธ์กับงบประมาณด้วย business capability
+
+> [!question]- ทำไม capability เป็นตัวกลางที่ดีระหว่างกลยุทธ์กับงบ
+> เปลี่ยนช้ากว่าผังองค์กร โครงการ และระบบ
+
+> [!question]- ช่องไหนใน matrix ลงทุนก่อน
+> Transform (สำคัญสูง ความพร้อมต่ำ)
+
+> [!question]- ห้ามิติที่ขับ capability
+> คน · กระบวนการ · ข้อมูล · แอป · เทคโนโลยี
+
+> [!question]- สามคำถามที่ทุกโครงการต้องตอบ
+> ปิดช่องว่างไหน · ช่วยเป้าหมายไหน · ผลลัพธ์อะไรดีขึ้น
+
+> [!question]- Figure 1 มีกี่ขั้น จบที่อะไร
+> 8 ขั้น จบที่ Measurable Business Outcomes แล้ววนกลับ
+
+### ทำ EA ให้เป็นเครื่องช่วยตัดสินใจด้วย AI — workflow ครบวง · agent เฉพาะทาง · digital twin
+
+> [!question]- ทำไมใช้ AI ใน EA มาปีหนึ่งแล้วการตัดสินใจยังไม่เร็วขึ้น
+> เพราะ AI ช่วยทีละงาน ไม่ได้ต่อทั้งเส้นจากคำขอถึงงานปลายทาง
+
+> [!question]- End-to-End Value Test ถามอะไร
+> workflow นี้เชื่อมคำขอธุรกิจกับงานปลายทางได้จริงไหม
+
+> [!question]- ทำไม agent หลายตัวต้องใช้ knowledge graph ชุดเดียว
+> ไม่งั้นแต่ละตัวเห็นองค์กรคนละภาพ ผลขัดกัน
+
+> [!question]- อะไรทำให้ EA repository กลายเป็น digital twin
+> ข้อมูลจริงจากระบบงานไหลเข้าต่อเนื่อง + วงจร feedback
+
+> [!question]- กับดัก: องค์กรที่มี SaaS EA อยู่แล้วควร build ใหม่ไหม
+> ต้นฉบับแนะนำเชื่อม AI ของ platform เข้ากับ workflow แทน
+
+### EA สำหรับโรงงานผลิตด้วย AI agent — แผนที่ capability ของอุตสาหกรรม · สายโซ่ Why-What-How · แมปแอปก่อนซื้อ
+
+> [!question]- ทำไมโรงงานที่ซื้อระบบใหม่หลายตัวพร้อมกันมักลงทุนซ้ำ
+> ไม่มีแผนที่ capability กลางให้เห็นว่าระบบไหนรองรับงานเดียวกัน
+
+> [!question]- Why-What-How ในสไลด์ ต่ออะไรกับอะไร
+> กลยุทธ์/เป้าหมาย → capability ที่ต้องมี → โครงการและสถาปัตยกรรมเป้าหมาย/TOM
+
+> [!question]- ทำไมสไลด์ L1 ติดป้าย "Unvalidated"
+> AI/กรอบมาตรฐานร่างได้ แต่ต้องยืนยันกับคนในโรงงาน
+
+> [!question]- Applications & Fit ทำเมื่อไร
+> ก่อนตัดสินใจซื้อ เพื่อเห็นช่องว่างและความซ้ำ
+
+> [!question]- กับดัก: L1 สิบสองข้อในสไลด์ใช้เป็นแผนที่ทั้งบริษัทได้ไหม
+> ไม่ได้ ขาดขาย คำสั่งซื้อ คุณภาพ การเงิน
+
+### 60 คำถามที่ BA ควรถาม แบ่งตามช่วงโครงการ
+
+> [!question]- ตามภาพนี้ ค่าของ BA อยู่ที่อะไร
+> คำถามที่ไม่มีใครคิดจะถาม ไม่ใช่คำตอบ
+
+> [!question]- ทำไมต้องถาม "ถ้าไม่ทำอะไรเลยจะเกิดอะไร"
+> เพื่อรู้ว่าเร่งด่วนจริงไหม และควรวัดผลด้วยอะไร
+
+> [!question]- ข้อโปรดของผู้เขียนคือข้อไหน และช่วยอะไร
+> #20 มีใครขาดจากประชุมไหม ช่วยลดงานแก้
+
+> [!question]- ถ้าเขียนความเคยชินของทีมลงระบบ จะเกิดอะไร
+> กลายเป็นกฎที่แก้ยาก ทั้งที่ไม่มีนโยบายรองรับ
+
+> [!question]- กับดัก: ควรถามครบ 60 ข้อทุกโครงการไหม
+> ไม่ เลือก 5 ข้อต่อ workshop
+
+### Workflow หรือ Agent — คำขอคืนเงินใบเดียว สร้างได้สองแบบ
+
+> [!question]- อะไรแยก workflow ออกจาก agent
+> ใครเลือกขั้นถัดไป โค้ดหรือ LLM
+
+> [!question]- เมื่อไรควรเลือก workflow
+> เมื่อวาดได้ทุกทางแยก ต้องการผลเดิม และ auditor ต้องการทางเดียว
+
+> [!question]- เมื่อไรควรเลือก agent
+> เมื่อขั้นถัดไปขึ้นกับสิ่งที่เจอ ทางแยกเยอะ และทำผิดแล้วย้อนได้ถูก
+
+> [!question]- ทำไมทั้งสองแบบต้องจบที่โค้ดตายตัวกับคนอนุมัติ
+> เพราะเงินที่โอนแล้วเรียกคืนยาก
+
+> [!question]- กับดัก: ถ้า switch() แทนตัววางแผนได้ แปลว่าอะไร
+> สิ่งที่สร้างคือ workflow ไม่ต้องใช้ agent
+
+### 7 รูปแบบสถาปัตยกรรม cloud native
+
+> [!question]- ทำไมย้ายขึ้น cloud แล้วยังไม่ใช่ cloud native
+> เพราะโครงสร้างระบบยังเหมือนเดิม สถาปัตยกรรมต่างหากที่ทำให้เป็น cloud native
+
+> [!question]- ประโยชน์ของการแยกฐานข้อมูลตามบริการคืออะไร
+> แต่ละทีมเปลี่ยนและขยายได้เองไม่ผูกกับบริการอื่น
+
+> [!question]- Event-driven ช่วยอะไรเมื่อเทียบกับการเรียกกันตรง ๆ
+> บริการไม่ต้องรอกัน รับ event ไปทำตามจังหวะของตัวเอง
+
+> [!question]- Strangler fig ย้ายระบบเก่าอย่างไร
+> ด่านหน้าส่งคำขอบางส่วนไประบบใหม่ ที่เหลือไประบบเดิม จนเลิกระบบเดิมได้
+
+> [!question]- กับดัก: ควรใช้ทั้งเจ็ดรูปแบบพร้อมกันไหม
+> ไม่ เริ่มจากแบบที่แก้ปัญหาใหญ่สุดตอนนี้ เพราะทุกแบบเพิ่มชิ้นส่วน
+
+### De-Re-Organization — 6 การเปลี่ยนแปลงของโลกการทำงานจากปี 2570
+
+> [!question]- ทำไมการสร้าง dashboard ใหม่อาจไม่ใช่คำตอบของโจทย์ผู้บริหาร
+> เพราะเขาต้องการคำตอบและทางเลือก dashboard ยังโยนงานคิดกลับไปให้เขา
+
+> [!question]- Tiny Teams กลายเป็น Big Workload เมื่อไร
+> เมื่อลดคนแต่ไม่ลดขั้นตอน ไม่กระจายอำนาจ และยังเพิ่มเป้า
+
+> [!question]- ทำไม productivity รายคนดีขึ้นแต่องค์กรอาจแย่ลง
+> งาน 5 นาทีของคนสร้างกลายเป็นงานตรวจหลายชั่วโมงของคนอื่น
+
+> [!question]- งานวิจัย Microsoft/CMU พบความสัมพันธ์อะไร
+> ยิ่งเชื่อ AI มาก ยิ่งรายงานว่าคิดเชิงวิพากษ์น้อยลง ยิ่งมั่นใจในตัวเองมาก ยิ่งคิดมากขึ้น
+
+> [!question]- กับดักเวลาเล่าเรื่องนี้ต่อคืออะไร
+> เหมารวมว่าแอปหรือความเชี่ยวชาญจะหายไป ทั้งที่ผู้เขียนบอกชัดว่าไม่ใช่
+
+### AI agent ตอบผิดเพราะขาด context สามชั้น — ความหมาย ความเชื่อถือ ขั้นตอน
+
+> [!question]- ตามภาพนี้ agent ตอบผิดส่วนใหญ่เพราะอะไร
+> ขาด context ไม่ใช่โมเดลแย่
+
+> [!question]- ช่องว่างความหมายแก้อย่างไร
+> ผูกคำธุรกิจกับคอลัมน์ และใช้สูตร SQL ที่คนรับรองแล้ว
+
+> [!question]- ช่องว่างความเชื่อถือแก้อย่างไร
+> AI ร่าง ontology ผู้เชี่ยวชาญอนุมัติ เก็บใน knowledge graph ขององค์กร
+
+> [!question]- ช่องว่างขั้นตอนแก้อย่างไร
+> กราฟขั้นตอน + โมเดลแนะนำขั้นถัดไป + ปรับกราฟจากรอบที่พลาดและสำเร็จ
+
+> [!question]- กับดัก: แก้ชั้นเดียวพอไหม
+> ไม่พอ agent ยังพลาดในอีกสองชั้น
+
+### Modern data stack ผ่านออร์เดอร์เดียว — เกิด · ย้าย · เก็บ · แปลง · ใช้ และมีคนคุมจังหวะ
+
+> [!question]- ห้าขั้นที่ข้อมูลเดินคืออะไร และขั้นที่หกทำอะไร
+> sources · ingest · store · transform · serve และ orchestrate คุมเวลาทั้งสาย
+
+> [!question]- เลือก batch หรือ streaming ด้วยเกณฑ์อะไร
+> ข้อมูลต้องพร้อมใช้เร็วแค่ไหน
+
+> [!question]- สามชั้นใน store คืออะไร
+> Bronze ดิบ · Silver ล้างและตรวจ · Gold พร้อมใช้
+
+> [!question]- Serve ป้อนใครบ้าง
+> คน (BI dashboard) และ AI (feature table, vector index)
+
+> [!question]- กับดัก: เครื่องมือในภาพคือคำตอบเดียวไหม
+> ไม่ใช่ เป็นตัวอย่าง หน้าที่สำคัญกว่าชื่อเครื่องมือ
+
+### 6 รูปแบบออกแบบ agent — เลือกแบบที่ง่ายที่สุดที่งานยังผ่าน
+
+> [!question]- คำถามแรกที่ใช้เลือกรูปแบบคืออะไร
+> ขั้นตอนของงานเดาล่วงหน้าได้แค่ไหน
+
+> [!question]- สามรูปแบบที่ code คุมลำดับคืออะไร
+> chaining · routing · parallelisation
+
+> [!question]- orchestrator-workers ต่างจาก parallel ตรงไหน
+> โมเดลเลือกงานย่อยระหว่างทำ ไม่ใช่ code กำหนดไว้ก่อน
+
+> [!question]- evaluator-optimizer ใช้เมื่อไร
+> มีเกณฑ์ผ่าน/ไม่ผ่านชัด
+
+> [!question]- กับดัก: ใช้ agent อิสระได้เลยไหม
+> ได้เมื่อขั้นตอนเดาไม่ได้จริง และต้องมีกฎหยุด การติดตาม และการประเมิน
+
+### จาก SDLC สู่ ADLC — งานส่งต่อกันด้วยไฟล์ ไม่ใช่ด้วยการประชุม
+
+> [!question]- SDLC กับ ADLC ต่างกันที่การส่งต่ออย่างไร
+> SDLC ส่งผ่านคนและการประชุม ADLC ส่งผ่าน artifact ที่ commit ต่อกัน
+
+> [!question]- artifact chain มีอะไรบ้าง
+> intent · spec · plan · code + tests · review record · production signal
+
+> [!question]- กติกาใน ADLC อยู่ที่ไหน
+> CLAUDE.md, skills และ hooks ที่รันได้ ไม่ใช่นิสัยของทีม
+
+> [!question]- วงปิดของ ADLC ทำงานอย่างไร
+> production alert เขียน intent.md ใหม่ส่งกลับเข้าสาย
+
+> [!question]- กับดัก: ADLC ไม่ต้องมีคนเลยใช่ไหม
+> ไม่ใช่ คนยังเขียนเจตนา ตั้งกติกา และอนุมัติโค้ดสำคัญ
+
+### Context engineering หน้าเดียว — หกช่องที่โมเดลอ่าน และสี่วิธีคุมหน้าต่าง
+
+> [!question]- context window คืออะไร
+> ทุกอย่างที่โมเดลอ่านก่อนตอบในรอบนั้น
+
+> [!question]- หกช่องมีอะไรบ้าง
+> system prompt · memory · เอกสารที่ค้นมา · เครื่องมือและผล · ประวัติแบบสรุป · คำถามผู้ใช้ (ท้ายสุด)
+
+> [!question]- ทำไมไม่ใส่ทุกอย่าง
+> แพง ช้า และหาเรื่องสำคัญยาก
+
+> [!question]- สี่วิธีคุมหน้าต่างคืออะไร
+> Write · Select · Compress · Isolate
+
+> [!question]- กับดักของการย่อคืออะไร
+> ข้อตกลงสำคัญหายไปจากสรุป

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#integration-architecture, #event-driven, #agentic-AI, #enterprise-architecture]
-related: [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-23-gartner-boat-orchestration]]
+related: [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-04-anatomy-of-a-data-product]]
 ---
 
 # จาก integration สู่ enterprise orchestration — บทบาทใหม่ของหัวหน้า EAI
@@ -119,6 +119,7 @@ related: [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integr
 - [[2026-11-17-digital-workforce-system-challenges]] — ปัญหา "ระบบไม่เชื่อมกัน" ต้องแก้ที่ชั้น integration ก่อน
 - [[2026-11-18-supply-chain-platform-integration]] — เส้นทางจาก integration ไปสู่ orchestration อัตโนมัติ ซึ่งเป็นเฟส 4 ของภาพนี้
 - [[2026-11-23-gartner-boat-orchestration]] — เส้นทางจาก integration สู่ orchestration ที่ BOAT สรุปเป็นหมวดตลาด
+- [[2026-12-04-anatomy-of-a-data-product]] — data contract เป็น "ราง" ก่อน agent
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

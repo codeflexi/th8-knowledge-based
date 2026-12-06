@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data vs AI Engineering Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source 800x1000 portrait, white). Title: red rounded pills "Data Engineering" vs "AI Engineering" (white text), italic subtitle, author chip right.
+   Two stacked panels with rounded dark outline and a centred label pill on the top edge (blue for Data, teal for AI).
+   Inside each: row of three — left card "What You Build" (5 items with icons), centre: red "Bad …" icon + dashed red line to circle 1 with "Breaks/Misleads", card "Data/AI Controls" (5 items), circle 2 "Monitor/Evaluate", right card "DataOps / AI Ops (LLMOps)" (big icon + 2×2 tiles).
+   Dashed return loop under the row: circle 3 "Respond: …" and circle 4 "Improve: …" with arrow back to the left card.
+   Bottom row: "Key Focus Areas" (5 icons, light tint) and "Common Failures" (5 icons, red tint, red labels). */
+:root{--bg:#ffffff;--ink:#10213f;--muted:#4b5a70;--rule:#cfd8e6;--red:#d62f2f;--d:#2d5fb8;--dS:#e8f0fb;--a:#2e8a7a;--aS:#e5f4f0;--fail:#fbe6e6}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#10151c;--ink:#e6edf6;--muted:#a3b0c2;--rule:#2b3746;--dS:#18243a;--aS:#14302a;--fail:#3a2020; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#10151c;--ink:#e6edf6;--muted:#a3b0c2;--rule:#2b3746;--dS:#18243a;--aS:#14302a;--fail:#3a2020; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:12.5px;line-height:1.3}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.th{display:block;font-family:"Prompt",sans-serif;color:var(--muted);font-size:.86em;font-weight:400;margin-top:1px}
+.rp{max-width:860px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-right,0px)) 16px max(14px,env(safe-area-inset-left,0px));display:grid;gap:16px}
+header{display:grid;gap:6px;justify-items:center;text-align:center}
+h1{margin:0;font-size:36px;font-weight:800;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+h1 .pl{background:var(--red);color:#fff;border-radius:10px;padding:2px 14px}
+h1 .vs{color:var(--ink);font-size:28px}
+h1 .th{width:100%;font-size:15px;font-weight:600}
+.sub{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;font-style:italic;font-weight:600;font-size:15px}
+.sub .au{font-style:normal;font-size:11px;display:flex;gap:6px;align-items:center}
+.sub .au i{width:24px;height:24px;border-radius:50%;background:var(--dS);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:10px;color:var(--d)}
+.sub .th{width:100%;font-style:normal}
+.pn{border:2px solid var(--ink);border-radius:16px;padding:26px 12px 12px;position:relative;display:grid;gap:12px}
+.pn>.lab{position:absolute;top:-17px;left:50%;transform:translateX(-50%);background:var(--k);color:#fff;border-radius:999px;padding:5px 22px;font-weight:800;font-size:17px;white-space:nowrap}
+.pn>.lab .th{display:inline;color:#ffffffd0;font-size:11px;margin-left:6px}
+.D{--k:var(--d);--kS:var(--dS)}.A{--k:var(--a);--kS:var(--aS)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1.05fr) 62px minmax(0,.95fr);align-items:center;gap:4px}
+.card{background:var(--kS);border:1.5px solid var(--k);border-radius:10px;padding:22px 8px 8px;position:relative;min-width:0}
+.card>.cl{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--k);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px;align-items:center;padding:5px 2px;border-bottom:1px dashed color-mix(in srgb,var(--k) 40%,transparent)}
+.it:last-child{border-bottom:0}
+.it .ms{font-size:22px;color:var(--k);background:var(--bg);border-radius:6px;padding:2px}
+.it b{display:block;color:var(--k);font-size:13px}
+.it span{font-size:11px}
+.it .th{font-size:10px}
+.ctl .it{background:var(--bg);border:1px solid var(--rule);border-radius:7px;margin-bottom:5px;padding:4px 6px}
+.mid{display:grid;justify-items:center;gap:4px;text-align:center;font-size:10.5px}
+.mid .bad{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.mid .bad .ms{font-size:22px}
+.mid .bt{color:var(--red);font-weight:700;font-size:11.5px}
+.mid .dash{width:2px;height:14px;border-left:2px dashed var(--red)}
+.num{width:24px;height:24px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.mid b{font-size:11.5px;color:var(--k)}
+.mid .th{font-size:9.5px}
+.ops{display:grid;gap:6px}
+.ops .big{display:grid;place-items:center}
+.ops .big .ms{font-size:48px;color:var(--k)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tiles div{background:var(--bg);border:1px solid var(--rule);border-radius:7px;padding:6px 3px;text-align:center;font-size:10.5px;display:grid;gap:2px;justify-items:center}
+.tiles .ms{font-size:20px;color:var(--k)}
+.tiles .th{font-size:9px}
+.ret{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px;align-items:center;font-size:11.5px;border-top:2px dashed var(--k);padding-top:8px;margin:0 30px}
+.ret b{color:var(--k)}
+.ret .th{font-size:10px}
+.bot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fa{background:var(--kS);border-radius:10px;padding:20px 8px 8px;position:relative;border:1.5px solid var(--rule)}
+.fa.f{background:var(--fail);border-color:#f0b3b3}
+.fa>.cl{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--k);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.fa.f>.cl{background:var(--red)}
+.icons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
+.icons div{display:grid;justify-items:center;gap:2px;font-size:10px}
+.icons .ms{font-size:28px;color:var(--k);background:var(--bg);border-radius:8px;padding:4px}
+.icons div{min-width:0}
+.icons b{font-size:11px;color:var(--k);overflow-wrap:anywhere}
+.f .icons b{color:var(--red)}.f .icons .ms{color:var(--red)}
+.icons .th{font-size:9px}
+.credit{margin:0;font-size:11px;color:var(--muted)}
+@media (max-width:780px){
+ h1{font-size:26px}h1 .vs{font-size:20px}
+ .row{grid-template-columns:1fr}
+ .mid{grid-template-columns:auto auto auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
+ .mid .dash{display:none}
+ .ret{grid-template-columns:auto 1fr;margin:0}
+ .bot{grid-template-columns:1fr}
+ .icons{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
+ .card{margin-top:8px}
+}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<header>
+  <h1><span class="pl">Data Engineering</span><span class="vs">vs</span><span class="pl">AI Engineering</span><span class="th">วิศวกรรมข้อมูล กับ วิศวกรรม AI</span></h1>
+  <div class="sub">What you build, what breaks it, and how you keep it running<span class="au"><i>AU</i>Ahmed Ullah Quadri Syed</span><span class="th">สร้างอะไร อะไรทำให้พัง และดูแลให้ทำงานต่ออย่างไร</span></div>
+</header>
+
+<section class="pn D"><span class="lab">Data Engineering<span class="th">วิศวกรรมข้อมูล</span></span>
+  <div class="row">
+    <div class="card"><span class="cl">What You Build</span>
+      <div class="it"><span class="ms">table_chart</span><span><b>Tables</b>Facts, dimensions<span class="th">ตาราง</span></span></div>
+      <div class="it"><span class="ms">account_tree</span><span><b>Pipelines</b>Batch, CDC, streams<span class="th">ท่อข้อมูล</span></span></div>
+      <div class="it"><span class="ms">settings</span><span><b>Schemas</b>Types, contracts<span class="th">โครงสร้าง</span></span></div>
+      <div class="it"><span class="ms">warehouse</span><span><b>Warehouses</b>ADW, Snowflake, BigQuery<span class="th">คลังข้อมูล</span></span></div>
+      <div class="it"><span class="ms">query_stats</span><span><b>Reports</b>BI, dashboards<span class="th">รายงาน</span></span></div>
+    </div>
+    <div class="mid"><span class="bad"><span class="ms">database</span></span><span class="bt">Bad Source Data</span><span>Nulls, duplicates, late files<span class="th">ข้อมูลต้นทางเสีย</span></span><span class="dash"></span><span class="num">1</span><b>Breaks:</b><span>Wrong loads, failed jobs<span class="th">โหลดผิด job ล้ม</span></span></div>
+    <div class="card ctl"><span class="cl">Data Controls</span>
+      <div class="it"><span class="ms">checklist</span><span><b>Data Tests</b>Nulls, ranges, uniques</span></div>
+      <div class="it"><span class="ms">handshake</span><span><b>Data Contracts</b>Agreed schemas</span></div>
+      <div class="it"><span class="ms">timeline</span><span><b>Lineage</b>Trace source to report</span></div>
+      <div class="it"><span class="ms">badge</span><span><b>Access Control</b>IAM, roles, masking</span></div>
+      <div class="it"><span class="ms">rule</span><span><b>Schema Validation</b>Block bad changes</span></div>
+    </div>
+    <div class="mid"><span class="num">2</span><b>Monitor</b><span class="th">เฝ้าดู</span></div>
+    <div class="card ops"><span class="cl">DataOps</span><div class="big"><span class="ms">storage</span></div>
+      <div class="tiles"><div><span class="ms">layers</span>Freshness SLAs<span class="th">ความสด</span></div><div><span class="ms">bar_chart</span>Volume Checks<span class="th">ปริมาณ</span></div><div><span class="ms">notifications_active</span>Alerts<span class="th">แจ้งเตือน</span></div><div><span class="ms">history</span>Backfills<span class="th">เติมย้อนหลัง</span></div></div>
+    </div>
+  </div>
+  <div class="ret"><span class="num">4</span><span><b>Improve:</b> Fix, add tests, harden<span class="th">แก้ เพิ่ม test ทำให้แข็งแรง</span></span><span class="num">3</span><span><b>Respond:</b> Rerun, backfill, notify<span class="th">รันใหม่ เติมย้อนหลัง แจ้ง</span></span></div>
+  <div class="bot">
+    <div class="fa"><span class="cl">Key Focus Areas</span><div class="icons">
+      <div><span class="ms">schedule</span><b>Freshness</b>On-time data<span class="th">ตรงเวลา</span></div>
+      <div><span class="ms">target</span><b>Accuracy</b>Right values<span class="th">ค่าถูก</span></div>
+      <div><span class="ms">fact_check</span><b>Completeness</b>No gaps<span class="th">ครบ</span></div>
+      <div><span class="ms">share</span><b>Lineage</b>Traceable<span class="th">ตามรอยได้</span></div>
+      <div><span class="ms">savings</span><b>Cost</b>Lean compute<span class="th">ประหยัด</span></div></div></div>
+    <div class="fa f"><span class="cl">Common Failures</span><div class="icons">
+      <div><span class="ms">view_column</span><b>Schema Drift</b>Columns change<span class="th">คอลัมน์เปลี่ยน</span></div>
+      <div><span class="ms">schedule</span><b>Late Loads</b>Missed SLAs<span class="th">มาช้า</span></div>
+      <div><span class="ms">content_copy</span><b>Duplicates</b>Double counts<span class="th">นับซ้ำ</span></div>
+      <div><span class="ms">block</span><b>Null Spikes</b>Broken sources<span class="th">null พุ่ง</span></div>
+      <div><span class="ms">notifications_off</span><b>Silent Fails</b>No alerts fired<span class="th">ล้มเงียบ</span></div></div></div>
+  </div>
+</section>
+
+<section class="pn A"><span class="lab">AI Engineering<span class="th">วิศวกรรม AI</span></span>
+  <div class="row">
+    <div class="card"><span class="cl">What You Build</span>
+      <div class="it"><span class="ms">psychology</span><span><b>Models</b>LLMs, fine-tunes<span class="th">โมเดล</span></span></div>
+      <div class="it"><span class="ms">chat</span><span><b>Prompts</b>System, templates<span class="th">คำสั่ง</span></span></div>
+      <div class="it"><span class="ms">scatter_plot</span><span><b>Embeddings</b>Vector stores<span class="th">เวกเตอร์</span></span></div>
+      <div class="it"><span class="ms">smart_toy</span><span><b>Agents</b>Tools, workflows<span class="th">เอเจนต์</span></span></div>
+      <div class="it"><span class="ms">apps</span><span><b>AI Apps</b>Copilots, chat<span class="th">แอป AI</span></span></div>
+    </div>
+    <div class="mid"><span class="bad"><span class="ms">thumb_down</span></span><span class="bt">Bad Context</span><span>Wrong docs, risky prompts<span class="th">บริบทผิด</span></span><span class="dash"></span><span class="num">1</span><b>Misleads:</b><span>Wrong or unsafe answers<span class="th">ตอบผิด ไม่ปลอดภัย</span></span></div>
+    <div class="card ctl"><span class="cl">AI Controls</span>
+      <div class="it"><span class="ms">quiz</span><span><b>Evals</b>Test sets, scoring</span></div>
+      <div class="it"><span class="ms">filter_alt</span><span><b>Guardrails</b>Input &amp; output filters</span></div>
+      <div class="it"><span class="ms">menu_book</span><span><b>Grounding (RAG)</b>Answers from sources</span></div>
+      <div class="it"><span class="ms">key</span><span><b>Access Control</b>Tool scopes, RBAC</span></div>
+      <div class="it"><span class="ms">security</span><span><b>Red Teaming</b>Attack before launch</span></div>
+    </div>
+    <div class="mid"><span class="num">2</span><b>Evaluate</b><span class="th">ประเมิน</span></div>
+    <div class="card ops"><span class="cl">AI Ops (LLMOps)</span><div class="big"><span class="ms">cloud</span></div>
+      <div class="tiles"><div><span class="ms">monitor_heart</span>Drift Watch<span class="th">เฝ้า drift</span></div><div><span class="ms">rule_folder</span>Hallucination Checks<span class="th">ตรวจแต่งเรื่อง</span></div><div><span class="ms">speed</span>Cost &amp; Latency<span class="th">ต้นทุน ความเร็ว</span></div><div><span class="ms">reviews</span>User Feedback<span class="th">feedback ผู้ใช้</span></div></div>
+    </div>
+  </div>
+  <div class="ret"><span class="num">4</span><span><b>Improve:</b> Re-eval, tune, retrain<span class="th">ประเมินใหม่ ปรับ เทรนใหม่</span></span><span class="num">3</span><span><b>Respond:</b> Block, fix prompt, re-index<span class="th">บล็อก แก้ prompt re-index</span></span></div>
+  <div class="bot">
+    <div class="fa"><span class="cl">Key Focus Areas</span><div class="icons">
+      <div><span class="ms">target</span><b>Accuracy</b>Correct answers<span class="th">ตอบถูก</span></div>
+      <div><span class="ms">shield</span><b>Safety</b>Safe outputs<span class="th">ปลอดภัย</span></div>
+      <div><span class="ms">menu_book</span><b>Grounding</b>Cited sources<span class="th">อ้างอิงได้</span></div>
+      <div><span class="ms">lock</span><b>Privacy</b>No data leaks<span class="th">ไม่รั่ว</span></div>
+      <div><span class="ms">savings</span><b>Cost</b>Tokens &amp; GPUs<span class="th">ต้นทุน</span></div></div></div>
+    <div class="fa f"><span class="cl">Common AI Failures</span><div class="icons">
+      <div><span class="ms">blur_on</span><b>Hallucination</b>Made-up facts<span class="th">แต่งข้อเท็จจริง</span></div>
+      <div><span class="ms">syringe</span><b>Injection</b>Hijacked prompts<span class="th">prompt ถูกยึด</span></div>
+      <div><span class="ms">leak_add</span><b>Data Leakage</b>PII in outputs<span class="th">PII หลุด</span></div>
+      <div><span class="ms">trending_down</span><b>Model Drift</b>Quality drops<span class="th">คุณภาพตก</span></div>
+      <div><span class="ms">loop</span><b>Agent Loops</b>Wrong actions<span class="th">วนทำผิด</span></div></div></div>
+  </div>
+</section>
+<p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "Data Engineering vs AI Engineering" โดย Ahmed Ullah Quadri Syed · ไม่ใช้รูปผู้เขียน (ใช้อักษรย่อ) · "ADW" คงไว้ตามต้นฉบับ (กำกวม: Azure SQL DW ปัจจุบันคือ Synapse/Fabric หรือ Oracle ADW) · Thai–English rebuild of the original layout</p>
+</main>
+
+</body>
+</html>

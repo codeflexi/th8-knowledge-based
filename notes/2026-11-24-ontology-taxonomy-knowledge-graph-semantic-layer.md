@@ -194,6 +194,9 @@ tags: [#ontology, #knowledge-graph, #semantic-layer, #AI-ready-data, #data-gover
 - [[2026-11-24-ai-agents-rag-plus-observability]] — topology ก็เป็น graph ของระบบ
 
 ---
+- [[2026-12-01-semantic-model-ontology-knowledge-graph]] — แยก taxonomy, ontology, knowledge graph, semantic layer ภาพนี้เพิ่มตัวอย่างและคำถามต่อความสามารถ
+- [[2026-12-03-ontology-connective-tissue-agentic-ai]] — แยกนิยาม ontology, taxonomy, knowledge graph, semantic layer ใช้ตอบคำถามคนฟัง
+- [[2026-12-03-shared-enterprise-ontology-agents]] — นิยามพื้นฐานของ ontology
 
 ## ภาคผนวก
 

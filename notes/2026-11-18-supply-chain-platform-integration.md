@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#supply-chain, #integration, #control-tower, #enterprise-architecture, #value-realization]
-related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-18-finance-systems-modernization]], [[2026-11-20-supply-chain-ai-three-tiers]]
+related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-18-finance-systems-modernization]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-02-data-analyst-portfolio-retail-data-science]]
 ---
 
 # Supply chain platform integration — ต่อ planning, procurement และ fulfilment ให้เห็นข้อมูลชุดเดียวกัน
@@ -128,6 +128,7 @@ related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-1
 - [[2026-11-17-ea-investments-to-ebitda]] — วิธีแปลง KPI เช่น inventory days เป็นตัวเลขการเงิน
 - [[2026-11-18-finance-systems-modernization]] — DIO และ P2P ฝั่ง supply chain ผู้เขียนเดียวกัน
 - [[2026-11-20-supply-chain-ai-three-tiers]] — โครงระบบซัพพลายเชน (planning, procurement, fulfilment) ที่ use case ทั้ง 9 ต้องเสียบเข้า
+- [[2026-12-02-data-analyst-portfolio-retail-data-science]] — โซ่ planning → procurement → fulfilment ตรงกับโซ่โปรโมชัน → ดีมานด์ → สต็อก → จัดส่ง
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

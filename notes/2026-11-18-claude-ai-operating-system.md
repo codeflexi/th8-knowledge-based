@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#claude, #AI-adoption, #productivity, #context-engineering, #automation]
-related: [[2026-11-16-claude-code-data-engineer]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-16-ai-agent-reference-architecture]]
+related: [[2026-11-16-claude-code-data-engineer]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-03-second-brain-para-code-ai-era]]
 ---
 
 # Claude ในฐานะระบบทำงาน — จากถามตอบทีละแชต ไปสู่บริบทที่สะสม งานที่ทำซ้ำได้ และงานที่วิ่งเอง
@@ -118,6 +118,9 @@ related: [[2026-11-16-claude-code-data-engineer]], [[2026-11-12-ai-agent-context
 - [[2026-11-17-enterprise-ai-data-leak-points]] — Connectors และการอัปโหลดไฟล์คือจุดรั่วที่ภาพไม่พูดถึง
 - [[2026-11-17-enterprise-context-fabric]] — ระดับองค์กรของความคิดเดียวกัน: บริบทที่ดูแลเป็นระบบ
 - [[2026-11-16-ai-agent-reference-architecture]] — ฝั่งองค์กรต้องมี policy และสิทธิ์รอบ agent ที่ภาพนี้ข้ามไป
+- [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — skills ในการใช้งานจริง
+- [[2026-12-03-systematic-ai-backend-solo-work]] — ภาพรวม "AI เป็นระบบทำงาน" ส่วนโน้ตนี้คือตัวอย่างที่คนหนึ่งสร้างใช้จริง
+- [[2026-12-03-second-brain-para-code-ai-era]] — บริบทที่สะสม คือ Second Brain ที่ AI อ่านได้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

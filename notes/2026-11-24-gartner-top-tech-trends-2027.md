@@ -205,6 +205,8 @@ tags: [#ai-adoption, #agentic-AI, #AI-governance, #enterprise-architecture, #tec
 - [[2026-11-23-gartner-boat-orchestration]] — งานอื่นของ Gartner ในคลัง
 
 ---
+- [[2026-12-03-human-ai-organization-capability-not-value]] — AI ลดต้นทุนการสร้าง ไม่ลดต้นทุนการตัดสินใจผิด
+- [[2026-12-03-gcc-tech-opportunities-2027]] — แนวโน้ม sovereignty และ AI ในปีเดียวกัน
 
 ## ภาคผนวก
 

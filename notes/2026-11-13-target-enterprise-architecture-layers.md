@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-13
 type: infographic
 tags: [#enterprise-architecture, #target-architecture, #AI-ready, #cloud-native, #security]
-related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-board-questions-architecture-spectrum]]
+related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-02-ea-reference-model-smart-manufacturing]]
 ---
 
 # Target Enterprise Architecture — สถาปัตยกรรมองค์กรเป้าหมายที่พร้อม AI ใน 7 ชั้น
@@ -203,6 +203,7 @@ current state → gap → transition architectures (ช่วงเปลี่�
 - [[2026-11-19-value-stream-in-enterprise-architecture]] — ชั้นสถาปัตยกรรมที่ห่วงโซ่สืบย้อนไล่ลงไป
 - [[2026-11-23-ea-transition-domain-to-enterprise-leadership]] — target architecture 7 ชั้นวาง security และ FinOps เป็นแกนครอบ ต่างจากภาพนี้ที่วางเป็นชั้นล่าง
 - [[2026-11-23-board-questions-architecture-spectrum]] — ผังชั้นแบบ target architecture เทียบกับผังเต็มสเปกตรัมของ itarch.info
+- [[2026-12-02-ea-reference-model-smart-manufacturing]] — target architecture แบบชั้น ที่ไม่ได้เจาะโรงงาน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

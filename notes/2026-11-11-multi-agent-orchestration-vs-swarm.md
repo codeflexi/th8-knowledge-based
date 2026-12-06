@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: infographic
 tags: [#agentic-AI, #multi-agent, #AI-architecture, #governance, #enterprise-architecture]
-related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-ai-agent-context-types]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-enterprise-ai-orchestration-engine]]
+related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-ai-agent-context-types]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-12-04-six-agent-design-patterns]]
 ---
 
 # Multi-agent แบบมีหัวหน้า vs แบบ swarm — อิสระได้ แต่ต้องอยู่ในรั้ว
@@ -188,6 +188,7 @@ Orchestrator กำหนดเป้า งบ และขอบเขต → 
 - [[2026-11-17-decision-models-plus-llms]] — router เลือกว่าคำขอไปหา agent ตัวไหน
 - [[2026-11-17-integration-to-autonomous-orchestration]] — agentic AI workflows ในภาพใช้แบบ orchestrator ที่มีรั้ว ไม่ใช่ swarm
 - [[2026-11-17-enterprise-ai-orchestration-engine]] — tool orchestration engine เป็นแบบ orchestrator ที่มีรั้ว
+- [[2026-12-04-six-agent-design-patterns]] — orchestrator-workers ในภาพนี้คือแบบมีหัวหน้า ต่างจาก swarm
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

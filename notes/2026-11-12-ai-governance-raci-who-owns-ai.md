@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-12
 type: infographic
 tags: [#AI-governance, #RACI, #accountability, #AI-adoption, #risk]
-related: [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-12-ai-agent-context-types]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-ai-replayability]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-23-project-risk-five-questions-act-deadline]], [[2026-11-23-ai-governance-target-operating-model]]
+related: [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-12-ai-agent-context-types]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-ai-replayability]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-23-project-risk-five-questions-act-deadline]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-03-data-governance-to-ai-governance]]
 ---
 
 # ใครเป็นเจ้าของ AI ในองค์กร — RACI สำหรับ AI governance
@@ -191,6 +191,9 @@ related: [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-how-a-ban
 - [[2026-11-19-strategic-governance-architecture]] — RACI ใช้ทำ accountability model
 - [[2026-11-23-project-risk-five-questions-act-deadline]] — การแยกเจ้าของความเสี่ยงกับคนลงมือ ตรงกับหลัก RACI
 - [[2026-11-23-ai-governance-target-operating-model]] — RACI ของ AI แบบละเอียด ใช้ตรวจ RACI ในภาพนี้
+- [[2026-12-01-enterprise-agile-delivery-model]] — RACI และเจ้าของเดียวต่อการตัดสินใจ ใช้หลักเดียวกัน
+- [[2026-12-01-accountability-without-authority-ai-handoff]] — ใครเป็นเจ้าของ AI ด้วย RACI ภาพนี้เพิ่มเรื่องการโอนตามเวลา
+- [[2026-12-03-data-governance-to-ai-governance]] — AI system owner ต้องอยู่ใน RACI
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

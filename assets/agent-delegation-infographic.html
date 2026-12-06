@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Delegation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: authority narrows hop by hop — each hop is a "power of attorney" card whose bar width shrinks */
+:root{--bg:#f4f6f9;--paper:#fff;--ink:#132339;--muted:#56637a;--rule:#d6dce6;
+--navy:#163a6b;--navy-soft:#e1e9f5;--teal:#1d7a6e;--teal-soft:#dcf0ec;--org:#c2650f;--org-soft:#fcebd8;
+--a:var(--navy);--a-soft:var(--navy-soft);--b:var(--teal);--b-soft:var(--teal-soft);--c:var(--org);--c-soft:var(--org-soft);--alert:#b3261e;--alert-soft:#f9e3e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1520;--paper:#162030;--ink:#e5ebf4;--muted:#9ba7bb;--rule:#2a3649;
+--navy:#8fb0ec;--navy-soft:#1b2940;--teal:#6cc9bb;--teal-soft:#14302c;--org:#f0a85a;--org-soft:#36260f;
+--a:var(--navy);--a-soft:var(--navy-soft);--b:var(--teal);--b-soft:var(--teal-soft);--c:var(--org);--c-soft:var(--org-soft);--alert:#f08a80;--alert-soft:#3a1d1b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1520;--paper:#162030;--ink:#e5ebf4;--muted:#9ba7bb;--rule:#2a3649;
+--navy:#8fb0ec;--navy-soft:#1b2940;--teal:#6cc9bb;--teal-soft:#14302c;--org:#f0a85a;--org-soft:#36260f;
+--a:var(--navy);--a-soft:var(--navy-soft);--b:var(--teal);--b-soft:var(--teal-soft);--c:var(--org);--c-soft:var(--org-soft);--alert:#f08a80;--alert-soft:#3a1d1b; color-scheme: dark; }
+.en{display:block;font-family:"Google Sans",sans-serif;font-weight:400;color:var(--muted);font-size:.78em;line-height:1.35;margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em} .lead .en{font-size:.85em}
+.chain{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:18px;display:grid;gap:10px}
+.hop{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:center}
+.hop .who{font-weight:600;font-size:16px;display:flex;gap:8px;align-items:center}
+.hop .who .ms{color:var(--navy);font-size:24px}
+.bar{border-radius:10px;padding:10px 14px;background:var(--navy);color:#fff;font-size:14.5px;line-height:1.4}
+.bar b{font-size:15px}
+.bar .en{color:inherit;opacity:.8}
+.gate{margin-left:184px;font-size:13.5px;color:var(--teal);display:flex;gap:6px;align-items:center;border-left:2px dashed var(--teal);padding:2px 0 2px 10px}
+.gate .ms{font-size:18px}
+.hop.appr .bar{background:var(--org)}
+.hop.val .bar{background:var(--teal)}
+.note{font-size:14px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:10px}
+.route{grid-template-columns:repeat(4,minmax(0,1fr))}
+.contract{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--paper)}
+.contract div{padding:12px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14px}
+.contract div:nth-child(4n){border-right:0}
+.contract div:nth-last-child(-n+4){border-bottom:0}
+.contract b{display:block;font-size:15px;color:var(--navy)}
+.contract i{font-style:normal;display:block;margin-top:4px;color:var(--teal);font-size:13.5px}
+@media (max-width:760px){.hop{grid-template-columns:1fr;gap:4px}.gate{margin-left:0}.route{grid-template-columns:1fr 1fr}.contract{grid-template-columns:1fr 1fr}.contract div{border-right:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)!important}}
+@media (max-width:440px){.route,.contract{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">Agent Delegation Architecture</span>
+  <h1>ส่งงานต่อให้ agent<br>ไม่ใช่ส่งกุญแจทั้งพวง<span class="en">Delegate tasks, not unrestricted privileges</span></h1>
+  <p class="lead">ทุกครั้งที่ agent ส่งงานต่อ คือด่านความไว้ใจใหม่ สิทธิ์ต้องเท่าเดิมหรือแคบลง และมีบัตรผ่านใหม่ที่หมดอายุเร็ว<span class="en">Every delegation is a new trust boundary: authority stays the same or narrows, with a fresh short-lived credential.</span></p>
+  <div class="chain" role="img" aria-label="สิทธิ์แคบลงในแต่ละทอด จากผู้ใช้ไป orchestrator ไป agent วินิจฉัย แล้วผ่านคนอนุมัติไป agent แก้ไขและตรวจผล">
+    <p class="cap" style="margin:0">คืนแคมเปญ ระบบชำระเงินช้า <span class="tag">ตัวอย่างสมมติ</span> · ความยาวแถบ = ขอบเขตสิทธิ์</p>
+    <div class="hop"><span class="who"><span class="ms" aria-hidden="true">person</span>วิศวกรเวร</span><div class="bar" style="width:100%"><b>ขอบเขตที่ได้รับอนุญาต</b> ระบบชำระเงินทั้งหมด<span class="en">User: authorized scope</span></div></div>
+    <div class="gate"><span class="ms" aria-hidden="true">gavel</span>Delegation gateway ตรวจตัวตน · ตรวจ policy · ออก token ใหม่</div>
+    <div class="hop"><span class="who"><span class="ms" aria-hidden="true">account_tree</span>SRE orchestrator</span><div class="bar" style="width:85%"><b>read / write / execute</b> วางแผน แจกงาน<span class="en">Plan, delegate, coordinate</span></div></div>
+    <div class="gate"><span class="ms" aria-hidden="true">gavel</span>token อ่านอย่างเดียว · namespace เดียว · 15 นาที · ส่งต่อได้ 0 ทอด</div>
+    <div class="hop"><span class="who"><span class="ms" aria-hidden="true">search</span>Diagnostic agent</span><div class="bar" style="width:38%"><b>read only</b> log · metrics · pod<span class="en">Cannot modify production</span></div></div>
+    <div class="hop appr"><span class="who"><span class="ms" aria-hidden="true">how_to_reg</span>คนอนุมัติ</span><div class="bar" style="width:60%"><b>อนุมัติ runbook เดียว</b> scale ระบบชำระเงิน<span class="en">Human approval</span></div></div>
+    <div class="hop"><span class="who"><span class="ms" aria-hidden="true">build</span>Remediation agent</span><div class="bar" style="width:30%"><b>runbook ที่อนุมัติเท่านั้น</b><span class="en">Approved runbook only</span></div></div>
+    <div class="hop val"><span class="who"><span class="ms" aria-hidden="true">task_alt</span>Validation</span><div class="bar" style="width:38%"><b>ตรวจว่าฟื้นจริง</b> error rate · SLO<span class="en">Recovery validation</span></div></div>
+    <p class="note">ทุกทอดใช้ trace ID เดียว บันทึกครบ และเพิกถอน token ได้ทันที · Audit, trace and revocation across every hop</p>
+  </div>
+</section>
+
+<section>
+  <h2>แปดขั้นของการส่งงาน<span class="en">Delegation lifecycle</span></h2>
+  <div class="route">
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">search</span></span><b>1 Discover</b><span class="d">หา agent ที่ทำได้จาก registry</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">badge</span></span><b>2 Authenticate</b><span class="d">ยืนยันตัวตนผู้ขอ</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">shield</span></span><b>3 Authorize</b><span class="d">policy ตัดสินว่าทำอะไรได้</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">key</span></span><b>4 Issue token</b><span class="d">บัตรอายุสั้น สิทธิ์แคบลง</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">bolt</span></span><b>5 Execute</b><span class="d">ทำงานผ่าน tool gateway</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">fact_check</span></span><b>6 Validate</b><span class="d">ตรวจผลกับ policy</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">receipt_long</span></span><b>7 Audit</b><span class="d">บันทึกสายการมอบ</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">block</span></span><b>8 Expire / Revoke</b><span class="d">หมดอายุ หรือเพิกถอนก่อน</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>หนังสือมอบอำนาจของ agent<span class="en">Delegation contract</span></h2>
+  <p class="sub">ทุกการส่งงานต้องมีแปดช่องนี้ ตัวอย่างค่าจากฉากระบบชำระเงิน</p>
+  <div class="contract">
+    <div><b>Subject + Actor</b>ทำแทนใคร ใครส่ง<i>วิศวกรเวร · orchestrator</i></div>
+    <div><b>Task ID</b>รหัสงาน<i>INC-ตัวอย่าง</i></div>
+    <div><b>Allowed actions</b>ทำอะไรได้<i>read</i></div>
+    <div><b>Resource scope</b>ใช้กับอะไร<i>namespace ระบบชำระเงิน</i></div>
+    <div><b>Audience + Expiry</b>ผู้รับ อายุ<i>diagnostic agent · 15 นาที</i></div>
+    <div><b>Redelegation limit</b>ส่งต่อได้กี่ทอด<i>0</i></div>
+    <div><b>Trace ID</b>ต่อสายเหตุการณ์<i>trace เดียวทั้งเส้น</i></div>
+    <div><b>Approval status</b>สถานะอนุมัติ<i>ไม่ต้อง (อ่านอย่างเดียว)</i></div>
+  </div>
+</section>
+
+<section>
+  <h2>ระวังสามเรื่อง<span class="en">Three traps</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">key</span>service account ตัวเดียวทั้งทีม</span><p>ทุก agent ได้สิทธิ์เท่ากัน ตัวหนึ่งพลาด ลามทั้งระบบ<span class="en">Shared credentials widen blast radius</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync_alt</span>ส่งต่อกันเป็นวง</span><p>ไม่จำกัดทอด agent ส่งงานวนจนไม่มีใครคุม<span class="en">Prevent cycles, cap redelegation</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">rule</span>กติกาอยู่ใน prompt</span><p>สิทธิ์ต้องบังคับนอกโมเดล ที่ gateway และ token<span class="en">Enforce least privilege outside the LLM</span></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ · วาดหนึ่งเส้นงาน multi-agent<span class="en">Start tomorrow · map one multi-agent flow</span></h3>
+    <div class="fields">
+      <div class="fd"><span>แต่ละทอดส่งงานอะไร</span>ใครส่ง ใครรับ</div>
+      <div class="fd"><span>ได้สิทธิ์อะไร</span>แคบลงกว่าทอดก่อนไหม</div>
+      <div class="fd"><span>หมดอายุและส่งต่อได้</span>กี่นาที กี่ทอด</div>
+    </div></div>
+</section>
+
+<section class="close">
+  <p class="q">agent ตัวไหนในระบบของคุณ ที่ได้สิทธิ์มากกว่างานที่มันรับ<span class="en">Which of your agents holds more authority than its task needs?</span></p>
+  <p class="src">ที่มา: "Agent Delegation Architecture" (Enterprise Architecture Practitioner Series, ผู้เขียนไม่ระบุ) · ฉากระบบชำระเงินเป็นตัวอย่างสมมติ · token exchange ตรวจกับ RFC 8693 · TH8 · วัดก่อน ค่อยขยาย</p>
+</section>
+</main>
+
+</body>
+</html>

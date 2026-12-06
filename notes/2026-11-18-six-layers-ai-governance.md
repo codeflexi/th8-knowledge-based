@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#AI-governance, #AI-inventory, #model-risk, #human-in-the-loop, #compliance]
-related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-17-ai-replayability]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-ai-data-lineage-provenance-trust]]
+related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-17-ai-replayability]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-03-data-governance-to-ai-governance]]
 ---
 
 # AI governance 6 ชั้น — รู้ว่ามี AI อะไร ก่อนเขียนนโยบาย
@@ -148,6 +148,8 @@ related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-17-eaga-consti
 - [[2026-11-23-governance-stack-reliable-ai-agents]] — ชั้นข้อมูลและการเข้าถึงในระดับองค์กร
 - [[2026-11-23-ai-governance-target-operating-model]] — ชั้นของ AI governance เทียบกับ 3 ชั้นของ TOM
 - [[2026-11-23-ai-data-lineage-provenance-trust]] — ชั้นข้อมูลในกรอบ AI governance
+- [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — นับ AI ให้ครบก่อน แล้วค่อยถึง compliance
+- [[2026-12-03-data-governance-to-ai-governance]] — "นับ AI ให้ครบก่อน" ตรงกับการเริ่มที่ AI inventory
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 

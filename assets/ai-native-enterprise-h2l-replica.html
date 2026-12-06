@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-Native Enterprise (ฉบับไทย-อังกฤษ)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE. Layout spec from the source image "The AI-Native Enterprise" (1280×860, light blue on white):
+   - canvas: 3 columns — left roles (Architecture top, Human intent middle, Product bottom) · centre (Enterprise orchestration container,
+     Reusable skills pill, big glowing ONTOLOGY blob with knowledge graph + 9 node chips + dark centre box, Validate & contribute label + 4-step strip) ·
+     right (Engineering top, Enterprise ontology → LLMs & agents middle)
+   - people: three circular portraits in the source → replaced by neutral person icons (no photos)
+   - edges: curved blue arrows from top roles to orchestration; green arrows with check badges from role cards into the blob;
+     Human intent → blob; blob → Enterprise ontology → LLMs; Validate & contribute double arrow under the blob; strip → back up to the blob
+   - footer: pale band with bold navy line + muted line
+   Colours sampled by eye: navy #0d2a66 titles, blue #2f6fe4 arrows/icons, teal-green #14a37f checks, purple #8b5cf6 graph nodes, pale #eef4fd panels. */
+:root{color-scheme:light;--bg:#f7faff;--paper:#ffffff;--panel:#eef4fd;--line:#cfdcf2;--navy:#0d2a66;--ink:#1d2f55;--muted:#4d5f80;--blue:#2f6fe4;--blue-soft:#dbe7fd;--green:#14a37f;--purple:#8b5cf6;--glow:#d7e6ff;
+--font:'Google Sans','Prompt',system-ui,sans-serif}
+:root[data-theme=dark],:root:not([data-theme=light]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1426;--paper:#131f38;--panel:#16233f;--line:#2a3b5f;--navy:#cfe0ff;--ink:#e2eaf9;--muted:#9fb0cf;--blue:#7aa6ff;--blue-soft:#1d3160;--green:#45d1a8;--purple:#b39bff;--glow:#1b2c52;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1426;--paper:#131f38;--panel:#16233f;--line:#2a3b5f;--navy:#cfe0ff;--ink:#e2eaf9;--muted:#9fb0cf;--blue:#7aa6ff;--blue-soft:#1d3160;--green:#45d1a8;--purple:#b39bff;--glow:#1b2c52;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;padding:28px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));overflow-x:clip}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:'liga';display:inline-block}
+.th{display:block;font-family:'Prompt',sans-serif;font-weight:400;font-size:.82em;color:var(--muted);letter-spacing:0;text-transform:none;margin-top:2px}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:14px}
+h1{margin:0;text-align:center;font-size:clamp(30px,4.6vw,56px);font-weight:700;color:var(--navy);letter-spacing:.01em;line-height:1.05}
+h1 .th{font-size:.4em;font-weight:500;margin-top:6px}
+.canvas{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,340px);gap:18px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:18px}
+.side{justify-content:space-between}
+/* role blocks */
+.role{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.right .role{grid-template-columns:minmax(0,1fr) 96px}
+.right .role .avatar{order:2}
+.avatar{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--paper),var(--blue-soft));border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center}
+.avatar .ms{font-size:54px;color:var(--blue)}
+.role h2{margin:0;font-size:22px;color:var(--navy);font-weight:700;letter-spacing:.02em}
+.role p{margin:2px 0 0;font-size:16px;color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:13.5px;position:relative}
+.card .ms{color:var(--blue);font-size:28px;flex:none}
+.chk{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--paper);border:2px solid var(--green);color:var(--green);display:grid;place-items:center}
+.chk .ms{font-size:16px;color:var(--green);font-weight:700}
+.left .chk{right:-34px;top:50%;transform:translateY(-50%)}
+.right .chk{left:-34px;top:50%;transform:translateY(-50%)}
+.intent{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.intent .dot{width:40px;height:40px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none}
+.intent .dot .ms{color:var(--paper);font-size:24px}
+.intent b{font-size:16px;color:var(--navy);letter-spacing:.02em}
+.intent span.d{display:block;font-size:14px}
+.intent .go{margin-left:auto;color:var(--blue);font-size:28px}
+.mini{display:flex;gap:8px;align-items:center;font-size:13px}
+.mini .ms{font-size:22px}
+.mini .p{color:var(--purple)}
+/* orchestration */
+.orch{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:12px 16px;text-align:center;position:relative}
+.orch .lbl{font-weight:700;color:var(--navy);letter-spacing:.06em;font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:6px;align-items:center;justify-content:center}
+.tile .ms{color:var(--blue)}
+.tile i{display:block;height:5px;width:34px;border-radius:3px;background:var(--blue-soft);margin:3px 0}
+.mcp{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 8px;font-weight:700;color:var(--navy);font-size:14px;line-height:1.15;box-shadow:0 0 0 6px color-mix(in srgb,var(--blue-soft) 60%,transparent)}
+.skills{justify-self:center;align-self:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 16px;font-weight:700;color:var(--navy);font-size:13px;letter-spacing:.04em;text-align:center}
+.down{text-align:center;color:var(--green);line-height:1;margin:-10px 0}
+/* ontology blob */
+.blob{position:relative;border-radius:46% 46% 40% 40%/34% 34% 30% 30%;background:radial-gradient(ellipse at 50% 55%,var(--glow) 0%,color-mix(in srgb,var(--glow) 55%,var(--bg)) 55%,var(--bg) 78%);padding:14px 4% 18px;text-align:center}
+.blob h3{margin:0;font-size:clamp(28px,3.4vw,40px);color:var(--navy);letter-spacing:.04em}
+.blob .sub{font-size:16px;color:var(--navy);font-weight:500}
+.graph{position:relative;height:300px;margin-top:6px}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap;text-align:center;line-height:1.2}
+.chip .th{font-size:11px;font-weight:400;margin:0}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:13px;text-align:center;letter-spacing:.03em;box-shadow:0 6px 18px rgba(13,42,102,.25)}
+:root[data-theme=dark] .core{color:#0c1426}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .core{color:#0c1426}}
+.core .th{color:inherit;opacity:.8;font-size:11px}
+.core .ms{font-size:18px;margin-top:4px}
+.vc{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--green);font-weight:700;font-size:14px;letter-spacing:.04em}
+.vc .th{display:inline;margin-left:6px}
+.strip{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px;position:relative}
+.st .ms{font-size:24px;color:var(--blue);flex:none}
+.st:nth-child(2) .ms{color:var(--purple)}
+.st:nth-child(3) .ms{color:var(--green)}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-8px;color:var(--blue);font-weight:700;background:var(--paper)}
+/* right middle */
+.out{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px}
+.box b{display:block;font-size:13px;color:var(--navy);letter-spacing:.02em}
+.box .ms{color:var(--blue);font-size:26px}
+.arrow{color:var(--blue);font-size:24px}
+.foot{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.foot b{display:block;font-size:clamp(18px,2vw,24px);color:var(--navy)}
+.foot p{margin:4px 0 0;color:var(--muted)}
+.credit{font-size:12.5px;color:var(--muted);text-align:center}
+@media(max-width:1000px){.canvas{grid-template-columns:minmax(0,1fr)}.col{gap:14px}.left .chk,.right .chk{display:none}.right .role{grid-template-columns:96px minmax(0,1fr)}.right .role .avatar{order:0}.graph{height:340px}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mcp{grid-column:1/3;order:-1}
+.canvas>.center{order:-1}
+.chip{font-size:10px;padding:2px 7px}.chip .th{font-size:9.5px}.core{font-size:11px;padding:7px 10px}.graph .chip[style*="left:83%"],.graph .chip[style*="left:84%"],.graph .chip[style*="left:88%"]{left:80%!important}.graph .chip[style*="left:11%"],.graph .chip[style*="left:12%"]{left:16%!important}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <h1>THE AI-NATIVE ENTERPRISE<span class="th">องค์กรที่ทำงานกับ AI เป็นธรรมชาติ</span></h1>
+
+  <div class="canvas">
+    <!-- LEFT -->
+    <div class="col side left">
+      <div>
+        <div class="role"><div class="avatar"><span class="ms" aria-hidden="true">person</span></div><div><h2>ARCHITECTURE</h2><p>Govern enterprise intelligence<span class="th">กำกับความฉลาดขององค์กร</span></p></div></div>
+        <div class="card" style="margin-top:10px"><span class="ms" aria-hidden="true">layers</span><span>Define reusable capability and principles<span class="th">กำหนด capability และหลักการที่ใช้ซ้ำได้</span></span><span class="chk"><span class="ms" aria-hidden="true">check</span></span></div>
+      </div>
+      <div class="intent"><span class="dot"><span class="ms" aria-hidden="true">person</span></span><span><b>HUMAN INTENT</b><span class="d">Expertise &amp; source facts<span class="th">ความเชี่ยวชาญและข้อเท็จจริงต้นทาง</span></span></span><span class="ms go" aria-hidden="true">arrow_forward</span></div>
+      <div>
+        <div class="role"><div class="avatar"><span class="ms" aria-hidden="true">person</span></div><div><h2>PRODUCT</h2><p>Connect business intent<span class="th">เชื่อมเจตนาทางธุรกิจ</span></p></div></div>
+        <div class="card mini" style="margin-top:10px"><span class="ms" aria-hidden="true">person</span><span>Customer need<span class="th">ความต้องการลูกค้า</span></span><span class="ms" aria-hidden="true" style="font-size:18px">arrow_forward</span><span class="ms p" aria-hidden="true">inventory_2</span><span>Product capability<span class="th">capability ผลิตภัณฑ์</span></span><span class="chk"><span class="ms" aria-hidden="true">check</span></span></div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="col center">
+      <div class="orch">
+        <div class="lbl">ENTERPRISE ORCHESTRATION<span class="th">การประสานงานทั้งองค์กร</span></div>
+        <div class="tiles">
+          <div class="tile"><span class="ms" aria-hidden="true">chat</span><span><i></i><i></i></span></div>
+          <div class="tile"><span class="ms" aria-hidden="true">code</span><span><i></i><i></i></span></div>
+          <div class="mcp">MCP<br>SERVERS</div>
+          <div class="tile"><span class="ms" aria-hidden="true">settings</span><span><i></i><i></i></span></div>
+          <div class="tile"><span class="ms" aria-hidden="true">database</span><span><i></i><i></i></span></div>
+        </div>
+      </div>
+      <div class="skills">REUSABLE SKILLS<span class="th">สกิลที่ใช้ซ้ำได้</span></div>
+      <div class="down"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="blob">
+        <h3>ONTOLOGY</h3>
+        <div class="sub">Shared meaning · relationships · context<span class="th">ความหมายร่วม · ความสัมพันธ์ · บริบท</span></div>
+        <div class="graph" id="g" role="img" aria-label="knowledge graph ส่วนตัวขององค์กร มีโหนด products, capabilities, architecture, security, systems & APIs, teams, code & repositories, standards, delivery">
+          <svg id="gs" aria-hidden="true"></svg>
+          <span class="chip" style="left:30%;top:7%">PRODUCTS<span class="th">ผลิตภัณฑ์</span></span>
+          <span class="chip" style="left:69%;top:7%">CAPABILITIES<span class="th">ความสามารถ</span></span>
+          <span class="chip" style="left:83%;top:24%">ARCHITECTURE<span class="th">สถาปัตยกรรม</span></span>
+          <span class="chip" style="left:11%;top:40%">SECURITY<span class="th">ความปลอดภัย</span></span>
+          <span class="chip" style="left:88%;top:47%">SYSTEMS &amp; APIS<span class="th">ระบบและ API</span></span>
+          <span class="chip" style="left:12%;top:63%">TEAMS<span class="th">ทีม</span></span>
+          <span class="chip" style="left:84%;top:72%">CODE &amp; REPOSITORIES<span class="th">โค้ดและ repo</span></span>
+          <span class="chip" style="left:30%;top:91%">STANDARDS<span class="th">มาตรฐาน</span></span>
+          <span class="chip" style="left:62%;top:91%">DELIVERY<span class="th">การส่งมอบ</span></span>
+          <div class="core">PRIVATE ENTERPRISE<br>KNOWLEDGE GRAPH<span class="th">knowledge graph ส่วนตัวขององค์กร</span><span class="ms" aria-hidden="true">lock</span></div>
+        </div>
+      </div>
+      <div class="vc"><span class="ms" aria-hidden="true">sync_alt</span>VALIDATE &amp; CONTRIBUTE<span class="th">ตรวจและเติม</span></div>
+      <div class="strip">
+        <div class="st"><span class="ms" aria-hidden="true">description</span><span>Context from graph<span class="th">ดึงบริบทจากกราฟ</span></span></div>
+        <div class="st"><span class="ms" aria-hidden="true">smart_toy</span><span>Agent proposes change<span class="th">agent เสนอการเปลี่ยน</span></span></div>
+        <div class="st"><span class="ms" aria-hidden="true">verified_user</span><span>Human validates<span class="th">คนยืนยัน</span></span></div>
+        <div class="st"><span class="ms" aria-hidden="true">database</span><span>Verified result back to graph<span class="th">ผลที่ยืนยันกลับเข้ากราฟ</span></span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col side right">
+      <div>
+        <div class="role"><div class="avatar"><span class="ms" aria-hidden="true">person</span></div><div><h2>ENGINEERING</h2><p>Turn knowledge into execution<span class="th">เปลี่ยนความรู้เป็นงานจริง</span></p></div></div>
+        <div class="card" style="margin-top:10px"><span class="ms" aria-hidden="true">code</span><span>Review implementation artifact<span class="th">ตรวจชิ้นงานที่ลงมือทำ</span></span><span class="chk"><span class="ms" aria-hidden="true">check</span></span></div>
+      </div>
+      <div class="out">
+        <div class="box"><span class="ms" aria-hidden="true">hub</span><b>ENTERPRISE ONTOLOGY</b>Connected, typed organizational concepts<span class="th">แนวคิดขององค์กรที่มีชนิดและเชื่อมกัน</span></div>
+        <span class="ms arrow" aria-hidden="true">arrow_forward</span>
+        <div class="box"><span class="ms" aria-hidden="true">psychology</span><b>LLMs &amp; AGENTS</b>Context for understanding and action<span class="th">บริบทเพื่อเข้าใจและลงมือ</span></div>
+      </div>
+      <div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>From siloed teams to a continuously learning, AI-native enterprise.<span class="th" style="font-size:.7em;font-weight:500">จากทีมที่แยกกันทำ สู่องค์กรที่เรียนรู้ต่อเนื่องและทำงานกับ AI เป็นธรรมชาติ</span></b>
+    <p>Architecture governs intelligence. Product connects intent. Engineering turns knowledge into execution.<span class="th">สถาปัตยกรรมกำกับความฉลาด · product เชื่อมเจตนา · engineering เปลี่ยนความรู้เป็นงานจริง</span></p>
+  </div>
+  <p class="credit">ฉบับไทย-อังกฤษ ตามโครงและสีของภาพ "The AI-Native Enterprise" · ผู้เขียนไม่ระบุ · ภาพบุคคลในต้นฉบับแทนด้วยไอคอน · ป้าย "Government enterprise intelligence" ในต้นฉบับ แสดงเป็น "Govern" (อนุมาน)</p>
+</main>
+<script>
+{
+  const g=document.getElementById('g'),s=document.getElementById('gs');
+  const draw=()=>{
+    const W=g.clientWidth,H=g.clientHeight;let r=7;const rnd=()=>{r=r*16807%2147483647;return r/2147483647};
+    const cx=W/2,cy=H/2,pts=[];
+    for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd());pts.push([cx+Math.cos(a)*d*W*0.36,cy+Math.sin(a)*d*H*0.4,rnd()])}
+    let e='';
+    pts.forEach((p,i)=>{const near=pts.map((q,j)=>[Math.hypot(p[0]-q[0],p[1]-q[1]),j]).sort((a,b)=>a[0]-b[0]).slice(1,4);near.forEach(([dd,j])=>{if(j>i)e+=`<line x1="${p[0]}" y1="${p[1]}" x2="${pts[j][0]}" y2="${pts[j][1]}"/>`})});
+    const n=pts.map(p=>{const c=p[2]<.55?'var(--blue)':p[2]<.8?'var(--green)':'var(--purple)';const rr=p[2]<.2?7:p[2]<.6?5:4;return `<circle cx="${p[0]}" cy="${p[1]}" r="${rr}" fill="${c}" opacity=".9"/>`}).join('');
+    s.innerHTML=`<g stroke="var(--blue)" stroke-opacity=".35" stroke-width="1">${e}</g>${n}`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(g);
+}
+</script>
+
+</body>
+</html>

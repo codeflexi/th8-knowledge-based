@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SME ควร Vibe Code ERP เองไหม</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* split */
+.split { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.split .zone { font-size: 13px; font-weight: 600; letter-spacing: .05em; }
+.split .items { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.split .it { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 0 10px; padding: 6px 12px 6px 0; }
+.split .it + .it { padding-left: 12px; border-left: 1px solid var(--rule); }
+.split .it .ms { grid-row: 1 / 3; font-size: 32px; color: var(--zc); }
+.split .it b { color: var(--zc); }
+.split .it span { font-size: 14px; color: var(--muted); }
+.split .line { position: relative; border-top: 2px dashed var(--alert); margin-block: 14px 8px; }
+.split .line > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); background: var(--paper); padding: 0 12px; color: var(--alert); font-weight: 600; font-size: 14px; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) {
+  .split .items { grid-template-columns: minmax(0,1fr); }
+  .split .it, .split .it + .it { padding: 8px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .split .line > span { white-space: normal; text-align: center; width: max-content; max-width: 92%; }
+}
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* flowmap */
+.flowmap { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 18px 14px; overflow-x: auto; }
+.flowmap .row, .flowmap .ladder { display: grid; grid-template-columns: minmax(110px,1fr) 52px minmax(110px,1fr) 52px minmax(110px,1fr); min-width: 470px; }
+.flowmap .row { align-items: center; }
+.flowmap .box { border: 2px solid var(--a); background: var(--a-soft); border-radius: 6px; text-align: center; padding: 10px 6px; font-size: 14px; font-weight: 500; }
+.flowmap .box small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.flowmap .tri { justify-self: center; width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-bottom: 26px solid var(--b); }
+.flowmap .ladder { margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.flowmap .ladder span { text-align: center; padding: 3px 0; font-weight: 600; }
+.flowmap .ladder .wait { border-top: 3px solid var(--b); color: var(--b); }
+.flowmap .ladder .work { border-bottom: 3px solid var(--c); color: var(--c); margin-top: 22px; }
+.flowmap .cap { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+/* matrix */
+.matrix { display: grid; gap: 6px; }
+.matrix .tw { overflow-x: auto; }
+.matrix table { width: 100%; border-collapse: collapse; min-width: 480px; }
+.matrix th { font-weight: 500; font-size: 13px; color: var(--muted); padding: 6px 8px; border-top: 3px solid var(--ink); border-bottom: 1.5px solid var(--ink); text-align: center; }
+.matrix th:first-child { text-align: left; }
+.matrix td { padding: 12px 8px; border-bottom: 1px solid var(--rule); }
+.matrix tr:last-child td { border-bottom: 2px solid var(--ink); }
+.matrix td.m { text-align: center; width: 17%; }
+.matrix td.m .ms { font-size: 26px; font-weight: 600; }
+.matrix .self .ms { color: var(--a); } .matrix .person .ms { color: var(--ink); } .matrix .approve .ms { color: var(--alert); }
+.stamp { justify-self: end; transform: rotate(-6deg); border: 4px solid var(--alert); color: var(--alert); border-radius: 8px; padding: 4px 16px; font-size: 22px; font-weight: 700; text-align: center; line-height: 1.3; margin-right: 12px; }
+.stamp small { display: block; font-size: 13px; font-weight: 500; }
+@media (max-width: 640px) {
+  .stamp { justify-self: center; margin-right: 0; }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* VOICE: calm, practical, a senior engineer explaining to a shop owner
+   IDEA: a staircase from prototype to enterprise — each step costs more than code
+   PICTURE: four rising steps; AI's help is strongest on the first step
+   COLOUR: deep teal = stable core, amber = experimental edge, slate = operations, red = failure
+   LAYOUT: staircase under the hero, then a ruled 8-point table, then worst moments, core vs edge, cost, permissions, checklist */
+:root { --bg:#f5f6f4; --paper:#ffffff; --ink:#1c2326; --muted:#5a6670; --rule:#dbe0dd;
+  --a:#1f6b66; --a-soft:#e2efed; --b:#b4741c; --b-soft:#f6ecdc; --c:#3c5a86; --c-soft:#e4eaf3;
+  --alert:#b42318; --alert-soft:#fbe7e5 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121719; --paper:#1a2124; --ink:#e7ecea; --muted:#9aa7ae; --rule:#2c3539;
+  --a:#5fb8af; --a-soft:#1d3331; --b:#e0a650; --b-soft:#3a2d18; --c:#8eaad6; --c-soft:#1f2a3a;
+  --alert:#f0857a; --alert-soft:#3a1f1c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121719; --paper:#1a2124; --ink:#e7ecea; --muted:#9aa7ae; --rule:#2c3539;
+  --a:#5fb8af; --a-soft:#1d3331; --b:#e0a650; --b-soft:#3a2d18; --c:#8eaad6; --c-soft:#1f2a3a;
+  --alert:#f0857a; --alert-soft:#3a1f1c; color-scheme: dark; }
+
+.stairs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; align-items:end; margin-top:8px }
+.step { background:var(--paper); border:1px solid var(--rule); border-radius:12px 12px 0 0; padding:16px 16px 18px; display:grid; gap:6px; align-content:start }
+.step:nth-child(1){ min-height:170px; border-top:4px solid var(--b) }
+.step:nth-child(2){ min-height:215px; border-top:4px solid var(--a) }
+.step:nth-child(3){ min-height:260px; border-top:4px solid var(--c) }
+.step:nth-child(4){ min-height:305px; border-top:4px solid var(--ink) }
+.step .lv { font-size:13px; color:var(--muted) }
+.step b { font-size:18px; line-height:1.25 }
+.step p { margin:0; font-size:15px; color:var(--muted) }
+.step .need { margin-top:auto; font-size:13px; color:var(--ink); border-top:1px solid var(--rule); padding-top:8px }
+.ground { border-top:3px solid var(--ink); display:flex; justify-content:space-between; gap:12px; padding-top:8px; font-size:13px; color:var(--muted) }
+.ground .ai { color:var(--b); font-weight:600 }
+.t td:first-child { width:2.2em; color:var(--muted) }
+.t td b { display:block }
+.worst { display:grid; grid-template-columns:minmax(0,1fr); gap:18px }
+.worst .flowmap .row { grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) }
+.qs { margin:0; padding-left:1.2em; display:grid; gap:6px }
+.qs li { font-size:16px }
+.mid { font-size:15px; color:var(--muted); margin:0 }
+.costs .to.keep { color:var(--alert) }
+.costs .to.down { color:var(--a) }
+@media (max-width:760px){
+  .stairs { grid-template-columns:minmax(0,1fr) }
+  .step { min-height:0 !important; border-radius:12px }
+  .worst .flowmap .row { grid-template-columns:minmax(0,1fr); min-width:0; row-gap:8px }
+  .worst .flowmap .tri { transform:rotate(90deg); justify-self:center }
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+<section class="hero">
+  <span class="eyebrow">SME × Vibe Coding</span>
+  <h1>สร้างระบบเองได้ง่ายขึ้นมาก แล้วดูแลมันได้ง่ายขึ้นด้วยหรือยัง?</h1>
+  <p class="lead">AI ทำให้ SME สร้างระบบหลังบ้านเองได้ในไม่กี่วัน เรื่องนี้ดีมาก แต่ระบบที่ Demo ได้ กับระบบที่ธุรกิจขาดไม่ได้ อยู่คนละขั้นของบันได</p>
+
+  <div class="stairs" role="img" aria-label="บันไดความพร้อม 4 ขั้น จาก Prototype ถึง Enterprise-ready">
+    <div class="step"><span class="lv">ขั้น 1</span><b>Prototype-ready</b><p>สร้างขึ้นมาทดลองแนวคิดได้</p><span class="need">AI ช่วยได้มากที่สุด</span></div>
+    <div class="step"><span class="lv">ขั้น 2</span><b>Production-ready</b><p>พร้อมใช้งานจริง</p><span class="need">ต้องมี NFRs: security, backup, ทดสอบ restore</span></div>
+    <div class="step"><span class="lv">ขั้น 3</span><b>Operations-ready</b><p>ดูแลระบบได้ต่อเนื่อง</p><span class="need">ต้องมีคนรับผิดชอบ และเข้าใจ code กับ data model</span></div>
+    <div class="step"><span class="lv">ขั้น 4</span><b>Enterprise-ready</b><p>รับมาตรฐานลูกค้าองค์กรได้</p><span class="need">ต้องมีหลักฐานให้ตรวจ: SDLC, SLA, vendor assessment</span></div>
+  </div>
+  <div class="ground"><span class="ai">AI ทำให้ขั้นแรกง่ายขึ้นมหาศาล</span><span>ผ่านขั้นแรก ไม่ได้แปลว่าพร้อมทุกขั้นโดยอัตโนมัติ</span></div>
+</section>
+
+<section>
+  <h2>8 ประเด็นก่อนสร้างระบบหลักเอง</h2>
+  <p class="sub">เรียงจากระบบที่ใช้เองในร้าน ไปจนถึงการขายให้ลูกค้าองค์กร</p>
+  <div class="panel scroll">
+    <table class="t">
+      <thead><tr><th>#</th><th>ประเด็น</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><b>ไม่ต้องเป็น ERP ก็มีค่า</b>ERP คือการเชื่อมข้อมูลและกระบวนการเข้าด้วยกัน ระบบเล็กที่ลดเวลารับ Order ได้จริงก็คุ้มแล้ว</td></tr>
+        <tr><td class="num">2</td><td><b>สร้างได้ กับดูแลได้ เป็นคนละความสามารถ</b>ขั้นต่ำคือ Version Control, Automated Tests และบันทึกเหตุผลการออกแบบ</td></tr>
+        <tr><td class="num">3</td><td><b>Demo ได้ ยังไม่เท่ากับใช้งานจริง</b>Non-functional Requirements: Security, Reliability, Availability, Performance, Maintainability, Backup &amp; DR</td></tr>
+        <tr><td class="num">4</td><td><b>Security ต้องคิดตั้งแต่ต้น</b>แยกสิทธิ์ เก็บ API Key ให้ปลอดภัย มี Audit Trail รู้ว่าข้อมูลไปที่ AI Provider ไหน ระวัง Prompt Injection</td></tr>
+        <tr><td class="num">5</td><td><b>เชื่อมระบบได้ กับข้อมูลถูกต้องสอดคล้อง เป็นคนละเรื่อง</b>Single Source of Truth, Master Data, การส่งซ้ำ และ Reconciliation</td></tr>
+        <tr><td class="num">6</td><td><b>ขายให้องค์กรคืออีกระดับ</b>ลูกค้าซื้อความรับผิดชอบตลอดอายุการใช้งาน และต้องมีหลักฐานให้ตรวจ</td></tr>
+        <tr><td class="num">7</td><td><b>ใช้ของที่มีคนสะสมความรู้มาหลายสิบปี</b>ERPNext หรือ Odoo เป็นแกน แล้วต่อยอดด้วย Custom App และ AI Agent</td></tr>
+        <tr><td class="num">8</td><td><b>เลือกว่าอะไรควรสร้างเอง</b>Core ใช้ของที่เชื่อถือได้ · Business-specific สร้างด้วย AI ได้ · AI &amp; Automation Layer ทดลองได้มาก</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>ทดสอบด้วยช่วงเวลาที่แย่ที่สุด</h2>
+  <p class="sub">ร้านอาหารที่สร้างระบบ POS และหลังบ้านเอง</p>
+  <div class="worst">
+    <div class="panel">
+      <h3><span class="ms" aria-hidden="true">schedule</span> ระบบล่มตอนเที่ยงวันเสาร์</h3>
+      <ol class="qs">
+        <li>เราจะรู้ได้อย่างไรว่าระบบมีปัญหา?</li>
+        <li>ใครจะเข้ามาแก้ไข?</li>
+        <li>ร้านยังขายอาหารต่อได้หรือไม่?</li>
+        <li>รายการขายระหว่างระบบล่มจะหายไหม?</li>
+        <li>กู้ข้อมูลกลับมาแล้ว จะรู้ได้อย่างไรว่าครบ?</li>
+      </ol>
+      <p class="cap">มี Backup ยังไม่พอ ต้องเคยทดสอบ Restore จริง</p>
+    </div>
+    <div class="panel">
+      <h3><span class="ms" aria-hidden="true">sync_alt</span> ส่ง Order ซ้ำเพราะ timeout</h3>
+      <div class="flowmap">
+        <div class="row">
+          <div class="box">ส่ง Order เข้า ERP สำเร็จ<small>แต่ยังไม่ได้คำตอบกลับ</small></div><span class="tri"></span>
+          <div class="box">Network Timeout<small>ระบบส่ง Order เดิมอีกครั้ง</small></div><span class="tri"></span>
+          <div class="box">Invoice 2 ใบ<small>สต็อกถูกตัด 2 ครั้ง</small></div>
+        </div>
+      </div>
+      <p class="mid">ต้องออกแบบกันการส่งซ้ำ (Idempotency) และ Audit Trail ไว้ในฐานข้อมูลตั้งแต่แรก ถ้าให้ AI รื้อแก้ทีหลัง มักพังต่อกันเป็นโดมิโน</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Core vs. Edge: แกนใช้ของมาตรฐาน ส่วนต่อขยายค่อย Vibe Code</h2>
+  <p class="sub">จากข้อ 7–8 และ comment ใต้โพสต์ ส่วนกลางคือระบบเฉพาะของธุรกิจ เช่น สูตรผลิต หรือ workflow ที่ต่างจากคู่แข่ง ใช้ AI ช่วยพัฒนาได้</p>
+  <div class="split">
+    <div class="zone" style="color:var(--a)">Core · แกนหลัก</div>
+    <div class="items" style="--zc:var(--a)">
+      <div class="it"><span class="ms" aria-hidden="true">account_balance</span><b>บัญชีและภาษี</b><span>VAT หัก ณ ที่จ่าย เอกสารทางบัญชี</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">inventory_2</span><b>คลังสินค้าหลัก</b><span>ERPNext, Odoo หรือ SaaS ที่มีมาตรฐาน</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">database</span><b>Single Source of Truth</b><span>โครงสร้างฐานข้อมูลที่รัดกุม</span></div>
+    </div>
+    <div class="line"><span><span class="ms" aria-hidden="true">shield</span>ถ้าส่วนต่อขยายพัง ข้อมูลหลักไม่พังตาม</span></div>
+    <div class="zone" style="color:var(--b)">Edge · ส่วนต่อขยาย</div>
+    <div class="items" style="--zc:var(--b)">
+      <div class="it"><span class="ms" aria-hidden="true">chat</span><b>บอทรับออเดอร์</b><span>จาก LINE หรือแชต ส่งเข้าแกนหลัก</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">receipt_long</span><b>OCR บิลและสลิป</b><span>อ่านเอกสารแล้วโยนเข้าแกนหลัก</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">dashboard</span><b>Dashboard และรายงาน</b><span>สรุปผลเฉพาะทางให้หน้างาน</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>AI ลดได้แค่ต้นทุนการสร้าง</h2>
+  <p class="sub">อีกสามก้อนยังอยู่ครบ และแพงขึ้นถ้าไม่มีใครเข้าใจโค้ดข้างใน</p>
+  <div class="ledger costs">
+    <div class="r"><span class="dim">Build Cost</span><span class="from">เขียนโค้ดหลายสัปดาห์</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to down">ลดลงมากด้วย AI</span></div>
+    <div class="r"><span class="dim">Run Cost</span><span class="from">Infrastructure ค่าบริการ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to keep">ยังอยู่ครบ</span></div>
+    <div class="r"><span class="dim">Maintenance Cost</span><span class="from">แก้ bug อัปเดต library</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to keep">ยังอยู่ครบ</span></div>
+    <div class="r"><span class="dim">Risk Cost</span><span class="from">ระบบล่ม ข้อมูลรั่ว</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to keep">ยังอยู่ครบ</span></div>
+  </div>
+  <p class="cap">Software ที่สร้างได้ฟรี ยังมีต้นทุนการเป็นเจ้าของตลอดอายุการใช้งาน (Total Cost of Ownership)</p>
+</section>
+
+<section>
+  <h2>ให้สิทธิ์ AI Agent ทีละขั้น</h2>
+  <p class="sub">เริ่มจากงานความเสี่ยงต่ำ แล้วค่อยขยายไปถึง Transaction ในระบบหลัก <span class="tag">จัดตามข้อ 4 และ 8</span></p>
+  <div class="matrix">
+    <div class="tw"><table>
+      <thead><tr><th>งานของ AI Agent</th><th>เริ่มได้เลย</th><th>AI เตรียม คนตรวจ</th><th>ภายหลัง ภายใต้สิทธิ์และการตรวจ</th></tr></thead>
+      <tbody>
+        <tr><td>ดึงข้อมูลมาวิเคราะห์ ทำรายงาน</td><td class="m self"><span class="ms" aria-hidden="true">check</span></td><td class="m"></td><td class="m"></td></tr>
+        <tr><td>เตรียมเอกสาร เช่น ใบเสนอราคา</td><td class="m"></td><td class="m person"><span class="ms" aria-hidden="true">check</span></td><td class="m"></td></tr>
+        <tr><td>สร้าง Order</td><td class="m"></td><td class="m"></td><td class="m approve"><span class="ms" aria-hidden="true">check</span></td></tr>
+        <tr><td>แก้ราคา ยกเลิกเอกสาร ปรับสต็อก</td><td class="m"></td><td class="m"></td><td class="m approve"><span class="ms" aria-hidden="true">check</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="stamp">ทำได้ ≠ ควรให้สิทธิ์<small>AI ทำอะไรได้ ไม่ได้แปลว่าต้องให้สิทธิ์ทุกอย่าง</small></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">checklist</span>ถามก่อนเอาระบบที่ AI สร้างไปใช้จริง</h3>
+    <div class="fields">
+      <div class="fd"><span>ขั้นความพร้อม</span>ระบบนี้อยู่ขั้นไหน และพอกับงานที่จะใช้หรือยัง?</div>
+      <div class="fd"><span>วันที่แย่ที่สุด</span>ระบบล่มตอนขายดีที่สุด ใครรู้ ใครแก้ ยังขายต่อได้ไหม?</div>
+      <div class="fd"><span>ข้อมูลหลัก</span>อยู่ที่ระบบไหน ส่งซ้ำหรือไม่ครบแล้วกระทบยอดอย่างไร?</div>
+      <div class="fd"><span>สิทธิ์ของ AI</span>AI Agent ทำอะไรได้บ้าง และใครอนุมัติ?</div>
+      <div class="fd"><span>คนดูแลต่อ</span>ถ้าคนสร้างไม่อยู่ คนต่อไปเข้าใจและแก้ต่อได้ไหม?</div>
+      <div class="fd"><span>ต้นทุนรวม</span>นับต้นทุนการดูแลตลอดอายุไว้ใน business model หรือยัง?</div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">Vibe Coding ทำให้ Business User เป็นผู้สร้างได้แล้ว คำถามต่อไปคือ ใครจะเป็นผู้ดูแลระบบนั้น?</p>
+  <p class="src">ที่มา: โพสต์ Facebook ของเพจ "วันละเรื่องสองเรื่อง" (จากกระทู้ในกลุ่ม Claude Thailand Community) และ comment ใต้โพสต์ · สรุปโดย TH8 · ธ.ค. 2026</p>
+</section>
+
+</main>
+
+</body>
+</html>

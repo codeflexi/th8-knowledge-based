@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: infographic
 tags: [#banking, #interview-prep, #regulation, #core-banking, #risk]
-related: [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]]
+related: [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
 ---
 
 # ธนาคารทำงานยังไง — ฉบับเตรียมสัมภาษณ์งาน
@@ -186,6 +186,8 @@ Core operations ── Onboarding · Channels · Lending · Core banking · Paym
 - **[[2026-11-11-multi-agent-orchestration-vs-swarm]]:** agent ในงาน financial exception อยู่ line 1 การตรวจและอนุมัติต้องผ่าน line 2
 - **[[2026-11-12-ai-governance-raci-who-owns-ai]]:** AI governance RACI map เข้ากับ three lines และแนวทาง AI ของ ธปท. (ก.ย. 2568)
 - [[2026-11-18-bpmn-2-cheat-sheet-for-ba]] — บริบทกระบวนการธนาคารที่ตัวอย่างสินเชื่ออ้างถึง
+- [[2026-12-01-enterprise-agile-delivery-model]] — บริบทธนาคารที่ต้องเร็วและคุมได้
+- [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — ธนาคารทำงานอย่างไร
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

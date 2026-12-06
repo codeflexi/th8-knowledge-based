@@ -1,0 +1,505 @@
+# id | English | ไทย | build (L3: M owner/buyer app · S site app (foreman, QC, safety) · E equipment & IoT · O partner API (subcontractor, supplier, government) · P ops portal · A AI agent) | core note (L2) | systems (L2: SAP BIM SCH EST FLD EAM FC)
+A | Strategy, Clients & Bidding | กลยุทธ์ ลูกค้า และการประมูลงาน | | |
+A1 | Strategy & Project Portfolio | กลยุทธ์และพอร์ตโครงการ | | พอร์ตและ backlog ใน BI · ตัวเลขการเงินจาก SAP PS | SAP,FC
+A1.1 | Market & Segment Strategy | กลยุทธ์ตลาดและกลุ่มงาน | PA | |
+A1.1.1 | Public vs Private Work Mix | สัดส่วนงานรัฐกับงานเอกชน | | |
+A1.1.2 | Segment Choice (building, infra, energy, industrial) | เลือกกลุ่มงาน (อาคาร โครงสร้างพื้นฐาน พลังงาน โรงงาน) | | |
+A1.1.3 | Joint Venture Strategy | กลยุทธ์กิจการร่วมค้า | | |
+A1.2 | Backlog & Portfolio Management | บริหาร backlog และพอร์ตโครงการ | PA | |
+A1.2.1 | Backlog & Burn Forecast | พยากรณ์งานในมือและการรับรู้รายได้ | | |
+A1.2.2 | Portfolio Risk Heat Map | แผนที่ความเสี่ยงของพอร์ต | | |
+A1.2.3 | Resource Capacity across Projects | กำลังคนและเครื่องจักรข้ามโครงการ | | |
+A1.3 | Performance Management | บริหารผลการดำเนินงาน | P | |
+A1.3.1 | Project Margin Scorecard | scorecard กำไรรายโครงการ | | |
+A1.3.2 | Monthly Project Review | ประชุมทบทวนโครงการรายเดือน | | |
+A1.3.3 | Lessons Learned Library | คลังบทเรียนจากโครงการ | | |
+A2 | Business Development & Client Management | พัฒนาธุรกิจและดูแลลูกค้า | | CRM สำหรับลูกค้าและโอกาสงาน | SAP
+A2.1 | Opportunity Pipeline | ท่อโอกาสงาน | PA | |
+A2.1.1 | Tender Watch (e-GP, private invites) | ติดตามประกาศประกวดราคา (e-GP และเชิญเอกชน) | | |
+A2.1.2 | Go / No-go Decision | ตัดสินใจเข้าประมูลหรือไม่ | | |
+A2.1.3 | Pre-qualification Pack | เอกสารคัดเลือกเบื้องต้น | | |
+A2.2 | Client Relationship | ความสัมพันธ์กับลูกค้า | MP | |
+A2.2.1 | Key Client Plans | แผนดูแลลูกค้าหลัก | | |
+A2.2.2 | Client Satisfaction Survey | สำรวจความพึงพอใจลูกค้า | | |
+A2.2.3 | Owner Reporting Portal | portal รายงานความคืบหน้าให้เจ้าของงาน | | |
+A2.3 | Partnering & JV Setup | หาพันธมิตรและตั้งกิจการร่วมค้า | OP | |
+A2.3.1 | Partner Due Diligence | ตรวจสอบพันธมิตร | | |
+A2.3.2 | JV Agreement & Governance | สัญญาและการกำกับกิจการร่วมค้า | | |
+A2.3.3 | JV Reporting | รายงานของกิจการร่วมค้า | | |
+A3 | Tendering & Estimating | ประมูลและประมาณราคา | | ระบบประมาณราคาและถอดปริมาณจาก BIM · ราคากลางจาก SAP | EST,BIM,FC
+A3.1 | Quantity Take-off | ถอดปริมาณงาน | PA | |
+A3.1.1 | 2D Take-off from Drawings | ถอดปริมาณจากแบบ 2 มิติ | | |
+A3.1.2 | Model-based Take-off (5D) | ถอดปริมาณจากโมเดล BIM | | |
+A3.1.3 | Take-off Cross-check | ตรวจทานปริมาณ | | |
+A3.2 | Cost Estimating & Pricing | ประมาณราคาและตั้งราคา | PA | |
+A3.2.1 | Unit Rate Build-up | วิเคราะห์ราคาต่อหน่วย | | |
+A3.2.2 | Supplier & Subcontractor Quotes | รวบรวมราคาผู้ขายและผู้รับเหมาช่วง | | |
+A3.2.3 | Risk & Contingency Pricing | ตั้งราคาความเสี่ยงและเงินสำรอง | | |
+A3.3 | Bid Submission | ยื่นซองประมูล | OPA | |
+A3.3.1 | Method Statement & Programme | วิธีการทำงานและแผนงานประกอบซอง | | |
+A3.3.2 | Bid Bond & Documents | หลักประกันซองและเอกสาร | | |
+A3.3.3 | Bid Review & Sign-off | ทบทวนและอนุมัติซอง | | |
+A4 | Sales & Contract Award | การขายและรับงาน | | สัญญาลูกค้าและแผนเรียกเก็บใน SAP SD/PS · ลูกค้าใน CRM | SAP,EST
+A4.1 | Proposal & Negotiation (private clients) | ใบเสนอราคาและเจรจา (ลูกค้าเอกชน) | MPA | |
+A4.1.1 | Quotation & Price Approval | ใบเสนอราคาและอนุมัติราคา | | |
+A4.1.2 | Negotiation Log & Concessions | บันทึกการเจรจาและส่วนลด | | |
+A4.1.3 | Margin Check before Commit | ตรวจกำไรก่อนตกลง | | |
+A4.2 | Contract Award & Setup | รับงานและตั้งสัญญาในระบบ | OP | |
+A4.2.1 | Letter of Award & Contract Signing | หนังสือรับงานและลงนามสัญญา | | |
+A4.2.2 | Project & Customer Setup in ERP | เปิดโครงการและลูกค้าในระบบ | | |
+A4.2.3 | Billing Plan & Advance Payment Terms | แผนเรียกเก็บเงินและเงินล่วงหน้า | | |
+A4.3 | Unit & Service Sales | ขายห้องชุดและบริการ | MPA | |
+A4.3.1 | Unit Booking & Sale Contract (own developments) | จองและทำสัญญาซื้อขายห้อง (โครงการของตัวเอง) | | |
+A4.3.2 | Down Payment Schedule | ตารางผ่อนเงินดาวน์ | | |
+A4.3.3 | Maintenance & Fit-out Service Sales | ขายงานซ่อมบำรุงและตกแต่ง | | |
+B | Design & Engineering | ออกแบบและวิศวกรรม | | |
+B1 | Design Management | บริหารงานออกแบบ | | CDE เก็บแบบและสถานะการอนุมัติ | BIM,SCH
+B1.1 | Design Coordination | ประสานงานออกแบบ | PO | |
+B1.1.1 | Design Brief & Requirements | ข้อกำหนดการออกแบบ | | |
+B1.1.2 | Consultant Coordination | ประสานที่ปรึกษาออกแบบ | | |
+B1.1.3 | Design Programme Tracking | ติดตามแผนงานออกแบบ | | |
+B1.2 | Design Review & Approval | ตรวจและอนุมัติแบบ | PA | |
+B1.2.1 | Multi-discipline Review | ตรวจแบบข้ามสาขา | | |
+B1.2.2 | Code Compliance Check | ตรวจตามกฎหมายอาคาร | | |
+B1.2.3 | Owner & Authority Approval | ขออนุมัติจากเจ้าของงานและหน่วยงานรัฐ | | |
+B1.3 | Shop Drawings | แบบขยายเพื่อก่อสร้าง | PS | |
+B1.3.1 | Shop Drawing Production | จัดทำ shop drawing | | |
+B1.3.2 | Submittal & Approval Log | บันทึกการส่งและอนุมัติแบบ | | |
+B1.3.3 | As-built Drawings | แบบสร้างจริง | | |
+B2 | BIM & Digital Engineering | BIM และวิศวกรรมดิจิทัล | | CDE (common data environment) เป็นที่เก็บโมเดลกลาง | BIM,SCH,EST
+B2.1 | BIM Execution & Standards | แผนและมาตรฐาน BIM | P | |
+B2.1.1 | BIM Execution Plan | แผนดำเนินงาน BIM | | |
+B2.1.2 | Model Naming & LOD Rules | กติกาชื่อไฟล์และระดับรายละเอียด | | |
+B2.1.3 | Model Audit | ตรวจคุณภาพโมเดล | | |
+B2.2 | Model Coordination | ประสานโมเดล | PA | |
+B2.2.1 | Clash Detection | ตรวจหาการชนกันของงานระบบ | | |
+B2.2.2 | Coordination Meeting & Issues | ประชุมและติดตามประเด็นในโมเดล | | |
+B2.2.3 | 4D Sequencing | จำลองลำดับการก่อสร้างตามเวลา | | |
+B2.3 | Site Reality Capture | เก็บข้อมูลหน้างานจริง | SEA | |
+B2.3.1 | Drone & Laser Scan Survey | สำรวจด้วยโดรนและเลเซอร์สแกน | | |
+B2.3.2 | Model vs Site Comparison | เทียบโมเดลกับหน้างาน | | |
+B2.3.3 | 360° Photo Records | ภาพ 360 องศาหน้างาน | | |
+B3 | Engineering & Value Engineering | วิศวกรรมและการลดต้นทุนเชิงวิศวกรรม | | ผลคำนวณเก็บใน CDE · ต้นทุนเทียบใน EST | BIM,EST
+B3.1 | Structural & Geotechnical Engineering | วิศวกรรมโครงสร้างและธรณีเทคนิค | P | |
+B3.1.1 | Soil Investigation Review | ทบทวนผลเจาะสำรวจดิน | | |
+B3.1.2 | Temporary Works Design Check | ตรวจออกแบบงานชั่วคราว | | |
+B3.1.3 | Calculation Records | บันทึกรายการคำนวณ | | |
+B3.2 | MEP Engineering | วิศวกรรมงานระบบ | P | |
+B3.2.1 | MEP Design Check | ตรวจออกแบบงานระบบ | | |
+B3.2.2 | Equipment Selection & Submittals | เลือกอุปกรณ์และส่งอนุมัติ | | |
+B3.2.3 | Energy Code Compliance | ตรวจตามเกณฑ์อนุรักษ์พลังงาน | | |
+B3.3 | Value Engineering | ลดต้นทุนเชิงวิศวกรรม | PA | |
+B3.3.1 | VE Idea Register | ทะเบียนข้อเสนอ VE | | |
+B3.3.2 | Cost & Time Impact Analysis | วิเคราะห์ผลต่อต้นทุนและเวลา | | |
+B3.3.3 | Owner VE Approval | ขออนุมัติ VE จากเจ้าของงาน | | |
+C | Project Controls | ควบคุมโครงการ | | |
+C1 | Planning & Scheduling | วางแผนและจัดตารางงาน | | Primavera P6 หรือเทียบเท่าเป็นแผนหลัก | SCH,BIM,FC
+C1.1 | Master Programme | แผนงานหลัก | P | |
+C1.1.1 | WBS & Activity Breakdown | แตกโครงสร้างงาน | | |
+C1.1.2 | Critical Path Analysis | วิเคราะห์สายงานวิกฤต | | |
+C1.1.3 | Baseline Approval | อนุมัติแผนฐาน | | |
+C1.2 | Look-ahead & Short-interval Planning | แผนล่วงหน้าและแผนรายสัปดาห์ | SPA | |
+C1.2.1 | 3-week Look-ahead | แผนล่วงหน้า 3 สัปดาห์ | | |
+C1.2.2 | Constraint Removal | ปลดข้อติดขัดก่อนเริ่มงาน | | |
+C1.2.3 | Weekly Work Plan (last planner) | แผนงานรายสัปดาห์ร่วมกับหัวหน้างาน | | |
+C1.3 | Delay Forecast & Recovery | พยากรณ์ความล่าช้าและแผนเร่งงาน | PA | |
+C1.3.1 | Schedule Risk Analysis | วิเคราะห์ความเสี่ยงแผนงาน | | |
+C1.3.2 | Delay Prediction | พยากรณ์ความล่าช้า | | |
+C1.3.3 | Recovery Plan | แผนเร่งงาน | | |
+C2 | Cost Control & Forecast | ควบคุมต้นทุนและพยากรณ์ | | งบและต้นทุนจริงใน SAP PS · พยากรณ์ใน EST หรือ BI | SAP,EST,FC
+C2.1 | Budget & Cost Breakdown | งบประมาณและโครงสร้างต้นทุน | P | |
+C2.1.1 | Control Budget from Tender | ตั้งงบควบคุมจากราคาประมูล | | |
+C2.1.2 | Cost Codes & WBS Mapping | รหัสต้นทุนผูกกับ WBS | | |
+C2.1.3 | Budget Transfers | โอนงบระหว่างหมวด | | |
+C2.2 | Cost Tracking | ติดตามต้นทุน | PA | |
+C2.2.1 | Committed Cost (PO, subcontract) | ต้นทุนที่ผูกพันแล้ว | | |
+C2.2.2 | Actual Cost Capture | บันทึกต้นทุนจริง | | |
+C2.2.3 | Earned Value | มูลค่างานที่ได้ (earned value) | | |
+C2.3 | Cost-to-Complete Forecast | พยากรณ์ต้นทุนถึงจบโครงการ | PA | |
+C2.3.1 | Monthly Cost Report | รายงานต้นทุนรายเดือน | | |
+C2.3.2 | Margin at Completion | กำไรเมื่อจบโครงการ | | |
+C2.3.3 | Cash Flow S-curve | กระแสเงินสดแบบ S-curve | | |
+C3 | Contract & Change Management | บริหารสัญญาและงานเปลี่ยนแปลง | | สัญญาและ variation ใน CDE · มูลค่าใน SAP | SAP,EST,BIM
+C3.1 | Contract Administration | บริหารสัญญา | PA | |
+C3.1.1 | Contract Obligations Register | ทะเบียนหน้าที่ตามสัญญา | | |
+C3.1.2 | Notices & Correspondence | หนังสือแจ้งและจดหมายโต้ตอบ | | |
+C3.1.3 | Bond & Insurance Tracking | ติดตามหลักประกันและประกันภัย | | |
+C3.2 | Variations & Claims | งานเพิ่มลดและการเรียกร้อง | OPA | |
+C3.2.1 | Variation Request & Pricing | ขอและตีราคางานเพิ่มลด | | |
+C3.2.2 | Extension of Time Claims | ขอขยายเวลา | | |
+C3.2.3 | Claim Evidence Pack | แฟ้มหลักฐานการเรียกร้อง | | |
+C3.3 | Dispute Avoidance | ป้องกันข้อพิพาท | P | |
+C3.3.1 | Early Warning Register | ทะเบียนเตือนล่วงหน้า | | |
+C3.3.2 | Negotiation & Settlement | เจรจาและยุติ | | |
+C3.3.3 | Arbitration Support | สนับสนุนอนุญาโตตุลาการ | | |
+C4 | Document & Information Control | ควบคุมเอกสารและข้อมูล | | CDE เป็นที่เก็บเอกสารหลักตาม ISO 19650 | BIM,FLD
+C4.1 | Document Control | ควบคุมเอกสาร | OP | |
+C4.1.1 | Drawing Register & Revisions | ทะเบียนแบบและฉบับแก้ไข | | |
+C4.1.2 | Transmittals | ใบนำส่งเอกสาร | | |
+C4.1.3 | Superseded Drawing Control | กันแบบเก่าไม่ให้ใช้หน้างาน | | |
+C4.2 | RFI Management | คำถามทางเทคนิค (RFI) | SOA | |
+C4.2.1 | RFI Raising from Site | ส่ง RFI จากหน้างาน | | |
+C4.2.2 | RFI Response Tracking | ติดตามคำตอบ RFI | | |
+C4.2.3 | RFI Impact Assessment | ประเมินผลกระทบของ RFI | | |
+C4.3 | Meeting & Correspondence Records | บันทึกการประชุมและจดหมาย | PA | |
+C4.3.1 | Meeting Minutes & Actions | บันทึกประชุมและงานติดตาม | | |
+C4.3.2 | Letter Register | ทะเบียนหนังสือ | | |
+C4.3.3 | Document Search & Summary | ค้นและสรุปเอกสาร | | |
+D | Procurement & Supply Chain | จัดซื้อและห่วงโซ่อุปทาน | | |
+D1 | Sourcing & Subcontracting | จัดหาและจ้างผู้รับเหมาช่วง | | ผู้ขายและสัญญาใน SAP MM | SAP,EST
+D1.1 | Supplier & Subcontractor Base | ฐานผู้ขายและผู้รับเหมาช่วง | OP | |
+D1.1.1 | Pre-qualification | คัดเลือกเบื้องต้น | | |
+D1.1.2 | Performance Rating | ประเมินผลงาน | | |
+D1.1.3 | Blacklist & Sanctions Check | ตรวจรายชื่อห้ามคบค้า | | |
+D1.2 | Tendering to Subcontractors | ประกวดราคาผู้รับเหมาช่วง | OPA | |
+D1.2.1 | Work Package Scoping | กำหนดขอบเขตแพ็กเกจงาน | | |
+D1.2.2 | Bid Comparison | เทียบราคา | | |
+D1.2.3 | Award & Subcontract Agreement | ว่าจ้างและทำสัญญา | | |
+D1.3 | Purchase Orders & Framework Agreements | ใบสั่งซื้อและสัญญาราคาล่วงหน้า | OP | |
+D1.3.1 | Material Requisition from Site | ขอวัสดุจากหน้างาน | | |
+D1.3.2 | PO Approval | อนุมัติใบสั่งซื้อ | | |
+D1.3.3 | Price Escalation (K-factor) | ปรับราคาตามดัชนี (ค่า K) | | |
+D2 | Materials & Site Logistics | วัสดุและโลจิสติกส์หน้างาน | | สต็อกและรับของใน SAP · การส่งของติดตามด้วย app | SAP,FLD,FC
+D2.1 | Material Planning | วางแผนวัสดุ | PA | |
+D2.1.1 | Quantity Call-off from Schedule | สั่งวัสดุตามแผนงาน | | |
+D2.1.2 | Long-lead Item Tracking | ติดตามของที่ใช้เวลาผลิตนาน | | |
+D2.1.3 | Waste Allowance Control | คุมค่าเผื่อเสีย | | |
+D2.2 | Delivery & Receiving | ส่งและรับของ | SEO | |
+D2.2.1 | Delivery Booking & Gate Slots | จองคิวส่งของและช่องประตู | | |
+D2.2.2 | Goods Receipt & Inspection | รับและตรวจของ | | |
+D2.2.3 | Concrete Ticket & Truck Tracking | ใบส่งคอนกรีตและติดตามรถโม่ | | |
+D2.3 | Site Store & Inventory | คลังหน้างานและสต็อก | SP | |
+D2.3.1 | Store Issue to Crews | เบิกจ่ายให้ทีมงาน | | |
+D2.3.2 | Stock Count & Loss | ตรวจนับและของหาย | | |
+D2.3.3 | Surplus Transfer between Sites | โอนของเหลือข้ามโครงการ | | |
+D3 | Precast & Prefabrication | ชิ้นส่วนสำเร็จรูปและการผลิตนอกสถานที่ | | โรงงาน precast ใช้ SAP PP · ชิ้นส่วนผูกกับโมเดล BIM | SAP,BIM,SCH
+D3.1 | Prefab Design & Planning | ออกแบบและวางแผนชิ้นส่วนสำเร็จรูป | PA | |
+D3.1.1 | Panelisation from Model | แบ่งชิ้นส่วนจากโมเดล | | |
+D3.1.2 | Mould & Casting Plan | แผนแบบหล่อและการหล่อ | | |
+D3.1.3 | Erection Sequence | ลำดับการติดตั้ง | | |
+D3.2 | Precast Production | ผลิตชิ้นส่วน | EP | |
+D3.2.1 | Casting & Curing Records | บันทึกการหล่อและบ่ม | | |
+D3.2.2 | Piece Tagging (QR / RFID) | ติดป้ายชิ้นส่วน | | |
+D3.2.3 | Yard Stock | สต็อกลานเก็บ | | |
+D3.3 | Delivery & Installation Tracking | ติดตามการส่งและติดตั้ง | SE | |
+D3.3.1 | Just-in-time Dispatch | ส่งชิ้นส่วนตามเวลาติดตั้ง | | |
+D3.3.2 | Installation Confirmation | ยืนยันติดตั้ง | | |
+D3.3.3 | Damage & Replacement | ชิ้นส่วนเสียหายและการทดแทน | | |
+D4 | Purchasing Operations | งานจัดซื้อประจำวัน | | PR → PO → รับของ → ใบแจ้งหนี้ ใน SAP MM | SAP,FLD
+D4.1 | Purchase Requisition | ใบขอซื้อ | SPA | |
+D4.1.1 | Site PR with Budget Check | ขอซื้อจากหน้างานพร้อมตรวจงบ | | |
+D4.1.2 | PR Approval by Value | อนุมัติตามวงเงิน | | |
+D4.1.3 | Duplicate & Off-catalogue Check | ตรวจซื้อซ้ำและนอกรายการ | | |
+D4.2 | Purchase Order & Catalogue Buying | ใบสั่งซื้อและซื้อจากรายการราคา | OP | |
+D4.2.1 | PO from Framework Prices | ออก PO ตามราคาที่ตกลงไว้ | | |
+D4.2.2 | Supplier PO Confirmation | ผู้ขายยืนยัน PO | | |
+D4.2.3 | Site Petty Cash Purchases | ซื้อด้วยเงินสดย่อยหน้างาน | | |
+D4.3 | Receipt & Three-way Match | รับของและจับคู่สามทาง | SOA | |
+D4.3.1 | Goods Receipt against PO | รับของตาม PO | | |
+D4.3.2 | Three-way Match (PO, receipt, invoice) | จับคู่ PO ใบรับของ และใบแจ้งหนี้ | | |
+D4.3.3 | Price & Quantity Variance Alerts | เตือนราคาและจำนวนไม่ตรง | | |
+D5 | Central Warehouse & Inventory | คลังกลางและสต็อก | | สต็อกหลายคลังใน SAP MM/EWM · มูลค่าใน FI | SAP,FC
+D5.1 | Warehouse Operations | งานคลังสินค้า | SP | |
+D5.1.1 | Central Store Receiving & Put-away | รับและจัดเก็บที่คลังกลาง | | |
+D5.1.2 | Issue & Dispatch to Sites | เบิกและส่งไปหน่วยงาน | | |
+D5.1.3 | Inter-site Stock Transfer | โอนสต็อกข้ามหน่วยงาน | | |
+D5.2 | Inventory Control & Valuation | ควบคุมและตีมูลค่าสต็อก | PA | |
+D5.2.1 | Cycle Count & Adjustments | ตรวจนับรอบและปรับยอด | | |
+D5.2.2 | Stock Valuation (moving average) | ตีมูลค่าสต็อก (ถัวเฉลี่ย) | | |
+D5.2.3 | Slow-moving & Obsolete Stock | สต็อกเคลื่อนไหวช้าและล้าสมัย | | |
+D5.3 | Stock Planning | วางแผนสต็อก | PA | |
+D5.3.1 | Min / Max Levels for Common Items | ระดับต่ำสุดสูงสุดของวัสดุทั่วไป | | |
+D5.3.2 | Demand Forecast from Project Schedules | พยากรณ์ความต้องการจากแผนโครงการ | | |
+D5.3.3 | Surplus Resale & Write-off | ขายต่อหรือตัดจำหน่ายของเหลือ | | |
+E | Site Execution | การก่อสร้างหน้างาน | | |
+E1 | Mobilisation & Site Setup | เตรียมเข้าพื้นที่และตั้งหน่วยงาน | | แผนหน้างานใน BIM · ค่าใช้จ่ายใน SAP | BIM,SAP,FLD
+E1.1 | Permits & Site Handover | ใบอนุญาตและรับมอบพื้นที่ | OP | |
+E1.1.1 | Building & Excavation Permits | ใบอนุญาตก่อสร้างและขุดดิน | | |
+E1.1.2 | Traffic Management Permits | ใบอนุญาตจัดการจราจร | | |
+E1.1.3 | Site Possession Record | บันทึกรับมอบพื้นที่ | | |
+E1.2 | Site Layout & Temporary Facilities | ผังหน่วยงานและสิ่งอำนวยความสะดวกชั่วคราว | P | |
+E1.2.1 | Site Logistics Plan | แผนโลจิสติกส์หน้างาน | | |
+E1.2.2 | Labour Camp Setup | ตั้งแคมป์คนงาน | | |
+E1.2.3 | Temporary Utilities | ไฟฟ้าและน้ำชั่วคราว | | |
+E1.3 | Survey & Setting Out | สำรวจและวางผัง | SE | |
+E1.3.1 | Benchmark & Control Points | หมุดอ้างอิง | | |
+E1.3.2 | Setting Out Records | บันทึกการวางผัง | | |
+E1.3.3 | Settlement Monitoring | เฝ้าระวังการทรุดตัว | | |
+E2 | Daily Site Operations | งานหน้างานรายวัน | | app หน้างานเป็นที่บันทึกหลัก · สรุปเข้า SCH และ SAP | FLD,SCH,BIM
+E2.1 | Daily Reporting | รายงานประจำวัน | SA | |
+E2.1.1 | Daily Diary (manpower, plant, weather) | บันทึกประจำวัน (คน เครื่องจักร อากาศ) | | |
+E2.1.2 | Photo Evidence | ภาพหลักฐาน | | |
+E2.1.3 | Auto-summary for PM | สรุปอัตโนมัติให้ผู้จัดการโครงการ | | |
+E2.2 | Work Front Management | บริหารหน้างานแต่ละโซน | SP | |
+E2.2.1 | Crew Assignment | จัดทีมงาน | | |
+E2.2.2 | Work Permit (hot work, confined space) | ใบอนุญาตทำงานเสี่ยง | | |
+E2.2.3 | Handover between Trades | ส่งต่อพื้นที่ระหว่างทีม | | |
+E2.3 | Issue & Snag Management | จัดการปัญหาหน้างาน | SA | |
+E2.3.1 | Issue Capture with Location | บันทึกปัญหาพร้อมตำแหน่ง | | |
+E2.3.2 | Assign & Close-out | มอบหมายและปิดงาน | | |
+E2.3.3 | Recurring Issue Analysis | วิเคราะห์ปัญหาที่เกิดซ้ำ | | |
+E3 | Progress Measurement & Valuation | วัดความคืบหน้าและเบิกงวดงาน | | ปริมาณงานจาก app และโมเดล · ใบแจ้งหนี้ใน SAP | FLD,EST,SAP,BIM
+E3.1 | Progress Measurement | วัดความคืบหน้า | SEA | |
+E3.1.1 | Quantity Installed Records | บันทึกปริมาณงานที่ทำแล้ว | | |
+E3.1.2 | Model-based Progress | ความคืบหน้าจากโมเดล | | |
+E3.1.3 | Progress Photo Verification | ยืนยันด้วยภาพ | | |
+E3.2 | Interim Payment Application | เบิกเงินงวดจากเจ้าของงาน | OP | |
+E3.2.1 | Payment Claim Preparation | จัดทำเอกสารเบิกงวด | | |
+E3.2.2 | Owner Certification | เจ้าของงานรับรองงวด | | |
+E3.2.3 | Retention Tracking | ติดตามเงินประกันผลงาน | | |
+E3.3 | Subcontractor Valuation | ตรวจรับงานผู้รับเหมาช่วง | SOP | |
+E3.3.1 | Sub Progress Claim | ผู้รับเหมาช่วงขอเบิก | | |
+E3.3.2 | Back-charge & Deductions | หักค่าเสียหายและค่าใช้จ่าย | | |
+E3.3.3 | Sub Payment Certificate | ใบรับรองจ่ายผู้รับเหมาช่วง | | |
+E4 | Site Workforce | แรงงานหน้างาน | | ข้อมูลแรงงานใน app หน้างาน · ค่าแรงใน SAP HCM หรือ payroll | FLD,SAP
+E4.1 | Worker Registration & Access | ลงทะเบียนและเข้าออกพื้นที่ | SE | |
+E4.1.1 | Worker ID & Work Permit Check (incl. migrant workers) | บัตรคนงานและตรวจใบอนุญาตทำงาน (รวมแรงงานต่างด้าว) | | |
+E4.1.2 | Gate Access & Headcount | ประตูเข้าออกและนับคน | | |
+E4.1.3 | Induction Records | บันทึกปฐมนิเทศความปลอดภัย | | |
+E4.2 | Timesheet & Labour Cost | บันทึกเวลาและค่าแรง | SP | |
+E4.2.1 | Daily Timesheet | บันทึกเวลารายวัน | | |
+E4.2.2 | Labour Productivity | ผลิตภาพแรงงาน | | |
+E4.2.3 | Wage Payment to Crews | จ่ายค่าแรง | | |
+E4.3 | Skills & Certification | ทักษะและใบรับรอง | SP | |
+E4.3.1 | Trade Skill Records | ทักษะช่าง | | |
+E4.3.2 | Operator Licences | ใบอนุญาตผู้ควบคุมเครื่องจักร | | |
+E4.3.3 | Training Plan | แผนฝึกอบรม | | |
+F | Quality, Safety & Environment | คุณภาพ ความปลอดภัย และสิ่งแวดล้อม | | |
+F1 | Quality Management | บริหารคุณภาพ | | ITP และผลตรวจใน app หน้างาน · ผลทดสอบวัสดุจากแล็บ | FLD,BIM
+F1.1 | Inspection & Test Plans | แผนตรวจและทดสอบ | SP | |
+F1.1.1 | ITP per Work Type | ITP ตามประเภทงาน | | |
+F1.1.2 | Hold & Witness Points | จุดหยุดรอและจุดเชิญตรวจ | | |
+F1.1.3 | Inspection Request to Consultant | ขอตรวจงานจากผู้ควบคุมงาน | | |
+F1.2 | Material Testing | ทดสอบวัสดุ | SOA | |
+F1.2.1 | Concrete Cube & Core Tests | ทดสอบลูกปูนและเจาะแกนคอนกรีต | | |
+F1.2.2 | Rebar & Steel Certificates | ใบรับรองเหล็ก | | |
+F1.2.3 | Test Result Trend Alerts | เตือนแนวโน้มผลทดสอบ | | |
+F1.3 | Non-conformance & Rework | งานไม่ได้มาตรฐานและการแก้ไข | SPA | |
+F1.3.1 | NCR Raising | ออกใบงานไม่ได้มาตรฐาน | | |
+F1.3.2 | Root Cause & Corrective Action | หาสาเหตุและแก้ไข | | |
+F1.3.3 | Cost of Rework | ต้นทุนงานแก้ | | |
+F2 | Health & Safety | อาชีวอนามัยและความปลอดภัย | | app ความปลอดภัยและ sensor หน้างาน | FLD,EAM
+F2.1 | Hazard & Risk Control | ควบคุมอันตรายและความเสี่ยง | SPA | |
+F2.1.1 | Job Safety Analysis | วิเคราะห์ความปลอดภัยในงาน | | |
+F2.1.2 | Work at Height & Scaffold Checks | ตรวจงานที่สูงและนั่งร้าน | | |
+F2.1.3 | Lifting Plan for Cranes | แผนยกด้วยเครน | | |
+F2.2 | Safety Observation & Monitoring | สังเกตและเฝ้าระวังความปลอดภัย | SEA | |
+F2.2.1 | Toolbox Talks | ประชุมความปลอดภัยก่อนเริ่มงาน | | |
+F2.2.2 | Camera-based PPE Detection | ตรวจอุปกรณ์ป้องกันด้วยกล้อง | | |
+F2.2.3 | Wearables & Proximity Alerts | อุปกรณ์สวมใส่และเตือนระยะใกล้เครื่องจักร | | |
+F2.3 | Incident Management | จัดการอุบัติเหตุ | SPA | |
+F2.3.1 | Incident & Near-miss Reporting | รายงานอุบัติเหตุและเหตุเกือบเกิด | | |
+F2.3.2 | Investigation & Lessons | สอบสวนและบทเรียน | | |
+F2.3.3 | Statutory Reporting | รายงานตามกฎหมาย | | |
+F3 | Environment & Community | สิ่งแวดล้อมและชุมชน | | ค่าตรวจวัดจาก sensor · รายงานใน portal | FLD
+F3.1 | Environmental Monitoring | เฝ้าระวังสิ่งแวดล้อม | EP | |
+F3.1.1 | Dust (PM2.5) & Noise Monitoring | ตรวจวัดฝุ่นและเสียง | | |
+F3.1.2 | Vibration Monitoring | ตรวจวัดแรงสั่นสะเทือน | | |
+F3.1.3 | EIA Measure Compliance | ทำตามมาตรการ EIA | | |
+F3.2 | Waste & Carbon | ขยะและคาร์บอน | PA | |
+F3.2.1 | Construction Waste Tracking | ติดตามขยะก่อสร้าง | | |
+F3.2.2 | Embodied Carbon Estimate | ประเมินคาร์บอนในวัสดุ | | |
+F3.2.3 | Green Building Credits | คะแนนอาคารเขียว | | |
+F3.3 | Community Relations | ความสัมพันธ์กับชุมชน | MP | |
+F3.3.1 | Complaint Hotline & Log | สายรับเรื่องร้องเรียน | | |
+F3.3.2 | Neighbour Notices | แจ้งเพื่อนบ้าน | | |
+F3.3.3 | Damage Claims from Neighbours | การเรียกร้องค่าเสียหายจากเพื่อนบ้าน | | |
+G | Equipment & Plant | เครื่องจักรและอุปกรณ์ | | |
+G1 | Fleet & Equipment Management | บริหารกองเครื่องจักร | | ทะเบียนเครื่องจักรใน EAM/SAP PM · ตำแหน่งจาก telematics | EAM,SAP,FC
+G1.1 | Equipment Register | ทะเบียนเครื่องจักร | P | |
+G1.1.1 | Owned vs Rented Fleet | เครื่องจักรของตัวเองและเช่า | | |
+G1.1.2 | Inspection Certificates (crane, hoist) | ใบรับรองการตรวจ (เครน ลิฟต์) | | |
+G1.1.3 | Insurance & Registration | ประกันและทะเบียน | | |
+G1.2 | Allocation & Utilisation | จัดสรรและการใช้งาน | EPA | |
+G1.2.1 | Equipment Booking by Site | จองเครื่องจักรตามหน่วยงาน | | |
+G1.2.2 | Telematics Utilisation | การใช้งานจาก telematics | | |
+G1.2.3 | Idle Equipment Alerts | เตือนเครื่องจอดว่าง | | |
+G1.3 | Fuel & Operating Cost | น้ำมันและต้นทุนการใช้งาน | EP | |
+G1.3.1 | Fuel Issue & Consumption | เบิกและใช้น้ำมัน | | |
+G1.3.2 | Fuel Theft Detection | ตรวจน้ำมันหาย | | |
+G1.3.3 | Internal Hire Charges | ค่าเช่าภายในต่อโครงการ | | |
+G2 | Equipment Maintenance | ซ่อมบำรุงเครื่องจักร | | ใบงานซ่อมใน EAM · อะไหล่ใน SAP MM | EAM,SAP,FC
+G2.1 | Preventive Maintenance | บำรุงรักษาเชิงป้องกัน | SEP | |
+G2.1.1 | Service by Hours or Km | บำรุงตามชั่วโมงหรือระยะ | | |
+G2.1.2 | Pre-use Checklist | ตรวจก่อนใช้งาน | | |
+G2.1.3 | Spare Parts Planning | วางแผนอะไหล่ | | |
+G2.2 | Breakdown Repair | ซ่อมเมื่อเสีย | SP | |
+G2.2.1 | Breakdown Reporting | แจ้งเครื่องเสีย | | |
+G2.2.2 | Workshop Job Card | ใบงานโรงซ่อม | | |
+G2.2.3 | Downtime Tracking | ติดตามเวลาหยุด | | |
+G2.3 | Predictive Maintenance | ซ่อมบำรุงเชิงพยากรณ์ | EA | |
+G2.3.1 | Engine & Hydraulic Sensor Data | ข้อมูล sensor เครื่องยนต์และไฮดรอลิก | | |
+G2.3.2 | Failure Prediction | พยากรณ์การเสีย | | |
+G2.3.3 | Repair Window Planning | เลือกช่วงซ่อมที่ไม่กระทบงาน | | |
+G3 | Temporary Works & Formwork | งานชั่วคราวและแบบหล่อ | | สต็อกแบบหล่อใน SAP · แผนใช้ใน SCH | SAP,SCH,BIM
+G3.1 | Formwork & Scaffold Inventory | สต็อกแบบหล่อและนั่งร้าน | SP | |
+G3.1.1 | Formwork Sets by Site | ชุดแบบหล่อตามหน่วยงาน | | |
+G3.1.2 | Rental Return Tracking | ติดตามคืนของเช่า | | |
+G3.1.3 | Repair & Scrap | ซ่อมและตัดจำหน่าย | | |
+G3.2 | Temporary Works Control | ควบคุมงานชั่วคราว | SP | |
+G3.2.1 | Temporary Works Register | ทะเบียนงานชั่วคราว | | |
+G3.2.2 | Permit to Load / Strike | อนุญาตรับน้ำหนักและถอดแบบ | | |
+G3.2.3 | Shoring & Excavation Support Checks | ตรวจค้ำยันและกันดิน | | |
+G3.3 | Cycle Optimisation | ปรับรอบการใช้แบบหล่อ | PA | |
+G3.3.1 | Floor Cycle Planning | วางแผนรอบชั้น | | |
+G3.3.2 | Reuse Plan across Projects | แผนใช้ซ้ำข้ามโครงการ | | |
+G3.3.3 | Concrete Strength-based Striking | ถอดแบบตามกำลังคอนกรีต | | |
+H | Handover & Asset Lifecycle | ส่งมอบและวงจรชีวิตอาคาร | | |
+H1 | Testing, Commissioning & Handover | ทดสอบ เดินระบบ และส่งมอบ | | ผลทดสอบใน app · ข้อมูลส่งมอบจากโมเดล | FLD,BIM
+H1.1 | Systems Testing & Commissioning | ทดสอบและเดินระบบ | SEP | |
+H1.1.1 | MEP Test Sheets | ใบทดสอบงานระบบ | | |
+H1.1.2 | Integrated Systems Test | ทดสอบระบบร่วมกัน | | |
+H1.1.3 | Fire Life Safety Test | ทดสอบระบบป้องกันอัคคีภัย | | |
+H1.2 | Handover Documentation | เอกสารส่งมอบ | OPA | |
+H1.2.1 | O&M Manuals | คู่มือใช้งานและบำรุงรักษา | | |
+H1.2.2 | Asset Data (COBie-style) | ข้อมูลทรัพย์สินส่งต่อให้ผู้ดูแลอาคาร | | |
+H1.2.3 | Occupancy Permit Support | ขอใบรับรองการใช้อาคาร | | |
+H1.3 | Unit Handover to Buyers | ส่งมอบห้องให้ผู้ซื้อ | MSP | |
+H1.3.1 | Pre-handover Inspection | ตรวจก่อนส่งมอบ | | |
+H1.3.2 | Buyer Inspection Booking | ผู้ซื้อจองนัดตรวจห้อง | | |
+H1.3.3 | Key Handover Record | บันทึกส่งมอบกุญแจ | | |
+H2 | Defects & Warranty | ข้อบกพร่องและการรับประกัน | | งานซ่อมใน app · ต้นทุนใน SAP | FLD,SAP,FC
+H2.1 | Defect Capture | รับแจ้งข้อบกพร่อง | MSA | |
+H2.1.1 | Defect Report with Photo | แจ้งพร้อมภาพ | | |
+H2.1.2 | Defect Classification | จัดประเภทข้อบกพร่อง | | |
+H2.1.3 | Assign to Subcontractor | ส่งให้ผู้รับเหมาช่วง | | |
+H2.2 | Defect Rectification | แก้ข้อบกพร่อง | SP | |
+H2.2.1 | Repair Appointment | นัดเข้าซ่อม | | |
+H2.2.2 | Close-out Sign-off | ลงนามปิดงาน | | |
+H2.2.3 | Back-charge to Subcontractor | เรียกเก็บผู้รับเหมาช่วง | | |
+H2.3 | Warranty Management | บริหารการรับประกัน | PA | |
+H2.3.1 | Warranty Register | ทะเบียนการรับประกัน | | |
+H2.3.2 | Defect Liability Period Tracking | ติดตามระยะรับผิดชอบความชำรุด | | |
+H2.3.3 | Defect Trend to Design | ส่งแนวโน้มข้อบกพร่องกลับไปงานออกแบบ | | |
+H3 | Facility & Asset Management | บริหารอาคารและทรัพย์สิน | | CAFM/EAM ต่อจากข้อมูลส่งมอบ | EAM,BIM,FC
+H3.1 | Building Operations | ดำเนินงานอาคาร | EP | |
+H3.1.1 | Building Management System Data | ข้อมูลระบบควบคุมอาคาร | | |
+H3.1.2 | Energy Monitoring | ติดตามพลังงาน | | |
+H3.1.3 | Tenant Requests | คำขอจากผู้เช่า | | |
+H3.2 | Planned Maintenance | บำรุงรักษาตามแผน | SEP | |
+H3.2.1 | Asset Maintenance Plans | แผนบำรุงรักษาทรัพย์สิน | | |
+H3.2.2 | Technician Work Orders | ใบงานช่าง | | |
+H3.2.3 | Condition Assessment | ประเมินสภาพ | | |
+H3.3 | Digital Twin for Operations | digital twin สำหรับการดำเนินงาน | EPA | |
+H3.3.1 | Model + Sensor Linkage | เชื่อมโมเดลกับ sensor | | |
+H3.3.2 | Fault Prediction | พยากรณ์ความเสีย | | |
+H3.3.3 | Lifecycle Cost Planning | วางแผนต้นทุนตลอดอายุ | | |
+I | Corporate & Enablers | งานองค์กรและระบบสนับสนุน | | |
+I1 | People & HR | บุคลากร | | SAP SuccessFactors หรือ HRIS อื่น | SAP
+I1.1 | Staffing Projects | จัดคนเข้าโครงการ | PA | |
+I1.1.1 | Staff Demand by Project | ความต้องการคนตามโครงการ | | |
+I1.1.2 | Engineer Rotation | หมุนเวียนวิศวกร | | |
+I1.1.3 | Recruitment | สรรหา | | |
+I1.2 | Payroll & Site Allowances | เงินเดือนและเบี้ยเลี้ยงหน้างาน | P | |
+I1.2.1 | Payroll | จ่ายเงินเดือน | | |
+I1.2.2 | Site & Upcountry Allowances | เบี้ยเลี้ยงหน้างานและต่างจังหวัด | | |
+I1.2.3 | Social Security & Provident Fund | ประกันสังคมและกองทุนสำรองเลี้ยงชีพ | | |
+I1.3 | Learning & Licences | การเรียนรู้และใบอนุญาตวิชาชีพ | MP | |
+I1.3.1 | Engineering Licence Tracking (กว.) | ติดตามใบอนุญาตวิศวกร | | |
+I1.3.2 | Safety Officer Certification (จป.) | ใบรับรองเจ้าหน้าที่ความปลอดภัย | | |
+I1.3.3 | Digital Skills (BIM, data) | ทักษะดิจิทัล | | |
+I2 | Risk, Legal & Compliance | ความเสี่ยง กฎหมาย และการปฏิบัติตามกฎ | | ทะเบียนความเสี่ยงและสัญญาใน GRC tool | SAP
+I2.1 | Enterprise & Project Risk | ความเสี่ยงองค์กรและโครงการ | PA | |
+I2.1.1 | Risk Register | ทะเบียนความเสี่ยง | | |
+I2.1.2 | Contractor's All Risk Insurance | ประกันภัยงานก่อสร้าง | | |
+I2.1.3 | Force Majeure & Weather Events | เหตุสุดวิสัยและสภาพอากาศ | | |
+I2.2 | Regulatory Compliance | ปฏิบัติตามกฎหมาย | PA | |
+I2.2.1 | Building & Planning Law | กฎหมายควบคุมอาคารและผังเมือง | | |
+I2.2.2 | Labour & Foreign Worker Law | กฎหมายแรงงานและแรงงานต่างด้าว | | |
+I2.2.3 | Public Procurement Rules | กฎการจัดซื้อจัดจ้างภาครัฐ | | |
+I2.3 | Ethics & Anti-corruption | จริยธรรมและต่อต้านทุจริต | P | |
+I2.3.1 | Gift & Conflict Declarations | ประกาศของขวัญและผลประโยชน์ทับซ้อน | | |
+I2.3.2 | Whistleblowing | ช่องทางแจ้งเบาะแส | | |
+I2.3.3 | Third-party Integrity Checks | ตรวจคู่ค้า | | |
+I3 | Data, IT & Cyber | ข้อมูล ไอที และความปลอดภัยไซเบอร์ | | data platform รวมข้อมูลจากทุกระบบ | SAP,BIM,FC
+I3.1 | Project Data Platform | แพลตฟอร์มข้อมูลโครงการ | PA | |
+I3.1.1 | Common Project Codes | รหัสโครงการร่วมทุกระบบ | | |
+I3.1.2 | Cross-project Dashboards | dashboard ข้ามโครงการ | | |
+I3.1.3 | Historical Cost Database | ฐานข้อมูลต้นทุนย้อนหลัง | | |
+I3.2 | Site Connectivity & Devices | เครือข่ายและอุปกรณ์หน้างาน | SE | |
+I3.2.1 | Site Network Setup | ตั้งเครือข่ายหน้างาน | | |
+I3.2.2 | Tablet & Rugged Device Fleet | แท็บเล็ตและอุปกรณ์ทนทาน | | |
+I3.2.3 | Offline Sync | ทำงานแบบออฟไลน์แล้วซิงก์ | | |
+I3.3 | AI & Automation Governance | กำกับ AI และระบบอัตโนมัติ | PA | |
+I3.3.1 | Agent Use Case Register | ทะเบียน use case ของ agent | | |
+I3.3.2 | Access & Approval Rules | สิทธิ์และกฎการอนุมัติ | | |
+I3.3.3 | Model Monitoring | ติดตามโมเดล | | |
+J | Finance & Accounting | การเงินและบัญชี | | |
+J1 | General Accounting & Close | บัญชีทั่วไปและปิดงบ | | SAP FI เป็น system of record | SAP,FC
+J1.1 | General Ledger | บัญชีแยกประเภท | P | |
+J1.1.1 | Chart of Accounts & Project Dimensions | ผังบัญชีและมิติโครงการ | | |
+J1.1.2 | Journal Entries & Approvals | บันทึกและอนุมัติรายการบัญชี | | |
+J1.1.3 | Intercompany & JV Accounting | บัญชีระหว่างบริษัทและกิจการร่วมค้า | | |
+J1.2 | Period Close | ปิดงวดบัญชี | PA | |
+J1.2.1 | Accruals & Provisions (incl. loss-making contracts) | ค้างจ่ายและประมาณการหนี้สิน (รวมสัญญาที่คาดว่าขาดทุน) | | |
+J1.2.2 | Reconciliations | กระทบยอด | | |
+J1.2.3 | Close Checklist & Anomaly Flags | รายการปิดงวดและชี้รายการผิดปกติ | | |
+J1.3 | Financial Reporting | รายงานทางการเงิน | P | |
+J1.3.1 | Financial Statements (TFRS) | งบการเงินตามมาตรฐาน TFRS | | |
+J1.3.2 | Group Consolidation | งบรวม | | |
+J1.3.3 | Management Reports by Segment | รายงานผู้บริหารตามกลุ่มงาน | | |
+J2 | Project Accounting & Revenue | บัญชีโครงการและการรับรู้รายได้ | | SAP PS + FI/CO · ข้อมูลความคืบหน้าจาก C2 และ E3 | SAP,EST,FC
+J2.1 | Revenue Recognition over Time | รับรู้รายได้ตามความสำเร็จของงาน | PA | |
+J2.1.1 | Percentage-of-completion Calculation | คำนวณร้อยละความสำเร็จ | | |
+J2.1.2 | Contract Asset & Liability | สินทรัพย์และหนี้สินตามสัญญา | | |
+J2.1.3 | Variation & Claim Revenue Rules | กติการับรู้รายได้งานเพิ่มและการเรียกร้อง | | |
+J2.2 | WIP & Cost Allocation | งานระหว่างทำและปันส่วนต้นทุน | P | |
+J2.2.1 | WIP by Project | งานระหว่างทำรายโครงการ | | |
+J2.2.2 | Overhead & Equipment Cost Allocation | ปันส่วนค่าโสหุ้ยและเครื่องจักร | | |
+J2.2.3 | Head Office Cost Recharge | คิดค่าใช้จ่ายสำนักงานใหญ่ | | |
+J2.3 | Project Financial Close-out | ปิดโครงการทางการเงิน | P | |
+J2.3.1 | Final Account with Owner | บัญชีสุดท้ายกับเจ้าของงาน | | |
+J2.3.2 | Retention Release | คืนเงินประกันผลงาน | | |
+J2.3.3 | Project Profit Review | ทบทวนกำไรโครงการ | | |
+J3 | Accounts Payable | เจ้าหนี้ | | SAP FI-AP · ใบแจ้งหนี้จาก D4 และ E3.3 | SAP
+J3.1 | Invoice Processing | รับและบันทึกใบแจ้งหนี้ | OA | |
+J3.1.1 | e-Tax Invoice Capture | รับใบกำกับภาษีอิเล็กทรอนิกส์ | | |
+J3.1.2 | Subcontractor Progress Invoices | ใบแจ้งหนี้งวดงานผู้รับเหมาช่วง | | |
+J3.1.3 | Duplicate Invoice Detection | ตรวจใบแจ้งหนี้ซ้ำ | | |
+J3.2 | Payment Run | รอบจ่ายเงิน | P | |
+J3.2.1 | Payment Proposal & Approval | เสนอและอนุมัติรายการจ่าย | | |
+J3.2.2 | Withholding Tax Certificates | หนังสือรับรองหักภาษี ณ ที่จ่าย | | |
+J3.2.3 | Retention Payable to Subcontractors | เงินประกันผลงานค้างจ่ายผู้รับเหมาช่วง | | |
+J3.3 | Supplier Advances & Deductions | เงินล่วงหน้าและการหักผู้ขาย | P | |
+J3.3.1 | Advance Payment Recovery | หักคืนเงินล่วงหน้า | | |
+J3.3.2 | Back-charge Offsets | หักค่าเสียหาย | | |
+J3.3.3 | Supplier Statement Reconciliation | กระทบยอดกับผู้ขาย | | |
+J4 | Accounts Receivable & Collections | ลูกหนี้และการติดตามเงิน | | SAP FI-AR · งวดเรียกเก็บจาก E3.2 | SAP,FC
+J4.1 | Customer Invoicing | ออกใบแจ้งหนี้ลูกค้า | OP | |
+J4.1.1 | Progress Billing Invoices | ใบแจ้งหนี้ตามงวดงาน | | |
+J4.1.2 | e-Tax Invoice Issue | ออกใบกำกับภาษีอิเล็กทรอนิกส์ | | |
+J4.1.3 | Advance Payment & Retention Deduction on Invoice | หักเงินล่วงหน้าและเงินประกันผลงานในใบแจ้งหนี้ | | |
+J4.2 | Collections | ติดตามรับเงิน | PA | |
+J4.2.1 | Overdue Follow-up | ติดตามหนี้เกินกำหนด | | |
+J4.2.2 | Government Payment Tracking | ติดตามการจ่ายของหน่วยงานรัฐ | | |
+J4.2.3 | Payment Delay Prediction | พยากรณ์การจ่ายช้า | | |
+J4.3 | Retention & Receivable Control | เงินประกันผลงานและควบคุมลูกหนี้ | P | |
+J4.3.1 | Retention Receivable Register | ทะเบียนเงินประกันผลงานค้างรับ | | |
+J4.3.2 | Credit Risk & Bad Debt Provision | ความเสี่ยงสินเชื่อและค่าเผื่อหนี้สูญ | | |
+J4.3.3 | Customer Statement Reconciliation | กระทบยอดกับลูกค้า | | |
+J5 | Treasury & Working Capital | บริหารเงินและเงินทุนหมุนเวียน | | SAP TRM หรือ treasury tool · ข้อมูลธนาคาร | SAP,FC
+J5.1 | Cash Management | บริหารเงินสด | PA | |
+J5.1.1 | Daily Cash Position | ฐานะเงินสดรายวัน | | |
+J5.1.2 | Cash Forecast by Project | พยากรณ์เงินสดรายโครงการ | | |
+J5.1.3 | Bank Reconciliation | กระทบยอดธนาคาร | | |
+J5.2 | Bank Guarantees & Bonds | หนังสือค้ำประกันและหลักประกัน | OP | |
+J5.2.1 | Bid, Advance & Performance Bonds | หลักประกันซอง เงินล่วงหน้า และสัญญา | | |
+J5.2.2 | Guarantee Expiry & Release | ติดตามหมดอายุและการคืนหลักประกัน | | |
+J5.2.3 | Credit Line Utilisation | การใช้วงเงิน | | |
+J5.3 | Financing | การจัดหาเงินทุน | P | |
+J5.3.1 | Project Finance Facilities | วงเงินสินเชื่อโครงการ | | |
+J5.3.2 | Supply Chain Finance for Subcontractors | สินเชื่อห่วงโซ่อุปทานให้ผู้รับเหมาช่วง | | |
+J5.3.3 | Covenant Monitoring | ติดตามเงื่อนไขเงินกู้ | | |
+J6 | Tax & Fixed Assets | ภาษีและสินทรัพย์ถาวร | | SAP FI-AA · ภาษีจาก FI | SAP
+J6.1 | Indirect & Corporate Tax | ภาษีทางอ้อมและภาษีเงินได้นิติบุคคล | PA | |
+J6.1.1 | VAT Returns (ภ.พ.30) | ยื่นภาษีมูลค่าเพิ่ม | | |
+J6.1.2 | Withholding Tax Filing (ภ.ง.ด.3, 53) | ยื่นภาษีหัก ณ ที่จ่าย | | |
+J6.1.3 | Corporate Income Tax & Stamp Duty | ภาษีเงินได้นิติบุคคลและอากรแสตมป์ | | |
+J6.2 | Fixed Asset Accounting | บัญชีสินทรัพย์ถาวร | P | |
+J6.2.1 | Asset Capitalisation (plant, formwork, buildings) | บันทึกสินทรัพย์ (เครื่องจักร แบบหล่อ อาคาร) | | |
+J6.2.2 | Depreciation | ค่าเสื่อมราคา | | |
+J6.2.3 | Disposal & Impairment | จำหน่ายและด้อยค่า | | |
+J6.3 | Leases | สัญญาเช่า | P | |
+J6.3.1 | Equipment & Office Leases (TFRS 16) | สัญญาเช่าเครื่องจักรและสำนักงาน | | |
+J6.3.2 | Lease Liability Schedule | ตารางหนี้สินตามสัญญาเช่า | | |
+J6.3.3 | Short-term Rental Expense | ค่าเช่าระยะสั้น | | |

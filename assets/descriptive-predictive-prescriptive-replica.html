@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analytics Types Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--ink:#222}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: light; } }
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d1d1f;font-family:"Google Sans",Prompt,sans-serif}.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}.th{font-family:Prompt;font-weight:400}.au{display:inline-flex;gap:6px;align-items:center;border:1px solid #ccc;border-radius:8px;padding:4px 10px;background:#fff;font-size:12px}.au .ms{font-size:20px;color:#666}.au b{display:block;font-size:13.5px}.credit{margin-top:14px;text-align:center;font-family:Prompt;font-size:11.5px;color:#666}
+body{background:#fbf6f4}
+.pg{max-width:980px;margin:0 auto;padding:14px}
+.tt{border:2.5px solid #222;border-radius:14px;background:#fff6f0;box-shadow:4px 4px 0 #222;padding:12px;text-align:center;font-weight:900;font-size:clamp(22px,4vw,40px);line-height:1.1}
+.tt em{font-style:normal;color:#c0392b}.tt .th{display:block;font-size:.4em;font-weight:500;color:#555}
+.sub{text-align:center;font-size:16px;margin:10px 0 6px}.sub .th{display:block;font-size:12.5px;color:#666}
+.ds{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.ds .bn{background:#2b2b2b;color:#fff;border-radius:6px;padding:6px 14px;font-weight:800;font-size:17px;display:flex;gap:6px;align-items:center}
+.ds .bn .th{font-size:12px;font-weight:400;color:#ddd;margin-left:6px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;position:relative}
+.col{background:var(--t);border:1.5px solid var(--k);border-radius:8px;padding:0 10px 10px;display:flex;flex-direction:column;gap:8px}
+.p{--k:#c48a9a;--t:#f8e9ec;--h:#c98d9c;--d:#a8456a}.g{--k:#93c28f;--t:#eef7ec;--h:#9fcf98;--d:#3c8a3a}.b{--k:#8ea3bd;--t:#eaf0f6;--h:#8fa6c2;--d:#3c5f8a}
+.hd{margin:-14px auto 0;background:var(--h);border:1.5px solid #333;border-radius:8px;padding:6px 16px;text-align:center;font-weight:800;font-size:20px;width:86%}
+.hd small{display:block;font-weight:500;font-size:14px}.hd .th{display:block;font-size:11.5px;font-weight:400}
+.vs{position:absolute;top:-16px;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid #333;display:grid;place-items:center;font-weight:900;font-style:italic}
+.n{background:#fff;border:1px solid #ccc;border-radius:8px;padding:6px 8px;font-size:13px;box-shadow:0 1px 2px #0001}
+.n b{display:flex;gap:6px;align-items:center;font-size:13.5px}.n b .ms{font-size:18px;color:var(--d)}
+.n .th{display:block;font-size:11px;color:#666}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.r3 .n{text-align:center}.r3 .n b{justify-content:center}
+.ln{text-align:center;color:#555;line-height:1;font-size:16px}
+.loop{border:1.5px solid #bbb;border-radius:8px;padding:6px;background:#ffffffaa}
+.loop>span{font-size:11.5px;color:#666}
+.sec{background:var(--h);border-radius:8px;padding:8px;opacity:.95}
+.sec h4{margin:0 0 6px;text-align:center;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.chips span{background:#fff;border:1px solid #bbb;border-radius:4px;padding:2px 7px;font-size:12.5px}
+.ex{background:#fff;border-radius:6px;padding:6px 8px;margin-top:8px;font-size:13px}.ex b{color:var(--d);display:block;font-size:12.5px}.ex .th{display:block;font-size:11px;color:#555}
+.vc{margin-top:8px;text-align:center;font-weight:700;font-size:13.5px}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0}.bar i{height:8px;border-radius:3px;background:#fff;border:1px solid #bbb}.bar i.f{background:var(--d)}
+.lh{display:flex;justify-content:space-between;font-size:11.5px}
+.tl{background:#fff;border-radius:6px;padding:6px 8px;margin-top:8px;font-size:12.5px}.tl b{display:block;color:var(--d)}
+.out{margin-top:10px;text-align:center;background:var(--t);border:1.5px solid var(--k);border-radius:8px;padding:8px;font-size:13px}
+.out b{display:block;font-size:19px;color:var(--d)}.out .th{display:block;font-size:11px;color:#555}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.cols,.outs{grid-template-columns:1fr}.vs{display:none}.col{margin-top:14px}}
+.cols>*,.outs>*,.r3>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<div class="pg"><div class="tt">DESCRIPTIVE <em>VS</em> PREDICTIVE <em>VS</em> PRESCRIPTIVE<span class="th">วิเคราะห์เชิงพรรณนา · เชิงทำนาย · เชิงแนะนำ</span></div>
+<p class="sub">One dataset, three kinds of analytics, three very different answers<span class="th">ข้อมูลชุดเดียว วิเคราะห์สามแบบ ได้คำตอบต่างกันมาก</span></p>
+<div class="ds"><span class="bn"><span class="ms" aria-hidden="true">database</span>One dataset: 2 years of sales &amp; customer data<span class="th">ข้อมูลขายและลูกค้า 2 ปี</span></span><div class="au"><span class="ms" aria-hidden="true">person</span><span><b>Abhisek Sahu</b></span></div></div>
+<div class="cols"><span class="vs" style="left:calc(33.3% - 20px)">VS</span><span class="vs" style="left:calc(66.6% - 20px)">VS</span><div class="col p"><div class="hd">Descriptive<small>What happened?</small><span class="th">เกิดอะไรขึ้น</span></div>
+<div class="r3"><div class="n"><b><span class="ms" aria-hidden="true">shopping_cart</span>Orders</b><span class="th">คำสั่งซื้อ</span></div><div class="n"><b><span class="ms" aria-hidden="true">person</span>Customers</b><span class="th">ลูกค้า</span></div><div class="n"><b><span class="ms" aria-hidden="true">inventory_2</span>Products</b><span class="th">สินค้า</span></div></div><div class="ln">↓</div>
+<div class="n"><b><span class="ms" aria-hidden="true">summarize</span>Aggregate &amp; Summarise</b>SUM · Avg · Count<span class="th">รวมและสรุป</span></div><div class="ln">↓</div>
+<div class="r3"><div class="n"><b><span class="ms" aria-hidden="true">monitoring</span>KPIs</b><span class="th">ตัวชี้วัด</span></div><div class="n"><b><span class="ms" aria-hidden="true">trending_up</span>Trends</b><span class="th">แนวโน้ม</span></div><div class="n"><b><span class="ms" aria-hidden="true">donut_small</span>Segments</b><span class="th">กลุ่ม</span></div></div><div class="ln">↓</div>
+<div class="n"><b><span class="ms" aria-hidden="true">dashboard</span>Dashboard / Report</b>for business users<span class="th">สำหรับผู้ใช้ฝ่ายธุรกิจ</span></div>
+<div class="sec"><h4>Techniques <span class="th" style="font-size:11px;font-weight:400">เทคนิค</span></h4><div class="chips"><span>SQL aggregation</span><span>Data visualisation</span><span>Reporting</span></div><div class="ex"><b>Example answer · ตัวอย่างคำตอบ</b>Q3 revenue fell 12% vs Q2, mostly in the North region.<span class="th">ยอดไตรมาส 3 ลดลง 12% จากไตรมาส 2 ส่วนใหญ่มาจากภาคเหนือ</span></div><div class="vc">Value &amp; complexity <span class="th" style="font-weight:400;font-size:11px">คุณค่าและความซับซ้อน</span></div><div class="bar"><i class="f"></i><i class=""></i><i class=""></i></div><div class="lh"><span>lower</span><span>higher</span></div><div class="tl"><b>Tools</b>SQL · Excel · Power BI · Tableau · Looker</div></div></div><div class="col g"><div class="hd">Predictive<small>What will happen?</small><span class="th">จะเกิดอะไรขึ้น</span></div>
+<div class="n"><b><span class="ms" aria-hidden="true">database</span>Historical Data</b>labelled past outcomes<span class="th">ข้อมูลอดีตที่รู้ผลแล้ว</span></div><div class="ln">↓</div>
+<div class="n"><b><span class="ms" aria-hidden="true">tune</span>Feature Engineering</b>signals &amp; variables<span class="th">สร้างสัญญาณและตัวแปร</span></div><div class="ln">↓</div>
+<div class="loop"><span>Training Loop · วงฝึกโมเดล</span><div class="n"><b><span class="ms" aria-hidden="true">psychology</span>Train Model</b><span class="th">ฝึกโมเดล</span></div><div class="n"><b><span class="ms" aria-hidden="true">speed</span>Evaluate</b>accuracy, error<span class="th">วัดความแม่น</span></div><div class="n"><b><span class="ms" aria-hidden="true">tune</span>Tune</b>features, params<span class="th">ปรับ</span></div></div><div class="ln">↓ best model</div>
+<div class="n"><b><span class="ms" aria-hidden="true">insights</span>Predictions</b>probabilities &amp; forecasts<span class="th">ความน่าจะเป็นและการพยากรณ์</span></div>
+<div class="sec"><h4>Techniques <span class="th" style="font-size:11px;font-weight:400">เทคนิค</span></h4><div class="chips"><span>Regression</span><span>Classification</span><span>Time-series forecasting</span></div><div class="ex"><b>Example answer · ตัวอย่างคำตอบ</b>1,240 customers have a high probability of churning next quarter.<span class="th">ลูกค้า 1,240 คนมีโอกาสเลิกซื้อสูงในไตรมาสหน้า</span></div><div class="vc">Value &amp; complexity <span class="th" style="font-weight:400;font-size:11px">คุณค่าและความซับซ้อน</span></div><div class="bar"><i class="f"></i><i class="f"></i><i class=""></i></div><div class="lh"><span>lower</span><span>higher</span></div><div class="tl"><b>Tools</b>Python · scikit-learn · XGBoost · Prophet · ML platforms</div></div></div><div class="col b"><div class="hd">Prescriptive<small>What should we do?</small><span class="th">ควรทำอะไร</span></div>
+<div class="r3"><div class="n"><b><span class="ms" aria-hidden="true">model_training</span>Predictions</b>from model<span class="th">ผลจากโมเดล</span></div><div class="n"><b><span class="ms" aria-hidden="true">lock</span>Constraints</b>budget, stock<span class="th">งบ สต็อก</span></div><div class="n"><b><span class="ms" aria-hidden="true">target</span>Goals</b>max retention<span class="th">รักษาลูกค้าสูงสุด</span></div></div><div class="ln">↓</div>
+<div class="n"><b><span class="ms" aria-hidden="true">settings_suggest</span>Optimisation Engine</b>solver + what-if simulation<span class="th">เครื่องหาคำตอบ + จำลองสถานการณ์</span></div><div class="ln">↓</div>
+<div class="r3"><div class="n"><b><span class="ms" aria-hidden="true">north</span>Option A</b>5% off<span class="th">ลด 5%</span></div><div class="n"><b><span class="ms" aria-hidden="true">check_circle</span>Option B</b>10% off top 300<span class="th">ลด 10% ให้ 300 คนแรก</span></div><div class="n"><b><span class="ms" aria-hidden="true">north</span>Option C</b>free shipping<span class="th">ส่งฟรี</span></div></div><div class="ln">↓ best · results feed back ↺</div>
+<div class="n"><b><span class="ms" aria-hidden="true">verified</span>Recommended Action</b>best score within constraints<span class="th">คะแนนดีที่สุดภายใต้ข้อจำกัด</span></div>
+<div class="sec"><h4>Techniques <span class="th" style="font-size:11px;font-weight:400">เทคนิค</span></h4><div class="chips"><span>Optimisation</span><span>Simulation</span><span>Decision rules</span></div><div class="ex"><b>Example answer · ตัวอย่างคำตอบ</b>Offer 10% off to the 300 highest-value at-risk customers.<span class="th">ให้ส่วนลด 10% แก่ 300 คนที่มูลค่าสูงและเสี่ยงเลิกซื้อ</span></div><div class="vc">Value &amp; complexity <span class="th" style="font-weight:400;font-size:11px">คุณค่าและความซับซ้อน</span></div><div class="bar"><i class="f"></i><i class="f"></i><i class="f"></i></div><div class="lh"><span>lower</span><span>higher</span></div><div class="tl"><b>Tools</b>Optimisation solvers (Gurobi, OR-Tools), simulation, rules engines</div></div></div></div>
+<div class="outs"><div class="out" style="--t:#f8e9ec;--k:#c48a9a;--d:#a8456a"><b>Output</b>Hindsight: a summary of the past<span class="th">มองย้อนหลัง: สรุปอดีต</span></div><div class="out" style="--t:#eef7ec;--k:#93c28f;--d:#3c8a3a"><b>Output</b>Foresight: a forecast with probabilities<span class="th">มองข้างหน้า: การพยากรณ์พร้อมความน่าจะเป็น</span></div><div class="out" style="--t:#eaf0f6;--k:#8ea3bd;--d:#3c5f8a"><b>Output</b>Decision: a recommended action<span class="th">การตัดสินใจ: การกระทำที่แนะนำ</span></div></div>
+<p class="credit">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของ "Descriptive vs Predictive vs Prescriptive" โดย Abhisek Sahu · โลโก้เครื่องมือเปลี่ยนเป็นข้อความ รูปผู้เขียนเปลี่ยนเป็นไอคอน · เส้นเชื่อมข้ามคอลัมน์แสดงเป็นลูกศรในคอลัมน์</p></div>
+
+</body>
+</html>

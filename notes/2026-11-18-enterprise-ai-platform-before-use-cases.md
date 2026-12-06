@@ -114,6 +114,7 @@ related: [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-16-ai-agen
 5. Gartner กับ MIT NANDA บอกสาเหตุที่ GenAI ล้มเหลวต่างกันยังไง → Gartner: ข้อมูล ความเสี่ยง ต้นทุน มูลค่าไม่ชัด · MIT: workflow ไม่เข้ากับงานจริง ระบบไม่เรียนรู้
 
 ## เชื่อมโยง
+- [[2026-12-01-assess-before-building-ai-agent]] — ประเมิน 5 ความสามารถก่อนสร้าง agent แล้วเลือก reuse · adapt · build · acquire
 - [[2026-11-17-enterprise-ai-orchestration-engine]] — ไส้ในของชั้น 2–3: router, context, validation
 - [[2026-11-16-ai-agent-reference-architecture]] — ชั้น 4 แบบละเอียด: policy นอกโมเดล ลงมือแบบย้อนได้
 - [[2026-11-17-self-service-data-platform-ai-agents]] — ชั้น 1 ในมุม data platform ที่ผู้ใช้ต่อยอดเองได้

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assess Before Agent Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source 1280x853, light): header row = eyebrow with rule, two-line navy title, subtitle (left 2/3) + signpost illustration "What's Possible? / What's Necessary?" (right 1/3).
+   Body grid: left column 300px = Use Case Snapshot (navy title bar, advisor icon) · What May Already Exist? (4 green checks) · Where AI Can Add Value (4 line icons).
+   Right = bordered panel with centred navy tab "Five Enterprise Capabilities to Assess", 5 equal columns (icon, numbered title, subtitle, white box Existing: / Assessment:).
+   Under it: "How to Apply the Framework" (navy label + 4 steps with arrows) and "Key Takeaways" (label + 3 checks). Bottom full-width navy bar with flag: The Goal Remains Unchanged. */
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#14213a;--muted:#55627a;--rule:#d3dae6;--navy:#142b4f;--navy2:#1f3d6b;--green:#2e8b57;--sky:#dfe9f5;
+ --a:#142b4f;--a-soft:#e3eaf6;--b:#a86a12;--b-soft:#f7ead3;--c:#2e8b57;--c-soft:#e3f2ea;--alert:#b3261e;--alert-soft:#f9e3e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#10151d;--paper:#1a2130;--ink:#e6ebf3;--muted:#a3adc0;--rule:#2e3849;--navy:#0d1d38;--navy2:#24457a;--green:#7fd1a2;--sky:#1b2840;
+ --a:#8fb2f2;--a-soft:#1b2840;--b:#e8b462;--b-soft:#3a2c14;--c:#7fd1a2;--c-soft:#173328;--alert:#f08a80;--alert-soft:#3d2422; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#10151d;--paper:#1a2130;--ink:#e6ebf3;--muted:#a3adc0;--rule:#2e3849;--navy:#0d1d38;--navy2:#24457a;--green:#7fd1a2;--sky:#1b2840;
+ --a:#8fb2f2;--a-soft:#1b2840;--b:#e8b462;--b-soft:#3a2c14;--c:#7fd1a2;--c-soft:#173328;--alert:#f08a80;--alert-soft:#3d2422; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:13px;line-height:1.35}
+.rp{max-width:1320px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right,0px)) 16px max(14px,env(safe-area-inset-left,0px));display:grid;gap:10px}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.th{display:block;font-family:"Prompt",sans-serif;font-weight:400;color:var(--muted);font-size:.82em;margin-top:1px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:center}
+.eb{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy2);letter-spacing:.06em}
+.eb::before{content:"";width:3px;height:16px;background:var(--navy2)}
+.eb::after{content:"";flex:1;height:1px;background:var(--navy2);max-width:520px}
+h1{margin:6px 0 4px;font-size:40px;line-height:1.1;font-weight:800;color:var(--navy)}
+h1 .th{font-size:20px;font-weight:600;color:var(--navy2);margin-top:6px}
+.sub{margin:0;font-size:15px;max-width:780px}.sub .th{font-size:13.5px}
+.sign{position:relative;height:190px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#f7d9a8 0%,#dfe9f5 45%,#c7d4e6 100%)}
+.sign svg{position:absolute;inset:0;width:100%;height:100%}
+.board{position:absolute;right:26px;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:14px;padding:6px 26px 6px 12px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.board.b1{top:26px}.board.b2{top:76px;background:var(--navy);color:#fff}
+.board small{display:block;font-weight:400;font-size:11px;opacity:.85}
+.body{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px;align-items:start}
+.left{display:grid;gap:10px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.card h2{margin:0;display:flex;align-items:center;gap:8px;font-size:17px;color:var(--navy)}
+.card h2 .ms{font-size:24px}
+.card h2.bar{background:var(--navy);color:#fff;border-radius:8px;padding:8px 10px}
+.snap{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start}
+.snap .ms{font-size:38px;color:var(--navy)}
+.snap b{display:block;font-size:14.5px}.snap p{margin:2px 0 0;font-size:13px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px}
+.chk .ms{color:#fff;background:var(--green);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:15px}
+.val li .ms{background:none;color:var(--navy);font-size:20px;width:auto;height:auto}
+.five{border:1.5px solid var(--rule);border-radius:12px;background:var(--paper);padding:26px 12px 12px;position:relative}
+.tab{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:17px;border-radius:8px;padding:6px 22px;white-space:nowrap;text-align:center}
+.tab .th{color:#c6d3ea;font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:8px}
+.col{background:var(--sky);border:1px solid var(--rule);border-radius:10px;padding:10px;display:grid;gap:6px;align-content:start;text-align:center}
+.col>.ms{font-size:34px;color:var(--navy);justify-self:center}
+.col h3{margin:0;font-size:19px;color:var(--navy)}
+.col .s{font-size:13.5px}
+.col .box{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:8px;text-align:left;font-size:12.5px;display:grid;gap:3px}
+.col .box b{font-size:13px}
+.apply{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}
+.apply .lbl{background:var(--navy);color:#fff;font-weight:700;font-size:17px;padding:12px;display:grid;align-content:center}
+.apply .lbl .th{color:#c6d3ea;font-size:12px}
+.steps{display:flex;align-items:center;gap:6px;padding:10px 12px;flex-wrap:wrap}
+.st{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px;align-items:start;flex:1 1 160px;font-size:12.5px}
+.st .ms{font-size:26px;color:var(--navy)}
+.st b{display:block;font-size:13.5px;color:var(--navy)}
+.ar{color:var(--muted);font-size:18px}
+.take{display:grid;grid-template-columns:160px repeat(3,minmax(0,1fr));gap:10px;align-items:start;border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:10px 12px}
+.take .lbl{display:flex;gap:8px;align-items:center;font-size:18px;font-weight:700;color:var(--navy)}
+.take .lbl .ms{font-size:30px}
+.tk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:12.5px;border-left:1px solid var(--rule);padding-left:10px}
+.tk .ms{color:#fff;background:var(--green);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:15px}
+.goal{background:var(--navy);color:#fff;border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:16px}
+.goal .ms{font-size:34px;border-right:1px solid #3c5a8a;padding-right:16px}
+.goal b{font-size:17px}.goal span{font-size:15px}.goal .th{color:#c6d3ea;font-size:13px}
+.credit{margin:0;font-size:11.5px;color:var(--muted)}
+@media (max-width:1000px){.top{grid-template-columns:1fr}.body{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.take{grid-template-columns:1fr}.tk{border-left:0;padding-left:0}}
+@media (max-width:640px){h1{font-size:27px}.cols{grid-template-columns:1fr}.apply{grid-template-columns:1fr}.ar{display:none}.tab{white-space:normal;width:86%}.five{padding-top:40px}}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<header class="top">
+  <div>
+    <div class="eb">PRACTICAL ENTERPRISE AI</div>
+    <h1>Before Building an AI Agent, Assess What Your Enterprise Has Already Solved.<span class="th">ก่อนสร้าง AI agent ประเมินก่อนว่าองค์กรแก้อะไรไปแล้วบ้าง</span></h1>
+    <p class="sub">The goal isn't to build an agent for everything, but to identify what to reuse, adapt, build, or acquire so that AI adds real value to the business.<span class="th">เป้าหมายไม่ใช่สร้าง agent ให้ทุกอย่าง แต่หาว่าจะใช้ซ้ำ ปรับ สร้าง หรือซื้ออะไร เพื่อให้ AI เพิ่มคุณค่าจริง</span></p>
+  </div>
+  <div class="sign" role="img" aria-label="ป้ายบอกทางสองป้ายบนถนนขึ้นเขา What's Possible และ What's Necessary">
+    <svg viewBox="0 0 380 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L70 70 L130 105 L210 55 L290 100 L380 65 L380 190 L0 190 Z" fill="#9fb2cc"/><path d="M0 150 L90 110 L170 140 L260 100 L380 130 L380 190 L0 190 Z" fill="#7f95b5"/><path d="M190 190 C200 160 230 150 240 130 C248 115 262 108 270 100" stroke="#f3efe6" stroke-width="10" fill="none"/><rect x="300" y="18" width="5" height="172" fill="#1f2d40"/></svg>
+    <span class="board b1">What's Possible?<small>อะไรที่ทำได้</small></span>
+    <span class="board b2">What's Necessary?<small>อะไรที่จำเป็น</small></span>
+  </div>
+</header>
+
+<div class="body">
+  <div class="left">
+    <section class="card"><h2 class="bar"><span class="ms" aria-hidden="true">track_changes</span>Use Case Snapshot<span class="th" style="color:#c6d3ea;margin-left:auto">ภาพรวมเคส</span></h2>
+      <div class="snap"><span class="ms" aria-hidden="true">person</span><div><b>Wealth Management Advisor · ที่ปรึกษาการลงทุน</b><p>Prepare an account review, flag significant changes, and recommend next steps.<span class="th">เตรียมรีวิวบัญชี ชี้การเปลี่ยนแปลงสำคัญ และแนะนำขั้นต่อไป</span></p></div></div>
+    </section>
+    <section class="card"><h2><span class="ms" aria-hidden="true">assignment</span>What May Already Exist?<span class="th" style="margin-left:6px">มีอะไรอยู่แล้ว</span></h2>
+      <ul class="chk">
+        <li><span class="ms" aria-hidden="true">check</span><span>Portfolio performance (via certified logic)<span class="th">ผลตอบแทนพอร์ตจากตรรกะที่รับรองแล้ว</span></span></li>
+        <li><span class="ms" aria-hidden="true">check</span><span>Account data (via APIs)<span class="th">ข้อมูลบัญชีผ่าน API</span></span></li>
+        <li><span class="ms" aria-hidden="true">check</span><span>Access policies and rules<span class="th">นโยบายสิทธิ์และกติกา</span></span></li>
+        <li><span class="ms" aria-hidden="true">check</span><span>Follow-up workflows<span class="th">workflow ติดตามงาน</span></span></li>
+      </ul>
+    </section>
+    <section class="card"><h2><span class="ms" aria-hidden="true">auto_awesome</span>Where AI Can Add Value<span class="th" style="margin-left:6px">AI เพิ่มคุณค่าตรงไหน</span></h2>
+      <ul class="chk val">
+        <li><span class="ms" aria-hidden="true">bar_chart</span><span>Interpret data<span class="th">ตีความข้อมูล</span></span></li>
+        <li><span class="ms" aria-hidden="true">search</span><span>Investigate exceptions<span class="th">สืบสวนข้อยกเว้น</span></span></li>
+        <li><span class="ms" aria-hidden="true">layers</span><span>Synthesize insights<span class="th">สรุป insight</span></span></li>
+        <li><span class="ms" aria-hidden="true">account_tree</span><span>Orchestrate actions<span class="th">ประสานการกระทำ</span></span></li>
+      </ul>
+    </section>
+  </div>
+
+  <div style="display:grid;gap:12px">
+    <section class="five">
+      <div class="tab">Five Enterprise Capabilities to Assess<span class="th">ห้าความสามารถขององค์กรที่ต้องประเมิน</span></div>
+      <div class="cols">
+        <div class="col"><span class="ms" aria-hidden="true">layers</span><h3>1. Knowledge</h3><span class="s">Understanding the business<span class="th">เข้าใจธุรกิจ</span></span>
+          <div class="box"><b>Existing · มีแล้ว:</b>Semantic layers, certified metrics, catalogs, business definitions.<span class="th">semantic layer, ตัวชี้วัดที่รับรอง, catalog, นิยามธุรกิจ</span></div>
+          <div class="box"><b>Assessment · ประเมิน:</b>Can AI consume existing business knowledge without introducing conflicting definitions?<span class="th">AI ใช้ความรู้เดิมได้โดยไม่สร้างนิยามที่ขัดกันไหม</span></div></div>
+        <div class="col"><span class="ms" aria-hidden="true">settings</span><h3>2. Execution</h3><span class="s">Performing the task<span class="th">ทำงาน</span></span>
+          <div class="box"><b>Existing · มีแล้ว:</b>Business logic, data pipelines, APIs, operational workflows.<span class="th">ตรรกะธุรกิจ, data pipeline, API, workflow</span></div>
+          <div class="box"><b>Assessment · ประเมิน:</b>Can AI invoke validated capabilities rather than recreate solutions for solved problems?<span class="th">AI เรียกความสามารถที่ตรวจแล้วได้ แทนการสร้างใหม่ไหม</span></div></div>
+        <div class="col"><span class="ms" aria-hidden="true">shield</span><h3>3. Governance</h3><span class="s">Establishing boundaries<span class="th">กำหนดขอบเขต</span></span>
+          <div class="box"><b>Existing · มีแล้ว:</b>Identity management, access policies, business rules, approval gates.<span class="th">จัดการตัวตน, นโยบายสิทธิ์, กติกา, ด่านอนุมัติ</span></div>
+          <div class="box"><b>Assessment · ประเมิน:</b>Can existing controls evaluate dynamically selected actions and their business purpose?<span class="th">การควบคุมเดิมตรวจการกระทำที่ AI เลือกเองและจุดประสงค์ได้ไหม</span></div></div>
+        <div class="col"><span class="ms" aria-hidden="true">sync</span><h3>4. Reliability</h3><span class="s">Handling failures<span class="th">รับมือความล้มเหลว</span></span>
+          <div class="box"><b>Existing · มีแล้ว:</b>Monitoring, logging, retries, incident management.<span class="th">monitoring, logging, retry, จัดการเหตุขัดข้อง</span></div>
+          <div class="box"><b>Assessment · ประเมิน:</b>Can interrupted execution recover without duplicating actions or losing context?<span class="th">งานที่ถูกขัดจังหวะกู้ได้โดยไม่ทำซ้ำและไม่เสียบริบทไหม</span></div></div>
+        <div class="col"><span class="ms" aria-hidden="true">fact_check</span><h3>5. Verification</h3><span class="s">Validating the outcome<span class="th">ตรวจผล</span></span>
+          <div class="box"><b>Existing · มีแล้ว:</b>Reconciliation, data quality controls, business validation rules.<span class="th">กระทบยอด, ควบคุมคุณภาพข้อมูล, กติกาตรวจทางธุรกิจ</span></div>
+          <div class="box"><b>Assessment · ประเมิน:</b>Can the outcome be independently verified against authoritative records?<span class="th">ตรวจผลกับบันทึกที่เป็นทางการได้อย่างอิสระไหม</span></div></div>
+      </div>
+    </section>
+
+    <section class="apply">
+      <div class="lbl">How to Apply the Framework<span class="th">วิธีใช้กรอบนี้</span></div>
+      <div class="steps">
+        <div class="st"><span class="ms" aria-hidden="true">account_tree</span><span><b>Decompose</b>the problem into required capabilities<span class="th">แตกโจทย์เป็นความสามารถ</span></span></div><span class="ar">→</span>
+        <div class="st"><span class="ms" aria-hidden="true">search</span><span><b>Assess</b>existing assets for AI fitness<span class="th">ประเมินของเดิม</span></span></div><span class="ar">→</span>
+        <div class="st"><span class="ms" aria-hidden="true">layers</span><span><b>Decide</b>reuse, adapt, build, or acquire<span class="th">ใช้ซ้ำ ปรับ สร้าง หรือซื้อ</span></span></div><span class="ar">→</span>
+        <div class="st"><span class="ms" aria-hidden="true">auto_awesome</span><span><b>Introduce AI</b>where it adds value<span class="th">ใส่ AI ตรงที่เพิ่มคุณค่า</span></span></div>
+      </div>
+    </section>
+
+    <section class="take">
+      <div class="lbl"><span class="ms" aria-hidden="true">track_changes</span><span>Key Takeaways<span class="th">ข้อสรุป</span></span></div>
+      <div class="tk"><span class="ms" aria-hidden="true">check</span><span>Ease of generating output does not automatically translate into better business outcomes.<span class="th">สร้างผลลัพธ์ง่ายขึ้น ไม่ได้แปลว่าผลธุรกิจดีขึ้น</span></span></div>
+      <div class="tk"><span class="ms" aria-hidden="true">check</span><span>Starting with an agent may accelerate experimentation. Starting with reusable capabilities may scale better across use cases.<span class="th">เริ่มจาก agent ทดลองเร็ว เริ่มจากความสามารถที่ใช้ซ้ำได้ ขยายได้ดีกว่า</span></span></div>
+      <div class="tk"><span class="ms" aria-hidden="true">check</span><span>An LLM can serve as a reasoning component; an agentic workflow as an execution model. Neither needs to organize the entire enterprise.<span class="th">LLM เป็นตัวคิด agentic workflow เป็นรูปแบบการทำงาน ไม่มีตัวไหนต้องจัดระเบียบทั้งองค์กร</span></span></div>
+    </section>
+  </div>
+</div>
+
+<footer class="goal"><span class="ms" aria-hidden="true">flag</span><div><b>The Goal Remains Unchanged:</b> <span>Solve the business problem while optimizing resources and outcomes—not a particular technology.</span><span class="th">เป้าหมายยังเหมือนเดิม: แก้ปัญหาธุรกิจโดยใช้ทรัพยากรให้คุ้มและได้ผล ไม่ใช่ใช้เทคโนโลยีใดเทคโนโลยีหนึ่ง</span></div></footer>
+<p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "Before Building an AI Agent, Assess What Your Enterprise Has Already Solved." (Practical Enterprise AI) โดยผู้เขียนไม่ระบุ · ภาพป้ายบอกทางวาดใหม่แบบเรียบ ไม่ใช่ภาพถ่ายต้นฉบับ</p>
+</main>
+
+</body>
+</html>

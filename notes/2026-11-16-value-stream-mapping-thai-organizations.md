@@ -5,7 +5,7 @@ source_date: 2026-11-16
 captured: 2026-11-16
 type: report
 tags: [#value-stream-mapping, #lean, #transformation, #leadership, #retail, #FMCG, #food-and-beverage, #manufacturing, #logistics, #Thailand]
-related: [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-value-stream-in-enterprise-architecture]]
+related: [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-12-03-who-defines-value-stakeholders]]
 ---
 
 # Value stream mapping สำหรับองค์กรไทย — มองงานให้เห็นตรงกัน และให้ผู้บริหารเป็นเจ้าของการเปลี่ยนแปลง
@@ -198,6 +198,7 @@ related: [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11
 - [[2026-11-16-levi-strauss-17-agents-sdlc]] — ตัวอย่างจริง: workshop 3 วันวาด SDLC แล้วถาม "หยุดการรออย่างไร" ก่อนสร้าง agent
 - [[2026-11-18-bpmn-2-cheat-sheet-for-ba]] — VSM บอกว่าเสียเวลาตรงไหน BPMN บอกว่างานไหลอย่างไร ใช้คู่กัน
 - [[2026-11-19-value-stream-in-enterprise-architecture]] — Lean VSM ในองค์กรไทย (คนละความหมาย ใช้เสริมกัน)
+- [[2026-12-03-who-defines-value-stakeholders]] — VSM แบบ Lean ดูเวลาและของเสีย ส่วนภาพนี้ดูคนที่ได้คุณค่า
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

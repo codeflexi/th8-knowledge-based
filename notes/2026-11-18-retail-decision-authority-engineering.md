@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#retail, #decision-rights, #operating-model, #enterprise-architecture, #P&L]
-related: [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-18-field-cto-operating-model]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-finance-systems-modernization]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]]
+related: [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-18-field-cto-operating-model]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-finance-systems-modernization]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-12-02-data-analyst-portfolio-retail-data-science]]
 ---
 
 # Retail decision authority engineering — ทุกการตัดสินใจสำคัญต้องมีเจ้าของ มีขอบเขต และตรวจย้อนได้
@@ -127,6 +127,7 @@ related: [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-12
 - [[2026-11-18-ai-agent-operating-foundation]] — "ใครมีอำนาจตัดสิน" แบบเดียวกันในงานค้าปลีก
 - [[2026-11-18-ai-governance-architecture-discipline]] — decision rights และระดับอิสระในงานค้าปลีก
 - [[2026-11-19-decision-architecture-strategic-capability]] — Decision Rights ตัวอย่างค้าปลีก
+- [[2026-12-02-data-analyst-portfolio-retail-data-science]] — ผลทำนายจะเป็นการตัดสินใจได้ ต้องรู้ว่าใครมีสิทธิ์ตัดส่วนลดหรือสั่งของ
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

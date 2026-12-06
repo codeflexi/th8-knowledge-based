@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-13
 type: infographic
 tags: [#enterprise-architecture, #modernization, #AI-adoption, #governance, #FinOps]
-related: [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-retail-decision-authority-engineering]]
+related: [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-12-03-ai-native-enterprise-h2l-ontology]]
 ---
 
 # Enterprise Application Modernization Transformation Blueprint — ปรับระบบให้ทันสมัยโดยผูกกับมูลค่าธุรกิจ
@@ -190,6 +190,7 @@ Current state (L1 Ad-hoc/Siloed) → Foundation 0–6 เดือน (L2 Initia
 - **[[2026-11-13-app-modernization-executive-operating-model]]:** ภาพ #1 ของซีรีส์: operating model 4 ส่วน บทบาท 9 ฝ่าย และแผนที่ลำดับการอ่านทั้งซีรีส์
 - [[2026-11-18-field-cto-operating-model]] — ภาพในซีรีส์แนวเดียวกัน ตัวอย่างตัวเลขก็คำนวณไม่ลงกันเหมือนกัน
 - [[2026-11-18-retail-decision-authority-engineering]] — ภาพแนวเดียวกัน ชั้นเทคโนโลยีคล้ายกัน
+- [[2026-12-03-ai-native-enterprise-h2l-ontology]] — ทางเลือกปรับระบบเก่า โน้ตนี้เติมว่า "เชื่อมความรู้ก่อน"
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

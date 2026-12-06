@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#business-capability, #enterprise-architecture, #capability-architecture, #AI-investment, #operating-model]
-related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-20-ea-enabled-ai-architecture-overview]]
+related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-02-ea-reference-model-smart-manufacturing]]
 ---
 
 # Capability-centric — เทคโนโลยีช่วยให้ทำได้ดีขึ้น แต่ capability คือสิ่งที่สร้างมูลค่า
@@ -150,6 +150,7 @@ related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-deci
 - [[2026-11-19-strategic-governance-architecture]] — การจัดสรรทรัพยากรตาม capability
 - [[2026-11-20-capability-based-initiative-roadmap]] — เหตุผลว่าทำไมลงทุนที่ capability ไม่ใช่เครื่องมือ
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — หลัก "เริ่มจากผลลัพธ์ ไม่ใช่เครื่องมือ" เดียวกัน และการแยก enabler กับ capability
+- [[2026-12-02-ea-reference-model-smart-manufacturing]] — ชั้น 1 ของภาพนี้ใช้ capability เป็นจุดตั้งต้น
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

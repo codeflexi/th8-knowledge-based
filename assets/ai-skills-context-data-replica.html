@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three Posters Thai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec — three posters stacked, each ~820px wide, matching the sources.
+   P1 "9 AI Skills": lavender ground; centre column = mountain in 3 tiers (cream base wide, blue middle, pink peak + blue flag);
+     cards alternate left/right: 07 L, 08/09 R (peak) · 06 L, 05/04 R (systems) · 01 L-bottom, 02 centre, 03 R (base). Tier labels left in tier colours.
+   P2 "Context engineering": white dotted ground; title left + ONE ASK box top-right; 3 cols: callouts 1,3,5 | context window (6 slots) | callouts 2,4,6;
+     arrow down to LLM → "Booked Fri 9:30"; row of 4 moves; closing line; sources.
+   P3 "Top 7 Data Architecture": white; title with orange words; 7 mountain cards in grid areas
+     ". lambda kappa" / "mesh lambda fabric" / "mesh house fabric" / "ware house lake"; pill colours: Kappa/Lakehouse pink, Lambda tan, Mesh/Lake green, Fabric/Warehouse blue. */
+:root{--ink:#14213d;--muted:#4b5563;--blue:#1d4ed8;--lav:#e8edfb;--cream:#f8ead2;--sys:#d6e1fa;--peak:#f9dcd3;--teal:#0f9b8e;--orange:#c2410c;--line:#cbd5e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e5e9f5;--muted:#a7b0c2;--lav:#151b2e;--cream:#3a2f1c;--sys:#1d2a4a;--peak:#3d2420;--line:#334155;--blue:#7ea2ff;--orange:#f59e5b}}
+:root[data-theme="dark"]{--ink:#e5e9f5;--muted:#a7b0c2;--lav:#151b2e;--cream:#3a2f1c;--sys:#1d2a4a;--peak:#3d2420;--line:#334155;--blue:#7ea2ff;--orange:#f59e5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:light-dark(#eef0f4,#0b0f19);color:var(--ink);font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif;color-scheme:light dark}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+.en{display:block;font-size:.8em;opacity:.78;font-weight:400}
+.page{max-width:860px;margin:0 auto;padding:24px max(16px,3vw) 40px;display:grid;gap:28px}
+.intro{font-size:14px;color:var(--muted)}
+.poster{border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line);border:1px solid var(--line)}
+.credit{font-size:12.5px;color:var(--muted);padding:10px 18px;border-top:1px solid var(--line);background:light-dark(#fff,#111827)}
+/* P1 */
+.p1{background:var(--lav);padding:26px 22px 0}
+.p1 h1{margin:0;text-align:center;font-size:clamp(30px,5.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.p1 h1 i{display:block;color:var(--blue)}
+.p1 .sub{text-align:center;margin:8px 0 18px;font-size:15px}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:0 14px}
+.tierlab{font-weight:800;letter-spacing:.08em;font-size:13px;margin:6px 0}
+.sk{border-radius:8px;padding:9px 11px;font-size:13px;margin:6px 0;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px}
+.sk .n{font-weight:800;font-size:17px}
+.sk b{display:block;font-size:14px;line-height:1.25}
+.sk p{margin:2px 0 0;color:var(--muted)}
+.c-t{background:light-dark(#d5efec,#123432)}.c-t .n{color:var(--teal)}
+.c-b{background:light-dark(#d9e2f6,#1b2747)}.c-b .n{color:var(--blue)}
+.c-p{background:light-dark(#e6defa,#2b2346)}.c-p .n{color:#7c5cd6}
+.c-o{background:light-dark(#fbe7cf,#3a2c17)}.c-o .n{color:#c27c0e}
+.c-r{background:light-dark(#fadad3,#3d2420)}.c-r .n{color:#d1543a}
+.peak{background:var(--peak);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);position:relative}
+.sys{background:var(--sys);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.flag{display:block;text-align:center;color:var(--blue);padding-left:22px;margin-bottom:-6px}
+.flag .ms{font-size:34px}
+.dots{display:flex;flex-direction:column;align-items:center;justify-content:space-around;height:100%;padding:40px 0 10px}
+.dots span{width:12px;height:12px;border-radius:50%;border:2px dashed transparent;background:var(--dc)}
+.base{grid-column:1/-1;background:var(--cream);border-radius:60px 60px 0 0;padding:16px 18px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-2px}
+.base .tierlab{grid-column:1/-1;color:#b7791f}
+.p1 .cta{background:#0f172a;color:#fff;text-align:center;padding:12px;font-size:14px;margin:0 -22px}
+/* P2 */
+.p2{background:light-dark(#fff,#0f1422);background-image:radial-gradient(light-dark(#e5e7eb,#1f2937) 1px,transparent 1px);background-size:16px 16px;padding:24px 22px 18px}
+.p2 .top{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:start}
+.p2 h1{margin:0;font-size:clamp(28px,4.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.p2 h1 em{font-style:normal;color:var(--blue)}
+.p2 .sub{margin:8px 0 0;color:var(--muted)}
+.oneask{border:2px solid var(--blue);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;background:light-dark(#fff,#111a2e);font-size:14px}
+.oneask .k{font:700 12px/1.2 ui-monospace,monospace;color:var(--blue);border-right:1px solid var(--line);padding-right:6px}
+.cw{display:grid;grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr);gap:16px;margin-top:20px;align-items:start}
+.call{margin-bottom:18px}
+.call h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:center}
+.num{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex:none}
+.call p{margin:2px 0 6px;color:var(--muted);font-size:13px}
+.chip{display:inline-block;border:1.5px solid var(--cc,var(--blue));border-radius:999px;padding:3px 10px;font:600 12.5px ui-monospace,monospace;margin:2px 4px 2px 0;background:light-dark(#fff,#111a2e)}
+.win{border:2px solid var(--ink);border-radius:14px;padding:10px;background:light-dark(#fff,#111a2e)}
+.win .hd{text-align:center;font:600 12px ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+.win .hd b{display:block;font-size:17px;color:var(--blue);letter-spacing:0}
+.sl{border-radius:8px;padding:7px 9px;margin-top:7px;display:grid;grid-template-columns:22px minmax(0,1fr) 38px;gap:6px;align-items:center;font-size:13px;border:1.5px solid var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent)}
+.sl .v{font:600 12px ui-monospace,monospace;color:var(--sc);text-align:right}
+.llm{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0 6px;flex-wrap:wrap;font-weight:700}
+.booked{border:2px solid var(--blue);border-radius:999px;padding:6px 14px;display:inline-flex;gap:6px;align-items:center}
+.booked .ms{color:var(--blue)}
+.mvh{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.mvh h2{margin:0;font-size:19px}
+.mvh small{font:12px ui-monospace,monospace;color:var(--muted)}
+.mv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.mv4 .ic{height:46px;display:flex;align-items:center;gap:6px;font:600 12px ui-monospace,monospace;color:var(--blue)}
+.mv4 .ic .ms{font-size:30px}
+.mv4 b{font-size:17px;display:flex;gap:6px;align-items:center}
+.mv4 p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.motto{text-align:center;font-weight:700;font-size:17px;margin:16px 0 6px}
+.motto em{font-style:normal;color:var(--blue)}
+.src{text-align:center;font-size:11.5px;color:var(--muted)}
+/* P3 */
+.p3{background:light-dark(#fff,#10131c);padding:22px 20px 20px}
+.p3 h1{margin:0;font-size:clamp(28px,4.8vw,42px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.p3 h1 em{font-style:normal;color:var(--orange)}
+.p3 h1 small{display:block;font-size:.55em;color:var(--ink);margin-top:4px}
+.mts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". lambda kappa" "mesh lambda fabric" "mesh house fabric" "ware house lake";gap:12px;margin-top:14px}
+.mo{grid-area:var(--a);background:linear-gradient(180deg,var(--mc) 0,light-dark(#fff,#151a26) 70%);border-radius:10px;padding:0 12px 12px;font-size:12.8px;border:1px solid var(--line)}
+.mo .tip{height:34px;background:var(--mc2);clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 22%;opacity:.55}
+.mo .pill{display:block;width:max-content;max-width:100%;margin:-4px auto 8px;background:var(--pc);border-radius:8px;padding:4px 14px;text-align:center;font-weight:700;font-size:16px;color:#1f2937}
+.mo .pill .en{font-size:.72em;color:#1f2937}
+.mo h4{margin:8px 0 3px;font-size:13.5px;color:var(--orange)}
+.mo ul{margin:0;padding-left:16px}
+.mo li{margin:2px 0}
+.mo li .en{font-size:.86em}
+@media(max-width:720px){.mt{grid-template-columns:minmax(0,1fr)}.peak,.sys{display:none}.base{grid-template-columns:minmax(0,1fr);border-radius:24px 24px 0 0}
+ .p2 .top{grid-template-columns:minmax(0,1fr)}.cw{grid-template-columns:minmax(0,1fr)}.cw .win{order:-1}.mv4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mts{grid-template-columns:minmax(0,1fr);grid-template-areas:"kappa" "lambda" "mesh" "fabric" "house" "ware" "lake"}}
+</style>
+</head>
+<body>
+
+<main class="page">
+<p class="intro">ฉบับไทย–อังกฤษของสามภาพต้นฉบับ วางตามโครงและสีเดิม ไม่ใส่โลโก้ รูปบุคคล หรือลิงก์โฆษณา · Thai–English rebuild of three source images, same layout and colours, without logos, photos or ad links.</p>
+
+<!-- P1 -->
+<section class="poster">
+<div class="p1">
+ <h1>9 ทักษะ AI ที่ไม่ควรมองข้าม<i>9 AI Skills You Should Not Ignore</i></h1>
+ <p class="sub">เรียนตามลำดับนี้ เครื่องมือจะเปลี่ยนไปเรื่อย ๆ<span class="en">Learn them in this order. The tools will change.</span></p>
+ <div class="mt">
+  <div>
+   <p class="tierlab" style="color:#d1543a">GROWTH + TRUST<span class="en">เติบโตและความไว้ใจ</span></p>
+   <div class="sk c-t"><span class="n">07</span><div><b>วิเคราะห์ข้อมูลและเล่าเรื่อง<span class="en">Data Analysis &amp; Storytelling</span></b><p>เปลี่ยนข้อมูลที่ AI ช่วยวิเคราะห์ให้เป็นเรื่องธุรกิจ</p></div></div>
+   <div class="sk c-b" style="margin-top:44px"><span class="n">06</span><div><b>RAG และคลังความรู้ภายใน<span class="en">RAG &amp; Private Knowledge Bases</span></b><p>ให้ AI อิงเอกสารของบริษัทเอง</p></div></div>
+   <p class="tierlab" style="color:var(--blue);margin-top:40px">SYSTEMS<span class="en">ระบบ</span></p>
+  </div>
+  <div class="peakwrap" style="display:grid;grid-template-rows:auto 1fr 1fr">
+   <span class="flag"><span class="ms" aria-hidden="true">flag</span></span><div class="peak"><div class="dots"><span style="--dc:#d1543a"></span><span style="--dc:#c27c0e"></span><span style="--dc:var(--teal)"></span></div></div>
+   <div class="sys"><div class="dots" style="padding-top:14px"><span style="--dc:var(--blue)"></span><span style="--dc:#7c5cd6"></span><span style="--dc:var(--blue)"></span></div></div>
+  </div>
+  <div>
+   <div class="sk c-r"><span class="n">09</span><div><b>จริยธรรม ความเป็นส่วนตัว และความเสี่ยง<span class="en">Ethics, Privacy &amp; Risk Awareness</span></b><p>ปกป้องข้อมูล ลดความเสี่ยงคำตอบมั่ว ใช้อย่างรับผิดชอบ</p></div></div>
+   <div class="sk c-o"><span class="n">08</span><div><b>สร้างเนื้อหาด้วย AI และ AEO<span class="en">AI Content Creation &amp; AEO</span></b><p>เนื้อหาที่คนและ AI engine หาเจอและเชื่อ</p></div></div>
+   <div class="sk c-p" style="margin-top:22px"><span class="n">05</span><div><b>AI Agents<span class="en">AI Agents</span></b><p>มอบงานหลายขั้นที่ต้องใช้เครื่องมือและการคิด</p></div></div>
+   <div class="sk c-b"><span class="n">04</span><div><b>ทำ workflow อัตโนมัติด้วย AI<span class="en">AI Workflow Automation</span></b><p>ต่อเครื่องมือเป็นงานที่ทำซ้ำได้</p></div></div>
+  </div>
+  <div class="base">
+   <p class="tierlab">FOUNDATION<span class="en">ฐาน</span></p>
+   <div class="sk c-t"><span class="n">01</span><div><b>เขียน prompt ขั้นสูง<span class="en">Advanced Prompt Engineering</span></b><p>กำหนดบทบาท บริบท ข้อจำกัด และรูปแบบคำตอบ</p></div></div>
+   <div class="sk" style="background:transparent"><span class="n" style="color:#c27c0e">02</span><div><b>ค้นคว้าและคัดกรองด้วย AI<span class="en">AI-Powered Research &amp; Qualification</span></b><p>ตรวจสัญญาณก่อนลงมือทำตาม</p></div></div>
+   <div class="sk c-r"><span class="n">03</span><div><b>คนกับ AI ทำงานร่วมกันและใช้วิจารณญาณ<span class="en">Human-AI Collaboration &amp; Judgment</span></b><p>ให้คนยังทบทวน เติมบริบท และตัดสินสุดท้าย</p></div></div>
+  </div>
+ </div>
+ <p class="cta">เป็นผู้นำ AI ที่น่าเชื่อถือ · Become a credible AI leader</p>
+</div>
+<p class="credit">ฉบับไทยตามโครงและสีของ "9 AI Skills You Should Not Ignore" โดย Chief AI Leader · ตัดโลโก้และลิงก์โฆษณาออก</p>
+</section>
+
+<!-- P2 -->
+<section class="poster">
+<div class="p2">
+ <div class="top">
+  <div><h1>Context engineering<br>ในหน้าเดียว<span class="en" style="font-size:.5em;margin-top:6px">Context engineering, <em>on one page</em></span></h1>
+  <p class="sub">ทุกอย่างที่ LLM อ่านก่อนตอบ<span class="en">Everything your LLM reads before it answers</span></p></div>
+  <div class="oneask"><span class="k">ONE<br>ASK</span><span>เลื่อนนัดหมอฟันของฉันเป็นวันศุกร์<span class="en">Reschedule my dentist appointment to Friday</span></span></div>
+ </div>
+ <div class="cw">
+  <div>
+   <div class="call"><h3><span class="num" style="background:var(--blue)">1</span>System prompt</h3><p>บทบาทและกฎ ตั้งครั้งเดียว · Role and rules, set once</p><span class="chip">role: scheduler</span><span class="chip">rule: ask first</span></div>
+   <div class="call"><h3><span class="num" style="background:#334e8a">3</span>เอกสารที่ค้นมา (RAG)</h3><p>เฉพาะ chunk ที่สำคัญ · Only the chunk that matters</p><span class="chip" style="--cc:#334e8a">policy §2 · 24h notice</span><p>12 chunks</p></div>
+   <div class="call"><h3><span class="num" style="background:#2f7d74">5</span>ประวัติสนทนา</h3><p>รอบก่อน ๆ ถูกสรุป · Earlier turns, summarised</p><span class="chip" style="--cc:#2f7d74">summary 18 → 1</span></div>
+  </div>
+  <div class="win">
+   <div class="hd">CONTEXT WINDOW<b>6.2K / 128K tokens</b></div>
+   <div class="sl" style="--sc:#3b5bdb"><span class="num" style="background:#3b5bdb">1</span><span>บทบาท + กฎ<span class="en">role + rules</span></span><span class="v">1.1K</span></div>
+   <div class="sl" style="--sc:#0f9b8e"><span class="num" style="background:#0f9b8e">2</span><span>ชอบช่วงเช้า<span class="en">prefers mornings</span></span><span class="v">0.2K</span></div>
+   <div class="sl" style="--sc:#334e8a"><span class="num" style="background:#334e8a">3</span><span>แจ้งก่อน 24 ชม. จึงย้ายได้<span class="en">24h notice to move</span></span><span class="v">1.4K</span></div>
+   <div class="sl" style="--sc:#2b8fd6"><span class="num" style="background:#2b8fd6">4</span><span>ศุกร์ว่าง 3 ช่อง<span class="en">3 free Fri slots</span></span><span class="v">2.1K</span></div>
+   <div class="sl" style="--sc:#2f7d74"><span class="num" style="background:#2f7d74">5</span><span>สรุป 18 รอบ<span class="en">18-turn summary</span></span><span class="v">1.3K</span></div>
+   <div class="sl" style="--sc:#4c5fd5"><span class="num" style="background:#4c5fd5">6</span><span>ย้ายเป็นวันศุกร์<span class="en">move it to Friday</span></span><span class="v">0.1K</span></div>
+  </div>
+  <div>
+   <div class="call"><h3><span class="num" style="background:#0f9b8e">2</span>ความจำ · Memory</h3><p>ข้อมูลที่บันทึกไว้เกี่ยวกับผู้ใช้ · Saved facts about this user</p><span class="chip" style="--cc:#0f9b8e">prefers mornings</span><span class="chip" style="--cc:var(--line)"><span class="ms" aria-hidden="true" style="font-size:14px">database</span> store</span></div>
+   <div class="call"><h3><span class="num" style="background:#2b8fd6">4</span>เครื่องมือ + ผล</h3><p>สเปกเครื่องมือ และสิ่งที่ได้กลับมา · Tool specs + what came back</p><span class="chip" style="--cc:#2b8fd6">calendar.find_slots</span><br><span class="chip" style="background:var(--blue);color:#fff">Fri 9:30</span><span class="chip">Fri 11:00</span><span class="chip">Fri 14:00</span></div>
+   <div class="call"><h3><span class="num" style="background:#4c5fd5">6</span>คำถามของผู้ใช้</h3><p>ตัวคำขอ วางไว้ท้ายสุด · The ask itself, placed last</p><span class="chip" style="--cc:#4c5fd5">…เป็นวันศุกร์? · …to Friday?</span></div>
+  </div>
+ </div>
+ <div class="llm"><span class="ms" aria-hidden="true">south</span>LLM<span class="ms" aria-hidden="true">arrow_forward</span><span class="booked">จองศุกร์ 9:30 · Booked Fri 9:30<span class="ms" aria-hidden="true">check_circle</span></span></div>
+ <div class="mvh"><h2>4 ท่าที่คุมหน้าต่างบริบท<span class="en">4 moves that manage the window</span></h2><small>LangChain, 2025</small></div>
+ <div class="mv4">
+  <div><div class="ic"><span class="ms" aria-hidden="true">description</span>→ notes.md</div><b><span class="num" style="background:var(--blue)">1</span>Write</b><p>จดโน้ตไว้นอกหน้าต่าง<span class="en">Save notes outside the window</span></p></div>
+  <div><div class="ic"><span class="ms" aria-hidden="true">grid_view</span>1 of 12</div><b><span class="num" style="background:var(--blue)">2</span>Select</b><p>ดึงเข้ามาเฉพาะที่เกี่ยว<span class="en">Pull in only what's relevant</span></p></div>
+  <div><div class="ic"><span class="ms" aria-hidden="true">compress</span>9.6K→1.3K</div><b><span class="num" style="background:var(--blue)">3</span>Compress</b><p>สรุปรอบเก่าให้ใช้ token น้อยลง<span class="en">Summarise old turns into fewer tokens</span></p></div>
+  <div><div class="ic"><span class="ms" aria-hidden="true">account_tree</span>sub · sub</div><b><span class="num" style="background:var(--blue)">4</span>Isolate</b><p>แบ่งงานให้ sub-agent<span class="en">Split the work across sub-agents</span></p></div>
+ </div>
+ <p class="motto">ข้อมูลที่ใช่ ในช่องที่ใช่ <em>ขนาดที่พอดี</em><span class="en">The right info, in the right slot, <em>at the right size.</em></span></p>
+ <p class="src">ที่มา · Sources: LangChain, "Context engineering for agents" (2025); Anthropic, "Effective context engineering for AI agents" (2025). คำขอ token และช่องเป็นตัวอย่าง · Request, tokens and slots are illustrative.</p>
+</div>
+<p class="credit">ฉบับไทยตามโครงและสีของ "Context engineering, on one page" โดย AI Coach John / ProITbridge · ตัดรูปบุคคลและโลโก้ออก</p>
+</section>
+
+<!-- P3 -->
+<section class="poster">
+<div class="p3">
+ <h1>7 รูปแบบ<em>สถาปัตยกรรมข้อมูล</em><small>สำหรับบริษัทยุคใหม่ · Top 7 Data <em>Architecture Patterns</em> For Modern Companies</small></h1>
+ <div class="mts">
+  <div class="mo" style="--a:kappa;--mc:#fbe1f3;--mc2:#e9a6d6;--pc:#f3a6dc"><div class="tip"></div><span class="pill">Kappa Architecture<span class="en">ประมวลผลแบบ stream ก่อน</span></span>
+   <h4>จุดเด่น · Features</h4><ul><li>เน้นการประมวลผลแบบ stream<span class="en">Focuses mainly on stream processing</span></li><li>ประมวลผล event ต่อเนื่อง<span class="en">Processes events continuously</span></li><li>ง่ายขึ้นเพราะไม่มีชั้น batch<span class="en">Simplifies architecture by removing batch layer</span></li><li>เหมาะกับระบบ event-driven<span class="en">Works well with event-driven systems</span></li></ul>
+   <h4>ใช้กับ · Use Cases</h4><ul><li>วิเคราะห์แบบ real-time<span class="en">Real-time analytics</span></li><li>แพลตฟอร์มที่ stream มาก่อน<span class="en">Streaming-first data platforms</span></li><li>แอป event-driven · ระบบเฝ้าดูสด<span class="en">Event-driven applications · Live monitoring</span></li></ul></div>
+  <div class="mo" style="--a:lambda;--mc:#f6ead6;--mc2:#e0b979;--pc:#f2cf95"><div class="tip"></div><span class="pill">Lambda Architecture<span class="en">batch + real-time</span></span>
+   <h4>จุดเด่น · Features</h4><ul><li>รวม batch กับ real-time<span class="en">Combines batch and real-time processing</span></li><li>แยกชั้น speed กับ batch<span class="en">Uses separate speed &amp; batch layers</span></li><li>สมดุลความแม่นกับความเร็ว<span class="en">Balances accuracy with fast insights</span></li><li>รองรับงานข้อมูลปริมาณมาก<span class="en">Handles large-scale data workloads</span></li></ul>
+   <h4>ใช้กับ · Use Cases</h4><ul><li>dashboard แบบ real-time<span class="en">Real-time dashboards</span></li><li>ระบบตรวจจับทุจริต<span class="en">Fraud detection systems</span></li><li>แอปที่ต้องทั้งประวัติและความเร็ว<span class="en">Applications needing both history and speed</span></li><li>ข้อมูล IoT และเซนเซอร์<span class="en">IoT and sensor data processing</span></li></ul></div>
+  <div class="mo" style="--a:mesh;--mc:#dcf5df;--mc2:#86d08f;--pc:#8fe39a"><div class="tip"></div><span class="pill">Data Mesh<span class="en">ข้อมูลแบบกระจายเจ้าของ</span></span>
+   <h4>จุดเด่น · Features</h4><ul><li>มองข้อมูลเป็น product<span class="en">Treats data as a product</span></li><li>ให้ทีมตามโดเมนเป็นเจ้าของ<span class="en">Gives ownership to domain teams</span></li><li>ใช้มาตรฐานกำกับดูแลร่วมกัน<span class="en">Uses shared governance standards</span></li><li>กระจายความรับผิดชอบข้อมูล<span class="en">Decentralizes data responsibility</span></li></ul>
+   <h4>ใช้กับ · Use Cases</h4><ul><li>องค์กรใหญ่ที่มีหลายทีม<span class="en">Large organizations with many teams</span></li><li>ขยายความเป็นเจ้าของข้ามแผนก<span class="en">Scaling data ownership across departments</span></li><li>ลดคอขวดของทีมข้อมูลกลาง<span class="en">Reducing central data team bottlenecks</span></li><li>data product ที่โดเมนเป็นเจ้าของ<span class="en">Domain-owned data products</span></li></ul></div>
+  <div class="mo" style="--a:fabric;--mc:#e1ecfb;--mc2:#93b6ea;--pc:#a9c8f5"><div class="tip"></div><span class="pill">Data Fabric<span class="en">เชื่อมข้อมูลทั้งระบบนิเวศ</span></span>
+   <h4>จุดเด่น · Features</h4><ul><li>เชื่อมข้อมูลข้ามหลายระบบ<span class="en">Connects data across multiple systems</span></li><li>สร้างชั้นข้อมูลรวม<span class="en">Creates a unified data layer</span></li><li>เข้าถึงข้อมูลที่กระจายได้ง่าย<span class="en">Helps access distributed data easily</span></li><li>ใช้ metadata automation และ governance<span class="en">Uses metadata, automation, and governance</span></li></ul>
+   <h4>ใช้กับ · Use Cases</h4><ul><li>องค์กรที่ข้อมูลกระจัดกระจาย<span class="en">Enterprises with scattered data sources</span></li><li>เข้าถึงข้อมูลข้ามแพลตฟอร์ม<span class="en">Cross-platform data access</span></li><li>เชื่อม cloud on-prem และ SaaS<span class="en">Connecting cloud, on-prem, and SaaS data</span></li><li>งาน compliance และ governance<span class="en">Compliance and governance workflows</span></li></ul></div>
+  <div class="mo" style="--a:house;--mc:#f9e0f5;--mc2:#df9ad3;--pc:#ef9fe2"><div class="tip"></div><span class="pill">Data Lakehouse<span class="en">แพลตฟอร์มข้อมูลรวม</span></span>
+   <h4>จุดเด่น · Features</h4><ul><li>รวมข้อดีของ lake และ warehouse<span class="en">Combines data lake and warehouse benefits</span></li><li>รองรับ analytics BI และ ML<span class="en">Supports analytics, BI, and machine learning</span></li><li>ใช้ open table format เช่น Delta/Iceberg<span class="en">Uses open table formats like Delta/Iceberg</span></li><li>รองรับทั้ง batch และ streaming<span class="en">Handles batch and streaming workloads</span></li></ul>
+   <h4>ใช้กับ · Use Cases</h4><ul><li>ลดการมี lake และ warehouse แยกกัน<span class="en">Reducing separate lake and warehouse systems</span></li><li>analytics และ ML ในที่เดียว<span class="en">Unified analytics and ML workflows</span></li><li>ประมวลผลข้อมูลขนาดใหญ่<span class="en">Large-scale data processing</span></li><li>แพลตฟอร์มที่พร้อมสำหรับ AI<span class="en">AI-ready data platforms</span></li></ul></div>
+  <div class="mo" style="--a:ware;--mc:#dfe8fb;--mc2:#8fb0ea;--pc:#a3c0f3"><div class="tip"></div><span class="pill">Data Warehouse<span class="en">คลังข้อมูลเชิงโครงสร้าง</span></span>
+   <h4>จุดเด่น · Features</h4><ul><li>เก็บข้อมูลธุรกิจที่สะอาดและมีโครงสร้าง<span class="en">Stores clean, structured business data</span></li><li>ออกแบบมาเพื่อวิเคราะห์และรายงาน<span class="en">Optimized for analytics and reporting</span></li><li>ใช้ schema ตาราง และ SQL<span class="en">Uses schemas, tables, and SQL queries</span></li><li>ทำงานดีกับ BI dashboard<span class="en">Works well with BI dashboards</span></li></ul>
+   <h4>ใช้กับ · Use Cases</h4><ul><li>รายงานผู้บริหาร<span class="en">Executive reporting</span></li><li>dashboard ยอดขายและการเงิน<span class="en">Sales and finance dashboards</span></li><li>วิเคราะห์ธุรกิจย้อนหลัง<span class="en">Historical business analysis</span></li><li>analytics ส่วนกลางสำหรับทีม<span class="en">Centralized analytics for teams</span></li></ul></div>
+  <div class="mo" style="--a:lake;--mc:#dcf4e4;--mc2:#86cfa2;--pc:#93e2b0"><div class="tip"></div><span class="pill">Data Lake<span class="en">ที่เก็บข้อมูลแบบยืดหยุ่น</span></span>
+   <h4>จุดเด่น · Features</h4><ul><li>เก็บข้อมูลดิบในรูปแบบเดิม<span class="en">Stores raw data in original format</span></li><li>รองรับข้อมูลมีและไม่มีโครงสร้าง<span class="en">Supports structured and unstructured data</span></li><li>อยู่บน cloud storage ที่ขยายได้<span class="en">Built on scalable cloud storage</span></li><li>ยืดหยุ่นกับงานประมวลผลในอนาคต<span class="en">Flexible for future processing needs</span></li></ul>
+   <h4>ใช้กับ · Use Cases</h4><ul><li>เก็บ log ไฟล์ รูป และ event<span class="en">Storing logs, files, images, and events</span></li><li>ประมวลผล big data<span class="en">Big data processing</span></li><li>ทดลองงาน data science<span class="en">Data science experiments</span></li><li>เก็บข้อมูลดิบไว้ใช้ภายหลัง<span class="en">Keeping raw data for later use</span></li></ul></div>
+ </div>
+</div>
+<p class="credit">ฉบับไทยตามโครงและสีของ "Top 7 Data Architecture Patterns For Modern Companies" โดย Sumit Gupta · ตัดรูปบุคคล โลโก้ และภาพประกอบออก · โครงภาพเป็นงานออกแบบของผู้ทำต้นฉบับ หากเผยแพร่ต่อควรคงเครดิตไว้</p>
+</section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+# id | English | ไทย | build (L3: M consumer · T trade/retailer app · S field handheld (sales, van, driver) · F factory floor · O partner API/EDI · P ops portal · A AI agent) | core note (L2) | systems (L2: SAP MES QMS WMS TMS DMS FC)
+A | Strategy, Brand & Product | กลยุทธ์ แบรนด์ และผลิตภัณฑ์ | | |
+A1 | Strategy & Performance | กลยุทธ์และผลการดำเนินงาน | | นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out | SAP,FC
+A1.1 | Business & Portfolio Strategy | กลยุทธ์ธุรกิจและพอร์ตสินค้า | PA | |
+A1.1.1 | Category & Market Choice | เลือกหมวดสินค้าและตลาด | | |
+A1.1.2 | Plant Footprint & Capacity Strategy | กลยุทธ์โรงงานและกำลังผลิต | | |
+A1.1.3 | Export Market Entry | เข้าตลาดส่งออกใหม่ | | |
+A1.2 | Performance Management | บริหารผลการดำเนินงาน | PA | |
+A1.2.1 | KPI Scorecard (volume, share, margin) | scorecard KPI (ปริมาณ ส่วนแบ่งตลาด กำไร) | | |
+A1.2.2 | Monthly Business Review | ทบทวนธุรกิจรายเดือน | | |
+A1.2.3 | Profitability by SKU, Channel & Customer | กำไรราย SKU ช่องทาง และลูกค้า | | |
+A1.3 | Change & Investment Portfolio | พอร์ตโครงการและการลงทุน | P | |
+A1.3.1 | Initiative Prioritisation | จัดลำดับโครงการ | | |
+A1.3.2 | CAPEX Approval & Tracking | อนุมัติและติดตามงบลงทุน | | |
+A1.3.3 | Architecture Governance | กำกับสถาปัตยกรรม | | |
+A2 | Brand & Product Innovation | นวัตกรรมแบรนด์และผลิตภัณฑ์ | | SAP: material master และสูตร (recipe) · PLM ถ้ามี | SAP,QMS
+A2.1 | Consumer Insight | ความเข้าใจผู้บริโภค | PA | |
+A2.1.1 | Consumer Research & Panel Data | วิจัยผู้บริโภคและข้อมูล panel | | |
+A2.1.2 | Social Listening | ฟังเสียงผู้บริโภคบนโซเชียล | | |
+A2.1.3 | Usage & Attitude Tracking | ติดตามพฤติกรรมและทัศนคติการดื่ม | | |
+A2.2 | New Product Development | พัฒนาผลิตภัณฑ์ใหม่ | PA | |
+A2.2.1 | Stage-gate NPD | NPD แบบ stage-gate | | |
+A2.2.2 | Concept & Taste Test | ทดสอบแนวคิดและรสชาติ | | |
+A2.2.3 | Launch Readiness Checklist | เช็กลิสต์ความพร้อมก่อนออกสินค้า | | |
+A2.3 | Recipe & Specification Management | บริหารสูตรและสเปก | PA | |
+A2.3.1 | Recipe Versioning | ควบคุมเวอร์ชันสูตร | | |
+A2.3.2 | Nutrition & Sugar per 100 ml Calculation | คำนวณโภชนาการและน้ำตาลต่อ 100 มล. | | |
+A2.3.3 | Raw Material Spec & Allergen | สเปกวัตถุดิบและสารก่อภูมิแพ้ | | |
+A2.4 | Packaging Development | พัฒนาบรรจุภัณฑ์ | P | |
+A2.4.1 | Artwork Approval Workflow | ขั้นตอนอนุมัติ artwork | | |
+A2.4.2 | Label Regulatory Check | ตรวจฉลากตามกฎ อย. | | |
+A2.4.3 | Pack Size & Cost Engineering | ขนาดแพ็กและต้นทุนบรรจุภัณฑ์ | | |
+B | Marketing, Trade & Revenue | การตลาด การค้า และรายได้ | | |
+B1 | Brand Marketing | การตลาดแบรนด์ | | นอก SAP: martech · งบการตลาดใน SAP CO | SAP
+B1.1 | Media & Campaign Planning | วางแผนสื่อและแคมเปญ | PA | |
+B1.1.1 | Media Mix Planning | วางสัดส่วนสื่อ | | |
+B1.1.2 | Campaign Calendar | ปฏิทินแคมเปญ | | |
+B1.1.3 | Marketing ROI Measurement | วัดผลตอบแทนการตลาด | | |
+B1.2 | Digital & Direct-to-Consumer | ดิจิทัลและขายตรงถึงผู้บริโภค | MA | |
+B1.2.1 | Brand Site & LINE OA | เว็บแบรนด์และ LINE OA | | |
+B1.2.2 | Brand Store on Marketplaces | ร้านแบรนด์บน marketplace | | |
+B1.2.3 | Consumer Data & Consent (PDPA) | ข้อมูลผู้บริโภคและความยินยอม (PDPA) | | |
+B1.3 | Sponsorship & Sampling | สปอนเซอร์และแจกตัวอย่าง | SP | |
+B1.3.1 | Event & Sampling Activation | กิจกรรมและแจกชิม | | |
+B1.3.2 | School & Sport Programmes | โครงการโรงเรียนและกีฬา | | |
+B1.3.3 | Sample Stock Tracking | ติดตามสต็อกสินค้าตัวอย่าง | | |
+B2 | Trade Marketing & Promotion | การตลาดเพื่อการค้าและโปรโมชัน | | SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี | SAP,DMS,FC
+B2.1 | Trade Promotion Planning | วางแผนโปรโมชันกับร้านค้า | PA | |
+B2.1.1 | Promotion Calendar by Customer | ปฏิทินโปรฯ รายลูกค้า | | |
+B2.1.2 | Promotion Uplift Forecast | พยากรณ์ยอดเพิ่มจากโปรฯ | | |
+B2.1.3 | Trade Budget Allocation | จัดสรรงบการค้า | | |
+B2.2 | Promotion Execution & Claims | ดำเนินโปรฯ และเคลม | OP | |
+B2.2.1 | Promotion Agreement with Modern Trade | ข้อตกลงโปรฯ กับ modern trade | | |
+B2.2.2 | Claim Validation | ตรวจความถูกต้องของเคลม | | |
+B2.2.3 | Deduction & Settlement | หักลดและชำระเคลม | | |
+B2.3 | In-store Execution | การจัดหน้าร้าน | SA | |
+B2.3.1 | Display & POSM | จัด display และสื่อ ณ จุดขาย | | |
+B2.3.2 | Shelf Share Photo Audit | ตรวจสัดส่วนชั้นวางด้วยภาพถ่าย | | |
+B2.3.3 | Retail Audit | ตรวจร้านค้าปลีก | | |
+B3 | Revenue Growth Management | บริหารการเติบโตของรายได้ | | SAP: pricing conditions · นอก SAP: โมเดล RGM | SAP,FC
+B3.1 | Pricing & Price-Pack Architecture | ราคาและโครงสร้างราคาต่อแพ็ก | PA | |
+B3.1.1 | List Price & Price Change | ราคาตั้งและการปรับราคา | | |
+B3.1.2 | Price-Pack Architecture | โครงสร้างราคาต่อขนาดแพ็ก | | |
+B3.1.3 | Price Elasticity Model | โมเดลความยืดหยุ่นราคา | | |
+B3.2 | Mix & Margin Optimisation | ปรับ mix และกำไร | PA | |
+B3.2.1 | SKU Mix Optimisation | ปรับสัดส่วน SKU | | |
+B3.2.2 | Customer Profitability | กำไรรายลูกค้า | | |
+B3.2.3 | Cost-to-Serve | ต้นทุนการให้บริการลูกค้า | | |
+B3.3 | Sugar Tax & Reformulation Economics | ภาษีน้ำตาลและความคุ้มของการปรับสูตร | PA | |
+B3.3.1 | Sugar Tax Tier Impact by SKU | ผลของขั้นภาษีน้ำตาลราย SKU | | |
+B3.3.2 | Reformulation Cost-Benefit | ต้นทุนและประโยชน์ของการปรับสูตร | | |
+B3.3.3 | Healthier Range Scenario | ฉากทัศน์สินค้าน้ำตาลน้อย | | |
+C | Sales & Distribution | การขายและการจัดจำหน่าย | | |
+C1 | Modern Trade Key Accounts | ลูกค้า modern trade รายใหญ่ | | SAP SD: order-to-cash · EDI hub | SAP,FC
+C1.1 | Key Account Planning | วางแผนลูกค้ารายใหญ่ | PA | |
+C1.1.1 | Joint Business Plan | แผนธุรกิจร่วมกับลูกค้า | | |
+C1.1.2 | Listing & Range Negotiation | เจรจาวางสินค้าและกลุ่มสินค้า | | |
+C1.1.3 | Account Scorecard | scorecard รายลูกค้า | | |
+C1.2 | EDI Order Management | รับคำสั่งซื้อผ่าน EDI | OP | |
+C1.2.1 | EDI PO Intake from Retailers | รับ PO จากค้าปลีกผ่าน EDI | | |
+C1.2.2 | Order Validation & ATP | ตรวจคำสั่งซื้อและสต็อกที่สัญญาได้ (ATP) | | |
+C1.2.3 | ASN & Invoice to Retailer | ส่ง ASN และใบแจ้งหนี้ให้ค้าปลีก | | |
+C1.3 | Collaborative Replenishment | เติมสินค้าร่วมกับค้าปลีก | OA | |
+C1.3.1 | Retailer POS & Stock Data Sharing | รับข้อมูลยอดขายและสต็อกจากค้าปลีก | | |
+C1.3.2 | VMI / CPFR | VMI / CPFR | | |
+C1.3.3 | On-shelf Availability Alerts | แจ้งเตือนของขาดชั้น | | |
+C2 | Traditional Trade & Distributors | ร้านค้าทั่วไปและผู้แทนจำหน่าย | | DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in | SAP,DMS,FC
+C2.1 | Distributor Management | บริหารผู้แทนจำหน่าย | OP | |
+C2.1.1 | Distributor Appointment & Territory | แต่งตั้งผู้แทนจำหน่ายและเขตขาย | | |
+C2.1.2 | Distributor Stock & Sell-out | สต็อกและยอดขายออกของผู้แทนจำหน่าย | | |
+C2.1.3 | Distributor Incentive | ค่าตอบแทนผู้แทนจำหน่าย | | |
+C2.2 | Sales Force Automation | ระบบงานขายภาคสนาม | SA | |
+C2.2.1 | Route & Call Plan | แผนเส้นทางและการเยี่ยมร้าน | | |
+C2.2.2 | Order Taking at Shop | รับคำสั่งซื้อที่ร้าน | | |
+C2.2.3 | Merchandising Checklist | เช็กลิสต์จัดสินค้า | | |
+C2.3 | Van Sales | ขายผ่านรถ (van sales) | S | |
+C2.3.1 | Van Load & Settlement | โหลดรถและปิดยอด | | |
+C2.3.2 | Invoice & Cash Collection on Handheld | ออกบิลและเก็บเงินบนเครื่องมือถือ | | |
+C2.3.3 | Van Stock Reconciliation | กระทบยอดสต็อกบนรถ | | |
+C2.4 | Retailer Ordering App | แอปสั่งของสำหรับร้านค้า | TA | |
+C2.4.1 | Shop Reorder App | แอปสั่งซ้ำของร้านค้า | | |
+C2.4.2 | Recommended Order | คำสั่งซื้อแนะนำ | | |
+C2.4.3 | Shop Owner Loyalty | สะสมแต้มเจ้าของร้าน | | |
+C3 | E-commerce & Food Service | อีคอมเมิร์ซและ food service | | SAP SD + ตัวเชื่อม marketplace | SAP,WMS,FC
+C3.1 | Marketplace Operations | ดำเนินงานบน marketplace | MOP | |
+C3.1.1 | Listing & Price on Marketplaces | ลงสินค้าและราคาบน marketplace | | |
+C3.1.2 | Order & Stock Sync | ซิงก์คำสั่งซื้อและสต็อก | | |
+C3.1.3 | Online Returns | รับคืนสินค้าออนไลน์ | | |
+C3.2 | Food Service & Vending | food service และตู้กด | OP | |
+C3.2.1 | Café & HoReCa Accounts | ลูกค้าร้านกาแฟและ HoReCa | | |
+C3.2.2 | Vending & Dispenser Operations | ดูแลตู้กดและเครื่องจ่ายเครื่องดื่ม | | |
+C3.2.3 | Contract Pricing | ราคาตามสัญญา | | |
+C4 | Export & International | ส่งออกและต่างประเทศ | | SAP SD + global trade (ถ้ามี) | SAP,TMS
+C4.1 | Export Order & Documentation | คำสั่งซื้อและเอกสารส่งออก | OP | |
+C4.1.1 | Export Order Processing | ดำเนินคำสั่งซื้อส่งออก | | |
+C4.1.2 | Certificate of Origin & Health Certificate | ใบรับรองถิ่นกำเนิดและใบรับรองสุขภาพ | | |
+C4.1.3 | Customs & Shipping Documents | เอกสารศุลกากรและขนส่ง | | |
+C4.2 | Market-specific Labelling | ฉลากตามประเทศ | P | |
+C4.2.1 | Label Variant per Country | ฉลากแยกตามประเทศ | | |
+C4.2.2 | Registration Dossier per Market | เอกสารขึ้นทะเบียนรายประเทศ | | |
+C4.2.3 | Regulatory Change Watch | ติดตามกฎที่เปลี่ยนในต่างประเทศ | | |
+C5 | Customer Service & Order-to-Cash | บริการลูกค้าและ order-to-cash | | SAP SD / FI-AR | SAP,DMS
+C5.1 | Order Desk & Customer Care | ฝ่ายรับคำสั่งซื้อและดูแลลูกค้า | PA | |
+C5.1.1 | Order Entry & Tracking | บันทึกและติดตามคำสั่งซื้อ | | |
+C5.1.2 | Consumer & Trade Complaint Intake | รับเรื่องร้องเรียนจากผู้บริโภคและร้านค้า | | |
+C5.1.3 | Complaint Hand-off to QA | ส่งเรื่องร้องเรียนให้ QA | | |
+C5.2 | Credit & Collection | สินเชื่อการค้าและเก็บเงิน | PA | |
+C5.2.1 | Credit Limit Management | บริหารวงเงินลูกค้า | | |
+C5.2.2 | Collections | ติดตามเก็บเงิน | | |
+C5.2.3 | Dispute Resolution | แก้ไขข้อโต้แย้งยอดเงิน | | |
+D | Planning & Prediction | การวางแผนและการพยากรณ์ | | |
+D1 | Demand Forecasting | พยากรณ์ความต้องการ | | Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น) | FC,SAP,DMS
+D1.1 | Statistical & ML Forecast | พยากรณ์ด้วยสถิติและ ML | PA | |
+D1.1.1 | Baseline by SKU, Customer & Week | baseline ราย SKU ลูกค้า และสัปดาห์ | | |
+D1.1.2 | Sell-out Signals (MT POS, DMS) | สัญญาณยอดขายออก (POS ค้าปลีก DMS) | | |
+D1.1.3 | Weather, Season & School Term Drivers | ปัจจัยอากาศ ฤดูกาล และเปิดเทอม | | |
+D1.2 | Promotion & Launch Forecast | พยากรณ์โปรฯ และสินค้าใหม่ | PA | |
+D1.2.1 | Promotion Uplift | ยอดเพิ่มจากโปรฯ | | |
+D1.2.2 | New Product Forecast | พยากรณ์สินค้าใหม่ | | |
+D1.2.3 | Cannibalisation | การแย่งยอดกันเองของสินค้า | | |
+D1.3 | Forecast Collaboration | ปรับพยากรณ์ร่วมกัน | PA | |
+D1.3.1 | Sales Input & Consensus | ฝ่ายขายใส่ข้อมูลและตกลงตัวเลข | | |
+D1.3.2 | Forecast Accuracy & Bias | ความแม่นยำและความเอนเอียงของพยากรณ์ | | |
+D1.3.3 | Exception Review | ทบทวนรายการผิดปกติ | | |
+D2 | Supply & Production Planning | วางแผนจัดหาและการผลิต | | SAP PP / MRP · ตารางผลิตส่งให้ MES | SAP,MES,FC
+D2.1 | Supply Network Planning | วางแผนเครือข่ายจัดหา | PA | |
+D2.1.1 | DC Stock Deployment | กระจายสต็อกไป DC | | |
+D2.1.2 | Inventory Targets & Safety Stock | เป้าสต็อกและ safety stock | | |
+D2.1.3 | Multi-plant Allocation | จัดสรรระหว่างโรงงาน | | |
+D2.2 | Master Production Schedule | ตารางการผลิตหลัก | PA | |
+D2.2.1 | MPS by Line & Week | MPS รายไลน์และสัปดาห์ | | |
+D2.2.2 | Rough-cut Capacity Check | ตรวจกำลังผลิตคร่าว ๆ | | |
+D2.2.3 | Campaign vs Make-to-Stock | ผลิตแบบรอบใหญ่หรือผลิตเก็บ | | |
+D2.3 | Detailed Scheduling & Sequencing | จัดลำดับการผลิตรายละเอียด | PFA | |
+D2.3.1 | Line Sequencing (allergen, flavour) | เรียงลำดับไลน์ (สารก่อภูมิแพ้ รสชาติ) | | |
+D2.3.2 | Changeover Minimisation | ลดเวลาเปลี่ยนรุ่น | | |
+D2.3.3 | Schedule Adherence | ผลิตตรงตามตาราง | | |
+D2.4 | Material Requirements Planning | วางแผนความต้องการวัตถุดิบ | PA | |
+D2.4.1 | MRP Run | รัน MRP | | |
+D2.4.2 | Shelf-life Aware Raw Material Planning | วางแผนวัตถุดิบตามอายุ | | |
+D2.4.3 | Packaging Material Planning | วางแผนวัสดุบรรจุภัณฑ์ | | |
+D3 | S&OP / Integrated Business Planning | S&OP / วางแผนธุรกิจร่วม | | SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง) | SAP,FC
+D3.1 | Monthly S&OP Cycle | รอบ S&OP รายเดือน | PA | |
+D3.1.1 | Demand Review | ทบทวนอุปสงค์ | | |
+D3.1.2 | Supply Review | ทบทวนการจัดหา | | |
+D3.1.3 | Executive S&OP Decision | ผู้บริหารตัดสินใจ S&OP | | |
+D3.2 | Scenario & Risk Planning | วางแผนฉากทัศน์และความเสี่ยง | PA | |
+D3.2.1 | What-if on Price & Sugar Tax | what-if เรื่องราคาและภาษีน้ำตาล | | |
+D3.2.2 | Capacity Scenarios | ฉากทัศน์กำลังผลิต | | |
+D3.2.3 | Commodity Price Scenarios | ฉากทัศน์ราคาวัตถุดิบ | | |
+D4 | Inventory & Shelf-life Management | สต็อกและอายุสินค้า | | SAP batch management + WMS | SAP,WMS,FC
+D4.1 | Inventory Optimisation | ปรับระดับสต็อก | PA | |
+D4.1.1 | Multi-echelon Optimisation | ปรับสต็อกหลายชั้น | | |
+D4.1.2 | Slow-moving & Obsolete Stock | สต็อกเคลื่อนไหวช้าและล้าสมัย | | |
+D4.1.3 | Working Capital Tracking | ติดตามเงินทุนหมุนเวียน | | |
+D4.2 | Shelf-life & Freshness | อายุสินค้าและความสด | PA | |
+D4.2.1 | Remaining Shelf-life Rule per Customer | กฎอายุคงเหลือตามลูกค้า | | |
+D4.2.2 | Near-expiry Prediction | พยากรณ์สินค้าใกล้หมดอายุ | | |
+D4.2.3 | Redistribution & Markdown | ย้ายสต็อกและลดราคา | | |
+E | Procurement & Supplier | จัดซื้อและผู้ขาย | | |
+E1 | Strategic Sourcing & Commodities | จัดหาเชิงกลยุทธ์และวัตถุดิบหลัก | | SAP MM · e-sourcing (ถ้ามี) | SAP,FC
+E1.1 | Category Sourcing | จัดหาตามหมวด | PA | |
+E1.1.1 | Malt & Milk Powder | มอลต์และนมผง | | |
+E1.1.2 | Cocoa & Sugar | โกโก้และน้ำตาล | | |
+E1.1.3 | Packaging (tin, sachet, UHT carton) | บรรจุภัณฑ์ (กระป๋อง ซอง กล่อง UHT) | | |
+E1.2 | Commodity Risk | ความเสี่ยงราคาวัตถุดิบ | PA | |
+E1.2.1 | Commodity Price Watch | ติดตามราคาวัตถุดิบ | | |
+E1.2.2 | Forward Buying | ซื้อล่วงหน้า | | |
+E1.2.3 | FX Exposure | ความเสี่ยงอัตราแลกเปลี่ยน | | |
+E1.3 | Contract Management | บริหารสัญญา | P | |
+E1.3.1 | Contract Lifecycle | วงจรสัญญา | | |
+E1.3.2 | Price Agreements | ข้อตกลงราคา | | |
+E1.3.3 | Supplier Terms | เงื่อนไขผู้ขาย | | |
+E2 | Purchase-to-Pay | จัดซื้อถึงจ่ายเงิน | | SAP MM / FI-AP | SAP,WMS
+E2.1 | Requisition & Purchase Order | ใบขอซื้อและใบสั่งซื้อ | OP | |
+E2.1.1 | Auto PO from MRP | ออก PO อัตโนมัติจาก MRP | | |
+E2.1.2 | Scheduling Agreements | สัญญาส่งของตามรอบ | | |
+E2.1.3 | Supplier Confirmation | ผู้ขายยืนยันการส่ง | | |
+E2.2 | Goods Receipt & Inspection | รับของและตรวจรับ | FP | |
+E2.2.1 | Goods Receipt with Batch | รับของพร้อมเลข batch | | |
+E2.2.2 | Incoming Inspection Link | ส่งตรวจคุณภาพขาเข้า | | |
+E2.2.3 | Reject & Return to Vendor | ปฏิเสธและคืนผู้ขาย | | |
+E2.3 | Invoice & Payment | ใบแจ้งหนี้และจ่ายเงิน | OP | |
+E2.3.1 | Three-way Match | จับคู่ 3 ทาง (PO รับของ ใบแจ้งหนี้) | | |
+E2.3.2 | e-Tax Invoice Receipt | รับใบกำกับภาษีอิเล็กทรอนิกส์ | | |
+E2.3.3 | Payment Run | รอบจ่ายเงิน | | |
+E3 | Supplier Quality & Sustainability | คุณภาพผู้ขายและความยั่งยืน | | QMS + SAP vendor master | SAP,QMS
+E3.1 | Supplier Approval & Audit | อนุมัติและตรวจผู้ขาย | PA | |
+E3.1.1 | Approved Supplier List | รายชื่อผู้ขายที่อนุมัติ | | |
+E3.1.2 | Supplier Audit & CoA | ตรวจผู้ขายและใบ CoA | | |
+E3.1.3 | Supplier Scorecard | scorecard ผู้ขาย | | |
+E3.2 | Traceable & Responsible Sourcing | จัดหาที่ตรวจย้อนได้และรับผิดชอบ | OP | |
+E3.2.1 | Origin Traceability (cocoa, dairy) | ตรวจย้อนแหล่งที่มา (โกโก้ นม) | | |
+E3.2.2 | Due Diligence for Export Markets | ตรวจสอบห่วงโซ่ตามตลาดส่งออก | | |
+E3.2.3 | Supplier Sustainability Data | ข้อมูลความยั่งยืนของผู้ขาย | | |
+F | Manufacturing & Quality | การผลิตและคุณภาพ | | |
+F1 | Production Execution | ดำเนินการผลิต | | MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ | MES,SAP
+F1.1 | Process Order Execution | ดำเนิน process order | FA | |
+F1.1.1 | Order Release to Line | ปล่อยคำสั่งผลิตลงไลน์ | | |
+F1.1.2 | Electronic Batch Record | บันทึก batch อิเล็กทรอนิกส์ | | |
+F1.1.3 | Material Consumption & Backflush | ตัดใช้วัตถุดิบและ backflush | | |
+F1.2 | Process Control (mixing, drying, extrusion) | ควบคุมกระบวนการ (ผสม อบแห้ง อัดขึ้นรูป) | F | |
+F1.2.1 | Recipe Download to PLC / SCADA | ส่งสูตรลง PLC / SCADA | | |
+F1.2.2 | Critical Parameter Monitoring | เฝ้าค่าพารามิเตอร์สำคัญ | | |
+F1.2.3 | Batch Genealogy | ประวัติ batch ตั้งแต่วัตถุดิบ | | |
+F1.3 | Packing & Line Performance | บรรจุและประสิทธิภาพไลน์ | FA | |
+F1.3.1 | OEE Tracking | ติดตาม OEE | | |
+F1.3.2 | Downtime Reason Capture | บันทึกสาเหตุเครื่องหยุด | | |
+F1.3.3 | Fill Weight Control | ควบคุมน้ำหนักบรรจุ | | |
+F2 | Quality & Food Safety | คุณภาพและความปลอดภัยอาหาร | | QMS / LIMS ต่อ SAP QM (inspection lot, batch status) | QMS,MES,SAP
+F2.1 | HACCP & GMP Management | บริหาร HACCP และ GMP | PA | |
+F2.1.1 | Hazard Analysis & CCP | วิเคราะห์อันตรายและจุดวิกฤต (CCP) | | |
+F2.1.2 | CCP Monitoring | เฝ้าจุดวิกฤต | | |
+F2.1.3 | GMP & Food Safety Audit | ตรวจ GMP และระบบความปลอดภัยอาหาร | | |
+F2.2 | Laboratory & Batch Release | ห้องแล็บและปล่อย batch | FPA | |
+F2.2.1 | Sampling Plan | แผนสุ่มตัวอย่าง | | |
+F2.2.2 | Lab Tests (micro, moisture) | ผลแล็บ (จุลินทรีย์ ความชื้น) | | |
+F2.2.3 | Batch Release | ปล่อย batch | | |
+F2.3 | Non-conformance & CAPA | สิ่งไม่เป็นไปตามข้อกำหนดและ CAPA | PA | |
+F2.3.1 | Deviation Report | รายงานความเบี่ยงเบน | | |
+F2.3.2 | CAPA | แก้ไขและป้องกัน (CAPA) | | |
+F2.3.3 | Quality Hold & Release | กักและปล่อยสินค้า | | |
+F2.4 | Recall & Traceability | เรียกคืนและตรวจย้อน | PA | |
+F2.4.1 | One-up One-down Trace | ตรวจย้อนหนึ่งขั้นขึ้นและลง | | |
+F2.4.2 | Mock Recall | ซ้อมเรียกคืน | | |
+F2.4.3 | Recall Execution & Notification | เรียกคืนและแจ้งหน่วยงาน | | |
+F3 | Maintenance & Engineering | ซ่อมบำรุงและวิศวกรรม | | SAP PM + sensor / IoT | SAP,MES,FC
+F3.1 | Preventive Maintenance | ซ่อมบำรุงเชิงป้องกัน | FP | |
+F3.1.1 | Maintenance Plan | แผนซ่อมบำรุง | | |
+F3.1.2 | Work Orders on Tablet | ใบงานบนแท็บเล็ต | | |
+F3.1.3 | Spare Parts | อะไหล่ | | |
+F3.2 | Predictive Maintenance | ซ่อมบำรุงเชิงพยากรณ์ | FA | |
+F3.2.1 | Sensor Monitoring (vibration, temperature) | เฝ้าเซนเซอร์ (การสั่น อุณหภูมิ) | | |
+F3.2.2 | Failure Prediction | พยากรณ์เครื่องเสีย | | |
+F3.2.3 | Maintenance Window Aligned to Schedule | หาช่วงซ่อมให้ตรงตารางผลิต | | |
+F3.3 | Utilities & Energy | สาธารณูปโภคและพลังงาน | FP | |
+F3.3.1 | Steam, Boiler & Compressed Air | ไอน้ำ หม้อไอน้ำ และลมอัด | | |
+F3.3.2 | Energy per Tonne | พลังงานต่อตัน | | |
+F3.3.3 | Water & Wastewater | น้ำและน้ำเสีย | | |
+F4 | Production Costing & Yield | ต้นทุนการผลิตและ yield | | SAP CO-PC · ข้อมูล yield จาก MES | SAP,MES
+F4.1 | Standard Costing | ต้นทุนมาตรฐาน | P | |
+F4.1.1 | BOM & Routing Cost | ต้นทุนตาม BOM และ routing | | |
+F4.1.2 | Cost Roll-up | คำนวณต้นทุนรวม | | |
+F4.1.3 | Variance Analysis | วิเคราะห์ผลต่างต้นทุน | | |
+F4.2 | Yield & Waste | yield และของเสีย | PA | |
+F4.2.1 | Yield by Batch | yield ราย batch | | |
+F4.2.2 | Waste & Rework | ของเสียและงานทำซ้ำ | | |
+F4.2.3 | Loss Root Cause | หาต้นเหตุการสูญเสีย | | |
+F5 | Plant Safety & Environment | ความปลอดภัยและสิ่งแวดล้อมในโรงงาน | | EHS นอก SAP · ข้อมูลจาก MES | MES
+F5.1 | Occupational Safety | ความปลอดภัยในการทำงาน | FP | |
+F5.1.1 | Incident Reporting | รายงานอุบัติเหตุ | | |
+F5.1.2 | Permit to Work | ใบอนุญาตทำงาน | | |
+F5.1.3 | Safety Training | อบรมความปลอดภัย | | |
+F5.2 | Environmental Compliance | การปฏิบัติตามกฎสิ่งแวดล้อม | P | |
+F5.2.1 | Emission & Wastewater Reports | รายงานมลพิษและน้ำเสีย | | |
+F5.2.2 | Waste Manifest | บันทึกการขนกากของเสีย | | |
+F5.2.3 | ESG Data Collection | เก็บข้อมูล ESG | | |
+G | Warehouse & Transportation | คลังสินค้าและขนส่ง | | |
+G1 | Plant & DC Warehousing | คลังโรงงานและ DC | | WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery | WMS,SAP,QMS
+G1.1 | Inbound & Putaway | รับเข้าและจัดเก็บ | FP | |
+G1.1.1 | Raw Material Receipt by Batch | รับวัตถุดิบราย batch | | |
+G1.1.2 | Quarantine until QA Release | กักไว้จน QA ปล่อย | | |
+G1.1.3 | Putaway & Slotting | จัดเก็บและกำหนดตำแหน่ง | | |
+G1.2 | Line Feeding | ส่งวัตถุดิบเข้าไลน์ | F | |
+G1.2.1 | Line Call / Kanban | เรียกของเข้าไลน์ / kanban | | |
+G1.2.2 | Staging | เตรียมของรอผลิต | | |
+G1.2.3 | Return to Stock | คืนของที่เหลือเข้าคลัง | | |
+G1.3 | Finished Goods Storage & Picking | เก็บและหยิบสินค้าสำเร็จรูป | FPA | |
+G1.3.1 | FEFO Picking | หยิบตามวันหมดอายุก่อน (FEFO) | | |
+G1.3.2 | Pallet & Case Picking | หยิบเต็มพาเลทและรายลัง | | |
+G1.3.3 | Cycle Count | นับสต็อกหมุนเวียน | | |
+G1.4 | Dispatch & Loading | ปล่อยของและโหลดรถ | FP | |
+G1.4.1 | Load Building | จัดของขึ้นรถ | | |
+G1.4.2 | Loading Check & Seal | ตรวจโหลดและซีลรถ | | |
+G1.4.3 | Dispatch Confirmation to SAP | ยืนยันการส่งเข้า SAP | | |
+G2 | Transportation | การขนส่ง | | TMS (เช่น SAP TM) · รถ 3PL | TMS,SAP,FC
+G2.1 | Transport Planning | วางแผนขนส่ง | PA | |
+G2.1.1 | Route & Load Optimisation | ปรับเส้นทางและการบรรทุก | | |
+G2.1.2 | Carrier Selection | เลือกผู้ขนส่ง | | |
+G2.1.3 | Delivery Appointment with Retailer DC | นัดส่งของกับ DC ค้าปลีก | | |
+G2.2 | Execution & Tracking | ขนส่งและติดตาม | SO | |
+G2.2.1 | Driver App | แอปคนขับ | | |
+G2.2.2 | GPS & ETA | GPS และเวลาถึง | | |
+G2.2.3 | Electronic Proof of Delivery | หลักฐานการส่งอิเล็กทรอนิกส์ | | |
+G2.3 | Freight Cost & Carrier Management | ค่าขนส่งและผู้ขนส่ง | OP | |
+G2.3.1 | Freight Rates | อัตราค่าขนส่ง | | |
+G2.3.2 | Freight Audit | ตรวจบิลค่าขนส่ง | | |
+G2.3.3 | Carrier Scorecard | scorecard ผู้ขนส่ง | | |
+G3 | Reverse Logistics | โลจิสติกส์ขากลับ | | WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ | WMS,SAP,QMS
+G3.1 | Returns from Trade | รับคืนจากร้านค้า | SP | |
+G3.1.1 | Return Authorisation | อนุมัติการคืน | | |
+G3.1.2 | Return Pickup | รับของคืน | | |
+G3.1.3 | Inspection & Disposition | ตรวจและตัดสินใจจัดการ | | |
+G3.2 | Expired & Damaged Goods | สินค้าหมดอายุและเสียหาย | PA | |
+G3.2.1 | Write-off | ตัดจำหน่าย | | |
+G3.2.2 | Destruction with Evidence | ทำลายพร้อมหลักฐาน | | |
+G3.2.3 | Root Cause by Customer | หาต้นเหตุรายลูกค้า | | |
+H | Finance, Compliance & People | การเงิน การกำกับ และบุคลากร | | |
+H1 | Finance & Controlling | การเงินและบัญชีบริหาร | | SAP FI/CO · รายงานรวมกลุ่ม | SAP
+H1.1 | Record to Report | ปิดบัญชีและรายงาน | P | |
+H1.1.1 | Ledger Close | ปิดบัญชี | | |
+H1.1.2 | Intercompany with Parent Group | รายการระหว่างกันกับบริษัทแม่ | | |
+H1.1.3 | Group Reporting | รายงานรวมกลุ่ม | | |
+H1.2 | Planning & Budgeting | วางแผนและงบประมาณ | PA | |
+H1.2.1 | Annual Budget | งบประมาณประจำปี | | |
+H1.2.2 | Rolling Forecast | พยากรณ์การเงินแบบหมุนเวียน | | |
+H1.2.3 | Channel P&L | กำไรขาดทุนรายช่องทาง | | |
+H1.3 | Tax & Excise | ภาษีและภาษีสรรพสามิต | P | |
+H1.3.1 | VAT & e-Tax Invoice | VAT และ e-Tax invoice | | |
+H1.3.2 | Sugar Excise by SKU | ภาษีสรรพสามิตความหวานราย SKU | | |
+H1.3.3 | Transfer Pricing | ราคาโอนระหว่างกัน | | |
+H2 | Regulatory Affairs | งานทะเบียนและกฎระเบียบ | | QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP | QMS,SAP
+H2.1 | Product Registration | ขึ้นทะเบียนผลิตภัณฑ์ | P | |
+H2.1.1 | Thai FDA Number Registration | ขอเลข อย. | | |
+H2.1.2 | Registration Renewal | ต่ออายุทะเบียน | | |
+H2.1.3 | Variation on Recipe Change | แจ้งแก้ไขเมื่อเปลี่ยนสูตร | | |
+H2.2 | Label & Claim Compliance | ฉลากและคำกล่าวอ้าง | PA | |
+H2.2.1 | Nutrition Label & GDA | ฉลากโภชนาการและ GDA | | |
+H2.2.2 | Health Claim Check | ตรวจคำกล่าวอ้างทางสุขภาพ | | |
+H2.2.3 | Healthier Choice Logo | สัญลักษณ์ทางเลือกสุขภาพ | | |
+H2.3 | Certifications | การรับรอง | P | |
+H2.3.1 | Halal Certification | การรับรองฮาลาล | | |
+H2.3.2 | Food Safety System Certificates | ใบรับรองระบบความปลอดภัยอาหาร | | |
+H2.3.3 | Export Certificates | ใบรับรองสำหรับส่งออก | | |
+H3 | People & Workforce | บุคลากรและกำลังคน | | HCM (เช่น SuccessFactors) · กะโรงงานจาก MES | SAP,MES
+H3.1 | Workforce Planning & Shifts | วางแผนกำลังคนและกะ | PA | |
+H3.1.1 | Plant Shift Planning | จัดกะโรงงาน | | |
+H3.1.2 | Skill Matrix | ตารางทักษะ | | |
+H3.1.3 | Overtime Control | คุมการทำงานล่วงเวลา | | |
+H3.2 | Talent & Learning | พัฒนาบุคลากร | P | |
+H3.2.1 | GMP Hygiene Training Records | บันทึกการอบรมสุขลักษณะ GMP | | |
+H3.2.2 | Performance Management | บริหารผลงาน | | |
+H3.2.3 | Succession Planning | วางแผนสืบทอดตำแหน่ง | | |
+H4 | Risk, Legal & Privacy | ความเสี่ยง กฎหมาย และข้อมูลส่วนบุคคล | | GRC (ถ้ามี) | SAP
+H4.1 | Enterprise Risk & Continuity | ความเสี่ยงองค์กรและความต่อเนื่อง | PA | |
+H4.1.1 | Risk Register | ทะเบียนความเสี่ยง | | |
+H4.1.2 | Business Continuity (single plant) | แผนต่อเนื่องธุรกิจ (โรงงานเดียว) | | |
+H4.1.3 | Insurance | ประกันภัย | | |
+H4.2 | PDPA & Consumer Data | PDPA และข้อมูลผู้บริโภค | P | |
+H4.2.1 | Consent Records | บันทึกความยินยอม | | |
+H4.2.2 | Data Subject Requests | คำขอของเจ้าของข้อมูล | | |
+H4.2.3 | Breach Response | รับมือข้อมูลรั่ว | | |
+H4.3 | Trade & Competition Law | กฎหมายการค้าและการแข่งขัน | P | |
+H4.3.1 | Trade Terms Review | ทบทวนเงื่อนไขการค้า | | |
+H4.3.2 | Promotion & Lucky Draw Permits | ใบอนุญาตโปรฯ และชิงโชค | | |
+H4.3.3 | Anti-corruption | ต่อต้านคอร์รัปชัน | | |
+I | Data, Technology & AI | ข้อมูล เทคโนโลยี และ AI | | |
+I1 | SAP S/4HANA Platform | แพลตฟอร์ม SAP S/4HANA | | S/4HANA: ERP ที่รันบนฐานข้อมูล HANA | SAP
+I1.1 | Master Data Governance | กำกับข้อมูลหลัก | P | |
+I1.1.1 | Material & Recipe Master | ข้อมูลหลักสินค้าและสูตร | | |
+I1.1.2 | Customer & Distributor Master | ข้อมูลหลักลูกค้าและผู้แทนจำหน่าย | | |
+I1.1.3 | Vendor Master | ข้อมูลหลักผู้ขาย | | |
+I1.2 | Clean Core & Extensions | clean core และส่วนขยาย | P | |
+I1.2.1 | Side-by-side Extensions on BTP | ส่วนขยายบน BTP | | |
+I1.2.2 | Release Upgrades | อัปเกรดเวอร์ชัน | | |
+I1.2.3 | Custom Code Control | คุมโค้ดที่เขียนเพิ่ม | | |
+I1.3 | Integration | การเชื่อมระบบ | OP | |
+I1.3.1 | OData API, IDoc & Business Events | OData API, IDoc และ event | | |
+I1.3.2 | EDI Hub | EDI hub | | |
+I1.3.3 | MES, WMS & TMS Interfaces | ตัวเชื่อม MES WMS TMS | | |
+I2 | Data & Analytics | ข้อมูลและการวิเคราะห์ | | data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก | SAP,DMS,FC
+I2.1 | Data Platform | แพลตฟอร์มข้อมูล | P | |
+I2.1.1 | Sell-in & Sell-out Data Lake | data lake ยอดขายเข้าและออก | | |
+I2.1.2 | Data Quality | คุณภาพข้อมูล | | |
+I2.1.3 | Data Catalogue | แคตตาล็อกข้อมูล | | |
+I2.2 | BI & Control Tower | BI และ control tower | PA | |
+I2.2.1 | Executive Dashboards | dashboard ผู้บริหาร | | |
+I2.2.2 | Supply Chain Control Tower | control tower ซัพพลายเชน | | |
+I2.2.3 | Self-service Analytics | วิเคราะห์ด้วยตัวเอง | | |
+I3 | AI & Prediction Platform | แพลตฟอร์ม AI และการพยากรณ์ | | ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน | FC
+I3.1 | Model Development & MLOps | พัฒนาโมเดลและ MLOps | P | |
+I3.1.1 | Feature Store | feature store | | |
+I3.1.2 | Model Monitoring & Drift | เฝ้าโมเดลและ drift | | |
+I3.1.3 | Retraining Pipeline | pipeline เทรนใหม่ | | |
+I3.2 | AI Agents & Copilots | AI agent และผู้ช่วย | AP | |
+I3.2.1 | Sales Rep Copilot | ผู้ช่วยพนักงานขาย | | |
+I3.2.2 | Planner Agent | agent ช่วยนักวางแผน | | |
+I3.2.3 | Quality Deviation Assistant | ผู้ช่วยสรุปความเบี่ยงเบนคุณภาพ | | |
+I3.3 | AI Governance | กำกับ AI | PA | |
+I3.3.1 | Agent Permissions | สิทธิ์ของ agent | | |
+I3.3.2 | Evaluation | การประเมินผล | | |
+I3.3.3 | Audit Trail | บันทึกตรวจสอบย้อนหลัง | | |
+I4 | OT & Plant Technology | เทคโนโลยีโรงงาน (OT) | | SCADA / historian ต่อ MES (ISA-95) | MES
+I4.1 | OT/IT Integration | เชื่อม OT กับ IT | FP | |
+I4.1.1 | Process Historian | เก็บข้อมูลเครื่องจักร (historian) | | |
+I4.1.2 | ISA-95 Integration | เชื่อมตาม ISA-95 | | |
+I4.1.3 | Edge Computing | ประมวลผลที่ขอบ (edge) | | |
+I4.2 | OT Security | ความปลอดภัย OT | FP | |
+I4.2.1 | Network Segmentation | แบ่งโซนเครือข่าย | | |
+I4.2.2 | OT Patching | แพตช์ระบบ OT | | |
+I4.2.3 | Remote Vendor Access | การเข้าถึงจากผู้ขายระยะไกล | | |
+I5 | Infrastructure & Security | โครงสร้างพื้นฐานและความปลอดภัย | | cloud และ data centre |
+I5.1 | Cloud & Infrastructure | cloud และโครงสร้างพื้นฐาน | P | |
+I5.1.1 | Hosting & Backup | hosting และสำรองข้อมูล | | |
+I5.1.2 | Disaster Recovery | กู้คืนระบบ | | |
+I5.1.3 | Cost Management | บริหารค่าใช้จ่าย cloud | | |
+I5.2 | Cyber Security | ความปลอดภัยไซเบอร์ | PA | |
+I5.2.1 | Identity & Access | ตัวตนและสิทธิ์ | | |
+I5.2.2 | Security Monitoring | เฝ้าระวังภัย | | |
+I5.2.3 | Incident Response | รับมือเหตุการณ์ | | |
+I5.3 | Field & Floor Devices | อุปกรณ์ภาคสนามและหน้าไลน์ | SF | |
+I5.3.1 | Handheld Fleet Management | ดูแลเครื่องมือถือภาคสนาม | | |
+I5.3.2 | Plant Tablets & Scanners | แท็บเล็ตและเครื่องสแกนในโรงงาน | | |
+I5.3.3 | Offline Sync | ซิงก์ข้อมูลเมื่อไม่มีเน็ต | | |

@@ -5,7 +5,7 @@ source_date: 2026-10-29
 captured: 2026-11-16
 type: video
 tags: [#data-engineering, #claude-code, #AI-agent, #data-quality, #metadata, #incident-management, #data-product]
-related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-18-claude-ai-operating-system]]
+related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-18-claude-ai-operating-system]], [[2026-12-01-data-engineering-vs-ai-engineering]]
 ---
 
 # Claude Code สำหรับ data engineer — งานที่กินเวลาจริงไม่ใช่การเขียนโค้ด
@@ -181,6 +181,7 @@ related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-12-mo
 - [[2026-11-13-finops-financial-value-realization]] — big review หาตารางที่ไม่มีใครใช้และต้นทุนที่ตัดได้
 - [[2026-11-17-self-service-data-platform-ai-agents]] — data quality / metadata agent ในภาพ reference ระดับองค์กร
 - [[2026-11-18-claude-ai-operating-system]] — ตัวอย่างใช้ Claude Code, skill และงานตั้งเวลาในงาน data engineering จริง
+- [[2026-12-01-data-engineering-vs-ai-engineering]] — AI ช่วยงาน data engineering
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

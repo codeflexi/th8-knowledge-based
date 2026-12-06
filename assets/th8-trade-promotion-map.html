@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Trade Promotion Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* trade promotion value stream: six stages, data/governance/risk pillars, TH8 Engine core */
+:root{color-scheme:light;--red:#d7262e;--bg:#ffffff;--band:#f6f6f4;--card:#ffffff;--ink:#121212;--ink2:#2b2d31;--mut:#5d6066;--rule:#e2e2df;--line:#c9cac6;--red2:#b81d24;--redbg:#fdeced;--redline:#f3b9bc;--amber:#b26a00;--amberbg:#fff5e3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Prompt','Google Sans',system-ui,sans-serif;overflow-x:clip}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block;vertical-align:-4px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+a{color:inherit}
+
+/* hero */
+.hero{background:radial-gradient(90% 120% at 88% 0%,#fde3e4 0%,#fff 58%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);border-bottom:1px solid var(--rule)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;margin-bottom:22px}
+.owl{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.owl i{display:block;width:18px;height:9px;border:2.5px solid #fff;border-radius:9px;position:relative}
+.owl i::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--red);left:2px;top:.5px;box-shadow:8px 0 0 var(--red)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:600}
+h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--ink2);font-size:18px;max-width:58ch;margin:16px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.facts div{background:#fff;padding:14px}
+.facts b{display:block;font-size:30px;line-height:1.1;font-family:'Google Sans',sans-serif}
+.facts span{font-size:13px;color:var(--mut)}
+.facts .hl{background:var(--red);color:#fff}
+.facts .hl span{color:#ffe1e2}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--red);border:0;border-radius:999px;padding:10px 18px;font-weight:600;color:#fff;min-height:44px}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mut)}
+.scrollx{overflow-x:auto;padding-bottom:6px;position:relative}
+.map{min-width:var(--minw,860px);display:grid;grid-template-columns:var(--cols);grid-template-rows:auto repeat(var(--rows),minmax(74px,auto));gap:6px;position:relative}
+.map .n{grid-column:var(--c);grid-row:var(--r)}
+.h{font-size:13px;color:var(--mut);padding:0 4px 4px;align-self:end}
+.h.e{color:var(--red);font-weight:600;text-align:center}
+.n{transition:opacity .25s,box-shadow .25s,border-color .25s,background .25s;cursor:pointer;outline:none}
+.n:focus-visible{box-shadow:0 0 0 3px var(--ink)}
+.map.dim .n{opacity:.2}
+.map.dim .n.on{opacity:1}
+.s{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start}
+.s:hover{border-color:var(--line)}
+.s .no{font-family:'Google Sans',sans-serif;color:var(--mut);font-size:13px;padding-top:3px}
+.s b{font-size:17px;font-weight:600;line-height:1.3}
+.s small{grid-column:2;color:var(--mut);font-size:13px;line-height:1.45}
+.s.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.eng{border-radius:10px;padding:12px 14px;background:var(--redbg);border:1.5px solid var(--red);display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
+.eng b{font-size:17px;font-weight:600;color:var(--red2);display:flex;gap:8px;align-items:center}
+.eng small{font-size:13px;color:var(--ink2);line-height:1.45}
+.eng.on{background:var(--red);box-shadow:0 8px 24px rgba(215,38,46,.28)}
+.eng.on b,.eng.on small{color:#fff}
+.eng.run{background:#fff;border-style:dashed;border-color:var(--redline)}
+.eng.run b{color:var(--mut)}
+.eng.run.on{background:var(--redbg);border-color:var(--red)}
+.eng.run.on b{color:var(--red2)}.eng.run.on small{color:var(--ink2)}
+.ctl{border-radius:10px;background:var(--red);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:600;color:#fff;letter-spacing:.06em;font-size:15px;gap:8px}
+.ctl .ms{writing-mode:horizontal-tb}
+.ctl.on{box-shadow:0 0 0 3px var(--ink),0 8px 24px rgba(215,38,46,.3)}
+.val{border-radius:10px;border:1.5px solid var(--amber);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;color:var(--amber);background:var(--amberbg)}
+.val span.t{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:15px;letter-spacing:.04em}
+.val.on{background:var(--amber);color:#fff}
+.pil{border-radius:10px;border:1px solid var(--rule);background:repeating-linear-gradient(180deg,#f4f4f2 0 10px,#fbfbfa 10px 20px);display:flex;flex-direction:column;align-items:center;padding:14px 4px;gap:10px;text-align:center}
+.pil b{writing-mode:vertical-rl;font-size:15px;font-weight:600;letter-spacing:.04em}
+.pil .ms{color:var(--mut)}
+.pil.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.pil.on .ms{color:#fff}
+.tok{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 6px rgba(215,38,46,.22),0 4px 14px rgba(0,0,0,.25);left:0;top:0;transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.6,.05,.3,1),top .7s cubic-bezier(.6,.05,.3,1),opacity .3s;opacity:0;pointer-events:none;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* panel */
+.panel{position:sticky;top:16px;background:var(--band);border:1px solid var(--rule);border-radius:14px;padding:18px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+.panel .k{font-size:13px;color:var(--red);font-weight:600}
+.panel h3{margin:0;font-size:24px;line-height:1.2;font-weight:600}
+.panel p{margin:0;color:var(--ink2);font-size:15px}
+.panel .q{border-left:3px solid var(--red);padding-left:10px;color:var(--ink);font-weight:500}
+.panel .ex{background:#fff;border:1px solid var(--redline);border-radius:10px;padding:12px;font-size:15px}
+.panel .ex b{display:block;font-size:13px;color:var(--red);margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--ink);min-height:32px}
+.chips button:hover{border-color:var(--ink)}
+.step{font-family:'Google Sans',sans-serif;font-size:13px;color:var(--mut)}
+.prog{height:4px;background:var(--rule);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:1px 8px;vertical-align:2px;font-weight:400}
+
+/* below */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule);padding-top:26px}
+.why h3{margin:0 0 6px;font-size:20px;font-weight:600}
+.why p{margin:0;color:var(--ink2);font-size:15px}
+.why .ms{color:var(--red);font-size:28px;margin-bottom:8px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0 0 18px;font-weight:600}
+.ladder{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.ladder div{padding:18px;border-right:1px solid var(--rule);background:#fff}
+.ladder div:last-child{border-right:0}
+.ladder .lv{font-family:'Google Sans',sans-serif;color:var(--mut);font-size:13px}
+.ladder b{display:block;font-size:19px;margin:2px 0 6px}
+.ladder p{margin:0;font-size:14px;color:var(--ink2)}
+.ladder .hot{background:var(--redbg)}
+.ladder .hot .lv{color:var(--red)}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:clamp(22px,4vw,40px);border-top:6px solid var(--red)}
+.cta p.big{font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:600;margin:0}
+.cta p.sm{margin:8px 0 0;color:#cfd0d3}
+.cta a{background:var(--red);color:#fff;text-decoration:none;border-radius:999px;padding:14px 22px;font-weight:600;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--rule);padding-top:16px;margin-top:28px}
+
+/* use case: one example shown at every layer */
+.uc .lead{max-width:760px;color:var(--ink2);margin:-6px 0 20px}
+.ucnums{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-bottom:26px}
+.ucnums div{padding:14px 18px;border-right:1px solid var(--rule);background:#fff}
+.ucnums div:last-child{border-right:0}
+.ucnums b{display:block;font-family:'Google Sans',sans-serif;font-size:clamp(22px,2.6vw,30px);font-variant-numeric:tabular-nums;line-height:1.2}
+.ucnums span{font-size:13px;color:var(--mut)}
+.ucnums .hl{background:var(--amberbg)}
+.ucnums .hl b{color:var(--amber)}
+.ucg{margin-bottom:22px}
+.ucg h3{font-size:13px;font-weight:500;color:var(--mut);letter-spacing:.02em;margin:0 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.ucr{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,340px);gap:18px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
+.ucr .nm{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:16px}
+.ucr .nm i{font-style:normal;font-family:'Google Sans',sans-serif;font-weight:400;color:var(--mut);font-size:13px;width:18px;flex:none}
+.ucr .nm .ms{font-size:18px;width:18px;flex:none;align-self:center}
+.ucr.core .nm{color:var(--red)}
+.ucr.spine .nm{color:var(--red2)}
+.ucr.loop .nm{color:var(--amber)}
+.ucr p{margin:0;font-size:15px;color:var(--ink2)}
+.ucr .dt{display:flex;flex-wrap:wrap;gap:6px}
+.ucr code{font-family:'Google Sans',Prompt,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;background:var(--band);border:1px solid var(--rule);border-radius:6px;padding:3px 8px;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+.ucres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--redbg);border:1px solid var(--redline);border-radius:14px;padding:18px 20px}
+.ucres .ms{color:var(--red);font-size:26px}
+.ucres b{display:block;font-size:18px;margin-bottom:4px}
+.ucres p{margin:0;color:var(--ink2);font-size:15px}
+
+@media (max-width:1060px){.mapwrap{grid-template-columns:minmax(0,1fr)}.panel{position:static;min-height:0}}
+@media (max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder div:nth-child(2){border-right:0}.ladder div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.cta{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.ucr{grid-template-columns:minmax(0,1fr);gap:6px}.ucnums{grid-template-columns:minmax(0,1fr)}.ucnums div{border-right:0;border-bottom:1px solid var(--rule)}.ucnums div:last-child{border-bottom:0}}
+@media (max-width:480px){.ladder{grid-template-columns:minmax(0,1fr)}.ladder div{border-right:0;border-bottom:1px solid var(--rule)}.facts b{font-size:24px}}
+@media (max-width:760px){
+.map{min-width:0;grid-template-columns:var(--pcols);grid-template-rows:auto repeat(var(--rows),minmax(64px,auto))}
+.hc{display:none}
+.s{padding:10px;grid-template-columns:20px minmax(0,1fr)}
+.s b{font-size:15px}
+.eng{padding:8px}
+.eng b{font-size:14px;gap:4px}
+.eng small{display:none}
+.ctl{font-size:13px}
+.map .pil{grid-column:1/-1;grid-row:var(--pr);flex-direction:row;justify-content:flex-start;padding:10px 14px;background:var(--band)}
+.pil b{writing-mode:horizontal-tb}
+.pil::after{content:attr(data-across);margin-left:auto;font-size:13px;color:var(--mut)}
+.pil.on::after{color:#ddd}
+}
+@media (prefers-reduced-motion:reduce){.n,.tok,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in"><div class="brand"><span class="owl" aria-hidden="true"><i></i></span>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</div>
+<div class="top"><div><h1>เงินโปรโมชันทุกบาท<br>ต่อกันที่ <em>TH8 Engine</em></h1><p class="lead">งบ trade spend ผ่านหลายมือ ตั้งแต่วางแผน ตกลงกับคู่ค้า modern trade ไปจนถึงใบหัก ซึ่งคือรายการที่คู่ค้าหักค่าโปรออกจากยอดที่ต้องจ่ายเรา แต่ละฝ่ายถือตัวเลขคนละชุด คำตอบว่าโปรคุ้มไหมจึงมาตอนสิ้นเดือน แผนภาพนี้ไล่โปรหนึ่งแคมเปญผ่านทุกขั้น ให้เห็นว่า Engine ต่อข้อมูลและกติกาตรงไหน</p></div><div class="facts" aria-label="ภาพรวม"><div><b>6</b><span>ขั้นของโปรโมชัน</span></div><div><b>3</b><span>เสาที่ตัดผ่านทุกขั้น</span></div><div class="hl"><b>1</b><span>ชุดตัวเลขที่ขาย การตลาด การเงินใช้ร่วมกัน</span></div></div></div></div></header>
+<main class="band" style="padding-top:12px">
+  <div class="in">
+    <div class="bar">
+      <button class="btn" id="play"></button>
+      <button class="btn ghost" id="reset">ดูทั้งภาพ</button>
+      <span class="hint">แตะขั้นไหนก็ได้ เพื่อดูว่ามันต่อกับอะไร</span>
+    </div>
+    <div class="mapwrap">
+      <div>
+        <div class="scrollx">
+          <div class="map" id="map" style="--cols:44px minmax(260px,1fr) 250px 54px 74px 74px 74px;--pcols:30px minmax(0,1fr) 112px 28px;--rows:6;--minw:860px">
+            <div class="h" style="grid-column:1">วัด</div>
+            <div class="h" style="grid-column:2">ขั้นของโปรโมชัน</div>
+            <div class="h e" style="grid-column:3">TH8 Engine</div>
+            <div class="h hc" style="grid-column:4;text-align:center">คุม</div>
+            <div class="h hc" style="grid-column:5/8;text-align:center">เสาที่ตัดผ่านทุกขั้น</div>
+            <span class="tok" id="tok" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="legend"><span><i style="background:#fff;border:1px solid #c9cac6"></i>ขั้นของโปรโมชันที่บริษัททำอยู่</span><span><i style="background:var(--red)"></i>TH8 Engine</span><span><i style="border:1.5px solid var(--amber);background:var(--amberbg)"></i>ผลกลับไปวางแผนรอบหน้า</span><span><i style="background:repeating-linear-gradient(180deg,#e9e9e6 0 3px,#fbfbfa 3px 6px);border:1px solid #e2e2df"></i>เสา data · governance · risk</span></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</main>
+<section class="band" style="padding-top:8px"><div class="in"><div class="why"><div><span class="ms" aria-hidden="true">contract</span><h3>ข้อตกลงเป็นข้อมูล</h3><p>เงื่อนไขกับคู่ค้าบันทึกเข้าระบบก่อนโปรเริ่ม ไม่ค้างอยู่ในอีเมลของเซลส์ ใบหักจึงตรวจได้ทันทีที่มาถึง</p></div><div><span class="ms" aria-hidden="true">gavel</span><h3>AI อ่าน กติกาตัดสิน คนอนุมัติ</h3><p>agent ดึงยอดจากเอกสาร กติกาที่บัญชีแก้เองได้เป็นตัวตัดสิน การโต้แย้งคู่ค้าให้คนตัดสินทุกครั้ง</p></div><div><span class="ms" aria-hidden="true">trending_up</span><h3>วัดเป็นรายได้สุทธิ กำไร เงินสด</h3><p>ผลแต่ละโปรกลับไปจัดงบรอบหน้า และใช้เป็นตัวเลขชุดเดียวเวลาวางแผนปีหน้ากับคู่ค้า</p></div></div></div></section>
+<section class="band uc" id="usecase"><div class="in"><h2>ข้อมูลในแต่ละขั้น หน้าตาเป็นอย่างไร <span class="tag">ตัวอย่างสมมติ</span></h2><p class="lead">โปรเดียวกับปุ่มเล่นด้านบน คราวนี้ดูว่าแต่ละขั้นเก็บข้อมูลอะไร อยู่ในระบบไหน และใครตัดสิน</p><div class="ucnums" style="--n:3"><div><b>฿260,000</b><span>ใบหักจากคู่ค้า · 40,000 ขวด × ฿5 + ค่าวางชั้น</span></div><div><b>฿240,000</b><span>ยอดตามข้อตกลง · 36,000 ขวดในช่วงโปร</span></div><div class="hl"><b>฿20,000</b><span>ส่วนต่าง · 4,000 ขวดที่ขายหลังโปรจบ</span></div></div><div class="ucg"><h3>ขั้นของโปรโมชัน · ระบบที่บริษัทมีอยู่แล้ว</h3><div class="ucr layer"><div class="nm"><i>1</i><span>วางแผนโปร</span></div><p>FP&amp;A ตั้งงบและคาดยอดขายถ้าไม่มีโปร Trade marketing เลือกกลไก</p><div class="dt"><code>งบสูงสุด 260,000</code><code>คาดยอดไม่มีโปร 24,000 ขวด</code></div></div><div class="ucr layer"><div class="nm"><i>2</i><span>ตกลงกับคู่ค้า</span></div><p>key account ตกลงกับ buyer แล้วบันทึกเข้าระบบ แทนการเก็บในอีเมล</p><div class="dt"><code>PROMO-GT-04</code><code>฿5/ขวด · ≤ 40,000</code><code>ค่าวางชั้น 60,000</code></div></div><div class="ucr layer"><div class="nm"><i>3</i><span>ทำโปรหน้าร้าน</span></div><p>ยอดขายหน้าร้านมาจาก partner portal ของคู่ค้า เข้า data warehouse ทุกวัน</p><div class="dt"><code>ช่วงโปร 36,000 ขวด</code><code>หลังโปร 4,000 ขวด</code></div></div><div class="ucr layer"><div class="nm"><i>4</i><span>รับใบหัก</span></div><p>ใบหักเข้ามาที่บัญชีลูกหนี้ใน ERP พร้อมเอกสารแนบจากคู่ค้า</p><div class="dt"><code>ใบหัก DN-7731</code><code>260,000</code></div></div><div class="ucr layer"><div class="nm"><i>5</i><span>ตรวจและปิด</span></div><p>ปิดรายการที่ตรง และเปิดเรื่องโต้แย้งส่วนที่ไม่ตรง</p><div class="dt"><code>ยอมรับ 240,000</code><code>โต้แย้ง 20,000</code></div></div><div class="ucr layer"><div class="nm"><i>6</i><span>วัดผลโปร</span></div><p>สรุปผลหลังจบโปรทุกครั้ง ไม่รอสิ้นเดือน</p><div class="dt"><code>ยอดเพิ่ม 12,000 ขวด</code><code>฿20 ต่อขวดที่เพิ่ม</code></div></div></div><div class="ucg"><h3>TH8 Engine · ส่วนที่อ่าน ตัดสิน และคุม</h3><div class="ucr core"><div class="nm"><span class="ms" aria-hidden="true">menu_book</span><span>Context</span></div><p>เก็บข้อตกลงเป็นตารางเงื่อนไข และจับคู่รหัสสินค้าคู่ค้ากับรหัสเรา</p><div class="dt"><code>ช่วงโปร 4 สัปดาห์</code><code>884512 ↔ GT500</code></div></div><div class="ucr core"><div class="nm"><span class="ms" aria-hidden="true">smart_toy</span><span>Agents</span></div><p>อ่านใบหักและไฟล์ยอดขายที่รูปแบบต่างกันตามคู่ค้า แล้วเสนอว่าใบหักเป็นของโปรไหน</p><div class="dt"><code>เสนอ: DN-7731 → PROMO-GT-04</code></div></div><div class="ucr core"><div class="nm"><span class="ms" aria-hidden="true">rule</span><span>Rules</span></div><p>นับเฉพาะยอดในช่วงโปร ไม่เกินเพดาน ค่าวางชั้นจ่ายครั้งเดียว</p><div class="dt"><code>36,000 × 5 + 60,000 = 240,000</code><code>เกิน 20,000</code></div></div><div class="ucr core"><div class="nm"><span class="ms" aria-hidden="true">insights</span><span>Insights</span></div><p>คำนวณยอดขายที่เพิ่มต่อบาทจากข้อมูลที่ตรวจแล้ว</p><div class="dt"><code>(36,000 − 24,000) ขวด</code><code>240,000 ÷ 12,000 = ฿20</code></div></div><div class="ucr spine"><div class="nm"><span class="ms" aria-hidden="true">admin_panel_settings</span><span>Control</span></div><p>ส่งส่วนต่างให้คนตัดสิน และเก็บหลักฐานทุกชิ้นที่ใช้ตัดสิน</p><div class="dt"><code>รอตัดสิน: key account + AR</code><code>log: ใบหัก + ไฟล์ + กติกา v1</code></div></div></div><div class="ucg"><h3>เสาที่ตัดผ่าน และการวัดผล</h3><div class="ucr pillar"><div class="nm"><span class="ms" aria-hidden="true">database</span><span>Data</span></div><p>รหัสสินค้าตรงกันและยอดขายเข้าทันเวลา ไม่อย่างนั้นทุกขั้นหลังจากนี้ผิด</p><div class="dt"><code>ยอดขายเข้าทุกวัน</code><code>รหัสที่ยังไม่จับคู่: 0</code></div></div><div class="ucr pillar"><div class="nm"><span class="ms" aria-hidden="true">gavel</span><span>Governance</span></div><p>key account เป็นเจ้าของข้อตกลง บัญชีเป็นเจ้าของกติกาตรวจ</p><div class="dt"><code>เจ้าของข้อตกลง: key account</code><code>เจ้าของกติกา: AR</code></div></div><div class="ucr pillar"><div class="nm"><span class="ms" aria-hidden="true">warning</span><span>Risk</span></div><p>ถ้าไม่ตรวจจะจ่ายเกิน ถ้าโต้แย้งผิดจะเสียความสัมพันธ์กับคู่ค้า</p><div class="dt"><code>จ่ายเกินที่กันได้ 20,000</code><code>โต้แย้งผิด: ต้องวัดก่อน</code></div></div><div class="ucr loop"><div class="nm"><span class="ms" aria-hidden="true">savings</span><span>Value</span></div><p>วัดจำนวนวันปิดใบหัก และสัดส่วน trade spend ต่อยอดขาย เทียบกับก่อนเริ่ม</p><div class="dt"><code>วันปิดใบหัก: ต้องวัดก่อน</code><code>trade spend ÷ ยอดขาย: ต้องวัดก่อน</code></div></div></div><div class="ucres"><span class="ms" aria-hidden="true">task_alt</span><div><b>ผลในตัวอย่าง: จ่ายตามข้อตกลง ฿240,000 และรู้ว่าโปรได้ยอดเพิ่ม ฿20 ต่อขวด</b><p>ส่วนเกิน ฿20,000 ส่งให้คนตัดสินพร้อมหลักฐาน และผลโปรพร้อมใช้ในการวางแผนรอบหน้าทันทีหลังจบแคมเปญ</p></div></div></div></section>
+<section class="band"><div class="in"><h2>เริ่มทำงานกับ TH8 แบบเล็ก แล้ววัด</h2><div class="ladder" style="--n:4"><div><span class="lv">ขั้น 1</span><b>Workflow Check</b><p>ฟรี 45 นาที โปรหนึ่งแคมเปญ ดูว่าขั้นไหนติด</p></div><div><span class="lv">ขั้น 2</span><b>Diagnostic</b><p>ไล่ trade spend หนึ่งคู่ค้า หาคอขวด baseline และทะเบียนกติกา</p></div><div class="hot"><span class="lv">ขั้น 3</span><b>Pilot Sprint</b><p>4 สัปดาห์ ตรวจใบหักของคู่ค้าหนึ่งรายในงานจริง</p></div><div><span class="lv">ขั้น 4</span><b>Adoption Coach</b><p>ขยายไปคู่ค้ารายถัดไป ทีมใช้แม่แบบต่อเองได้</p></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="cta"><div><p class="big">ถ้าคู่ค้าขอขยายโปรพรุ่งนี้ ทีมคุณตัดสินด้วยตัวเลขชุดไหน?</p><p class="sm">เล่าโปรหนึ่งแคมเปญให้ฟัง แล้วเราดูด้วยกันว่าควรเริ่มที่ขั้นไหน</p></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div><p class="foot">TH8 Engine เป็นแนวคิดการออกแบบของ TH8 (ความเห็น) ไม่ใช่ซอฟต์แวร์สำเร็จรูป ใน Pilot ใช้เครื่องมือที่องค์กรอนุมัติเป็นหลัก · โปรชาเขียว ใบหัก และตัวเลขทั้งหมดเป็นกรณีสมมติ ไม่ใช่ข้อมูลลูกค้า · TH8 · วัดก่อน ค่อยขยาย · th8.ai</p></div></section>
+<script type="application/json" id="cfg">{"nodes": {"pl": {"kind": "layer", "col": 2, "rows": [1, 1], "no": "1", "name": "วางแผนโปร", "sub": "งบ · เป้ายอดขาย · กลไกโปร", "q": "เงินก้อนนี้ควรลงกับโปรแบบไหน กับคู่ค้ารายไหน", "what": "Trade marketing กับ FP&A ตั้งงบ trade spend เลือกกลไก เช่น ลดราคา ของแถม ค่าวางชั้นพิเศษ และคาดยอดขายถ้าไม่มีโปร", "ex": "โปรซื้อ 2 ลดเพิ่ม ชาเขียวขวด 500 ml 4 สัปดาห์ งบสูงสุด ฿260,000 คาดว่าถ้าไม่มีโปรจะขายได้ 24,000 ขวด", "links": ["ctx", "val", "gov"]}, "ag": {"kind": "layer", "col": 2, "rows": [2, 2], "no": "2", "name": "ตกลงกับคู่ค้า", "sub": "ข้อตกลงกับ buyer ของคู่ค้า", "q": "ตกลงอะไรกันไว้ และเขียนไว้ที่ไหน", "what": "Key account ตกลงเงื่อนไขกับ buyer (ผู้ซื้อของฝั่งคู่ค้า) ใน JBP หรือข้อตกลงรายแคมเปญ มักอยู่ในอีเมลหรือ PDF", "ex": "ลด ฿5 ต่อขวดที่ขายในช่วงโปร ไม่เกิน 40,000 ขวด และค่าวางชั้นพิเศษ ฿60,000 ทั้งแคมเปญ", "links": ["ctx", "rul", "gov"]}, "ex": {"kind": "layer", "col": 2, "rows": [3, 3], "no": "3", "name": "ทำโปรหน้าร้าน", "sub": "ราคา · ชั้นวาง · ยอดขายหน้าร้าน", "q": "โปรเกิดจริงตามที่ตกลงไหม ขายได้เท่าไร", "what": "คู่ค้าทำโปรตามช่วงเวลา ยอดขายหน้าร้าน (sell-out) ส่งมาทาง partner portal หรือไฟล์ ใช้รหัสสินค้าของคู่ค้า", "ex": "ยอดขายหน้าร้านในช่วงโปร 36,000 ขวด และสัปดาห์หลังโปรจบอีก 4,000 ขวด", "links": ["agt", "dat"]}, "cl": {"kind": "layer", "col": 2, "rows": [4, 4], "no": "4", "name": "รับใบหัก", "sub": "คู่ค้าหักค่าโปรจากยอดที่ต้องจ่าย", "q": "ใบหักใบนี้มาจากโปรไหน ยอดถูกไหม", "what": "คู่ค้าออกใบหักหรือใบลดหนี้ แล้วหักจากเงินที่ต้องจ่ายเรา ทีมบัญชีลูกหนี้เห็นแค่ยอดรวม ไม่เห็นข้อตกลง", "ex": "ใบหัก ฿260,000 = 40,000 ขวด × ฿5 + ค่าวางชั้น ฿60,000", "links": ["agt", "rul", "rsk"]}, "st": {"kind": "layer", "col": 2, "rows": [5, 5], "no": "5", "name": "ตรวจและปิด", "sub": "ยอมรับ หรือโต้แย้งกับคู่ค้า", "q": "จะยอมรับยอดนี้ หรือโต้แย้งส่วนไหน", "what": "เทียบใบหักกับข้อตกลงและยอดขายหน้าร้าน แล้วปิดรายการในบัญชีลูกหนี้ ส่วนที่ไม่ตรงส่งกลับให้ key account คุยกับคู่ค้า", "ex": "ยอมรับ ฿240,000 และโต้แย้ง ฿20,000 ที่มาจากยอดหลังโปรจบ", "links": ["rul", "ctl", "gov"]}, "ev": {"kind": "layer", "col": 2, "rows": [6, 6], "no": "6", "name": "วัดผลโปร", "sub": "ยอดขายที่เพิ่มต่อเงินที่จ่าย", "q": "โปรนี้คุ้มไหม ปีหน้าทำอีกไหม", "what": "เทียบยอดขายจริงกับยอดที่คาดว่าจะขายได้ถ้าไม่มีโปร แล้วหารด้วยเงินที่จ่ายจริง ใช้ตัวเลขชุดเดียวกันทั้งขาย การตลาด และการเงิน", "ex": "ขายเพิ่มจาก 24,000 เป็น 36,000 ขวด จ่ายจริง ฿240,000 เท่ากับ ฿20 ต่อขวดที่เพิ่มขึ้น", "links": ["ins", "val"]}, "ctx": {"kind": "core", "col": 3, "rows": [1, 2], "icon": "menu_book", "name": "Context", "sub": "ข้อตกลงกลายเป็นข้อมูล", "q": "ระบบรู้ไหมว่าโปรนี้ตกลงอะไรกับใคร", "what": "บันทึกแผนโปรและข้อตกลงเป็นข้อมูลที่มีโครงสร้าง ก่อนแคมเปญเริ่ม พร้อมจับคู่รหัสสินค้าคู่ค้ากับรหัสของเรา", "ex": "ข้อตกลง PROMO-GT-04: ฿5/ขวด · ไม่เกิน 40,000 ขวด · ช่วงโปร 4 สัปดาห์ · ค่าวางชั้น ฿60,000", "links": ["pl", "ag", "dat"]}, "agt": {"kind": "core", "col": 3, "rows": [3, 4], "icon": "smart_toy", "name": "Agents", "sub": "อ่านไฟล์และใบหัก ไม่ตัดสินเอง", "q": "ใครอ่านไฟล์ยอดขายกับใบหักเป็นร้อยใบ", "what": "agent อ่านไฟล์ยอดขายหน้าร้านและใบหักที่รูปแบบต่างกันตามคู่ค้า ดึงยอด ช่วงเวลา และรหัสสินค้า แล้วเสนอว่าใบหักนี้เป็นของโปรไหน", "ex": "อ่านใบหัก ฿260,000 แล้วจับคู่กับ PROMO-GT-04 และยอดขาย 36,000 ขวดในช่วงโปร", "links": ["ex", "cl", "rul"]}, "rul": {"kind": "core", "col": 3, "rows": [5, 5], "icon": "rule", "name": "Rules", "sub": "เทียบใบหักกับข้อตกลง", "q": "ยอดที่ถูกต้องตามข้อตกลงคือเท่าไร", "what": "กติกาในตารางตัดสินใจที่บัญชีอ่านและแก้เองได้ เช่น นับเฉพาะยอดในช่วงโปร เพดานจำนวน ค่าวางชั้นจ่ายครั้งเดียว", "ex": "36,000 × ฿5 + ฿60,000 = ฿240,000 · ใบหักเกินมา ฿20,000", "links": ["ag", "st", "gov"]}, "ins": {"kind": "core", "col": 3, "rows": [6, 6], "icon": "insights", "name": "Insights", "sub": "promotion ROI ชุดเดียว", "q": "ตัวเลขชุดไหนที่ทุกฝ่ายยอมรับ", "what": "คำนวณยอดขายที่เพิ่มต่อบาทจากข้อมูลที่ผ่านการตรวจแล้ว ใช้เป็นตัวเลขเดียวในการประชุมแผนกับคู่ค้า", "ex": "฿20 ต่อขวดที่เพิ่ม ให้การเงินเทียบกับกำไรต่อขวดที่รับรองไว้", "links": ["ev", "val", "dat"]}, "ctl": {"kind": "spine", "col": 4, "icon": "admin_panel_settings", "label": "Control · คุมทุกขั้น", "name": "Control", "sub": "สิทธิ์ · ประตูอนุมัติ · log กลาง", "q": "ใครตัดสินว่าจะโต้แย้งคู่ค้า", "what": "ทุกการตรวจและทุกการตัดสินถูกบันทึก agent ไม่ติดต่อคู่ค้าและไม่ลงบัญชีเอง เรื่องที่แตะความสัมพันธ์กับคู่ค้าให้คนตัดสิน", "ex": "ส่ง ฿20,000 ให้ key account กับบัญชีลูกหนี้ตัดสิน · log เก็บใบหัก ไฟล์ยอดขาย และกติกาที่ใช้", "links": ["gov", "rsk", "st"]}, "val": {"kind": "loop", "col": 1, "icon": "savings", "label": "Value · ผลกลับไปวางแผน", "name": "Value", "sub": "รายได้สุทธิ · กำไร · เงินสด", "q": "เงินโปรปีหน้าควรไปลงตรงไหน", "what": "ผลของแต่ละโปรกลับไปที่การวางแผนรอบหน้า วัดด้วยรายได้สุทธิ กำไร และเงินสดที่กลับเร็วขึ้น ไม่ใช่แค่ความเร็วของงาน", "ex": "เพิ่มงบโปรที่ได้ยอดเพิ่มต่อบาทดี หยุดโปรที่ไม่คุ้ม และไม่จ่าย ฿20,000 ที่เกินข้อตกลง", "links": ["pl", "ev", "rsk"]}, "dat": {"kind": "pillar", "col": 5, "icon": "database", "name": "Data", "q": "ข้อมูลครบ ตรงเวลา รหัสตรงกันไหม", "what": "master data สินค้าและคู่ค้า ยอดขายหน้าร้านรายวันหรือรายสัปดาห์ และข้อตกลง ถ้ารหัสสินค้าไม่ตรงกัน ทุกขั้นหลังจากนี้ผิดหมด", "ex": "รหัสสินค้าคู่ค้า 884512 ↔ รหัสเรา GT500 · ยอดขายเข้า data warehouse ทุกวัน", "links": ["ex", "ctx", "ins"]}, "gov": {"kind": "pillar", "col": 6, "icon": "gavel", "name": "Governance", "q": "ใครเป็นเจ้าของข้อตกลงและกติกา", "what": "key account เป็นเจ้าของข้อตกลง บัญชีเป็นเจ้าของกติกาการตรวจ งบและอำนาจอนุมัติเขียนไว้ก่อนแคมเปญเริ่ม", "ex": "key account ต้องบันทึกข้อตกลงก่อนวันเริ่มโปร · โต้แย้งคู่ค้าต้องได้ความเห็นชอบจาก key account", "links": ["ctl", "rul", "ag"]}, "rsk": {"kind": "pillar", "col": 7, "icon": "warning", "name": "Risk", "q": "เงินรั่วตรงไหน และเสียคู่ค้าตรงไหน", "what": "ความเสี่ยงสองด้าน: จ่ายเกินข้อตกลงเพราะไม่มีใครตรวจ และโต้แย้งผิดจนเสียความสัมพันธ์กับคู่ค้า", "ex": "฿20,000 ที่จ่ายเกินถ้าไม่ตรวจ · ต้องนับด้วยว่าโต้แย้งผิดกี่ครั้ง", "links": ["cl", "ctl", "val"]}}, "trace": [{"ids": ["pl", "gov"], "k": "วางแผนโปร", "txt": "วางโปรซื้อ 2 ลดเพิ่ม ชาเขียว 500 ml 4 สัปดาห์ งบสูงสุด ฿260,000 คาดว่าถ้าไม่มีโปรขายได้ 24,000 ขวด"}, {"ids": ["ag", "ctx"], "k": "บันทึกข้อตกลง", "txt": "Context บันทึกข้อตกลง: ฿5 ต่อขวดที่ขายในช่วงโปร ไม่เกิน 40,000 ขวด และค่าวางชั้น ฿60,000"}, {"ids": ["ex", "dat"], "k": "ยอดขายเข้า", "txt": "ยอดขายหน้าร้านเข้ามาทุกวัน รหัสสินค้าคู่ค้าจับคู่กับรหัสเรา ช่วงโปรขายได้ 36,000 ขวด"}, {"ids": ["cl", "agt"], "k": "agent อ่านใบหัก", "txt": "คู่ค้าส่งใบหัก ฿260,000 agent อ่านแล้วเสนอว่าเป็นของโปร PROMO-GT-04"}, {"ids": ["st", "rul"], "k": "กติกาตัดสิน", "txt": "Rules คำนวณ 36,000 × ฿5 + ฿60,000 = ฿240,000 ใบหักเกินมา ฿20,000 จากยอดหลังโปรจบ"}, {"ids": ["ctl", "gov", "rsk"], "k": "ส่งให้คน", "txt": "Control ส่ง ฿20,000 ให้ key account กับบัญชีตัดสินว่าจะโต้แย้ง agent ไม่ติดต่อคู่ค้าเอง"}, {"ids": ["ev", "ins"], "k": "วัดผลโปร", "txt": "ขายเพิ่ม 12,000 ขวดจากที่คาด จ่ายจริง ฿240,000 เท่ากับ ฿20 ต่อขวดที่เพิ่ม"}, {"ids": ["val", "pl"], "k": "กลับไปวางแผน", "txt": "ผลเข้าแผนรอบหน้าและการประชุมกับคู่ค้า ทุกฝ่ายใช้ตัวเลขชุดเดียวกัน"}], "overview": {"k": "อ่านภาพนี้ยังไง", "h": "ซ้ายคือขั้นของโปร กลางคือ Engine ขวาคือสิ่งที่คุมทุกขั้น", "p": ["หกขั้นสีเทาคืองานที่บริษัททำอยู่แล้ว ตั้งแต่วางแผนจนวัดผล เสาสามต้นทางขวาตัดผ่านทุกขั้น เพราะข้อมูล เจ้าของ และความเสี่ยงไม่ได้อยู่ขั้นเดียว", "แกนสีแดงคือ TH8 Engine: Context เก็บข้อตกลง · Agents อ่านไฟล์ · Rules ตัดสิน · Insights วัดผล · Control คุม · Value ส่งผลกลับไปวางแผน"], "try_k": "ลองเลย", "try_t": "กด \"ไล่โปรหนึ่งแคมเปญ\" หรือแตะขั้นไหนก็ได้"}, "labels": {"play": "ไล่โปรหนึ่งแคมเปญ", "pause": "หยุด", "resume": "เล่นต่อ", "reset": "ดูทั้งภาพ", "hint": "แตะขั้นไหนก็ได้ เพื่อดูว่ามันต่อกับอะไร", "links": "ต่อกับ", "related": "ส่วนที่เกี่ยว", "step": "ขั้น", "prev": "ก่อนหน้า", "next": "ถัดไป", "example": "ในตัวอย่างโปร", "example_tag": "ตัวอย่างสมมติ", "trace": "ไล่โปรหนึ่งแคมเปญ", "across": "ตัดผ่านทุกขั้น", "kinds": {"layer": "ขั้นของโปรโมชัน", "core": "TH8 Engine", "spine": "TH8 Engine", "loop": "TH8 Engine", "pillar": "เสาที่ตัดผ่านทุกขั้น"}}, "grid": {"rows": 6}, "step_ms": 2600}</script>
+<script>
+{
+const C=JSON.parse(document.getElementById('cfg').textContent);
+const N=C.nodes, TRACE=C.trace, L=C.labels;
+const map=document.getElementById('map'), panel=document.getElementById('panel'), tok=document.getElementById('tok'), playBtn=document.getElementById('play');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const els={};
+const icon=n=>`<span class="ms" aria-hidden="true">${esc(n)}</span>`;
+let html='', pr=C.grid.rows+2;
+for(const [id,d] of Object.entries(N)){
+  const r=d.rows?`${d.rows[0]+1}/${d.rows[1]+2}`:'2/'+(C.grid.rows+2);
+  let st=`--c:${d.col};--r:${r}`;
+  const base=`data-id="${esc(id)}" tabindex="0" role="button"`;
+  if(d.kind==='layer') html+=`<div class="n s" ${base} style="${st}"><span class="no">${esc(d.no||'')}</span><b>${esc(d.name)}</b><small>${esc(d.sub||'')}</small></div>`;
+  if(d.kind==='core') html+=`<div class="n eng${d.ghost?' run':''}" ${base} style="${st}"><b>${d.icon?icon(d.icon):''}${esc(d.name)}</b><small>${esc(d.sub||'')}</small></div>`;
+  if(d.kind==='pillar'){ st+=`;--pr:${pr++}`; html+=`<div class="n pil" ${base} style="${st}" data-across="${esc(L.across)}">${d.icon?icon(d.icon):''}<b>${esc(d.name)}</b></div>`; }
+  if(d.kind==='spine') html+=`<div class="n ctl" ${base} style="${st}">${d.icon?icon(d.icon):''}${esc(d.label||d.name)}</div>`;
+  if(d.kind==='loop') html+=`<div class="n val" ${base} style="${st}">${icon('north')}<span class="t">${esc(d.label||d.name)}</span>${d.icon?icon(d.icon):''}</div>`;
+}
+map.insertAdjacentHTML('beforeend',html);
+map.querySelectorAll('.n').forEach(e=>{els[e.dataset.id]=e;});
+const kind=d=>L.kinds[d.kind]||'';
+function setPlay(t,ic){playBtn.innerHTML=icon(ic)+' '+esc(t);}
+let timer=null,i=-1;
+function stop(){ if(timer){clearInterval(timer);timer=null;} setPlay(L.play,'play_arrow'); }
+function show(id){
+  stop(); const d=N[id]; const on=new Set([id,...(d.links||[])]);
+  map.classList.add('dim'); for(const [k,e] of Object.entries(els)) e.classList.toggle('on',on.has(k)); tok.style.opacity=0;
+  panel.innerHTML=`<span class="k">${esc(kind(d))}</span><h3>${esc(d.name)}</h3>${d.q?`<p class="q">${esc(d.q)}</p>`:''}<p>${esc(d.what||'')}</p>${d.ex?`<div class="ex"><b>${esc(L.example)}${L.example_tag?` <span class="tag">${esc(L.example_tag)}</span>`:''}</b>${esc(d.ex)}</div>`:''}${(d.links||[]).length?`<span class="step">${esc(L.links)}</span><div class="chips">${d.links.map(l=>`<button data-go="${esc(l)}">${esc(N[l].name)}</button>`).join('')}</div>`:''}`;
+}
+function overview(){
+  stop(); map.classList.remove('dim'); for(const e of Object.values(els)) e.classList.remove('on'); tok.style.opacity=0;
+  const o=C.overview; panel.innerHTML=`<span class="k">${esc(o.k)}</span><h3>${esc(o.h)}</h3>${o.p.map(x=>`<p>${esc(x)}</p>`).join('')}<div class="ex"><b>${esc(o.try_k)}</b>${esc(o.try_t)}</div>`;
+}
+function moveTok(id){ const e=els[id]; if(!e) return; const m=map.getBoundingClientRect(), r=e.getBoundingClientRect();
+  tok.style.left=(r.left-m.left+r.width/2)+'px'; tok.style.top=(r.top-m.top+Math.min(r.height/2,40))+'px'; tok.style.opacity=1; }
+function stepTo(n){
+  const s=TRACE[n]; const on=new Set(s.ids); map.classList.add('dim');
+  for(const [k,e] of Object.entries(els)) e.classList.toggle('on',on.has(k)); moveTok(s.ids[0]);
+  panel.innerHTML=`<span class="k">${esc(L.trace)}${L.example_tag?` <span class="tag">${esc(L.example_tag)}</span>`:''}</span><span class="step">${esc(L.step)} ${n+1} / ${TRACE.length}</span><div class="prog"><i style="width:${(n+1)/TRACE.length*100}%"></i></div><h3>${esc(s.k)}</h3><p style="font-size:17px;color:var(--ink)">${esc(s.txt)}</p><span class="step">${esc(L.related)}</span><div class="chips">${s.ids.map(l=>`<button data-go="${esc(l)}">${esc(N[l].name)}</button>`).join('')}</div><div class="chips"><button data-nav="-1">${esc(L.prev)}</button><button data-nav="1">${esc(L.next)}</button></div>`;
+}
+function play(){ if(timer){stop();return;} i=-1; const tick=()=>{i++; if(i>=TRACE.length){stop();return;} stepTo(i);}; tick(); timer=setInterval(tick,C.step_ms||2600); setPlay(L.pause,'pause'); }
+map.addEventListener('click',ev=>{const n=ev.target.closest('.n'); if(n) show(n.dataset.id);});
+map.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const n=ev.target.closest('.n'); if(n){ev.preventDefault();show(n.dataset.id);}}});
+panel.addEventListener('click',ev=>{
+  const g=ev.target.closest('[data-go]'); if(g){show(g.dataset.go);return;}
+  const v=ev.target.closest('[data-nav]'); if(v){ if(timer){clearInterval(timer);timer=null;setPlay(L.resume,'play_arrow');} i=Math.max(0,Math.min(TRACE.length-1,(i<0?0:i)+Number(v.dataset.nav))); stepTo(i); }
+});
+playBtn.addEventListener('click',play);
+document.getElementById('reset').addEventListener('click',overview);
+const ro=new ResizeObserver(()=>{ if(i>=0 && tok.style.opacity==='1') moveTok(TRACE[i].ids[0]); }); ro.observe(map);
+overview();
+}
+</script>
+</body>
+</html>

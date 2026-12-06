@@ -172,6 +172,8 @@ tags: [#enterprise-architecture, #EA-operating-model, #governance, #architecture
 - [[hub-enterprise-architecture]]
 
 ---
+- [[2026-12-02-ea-reference-model-smart-manufacturing]] — ฐานรากของภาพคือกลไกการทำงานของทีม EA
+- [[2026-12-02-ea-reference-model-cj-express]] — ฐานรากคือกลไกการทำงานของทีม EA
 
 ## ภาคผนวก
 

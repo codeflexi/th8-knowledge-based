@@ -5,7 +5,7 @@ source_date: 2026-11-08
 captured: 2026-11-16
 type: video
 tags: [#AI-agent, #agentic-SDLC, #developer-productivity, #change-management, #value-stream-mapping, #MCP, #GitHub-Copilot]
-related: [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-traditional-vs-agentic-development]]
+related: [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-12-04-sdlc-to-adlc-artifact-chain]]
 ---
 
 # Levi Strauss — 17 agents ใน SDLC เดียว ออกแบบ process ใหม่ก่อนใส่มอเตอร์ใหม่
@@ -193,6 +193,7 @@ related: [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-16-ai
 - [[2026-11-16-claude-code-data-engineer]] — แนวคิดเดียวกันฝั่ง data engineering: skill, knowledge log, คนตัดสิน
 - [[2026-11-17-traditional-vs-agentic-development]] — กรณีจริงของ agentic SDLC: วาดกระบวนการใหม่ก่อนใส่ agent และคนอนุมัติที่ spec กับ merge
 - [[2026-11-23-ai-quality-engineering-lifecycle]] — ตัวอย่างวงจร QA ที่ใช้ AI ช่วยใน SDLC
+- [[2026-12-04-sdlc-to-adlc-artifact-chain]] — กรณีจริงที่คนอนุมัติแค่ spec กับ merge ตรงกับขั้น Design และ Deploy ของภาพนี้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

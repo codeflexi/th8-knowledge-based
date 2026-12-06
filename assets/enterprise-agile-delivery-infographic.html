@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise Agile Delivery Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: nested rings like an org seating plan — the Scrum core in the middle, the build ring, the control ring and the business-and-run ring around it; then the six connection types, the 8-step lifecycle and the three rules. */
+:root{--bg:#f5f5fb;--paper:#ffffff;--ink:#1f2346;--muted:#5d6180;--rule:#dcdcea;
+ --a:#5b5bd6;--a-soft:#ebebfb;--b:#1f9a8a;--b-soft:#e0f4f1;--c:#c46a2b;--c-soft:#fbede2;--alert:#d23f5a;--alert-soft:#fbe5ea}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14152a;--paper:#1c1e36;--ink:#e9eaf7;--muted:#a7aac6;--rule:#30335a;
+ --a:#a4a4f5;--a-soft:#262850;--b:#72d6c8;--b-soft:#173733;--c:#f0ac7b;--c-soft:#3a2818;--alert:#f597a9;--alert-soft:#3d1f29; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#14152a;--paper:#1c1e36;--ink:#e9eaf7;--muted:#a7aac6;--rule:#30335a;
+ --a:#a4a4f5;--a-soft:#262850;--b:#72d6c8;--b-soft:#173733;--c:#f0ac7b;--c-soft:#3a2818;--alert:#f597a9;--alert-soft:#3d1f29; color-scheme: dark; }
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400;margin-top:2px}
+.hero{display:grid;gap:10px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--a);font-weight:600}
+.hero h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.15;text-wrap:balance}
+.hero h1 .en{font-size:.5em;margin-top:6px}
+.hero p{margin:0;font-size:17px;max-width:64ch}
+.rings{margin-top:8px;border:2px solid var(--c);border-radius:22px;padding:14px;background:var(--c-soft);display:grid;gap:10px}
+.ring{border-radius:18px;padding:14px;display:grid;gap:10px}
+.r2{border:2px solid var(--alert);background:var(--alert-soft)}
+.r3{border:2px solid var(--b);background:var(--b-soft)}
+.core{border:2px dashed var(--a);background:var(--paper);border-radius:14px;padding:14px;display:grid;gap:8px;text-align:center}
+.lab{font-size:13px;font-weight:700;letter-spacing:.06em}
+.lab .en{display:inline;margin-left:6px;letter-spacing:0;font-weight:400}
+.r1 .lab{color:var(--c)}.r2>.lab{color:var(--alert)}.r3>.lab{color:var(--b)}.core .lab{color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chips span{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:5px 9px;font-size:13.5px}
+.chips span small{display:block;color:var(--muted);font-size:11.5px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio div{border-radius:10px;background:var(--a-soft);padding:8px;font-size:13px}
+.trio b{display:block;font-size:15px}
+.dev{font-size:13.5px;color:var(--muted)}
+.lines{overflow-x:auto}
+.lines table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.lines th,.lines td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.lines th{font-size:12.5px;color:var(--muted);font-weight:600}
+.ln{display:inline-block;width:46px;height:0;border-top:3px solid;vertical-align:middle;margin-right:8px}
+.l-dir{border-color:var(--alert)}.l-col{border-color:var(--a)}.l-con{border-color:var(--muted);border-top-style:dashed}
+.l-app{border-color:var(--b)}.l-esc{border-color:var(--ink)}.l-hand{border-color:#3fb0c9;border-top-style:dotted}
+.lines td .en{font-size:12.5px}
+.life{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;position:relative}
+.life div{display:grid;gap:4px;justify-items:center;text-align:center;font-size:13px}
+.life .n{width:34px;height:34px;border-radius:50%;border:2px solid var(--a);display:grid;place-items:center;font-weight:700;color:var(--a);background:var(--paper)}
+.life b{font-size:15px}
+.life .w{font-size:12px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rules div{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+.rules b{display:block;font-size:18px;margin-bottom:4px}
+.warn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.warn div{font-size:15px}
+.warn h3{margin:0 0 6px;font-size:17px}
+.close{font-size:18px;font-weight:600;border-left:4px solid var(--a);padding:6px 0 6px 14px}
+.src{font-size:13px;color:var(--muted)}
+@media (max-width:820px){
+ .trio{grid-template-columns:1fr}
+ .life{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}
+ .rules,.warn{grid-template-columns:1fr}
+ .rings,.ring{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">ENTERPRISE AGILE · DELIVERY MODEL</span>
+  <h1>แกน Scrum เล็ก รอบนอกกว้าง<span class="en">Agile in the enterprise goes beyond PO, SM and Developers</span></h1>
+  <p>ทีมพัฒนาเร็วได้ก็จริง แต่จะขึ้นระบบได้เร็วแค่ไหนขึ้นกับบทบาทรอบนอก: ใครสั่งทิศ ใครอนุมัติ ใครรับช่วงดูแล<span class="en">Delivery speed depends on the roles around the team: who directs, who approves, who takes over.</span></p>
+  <div class="rings" aria-label="วงบทบาทรอบแกนกลาง">
+    <span class="lab r1">ธุรกิจและการดูแลระบบ<span class="en">Business · Operations · Other key roles</span></span>
+    <div class="chips"><span>Executive Sponsor</span><span>Steering Committee</span><span>Business Owner</span><span>Process Owner</span><span>End User</span><span>Application Owner</span><span>Service Desk · Incident · Problem</span><span>NOC / SOC</span><span>HR · Training &amp; Change</span><span>Arch. Review Board</span><span>Internal Audit · Regulator</span></div>
+    <div class="ring r2">
+      <span class="lab">ควบคุมและทรัพยากร<span class="en">Control &amp; resourcing</span></span>
+      <div class="chips"><span>PMO · Program Manager</span><span>Security · InfoSec · Pen Tester</span><span>Operational Risk · IT Risk</span><span>Compliance · Legal / Privacy</span><span>Finance · Procurement</span><span>Engineering Manager</span></div>
+      <div class="ring r3">
+        <span class="lab">ช่วยสร้าง<span class="en">Build ring</span></span>
+        <div class="chips"><span>Product Manager · BA · SA<small>Product &amp; Analysis</small></span><span>UX Research · UI/UX<small>Product &amp; Analysis</small></span><span>Solution · Enterprise · Data · Security Architect<small>Solution Architecture</small></span><span>QA · Test Automation · Perf · UAT<small>Quality Assurance</small></span><span>DevOps · SRE · Platform · Release<small>DevOps &amp; Infrastructure</small></span></div>
+        <div class="core">
+          <span class="lab">แกนกลาง · Delivery Core + Development Team</span>
+          <div class="trio">
+            <div><b>Product Owner</b>สร้างอะไรก่อน backlog และลำดับ</div>
+            <div><b>Project Manager</b>ขอบเขต เวลา ต้นทุน ความเสี่ยง</div>
+            <div><b>Scrum Master</b>วิธีทำงาน ปลดสิ่งกีดขวาง</div>
+          </div>
+          <span class="dev">Development Team: Tech Lead · Backend · Frontend · Mobile · Full-stack · Integration · Data Engineer · DBA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="src">การจัดกลุ่มเป็นวงเป็นการตีความเพื่ออ่านง่าย ภาพต้นฉบับจัดเป็นตาราง 11 กลุ่มรอบแกนกลาง <span class="tag">ความเห็น</span></p>
+</section>
+
+<section>
+  <h2>เส้นเชื่อมหกแบบ<span class="en">Six kinds of connection</span></h2>
+  <div class="lines"><table>
+    <thead><tr><th>เส้น</th><th>ความหมาย</th><th>ตัวอย่างในภาพ</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ln l-dir"></span>สั่งทิศ<span class="en">Direction</span></td><td>ทิศทาง ลำดับความสำคัญ ความต้องการธุรกิจ</td><td>ผู้บริหารธุรกิจ → Delivery Core</td></tr>
+      <tr><td><span class="ln l-col"></span>ร่วมมือ<span class="en">Collaboration</span></td><td>ทำงานข้างกัน</td><td>PO ↔ PM ↔ SM · QA ↔ Dev · Dev ↔ DevOps</td></tr>
+      <tr><td><span class="ln l-con"></span>ปรึกษา<span class="en">Consultation</span></td><td>ให้ความเห็น ไม่ได้ตัดสิน</td><td>Governance → Solution Architecture</td></tr>
+      <tr><td><span class="ln l-app"></span>อนุมัติ<span class="en">Approval</span></td><td>ต้องผ่านก่อนไปต่อ</td><td>Security, Risk &amp; Compliance → QA "ทุก gate"</td></tr>
+      <tr><td><span class="ln l-esc"></span>รายงาน / ยกระดับ<span class="en">Escalation / reporting</span></td><td>ความคืบหน้าและปัญหาขึ้นไปหาผู้ตัดสิน</td><td>Delivery Core → ผู้บริหาร · Audit → DevOps</td></tr>
+      <tr><td><span class="ln l-hand"></span>ส่งมอบ<span class="en">Handover</span></td><td>ส่งต่อความรับผิดชอบ</td><td>Development Team → Operations</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">หัวใจคือแยก "ปรึกษา" ออกจาก "อนุมัติ" ถ้าทุกกลุ่มกลายเป็นผู้อนุมัติ Agile จะกลับไปช้าเหมือนเดิม <span class="tag">ความเห็น</span></p>
+</section>
+
+<section>
+  <h2>วงจร 8 ขั้น<span class="en">Agile SDLC, with feedback every sprint</span></h2>
+  <div class="life">
+    <div><span class="n">1</span><b>Initiate</b><span class="w">ไอเดียและ business case</span></div>
+    <div><span class="n">2</span><b>Plan</b><span class="w">วางแผนและ backlog</span></div>
+    <div><span class="n">3</span><b>Design</b><span class="w">สถาปัตยกรรมและออกแบบ</span></div>
+    <div><span class="n">4</span><b>Build</b><span class="w">พัฒนาเป็น sprint</span></div>
+    <div><span class="n">5</span><b>Test</b><span class="w">SIT, UAT, performance, security</span></div>
+    <div><span class="n">6</span><b>Release</b><span class="w">deploy ขึ้น production</span></div>
+    <div><span class="n">7</span><b>Operate</b><span class="w">hypercare และดูแล</span></div>
+    <div><span class="n">8</span><b>Close</b><span class="w">PIR ส่งมอบ วัดประโยชน์</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สามหลักที่ทำให้เร็วและคุมได้<span class="en">Fast and in control</span></h2>
+  <div class="rules">
+    <div><b>ขอบเขตชัด</b>แต่ละกลุ่มรู้ว่าตัวเองรับผิดชอบอะไร และไม่รับผิดชอบอะไร<span class="en">Clear boundaries</span></div>
+    <div><b>เจ้าของเดียวต่อการตัดสินใจ</b>ทุกเรื่องมีผู้ตัดสินคนเดียว เช่น PO ตัดสินลำดับงาน PM ดูงบและความเสี่ยง<span class="en">One owner per decision</span></div>
+    <div><b>ตรวจอย่างอิสระ</b>security, internal audit และ regulator ตรวจแยกจากทีมที่สร้าง<span class="en">Independent assurance</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สองจุดที่ต้องระวัง<span class="en">Two things to check</span></h2>
+  <div class="warn">
+    <div><h3>PM ไม่อยู่ใน Scrum Guide</h3>Scrum Guide 2020 มีแค่ Product Owner, Scrum Master และ Developers ภาพเพิ่ม Project Manager เป็นการปรับแบบองค์กร ต้องเขียนให้ชัดว่า PO กับ PM ใครตัดสินเรื่องอะไร ไม่งั้นจะมีเจ้าของสองคน</div>
+    <div><h3>CAB ไม่ต้องรับทุก release</h3>ITIL 4 เปลี่ยนเป็น change enablement ให้ผู้อนุมัติตามระดับความเสี่ยง การเปลี่ยนแปลงมาตรฐานที่เสี่ยงต่ำอนุมัติล่วงหน้าได้ ถ้าทุก release ต้องรอ CAB รายเดือน ความเร็วของ sprint จะหายไป</div>
+  </div>
+</section>
+
+<section>
+  <p class="close">ใส่ชื่อคนจริงลงในทุกบทบาท แล้วหาว่าบทบาทไหนว่าง และเรื่องไหนมีเจ้าของสองคน<span class="en">Put real names on every role; find the gaps and the double owners.</span></p>
+  <p>มีเคล็ดลับในภาพด้วย: ลดการพึ่งคนสำคัญคนเดียวด้วยการทำงานคู่ เขียนเอกสาร และฝึกข้ามสาย</p>
+</section>
+<p class="src">สรุปจากภาพ "Enterprise Agile Delivery Model" (ผู้เขียนไม่ระบุในภาพ) · ตรวจกับ Scrum Guide 2020 และเอกสาร ITIL 4 change enablement เมื่อ 1 ธ.ค. 2026</p>
+</main>
+
+</body>
+</html>

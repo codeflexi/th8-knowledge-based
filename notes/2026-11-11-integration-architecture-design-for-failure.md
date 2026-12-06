@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: infographic
 tags: [#integration-architecture, #event-driven, #reliability, #enterprise-architecture, #API]
-related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-ai-agent-context-types]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-23-kafka-llm-event-driven-backbone]]
+related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-ai-agent-context-types]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-kafka-consumption-patterns]]
 ---
 
 # Integration architecture — ออกแบบทางพัง ไม่ใช่แค่ต่อ API
@@ -183,6 +183,7 @@ Clients/Channels → API Gateway → Integration Layer → Event Bus / Message B
 - [[2026-11-17-integration-to-autonomous-orchestration]] — ภาพนี้ต่อจาก design for failure ไปสู่การให้ระบบแก้ข้อยกเว้นเอง
 - [[2026-11-18-supply-chain-platform-integration]] — วิธีออกแบบ integration ชั้นกลางให้ทนเมื่อระบบใดระบบหนึ่งล่ม
 - [[2026-11-23-kafka-llm-event-driven-backbone]] — DLQ, retry และ idempotency คือการออกแบบทางพัง
+- [[2026-12-03-kafka-consumption-patterns]] — retry, DLQ และ idempotency เป็นเรื่องออกแบบให้พังอย่างปลอดภัย
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

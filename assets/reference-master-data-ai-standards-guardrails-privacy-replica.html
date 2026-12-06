@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data AI Privacy Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec — four posters stacked, source colours fixed (all light sources; fixed palette in both themes).
+   P1 Reference vs Master (white): navy title pill + navy subtitle; two boxes L blue (#1f5fae head) / R green (#1e7a45 head), big navy "+" between; each has definition, 3-column examples with icons, purpose with check. Orange-cream band "How do they work together?" navy pill: person icon · record box · brace · two code chips · brace · two result lines. Bottom 3 boxes: red (poorly managed) · lavender (focus, target icon, green checks) · green (key takeaway, bulb). Navy question bar with chat icon.
+   P2 6 AI standards (cream): title black with yellow highlight on "AI GOVERNANCE"; italic subtitle. Grid areas osfi|iso27|iso42 / osfi|wheel|iso42 / sb53|wheel|nist / sb53|euai|nist. Each box: type caps label, yellow name pill, text, white "Ask:" box, green-bordered or yellow-bordered chips. Wheel: green centre circle "YOUR AI" + shield, ring of 6 segment labels alternating yellow/green.
+   P3 AI guardrails (pale aqua): eyebrow caps; title navy "AI" + teal "GUARDRAILS"; subtitle; 2×4 cards with number circle, icon, title, text, teal pill; navy bottom bar with shield.
+   P4 50 privacy controls (cream): big purple "50" + title; italic subtitle pill; purple-bordered pill line. Grid of ten coloured lines around three hubs (Governance top centre, Operational left, Risk & Assurance right), callouts with arrows, author footer + yellow quote box. Photo of author and train illustration not reproduced. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9ebee;color:#15202b;font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em;flex:none}
+.en{display:block;font-size:.8em;opacity:.72;font-weight:400}
+.page{max-width:1200px;margin:0 auto;padding:24px max(16px,3vw) 40px;display:grid;gap:28px}
+.intro{font-size:14px;color:#4b5563;margin:0}
+.poster{border-radius:10px;overflow:hidden;border:1px solid #c9cdd4}
+.credit{font-size:12.5px;color:#4b5563;padding:10px 16px;background:#fff;border-top:1px solid #d6dbe1;margin:0}
+ul{margin:0;padding-left:18px}
+/* ---------- P1 ---------- */
+.p1{background:#fff;padding:18px}
+.p1 .tt{text-align:center}
+.p1 .tt h2{display:inline-block;margin:0;background:#14315f;color:#fff;border-radius:10px;padding:6px 22px;font-size:clamp(22px,3.4vw,32px)}
+.p1 .tt h2 .en{font-size:.5em}
+.p1 .tt p{margin:6px 0 0;color:#14315f;font-weight:700;font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);gap:10px;margin-top:14px;align-items:stretch}
+.bx{border:2px solid var(--k);border-radius:10px;overflow:hidden;background:var(--s);display:flex;flex-direction:column}
+.bx .hd{background:var(--k);color:#fff;text-align:center;padding:8px}
+.bx .hd b{display:block;font-size:24px}
+.bx .hd span{font-size:16px;font-weight:600}
+.bx .df{text-align:center;padding:10px 14px 4px;font-weight:600}
+.ex{margin:8px 12px;background:color-mix(in srgb,var(--k) 12%,#fff);border-radius:8px;padding:8px}
+.ex>b{font-size:16px;color:var(--k)}
+.ex3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:13px}
+.ex3>div{padding:6px 4px}
+.ex3>div+div{border-left:1px solid #c9d3df}
+.ex3 .ms{font-size:32px;color:var(--k)}
+.ex3 b{display:block;font-size:13.5px}
+.pur{display:flex;gap:10px;align-items:center;padding:8px 16px 12px;font-size:14px}
+.pur .ms{color:#1e7a45;font-size:26px}
+.plus{display:grid;place-items:center;font-size:56px;color:#14315f;font-weight:700}
+.tog{margin-top:14px;border:1.5px solid #e9b98a;background:#fdf3e7;border-radius:10px;padding:22px 14px 12px;position:relative;display:grid;grid-template-columns:60px minmax(0,1.2fr) 20px minmax(0,.9fr) 20px minmax(0,1.4fr);gap:10px;align-items:center}
+.tog .lbl{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#14315f;color:#fff;border-radius:999px;padding:4px 18px;font-weight:700;white-space:nowrap;font-size:15px}
+.tog .who .ms{font-size:52px;color:#1f5fae}
+.tog .rec{background:#e5eefb;border:1px solid #9ab7e0;border-radius:8px;padding:8px 10px;font-size:14px}
+.tog .br{font-size:40px;color:#14315f;text-align:center;font-weight:300}
+.tog .chips{display:grid;gap:6px}.tog .chips span{background:#e5eefb;border:1px solid #9ab7e0;border-radius:6px;padding:3px 8px;font-size:13.5px;font-weight:600}
+.tog .res{font-weight:700;font-size:15px}
+.tog .res .g{color:#1e7a45}.tog .res .bl{color:#1f5fae}
+.bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.bot>div{border:1.5px solid var(--k);background:var(--s);border-radius:10px;padding:10px 12px}
+.bot h3{margin:0 0 6px;text-align:center;font-size:17px;color:#15202b}
+.bot .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px}
+.bot .in>.ms{font-size:46px;color:var(--k)}
+.bot .ck{list-style:none;padding:0}.bot .ck li::before{content:"✓ ";color:#1e9e50;font-weight:700}
+.qbar{margin-top:14px;background:#14315f;color:#fff;border-radius:14px;padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:15px}
+.qbar b{color:#f3c544}
+/* ---------- P2 ---------- */
+.p2{background:#fdf7e4;padding:18px}
+.p2 h2{text-align:center;margin:0;font-size:clamp(24px,4vw,40px);line-height:1.15;text-transform:uppercase;color:#141414}
+.p2 h2 mark{background:#f6c445;padding:0 6px;border-radius:4px}
+.p2 h2 .en{font-size:.45em;text-transform:none;margin-top:4px}
+.p2 .stl{text-align:center;font-style:italic;color:#3a3a3a;margin:6px 0 12px}
+.wheelgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"osfi iso27 iso42" "osfi wheel iso42" "sb53 wheel nist" "sb53 euai nist";gap:14px 18px;align-items:start}
+.sd{text-align:center;font-size:13.5px}
+.sd .ty{font-size:12px;letter-spacing:.12em;font-weight:700;color:#4a4a4a;text-transform:uppercase}
+.sd .nm{display:inline-block;background:#f6c445;border:1.5px solid #c99a1d;border-radius:6px;padding:3px 12px;font-weight:800;font-size:19px;margin:4px 0 6px;color:#141414}
+.sd p{margin:0 0 8px}
+.ask{background:#fff;border:1.5px solid #bbb;border-radius:8px;padding:6px 8px;margin-bottom:8px}
+.ask b{color:#141414}
+.cps{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.cps span{border:1.5px solid var(--cc,#4b8a3a);background:color-mix(in srgb,var(--cc,#4b8a3a) 14%,#fff);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600}
+.cps.y span{--cc:#d39a1c}
+.wheel{grid-area:wheel;position:relative;aspect-ratio:1;max-width:340px;width:100%;justify-self:center;align-self:center}
+.wheel .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f6c445 0 60deg,#4b8a3a 60deg 120deg,#f6c445 120deg 180deg,#4b8a3a 180deg 240deg,#f6c445 240deg 300deg,#4b8a3a 300deg 360deg);-webkit-mask:radial-gradient(circle,transparent 54%,#000 55%);mask:radial-gradient(circle,transparent 54%,#000 55%)}
+.wheel .core{position:absolute;inset:22%;border-radius:50%;background:#4b8a3a;color:#fff;display:grid;place-items:center;text-align:center;padding:8px;font-size:12px}
+.wheel .core b{display:block;font-size:22px;color:#141414}
+.wheel .core .ms{color:#f6c445;font-size:34px}
+.seg{position:absolute;width:30%;text-align:center;font-size:10.5px;font-weight:800;text-transform:uppercase;line-height:1.1;transform:translate(-50%,-50%);color:#141414}
+.seg.w{color:#fff}
+/* ---------- P3 ---------- */
+.p3{background:#eaf6f6;padding:18px}
+.p3 .eyb{text-align:center;letter-spacing:.2em;font-size:13px;color:#14315f;font-weight:600}
+.p3 h2{text-align:center;margin:4px 0 0;font-size:clamp(34px,6vw,58px);line-height:1;color:#14315f;font-weight:900}
+.p3 h2 .t{color:#178f8a}
+.p3 h2 .en{font-size:.3em;font-weight:600}
+.p3 .sub{text-align:center;font-weight:700;color:#14315f;margin:8px 0 14px;font-size:17px}
+.gr8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gc{background:#f5fbfb;border:1.5px solid #a9d8d6;border-radius:12px;padding:12px;display:grid;grid-template-columns:44px 56px minmax(0,1fr);gap:10px;align-items:start}
+.gc .n{width:40px;height:40px;border-radius:50%;background:#cfeceb;color:#14315f;display:grid;place-items:center;font-weight:700}
+.gc>.ms{font-size:48px;color:#14315f}
+.gc b{display:block;font-size:17px;color:#14315f}
+.gc p{margin:2px 0 8px;font-size:13.5px}
+.gc .pl{display:inline-block;background:#cfeceb;border-radius:6px;padding:3px 10px;font-weight:700;font-size:13px;color:#14315f}
+.p3 .fb{margin-top:12px;background:#14315f;color:#fff;border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.p3 .fb .ms{font-size:44px;color:#5fd0c4}
+.p3 .fb b{font-size:20px;display:block}
+/* ---------- P4 ---------- */
+.p4{background:#fbf7ee;padding:18px}
+.p4 .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.p4 .big{font:900 clamp(56px,9vw,96px)/1 'Google Sans',sans-serif;color:#4a2a87}
+.p4 h2{margin:0;color:#4a2a87;font-size:clamp(22px,3.4vw,34px);line-height:1.1}
+.p4 h2 .en{font-size:.5em}
+.p4 .sp{display:inline-block;margin-top:6px;background:#efe6fb;border-radius:999px;padding:3px 14px;font-style:italic;font-weight:600;color:#3b2470}
+.p4 .pol{margin-top:12px;border:1.5px solid #8a6ad0;border-radius:999px;padding:6px 16px;background:#f3eefc;font-size:14px;display:flex;gap:8px;align-items:center}
+.metro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px;align-items:start}
+.line{position:relative}
+.line .pl{display:inline-flex;gap:6px;align-items:center;background:color-mix(in srgb,var(--lc) 22%,#fff);border:1.5px solid var(--lc);border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px}
+.line .pl .ms{font-size:18px;color:var(--lc)}
+.line ol{list-style:none;margin:6px 0 0 10px;padding:0 0 0 16px;border-left:4px solid var(--lc);font-size:13px}
+.line li{position:relative;padding:3px 0}
+.line li::before{content:"";position:absolute;left:-25px;top:7px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--lc)}
+.line li small{display:block;color:#666;font-size:11.5px}
+.hubs{grid-column:2/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;padding-top:4px}
+.hb{border:2.5px solid #2b2b2b;border-radius:18px;background:#fff;padding:10px;text-align:center;font-size:13px}
+.hb b{display:block;font-size:17px;color:#2b2b2b}
+.hb .ms{color:#4a2a87}
+.hb.top{grid-column:1/-1;justify-self:center;max-width:300px}
+.rails{grid-column:1/-1;height:12px;border-radius:6px;background:linear-gradient(90deg,#7b4fd8,#e0478f,#f0c419,#5cab3c,#2f7ad6,#8a4fc8)}
+.call{background:#fff7d6;border:1.5px solid #e5c55a;border-radius:14px;padding:8px 12px;font-style:italic;font-weight:600;font-size:13.5px;transform:rotate(-2deg)}
+.call.p{background:#efe6fb;border-color:#a98ae0}
+.p4 .ft{margin-top:16px;border-top:1.5px solid #d6cbe8;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.p4 .ft b{color:#4a2a87}
+.p4 .qt{background:#fff3c4;border-radius:14px;padding:10px 14px;font-style:italic;font-weight:700;display:flex;gap:10px;align-items:center}
+.p4 .qt .ms{color:#4a2a87}
+@media(max-width:1000px){.metro{grid-template-columns:repeat(2,minmax(0,1fr))}.hubs{grid-column:1/-1}.tog{grid-template-columns:60px minmax(0,1fr) minmax(0,1fr)}.tog .br{display:none}.tog .res{grid-column:1/-1}}
+@media(max-width:760px){.p1,.p2,.p3,.p4{padding:12px}.two{grid-template-columns:minmax(0,1fr)}.plus{font-size:36px}.bot{grid-template-columns:minmax(0,1fr)}.tog{grid-template-columns:minmax(0,1fr)}.tog .who{display:none}.wheelgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"wheel" "iso27" "iso42" "nist" "euai" "sb53" "osfi"}.gr8{grid-template-columns:minmax(0,1fr)}.metro{grid-template-columns:minmax(0,1fr)}.hubs{grid-template-columns:minmax(0,1fr)}.p4 .ft{grid-template-columns:minmax(0,1fr)}.p4 .hd{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.gc{grid-template-columns:40px minmax(0,1fr)}.gc>.ms{display:none}.seg{font-size:8.5px}}
+</style>
+</head>
+<body>
+
+<main class="page">
+<p class="intro">ฉบับภาษาไทยของสี่ภาพต้นฉบับ คงตำแหน่ง สี และลำดับของกล่องตามต้นฉบับ ข้อความไทยอยู่บน อังกฤษอยู่ใต้ · Thai versions of four source images, keeping their layout and colours.</p>
+
+<!-- ================= P1 ================= -->
+<article class="poster"><div class="p1">
+ <div class="tt"><h2>Reference Data vs. Master Data<span class="en">ข้อมูลอ้างอิง กับ ข้อมูลหลัก</span></h2><p>เข้าใจความต่าง เพื่อคุณภาพข้อมูลที่ดีขึ้น<span class="en">Understand the Difference for Better Data Quality</span></p></div>
+ <div class="two">
+  <div class="bx" style="--k:#1f5fae;--s:#f2f7fd"><div class="hd"><b>Reference Data</b><span>ทำให้ค่าเป็นมาตรฐาน · Standardising Values</span></div>
+   <p class="df">ค่าที่กำหนดไว้ล่วงหน้า ใช้จัดกลุ่ม แยกประเภท และตรวจข้อมูล<span class="en">Predefined values used to classify, categorise and validate information.</span></p>
+   <div class="ex"><b>ตัวอย่าง · Examples:</b><div class="ex3"><div><span class="ms" aria-hidden="true">public</span><b>รหัสประเทศ</b>Country Codes<br>IN, US, DE</div><div><span class="ms" aria-hidden="true">payments</span><b>รหัสสกุลเงิน</b>Currency Codes<br>INR, USD, EUR</div><div><span class="ms" aria-hidden="true">checklist</span><b>รหัสสถานะ</b>Status Codes<br>Active, Inactive, Pending</div></div></div>
+   <div class="pur"><span class="ms" aria-hidden="true">check_circle</span><span><b>จุดประสงค์:</b> ให้ทุกแอปใช้ค่าเดียวกัน<span class="en">Purpose: Ensure consistency across applications.</span></span></div></div>
+  <div class="plus" aria-hidden="true">+</div>
+  <div class="bx" style="--k:#1e7a45;--s:#f1f9f3"><div class="hd"><b>Master Data</b><span>นิยามสิ่งหลักของธุรกิจ · Defining Business Entities</span></div>
+   <p class="df">สิ่งหลักที่องค์กรดูแล<span class="en">Core entities an organisation manages.</span></p>
+   <div class="ex"><b>ตัวอย่าง · Examples:</b><div class="ex3"><div><span class="ms" aria-hidden="true">groups</span><b>ข้อมูลลูกค้า</b>Customer Data<br>(ID, Name, Address)</div><div><span class="ms" aria-hidden="true">inventory_2</span><b>ข้อมูลสินค้า</b>Product Data<br>(ID, Category, Description)</div><div><span class="ms" aria-hidden="true">handshake</span><b>ข้อมูลผู้ขาย</b>Supplier Data<br>(ID, Name, Location)</div></div></div>
+   <div class="pur"><span class="ms" aria-hidden="true">check_circle</span><span><b>จุดประสงค์:</b> ให้มุมมองที่เชื่อถือได้ของสิ่งหลักทางธุรกิจ<span class="en">Purpose: Provide a trusted view of key business entities.</span></span></div></div>
+ </div>
+ <div class="tog"><span class="lbl">ทำงานร่วมกันอย่างไร · How Do They Work Together?</span>
+  <div class="who"><span class="ms" aria-hidden="true">person</span></div>
+  <div class="rec"><b>Customer ID:</b> CUST10025<br><b>Customer Country:</b> United States</div>
+  <div class="br" aria-hidden="true">{</div>
+  <div class="chips"><span>Country Code: US</span><span>Currency: USD</span></div>
+  <div class="br" aria-hidden="true">}</div>
+  <div class="res">ข้อมูลลูกค้า = <span class="g">Master Data</span><br>รหัสประเทศและสกุลเงิน = <span class="bl">Reference Data</span><span class="en">Customer information = Master Data · Country &amp; Currency Codes = Reference Data</span></div>
+ </div>
+ <div class="bot">
+  <div style="--k:#d9483b;--s:#fdecea"><h3>ถ้าดูแลไม่ดีจะเกิดอะไร<span class="en">What Happens If They Are Poorly Managed?</span></h3><div class="in"><span class="ms" aria-hidden="true">warning</span><ul><li>ระเบียนซ้ำ · Duplicate records</li><li>รหัสไม่ตรงกัน · Inconsistent codes</li><li>รายงานผิด · Incorrect reporting</li><li>เชื่อมระบบพัง · Integration failures</li></ul></div></div>
+  <div style="--k:#6b55c9;--s:#f1eefb"><h3>องค์กรควรโฟกัสอะไร<span class="en">What Should Organisations Focus On?</span></h3><div class="in"><span class="ms" aria-hidden="true">target</span><ul class="ck"><li>เจ้าของข้อมูลชัด · Clear data ownership</li><li>reference data มาตรฐาน</li><li>MDM &amp; Golden Record</li><li>ตรวจคุณภาพข้อมูล · Data quality checks</li><li>กติกาธุรกิจตรงกัน · Consistent business rules</li></ul></div></div>
+  <div style="--k:#3a9a4a;--s:#eff8ec"><h3>ข้อสรุป · Key Takeaway</h3><div class="in"><span class="ms" aria-hidden="true">lightbulb</span><span><b>Reference Data</b> บอกว่าใช้ค่ามาตรฐานใด · <b>Master Data</b> บอกว่าเรากำลังดูแลสิ่งหลักใด ทั้งสองจำเป็นต่อ Data Governance และ Data Quality<span class="en">Reference Data tells us which standardised values to use. Master Data tells us which core business entities we are managing.</span></span></div></div>
+ </div>
+ <div class="qbar"><span class="ms" aria-hidden="true">chat</span><span><b>คำถาม · Question:</b> องค์กรของคุณดูแล Reference Data กับ Master Data แยกกัน หรืออยู่ใต้กรอบ Data Governance เดียวกัน<span class="en">Does your organisation manage Reference Data and Master Data separately, or under a common Data Governance framework?</span></span></div>
+</div><p class="credit">ฉบับไทยตามเลย์เอาต์และสีของ "Reference Data vs. Master Data" · ผู้เขียนไม่ระบุ</p></article>
+
+<!-- ================= P2 ================= -->
+<article class="poster"><div class="p2">
+ <h2>6 มาตรฐาน <mark>AI GOVERNANCE</mark><br>ที่ผู้นำทุกคนควรรู้<span class="en">6 AI Governance Standards Every Leader Should Know</span></h2>
+ <p class="stl">มาตรฐาน กรอบ และกฎหมาย พร้อมคำถามหนึ่งข้อต่อ AI ของคุณ<span class="en">Standards, frameworks and laws, with one question each to ask about your AI</span></p>
+ <div class="wheelgrid">
+  <div class="sd" style="grid-area:iso27"><div class="ty">Security Standard · มาตรฐานความปลอดภัย</div><span class="nm">ISO/IEC 27001</span><p>ปกป้องข้อมูลและระบบด้วยการควบคุมสิทธิ์และการเข้ารหัส<span class="en">Protects data and systems through access control and encryption.</span></p><div class="ask"><b>Ask:</b> ใครเข้าถึงได้ · Who can access it?</div><div class="cps"><span>Access control</span><span>Information security</span><span>Data protection</span><span>Encryption</span></div></div>
+  <div class="sd" style="grid-area:osfi;padding-top:40px"><div class="ty">Financial Guideline · แนวทางการเงิน</div><span class="nm">OSFI E-23</span><p>แนวทางความเสี่ยงโมเดลของแคนาดาสำหรับสถาบันการเงินที่กำกับโดยรัฐบาลกลาง ครอบคลุมโมเดล AI/ML<span class="en">Canada's model risk guideline for federally regulated financial institutions. Explicitly covers AI/ML models.</span></p><div class="ask"><b>Ask:</b> คุมความเสี่ยงโมเดลอย่างไร · How is model risk controlled?</div><div class="cps y"><span>Model risk management</span><span>AI/ML model governance</span><span>Lifecycle &amp; monitoring</span><span>Explainability</span><span>Applies 1 May 2027</span></div></div>
+  <div class="sd" style="grid-area:iso42;padding-top:40px"><div class="ty">AI Management Standard · มาตรฐานบริหาร AI</div><span class="nm">ISO/IEC 42001</span><p>ครอบคลุมนโยบาย AI การประเมินความเสี่ยง การกำกับโดยคน และการติดตามต่อเนื่อง<span class="en">Covers AI policies, risk assessments, human oversight and continual monitoring.</span></p><div class="ask"><b>Ask:</b> กำกับ AI อย่างไร · How is AI governed?</div><div class="cps y"><span>AI governance policies</span><span>Risk assessment</span><span>Monitoring &amp; improvement</span><span>Human oversight</span></div></div>
+  <div class="wheel" aria-label="วงล้อหกมิติรอบ AI ของคุณ">
+   <div class="ring"></div>
+   <span class="seg" style="left:50%;top:9%">Data &amp; Access</span>
+   <span class="seg w" style="left:84%;top:30%">Governance &amp; Oversight</span>
+   <span class="seg" style="left:84%;top:70%">Risk Management</span>
+   <span class="seg w" style="left:50%;top:91%">Compliance &amp; Accountability</span>
+   <span class="seg" style="left:16%;top:70%">Frontier Risk &amp; Transparency</span>
+   <span class="seg w" style="left:16%;top:30%">Model Risk &amp; Validation</span>
+   <div class="core"><div><span class="ms" aria-hidden="true">verified_user</span><b>YOUR AI</b>AI ของคุณ กำกับด้วยมาตรฐาน กรอบ และกฎหมาย</div></div>
+  </div>
+  <div class="sd" style="grid-area:sb53"><div class="ty">State Law · กฎหมายรัฐ</div><span class="nm">California SB 53</span><p>ผู้พัฒนา frontier AI ต้องเผยแพร่วิธีจัดการความเสี่ยงร้ายแรง<span class="en">Frontier AI developers must publish how they manage catastrophic risk.</span></p><div class="ask"><b>Ask:</b> เปิดเผยความเสี่ยงขั้นสูงอย่างไร · How are frontier risks disclosed?</div><div class="cps"><span>Frontier risk management</span><span>Safety &amp; transparency</span><span>Public disclosure</span><span>In effect 1 Jan 2026</span></div></div>
+  <div class="sd" style="grid-area:nist"><div class="ty">Voluntary Framework · กรอบสมัครใจ</div><span class="nm">NIST AI RMF</span><p>กรอบสมัครใจของสหรัฐฯ ช่วยองค์กรบริหารความเสี่ยง AI<span class="en">A voluntary US framework that helps organisations manage AI risk.</span></p><div class="ask"><b>Ask:</b> บริหารความเสี่ยงอย่างไร · How do we manage risk?</div><div class="cps y"><span>Govern</span><span>Map</span><span>Measure</span><span>Manage</span></div></div>
+  <div class="sd" style="grid-area:euai"><div class="ty">Regulation · กฎหมาย</div><span class="nm">EU AI Act</span><p>กฎหมายตามระดับความเสี่ยง AI เสี่ยงสูงมีกฎเข้มกว่า บางข้อใช้แล้ว<span class="en">Risk-based law with stricter rules for higher-risk AI. Some rules already apply.</span></p><div class="ask"><b>Ask:</b> ใช้กฎไหน · What rules apply?</div><div class="cps"><span>Prohibited practices</span><span>GPAI obligations</span><span>Transparency rules</span><span>High-risk: Dec 2027 / Aug 2028</span></div></div>
+ </div>
+</div><p class="credit">ฉบับไทยตามเลย์เอาต์และสีของ "6 AI Governance Standards Every Leader Should Know" · ผู้เขียนไม่ระบุ · วงล้อวาดใหม่แบบง่าย</p></article>
+
+<!-- ================= P3 ================= -->
+<article class="poster"><div class="p3">
+ <div class="eyb">RESPONSIBLE AI • PRACTICAL GUIDE</div>
+ <h2>AI <span class="t">GUARDRAILS</span><span class="en">ราวกันตกของ AI</span></h2>
+ <p class="sub">สร้างด่านตรวจรอบสิ่งที่ AI เห็น พูด และทำ<span class="en">Build checks around what AI sees, says and does.</span></p>
+ <div class="gr8">
+  <div class="gc"><span class="n">01</span><span class="ms" aria-hidden="true">assignment_late</span><div><b>กรองคำถาม · Screen inputs</b><p>ตรวจ prompt ที่ไม่ปลอดภัยหรือต้องห้าม<span class="en">Check prompts for unsafe or prohibited requests.</span></p><span class="pl">ติดธงหรือบล็อก prompt เสี่ยง · Flag or block risky prompts</span></div></div>
+  <div class="gc"><span class="n">02</span><span class="ms" aria-hidden="true">database</span><div><b>ปกป้องข้อมูลอ่อนไหว · Protect sensitive data</b><p>ตรวจหาและปิดบังข้อมูลส่วนบุคคลหรือข้อมูลลับ<span class="en">Detect and mask personal or confidential information.</span></p><span class="pl">Jane Doe → &lt;PERSON&gt;</span></div></div>
+  <div class="gc"><span class="n">03</span><span class="ms" aria-hidden="true">description</span><div><b>กัน prompt injection · Defend against prompt injection</b><p>ถือว่าคำสั่งในเอกสารและผลจากเครื่องมือไม่น่าเชื่อถือ<span class="en">Treat instructions in documents and tool results as untrusted.</span></p><span class="pl">เนื้อหาที่ค้นมา ≠ คำสั่ง · Retrieved content ≠ instructions</span></div></div>
+  <div class="gc"><span class="n">04</span><span class="ms" aria-hidden="true">fact_check</span><div><b>ตรวจคำตอบ · Validate outputs</b><p>ตรวจรูปแบบ ความถูกต้อง และนโยบายก่อนใช้<span class="en">Check format, accuracy and policy before use.</span></p><span class="pl">ตรวจก่อนเชื่อ · Verify before you rely</span></div></div>
+  <div class="gc"><span class="n">05</span><span class="ms" aria-hidden="true">target</span><div><b>ให้ AI อยู่ในขอบเขต · Keep AI in scope</b><p>กำหนดหัวข้อที่รองรับ และพาคำถามนอกเรื่องกลับ<span class="en">Define supported topics and redirect off-topic requests.</span></p><span class="pl">ขอบเขตชัด คำตอบมีประโยชน์ · Clear boundaries. Useful answers.</span></div></div>
+  <div class="gc"><span class="n">06</span><span class="ms" aria-hidden="true">manage_accounts</span><div><b>จำกัดสิทธิ์เครื่องมือ · Limit tool access</b><p>ให้ AI เฉพาะสิทธิ์ที่ต้องใช้ในแต่ละงาน<span class="en">Give AI only the permissions it needs for each task.</span></p><span class="pl">อ่านอย่างเดียวเป็นค่าเริ่มต้น · Read-only by default</span></div></div>
+  <div class="gc"><span class="n">07</span><span class="ms" aria-hidden="true">how_to_reg</span><div><b>ต้องมีคนอนุมัติ · Require human approval</b><p>หยุดงานผลกระทบสูงรอผู้ตรวจที่มีสิทธิ์<span class="en">Pause high-impact actions for an authorized reviewer.</span></p><span class="pl">จ่ายเงิน · ลบ · อีเมลภายนอก · Payments • Deletions • External emails</span></div></div>
+  <div class="gc"><span class="n">08</span><span class="ms" aria-hidden="true">monitoring</span><div><b>ติดตามและปรับปรุง · Monitor and improve</b><p>ติดตามความล้มเหลว ทดสอบการโจมตี และปรับการควบคุมต่อเนื่อง<span class="en">Track failures, test attacks and refine controls over time.</span></p><span class="pl">log อย่างปลอดภัย ทดสอบสม่ำเสมอ · Log safely. Test regularly.</span></div></div>
+ </div>
+ <div class="fb"><span class="ms" aria-hidden="true">verified_user</span><div><b>วางการควบคุมเป็นชั้น ให้เข้มตามความเสี่ยง<span class="en">Layer the controls. Match them to the risk.</span></b>guardrails ลดความเสี่ยง แต่ไม่ได้ทำให้หายไป · Guardrails reduce risk — they do not eliminate it.</div></div>
+</div><p class="credit">ฉบับไทยตามเลย์เอาต์และสีของ "AI Guardrails — Responsible AI · Practical Guide" · ผู้เขียนไม่ระบุ</p></article>
+
+<!-- ================= P4 ================= -->
+<article class="poster"><div class="p4">
+ <div class="hd"><span class="big">50</span><div><h2>การควบคุม privacy ที่ทุกองค์กรต้องมี<span class="en">Privacy Controls Every Organisation Needs</span></h2><span class="sp">แผนที่รถไฟสำหรับงาน privacy ในทางปฏิบัติ · A practitioner's metro map for operational privacy</span></div></div>
+ <div class="pol"><span class="ms" aria-hidden="true">location_on</span><span>นโยบายสำคัญ แต่ privacy ทำงานได้เมื่อการควบคุมอยู่ในระบบ ทีม และ workflow<span class="en">Policies matter. But privacy works only when controls exist in systems, teams and workflows.</span></span></div>
+ <div class="metro">
+  <div class="call">ไม่มีโปรแกรม privacy ใดทำงานได้ด้วยนโยบายอย่างเดียว<span class="en">No privacy programme works on policy alone.</span></div>
+  <div class="line" style="--lc:#7b4fd8"><span class="pl"><span class="ms" aria-hidden="true">account_balance</span>1. Governance</span><ol><li>กรอบนโยบาย privacy<small>Privacy policy framework</small></li><li>บทบาทและความรับผิด<small>Roles &amp; accountability</small></li><li>คณะกำกับ privacy<small>Privacy steering forum</small></li><li>RoPA / ทะเบียนการประมวลผล<small>RoPA / processing inventory</small></li><li>ตัวชี้วัดและรายงาน<small>Metrics &amp; reporting</small></li></ol></div>
+  <div class="line" style="--lc:#e8701a"><span class="pl"><span class="ms" aria-hidden="true">balance</span>2. Transparency &amp; lawful use</span><ol><li>ประกาศความเป็นส่วนตัว<small>Privacy notices</small></li><li>แมปฐานทางกฎหมาย<small>Lawful basis mapping</small></li><li>จัดการความยินยอม<small>Consent management</small></li><li>กติกาข้อมูลอ่อนไหว<small>Sensitive data rules</small></li><li>คุ้มครองข้อมูลเด็ก<small>Children's data safeguards</small></li></ol></div>
+  <div class="line" style="--lc:#5cab3c"><span class="pl"><span class="ms" aria-hidden="true">groups</span>3. Individual rights</span><ol><li>ขอเข้าถึง<small>Access process</small></li><li>ขอแก้ไข<small>Correction process</small></li><li>ขอลบ<small>Erasure workflow</small></li><li>คัดค้าน / ระงับ<small>Objection / restriction handling</small></li><li>ร้องเรียน<small>Grievance / complaint handling</small></li></ol></div>
+  <div class="line" style="--lc:#2f7ad6"><span class="pl"><span class="ms" aria-hidden="true">database</span>4. Data lifecycle</span><ol><li>เก็บเท่าที่จำเป็น<small>Collection minimisation</small></li><li>ใช้ตามวัตถุประสงค์<small>Purpose limitation</small></li><li>จัดชั้นข้อมูล<small>Data classification</small></li><li>ตารางระยะเก็บ<small>Retention schedule</small></li><li>ลบ / ทำลาย<small>Deletion / disposal</small></li></ol></div>
+  <div class="hubs">
+   <div class="hb top"><span class="ms" aria-hidden="true">hub</span><b>Governance Hub</b>กำหนดทิศทาง ฝังความรับผิด และเปิดให้กำกับดูแลได้<span class="en">Set direction, embed accountability and enable oversight.</span></div>
+   <div class="rails" aria-hidden="true"></div>
+   <div class="hb"><span class="ms" aria-hidden="true">settings</span><b>Operational Privacy Hub</b>แปลง privacy เป็นงานประจำวันของคน กระบวนการ และระบบ<span class="en">Turn privacy into day-to-day practice across people, processes and systems.</span></div>
+   <div class="hb"><span class="ms" aria-hidden="true">verified_user</span><b>Risk &amp; Assurance Hub</b>ทดสอบ ตอบสนอง และปรับปรุงประสิทธิผลต่อเนื่อง<span class="en">Test, respond and continuously improve effectiveness.</span></div>
+  </div>
+  <div class="call">เริ่มที่ data flow ที่เสี่ยงที่สุด<span class="en">Start where your highest-risk data flows are.</span></div>
+  <div class="line" style="--lc:#e0478f"><span class="pl"><span class="ms" aria-hidden="true">shield</span>5. Security &amp; privacy by design</span><ol><li>ควบคุมสิทธิ์<small>Access control</small></li><li>เข้ารหัส<small>Encryption</small></li><li>ใช้รหัสแฝง<small>Pseudonymisation</small></li><li>พัฒนาอย่างปลอดภัย<small>Secure development / privacy by design</small></li><li>log และติดตาม<small>Logging &amp; monitoring</small></li></ol></div>
+  <div class="call p">ช่องโหว่มักอยู่ระหว่างการออกแบบการควบคุมกับการทำงานจริง<span class="en">The gaps usually appear between control design and operational reality.</span></div>
+  <div class="call p" style="visibility:hidden" aria-hidden="true">.</div>
+  <div class="line" style="--lc:#8a5ad8"><span class="pl"><span class="ms" aria-hidden="true">handshake</span>6. Vendors &amp; sharing</span><ol><li>ตรวจสอบผู้ขาย<small>Vendor due diligence</small></li><li>DPA / สัญญา<small>DPA / contractual controls</small></li><li>กำกับผู้รับช่วง<small>Sub-processor oversight</small></li><li>ทบทวนการส่งข้ามประเทศ<small>Cross-border transfer review</small></li><li>ทะเบียนการแบ่งปันข้อมูล<small>Third-party sharing register</small></li></ol></div>
+  <div class="line" style="--lc:#16a37a"><span class="pl"><span class="ms" aria-hidden="true">notifications_active</span>7. Incidents &amp; response</span><ol><li>ระบุการละเมิด<small>Breach identification</small></li><li>เกณฑ์ยกระดับ<small>Escalation criteria</small></li><li>workflow รับมือเหตุ<small>Incident response workflow</small></li><li>ประเมินการแจ้ง<small>Notification assessment</small></li><li>แก้ที่สาเหตุ<small>Root cause &amp; remediation</small></li></ol></div>
+  <div class="line" style="--lc:#e0a91a"><span class="pl"><span class="ms" aria-hidden="true">school</span>8. Training &amp; culture</span><ol><li>สร้างความตระหนัก<small>Staff awareness</small></li><li>อบรมตามบทบาท<small>Role-based training</small></li><li>คุมสิทธิ์คนเข้า ย้าย ออก<small>Joiner / mover / leaver controls</small></li><li>คู่มือภายใน<small>Internal guidance / playbooks</small></li><li>วัฒนธรรมกล้าแจ้ง<small>Speak-up / escalation culture</small></li></ol></div>
+  <div class="line" style="--lc:#2f7ad6"><span class="pl"><span class="ms" aria-hidden="true">smart_toy</span>9. AI &amp; emerging tech</span><ol><li>รับเรื่อง use case AI<small>AI use-case intake</small></li><li>ทบทวนข้อมูลฝึก<small>Training-data review</small></li><li>ประเมินความเสี่ยงโมเดล/เครื่องมือ<small>Model / tool risk assessment</small></li><li>คนกำกับ<small>Human oversight</small></li><li>ติดตามผลลัพธ์<small>Output monitoring</small></li></ol></div>
+  <div class="line" style="--lc:#8a4fc8"><span class="pl"><span class="ms" aria-hidden="true">insights</span>10. Assurance &amp; improvement</span><ol><li>กระบวนการ DPIA / PIA<small>DPIA / PIA process</small></li><li>ทดสอบการควบคุม<small>Control testing</small></li><li>ตรวจ / ทบทวน<small>Audit / assurance review</small></li><li>ติดตามการแก้ไข<small>Issue remediation tracking</small></li><li>ปรับปรุงต่อเนื่อง<small>Continuous improvement</small></li></ol></div>
+ </div>
+ <div class="ft"><div><b>เกี่ยวกับ Devika Subbaiah — Senior Manager, Privacy Operations</b><br>ข้อคิดด้าน privacy, security และ AI governance ในทางปฏิบัติ<span class="en">Practical privacy, security and AI governance insights.</span></div><div class="qt"><span class="ms" aria-hidden="true">share</span><span>ความพร้อมด้าน privacy ไม่ใช่การควบคุมข้อเดียว แต่คือเครือข่ายที่ทำงานร่วมกัน<span class="en">Privacy maturity is not one control. It is the network working together.</span></span></div></div>
+</div><p class="credit">ฉบับไทยตามเลย์เอาต์และสีของ "50 Privacy Controls Every Organisation Needs" โดย Devika Subbaiah · ไม่ได้ทำซ้ำภาพผู้เขียนและภาพรถไฟ · เส้นทางรถไฟย่อเป็นแถบสีระหว่างศูนย์</p></article>
+</main>
+
+</body>
+</html>

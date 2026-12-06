@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA Maturity Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: dark; }
+
+/* Layout spec (source 800x1000 portrait, dark navy-black with soft diagonal light streaks; teal outlines #5fb3bd).
+   Title white, 2 lines, top-left. 2×2 panels then one full-width panel; each panel = rounded teal outline with a label tab (white text on dark, white border) overlapping its top-left edge.
+   CMMI: staircase of 5 level boxes rising to the right (Level 1 dashed, Level 5 solid teal fill), each with bold term + description to its right; thin connector lines step-to-step.
+   ACMM: teal pyramid at left with 6 bands; dots on the right edge linked by lines to 6 boxes on the right (None dashed at bottom, Measured filled at top); "9 elements" box overlapping the pyramid's lower-left.
+   EAVF: grid table, header BSC × ALC with diagonal corner cell, 4 columns × 3 rows, empty cells; footnote italic.
+   OMB EAAF: header row Maturity | Completion | Use | Results, left column with up arrow and vertical italic "increasing levels of maturity", three callout boxes linked by dot+line to their header.
+   Bottom: "Enterprise architecture maturity stages" — 4 stair bars (4 top filled teal, 1 bottom dashed) each with a numbered circle; description boxes on the right linked by dots. Signature bottom-left (not reproduced). */
+:root{color-scheme:dark;--bg:#0a1418;--panel:#0d1b21;--ink:#f2f6f7;--muted:#a9bec3;--teal:#5fb3bd;--teal-d:#2f6e77;--fill:#5aaab3;--box:#10232a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:linear-gradient(115deg,transparent 40%,#1b3a4222 48%,transparent 56%),linear-gradient(115deg,transparent 60%,#1b3a4218 66%,transparent 72%);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:13px;line-height:1.35}
+.th{display:block;font-family:"Prompt",sans-serif;color:var(--muted);font-size:.84em;font-weight:400;margin-top:1px}
+.rp{max-width:900px;margin:0 auto;padding:22px max(14px,env(safe-area-inset-right,0px)) 22px max(14px,env(safe-area-inset-left,0px));display:grid;gap:22px}
+h1{margin:0;font-size:40px;line-height:1.1;font-weight:800}
+h1 .th{font-size:17px;font-weight:600;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 18px}
+.pn{border:2px solid var(--teal);border-radius:14px;background:var(--panel);padding:30px 14px 14px;position:relative;min-width:0}
+.tab{position:absolute;top:-16px;left:14px;background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:3px 14px;font-weight:800;font-size:17px}
+.tab .th{display:inline;font-size:11px;margin-left:6px}
+/* CMMI staircase */
+.stair{display:grid;gap:8px}
+.lv{display:grid;grid-template-columns:92px minmax(0,1fr);margin-left:var(--o);gap:10px;align-items:center}
+.lv .b{border:2px solid var(--teal);border-radius:4px;padding:7px 4px;text-align:center;font-weight:700;background:var(--box)}
+.lv.l1 .b{border-style:dashed;font-weight:400;color:var(--muted)}
+.lv.l5 .b{background:var(--fill);color:#08161a}
+.lv p{margin:0;font-size:11.5px}.lv p b{font-size:12px}
+.lv p .th{font-size:10px}
+/* ACMM */
+.ac{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.pyr{position:relative;min-height:330px}
+.tri{position:absolute;inset:0 6% 0 6%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(180deg,#7cc4cc 0 16%,#5aaab3 16% 33%,#3f8790 33% 50%,#2f6e77 50% 67%,#24565e 67% 84%,#173b41 84%)}
+.els{position:absolute;left:0;right:26%;bottom:3%;background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:7px 9px;font-size:10.5px}
+.els b{display:block;font-size:12px;margin-bottom:3px}
+.els ul{margin:0;padding-left:12px}
+.els .th{font-size:10px}
+.lvls{display:grid;gap:7px;align-content:space-between}
+.lvls div{border:1.5px solid var(--teal);border-radius:6px;padding:6px 8px;font-size:11.5px;background:var(--box);position:relative}
+.lvls div::before{content:"";position:absolute;left:-14px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.lvls .top{background:var(--fill);color:#08161a}.lvls .top .th{color:#123a40}
+.lvls .none{border-style:dashed}
+.lvls .th{font-size:10px}
+/* EAVF */
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;min-width:340px;font-size:11.5px}
+.tbl th,.tbl td{border:1.5px solid var(--teal-d);padding:6px 5px;height:44px}
+.tbl th{font-weight:400;text-align:center}
+.tbl th .th{font-size:9.5px}
+.tbl td:first-child{width:28%}
+.tbl .corner{background:linear-gradient(to top right,transparent calc(50% - 1px),var(--teal-d) 50%,transparent calc(50% + 1px));text-align:right;vertical-align:top;font-weight:700}
+.tbl .corner span{display:block;text-align:left;margin-top:8px}
+.fn{font-size:10.5px;font-style:italic;color:var(--muted);margin:6px 0 0}
+/* EAAF */
+.eaaf{display:grid;grid-template-columns:70px repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--teal-d)}
+.eaaf .h{border-bottom:1.5px solid var(--teal-d);border-left:1.5px solid var(--teal-d);padding:7px 4px;text-align:center;font-weight:700;font-size:13px}
+.eaaf .h:first-child{border-left:0}
+.eaaf .h .th{font-size:10px}
+.arrow{grid-row:2/4;border-right:1.5px solid var(--teal-d);display:grid;place-items:center;padding:8px 0;position:relative}
+.arrow i{display:block;width:26px;height:150px;background:transparent;border:2px solid var(--teal);border-top:0;position:relative}
+.arrow i::before{content:"";position:absolute;top:-20px;left:-14px;border:20px solid transparent;border-bottom:22px solid var(--teal);border-top:0}
+.arrow em{position:absolute;left:4px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left top;font-size:9.5px;color:var(--muted);white-space:nowrap;margin-top:60px}
+.call{padding:10px 6px;display:grid;align-content:start}
+.call div{border:1.5px solid var(--teal);border-radius:6px;padding:6px 7px;font-size:11px;background:var(--box)}
+.call div .th{font-size:9.5px}
+.c-use{grid-column:3;grid-row:3}
+.c-comp{grid-column:2;grid-row:2}.c-res{grid-column:4;grid-row:2}
+.e-empty{grid-column:2/5;grid-row:3}
+/* stages */
+.stg{display:grid;gap:12px}
+.sr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:14px;align-items:center}
+.bar{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;border:2px solid var(--teal);border-radius:8px 4px 4px 8px;background:var(--box);margin-right:var(--m);font-weight:700;font-size:15px;min-height:44px}
+.bar .n{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;margin-left:4px;font-weight:700;background:var(--bg);color:var(--ink)}
+.bar span:last-child{text-align:center}
+.bar .th{font-size:10.5px}
+.s4 .bar{background:var(--fill);color:#08161a}.s4 .bar .th{color:#123a40}
+.s1 .bar{border-style:dashed;color:var(--muted)}
+.desc{border:1.5px solid var(--teal);border-radius:6px;padding:7px 10px;font-size:11.5px;background:var(--box);position:relative}
+.desc::before{content:"";position:absolute;left:-14px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.desc .th{font-size:10.5px}
+.credit{margin:0;font-size:11.5px;color:var(--muted)}
+@media (max-width:820px){
+ h1{font-size:28px}
+ .two{grid-template-columns:1fr;gap:28px}
+ .lv{grid-template-columns:76px minmax(0,1fr);margin-left:0}
+ .eaaf{grid-template-columns:1fr}
+ .eaaf .h{border-left:0}
+ .arrow{display:none}
+ .eaaf .call{grid-column:auto!important;grid-row:auto!important}
+ .ac{grid-template-columns:1fr}
+ .pyr{min-height:300px}
+ .lvls div::before,.desc::before{display:none}
+ .sr{grid-template-columns:1fr;gap:6px}
+ .bar{margin-right:0}
+ .pn.wide{padding-top:58px}
+ .els{right:0}
+}
+</style>
+</head>
+<body>
+
+<main class="rp">
+<h1>5 Ways to Assess Enterprise Architecture Maturity and Value<span class="th">5 วิธีประเมินความ maturity และคุณค่าของ Enterprise Architecture</span></h1>
+
+<div class="two">
+  <section class="pn"><span class="tab">CMMI</span>
+    <div class="stair">
+      <div class="lv l5" style="--o:30%"><span class="b">Level 5</span><p><b>Optimising:</b> Continuously improved through innovation<span class="th">ปรับปรุงต่อเนื่องด้วยนวัตกรรม</span></p></div>
+      <div class="lv" style="--o:22%"><span class="b">Level 4</span><p><b>Quantitatively Managed:</b> Measured and controlled with data<span class="th">วัดและควบคุมด้วยข้อมูล</span></p></div>
+      <div class="lv" style="--o:14%"><span class="b">Level 3</span><p><b>Defined:</b> Standardised across the organisation<span class="th">มาตรฐานเดียวทั้งองค์กร</span></p></div>
+      <div class="lv" style="--o:7%"><span class="b">Level 2</span><p><b>Managed:</b> Planned at the project level<span class="th">วางแผนระดับโครงการ</span></p></div>
+      <div class="lv l1" style="--o:0%"><span class="b">Level 1</span><p><b>Initial:</b> Unpredictable and reactive<span class="th">คาดเดาไม่ได้ ตามแก้ปัญหา</span></p></div>
+    </div>
+  </section>
+
+  <section class="pn"><span class="tab">ACMM</span>
+    <div class="ac">
+      <div class="pyr"><div class="tri"></div>
+        <div class="els"><b>9 elements scored at each maturity level<span class="th">9 องค์ประกอบที่ให้คะแนนทุกระดับ</span></b>
+          <ul><li>Architecture process</li><li>Architecture development</li><li>Business linkage</li><li>Senior management involvement</li><li>Operating unit participation</li><li>Architecture communication</li><li>IT Security</li><li>Architecture governance</li><li>IT investment and acquisition strategy</li></ul></div>
+      </div>
+      <div class="lvls">
+        <div class="top"><b>Measured:</b> Continuously improved using data-driven feedback<span class="th">ปรับปรุงต่อเนื่องจากข้อมูล</span></div>
+        <div><b>Managed:</b> Actively managed with metrics and documentation<span class="th">ดูแลด้วยตัวชี้วัดและเอกสาร</span></div>
+        <div><b>Defined:</b> Well-defined and standardised architecture<span class="th">นิยามชัด เป็นมาตรฐาน</span></div>
+        <div><b>Under Development:</b> Defined but inconsistently applied architecture<span class="th">นิยามแล้ว ใช้ไม่สม่ำเสมอ</span></div>
+        <div><b>Initial:</b> Ad hoc architecture with little perceived value<span class="th">เฉพาะกิจ คนเห็นคุณค่าน้อย</span></div>
+        <div class="none"><b>None:</b> No formal or explicit architecture<span class="th">ไม่มีสถาปัตยกรรมที่เป็นทางการ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pn"><span class="tab">EAVF</span>
+    <div class="tbl"><table>
+      <thead><tr><th class="corner">BSC<span>ALC</span></th><th>Financial &amp; Accountability<span class="th">การเงิน</span></th><th>Customer<span class="th">ลูกค้า</span></th><th>Internal<span class="th">ภายใน</span></th><th>Learning &amp; Growth<span class="th">เรียนรู้ เติบโต</span></th></tr></thead>
+      <tbody>
+        <tr><td>EA Development<span class="th">สร้าง</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>EA Implementation<span class="th">นำไปใช้</span></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>EA Exploitation<span class="th">ใช้ประโยชน์</span></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="fn">BSC = Balanced Scorecard · ALC = Architecture Lifecycle</p>
+  </section>
+
+  <section class="pn"><span class="tab">OMB EAAF</span>
+    <div class="eaaf">
+      <span class="h">Maturity</span><span class="h">Completion<span class="th">เสร็จไหม</span></span><span class="h">Use<span class="th">ใช้ไหม</span></span><span class="h">Results<span class="th">ได้ผลไหม</span></span>
+      <div class="arrow"><i></i><em>increasing levels of maturity</em></div>
+      <div class="call c-comp"><div>Focuses on the completion of EA artefacts and transition plans<span class="th">เอกสาร EA และแผนเปลี่ยนผ่านครบไหม</span></div></div>
+      <div class="call c-res"><div>Assesses the effectiveness and value of EAM department activities<span class="th">งาน EA มีประสิทธิผลและคุณค่าไหม</span></div></div>
+      <div class="call c-use"><div>Measures the establishment of EA management practices and policies<span class="th">มีแนวปฏิบัติและนโยบายบริหาร EA จริงไหม</span></div></div>
+    </div>
+  </section>
+</div>
+
+<section class="pn wide"><span class="tab">Enterprise architecture maturity stages<span class="th">สี่ขั้นของสถาปัตยกรรมองค์กร</span></span>
+  <div class="stg">
+    <div class="sr s4"><div class="bar" style="--m:0%"><span class="n">4</span><span>Business Modularity<span class="th">โมดูลทางธุรกิจ</span></span></div><div class="desc">Focuses on enabling strategic agility and extending the optimised core through customisable and reusable modules and services, allowing for flexible adaptation and local development while maintaining core standardisation.<span class="th">ต่อยอดแกนกลางด้วยโมดูลที่ปรับและนำกลับมาใช้ได้ ปรับเฉพาะที่ได้โดยแกนยังเป็นมาตรฐาน</span></div></div>
+    <div class="sr"><div class="bar" style="--m:4%"><span class="n">3</span><span>Optimised Core<span class="th">แกนกลางที่เหมาะสม</span></span></div><div class="desc">Companies shift from managing IT applications to managing shared core data and business processes, enabling the elimination of redundant data, improved coordination, and the development of new products and services based on reusable data and business process platforms.<span class="th">เปลี่ยนจากดูแลแอปมาดูแลข้อมูลและกระบวนการแกนกลางร่วมกัน ลดข้อมูลซ้ำ สร้างสินค้าใหม่บนแพลตฟอร์มที่นำกลับมาใช้ได้</span></div></div>
+    <div class="sr"><div class="bar" style="--m:8%"><span class="n">2</span><span>Standardised Technology<span class="th">เทคโนโลยีมาตรฐาน</span></span></div><div class="desc">Focuses on consolidating fragmented IT investments by developing shared infrastructure platforms and establishing technology standards to reduce costs and improve the reliability and functionality of IT systems.<span class="th">รวมการลงทุน IT ที่กระจัดกระจาย สร้างโครงสร้างพื้นฐานร่วมและมาตรฐาน ลดต้นทุน เพิ่มความเสถียร</span></div></div>
+    <div class="sr s1"><div class="bar" style="--m:12%"><span class="n">1</span><span>Business Silos<span class="th">ไซโลทางธุรกิจ</span></span></div><div class="desc">Organisations deliver IT solutions primarily for individual business problems and departments, leading to fragmented IT infrastructure, inconsistent standards and a focus on localised rather than enterprise-wide needs.<span class="th">ทำระบบตามปัญหาของแต่ละหน่วยงาน โครงสร้าง IT กระจัดกระจาย มาตรฐานไม่ตรงกัน</span></div></div>
+  </div>
+</section>
+<p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "5 Ways to Assess Enterprise Architecture Maturity and Value" ผู้เขียนอ่านจากลายเซ็นในภาพว่า Kaine Ugwu (ไม่ได้ทำซ้ำลายเซ็น) · Thai–English rebuild of the original layout</p>
+</main>
+
+</body>
+</html>

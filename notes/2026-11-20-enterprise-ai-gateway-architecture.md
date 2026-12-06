@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-20
 type: infographic
 tags: [#AI-gateway, #LLMOps, #model-routing, #agentic-AI, #FinOps, #zero-trust]
-related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]]
+related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-12-02-agent-evolution-mcp-api-identity]]
 ---
 
 # Enterprise AI gateway — control plane กลางระหว่างแอปกับโมเดล และ agent gateway คู่กันสำหรับเครื่องมือ
@@ -171,6 +171,7 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-enterprise
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — ตัวอย่างจริงของชั้น AI capabilities + platform ที่ฝัง governance ไว้ในด่านเดียว
 - [[2026-11-20-ai-agent-cost-context-engineering]] — model routing, budget และ telemetry ระดับ gateway
 - [[2026-11-23-aws-enterprise-multimodal-ai-architecture]] — ชั้น 2 ของภาพยังไม่มี AI gateway แยก โน้ตนั้นอธิบายว่าทำไมควรมี
+- [[2026-12-02-agent-evolution-mcp-api-identity]] — agent gateway คือที่วาง identity และ policy ของภาพ 3
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

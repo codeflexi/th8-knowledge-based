@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Security Map Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (image 105, ~800x1000 portrait, white page, purple/magenta theme):
+ gradient title "AI AGENT / SECURITY CONTROL MAP"; italic subtitle in a lilac rounded box.
+ row 1: three check boxes with coloured headers (lilac, lilac, blue-violet) and ruled bullet rows.
+ row 2: centre circle "CENTRAL AI AGENT SECURITY ASSESSMENT" with shield icon; four pill items left, four right, each pill with an icon circle; thin connectors.
+ row 3: three boxes — Measure business impact (timeline with four questions), Set the security controls (grid lines, five items), Assign responsibility (cube centre, five items).
+ row 4: lavender header "SECURITY PRIORITIZATION OUTPUT" + three columns Fix first / Investigate next / Plan remediation with icons.
+ footer: dark purple bar "Save this and follow Zoran Savic for more like this." (no photo). */
+:root{--p:#6c3fc1;--pl:#efe7fb;--mg:#b23a8f;--bl:#4a4fb0}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --p:#6c3fc1;--pl:#efe7fb;--mg:#b23a8f;--bl:#4a4fb0; color-scheme: dark; } }
+:root[data-theme="dark"] { --p:#6c3fc1;--pl:#efe7fb;--mg:#b23a8f;--bl:#4a4fb0; color-scheme: dark; }
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d1d1f;font-family:"Google Sans",Prompt,sans-serif}.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}.th{font-family:Prompt;font-weight:400}
+.pg{max-width:900px;margin:0 auto;padding:14px 14px 0;background:#fff}
+h1{margin:0;text-align:center;font-family:Georgia,"Prompt",serif;font-size:clamp(28px,5vw,48px);line-height:1.05;background:linear-gradient(90deg,#3d2a8c,#8f3fbf,#3d2a8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .th{display:block;font-size:.38em;color:#5a4a8a;-webkit-text-fill-color:#5a4a8a}
+.sub{margin:8px auto 12px;max-width:760px;background:var(--pl);border:1px solid #d9c8f3;border-radius:8px;text-align:center;font-style:italic;font-size:14px;padding:6px}
+.sub .th{display:block;font-style:normal;font-size:12.5px;color:#555}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bx{border:1.5px solid #d9c8f3;border-radius:8px;overflow:hidden;background:#faf7fe}
+.bx h3{margin:0;text-align:center;color:#fff;background:var(--h,#a58bd8);font-size:15px;letter-spacing:.03em;padding:8px}
+.bx h3 .th{display:block;font-size:11px;color:#ffffffd8;letter-spacing:0}
+.bx ul{list-style:none;margin:0;padding:4px 10px 8px;font-size:12.5px}
+.bx li{border-bottom:1px solid #e4d9f6;padding:6px 0}
+.bx li::before{content:"• "}
+.bx li .th{display:block;font-size:11px;color:#666;padding-left:10px}
+.h1c{--h:#a07ad6}.h2c{--h:#8a63cc}.h3c{--h:#5560b8}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);gap:12px;align-items:center;margin:14px 0}
+.side{display:grid;gap:10px}
+.pi{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:center;border:1.5px solid #d9c8f3;border-radius:999px;padding:5px 12px 5px 5px;background:#fff;font-size:12px}
+.side.r .pi{grid-template-columns:1fr 46px;padding:5px 5px 5px 12px}
+.side.r .pi .ci{order:2}
+.pi .ci{width:44px;height:44px;border-radius:50%;background:var(--mg);display:grid;place-items:center;color:#fff}
+.pi .ci .ms{font-size:24px}
+.pi b{display:block;color:var(--mg);font-size:13px}
+.pi .th{display:block;font-size:11px;color:#666}
+.ctr{width:200px;height:200px;border-radius:50%;border:6px solid #c9a4e8;display:grid;place-items:center;text-align:center;font-weight:900;color:#4b2a8c;font-size:14px;padding:18px;margin:0 auto;background:#fff;box-shadow:0 0 0 6px #f3e9fc}
+.ctr .ms{font-size:48px;color:var(--mg);display:block}
+.ctr .th{display:block;font-size:11px;font-weight:400;color:#555}
+.b3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bb{border:1.5px solid #d9c8f3;border-radius:8px;overflow:hidden;background:#faf7fe}
+.bb h3{margin:0;text-align:center;color:#fff;font-size:15px;padding:8px;background:var(--h)}
+.bb h3 .th{display:block;font-size:11px;color:#ffffffd8}
+.bb .in{padding:10px;font-size:12px}
+.k1{--h:#c08ad6}.k2{--h:#6c3fc1}.k3{--h:#c0459a}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:#c9a4e8;border-radius:2px}
+.tl div{position:relative;background:#fff;border:1px solid #e4d9f6;border-radius:6px;padding:5px;text-align:center}
+.tl .th,.gr .th,.rs .th{display:block;font-size:10.5px;color:#666}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:0;border:3px solid var(--p);border-left:0;border-right:0}
+.gr div{padding:7px;text-align:center;border-right:3px solid var(--p);border-bottom:3px solid var(--p);background:#fff}
+.gr div:nth-child(2n){border-right:0}.gr div:last-child{grid-column:1/-1;border-bottom:0}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center}
+.rs .top{grid-column:1/-1;font-weight:700}
+.rs .cube{grid-column:1/-1;color:var(--mg)}.rs .cube .ms{font-size:40px}
+.rs div{background:#fff;border-radius:6px;padding:4px}
+.out{margin-top:12px;border:1.5px solid #d9c8f3;border-radius:8px;overflow:hidden}
+.out h3{margin:0;background:#d8c4f1;color:#3d2a8c;text-align:center;font-size:15px;letter-spacing:.04em;padding:8px}
+.out h3 .th{display:block;font-size:11px;letter-spacing:0}
+.oc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#faf7fe}
+.oc>div{padding:10px 12px;display:grid;grid-template-columns:1fr 40px;gap:6px;border-right:1px solid #e4d9f6}
+.oc>div:last-child{border-right:0}
+.oc b{display:block;font-size:14px;color:#2d1d5c}
+.oc ul{margin:4px 0 0;padding-left:16px;font-size:12px}
+.oc .th{display:block;font-size:10.5px;color:#666}
+.oc .ms{font-size:34px;color:var(--p)}
+.ft{margin:12px -14px 0;background:linear-gradient(90deg,#2d1a6b,#5b2a9e);color:#fff;text-align:center;font-weight:800;font-size:clamp(15px,2.4vw,22px);padding:12px}
+.ft .th{display:block;font-size:.6em;color:#e0d3f6}
+.credit{text-align:center;font-family:Prompt;font-size:11.5px;color:#666;padding:10px 0 18px}
+@media (max-width:800px){.c3,.b3,.oc{grid-template-columns:1fr}.hub{grid-template-columns:1fr}.ctr{order:-1}.side.r .pi{grid-template-columns:46px 1fr;padding:5px 12px 5px 5px}.side.r .pi .ci{order:0}.oc>div{border-right:0;border-bottom:1px solid #e4d9f6}}
+</style>
+</head>
+<body>
+
+<div class="pg"><h1>AI AGENT<br>SECURITY CONTROL MAP<span class="th">แผนที่การควบคุมความปลอดภัยของ AI agent</span></h1><p class="sub">Use These Key Checks To Secure AI Agents Before They Become Your Next Attack Surface.<span class="th">ใช้รายการตรวจนี้ทำให้ agent ปลอดภัย ก่อนมันกลายเป็นช่องโจมตีถัดไป</span></p><div class="c3"><div class="bx h1c"><h3>CHECK IDENTITY &amp; ACCESS<span class="th">ตรวจตัวตนและสิทธิ์</span></h3><ul><li>Does every AI agent have a unique identity?<span class="th">agent ทุกตัวมีตัวตนเฉพาะไหม</span></li><li>Are permissions limited to its assigned tasks?<span class="th">สิทธิ์จำกัดเฉพาะงานที่ได้รับไหม</span></li><li>Can agents inherit excessive privileges?<span class="th">agent สืบทอดสิทธิ์เกินได้ไหม</span></li><li>Apply least-privilege access.<span class="th">ให้สิทธิ์น้อยที่สุดเท่าที่จำเป็น</span></li></ul></div><div class="bx h2c"><h3>CHECK TOOL PERMISSIONS<span class="th">ตรวจสิทธิ์ใช้เครื่องมือ</span></h3><ul><li>Can the agent access external tools?<span class="th">เข้าถึงเครื่องมือภายนอกได้ไหม</span></li><li>Can it modify or delete critical data?<span class="th">แก้หรือลบข้อมูลสำคัญได้ไหม</span></li><li>Are sensitive actions restricted?<span class="th">งานอ่อนไหวถูกจำกัดไหม</span></li><li>Limit unnecessary tool access.<span class="th">ตัดเครื่องมือที่ไม่จำเป็น</span></li></ul></div><div class="bx h3c"><h3>CHECK INPUT &amp; CONTEXT<span class="th">ตรวจข้อมูลขาเข้าและบริบท</span></h3><ul><li>Can external content influence agent instructions?<span class="th">เนื้อหาภายนอกเปลี่ยนคำสั่ง agent ได้ไหม</span></li><li>Are emails and documents treated as untrusted?<span class="th">อีเมลและเอกสารถือว่าไม่น่าเชื่อถือไหม</span></li><li>Can attackers manipulate agent memory?<span class="th">ผู้โจมตีปั่นความจำ agent ได้ไหม</span></li><li>Validate external inputs.<span class="th">ตรวจข้อมูลจากภายนอก</span></li></ul></div></div><div class="hub"><div class="side"><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">badge</span></span><span><b>IDENTITY &amp; PRIVILEGES<span class="th">ตัวตนและสิทธิ์</span></b>Who is the agent, and what can it access?<span class="th">agent คือใคร เข้าถึงอะไรได้</span></span></div><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">build</span></span><span><b>TOOL SECURITY<span class="th">ความปลอดภัยเครื่องมือ</span></b>Which tools can the agent execute?<span class="th">เรียกใช้เครื่องมือไหนได้</span></span></div><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">cloud_lock</span></span><span><b>DATA PROTECTION<span class="th">ปกป้องข้อมูล</span></b>Can it expose sensitive business information?<span class="th">ทำข้อมูลธุรกิจรั่วได้ไหม</span></span></div><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">supervisor_account</span></span><span><b>HUMAN OVERSIGHT<span class="th">คนกำกับ</span></b>Do high-impact actions require approval?<span class="th">งานกระทบสูงต้องอนุมัติไหม</span></span></div></div><div class="ctr"><span><span class="ms" aria-hidden="true">shield</span>CENTRAL AI AGENT SECURITY ASSESSMENT<span class="th">การประเมินความปลอดภัย agent จากศูนย์กลาง</span></span></div><div class="side r"><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">warning</span></span><span><b>RUNTIME SECURITY<span class="th">ความปลอดภัยขณะทำงาน</span></b>Can the agent be stopped when risks emerge?<span class="th">หยุด agent ได้ไหมเมื่อเสี่ยง</span></span></div><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">target</span></span><span><b>INCIDENT RESPONSE<span class="th">รับมือเหตุการณ์</span></b>Can malicious or unsafe actions be investigated and contained?<span class="th">สืบและจำกัดความเสียหายได้ไหม</span></span></div><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">search</span></span><span><b>BEHAVIOUR MONITORING<span class="th">เฝ้าดูพฤติกรรม</span></b>Can unusual agent activity be detected?<span class="th">ตรวจจับกิจกรรมผิดปกติได้ไหม</span></span></div><div class="pi"><span class="ci"><span class="ms" aria-hidden="true">settings</span></span><span><b>MEMORY SECURITY<span class="th">ความปลอดภัยของความจำ</span></b>Can stored context be manipulated?<span class="th">บริบทที่เก็บไว้ถูกปั่นได้ไหม</span></span></div></div></div><div class="b3"><div class="bb k1"><h3>MEASURE BUSINESS IMPACT<span class="th">วัดผลกระทบทางธุรกิจ</span></h3><div class="in"><div class="tl"><div>Could the agent expose customer data?<span class="th">ทำข้อมูลลูกค้ารั่วได้ไหม</span></div><div>Could it modify critical business records?<span class="th">แก้ข้อมูลธุรกิจสำคัญได้ไหม</span></div><div>Could it trigger unauthorized transactions?<span class="th">สั่งธุรกรรมโดยไม่มีสิทธิ์ได้ไหม</span></div><div>Assess financial and operational impact.<span class="th">ประเมินผลกระทบการเงินและการดำเนินงาน</span></div></div></div></div><div class="bb k2"><h3>SET THE SECURITY CONTROLS<span class="th">ตั้งการควบคุม</span></h3><div class="in"><div class="gr"><div>Apply least-privilege permissions.<span class="th">ให้สิทธิ์น้อยที่สุด</span></div><div>Restrict tool access.<span class="th">จำกัดเครื่องมือ</span></div><div>Require approval for high-impact actions.<span class="th">งานกระทบสูงต้องอนุมัติ</span></div><div>Set limits on agent activity.<span class="th">จำกัดกิจกรรมของ agent</span></div><div>Validate external instructions.<span class="th">ตรวจคำสั่งจากภายนอก</span></div></div></div></div><div class="bb k3"><h3>ASSIGN RESPONSIBILITY<span class="th">กำหนดผู้รับผิดชอบ</span></h3><div class="in"><div class="rs"><div class="top">Assign an owner to every agent.<span class="th">agent ทุกตัวต้องมีเจ้าของ</span></div><div>Log agent actions and decisions.<span class="th">บันทึกการกระทำและการตัดสินใจ</span></div><div>Review permissions regularly.<span class="th">ทบทวนสิทธิ์สม่ำเสมอ</span></div><div class="cube"><span class="ms" aria-hidden="true">view_in_ar</span></div><div>Test controls after every major change.<span class="th">ทดสอบทุกครั้งที่เปลี่ยนใหญ่</span></div><div>Investigate unexpected behaviour.<span class="th">สืบพฤติกรรมที่ไม่คาดคิด</span></div></div></div></div></div><div class="out"><h3>SECURITY PRIORITIZATION OUTPUT<span class="th">ผลการจัดลำดับความปลอดภัย</span></h3><div class="oc"><div><span><b>FIX FIRST<span class="th">แก้ก่อน</span></b><ul><li>Excessive permissions<span class="th">สิทธิ์เกิน</span></li><li>Unrestricted tool access<span class="th">เครื่องมือไม่จำกัด</span></li><li>Sensitive data exposure<span class="th">ข้อมูลอ่อนไหวรั่ว</span></li></ul></span><span class="ms" aria-hidden="true">build_circle</span></div><div><span><b>INVESTIGATE NEXT<span class="th">สืบต่อ</span></b><ul><li>Prompt injection risks<span class="th">ความเสี่ยง prompt injection</span></li><li>Memory and context poisoning<span class="th">ความจำและบริบทถูกปั่น</span></li><li>Unusual agent behaviour<span class="th">พฤติกรรมผิดปกติ</span></li></ul></span><span class="ms" aria-hidden="true">plagiarism</span></div><div><span><b>PLAN REMEDIATION<span class="th">วางแผนแก้</span></b><ul><li>Improve access controls<span class="th">ปรับการควบคุมสิทธิ์</span></li><li>Introduce human approval<span class="th">เพิ่มคนอนุมัติ</span></li><li>Strengthen monitoring and testing<span class="th">เฝ้าดูและทดสอบเข้มขึ้น</span></li></ul></span><span class="ms" aria-hidden="true">assignment</span></div></div></div><div class="ft">Save this and follow Zoran Savic for more like this.<span class="th">บันทึกไว้ และติดตาม Zoran Savic</span></div><p class="credit">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของ "AI Agent Security Control Map" โดย Zoran Savic · ไม่มีภาพบุคคล</p></div>
+
+</body>
+</html>

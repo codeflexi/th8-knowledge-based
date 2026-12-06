@@ -166,6 +166,7 @@ N = แทบไม่เปลี่ยน · L = ปรับเล็กน�
 - [[hub-enterprise-architecture]]
 
 ---
+- [[2026-12-02-agile-bpm-framework]] — แต่ละ increment ควรรู้ว่าเป็นการเปลี่ยนระดับ BPI ถึง BPT
 
 ## ภาคผนวก
 

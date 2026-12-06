@@ -190,6 +190,8 @@ tags: [#ai-adoption, #AI-platform, #semantic-layer, #evals, #AI-cost]
 5. Gateway ใน stage scale เพิ่มอะไร → cache และ routing เมื่อค่าใช้จ่ายเกินราว $3k ต่อเดือน
 
 ---
+- [[2026-12-01-nine-ai-pilot-debts-fde]] — ลำดับสร้างจาก pilot ถึง scale ตรงกับหนี้กลุ่ม Integration
+- [[2026-12-03-internal-fde-team-six-layers]] — จาก pilot ถึง production
 
 ## ภาคผนวก
 

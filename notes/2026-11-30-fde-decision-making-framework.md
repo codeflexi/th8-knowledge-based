@@ -173,6 +173,9 @@ FDE ตัดสินใจอย่างไร เพื่อเปลี่
 - [[hub-ai-agent-engineering]]
 
 ---
+- [[2026-12-01-nine-ai-pilot-debts-fde]] — บทบาท FDE และวิธีตัดสินใจ ภาพนี้คือรายการงานที่ FDE ต้องจ่าย
+- [[2026-12-03-internal-fde-team-six-layers]] — กรอบตัดสินใจ 8 ขั้นของ FDE
+- [[2026-12-03-fde-vs-engineer-consultant]] — กรอบตัดสินใจ 8 ขั้นของ FDE
 
 ## ภาคผนวก
 

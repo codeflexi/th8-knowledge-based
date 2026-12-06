@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic Harness Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: light, ~1280x850)
+   header: title + subtitle left; pill top-right
+   row1: Problem(pink) -> Idea(lavender) | What is(blue) | Key Capabilities(green, 5 ticks)
+   row2: left = navy label "End-to-End Flow"; Client(lavender) -> API Server(green) -> [dashed frame Agentic Harness:
+         Executor(purple) -> LLM Call(blue) -> Evaluate(3 checks) -Yes-> Final Response(green); No dashed loop Evaluate -> Executor;
+         Execution Strategy dashed box, 5 bullets] -> Response to Client(green, flag); right = Step-by-Step 5 navy circles
+   row3: Why (4 icons) | Use Cases (3) | Key Takeaway (target), each with navy header bar */
+:root{--bg:#f6f7fb;--paper:#fff;--ink:#1b2340;--muted:#5b6380;--rule:#dfe3ee;--navy:#1f2b5c;
+ --pk:#fde8eb;--pkb:#f2b9c1;--red:#d2303e;--lv:#efeafd;--lvb:#cfc3f5;--pu:#6a4ed0;--bl:#e5effd;--blb:#b9d0f5;--blu:#2d68d4;--gr:#e5f6ea;--grb:#b5e0c2;--grn:#1f9147;--am:#c27a10}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#10131c;--paper:#181d2a;--ink:#e6e9f2;--muted:#a3aac0;--rule:#2c3346;--navy:#3a4f9c;
+ --pk:#3a1f25;--pkb:#6b3640;--red:#f4949c;--lv:#261f42;--lvb:#4a3d80;--pu:#b6a4f5;--bl:#18284a;--blb:#33508a;--blu:#93b6f5;--gr:#14301f;--grb:#2f6a43;--grn:#7fd9a0;--am:#f0b860; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#10131c;--paper:#181d2a;--ink:#e6e9f2;--muted:#a3aac0;--rule:#2c3346;--navy:#3a4f9c;
+ --pk:#3a1f25;--pkb:#6b3640;--red:#f4949c;--lv:#261f42;--lvb:#4a3d80;--pu:#b6a4f5;--bl:#18284a;--blb:#33508a;--blu:#93b6f5;--gr:#14301f;--grb:#2f6a43;--grn:#7fd9a0;--am:#f0b860; color-scheme: dark; }
+*{box-sizing:border-box;min-width:0}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "Google Sans","Prompt",system-ui,sans-serif;margin:0}
+.rep{max-width:1320px;margin:0 auto;padding:22px max(2vw,16px) 28px;display:grid;gap:14px}
+.en{display:block;color:var(--muted);font-size:.82em;font-weight:400}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.hd h1{margin:0;font-size:32px;line-height:1.1;color:var(--navy)}
+@dark{.hd h1{color:#c9d4ff}}
+.hd p{margin:4px 0 0;font-size:15px}
+.pill{background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px;font-size:14px;max-width:340px;text-align:center}
+.pill .en{color:#cfd6f3}
+.r1{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.bx{border-radius:12px;padding:12px 14px;border:1.5px solid var(--rule);background:var(--paper)}
+.bx h3{margin:0 0 6px;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bx h3>.en{flex-basis:100%;font-size:12.5px}
+.bx p{margin:0}
+.bx ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.bx li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px}
+.bx li .ms{font-size:18px}
+.pk{background:var(--pk);border-color:var(--pkb)}.pk h3{color:var(--red)}.pk li .ms{color:var(--red)}
+.lv{background:var(--lv);border-color:var(--lvb)}.lv h3{color:var(--pu)}
+.bl{background:var(--bl);border-color:var(--blb)}.bl h3{color:var(--blu)}
+.gr{background:var(--gr);border-color:var(--grb)}.gr h3{color:var(--grn)}.gr li .ms{color:var(--grn)}
+.arr{display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.arr .ms{font-size:22px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
+.flowp{background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:12px;display:grid;gap:10px}
+.lab{justify-self:start;background:var(--navy);color:#fff;border-radius:6px;padding:4px 12px;font-weight:600;font-size:14px}
+.e2e{display:grid;grid-template-columns:minmax(0,.8fr) 22px minmax(0,.8fr) 22px minmax(0,6fr) 22px minmax(0,.85fr);align-items:center;gap:4px}
+.nd{border-radius:10px;padding:9px 8px;text-align:center;font-weight:600;font-size:13.5px;border:1.5px solid var(--rule);display:grid;gap:4px;justify-items:center}
+.nd .ms{font-size:24px}
+.nd .en{font-size:11.5px}
+.hn{border:2px dashed var(--pu);border-radius:12px;padding:20px 10px 10px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1.9fr) 40px minmax(0,1fr);grid-template-rows:auto 34px auto;gap:0 2px;align-items:center}
+.hn>.t{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--paper);padding:0 8px;color:var(--pu);font-weight:700;white-space:nowrap}
+.ex{grid-area:1/1;background:var(--lv);border-color:var(--pu);color:var(--pu)}
+.ll{grid-area:1/3;background:var(--bl);border-color:var(--blu);color:var(--blu)}
+.ev{grid-area:1/5;background:var(--paper);text-align:left;justify-items:start}
+.ev b{font-size:13.5px}
+.ev div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px;font-weight:400;font-size:12.5px;align-items:center}
+.ev .ms{font-size:17px}
+.c1{color:var(--grn)}.c2{color:var(--red)}.c3{color:#d0679a}
+.yes{grid-area:1/6;display:grid;justify-items:center;gap:2px}
+.yes span:first-child{background:var(--grn);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+@dark{.yes span:first-child{color:#0f2a1a}}
+.fr{grid-area:1/7;background:var(--gr);border-color:var(--grn);color:var(--grn)}
+.a1{grid-area:1/2}.a2{grid-area:1/4}
+.loop{grid-area:2/1/3/6;position:relative;height:100%}
+.loop i{position:absolute;left:12%;right:16%;top:0;height:20px;border:2px dashed var(--am);border-top:none;border-radius:0 0 12px 12px}
+.loop span{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--paper);color:var(--am);font-size:12px;font-weight:600;padding:0 6px;white-space:nowrap}
+.strat{grid-area:3/1/4/6;border:1.5px dashed var(--lvb);background:var(--lv);border-radius:10px;padding:8px 12px;font-size:12.5px}
+.strat b{color:var(--pu);font-size:13.5px}
+.strat ul{margin:4px 0 0;padding-left:16px;columns:2;column-gap:20px}
+.cl{background:var(--lv);border-color:var(--lvb);color:var(--pu)}
+.api{background:var(--gr);border-color:var(--grb);color:var(--grn)}
+.rc{background:var(--gr);border-color:var(--grn);color:var(--grn)}
+.steps{background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;padding:12px;display:grid;gap:9px;align-content:start}
+.steps h3{margin:0;font-size:16px;color:var(--navy)}
+@dark{.steps h3{color:#c9d4ff}}
+.steps h3 .en{font-size:12.5px}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;font-size:13px}
+.st b{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+.st .en{font-size:11.5px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bb{background:var(--paper);border:1.5px solid var(--rule);border-radius:12px;overflow:hidden}
+.bb h3{margin:0;background:var(--navy);color:#fff;font-size:15px;padding:7px 12px}
+.bb h3 .en{color:#cfd6f3;display:inline;font-size:12px;margin-left:6px}
+.bb .in{padding:10px 12px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px}
+.why .ms{font-size:26px;color:var(--blu);display:block}
+.why .en{font-size:11px}
+.uc{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:13px}
+.uc li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px}
+.uc .ms{font-size:18px;color:var(--grn)}
+.tk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px;font-weight:600}
+.tk .ms{font-size:40px;color:var(--red)}
+.tk .en{font-weight:400}
+.cue{display:none}
+.credit{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px}
+@media (max-width:1000px){
+ .r1,.r2,.r3,.e2e,.hd{grid-template-columns:1fr}
+ .arr,.a1,.a2,.loop{display:none}
+ .hn{grid-template-columns:1fr;grid-template-rows:none;gap:8px}
+ .ex,.ll,.ev,.yes,.fr,.strat{grid-area:auto}
+ .cue{display:block;color:var(--am);font-size:12.5px;font-weight:600}
+ .strat ul{columns:1}
+ .why{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<main class="rep">
+<header class="hd">
+  <div><h1>Agentic Harness – Case Study</h1><p>ชั้นความปลอดภัยแบบปรับได้ ที่ทำให้ AI agent ตอบถูก เชื่อถือได้ และนำไปใช้ได้<span class="en">A dynamic safety layer for reliable, correct and actionable AI agents.</span></p></div>
+  <div class="pill">จากการเรียก LLM ครั้งเดียว สู่วง agent ที่ฉลาดและทนทาน<span class="en">From a single LLM call to a smart, resilient agent loop.</span></div>
+</header>
+
+<section class="r1">
+  <div class="bx pk"><h3><span class="ms" aria-hidden="true">report</span>ปัญหา<span class="en">The Problem</span></h3>
+    <p>เรียก LLM ตรง ๆ ไม่พอ งานจริงโมเดลอาจ:<span class="en">A direct LLM call isn't enough. The model can:</span></p>
+    <ul><li><span class="ms" aria-hidden="true">cancel</span><span>ตอบไม่ครบหรือตอบผิด<span class="en">Give incomplete or wrong answers</span></span></li>
+    <li><span class="ms" aria-hidden="true">cancel</span><span>หลอนหรือข้ามขั้นตอน<span class="en">Hallucinate or miss steps</span></span></li>
+    <li><span class="ms" aria-hidden="true">cancel</span><span>ล้มเพราะคำสั่งซับซ้อน<span class="en">Fail due to complex instructions</span></span></li></ul></div>
+  <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+  <div class="bx lv"><h3><span class="ms" aria-hidden="true">lightbulb</span>แนวคิด<span class="en">The Idea</span></h3>
+    <p>ใช้ Agentic Harness: ตัวคุมที่รันโมเดลเป็นวง มีการตรวจ ลองใหม่ และคุมบริบท<span class="en">A dynamic executor that runs the model in a loop, with checks, retries and context control.</span></p></div>
+  <div class="bx bl"><h3><span class="ms" aria-hidden="true">help</span>Agentic Harness คืออะไร<span class="en">What is an Agentic Harness?</span></h3>
+    <p>ชั้นที่คุม LLM ด้วยคำสั่ง การตรวจ และแผนสำรอง เพื่อให้ได้ผลที่เชื่อถือได้<span class="en">A dynamic layer that orchestrates the LLM with instructions, validation and fallback strategies to get reliable output.</span></p></div>
+  <div class="bx gr"><h3><span class="ms" aria-hidden="true">verified</span>ความสามารถหลัก<span class="en">Key Capabilities</span></h3>
+    <ul><li><span class="ms" aria-hidden="true">check_circle</span><span>คำสั่งปรับได้ (ลองใหม่ / แก้)<span class="en">Dynamic Instructions (Retry / Fix)</span></span></li>
+    <li><span class="ms" aria-hidden="true">check_circle</span><span>ตรวจหลายชั้น<span class="en">Multi-Checks &amp; Validation</span></span></li>
+    <li><span class="ms" aria-hidden="true">check_circle</span><span>Timeout และ guardrails<span class="en">Timeout &amp; Guardrails</span></span></li>
+    <li><span class="ms" aria-hidden="true">check_circle</span><span>เก็บความจำ<span class="en">Memory Preservation</span></span></li>
+    <li><span class="ms" aria-hidden="true">check_circle</span><span>บริบทมีโครงสร้าง (ตาราง / รูปแบบ)<span class="en">Structured Context (Tables / Format)</span></span></li></ul></div>
+</section>
+
+<section class="r2">
+  <div class="flowp">
+    <span class="lab">End-to-End Flow</span>
+    <div class="e2e">
+      <div class="nd cl"><span class="ms" aria-hidden="true">person</span>Client<span class="en">ผู้ใช้ / แอป · User / App</span></div>
+      <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="nd api"><span class="ms" aria-hidden="true">dns</span>API Server<span class="en">Backend</span></div>
+      <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="hn"><span class="t">Agentic Harness</span>
+        <div class="nd ex"><span class="ms" aria-hidden="true">settings</span>Executor<span class="en">ตัวคุมแบบปรับได้ · Dynamic Harness</span></div>
+        <div class="arr a1"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="nd ll"><span class="ms" aria-hidden="true">psychology</span>LLM Call<span class="en">บริบทอัปเดต · with updated context</span></div>
+        <div class="arr a2"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="nd ev"><b>ตรวจคำตอบ<span class="en">Evaluate Response</span></b>
+          <div><span class="ms c1" aria-hidden="true">check_circle</span><span>ถูกไหม · Is it correct?</span></div>
+          <div><span class="ms c2" aria-hidden="true">cancel</span><span>ครบไหม · Is it complete?</span></div>
+          <div><span class="ms c3" aria-hidden="true">rule</span><span>ตรงข้อกำหนดไหม · Meets constraints?</span></div></div>
+        <div class="yes"><span>Yes</span><span class="ms" aria-hidden="true" style="color:var(--grn)">arrow_forward</span></div>
+        <div class="nd fr"><span class="ms" aria-hidden="true">task_alt</span>Final Response<span class="en">ผลที่เชื่อถือได้ · Reliable Output</span></div>
+        <div class="loop"><i></i><span>No: ลองใหม่ด้วยคำสั่งใหม่ · Retry with new instructions</span></div>
+        <span class="cue">No → ลองใหม่ด้วยคำสั่งใหม่ กลับไป Executor</span>
+        <div class="strat"><b>Execution Strategy · กลยุทธ์การรัน</b>
+          <ul><li>ตั้งคำสั่ง · Set instructions</li><li>Retry logic (Pass 1 → Pass 2)</li><li>Timeout และการตรวจ · Timeouts &amp; Checks</li><li>เก็บความจำ · Preserve Memory</li><li>รักษาประวัติบริบท · Maintain Context History</li></ul></div>
+      </div>
+      <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="nd rc"><span class="ms" aria-hidden="true">sports_score</span>ส่งคำตอบให้ client<span class="en">Response to Client</span></div>
+    </div>
+  </div>
+  <div class="steps"><h3>ขั้นตอนทีละขั้น<span class="en">Step-by-Step Flow</span></h3>
+    <div class="st"><b>1</b><span>Client ส่งคำขอไป backend<span class="en">Client sends a request to the backend</span></span></div>
+    <div class="st"><b>2</b><span>Backend เรียก Agentic Harness<span class="en">Backend invokes the Agentic Harness</span></span></div>
+    <div class="st"><b>3</b><span>Executor รัน LLM ด้วยคำสั่งที่เหมาะสม<span class="en">Executor runs the LLM with proper instructions</span></span></div>
+    <div class="st"><b>4</b><span>ตรวจคำตอบ ถ้ายังไม่ดี วนใหม่ด้วยบริบทอัปเดต<span class="en">Response is validated; if not perfect, the loop repeats (with updated context)</span></span></div>
+    <div class="st"><b>5</b><span>สำเร็จแล้ว ส่งผลสุดท้ายกลับ client<span class="en">Once successful, the final output is returned to the client</span></span></div>
+  </div>
+</section>
+
+<section class="r3">
+  <div class="bb"><h3>ทำไมต้องมี Agentic Harness<span class="en">Why an Agentic Harness?</span></h3><div class="in why">
+    <div><span class="ms" aria-hidden="true">verified</span>เชื่อถือได้ แม่นยำ<span class="en">Reliability &amp; Accuracy</span></div>
+    <div><span class="ms" aria-hidden="true">autorenew</span>แก้ตัวเอง<span class="en">Self-Correction (Retry Logic)</span></div>
+    <div><span class="ms" aria-hidden="true">tune</span>คุมการรัน<span class="en">Controlled Execution</span></div>
+    <div><span class="ms" aria-hidden="true">account_tree</span>จัดการบริบทดีขึ้น<span class="en">Better Context Management</span></div></div></div>
+  <div class="bb"><h3>ใช้จริงที่ไหน<span class="en">Real-World Use Cases</span></h3><div class="in"><ul class="uc">
+    <li><span class="ms" aria-hidden="true">check</span><span>ผู้ช่วย AI ในองค์กร (เอกสาร รายงาน วิเคราะห์)<span class="en">Enterprise AI Assistants (Docs, Reports, Analytics)</span></span></li>
+    <li><span class="ms" aria-hidden="true">check</span><span>งานซับซ้อนหลายขั้น (วิจัย งานหลายขั้นตอน)<span class="en">Complex Workflows (Research, Multi-step Tasks)</span></span></li>
+    <li><span class="ms" aria-hidden="true">check</span><span>ระบบ production (ความปลอดภัย monitoring แผนสำรอง)<span class="en">Production Systems (Safety, Monitoring, Fallbacks)</span></span></li></ul></div></div>
+  <div class="bb"><h3>ข้อสรุป<span class="en">Key Takeaway</span></h3><div class="in tk">
+    <span class="ms" aria-hidden="true">target</span><span>Agentic Harness เปลี่ยนการเรียก LLM ครั้งเดียว ให้เป็นวง agent ที่ทนทานและวนปรับได้<span class="en">An Agentic Harness turns a single LLM call into a robust, iterative agent loop.</span></span></div></div>
+</section>
+
+<p class="credit">ฉบับไทย-อังกฤษ ตามโครงและสีของภาพ "Agentic Harness – Case Study" (ผู้เขียนไม่ระบุ) · ไม่มีโลโก้หรือภาพของเจ้าของเดิม · ภาพต้นฉบับไม่มีเคสจริงหรือตัวเลขผล</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent at the Decision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: one order-to-cash lane. Rule steps sit grey (ERP), the credit-hold decision is the one lit station where the agent proposes and a person approves;
+   three supports hang under it (data · guard · evidence). Below, each support opens: two-sides table, governance bridge, security gateway, logs × ITGC. Wine + slate + green. */
+:root{--bg:#f6f3f2;--paper:#ffffff;--ink:#241619;--muted:#665a5c;--rule:#e1d8d6;
+ --a:#7b2335;--a-soft:#f5e3e6;--b:#35577d;--b-soft:#e3ebf5;--c:#2e6b46;--c-soft:#e2f0e7;--alert:#b3261e;--alert-soft:#fbe4e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#171112;--paper:#221a1c;--ink:#f1e9ea;--muted:#b6a8aa;--rule:#3b2e31;
+ --a:#e38ea0;--a-soft:#3a1f26;--b:#93b5df;--b-soft:#1d2a3c;--c:#82c79c;--c-soft:#18301f;--alert:#ef7a6c;--alert-soft:#3d1f1b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#171112;--paper:#221a1c;--ink:#f1e9ea;--muted:#b6a8aa;--rule:#3b2e31;
+ --a:#e38ea0;--a-soft:#3a1f26;--b:#93b5df;--b-soft:#1d2a3c;--c:#82c79c;--c-soft:#18301f;--alert:#ef7a6c;--alert-soft:#3d1f1b; color-scheme: dark; }
+.en{display:block;font-size:.8em;color:var(--muted);font-weight:400;font-family:'Google Sans',system-ui,sans-serif}
+h1 .en{font-size:.5em;margin-top:8px;line-height:1.3}
+h2 .en{font-size:.6em;margin-top:2px}
+.lane{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.lane .lh{font-size:13px;color:var(--muted);margin-bottom:10px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:8px;align-items:stretch}
+.st{border:1px solid var(--rule);border-radius:10px;padding:10px;font-size:14px;background:var(--bg);position:relative}
+.st .ms{color:var(--muted)}
+.st b{display:block;font-size:15px}
+.st small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.st.dec{background:var(--a-soft);border:2px solid var(--a)}
+.st.dec .ms{color:var(--a)}
+.st.dec .who{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.st.dec .who span{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--paper);border:1px solid var(--a)}
+.st:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;width:8px;height:2px;background:var(--rule)}
+.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;border-top:2px dashed var(--a);padding-top:12px}
+.sp{font-size:14px}
+.sp b{display:flex;gap:6px;align-items:center;font-size:15.5px;color:var(--sc)}
+.sp p{margin:4px 0 0}
+.two{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--paper)}
+.two th{font-size:13px;text-align:left;padding:8px;border-bottom:2px solid var(--ink);color:var(--muted)}
+.two td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.two td:nth-child(2){font-weight:600;color:var(--a);white-space:nowrap}
+.two tr.key td{background:var(--a-soft)}
+.scroll{overflow-x:auto}
+.bridge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.bcol{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.bcol h3{margin:0 0 8px;font-size:15px}
+.bcol ul{margin:0;padding-left:18px;font-size:14px}
+.bcol li{margin:4px 0}
+.bmid{background:var(--b);color:#fff;border-color:var(--b)}
+.bmid h3{color:#fff}
+.bmid .pil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bmid .pil span{background:color-mix(in srgb,#fff 16%,transparent);border-radius:8px;padding:6px 8px;font-size:13.5px}
+.fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:12px;border-top:2px solid var(--ink)}
+.fund div{padding:10px 12px;border-right:1px solid var(--rule);font-size:14px}
+.fund div:last-child{border-right:0}
+.fund b{display:block;font-size:15px;color:var(--c)}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);gap:12px;align-items:center}
+.gw{border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--paper);text-align:center}
+.gw .core{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+.gw .core span{background:var(--alert);color:#fff;border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:700}
+.gw code{display:block;font-size:13px;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:4px;margin-top:4px}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.pts li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.pts li .ms{color:var(--alert);font-size:18px}
+.pts li small{display:block;color:var(--muted);font-size:12.5px}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;font-size:13px}
+.tools span{border:1px solid var(--rule);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.ev{width:100%;border-collapse:collapse;font-size:14px;background:var(--paper)}
+.ev th{font-size:13px;text-align:left;padding:8px;border-bottom:2px solid var(--ink);color:var(--muted)}
+.ev td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ev td:first-child b{display:block;font-size:15px}
+.ev .ag{color:var(--a);font-size:13.5px}
+.warns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.warn{border:1px solid var(--alert);background:var(--alert-soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.warn b{display:block;color:var(--alert);margin-bottom:4px}
+.check{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:6px 16px}
+.check .row{display:grid;grid-template-columns:28px 200px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline;font-size:14.5px}
+.check .row:last-child{border-bottom:0}
+.check .box{width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;display:inline-block}
+.close{border-top:2px solid var(--ink);padding-top:14px;font-size:17px}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st.dec{grid-column:1/-1;order:-1}.st::after{display:none}.bridge{grid-template-columns:minmax(0,1fr)}.gate{grid-template-columns:minmax(0,1fr)}.gw{order:-1}}
+@media(max-width:600px){.sup{grid-template-columns:minmax(0,1fr)}.fund{grid-template-columns:minmax(0,1fr)}.fund div{border-right:0;border-bottom:1px solid var(--rule)}.warns{grid-template-columns:minmax(0,1fr)}.check .row{grid-template-columns:28px minmax(0,1fr)}.check .row span:last-child{grid-column:2}.two td:nth-child(2){white-space:normal}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">Process redesign · Data governance · AI security · Logs · ITGC</p>
+ <h1>ให้ agent อยู่ตรงจุดตัดสินใจ แล้วคุมให้ตรวจได้<span class="en">Put the agent at the decision, then make it auditable</span></h1>
+ <p class="lead">บริษัทค้าส่งวัสดุก่อสร้างมีคำสั่งซื้อติด "พักเครดิต" ทุกวัน ERP ทำงานตามกฎได้อยู่แล้ว ส่วนที่คนยังต้องคิดคือจะปล่อยหรือพัก <span class="tag">ตัวอย่างสมมติ</span><span class="en">ERP already runs the rule steps. The part people still think through is whether to release a held order.</span></p>
+ <div class="lane">
+  <p class="lh">คำสั่งซื้อหนึ่งใบ · One order, order-to-cash</p>
+  <div class="steps">
+   <div class="st"><span class="ms" aria-hidden="true">shopping_cart</span><b>รับคำสั่งซื้อ</b><span class="en">Enter order</span><small>ERP · ตามกฎ</small></div>
+   <div class="st"><span class="ms" aria-hidden="true">rule</span><b>เช็กวงเงิน</b><span class="en">Check credit</span><small>ERP · ตามกฎ</small></div>
+   <div class="st dec"><span class="ms" aria-hidden="true">balance</span><b>ปล่อย พัก หรือขอมัดจำ</b><span class="en">Release, hold or ask for deposit</span><small>งานดุลยพินิจ · judgement work</small><div class="who"><span>agent เสนอพร้อมเหตุผล</span><span>ผู้จัดการสินเชื่อยืนยัน</span></div></div>
+   <div class="st"><span class="ms" aria-hidden="true">local_shipping</span><b>จัดส่ง</b><span class="en">Route</span><small>ERP · ตามกฎ</small></div>
+   <div class="st"><span class="ms" aria-hidden="true">receipt_long</span><b>ออกใบแจ้งหนี้</b><span class="en">Invoice</span><small>ERP · ตามกฎ</small></div>
+  </div>
+  <div class="sup">
+   <div class="sp" style="--sc:var(--b)"><b><span class="ms" aria-hidden="true">database</span>ข้อมูลที่เชื่อได้</b><p>ลูกค้าหนึ่งรายมีรหัสเดียว วงเงินมาจากแหล่งเดียว<span class="en">Trusted data: one customer, one credit limit.</span></p></div>
+   <div class="sp" style="--sc:var(--alert)"><b><span class="ms" aria-hidden="true">shield</span>ด่านความปลอดภัย</b><p>agent ปล่อยได้ถึงวงเงินหนึ่ง แก้วงเงินลูกค้าไม่ได้<span class="en">Guardrails: release up to a limit, never edit the limit.</span></p></div>
+   <div class="sp" style="--sc:var(--c)"><b><span class="ms" aria-hidden="true">fact_check</span>หลักฐานที่ตรวจได้</b><p>log ว่าใครเสนอ ใครอนุมัติ เพราะอะไร และผ่าน ITGC<span class="en">Evidence: logs of who proposed and approved, tested by ITGC.</span></p></div>
+  </div>
+ </div>
+ <p class="cap">คำช่วยจำ: กฎให้ระบบ · ดุลยพินิจให้ agent · ข้อมูลเชื่อได้ · ด่านแน่น · หลักฐานตรวจได้ · Rules to systems, judgement to agents, backed by data, guards and evidence</p>
+</section>
+
+<section>
+ <h2>กระบวนการมีสองด้าน ใช้เครื่องมือต่างกัน<span class="en">A process has two sides that need different tools</span></h2>
+ <div class="scroll"><table class="two">
+  <thead><tr><th>งานตามกฎ · Mechanical</th><th>มิติ</th><th>งานดุลยพินิจ · Judgement</th></tr></thead>
+  <tbody>
+  <tr><td>ขั้นตอนตายตัว</td><td>หน้าตา</td><td>ตีความ ชั่งทางเลือก รับข้อยกเว้น</td></tr>
+  <tr><td>ทำตามกฎที่แน่นอน</td><td>วิธีทำงาน</td><td>ต้องใช้บริบท ประสบการณ์ และเหตุผล</td></tr>
+  <tr><td>บันทึกคำสั่งซื้อ เช็กวงเงิน จัดส่ง ออกใบแจ้งหนี้</td><td>ตัวอย่าง</td><td>ทบทวนสัญญา ตัดสินพักเครดิต อนุมัติราคาพิเศษ พิจารณาเคลม</td></tr>
+  <tr><td>ธุรกรรมที่ประมวลผลแล้ว</td><td>ผลงาน</td><td>ข้อสรุปหรือการตัดสินใจที่มีเหตุผล</td></tr>
+  <tr><td>ERP และ RPA</td><td>เครื่องมือ</td><td>AI agent</td></tr>
+  <tr><td>ประสิทธิภาพของงาน</td><td>โฟกัสการปรับปรุง</td><td>การตัดสินใจและผลลัพธ์</td></tr>
+  <tr class="key"><td>"ทำขั้นนี้ให้เร็วขึ้นอย่างไร"<span class="en">How do we make this step faster?</span></td><td>คำถามหลัก</td><td>"คนต้องตัดสินใจตรงไหน"<span class="en">Where do people have to decide?</span></td></tr>
+  </tbody></table></div>
+ <p class="cap">ที่มา: Oge · ในงานจริงมีช่วงกลาง เช่น กฎที่มีข้อยกเว้นบ่อย ซึ่ง decision table อาจพอโดยไม่ต้องใช้ agent (ความเห็น)</p>
+</section>
+
+<section>
+ <h2>ขอเงินทำ data governance จากความเจ็บของธุรกิจ<span class="en">Fund data governance from business pain</span></h2>
+ <p>ในฉากของเรา ลูกค้ารายเดียวมีสามรหัสในสามระบบ agent จึงเห็นวงเงินคนละตัว<span class="en">One customer has three codes in three systems, so the agent sees three credit limits.</span></p>
+ <div class="bridge">
+  <div class="bcol"><h3>ความเจ็บ · Pain</h3><ul><li>แก้งานซ้ำด้วยมือ</li><li>ตัดสินใจจากข้อมูลที่เชื่อไม่ได้</li><li>ความเสี่ยงและ compliance</li></ul></div>
+  <div class="bcol bmid"><h3>สะพาน Data governance</h3><div class="pil"><span>คน · People</span><span>กระบวนการ · Processes</span><span>มาตรฐาน · Standards</span><span>การควบคุม · Controls</span></div></div>
+  <div class="bcol"><h3>ผล · Outcomes</h3><ul><li>แก้ซ้ำน้อยลง</li><li>รายงานเชื่อได้</li><li>เสี่ยงน้อยลง</li><li>ส่งงานเร็วขึ้น</li></ul></div>
+ </div>
+ <div class="fund">
+  <div><b>1 Baseline · วัดก่อน</b>ต้นทุนและปัญหาวันนี้ เช่น รหัสลูกค้าซ้ำกี่ราย</div>
+  <div><b>2 Invest · ลงทุน</b>คน กระบวนการ เทคโนโลยี เฉพาะข้อมูลที่จุดตัดสินใจใช้</div>
+  <div><b>3 Prove value · พิสูจน์</b>ติดตามเงินที่ประหยัด ความเสี่ยงที่ลด และงานที่เร็วขึ้น</div>
+ </div>
+ <p class="cap">maturity วัดจากปัญหาข้อมูลที่หยุดเกิดซ้ำ ไม่ใช่จำนวนนโยบายหรือ data steward · Maturity is the ability to apply governance consistently, not the presence of a framework.</p>
+</section>
+
+<section>
+ <h2>ด่านความปลอดภัยรอบ agent<span class="en">Security around the agent</span></h2>
+ <div class="gate">
+  <ul class="pts">
+   <li><span class="ms" aria-hidden="true">visibility</span><span>ทดลองโจมตีระบบตัวเองก่อน<small>AI red teaming</small></span></li>
+   <li><span class="ms" aria-hidden="true">verified</span><span>รู้ที่มาของโมเดล<small>Verify model provenance</small></span></li>
+   <li><span class="ms" aria-hidden="true">lock</span><span>เข้ารหัส vector ที่เก็บไว้<small>Encrypt vectors at rest</small></span></li>
+   <li><span class="ms" aria-hidden="true">key</span><span>เก็บ secret ใน vault ไม่ใส่ใน prompt<small>Secrets in a vault</small></span></li>
+   <li><span class="ms" aria-hidden="true">badge</span><span>ยืนยันตัวตนทุกการเรียก<small>Authentication</small></span></li>
+  </ul>
+  <div class="gw"><div class="core"><span>LLM</span><span>RAG</span><span>API</span></div><b>AI Gateway</b><span class="en">ทุกคำขอและคำตอบผ่านที่นี่</span><code>prompt_guard()</code><code>output_guard()</code>
+   <div class="tools"><span>read_docs ✓</span><span>send_mail รอคน</span><span>drop_table ห้าม</span></div></div>
+  <ul class="pts">
+   <li><span class="ms" aria-hidden="true">block</span><span>กรองคำสั่งแอบแฝงขาเข้า<small>Prompt injection guardrails</small></span></li>
+   <li><span class="ms" aria-hidden="true">filter_alt</span><span>กรองข้อมูลส่วนบุคคลขาออก<small>Output &amp; PII filtering</small></span></li>
+   <li><span class="ms" aria-hidden="true">speed</span><span>จำกัดจำนวนคำขอและ token<small>Rate &amp; token limits</small></span></li>
+   <li><span class="ms" aria-hidden="true">receipt_long</span><span>บันทึก prompt และ output<small>Log prompts &amp; outputs</small></span></li>
+   <li><span class="ms" aria-hidden="true">how_to_reg</span><span>คนอนุมัติการกระทำเสี่ยง · sandbox · สิทธิ์น้อยที่สุด<small>Human approval · Sandbox · Least privilege</small></span></li>
+  </ul>
+ </div>
+ <p class="cap">ในฉากของเรา: ปล่อยคำสั่งซื้อเกินวงเงินที่ตั้งไว้ต้องรอผู้จัดการ · ตรงกับคำแนะนำ OWASP LLM01 prompt injection และ LLM06 excessive agency</p>
+</section>
+
+<section>
+ <h2>หลักฐาน: log คู่กับ ITGC<span class="en">Evidence: logs paired with IT general controls</span></h2>
+ <div class="scroll"><table class="ev">
+  <thead><tr><th>คำถามของผู้ตรวจ</th><th>log ที่ใช้ (9 แบบ)</th><th>ITGC ที่ทดสอบ (13 ข้อ)</th><th>สำหรับ agent</th></tr></thead>
+  <tbody>
+  <tr><td><b>ใครเข้าได้</b>Who has access?</td><td>Authentication · Authorization</td><td>01–08 ให้สิทธิ์ ถอนสิทธิ์ ทบทวนสิทธิ์ รหัสผ่าน privileged SoD service account</td><td class="ag">service account ของ agent มีเจ้าของ และถูกทบทวนสิทธิ์</td></tr>
+  <tr><td><b>อะไรเปลี่ยน</b>What changed?</td><td>Database · Audit</td><td>09–10 change management ปกติและฉุกเฉิน</td><td class="ag">แก้ prompt หรือเปลี่ยนโมเดล ต้องผ่าน change management</td></tr>
+  <tr><td><b>ระบบเดินไหม</b>Is it running?</td><td>System · Application · Network · Firewall · Security</td><td>11–13 batch job · backup · job ที่ล้มเหลว</td><td class="ag">งานที่ agent ทำล้มเหลวถูกติดตามและแก้</td></tr>
+  </tbody></table></div>
+ <p class="cap">ผู้ตรวจดูสามขั้น: ออกแบบดี · ใช้งานจริง · ทำงานได้ผล พร้อมหลักฐาน · Designed, implemented, operating effectively. วงการ SOX มักจัด ITGC เป็นสี่หมวด: access · program changes · program development · computer operations</p>
+</section>
+
+<section>
+ <h2>ระวังก่อนเอาไปใช้<span class="en">Before you use it</span></h2>
+ <div class="warns">
+  <div class="warn"><b>งานดุลยพินิจคือจุดเสี่ยงสูงสุดด้วย</b>เริ่มจาก agent เสนอ คนตัดสิน แล้วค่อยขยายวงเงินตามผลที่วัดได้ (ความเห็น)<span class="en">Start with agent proposes, person decides.</span></div>
+  <div class="warn"><b>รายการ log และ ITGC เป็นของผู้ทำแต่ละราย</b>ไม่ใช่มาตรฐาน และยังไม่มีข้อสำหรับ AI โดยตรง<span class="en">The lists are authors' selections, not standards, and have no AI-specific items.</span></div>
+ </div>
+</section>
+
+<section>
+ <h2>ลองกับกระบวนการหนึ่งพรุ่งนี้<span class="en">Try it on one process tomorrow</span></h2>
+ <div class="check">
+  <div class="row"><span class="box"></span><b>แบ่งสองกอง · Split</b><span>ขั้นไหนทำตามกฎ ขั้นไหนต้องใช้ดุลยพินิจ</span></div>
+  <div class="row"><span class="box"></span><b>เลือกจุดตัดสินใจ · Pick</b><span>จุดเดียวที่คนตัดสินทุกวันและมีปริมาณมาก</span></div>
+  <div class="row"><span class="box"></span><b>ข้อมูล · Data</b><span>ข้อมูลที่ต้องใช้มาจากแหล่งไหน มีรหัสซ้ำไหม</span></div>
+  <div class="row"><span class="box"></span><b>ขอบเขต · Limits</b><span>agent ทำได้ถึงไหน อะไรต้องรอคน อะไรห้าม</span></div>
+  <div class="row"><span class="box"></span><b>หลักฐาน · Evidence</b><span>log เก็บที่ไหน ใครทบทวนสิทธิ์ของ agent</span></div>
+ </div>
+ <p class="close">โอกาส AI ที่ดีที่สุดอยู่ในกองที่สอง แต่ต้องพิสูจน์ได้ว่ามันทำถูก<span class="en">The best AI opportunity is in the judgement pile, as long as you can prove it acted correctly.</span></p>
+</section>
+
+<p class="foot">ที่มา: "A business process has two sides" (Oge) · "Building a Business Case for Data Governance" (ผู้ทำไม่ระบุ) · "AI Security Best Practices" (Mohamed Jalloh) · "Types of Logs" (Yasser Tayseer) · "13 Common ITGC Controls" (Control Assurances) · ฉากบริษัทค้าส่งเป็นตัวอย่างสมมติ · บันทึก 2 ธ.ค. 2026</p>
+</main>
+
+</body>
+</html>

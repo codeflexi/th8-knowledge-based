@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>Three Agent Answers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#d5dcda;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--red:#b3261e;--red-s:#f9e3e1;--agt:#2b5cad;--agt-s:#e1eafa;--dark:#232a2e}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:44px 56px 32px;height:1350px;display:flex;flex-direction:column;gap:24px}
+.eb{font-size:18px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:52px;line-height:1.12;font-weight:600}
+h1 .en{display:block;font-size:26px;margin-top:6px;font-weight:500}
+.lead{margin:10px 0 0;font-size:19px;line-height:1.5;color:var(--muted)}
+.lead .en{display:block;font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--paper)}
+
+.ask{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:12px 16px;font-size:20px;font-weight:600}
+.ask .ms{font-size:28px;color:var(--muted)}.ask .en{font-size:14.5px;font-weight:400;margin-left:4px}
+.ags{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ag{background:var(--agt-s);border:1px solid #b9cbee;border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:6px}
+.ag .who{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600;color:var(--agt);font-family:Inter,Prompt}
+.ag .who .ms{font-size:22px}
+.ag .ans{font-size:30px;font-weight:600;font-family:Inter,Prompt;line-height:1.1}
+.ag .ans small{font-size:15px;font-weight:500;color:var(--muted);margin-left:4px;font-family:Prompt}
+.ag p{margin:0;font-size:14.5px;line-height:1.4}.ag .en{display:block;font-size:12.5px}
+.ag .src{margin-top:auto;font-size:12.5px;color:var(--muted);border-top:1px solid #c9d7f0;padding-top:6px}
+.vd{background:var(--wht-s);border:2px solid var(--wht);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}
+.vd .ms{font-size:28px;color:var(--wht)}
+.vd b{font-size:19px;font-weight:600}.vd .en{display:block;font-size:13.5px}
+.h3{font-size:19px;font-weight:600;margin:0 0 8px}.h3 .en{font-size:14px;margin-left:6px}
+.cz{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cz div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}
+.cz .n{display:block;font-family:Inter;font-weight:600;color:var(--wht);font-size:14px}
+.cz .en{display:block;font-size:12.5px;margin-top:2px}
+.vs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.st{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--led);border-radius:10px;padding:9px 10px}
+.st b{display:block;font-size:15px;font-weight:600;line-height:1.3}.st .en{display:block;font-size:12px}
+.st .a{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:12.5px;color:var(--agt);font-family:Inter,Prompt}
+.st .a .ms{font-size:16px}
+.base{margin-top:8px;background:var(--dark);border-radius:12px;padding:12px 16px;color:#fff;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.base div{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:16px;font-weight:500;line-height:1.3}
+.base .ms{color:#9fd3bf;font-size:22px}.base .en{display:block;font-size:12.5px;color:#aeb9bd;font-weight:400}
+
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.q{font-size:23px;font-weight:600;line-height:1.3;max-width:760px}.q .en{display:block;font-size:16px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.pg{gap:30px}
+.ask{font-size:22px;padding:16px 18px}
+.ag{padding:18px 16px;gap:9px}.ag .ans{font-size:44px}.ag p{font-size:16.5px}.ag .en{font-size:13.5px}.ag .who{font-size:16px}.ag .src{font-size:13.5px}
+.vd{padding:16px 18px}.vd b{font-size:21px}
+.cz div{padding:14px 14px;font-size:16.5px}.cz .en{font-size:13.5px}
+.st{padding:13px 12px}.st b{font-size:16.5px}.st .en{font-size:13px}
+.base{padding:16px 18px}.base div{font-size:18px}
+.h3{font-size:21px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">AI AGENT ทุกฝ่าย · AGENTS IN EVERY TEAM</div>
+    <h1 style="font-size:50px">agent ทุกฝ่ายทำถูก<br>แต่บริษัทได้สามคำตอบ<span class="en">Every agent is right. The company gets three answers.</span></h1>
+  </div>
+
+  <div class="ask"><span class="ms">help</span>"โปรโมชันกับคู่ค้า modern trade ไตรมาสนี้คุ้มไหม"<span class="en">Did this quarter's modern trade promotion pay off?</span></div>
+<div class="ags">
+ <div class="ag"><div class="who"><span class="ms">smart_toy</span>Key account agent</div><div class="ans">8%<small>ส่วนลด</small></div><p>ส่วนลดของแคมเปญนี้คือ 8%<span class="en">Campaign discount is 8%</span></p><div class="src">อ่านจากอีเมลที่คุยกันเพิ่ม<span class="en">From a follow-up email</span></div></div>
+ <div class="ag"><div class="who"><span class="ms">smart_toy</span>Accounting agent</div><div class="ans">6%<small>ส่วนลด</small></div><p>สัญญาเขียน 6%<br>ใบหักเกิน จึงเสนอให้โต้แย้ง<span class="en">Contract says 6%; proposes a dispute</span></p><div class="src">อ่านจากสัญญาในระบบ<span class="en">From the contract on file</span></div></div>
+ <div class="ag"><div class="who"><span class="ms">smart_toy</span>FP&amp;A agent</div><div class="ans">2 ตัวเลข<small>ยอดเพิ่ม</small></div><p>คิดจากยอดส่งเข้าคู่ค้า<br>แต่ trade mkt คิดจากยอดหน้าร้าน<span class="en">Sell-in vs sell-out: two uplift figures</span></p><div class="src">นิยาม "ยอดเพิ่ม" คนละแบบ<span class="en">Two definitions of uplift</span></div></div>
+</div>
+<div class="vd"><span class="ms">call_split</span><div><b>แต่ละตัวอ่านข้อมูลคนละชุด คำตอบจึงไม่ตรงกัน แล้วจะยึดคำตอบไหน</b><span class="en">Each reads a different source, so the answers differ. Which one stands?</span></div></div>
+<div>
+ <p class="h3">ต้นเหตุอยู่ที่สิ่งที่ยังไม่ได้ตกลงข้ามฝ่าย<span class="en">The cause: what teams have not agreed on</span></p>
+ <div class="cz">
+  <div><span class="n">1</span>ข้อตกลงฉบับที่ทุกฝ่ายยึด<span class="en">One agreed version of the deal</span></div>
+  <div><span class="n">2</span>นิยามคำว่า "ยอดเพิ่ม"<span class="en">One definition of uplift</span></div>
+  <div><span class="n">3</span>จุดส่งงานต่อระหว่าง agent<span class="en">Handoffs between agents</span></div>
+  <div><span class="n">4</span>เรื่องไหนคนต้องตัดสิน<span class="en">What people must decide</span></div>
+ </div>
+</div>
+<div>
+ <p class="h3">ออกแบบทั้งสาย ให้ agent ทำคนละช่วงของงานเดียวกัน<span class="en">Design the whole value stream</span></p>
+ <div class="vs">
+  <div class="st"><b>วางแผนโปรโมชัน</b><span class="en">Plan</span><span class="a"><span class="ms">smart_toy</span>FP&amp;A</span></div>
+  <div class="st"><b>ตกลงกับคู่ค้า</b><span class="en">Agree terms</span><span class="a"><span class="ms">smart_toy</span>Key account</span></div>
+  <div class="st"><b>ขายหน้าร้าน</b><span class="en">Sell-out</span><span class="a"><span class="ms">smart_toy</span>Data</span></div>
+  <div class="st"><b>ตรวจใบหัก</b><span class="en">Check deductions</span><span class="a"><span class="ms">smart_toy</span>Accounting</span></div>
+  <div class="st"><b>สรุปผล</b><span class="en">Review results</span><span class="a"><span class="ms">smart_toy</span>Trade mkt</span></div>
+ </div>
+ <div class="base">
+  <div><span class="ms">description</span><span>ข้อตกลงฉบับเดียว<span class="en">One deal record</span></span></div>
+  <div><span class="ms">menu_book</span><span>นิยามชุดเดียว<span class="en">One set of definitions</span></span></div>
+  <div><span class="ms">gavel</span><span>ตารางอำนาจอนุมัติเดียว<span class="en">One authority matrix</span></span></div>
+ </div>
+</div>
+
+  <div class="foot">
+    <div class="q">ถ้า agent สองฝ่ายให้คำตอบไม่ตรงกัน ใครเป็นคนตัดสิน<span class="en">When two teams' agents disagree, who decides?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ตัวอย่างสมมติ</small></span></div>
+  </div>
+</div>
+</body></html>

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#AI-security, #AI-governance, #data-privacy, #AI-agent]
-related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-ai-data-lineage-provenance-trust]]
+related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
 ---
 
 # 12 จุดที่ข้อมูลรั่วใน AI องค์กร — ส่วนใหญ่ไม่ได้รั่วที่โมเดล แต่รั่วที่ท่อรอบ ๆ
@@ -124,6 +124,10 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-eaga-const
 - [[2026-11-23-aws-enterprise-multimodal-ai-architecture]] — จุดรั่วของข้อมูลที่เสาความปลอดภัย (Macie, KMS, Guardrails) ต้องปิด
 - [[2026-11-23-cybersecurity-trends-2026-cheatsheet]] — จุดรั่วของ Shadow AI และข้อมูลที่ส่งเข้า AI
 - [[2026-11-23-ai-data-lineage-provenance-trust]] — จุดรั่วของข้อมูลที่ access & privacy control ต้องปิด
+- [[2026-12-01-agentic-sandbox-pattern]] — egress allowlist คือทางปิดจุดรั่วข้อมูล
+- [[2026-12-01-data-engineering-vs-ai-engineering]] — data leakage ในรายละเอียด
+- [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — จุดรั่วของข้อมูลและ RAG pipeline
+- [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] — จุดที่ข้อมูลรั่วเมื่อ AI อ่านเอกสาร
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

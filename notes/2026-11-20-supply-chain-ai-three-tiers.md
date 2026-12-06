@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-20
 type: infographic
 tags: [#supply-chain, #S&OP, #agentic-AI, #generative-AI, #AI-adoption, #procurement]
-related: [[2026-11-18-supply-chain-platform-integration]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-20-enterprise-agentops-security-observability-governance]]
+related: [[2026-11-18-supply-chain-platform-integration]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-12-02-data-analyst-portfolio-retail-data-science]]
 ---
 
 # อธิบาย AI ในซัพพลายเชนเป็น 3 ระดับ — Traditional (ทำนาย) · Generative (ร่าง/ค้น) · Agentic (กระทบยอด/ลงมือ)
@@ -166,6 +166,7 @@ related: [[2026-11-18-supply-chain-platform-integration]], [[2026-11-17-decision
 - [[2026-11-17-decision-models-plus-llms]] — หลักเดียวกับข้อ "Traditional AI ดีที่สุดเมื่อคู่กับ audited skills": ให้โมเดลตัดสินใจ/คำนวณ แล้ว LLM อธิบาย
 - [[2026-11-17-traditional-vs-agentic-development]] — การแยก traditional กับ agentic ในฝั่งพัฒนาซอฟต์แวร์
 - [[2026-11-20-enterprise-agentops-security-observability-governance]] — ระดับ 3 (control tower + sign-off) ต้องใช้ release gate และ action-bound approval จากโน้ตนี้
+- [[2026-12-02-data-analyst-portfolio-retail-data-science]] — Demand Forecasting และ ABC-XYZ คือชั้น Traditional AI ในโน้ตนั้น
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

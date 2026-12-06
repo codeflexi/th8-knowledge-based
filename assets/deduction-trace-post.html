@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>Deduction Trace</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#d5dcda;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--red:#b3261e;--red-s:#f9e3e1;--agt:#2b5cad;--agt-s:#e1eafa;--dark:#232a2e}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:44px 56px 32px;height:1350px;display:flex;flex-direction:column;gap:24px}
+.eb{font-size:18px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:52px;line-height:1.12;font-weight:600}
+h1 .en{display:block;font-size:26px;margin-top:6px;font-weight:500}
+.lead{margin:10px 0 0;font-size:19px;line-height:1.5;color:var(--muted)}
+.lead .en{display:block;font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--paper)}
+
+
+.pg{gap:18px}
+.bar{display:flex;flex-direction:column;gap:8px}
+.bar .cap{display:flex;justify-content:space-between;font-size:17px;font-weight:600}
+.bar .cap .en{font-size:13.5px;font-weight:400;margin-left:8px}
+.bar .tot{font-family:Inter;font-weight:700;font-size:22px}
+.track{display:flex;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.seg{display:flex;align-items:center;gap:12px;padding:0 18px;font-size:16px;font-weight:600}
+.seg b{font-family:Inter;font-size:26px}
+.seg .en{font-size:12.5px;display:block;font-weight:400}
+.s1{width:75%;background:var(--led-s);color:var(--led)}
+.s2{width:25%;background:var(--wht-s);color:var(--wht);border-left:2px dashed var(--wht)}
+.s2 .ms{font-size:34px}
+.pnl{position:relative;width:968px;height:310px;background:var(--paper);border:1px solid var(--rule);border-radius:18px}
+.pnl svg.ln{position:absolute;inset:0}
+.pt{position:absolute;left:22px;top:14px;font-size:20px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pt .en{font-size:14px;font-weight:500}
+.pt .dot{width:11px;height:11px;border-radius:50%}
+.nd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px}
+.cir{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink)}
+.cir .ms{font-size:48px;color:var(--ink)}
+.ai .cir{background:var(--agt-s);border-color:var(--agt)}.ai .cir .ms{color:var(--agt)}
+.ai .cir::after{content:"AI";position:absolute;top:-6px;right:-10px;background:var(--agt);color:#fff;font:600 12px Inter;padding:2px 7px;border-radius:999px}
+.warn .cir{background:var(--wht-s);border-color:var(--wht)}.warn .cir .ms{color:var(--wht)}
+.good .cir{background:var(--led-s);border-color:var(--led)}.good .cir .ms{color:var(--led)}
+.lb{font-size:16.5px;font-weight:600;white-space:nowrap;text-align:center;line-height:1.25}
+.lb .en{display:block;font-size:13px;font-weight:400}
+.big{position:absolute;transform:translate(-50%,-50%);text-align:center;line-height:1.1}
+.big .n{font-family:Inter,Prompt;font-weight:700;font-size:60px}
+.big .t{font-size:17px;font-weight:600;margin-top:4px}.big .en{display:block;font-size:12px;font-weight:400}
+.lay{background:var(--dark);border-radius:18px;padding:16px 14px 18px;color:#fff}
+.lay .h{font-size:18px;font-weight:600;margin:0 8px 12px}.lay .h .en{color:#aeb9bd;font-size:13.5px;margin-left:8px}
+.lay .g{display:grid;grid-template-columns:repeat(7,1fr)}
+.lay .g div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15px;font-weight:500;text-align:center;line-height:1.2;border-left:1px solid #3c464b}
+.lay .g div:first-child{border-left:0}
+.lay .ms{font-size:36px;color:#9fd3bf}.lay .g .en{display:block;font-size:11.5px;color:#aeb9bd;font-weight:400}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.q{font-size:23px;font-weight:600;line-height:1.3;max-width:760px}.q .en{display:block;font-size:16px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.pg{gap:20px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">ใบหักเงินค่าโปรโมชัน · PROMOTION DEDUCTIONS</div>
+    <h1 style="font-size:48px">คู่ค้าหักมา 200,000 บาท<br>อีก 50,000 มาจากไหน<span class="en" style="font-size:24px">Deducted 200,000. Approved 150,000. Where is the other 50,000 from?</span></h1>
+  </div>
+  <div class="bar">
+    <div class="cap"><span>modern trade หักค่าโปรโมชันจากยอดที่ต้องจ่ายเรา<span class="en">Retailer deduction from our invoice</span></span><span class="tot">200,000 ฿</span></div>
+    <div class="track"><div class="seg s1"><b>150,000</b><span>มีใบอนุมัติในระบบ<span class="en">Approved in the system</span></span></div><div class="seg s2"><span class="ms">help</span><b>50,000</b></div></div>
+  </div>
+  <div class="pnl"><svg class="ln" width="968" height="310"><path d="M132 150 L218 150" stroke="#8a979c" stroke-width="2.5" fill="none"/><path d="M208 142 L218 150 L208 158" stroke="#8a979c" stroke-width="2.5" fill="none"/><path d="M312 150 L398 150" stroke="#8a979c" stroke-width="2.5" fill="none"/><path d="M388 142 L398 150 L388 158" stroke="#8a979c" stroke-width="2.5" fill="none"/><path d="M492 150 L578 150" stroke="#8a979c" stroke-width="2.5" fill="none"/><path d="M568 142 L578 150 L568 158" stroke="#8a979c" stroke-width="2.5" fill="none"/><path d="M672 150 L758 150" stroke="#a86a12" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/><path d="M748 142 L758 150 L748 158" stroke="#a86a12" stroke-width="2.5" fill="none"/></svg>
+    <div class="pt"><span class="dot" style="background:var(--wht)"></span>แบบเดิม<span class="en">Before</span></div>
+    <div class="nd " style="left:85px;top:150px"><div class="cir"><span class="ms">receipt_long</span></div><div class="lb">บัญชีอีเมลถาม<span class="en">Accounting emails</span></div></div>
+    <div class="nd " style="left:265px;top:150px"><div class="cir"><span class="ms">handshake</span></div><div class="lb">เซลส์รับเรื่อง<span class="en">Sales checks</span></div></div>
+    <div class="nd warn" style="left:445px;top:150px"><div class="cir"><span class="ms">chat</span></div><div class="lb">ไล่หาแชตไลน์<span class="en">Searches LINE chats</span></div></div>
+    <div class="nd warn" style="left:625px;top:150px"><div class="cir"><span class="ms">call</span></div><div class="lb">โต้แย้งไปแล้ว<br>ต้องโทรขอโทษ<span class="en">Already disputed, apologises</span></div></div>
+    <div class="big" style="left:858px;top:136px"><div class="n" style="color:var(--wht)">~1</div><div class="t">สัปดาห์<span class="en">week to find it</span></div></div>
+  </div>
+  <div class="pnl"><svg class="ln" width="968" height="310"><path d="M132 150 L238 150" stroke="#2b5cad" stroke-width="2.5" fill="none"/><path d="M228 142 L238 150 L228 158" stroke="#2b5cad" stroke-width="2.5" fill="none"/><path d="M332 150 L438 150" stroke="#2b5cad" stroke-width="2.5" fill="none"/><path d="M428 142 L438 150 L428 158" stroke="#2b5cad" stroke-width="2.5" fill="none"/><path d="M532 150 L638 150" stroke="#1d6b52" stroke-width="2.5" fill="none"/><path d="M628 142 L638 150 L628 158" stroke="#1d6b52" stroke-width="2.5" fill="none"/></svg>
+    <div class="pt"><span class="dot" style="background:var(--led)"></span>ตอนนี้ ถ้าวางงานไว้ดี<span class="en">Now, designed end to end</span></div>
+    <div class="nd ai" style="left:85px;top:150px"><div class="cir"><span class="ms">edit_note</span></div><div class="lb">เซลส์บันทึกวันนั้น<span class="en">Sales logs it same day</span></div></div>
+    <div class="nd " style="left:285px;top:150px"><div class="cir"><span class="ms">database</span></div><div class="lb">CRM → ERP<span class="en">Flows automatically</span></div></div>
+    <div class="nd ai" style="left:485px;top:150px"><div class="cir"><span class="ms">receipt_long</span></div><div class="lb">บัญชีจับคู่ใบหัก<span class="en">Accounting matches</span></div></div>
+    <div class="nd good" style="left:685px;top:150px"><div class="cir"><span class="ms">task_alt</span></div><div class="lb">ครบ 200,000<span class="en">All 200,000 matched</span></div></div>
+    <div class="big" style="left:858px;top:136px"><div class="n" style="color:var(--led)">1</div><div class="t">นาที<span class="en">minute</span></div></div>
+  </div>
+  <div class="lay">
+    <div class="h">ที่ต่างคือคิดครบทุกชั้นตั้งแต่แรก<span class="en">The difference: every layer designed up front</span></div>
+    <div class="g">
+      <div><span class="ms">flag</span>กลยุทธ์<span class="en">Strategy</span></div>
+      <div><span class="ms">hub</span>ความสามารถ<span class="en">Capability</span></div>
+      <div><span class="ms">route</span>กระบวนการ<span class="en">Process</span></div>
+      <div><span class="ms">apps</span>ระบบ<span class="en">Application</span></div>
+      <div><span class="ms">sync_alt</span>เชื่อมข้อมูล<span class="en">Integration</span></div>
+      <div><span class="ms">lock</span>สิทธิ์<span class="en">Security</span></div>
+      <div><span class="ms">fact_check</span>ตรวจย้อน<span class="en">Audit</span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="q">ในองค์กรของคุณ เงินไม่ตรงแบบนี้<br>ใช้กี่วันกว่าจะรู้ว่ามาจากไหน<span class="en">How many days does it take you to trace a mismatch like this?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ตัวอย่างสมมติ</small></span></div>
+  </div>
+</div>
+</body></html>

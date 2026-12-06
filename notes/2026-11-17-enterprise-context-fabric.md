@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#context-engineering, #AI-agent, #AI-governance, #semantic-layer, #knowledge-graph, #enterprise-architecture]
-related: [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-ai-agent-context-types]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-ai-agent-cost-context-engineering]]
+related: [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-ai-agent-context-types]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 ---
 
 # Enterprise Context Fabric — องค์กรเป็นเจ้าของบริบท โมเดลเปลี่ยนได้ บริบทต้องผ่านด่านก่อนถึง AI
@@ -101,6 +101,8 @@ Enterprise reality (ลูกค้า บัญชี สัญญา ธุร
 - [[2026-11-18-claude-ai-operating-system]] — ระดับองค์กรของความคิดเดียวกัน: บริบทที่ดูแลเป็นระบบ
 - [[2026-11-18-enterprise-ai-platform-before-use-cases]] — ชั้น 1–3 ในมุมบริบทกลางขององค์กร
 - [[2026-11-20-ai-agent-cost-context-engineering]] — ชั้นบริบทระดับองค์กร (คัดก่อนส่ง) ที่ context router ในภาพนี้ไปดึง
+- [[2026-12-02-agentic-memory-short-long-term]] — context admission และ minimum sufficient context
+- [[2026-12-02-ai-skills-context-engineering-data-architecture]] — บริบทระดับองค์กร เชื่อมชั้นบริบทกับชั้นข้อมูล
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

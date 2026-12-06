@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FDE vs Engineer vs Consultant</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: formula strip as hero visual; four stages x three roles table with FDE column carrying the claims scene; three measures */
+:root{--bg:#f6f6f3;--paper:#fff;--ink:#1b1c1e;--muted:#5c5f66;--rule:#dad8d2;--alert:#b3261e;--alert-soft:#f9e3e1;--a:#2f7d4f;--a-soft:#e1f2e7;--b:#2a3a7a;--b-soft:#e4e8f6;--c:#6e5cb5;--c-soft:#ece8f8}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141412;--paper:#1e1e1b;--ink:#ecebe7;--muted:#a8a69f;--rule:#36352f;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#86d0a2;--a-soft:#15301f;--b:#a8b6ef;--b-soft:#1c2448;--c:#bfb1ef;--c-soft:#2a2140; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141412;--paper:#1e1e1b;--ink:#ecebe7;--muted:#a8a69f;--rule:#36352f;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#86d0a2;--a-soft:#15301f;--b:#a8b6ef;--b-soft:#1c2448;--c:#bfb1ef;--c-soft:#2a2140; color-scheme: dark; }
+.en{display:block;font-family:"Google Sans",sans-serif;font-weight:400;color:var(--muted);font-size:.78em;line-height:1.35;margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em} .lead .en{font-size:.85em}
+.t{table-layout:fixed;width:100%}.t td,.t th{overflow-wrap:anywhere}
+.arr{text-align:center;color:var(--muted)}.arr .ms{font-size:28px}
+.cmp td:nth-child(4){background:var(--b-soft);font-weight:500}
+.cmp th:nth-child(2){color:var(--a)}.cmp th:nth-child(3){color:var(--c)}.cmp th:nth-child(4){color:var(--b)}
+.fx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:16px}
+.fx span{border:2px solid var(--k);border-radius:10px;padding:8px 12px;background:var(--paper)}
+.fx b{font-size:20px;color:var(--muted)}
+.f1{--k:var(--a)}.f2{--k:var(--c)}.f3{--k:var(--b)}
+.ms3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.ms3 div{padding:12px;border-right:1px solid var(--rule);font-size:15px}
+.ms3 div:last-child{border-right:0}
+.ms3 b{display:block;color:var(--k);font-size:17px}
+@media (max-width:700px){.ms3{grid-template-columns:1fr}.ms3 div{border-right:0;border-bottom:1px solid var(--rule)}.cmp td,.cmp th{font-size:12.5px}}
+.ms3>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero"><span class="eyebrow">Forward Deployed Engineer</span>
+<h1>เขียนโค้ดในโลกของลูกค้า และรับผิดชอบผลลัพธ์<span class="en">What is a Forward Deployed Engineer, really?</span></h1>
+<p class="lead">บริษัทประกันอยากให้ AI อนุมัติเคลมเล็กอัตโนมัติ ลองดูว่าวิศวกร ที่ปรึกษา และ FDE ทำงานเดียวกันนี้ต่างกันอย่างไรในสี่ขั้น <span class="tag">ตัวอย่างสมมติ</span><span class="en">The same stage, done three ways.</span></p>
+<div class="fx" role="img" aria-label="สูตร FDE เท่ากับมือของวิศวกร คูณหูของที่ปรึกษา คูณวงย้อนกลับเข้าผลิตภัณฑ์"><span class="f1">มือของวิศวกร<span class="en">engineer's hands</span></span><b>×</b><span class="f2">หูของที่ปรึกษา<span class="en">consultant's ears</span></span><b>×</b><span class="f3">วงย้อนกลับเข้าผลิตภัณฑ์<span class="en">a loop back to product</span></span></div></section>
+<section><h2>สี่ขั้น สามวิธี<span class="en">Four stages, three ways</span></h2>
+<table class="t cmp"><thead><tr><th>ขั้น</th><th>Engineer</th><th>Consultant</th><th>FDE ในฉากเคลม</th></tr></thead><tbody>
+<tr><td>Discovery</td><td>รับสเปกจาก PM</td><td>สัมภาษณ์หลายสัปดาห์</td><td>นั่งกับเจ้าหน้าที่เคลมไม่กี่วัน เจอว่าใบเสร็จอ่านไม่ออก</td></tr>
+<tr><td>Build</td><td>สร้างฟีเจอร์ใน repo ผลิตภัณฑ์</td><td>เขียนข้อเสนอและ roadmap</td><td>ทำต้นแบบบนข้อมูลเคลมจริงและระบบจริง</td></tr>
+<tr><td>Deploy</td><td>ปล่อยตามรอบ release</td><td>ส่งต่อให้ IT ของลูกค้า</td><td>ขึ้นระบบลูกค้าพร้อม SSO ความปลอดภัย evals</td></tr>
+<tr><td>Scale</td><td>ดูแล codebase กลาง</td><td>ขายงานถัดไป</td><td>เปลี่ยนตัวอ่านใบเสร็จเป็นฟีเจอร์มาตรฐาน</td></tr></tbody></table>
+<p class="cap">คอลัมน์วิศวกรและที่ปรึกษาตามภาพต้นฉบับ · คอลัมน์ FDE ใส่ฉากตัวอย่าง</p></section>
+<section><h2>วัดผลคนละอย่าง<span class="en">Measured differently</span></h2>
+<div class="ms3"><div class="f1"><b>Engineer</b>velocity ความเร็วในการส่งงาน</div><div class="f2"><b>Consultant</b>billable hours ชั่วโมงที่เก็บเงินได้</div><div class="f3"><b>FDE</b>customer outcome in production ผลลูกค้าในระบบจริง</div></div></section>
+<section><h2>ระวัง<span class="en">Watch out</span></h2><div class="cautions"><div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync_disabled</span>ไม่มีวงย้อนเข้าผลิตภัณฑ์</span><p>กลายเป็นงานรับจ้างเฉพาะลูกค้าที่ขยายไม่ได้<span class="en">No loop, no scale</span></p></div><div class="caution"><span class="h"><span class="ms" aria-hidden="true">schedule</span>วัดด้วยชั่วโมง</span><p>แรงจูงใจไม่ตรงกับผลของลูกค้า<span class="en">Hours are not outcomes</span></p></div><div class="caution"><span class="h"><span class="ms" aria-hidden="true">groups</span>เหมารวมบทบาท</span><p>ภาพเทียบแบบสุดขั้ว ที่ปรึกษาหลายรายส่งระบบจริง<span class="en">Stereotypes simplify</span></p></div></div></section>
+<section><div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ · สัญญาโครงการ AI<span class="en">Start tomorrow</span></h3><div class="fields"><div class="fd"><span>วัดด้วยอะไรตอนนี้</span>ชั่วโมง ฟีเจอร์ หรือผลลัพธ์</div><div class="fd"><span>ตัวชี้วัดผลหนึ่งตัว</span>ที่ลูกค้าเห็นได้ใน production</div><div class="fd"><span>สิ่งที่แก้ซ้ำ</span>จะกลายเป็นของใช้ซ้ำอย่างไร</div></div></div></section>
+<section class="close"><p class="q">โครงการ AI ที่คุณจ้างหรือรับอยู่ วัดผลด้วยชั่วโมง หรือด้วยผลในระบบจริง<span class="en">Is your AI engagement measured in hours or in production outcomes?</span></p><p class="src">ที่มา: "What Is a Forward Deployed Engineer, Really?" โดย Prem Natarajan (ภาพ + โพสต์ LinkedIn) · ฉากประกันเป็นตัวอย่างสมมติ · TH8 · วัดก่อน ค่อยขยาย</p></section>
+</main>
+
+</body>
+</html>

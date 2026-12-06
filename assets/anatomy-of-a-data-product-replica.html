@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Product Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d1d1f;font-family:"Google Sans",Prompt,sans-serif}.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}.th{font-family:Prompt;font-weight:400}/* Layout spec (image 116, 800x1000 portrait, white with faint crop-mark grid):
+ title "Anatomy of a" black + "data product" green (#1fbf75). Two columns: left labels (bold sans), right boxes (thin grey border, icon + text; mono for dataset names).
+ green down-arrows between rows with mono green verb labels: owned by / answers to / rely on / built from / every dataset checked by / rolls up to.
+ contracts = 3-row table (mono dataset | rule). Quality status = 2 rows with green dot + green bold result, footer grey "on defined checks · last evaluated 2h ago". */
+body{background:#fff}
+.pg{max-width:820px;margin:0 auto;padding:44px 56px 40px;border-left:1px solid #e6e6e6;border-right:1px solid #e6e6e6}
+h1{font-size:54px;line-height:1.05;margin:0 0 6px;font-weight:500;letter-spacing:-.5px;color:#111}
+h1 em{font-style:normal;color:#1fbf75;display:block}
+.sub{font-family:Prompt;font-size:18px;color:#555;margin-bottom:30px;border-bottom:1px solid #e6e6e6;padding-bottom:18px}
+.g{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px}
+.lab{font-weight:700;font-size:20px;align-self:center;color:#111}
+.lab .th{display:block;font-size:13px;font-weight:400;color:#666}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.bx{display:inline-flex;align-items:center;gap:10px;border:1.5px solid #8a8a8a;padding:9px 14px;font-size:18px;background:#fff}
+.bx .ms{font-size:22px;color:#444}
+.bx small{display:block;font-family:Prompt;font-size:12px;color:#666}
+.mono{font-family:ui-monospace,Menlo,"Courier New",monospace}
+.arr{grid-column:2;height:46px;position:relative;margin-left:26px}
+.arr::before{content:"";position:absolute;left:0;top:0;bottom:6px;border-left:2px solid #17885a}
+.arr::after{content:"";position:absolute;left:-6px;bottom:0;border:7px solid transparent;border-top:8px solid #17885a;border-bottom:0}
+.arr span{position:absolute;left:18px;top:10px;font-family:ui-monospace,Menlo,monospace;color:#17885a;font-size:17px;white-space:nowrap}
+.arr span i{font-style:normal;font-family:Prompt;font-size:12px;color:#5a8f77;margin-left:8px}
+table{border-collapse:collapse;width:100%;border:1.5px solid #8a8a8a;font-size:17px}
+td{padding:9px 14px;border-top:1px solid #d6d6d6}
+td small{display:block;font-family:Prompt;font-size:12px;color:#666}
+.ok{color:#17885a;font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#17885a;margin-right:10px}
+.foot td{color:#777;font-size:15px}
+.cr{margin-top:30px;border-top:1px solid #e6e6e6;padding-top:12px;font-family:Prompt;font-size:12.5px;color:#666}
+@media (max-width:640px){.pg{padding:24px 16px}h1{font-size:38px}.g{grid-template-columns:1fr}.lab{margin-top:6px}.arr{grid-column:1;margin-left:20px}.arr span{font-size:14px}}
+.g>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main class="pg"><h1>Anatomy of a<em>data product</em></h1><p class="sub">กายวิภาคของ data product · 7 คำที่ต้องตกลงกันก่อน</p><div class="g"><div class="lab">Data product<span class="th">สินค้าข้อมูล</span></div><div class="row"><span class="bx"><span class="ms" aria-hidden="true">deployed_code</span><span><span class="mono">monthly-revenue</span><small>รายได้รายเดือน</small></span></span></div><div></div><div class="arr"><span>owned by<i>เป็นของ</i></span></div><div class="lab">Owner<span class="th">เจ้าของ</span></div><div class="row"><span class="bx"><span class="ms" aria-hidden="true">person</span><span><span class="">Finance data lead</span><small>หัวหน้าข้อมูลฝ่ายการเงิน</small></span></span></div><div></div><div class="arr"><span>answers to<i>ต้องตอบ</i></span></div><div class="lab">Consumer<span class="th">ผู้ใช้</span></div><div class="row"><span class="bx"><span class="ms" aria-hidden="true">group</span><span><span class="">Analysts</span><small>นักวิเคราะห์</small></span></span><span class="bx"><span class="ms" aria-hidden="true">smart_toy</span><span><span class="">Their agents</span><small>agent ของพวกเขา</small></span></span></div><div></div><div class="arr"><span>rely on<i>พึ่งพา</i></span></div><div class="lab">Outputs<span class="th">สิ่งที่ส่งออก</span></div><div class="row"><span class="bx"><span class="ms" aria-hidden="true">table</span><span><span class="mono">revenue_by_month</span><small>รายได้แยกตามเดือน</small></span></span></div><div></div><div class="arr"><span>built from<i>สร้างจาก</i></span></div><div class="lab">Inputs<span class="th">สิ่งที่อ่านเข้า</span></div><div class="row"><span class="bx"><span class="ms" aria-hidden="true">table</span><span><span class="mono">orders</span><small>คำสั่งซื้อ</small></span></span><span class="bx"><span class="ms" aria-hidden="true">table</span><span><span class="mono">payments</span><small>การชำระเงิน</small></span></span></div><div></div><div class="arr"><span>every dataset checked by<i>ทุกชุดถูกตรวจโดย</i></span></div><div class="lab">Data contracts<span class="th">สัญญาข้อมูล</span></div><table><tr><td class="mono">revenue_by_month</td><td>amount ≥ 0<small>ยอดต้องไม่ติดลบ</small></td></tr><tr><td class="mono">orders</td><td>order_id unique<small>order_id ห้ามซ้ำ</small></td></tr><tr><td class="mono">payments</td><td>fresh within 24h<small>สดภายใน 24 ชั่วโมง</small></td></tr></table><div></div><div class="arr"><span>rolls up to<i>รวมเป็น</i></span></div><div class="lab">Quality status<span class="th">สถานะคุณภาพ</span></div><table><tr><td><span class="dot"></span>Inputs<small>ข้อมูลเข้า</small></td><td class="ok">2/2 datasets passed<small>ผ่าน 2 จาก 2 ชุด</small></td></tr><tr><td><span class="dot"></span>Outputs<small>ข้อมูลออก</small></td><td class="ok">1/1 dataset passed<small>ผ่าน 1 จาก 1 ชุด</small></td></tr><tr class="foot"><td colspan="2">on defined checks · last evaluated 2h ago<small>ตามเช็กที่กำหนด · ประเมินล่าสุด 2 ชั่วโมงก่อน</small></td></tr></table></div><p class="cr">ฉบับไทย–อังกฤษตามเลย์เอาต์ของภาพ "Anatomy of a data product" โดย Soda · ไม่ได้ใช้โลโก้ · TH8 · วัดก่อน ค่อยขยาย</p></main>
+
+</body>
+</html>

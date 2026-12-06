@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: article + infographic
 tags: [#enterprise-architecture, #business-capability, #platform, #reuse, #AI-adoption]
-related: [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-business-capability-value-stream-architecture]]
+related: [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-12-01-five-ways-assess-ea-maturity]]
 ---
 
 # EEA Part 20 — แต่ละ capability โตคนละจังหวะได้ แต่ต้องยืนบนฐานเดียวกัน
@@ -271,6 +271,7 @@ Capability 1 creates → Capability 2 reuses & extends → Capability 3 composes
 - **[[2026-11-12-context-ontology-semantic-layer]]:** semantics แยกเป็นสามชั้น: context, ontology, semantic layer
 - **[[2026-11-13-enterprise-app-modernization-blueprint]]:** blueprint 10 โดเมนเริ่มจาก capability และ maturity เหมือนกัน แต่ใช้ 6 ระดับและตัวเลขที่ไม่มีแหล่ง
 - [[2026-11-13-business-capability-value-stream-architecture]] — maturity ราย capability และฐานกลาง
+- [[2026-12-01-five-ways-assess-ea-maturity]] — maturity ของ capability ต้องสอดคล้องกันทั้งระบบ ไม่ใช่แค่ตัวเดียว
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

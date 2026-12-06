@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#enterprise-architecture, #EA-operating-model, #value-realization]
-related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-board-questions-architecture-spectrum]]
+related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-03-ea-value-realization-governance]]
 ---
 
 # EA function ที่มีอิทธิพลต่อ CEO, CIO และ CFO — พูดภาษาเดียวกับคนที่ตัดสินใจเรื่องเงิน
@@ -232,6 +232,7 @@ related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-ea-ent
 - [[2026-11-13-cio-10-questions-before-transformation]]: คำถามที่ CIO/CFO จะใช้ทดสอบ EA
 - [[2026-11-23-why-ea-fails-to-influence-decisions]] — ภาพคู่กัน: 6 จุดที่ EA เสียอิทธิพล และ architecture intelligence
 - [[2026-11-23-board-questions-architecture-spectrum]] — ตัวชี้วัดฝั่ง CEO/CIO/CFO คือคำตอบของคำถามข้อ 6 และ 9
+- [[2026-12-03-ea-value-realization-governance]] — เรื่องเดียวกันจากมุมภาษา: EA ต้องพูดภาษา CFO (TCO, payback) จึงจะผูกกับการจัดสรรเงินได้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

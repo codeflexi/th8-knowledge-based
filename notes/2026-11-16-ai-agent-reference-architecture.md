@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-16
 type: infographic
 tags: [#AI-agent, #agentic-AI, #AI-governance, #enterprise-architecture, #MCP, #SRE, #AIOps]
-related: [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+related: [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-agent-policy-decision-point]]
 ---
 
 # AI Agent Reference Architecture — จากการคิดของ AI สู่การลงมือที่มีคนกำกับ
@@ -187,6 +187,7 @@ related: [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-ag
 5. ถาม: key metrics ของ agent ในภาพ → ตอบ: task success rate, tool success rate, policy violations blocked, human escalation rate, recovery success rate, cost per successful task
 
 ## เชื่อมโยง
+- [[2026-12-01-assess-before-building-ai-agent]] — ก่อนออกแบบ agent ประเมินว่าองค์กรมีอะไรแล้ว 5 ด้าน
 - [[2026-11-16-newsroom-multi-agent-architecture]] — ภาพนั้นคือ multi-agent ที่มี critic และ governor ภาพนี้คือ agent ตัวเดียวที่ลงมือกับระบบองค์กร guardrail ↔ policy, governor ↔ observability
 - [[2026-11-11-multi-agent-orchestration-vs-swarm]] — "อิสระในรั้ว" ที่นี่ทำเป็นตาราง autonomy by risk
 - [[2026-11-12-ai-agent-context-types]] — ชั้น Memory: session state, checkpoint, RAG, persistent memory
@@ -212,6 +213,14 @@ related: [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-ag
 - [[2026-11-23-ai-governance-vs-ai-security-agents]] — ลำดับ request → policy check → authorise tool → execute → log และเจ้าของสองฝั่ง
 - [[2026-11-23-aws-enterprise-multimodal-ai-architecture]] — reference architecture ฝั่ง agent เทียบกับชั้น 4 ของภาพนี้
 - [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]] — reference architecture ของ agent อีกแบบ เทียบชั้นกัน
+- [[2026-12-01-agentic-sandbox-pattern]] — policy นอกโมเดล และลงมือแบบย้อนได้ ตรงกับ snapshot และ gate
+- [[2026-12-02-agent-evolution-mcp-api-identity]] — "โมเดลเสนอ policy นอกโมเดลอนุญาต" ตรงกับขั้น Policy ในภาพ 3
+- [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — สถาปัตยกรรม agent องค์กรทั่วไป เทียบกับแปดชั้นของธนาคาร
+- [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — harness และสถาปัตยกรรม agent องค์กร
+- [[2026-12-03-core-banking-to-ai-first-banking]] — policy นอกโมเดลอนุญาต ลงมือแบบตรวจย้อนได้ ตรงกับ policy gate และ scoped audited actions
+- [[2026-12-03-enterprise-ready-ai-agent]] — หกส่วนของ agent ระดับองค์กร: policy นอกโมเดล ลงมือย้อนได้ ตรงกับวง Tools และ Security
+- [[2026-12-03-agent-delegation-architecture]] — policy นอกโมเดลและลงมือแบบย้อนได้
+- [[2026-12-03-agent-policy-decision-point]] — policy นอกโมเดลอนุญาต แนวคิดเดียวกัน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 

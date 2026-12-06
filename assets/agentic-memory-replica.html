@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic Memory Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout spec (source 800x1000, light grey canvas):
+   title + subtitle centred.
+   Row A: 3 white cards (Users | Human-in-the-loop | Systems), dark round icon left.
+   Row B connectors: (1) Request down under Users; (6) Approve up under HITL; (7) Act up under Systems.
+   Harness frame (rounded, ink border, "AGENT HARNESS" pill centred on bottom edge):
+     Row C: Orchestrator | LLM -> Tools (arrow right)
+     Row D connectors: (2) Assemble down; (5) Reason up; (8) Observe from Tools down into STM.
+     Row E: STM lime panel (cols 1-2) | "Also in the harness" column of 7 grey cards (col 3, Evals has thick border).
+       STM: header band + layer label; left vertical stack bar (dark at bottom -> lime -> greys -> white, dashed auto-compact line, "cached" bracket, "62% full"); right legend in 2 groups; bottom 3 buttons with badges 4 and 9.
+   Row F: (3) Retrieve memory up (left) | (10) Write memory dashed down (right, lime label).
+   Long-term: dark panel, lime title, layer label right, 4 white cards with lime border + grey pill store, maintenance line.
+   Footer: tagline with lime highlight on second sentence; credit right. */
+:root{--bg:#eceeed;--paper:#ffffff;--ink:#22272b;--muted:#5f676d;--rule:#c9cecf;--lime:#c5e63c;--lime-soft:#f3f8de;--limeink:#2c3a00;
+ --g1:#e1e4e4;--g2:#b7bcbd;--g3:#8f9597;--g4:#5f6466;--g5:#2b2f31;--dark:#2a2e30;--dark2:#1f2224;
+ --a:var(--lime);--a-soft:var(--lime-soft);--b:var(--g4);--b-soft:var(--g1);--c:var(--ink);--c-soft:var(--g1);--alert:#b3261e;--alert-soft:#f9e3e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15181a;--paper:#202427;--ink:#e8ecee;--muted:#a3abb0;--rule:#3a4044;--lime:#c5e63c;--lime-soft:#2b3313;--limeink:#e7f6a6;
+ --g1:#2c3134;--g2:#4a5054;--g3:#6c7377;--g4:#9aa1a5;--g5:#d4d9db;--dark:#0e1011;--dark2:#0a0b0c;--alert:#f19a90;--alert-soft:#3d2020; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#15181a;--paper:#202427;--ink:#e8ecee;--muted:#a3abb0;--rule:#3a4044;--lime:#c5e63c;--lime-soft:#2b3313;--limeink:#e7f6a6;
+ --g1:#2c3134;--g2:#4a5054;--g3:#6c7377;--g4:#9aa1a5;--g5:#d4d9db;--dark:#0e1011;--dark2:#0a0b0c;--alert:#f19a90;--alert-soft:#3d2020; color-scheme: dark; }
+.rp{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 36px max(16px,env(safe-area-inset-right,0px));display:grid;gap:0}
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400}
+.ttl{text-align:center;margin-bottom:18px}
+.ttl h1{margin:0;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.01em;font-weight:700}
+.ttl p{margin:6px 0 0;font-size:18px;color:var(--muted)}
+.ttl p .en{font-size:.85em}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;min-width:0}
+.card .ic{width:40px;height:40px;border-radius:50%;background:var(--dark);color:var(--lime);display:grid;place-items:center}
+.card .ic .ms{font-size:22px}
+.card b{display:block;font-size:17px;line-height:1.2}
+.card span.d{font-size:13px;color:var(--muted);display:block;line-height:1.3}
+.conn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;height:58px}
+.cn{display:grid;grid-template-columns:2px minmax(0,1fr);column-gap:10px;justify-items:start;align-items:center;margin-left:50%;position:relative;min-width:0}
+.cn .ln{grid-row:1;width:2px;height:58px;background:var(--g4);position:relative}
+.cn .ln::after{content:"";position:absolute;left:-5px;border:6px solid transparent}
+.cn.dn .ln::after{bottom:-2px;border-top:8px solid var(--g4)}
+.cn.up .ln::after{top:-8px;border-bottom:8px solid var(--g4)}
+.cn .lb{font-size:12.5px;line-height:1.3;position:relative;padding-left:26px;white-space:nowrap}
+.cn .lb b{font-size:14px;display:block}
+.badge{position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--dark);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.badge.l{background:var(--lime);color:#1b2200;border:1.5px solid var(--dark)}
+.harness{border:2.5px solid var(--ink);border-radius:22px;padding:18px 18px 30px;position:relative;background:transparent}
+.harness .pill{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);background:var(--dark);color:#fff;font-size:12.5px;letter-spacing:.1em;font-weight:700;padding:6px 18px;border-radius:8px;white-space:nowrap}
+.rowc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.rowc .arr{position:absolute;top:50%;height:2px;background:var(--g4);left:calc(66.66% - 22px);width:22px}
+.rowc .arr::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid var(--g4)}
+.main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start}
+.stm{background:var(--lime-soft);border:2px solid var(--ink);border-radius:14px;overflow:hidden;min-width:0}
+.stm .hd{background:var(--lime);color:#1b2200;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 14px;border-bottom:2px solid var(--ink)}
+.stm .hd b{font-size:17px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.stm .hd span{font-size:13px}
+.stm .bd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 14px}
+.bar{display:grid;gap:4px;font-size:11px;color:var(--muted);text-align:center}
+.tube{border:2px solid var(--ink);border-radius:8px;height:226px;display:flex;flex-direction:column;justify-content:flex-end;padding:3px;gap:3px;position:relative;background:var(--paper)}
+.tube i{display:block;border-radius:3px}
+.tube .cut{position:absolute;left:-4px;right:-4px;top:28px;border-top:2px dashed var(--ink)}
+.tube .cut span{position:absolute;left:4px;top:-17px;font-size:10.5px;color:var(--ink);background:var(--paper);padding:0 2px}
+.cached{display:flex;align-items:center;gap:4px;font-size:11px}
+.cached::before{content:"";width:8px;height:2px;background:var(--ink)}
+.leg{display:grid;gap:6px;font-size:14px;min-width:0}
+.leg .gp{font-size:12px;letter-spacing:.08em;font-weight:700;margin-top:6px;color:var(--ink)}
+.leg .it{display:grid;grid-template-columns:14px minmax(0,1fr) minmax(0,auto);gap:8px;align-items:start}
+.leg .it .sw{width:13px;height:13px;border-radius:3px;border:1.5px solid var(--g4);margin-top:3px}
+.leg .it b{font-weight:600}
+.leg .it small{color:var(--muted);font-size:12px;text-align:right}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 14px 14px}
+.btn{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:10px;padding:8px 8px;font-size:13.5px;display:flex;gap:6px;align-items:center;justify-content:center;text-align:center;min-width:0}
+.btn .ms{font-size:18px}
+.btn .badge{left:auto;right:-8px;top:-10px}
+.also{display:grid;gap:7px;min-width:0}
+.also .h{font-size:12.5px;letter-spacing:.08em;font-weight:700;color:var(--muted);text-align:center;margin:2px 0}
+.ai{background:var(--g1);border:1px solid var(--rule);border-radius:10px;padding:7px 10px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;min-width:0}
+.ai .ms{font-size:18px;width:30px;height:30px;border-radius:7px;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center}
+.ai b{font-size:14.5px;display:block;line-height:1.2}
+.ai span.d{font-size:12px;color:var(--muted);display:block;line-height:1.25}
+.ai.ev{border:2.5px solid var(--ink);background:var(--paper)}
+.rowf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;height:72px;margin-top:6px}
+.rowf .cn .ln{height:72px}
+.rowf .wr .ln{background:none;border-left:2px dashed var(--ink)}
+.rowf .wr .ln::after{border-top-color:var(--ink)}
+.rowf .wr .lb{background:var(--lime);padding:3px 8px 3px 30px;border-radius:5px;color:#1b2200}
+.rowf .wr .lb .en{color:#3d4a10}
+.rowf .wr .badge{left:4px;top:4px}
+.ltm{background:var(--dark);border-radius:18px;padding:14px 16px 12px;border:2px solid var(--dark2);color:#fff;display:grid;gap:12px}
+.ltm .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center}
+.ltm .hd b{color:var(--lime);font-size:19px;display:flex;gap:8px;align-items:center;letter-spacing:.02em}
+.ltm .hd span{font-size:13px;color:#e8ecee}
+.lc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lc div{background:#fff;color:#22272b;border:3px solid var(--lime);border-radius:10px;padding:10px;display:grid;gap:6px;text-align:center;min-width:0}
+.lc b{display:flex;gap:6px;align-items:center;justify-content:center;font-size:16px}
+.lc b .ms{font-size:18px;background:var(--lime);border-radius:5px;padding:2px;color:#1b2200}
+.lc p{margin:0;font-size:13px;line-height:1.3}
+.lc p small{display:block;color:#5f676d;font-size:11.5px}
+.lc em{font-style:normal;background:#e6e9e9;border-radius:5px;padding:4px 6px;font-size:12px;color:#3c4245}
+.ltm .mt{text-align:center;font-size:13.5px;font-weight:600}
+.ltm .mt small{display:block;font-weight:400;color:#b9c0c4;font-size:12px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.ft .tg{font-size:clamp(18px,3vw,23px);font-weight:600}
+.ft .tg mark{background:var(--lime);color:#1b2200;padding:2px 8px;border-radius:6px}
+.ft .tg .en{font-size:.62em}
+.ft .cr{font-size:12.5px;color:var(--muted);max-width:280px}
+@media (max-width:760px){
+ .row3,.rowc,.main,.lc{grid-template-columns:1fr}
+ .row3{gap:8px}.rowc{gap:8px}
+ .rowc .arr,.conn,.rowf{display:none}
+ .stm .bd{grid-template-columns:72px minmax(0,1fr)}
+ .btns{grid-template-columns:1fr}
+ .harness{padding:14px 12px 30px}
+ .cue{display:block!important}
+ .leg .it{grid-template-columns:14px minmax(0,1fr)}
+ .leg .it small{grid-column:2;text-align:left}
+}
+.cue{display:none;font-size:13px;color:var(--muted);padding:8px 2px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="rp">
+  <div class="ttl">
+    <h1>Agentic Memory</h1>
+    <p>ความจำระยะสั้นกับระยะยาว ภายใน agent harness<span class="en">Short-term vs. long-term, inside the agent harness</span></p>
+  </div>
+
+  <div class="row3">
+    <div class="card"><span class="ic"><span class="ms" aria-hidden="true">groups</span></span><span><b>Users · ผู้ใช้</b><span class="d">พนักงาน ลูกค้า เหตุการณ์</span><span class="d">Staff, clients, events</span></span></div>
+    <div class="card"><span class="ic"><span class="ms" aria-hidden="true">person</span></span><span><b>Human-in-the-loop</b><span class="d">อนุมัติและแก้ไข</span><span class="d">Approves and corrects</span></span></div>
+    <div class="card"><span class="ic"><span class="ms" aria-hidden="true">account_balance</span></span><span><b>Systems · ระบบ</b><span class="d">ข้อมูล CRM ticket</span><span class="d">Records, CRM, tickets</span></span></div>
+  </div>
+  <div class="conn">
+    <div class="cn dn"><span class="ln"></span><span class="lb"><span class="badge l">1</span><b>Request · คำขอ</b>และคำตอบ · and the reply</span></div>
+    <div class="cn up"><span class="ln"></span><span class="lb"><span class="badge">6</span><b>Approve · อนุมัติ</b>งานเสี่ยงสูง · high-risk actions</span></div>
+    <div class="cn up"><span class="ln"></span><span class="lb"><span class="badge">7</span><b>Act · ลงมือ</b>กับระบบจริง<br>on real systems</span></div>
+  </div>
+  <p class="cue">1 คำขอเข้า orchestrator · 6 งานเสี่ยงส่งคนอนุมัติ · 7 tools ลงมือกับระบบจริง</p>
+
+  <div class="harness">
+    <div class="rowc">
+      <div class="card"><span class="ic"><span class="ms" aria-hidden="true">hub</span></span><span><b>Orchestrator</b><span class="d">รันวง agent</span><span class="d">Runs the agent loop</span></span></div>
+      <div class="card"><span class="ic"><span class="ms" aria-hidden="true">psychology</span></span><span><b>LLM</b><span class="d">คิดและเลือกเครื่องมือ</span><span class="d">Reasons and picks tools</span></span></div>
+      <div class="card"><span class="ic"><span class="ms" aria-hidden="true">construction</span></span><span><b>Tools · เครื่องมือ</b><span class="d">API และ MCP server</span><span class="d">APIs and MCP servers</span></span></div>
+      <span class="arr" aria-hidden="true"></span>
+    </div>
+    <div class="conn">
+      <div class="cn dn"><span class="ln"></span><span class="lb"><span class="badge">2</span><b>Assemble · ประกอบ</b>context · build the context</span></div>
+      <div class="cn up"><span class="ln"></span><span class="lb"><span class="badge">5</span><b>Reason · คิด</b>บน context · over the context</span></div>
+      <div class="cn dn"><span class="ln"></span><span class="lb"><span class="badge">8</span><b>Observe · ผลกลับ</b>เข้า context<br>results enter context</span></div>
+    </div>
+    <p class="cue">2 ประกอบ context · 5 LLM คิด · 8 ผลจาก tools กลับเข้า context</p>
+
+    <div class="main">
+      <div class="stm">
+        <div class="hd"><b><span class="ms" aria-hidden="true">dashboard</span>SHORT-TERM MEMORY · ความจำระยะสั้น</b><span>ชั้น 1: context window · Layer 1</span></div>
+        <div class="bd">
+          <div class="bar">
+            <span>ขนาดประกอบ<br>illustrative</span>
+            <div class="tube" role="img" aria-label="แถบ context window เต็ม 62 เปอร์เซ็นต์">
+              <span class="cut"><span>auto-compact</span></span>
+              <i style="height:8%;background:var(--g1)"></i>
+              <i style="height:10%;background:var(--g2)"></i>
+              <i style="height:11%;background:var(--lime)"></i>
+              <i style="height:6%;background:#8fae1c"></i>
+              <i style="height:16%;background:var(--g4)"></i>
+              <i style="height:11%;background:var(--g5)"></i>
+            </div>
+            <span class="cached">cached</span>
+            <b style="color:var(--ink);font-size:13px">เต็ม 62% · full</b>
+          </div>
+          <div class="leg">
+            <div class="it"><span class="sw" style="background:var(--paper)"></span><span><b>ที่ว่าง</b> · Free space</span><small>ไว้คิดและตอบ</small></div>
+            <span class="gp">เพิ่มระหว่างงาน · ADDED DURING THE TASK</span>
+            <div class="it"><span class="sw" style="background:var(--g1)"></span><span><b>ผลเครื่องมือ</b> · Tool results</span><small>ผลของแต่ละ tool call</small></div>
+            <div class="it"><span class="sw" style="background:var(--g2)"></span><span><b>ประวัติสนทนา</b> · Conversation history</span><small>ข้อความและ tool call</small></div>
+            <div class="it"><span class="sw" style="background:var(--lime)"></span><span><b>ความจำที่ดึงมา</b> · Retrieved memory</span><small>สำหรับงานนี้</small></div>
+            <span class="gp">โหลดตอนเริ่ม · แคช · LOADED AT START · CACHED</span>
+            <div class="it"><span class="sw" style="background:#8fae1c"></span><span><b>Memory files</b></span><small>memory.md โน้ตโครงการ</small></div>
+            <div class="it"><span class="sw" style="background:var(--g4)"></span><span><b>Tool and MCP definitions</b></span><small>คำสั่ง server · schema</small></div>
+            <div class="it"><span class="sw" style="background:var(--g5)"></span><span><b>System prompt</b></span><small>บทบาท กติกา นโยบาย</small></div>
+          </div>
+        </div>
+        <div class="btns">
+          <div class="btn"><span class="ms" aria-hidden="true">layers</span>โหลดเมื่อจำเป็น<br>Load on demand<span class="badge">4</span></div>
+          <div class="btn"><span class="ms" aria-hidden="true">filter_alt</span>ย่ออัตโนมัติ<br>Auto-compaction<span class="badge">9</span></div>
+          <div class="btn"><span class="ms" aria-hidden="true">delete</span>ล้างผลเครื่องมือ<br>Clear tool results</div>
+        </div>
+      </div>
+      <div class="also">
+        <span class="h">ส่วนอื่นใน HARNESS · ALSO IN THE HARNESS</span>
+        <div class="ai"><span class="ms" aria-hidden="true">menu_book</span><span><b>Skills</b><span class="d">โหลดเมื่อใช้ · Loaded when needed</span></span></div>
+        <div class="ai"><span class="ms" aria-hidden="true">groups</span><span><b>Subagents</b><span class="d">context แยก · Isolated context windows</span></span></div>
+        <div class="ai"><span class="ms" aria-hidden="true">storage</span><span><b>State</b><span class="d">แผนและ checkpoint · Plans and checkpoints</span></span></div>
+        <div class="ai"><span class="ms" aria-hidden="true">sync_alt</span><span><b>Loop control</b><span class="d">หยุด ลองใหม่ เพดาน · Stops, retries, limits</span></span></div>
+        <div class="ai"><span class="ms" aria-hidden="true">inventory_2</span><span><b>Sandbox</b><span class="d">รันแยก · Isolated execution</span></span></div>
+        <div class="ai"><span class="ms" aria-hidden="true">shield</span><span><b>Guardrails</b><span class="d">สิทธิ์ กัน injection · Permissions, injection defense</span></span></div>
+        <div class="ai ev"><span class="ms" aria-hidden="true">monitoring</span><span><b>Evals and tracing</b><span class="d">trace ทดสอบ วัด · Trace, test, measure</span></span></div>
+      </div>
+    </div>
+    <span class="pill">AGENT HARNESS</span>
+  </div>
+
+  <div class="rowf">
+    <div class="cn up"><span class="ln"></span><span class="lb"><span class="badge">3</span><b>Retrieve memory · ดึงความจำ</b>ค้น จัดอันดับ ใส่เข้า · search, rank, inject</span></div>
+    <div class="cn dn wr"><span class="ln"></span><span class="lb"><span class="badge l">10</span><b>Write memory · เขียนความจำ</b><span class="en">ผลลัพธ์และบทเรียน · outcomes and lessons</span></span></div>
+    <div></div>
+  </div>
+  <p class="cue" style="margin-top:22px">3 ดึงความจำขึ้นไปใน context · 10 เขียนผลลัพธ์ลงความจำระยะยาว</p>
+
+  <div class="ltm">
+    <div class="hd"><b><span class="ms" aria-hidden="true">database</span>LONG-TERM MEMORY · ความจำระยะยาว</b><span>ชั้น 2: อยู่ข้าม session · Layer 2: persists across sessions</span></div>
+    <div class="lc">
+      <div><b><span class="ms" aria-hidden="true">menu_book</span>Semantic</b><p>ข้อเท็จจริงและกติกาธุรกิจ<small>Facts and domain rules</small></p><em>graph และ vector store</em></div>
+      <div><b><span class="ms" aria-hidden="true">schedule</span>Episodic</b><p>เคสที่ผ่านมาและผลลัพธ์<small>Past cases and outcomes</small></p><em>session log · ประวัติเคส</em></div>
+      <div><b><span class="ms" aria-hidden="true">description</span>Procedural</b><p>วิธีทำงาน<small>How the work gets done</small></p><em>memory.md · playbook</em></div>
+      <div><b><span class="ms" aria-hidden="true">tune</span>User profile</b><p>ความชอบ บทบาท น้ำเสียง<small>Preferences, role, tone</small></p><em>profile store</em></div>
+    </div>
+    <p class="mt">ดูแลความจำ: ลบซ้ำ • อัปเดต • หมดอายุ • ลบเมื่อถูกขอ<small>Memory maintenance: deduplicate • update • expire • delete on request</small></p>
+  </div>
+
+  <div class="ft">
+    <span class="tg">Context ใช้คิดตอนนี้ <mark>Memory เก็บไว้ทีหลัง</mark><span class="en">Context is for thinking now. Memory is for later.</span></span>
+    <span class="cr">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "Agentic Memory" โดย Sonpaorong M. · ไม่มีโลโก้หรือภาพของต้นฉบับ</span>
+  </div>
+</div>
+
+</body>
+</html>

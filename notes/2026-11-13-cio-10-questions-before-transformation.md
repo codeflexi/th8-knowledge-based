@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-13
 type: infographic
 tags: [#enterprise-architecture, #governance, #investment, #AI-adoption, #board]
-related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-finance-systems-modernization]]
+related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-finance-systems-modernization]], [[2026-12-03-ea-value-realization-governance]]
 ---
 
 # 10 คำถามที่ CIO ต้องถามก่อนอนุมัติโครงการ transformation มูลค่า $100M
@@ -188,6 +188,7 @@ related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-11-ai-
 - [[2026-11-18-field-cto-operating-model]] — 10 คำถามที่ CIO จะถาม คือสิ่งที่ business case ของ Field CTO ต้องตอบไว้ก่อน
 - [[2026-11-18-supply-chain-platform-integration]] — คำถามที่ต้องตอบก่อนลงทุนโครงการขนาดนี้
 - [[2026-11-18-finance-systems-modernization]] — คำถามที่ CFO และ CIO ต้องตอบก่อนเริ่มโครงการ
+- [[2026-12-03-ea-value-realization-governance]] — คำถามก่อนอนุมัติ transformation คือด่านแรกของ benefits realization ในภาพนี้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

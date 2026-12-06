@@ -1,7 +1,7 @@
 ---
 title: Hub — Data Platform
 type: hub
-updated: 2026-11-30
+updated: 2026-12-04
 tags: [#hub, #data-architecture, #AI-ready-data]
 ---
 
@@ -57,6 +57,19 @@ tags: [#hub, #data-architecture, #AI-ready-data]
 - [[2026-11-24-ai-build-order-pilot-production-scale]] — ลำดับสร้าง AI: semantic layer และ DQ อยู่ใน stage scale เพราะต้องรอเจ้าของ domain
 - [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]] — - [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]] — Ontology vs taxonomy vs knowledge graph vs semantic layer: กติกา · ต้นไม้ · กระดานคะแนน · สูตร
 - [[2026-11-30-ontology-driven-ai-reference-architecture]] — สถาปัตยกรรม AI ที่ขับเคลื่อนด้วย Enterprise Ontology — จากข้อมูล สู่ความหมาย สู่ผลทางธุรกิจ
+- [[2026-12-01-semantic-model-ontology-knowledge-graph]] — เลข · หมาย · โยง: semantic model ดูแลตัวเลข ontology ให้ความหมาย knowledge graph โยงของจริง
+- [[2026-12-01-data-engineering-vs-ai-engineering]] — Data vs AI engineering: วงเดียวกัน สร้าง · พัง · คุม · ดู · ตอบ · ปรับ — AI ดีไม่ได้ถ้าข้อมูลไม่ดี
+- [[2026-12-02-end-to-end-data-mesh-architecture]] — End-to-End Data Mesh: 4 โดเมน, data product, reuse ข้ามโดเมน, catalog, self-serve platform
+- [[2026-12-02-data-analyst-portfolio-retail-data-science]] — พอร์ตนักวิเคราะห์ 5 โปรเจกต์ + data science เบื้องหลัง Black Friday
+- [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] — ข้อมูลสะอาด กติกาชัด ด่านต่อกัน: reference vs master data · มาตรฐาน AI หกตัว · guardrails แปดด่าน · privacy 50 ข้อ (ตัวอย่างแชตบอทสินเชื่อ)
+- [[2026-12-03-kafka-consumption-patterns]] — Kafka consumption patterns หกแบบ: ขยาย ลำดับ กู้คืน commit
+- [[2026-12-03-etl-elt-dbt-what-changed]] — ETL → ELT → dbt: แปลงที่ไหน ใครเป็นเจ้าของ
+- [[2026-12-03-descriptive-predictive-prescriptive]] — วิเคราะห์สามแบบจากข้อมูลชุดเดียว: hindsight · foresight · decision
+- [[2026-12-03-data-ai-roles-2027]] — ห้าบทบาทข้อมูลและ AI ปี 2027: ทักษะและเครื่องมือ
+- [[2026-12-03-five-pillars-modern-data-career]] — ห้าเสาของอาชีพข้อมูลและตำแหน่งในแต่ละเสา
+- [[2026-12-04-anatomy-of-a-data-product]] — Anatomy of a data product — เจ้าของ คนใช้ สัญญา สถานะคุณภาพ
+- [[2026-12-04-genai-databases-nine-types]] — GenAI Databases — ฐานข้อมูล 9 แบบ เลือกตามงาน
+- [[2026-12-04-data-stack-one-order-journey]] — Modern data stack ผ่านออร์เดอร์เดียว — หกขั้นจาก app DB ถึง dashboard และโมเดล AI
 
 ## หลักการ ↔ ของจริง
 | หลักการ | เห็นตรงไหนในตัวอย่าง |

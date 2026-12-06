@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: infographic
 tags: [#data-architecture, #microsoft-fabric, #onelake, #data-mesh, #data-governance, #enterprise-architecture]
-related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]]
+related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-12-02-end-to-end-data-mesh-architecture]]
 ---
 
 # ออกแบบ OneLake ด้วย 5 pattern — เริ่มจากผลลัพธ์ ไม่ใช่แผนภาพเดียว
@@ -167,6 +167,7 @@ related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-eea-part20-c
 - **[[2026-11-12-databricks-medallion-architecture-guide]]:** Lakehouse Federation ของ Databricks ใกล้กับ shortcut ของ OneLake
 - [[2026-11-17-self-service-data-platform-ai-agents]] — ภาพ self-service วาด data mesh เป็นชั้นของสถาปัตยกรรม
 - [[2026-11-17-medallion-architecture-three-infographics]] — pattern "กลั่น" คือ medallion ส่วน "แบ่ง" คือ mesh ในภาพ 3
+- [[2026-12-02-end-to-end-data-mesh-architecture]] — Fabric domains และ OneLake เป็นทางหนึ่งในการทำ mesh บน Microsoft
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

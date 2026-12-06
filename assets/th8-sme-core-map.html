@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>TH8 SME Core Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* one restaurant order travels down five layers; the red core (agent control, posting gateway, contract layer) sits between vibe-coded edges and a standard ERP ledger */
+:root{color-scheme:light;--red:#d7262e;--bg:#ffffff;--band:#f6f6f4;--card:#ffffff;--ink:#121212;--ink2:#2b2d31;--mut:#5d6066;--rule:#e2e2df;--line:#c9cac6;--red2:#b81d24;--redbg:#fdeced;--redline:#f3b9bc;--amber:#b26a00;--amberbg:#fff5e3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Prompt','Google Sans',system-ui,sans-serif;overflow-x:clip}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block;vertical-align:-4px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+a{color:inherit}
+
+/* hero */
+.hero{background:radial-gradient(90% 120% at 88% 0%,#fde3e4 0%,#fff 58%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);border-bottom:1px solid var(--rule)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;margin-bottom:22px}
+.owl{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.owl i{display:block;width:18px;height:9px;border:2.5px solid #fff;border-radius:9px;position:relative}
+.owl i::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--red);left:2px;top:.5px;box-shadow:8px 0 0 var(--red)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:600}
+h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--ink2);font-size:18px;max-width:58ch;margin:16px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.facts div{background:#fff;padding:14px}
+.facts b{display:block;font-size:30px;line-height:1.1;font-family:'Google Sans',sans-serif}
+.facts span{font-size:13px;color:var(--mut)}
+.facts .hl{background:var(--red);color:#fff}
+.facts .hl span{color:#ffe1e2}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--red);border:0;border-radius:999px;padding:10px 18px;font-weight:600;color:#fff;min-height:44px}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mut)}
+.scrollx{overflow-x:auto;padding-bottom:6px;position:relative}
+.map{min-width:var(--minw,860px);display:grid;grid-template-columns:var(--cols);grid-template-rows:auto repeat(var(--rows),minmax(74px,auto));gap:6px;position:relative}
+.map .n{grid-column:var(--c);grid-row:var(--r)}
+.h{font-size:13px;color:var(--mut);padding:0 4px 4px;align-self:end}
+.h.e{color:var(--red);font-weight:600;text-align:center}
+.n{transition:opacity .25s,box-shadow .25s,border-color .25s,background .25s;cursor:pointer;outline:none}
+.n:focus-visible{box-shadow:0 0 0 3px var(--ink)}
+.map.dim .n{opacity:.2}
+.map.dim .n.on{opacity:1}
+.s{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start}
+.s:hover{border-color:var(--line)}
+.s .no{font-family:'Google Sans',sans-serif;color:var(--mut);font-size:13px;padding-top:3px}
+.s b{font-size:17px;font-weight:600;line-height:1.3}
+.s small{grid-column:2;color:var(--mut);font-size:13px;line-height:1.45}
+.s.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.eng{border-radius:10px;padding:12px 14px;background:var(--redbg);border:1.5px solid var(--red);display:flex;flex-direction:column;justify-content:center;gap:4px;position:relative}
+.eng b{font-size:17px;font-weight:600;color:var(--red2);display:flex;gap:8px;align-items:center}
+.eng small{font-size:13px;color:var(--ink2);line-height:1.45}
+.eng.on{background:var(--red);box-shadow:0 8px 24px rgba(215,38,46,.28)}
+.eng.on b,.eng.on small{color:#fff}
+.eng.run{background:#fff;border-style:dashed;border-color:var(--redline)}
+.eng.run b{color:var(--mut)}
+.eng.run.on{background:var(--redbg);border-color:var(--red)}
+.eng.run.on b{color:var(--red2)}.eng.run.on small{color:var(--ink2)}
+.ctl{border-radius:10px;background:var(--red);display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:600;color:#fff;letter-spacing:.06em;font-size:15px;gap:8px}
+.ctl .ms{writing-mode:horizontal-tb}
+.ctl.on{box-shadow:0 0 0 3px var(--ink),0 8px 24px rgba(215,38,46,.3)}
+.val{border-radius:10px;border:1.5px solid var(--amber);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0;color:var(--amber);background:var(--amberbg)}
+.val span.t{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:15px;letter-spacing:.04em}
+.val.on{background:var(--amber);color:#fff}
+.pil{border-radius:10px;border:1px solid var(--rule);background:repeating-linear-gradient(180deg,#f4f4f2 0 10px,#fbfbfa 10px 20px);display:flex;flex-direction:column;align-items:center;padding:14px 4px;gap:10px;text-align:center}
+.pil b{writing-mode:vertical-rl;font-size:15px;font-weight:600;letter-spacing:.04em}
+.pil .ms{color:var(--mut)}
+.pil.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.pil.on .ms{color:#fff}
+.tok{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 6px rgba(215,38,46,.22),0 4px 14px rgba(0,0,0,.25);left:0;top:0;transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.6,.05,.3,1),top .7s cubic-bezier(.6,.05,.3,1),opacity .3s;opacity:0;pointer-events:none;z-index:5}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* panel */
+.panel{position:sticky;top:16px;background:var(--band);border:1px solid var(--rule);border-radius:14px;padding:18px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+.panel .k{font-size:13px;color:var(--red);font-weight:600}
+.panel h3{margin:0;font-size:24px;line-height:1.2;font-weight:600}
+.panel p{margin:0;color:var(--ink2);font-size:15px}
+.panel .q{border-left:3px solid var(--red);padding-left:10px;color:var(--ink);font-weight:500}
+.panel .ex{background:#fff;border:1px solid var(--redline);border-radius:10px;padding:12px;font-size:15px}
+.panel .ex b{display:block;font-size:13px;color:var(--red);margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--ink);min-height:32px}
+.chips button:hover{border-color:var(--ink)}
+.step{font-family:'Google Sans',sans-serif;font-size:13px;color:var(--mut)}
+.prog{height:4px;background:var(--rule);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:1px 8px;vertical-align:2px;font-weight:400}
+
+/* below */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--rule);padding-top:26px}
+.why h3{margin:0 0 6px;font-size:20px;font-weight:600}
+.why p{margin:0;color:var(--ink2);font-size:15px}
+.why .ms{color:var(--red);font-size:28px;margin-bottom:8px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0 0 18px;font-weight:600}
+.ladder{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.ladder div{padding:18px;border-right:1px solid var(--rule);background:#fff}
+.ladder div:last-child{border-right:0}
+.ladder .lv{font-family:'Google Sans',sans-serif;color:var(--mut);font-size:13px}
+.ladder b{display:block;font-size:19px;margin:2px 0 6px}
+.ladder p{margin:0;font-size:14px;color:var(--ink2)}
+.ladder .hot{background:var(--redbg)}
+.ladder .hot .lv{color:var(--red)}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:clamp(22px,4vw,40px);border-top:6px solid var(--red)}
+.cta p.big{font-size:clamp(22px,2.6vw,30px);line-height:1.3;font-weight:600;margin:0}
+.cta p.sm{margin:8px 0 0;color:#cfd0d3}
+.cta a{background:var(--red);color:#fff;text-decoration:none;border-radius:999px;padding:14px 22px;font-weight:600;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--rule);padding-top:16px;margin-top:28px}
+
+/* node variants (config: "variant") and badges (config: "badge") */
+.s.goal{background:var(--ink);border-color:var(--ink);color:#fff}
+.s.goal .no,.s.goal small{color:#cfd0d3}
+.s.ext{background:transparent;border:1.5px dashed var(--line)}
+.eng.human{background:#fff;border:2px solid var(--red)}
+.bd{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-style:normal;font-size:12px;font-weight:500;color:var(--amber);background:var(--amberbg);border:1px solid #f0d7a8;border-radius:999px;padding:2px 9px;margin-top:4px}
+.s .bd{grid-column:2;justify-self:start}
+.mnote{flex-basis:100%;color:var(--ink2)}
+.mnote b{color:var(--ink)}
+@media (max-width:760px){.bd{display:none}}
+
+/* use case: one example shown at every layer */
+.uc .lead{max-width:760px;color:var(--ink2);margin:-6px 0 20px}
+.ucnums{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-bottom:26px}
+.ucnums div{padding:14px 18px;border-right:1px solid var(--rule);background:#fff}
+.ucnums div:last-child{border-right:0}
+.ucnums b{display:block;font-family:'Google Sans',sans-serif;font-size:clamp(22px,2.6vw,30px);font-variant-numeric:tabular-nums;line-height:1.2}
+.ucnums span{font-size:13px;color:var(--mut)}
+.ucnums .hl{background:var(--amberbg)}
+.ucnums .hl b{color:var(--amber)}
+.ucg{margin-bottom:22px}
+.ucg h3{font-size:13px;font-weight:500;color:var(--mut);letter-spacing:.02em;margin:0 0 4px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.ucr{display:grid;grid-template-columns:210px minmax(0,1fr) minmax(0,340px);gap:18px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:start}
+.ucr .nm{display:flex;gap:10px;align-items:baseline;font-weight:600;font-size:16px}
+.ucr .nm i{font-style:normal;font-family:'Google Sans',sans-serif;font-weight:400;color:var(--mut);font-size:13px;width:18px;flex:none}
+.ucr .nm .ms{font-size:18px;width:18px;flex:none;align-self:center}
+.ucr.core .nm{color:var(--red)}
+.ucr.spine .nm{color:var(--red2)}
+.ucr.loop .nm{color:var(--amber)}
+.ucr p{margin:0;font-size:15px;color:var(--ink2)}
+.ucr .dt{display:flex;flex-wrap:wrap;gap:6px}
+.ucr code{font-family:'Google Sans',Prompt,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;background:var(--band);border:1px solid var(--rule);border-radius:6px;padding:3px 8px;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+.ucres{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--redbg);border:1px solid var(--redline);border-radius:14px;padding:18px 20px}
+.ucres .ms{color:var(--red);font-size:26px}
+.ucres b{display:block;font-size:18px;margin-bottom:4px}
+.ucres p{margin:0;color:var(--ink2);font-size:15px}
+
+@media (max-width:1060px){.mapwrap{grid-template-columns:minmax(0,1fr)}.panel{position:static;min-height:0}}
+@media (max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder div:nth-child(2){border-right:0}.ladder div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.cta{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.ucr{grid-template-columns:minmax(0,1fr);gap:6px}.ucnums{grid-template-columns:minmax(0,1fr)}.ucnums div{border-right:0;border-bottom:1px solid var(--rule)}.ucnums div:last-child{border-bottom:0}}
+@media (max-width:480px){.ladder{grid-template-columns:minmax(0,1fr)}.ladder div{border-right:0;border-bottom:1px solid var(--rule)}.facts b{font-size:24px}}
+@media (max-width:760px){
+.map{min-width:0;grid-template-columns:var(--pcols);grid-template-rows:auto repeat(var(--rows),minmax(64px,auto))}
+.hc{display:none}
+.s{padding:10px;grid-template-columns:20px minmax(0,1fr)}
+.s b{font-size:15px}
+.eng{padding:8px}
+.eng b{font-size:14px;gap:4px}
+.eng small{display:none}
+.ctl{font-size:13px}
+.map .pil{grid-column:1/-1;grid-row:var(--pr);flex-direction:row;justify-content:flex-start;padding:10px 14px;background:var(--band)}
+.pil b{writing-mode:horizontal-tb}
+.pil::after{content:attr(data-across);margin-left:auto;font-size:13px;color:var(--mut)}
+.pil.on::after{color:#ddd}
+}
+@media (prefers-reduced-motion:reduce){.n,.tok,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in"><div class="brand"><span class="owl" aria-hidden="true"><i></i></span>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</div>
+<div class="top"><div><h1>Order หนึ่งรายการ<br>ผ่าน 5 ชั้นของ <em>TH8 SME Core</em></h1><p class="lead">SME สร้างช่องทางขายและ AI Agent เองได้เร็วขึ้นมาก แต่ถ้าทุกอย่างเขียนลง ERP ตรง ๆ ส่งซ้ำครั้งเดียวก็ออก Invoice สองใบ แบบแผนนี้ยืมหลักของ core banking สมัยใหม่ ให้ทุกรายการผ่านประตูเดียว กติกาเป็นโค้ดที่ทดสอบได้ และสมุดบัญชีแก้ย้อนหลังไม่ได้</p></div><div class="facts" aria-label="ภาพรวม"><div><b>5</b><span>ชั้นที่ Order ผ่าน</span></div><div class="hl"><b>1</b><span>ประตูบันทึกรายการ</span></div><div><b>3</b><span>จังหวะที่กติกาทำงาน</span></div></div></div></div></header>
+<main class="band" style="padding-top:12px">
+  <div class="in">
+    <div class="bar">
+      <button class="btn" id="play"></button>
+      <button class="btn ghost" id="reset">ดูทั้งภาพ</button>
+      <span class="hint">แตะชั้นไหนก็ได้ เพื่อดูว่ามันต่อกับอะไร</span>
+    </div>
+    <div class="mapwrap">
+      <div>
+        <div class="scrollx">
+          <div class="map" id="map" style="--cols:44px minmax(260px,1fr) 250px 54px 74px 74px 74px;--pcols:30px minmax(0,1fr) 112px 28px;--rows:5;--minw:860px">
+            <div class="h" style="grid-column:1">วัด</div>
+            <div class="h" style="grid-column:2">สิ่งที่ SME มีหรือสร้างเอง</div>
+            <div class="h e" style="grid-column:3">TH8 SME Core</div>
+            <div class="h hc" style="grid-column:4;text-align:center">log</div>
+            <div class="h hc" style="grid-column:5/8;text-align:center">เสาที่ตัดผ่านทุกชั้น</div>
+            <span class="tok" id="tok" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="legend"><span><i style="background:#fff;border:1px solid #c9cac6"></i>ชั้นที่ SME มีหรือสร้างเอง</span><span><i style="background:var(--red)"></i>TH8 SME Core</span><span><i style="border:1.5px solid var(--amber);background:var(--amberbg)"></i>กระทบยอดรายวันและจำลองกติกาใหม่</span><span><i style="background:repeating-linear-gradient(180deg,#e9e9e6 0 3px,#fbfbfa 3px 6px);border:1px solid #e2e2df"></i>เสา Operations · Security · Master Data</span><span class="mnote">หลักคิดยืมจาก core banking สมัยใหม่ เช่น Thought Machine: สมุดบัญชีกลางชุดเดียว กติกาเป็นโค้ด จุดเกาะกติกา และจำลองก่อนใช้ ย่อให้พอดีกับขนาด SME</span></div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</main>
+<section class="band" style="padding-top:8px"><div class="in"><div class="why"><div><span class="ms" aria-hidden="true">construction</span><h3>Edge พังได้ แกนไม่พังตาม</h3><p>LINE bot, OCR และ Dashboard สร้างเองด้วย AI ได้เต็มที่ เพราะคุยกับสมุดบัญชีผ่านประตูเดียวที่มีกติกาคุม</p></div><div><span class="ms" aria-hidden="true">fact_check</span><h3>กติกากลายเป็นวิชาที่มีเฉลย</h3><p>สูตร ราคา และภาษีเป็นโค้ดที่มีเวอร์ชัน ทุกเวอร์ชันใหม่ต้องรันกับรายการจริงแล้วตรงกับยอดที่ฝ่ายบัญชีรับรอง</p></div><div><span class="ms" aria-hidden="true">verified_user</span><h3>ส่งซ้ำกี่ครั้ง ลงบัญชีครั้งเดียว</h3><p>รหัสกันซ้ำ รายการกลับแทนการลบ และ log ทุกคำขอ ทำให้ย้อนดูได้เสมอว่ารายการไหนมาจากไหน</p></div></div></div></section>
+<section class="band"><div class="in"><h2>ไต่บันไดความพร้อมทีละขั้น</h2><div class="ladder" style="--n:4"><div><span class="lv">ขั้น 1</span><b>Prototype</b><p>Edge 1 ช่องทางส่งเข้า ERP ผ่าน Gateway</p></div><div class="hot"><span class="lv">ขั้น 2</span><b>Production</b><p>ย้ายกติกาหลักเข้า Contract Layer พร้อมชุดเฉลย</p></div><div><span class="lv">ขั้น 3</span><b>Operations</b><p>กระทบยอดรายวัน ซ้อม restore ซ้อมวันระบบล่ม</p></div><div><span class="lv">ขั้น 4</span><b>Enterprise</b><p>เอกสารและหลักฐานให้ลูกค้าองค์กรตรวจ</p></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="in"><div class="cta"><div><p class="big">ในธุรกิจของคุณ มีระบบไหนที่ยังเขียนลง ERP ได้โดยไม่ผ่านประตูเดียวกัน?</p><p class="sm">เล่าช่องทางขายหรือระบบที่สร้างเองให้ฟังหนึ่งตัว แล้วเราดูด้วยกันว่าควรเริ่มชั้นไหน</p></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div><p class="foot">TH8 SME Core เป็นแนวคิดการออกแบบของ TH8 (ความเห็น) ไม่ใช่ซอฟต์แวร์สำเร็จรูป หลักคิดยืมจากเอกสารสาธารณะของ core banking แบบ Thought Machine Vault (universal ledger, smart contracts, hooks, simulation, API-first) ไม่ได้มีความเกี่ยวข้องกับบริษัทนั้น · ต่อยอดจากโพสต์ &quot;SME ควร Vibe Code ERP เองไหม&quot; และ comment ใต้โพสต์ · Order ORD-1042 ข้าวกะเพรา ฿270 เป็นกรณีสมมติ · TH8 · วัดก่อน ค่อยขยาย · th8.ai</p></div></section>
+<script type="application/json" id="cfg">{"nodes": {"ch": {"kind": "layer", "col": 2, "rows": [1, 1], "no": "1", "name": "ช่องทางขาย", "sub": "POS · LINE · Marketplace", "q": "ลูกค้าสั่งของเราผ่านทางไหนบ้าง", "what": "ทุกช่องทางที่รับ Order และเอกสาร เช่น POS หน้าร้าน LINE OA แอปเดลิเวอรี และ OCR อ่านสลิป", "ex": "ลูกค้าสั่งข้าวกะเพรา 3 กล่องทาง LINE OA รวม ฿270", "links": ["edg", "ai", "md"]}, "ai": {"kind": "layer", "col": 2, "rows": [2, 2], "no": "2", "name": "AI Agent", "sub": "อ่าน แปลง เสนอรายการ", "q": "ให้ AI ทำอะไรได้บ้าง ในระบบที่มีเงินเกี่ยว", "what": "Agent อ่านแชต สลิป หรืออีเมล แล้วแปลงเป็นรายการร่าง Agent เสนอรายการได้ แต่ไม่บันทึกลงบัญชีเอง", "ex": "Agent อ่านแชตแล้วสร้าง Order ร่าง ORD-1042", "links": ["acl", "ch", "sec"]}, "api": {"kind": "layer", "col": 2, "rows": [3, 3], "no": "3", "name": "การเชื่อมต่อ", "sub": "API · event · คิว", "q": "ถ้าเน็ตหลุดกลางทาง รายการจะเป็นอะไร", "what": "ทางที่รายการวิ่งจากช่องทางเข้าแกน ทุกทางต้องจบที่ประตูเดียว ห้ามเขียนลงฐานข้อมูลตรง", "ex": "LINE bot ส่ง ORD-1042 ผ่าน API พร้อมรหัสกันซ้ำ", "links": ["gw", "ch", "ops"]}, "rule": {"kind": "layer", "col": 2, "rows": [4, 4], "no": "4", "name": "กติกาธุรกิจ", "sub": "สูตร ราคา ภาษี อนุมัติ", "q": "กติกาของร้านเราเขียนอยู่ที่ไหน ใครรับรอง", "what": "สูตรอาหาร ราคาและส่วนลด VAT และเงื่อนไขอนุมัติ ที่เจ้าของร้านและฝ่ายบัญชีรู้ แต่หลายร้านยังอยู่ในหัวคน", "ex": "สูตรกะเพรา v3: หมูสับ 150 g ต่อกล่อง", "links": ["ct", "md", "rec"]}, "erp": {"kind": "layer", "col": 2, "rows": [5, 5], "no": "5", "name": "บัญชีและสต็อก", "sub": "ข้อมูลจริงของธุรกิจ", "q": "ตัวเลขไหนคือความจริงของร้าน", "what": "ยอดขาย ลูกหนี้ ภาษี และสต็อกที่ธุรกิจใช้ปิดงบและตัดสินใจ ต้องมีที่เดียว", "ex": "ยอดขายวันนี้และสต็อกหมูสับคงเหลือ", "links": ["led", "rec", "md"]}, "edg": {"kind": "core", "col": 3, "rows": [1, 1], "icon": "construction", "ghost": true, "name": "Edge · Vibe Code ได้", "sub": "พังได้ แกนไม่พังตาม", "q": "ส่วนไหนที่เราสร้างเองด้วย AI ได้อย่างสบายใจ", "what": "LINE bot, OCR, Dashboard สร้างเองได้เร็ว เพราะคุยกับแกนผ่านประตูเดียว ถ้าพัง ข้อมูลหลักไม่พังตาม", "ex": "LINE bot ที่ร้านสร้างเองในสองวัน", "links": ["ch", "gw"]}, "acl": {"kind": "core", "col": 3, "rows": [2, 2], "icon": "admin_panel_settings", "name": "Agent Control", "sub": "AI เสนอ กติกาตัดสิน", "q": "Agent ใช้สิทธิ์ของใคร ทำเองได้แค่ไหน", "what": "Agent มีบัญชีของตัวเอง สิทธิ์แบ่งสามระดับ อ่าน เสนอรายการร่าง และบันทึกเมื่อกติกาอนุญาต งานแก้ราคาหรือยกเลิกต้องมีคนอนุมัติ", "ex": "Order ฿270 ตามราคาเมนู บันทึกได้เลย ถ้ามีส่วนลดเกินเกณฑ์ต้องรอคนอนุมัติ", "links": ["ai", "gw", "sec"]}, "gw": {"kind": "core", "col": 3, "rows": [3, 3], "icon": "verified_user", "name": "Posting Gateway", "sub": "ประตูเดียว กันรายการซ้ำ", "q": "ส่งซ้ำกี่ครั้ง จะลงบัญชีกี่ครั้ง", "what": "ทุกช่องทางส่งรายการผ่านประตูนี้ ตรวจสิทธิ์ ตรวจรูปแบบ และตรวจรหัสกันซ้ำ (idempotency key) รหัสเดิมได้ผลเดิมเสมอ", "ex": "ORD-1042 รหัส k-7f3 ส่งมาสองครั้ง ลงบัญชีครั้งเดียว", "links": ["api", "ct", "aud", "ops"]}, "ct": {"kind": "core", "col": 3, "rows": [4, 4], "icon": "rule", "name": "Contract Layer", "sub": "กติกาเป็นโค้ด มีเวอร์ชัน", "q": "เปลี่ยนสูตรหรือราคาแล้ว จะรู้ได้ยังไงว่าไม่พัง", "what": "กติกาเป็นโมดูลที่มีเวอร์ชัน ทำงานสามจังหวะ คือก่อนบันทึก หลังบันทึก และตามเวลา AI ช่วยเขียนได้ แต่ต้องผ่านชุดเฉลยก่อนใช้", "ex": "ก่อนบันทึก: ตัดหมูสับ 3 × 150 g = 450 g ตามสูตร v3", "links": ["rule", "gw", "led", "rec"]}, "led": {"kind": "core", "col": 3, "rows": [5, 5], "icon": "account_balance", "ghost": true, "name": "Core Ledger", "sub": "ERPNext หรือ Odoo", "q": "ต้องเขียน ERP ใหม่ไหม", "what": "ใช้ ERP มาตรฐานเป็นสมุดบัญชีกลาง รายการที่บันทึกแล้วแก้ย้อนหลังไม่ได้ แก้ด้วยรายการกลับเท่านั้น", "ex": "INV-1042 ฿270 และสต็อกหมูสับลด 450 g", "links": ["erp", "ct", "aud"]}, "aud": {"kind": "spine", "col": 4, "icon": "receipt_long", "label": "Audit Trail · log ทุกคำขอ", "name": "Audit Trail", "sub": "ใคร ส่งอะไร เมื่อไร ผลอะไร", "q": "ย้อนดูได้ไหมว่ารายการนี้มาจากไหน", "what": "ทุกคำขอที่ผ่านประตูถูกบันทึก รวมถึงคำขอที่ถูกปฏิเสธหรือส่งซ้ำ พร้อมเวอร์ชันกติกาที่ใช้ตัดสิน", "ex": "ORD-1042: คำขอ 2 ครั้ง ลงบัญชี 1 ครั้ง กติกา v3", "links": ["gw", "led", "sec"]}, "rec": {"kind": "loop", "col": 1, "icon": "fact_check", "label": "กระทบยอด · Simulation", "name": "กระทบยอดและจำลอง", "sub": "ทุกวัน · ทุกเวอร์ชันกติกา", "q": "จะรู้ได้ยังไงว่าตัวเลขทุกระบบยังตรงกัน", "what": "สิ้นวันกระทบยอดช่องทางขายกับ ERP กติกาเวอร์ชันใหม่ต้องรันกับรายการจริงของเดือนก่อน แล้วเทียบกับยอดที่ฝ่ายบัญชีรับรองก่อนเปิดใช้", "ex": "สูตร v4 รันกับรายการเดือนที่แล้ว ต้นทุนตรงกับยอดที่บัญชีรับรอง จึงเปิดใช้", "links": ["ct", "erp", "rule"]}, "ops": {"kind": "pillar", "col": 5, "icon": "monitoring", "name": "Operations", "q": "ระบบล่มตอนเที่ยงวันเสาร์ ร้านยังขายต่อได้ไหม", "what": "Backup ที่ซ้อม restore แล้ว แผนรับมือระบบล่ม คิวพักรายการ และชื่อผู้ดูแลของแต่ละชั้น", "ex": "ERP ล่ม 20 นาที Gateway พักคิวไว้ แล้วส่งต่อเมื่อกลับมา", "links": ["gw", "api", "rec"]}, "sec": {"kind": "pillar", "col": 6, "icon": "shield_lock", "name": "Security", "q": "ใครเห็นข้อมูลอะไร และ AI ถูกหลอกได้ไหม", "what": "แยกสิทธิ์พนักงาน เจ้าของ และ Agent เก็บ API Key ให้ปลอดภัย และระวังข้อความในแชตที่พยายามสั่ง AI (Prompt Injection)", "ex": "Agent อ่านแชตได้ แต่แก้ราคาเมนูไม่ได้", "links": ["acl", "aud", "ai"]}, "md": {"kind": "pillar", "col": 7, "icon": "database", "name": "Master Data", "q": "เมนูเดียวกัน ทุกช่องทางใช้รหัสเดียวกันไหม", "what": "รหัสสินค้า ลูกค้า และหน่วยนับมีที่เดียว ทุกช่องทางแมปเข้ามาที่รหัสเดียวกัน", "ex": "กะเพราหมูสับใน LINE, POS และแอปเดลิเวอรี คือ SKU F-021 ตัวเดียว", "links": ["ch", "rule", "erp"]}}, "trace": [{"ids": ["ch", "edg"], "k": "ลูกค้าสั่ง", "txt": "ลูกค้าสั่งข้าวกะเพรา 3 กล่องทาง LINE OA รวม ฿270"}, {"ids": ["acl", "ai"], "k": "Agent เสนอ", "txt": "Agent อ่านแชต สร้าง Order ร่าง ORD-1042 ฿270 พร้อมรหัสกันซ้ำ k-7f3"}, {"ids": ["gw", "api", "md"], "k": "ผ่านประตูเดียว", "txt": "Gateway ตรวจสิทธิ์ของ Agent ตรวจราคาเทียบเมนู SKU F-021 แล้วรับรายการ"}, {"ids": ["ct", "rule"], "k": "กติกาตัดสิน", "txt": "Contract ก่อนบันทึก: ตัดหมูสับ 3 × 150 g = 450 g ตามสูตร v3"}, {"ids": ["led", "erp"], "k": "ลงบัญชี", "txt": "ERP บันทึก INV-1042 ฿270 และลดสต็อกหมูสับ 450 g"}, {"ids": ["gw", "edg", "api"], "k": "ส่งซ้ำ", "txt": "เน็ตหลุดก่อน bot ได้คำตอบ จึงส่ง k-7f3 ซ้ำ Gateway ตอบผลเดิม ไม่ออก Invoice ใบที่สอง"}, {"ids": ["aud", "sec"], "k": "บันทึกทุกคำขอ", "txt": "log เก็บทั้งสองคำขอ: ส่ง 2 ครั้ง ลงบัญชี 1 ครั้ง ใช้กติกา v3"}, {"ids": ["rec", "ct"], "k": "กระทบยอด", "txt": "สิ้นวัน ยอดขาย LINE ตรงกับ ERP ส่วนสูตร v4 ต้องผ่าน simulation ก่อนใช้"}, {"ids": ["ops", "gw"], "k": "วันที่ระบบล่ม", "txt": "ถ้า ERP ล่มตอนเที่ยงวันเสาร์ Gateway พักคิวไว้ แล้วส่งต่อเมื่อระบบกลับมา"}], "overview": {"k": "อ่านภาพนี้ยังไง", "h": "ซ้ายคือของที่ร้านมีหรือสร้างเอง กลางคือแกนที่คุมทุกรายการ", "p": ["ห้าชั้นสีเทาเรียงตามทางที่ Order วิ่ง จากช่องทางขายลงไปถึงสมุดบัญชี เสาสามต้นทางขวาตัดผ่านทุกชั้น", "แกนสีแดงคือส่วนที่ TH8 ออกแบบ: Agent Control, Posting Gateway และ Contract Layer ส่วนกรอบเส้นประบนสุดและล่างสุดคือของที่สร้างเองหรือใช้ของมาตรฐานได้"], "try_k": "ลองเลย", "try_t": "กด \"ไล่ Order หนึ่งรายการ\" หรือแตะชั้นไหนก็ได้"}, "labels": {"play": "ไล่ Order หนึ่งรายการผ่านทุกชั้น", "pause": "หยุด", "resume": "เล่นต่อ", "reset": "ดูทั้งภาพ", "hint": "แตะชั้นไหนก็ได้ เพื่อดูว่ามันต่อกับอะไร", "links": "ต่อกับ", "related": "ชั้นที่เกี่ยว", "step": "ขั้น", "prev": "ก่อนหน้า", "next": "ถัดไป", "example": "ในตัวอย่าง Order", "example_tag": "ตัวอย่างสมมติ", "trace": "ไล่ Order หนึ่งรายการ", "across": "ตัดผ่านทุกชั้น", "kinds": {"layer": "สิ่งที่ SME มีหรือสร้างเอง", "core": "TH8 SME Core", "spine": "TH8 SME Core", "loop": "วงตรวจกลับ", "pillar": "เสาที่ตัดผ่านทุกชั้น"}}, "grid": {"rows": 5}, "step_ms": 2600}</script>
+<script>
+{
+const C=JSON.parse(document.getElementById('cfg').textContent);
+const N=C.nodes, TRACE=C.trace, L=C.labels;
+const map=document.getElementById('map'), panel=document.getElementById('panel'), tok=document.getElementById('tok'), playBtn=document.getElementById('play');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const els={};
+const icon=n=>`<span class="ms" aria-hidden="true">${esc(n)}</span>`;
+let html='', pr=C.grid.rows+2;
+for(const [id,d] of Object.entries(N)){
+  const r=d.rows?`${d.rows[0]+1}/${d.rows[1]+2}`:'2/'+(C.grid.rows+2);
+  let st=`--c:${d.col};--r:${r}`;
+  const base=`data-id="${esc(id)}" tabindex="0" role="button"`;
+  if(d.kind==='layer') html+=`<div class="n s${d.variant?' '+esc(d.variant):''}" ${base} style="${st}"><span class="no">${esc(d.no||'')}</span><b>${esc(d.name)}</b><small>${esc(d.sub||'')}</small>${d.badge?`<em class="bd">${esc(d.badge)}</em>`:''}</div>`;
+  if(d.kind==='core') html+=`<div class="n eng${d.ghost?' run':''}${d.variant?' '+esc(d.variant):''}" ${base} style="${st}"><b>${d.icon?icon(d.icon):''}${esc(d.name)}</b><small>${esc(d.sub||'')}</small>${d.badge?`<em class="bd">${esc(d.badge)}</em>`:''}</div>`;
+  if(d.kind==='pillar'){ st+=`;--pr:${pr++}`; html+=`<div class="n pil" ${base} style="${st}" data-across="${esc(L.across)}">${d.icon?icon(d.icon):''}<b>${esc(d.name)}</b></div>`; }
+  if(d.kind==='spine') html+=`<div class="n ctl" ${base} style="${st}">${d.icon?icon(d.icon):''}${esc(d.label||d.name)}</div>`;
+  if(d.kind==='loop') html+=`<div class="n val" ${base} style="${st}">${icon('north')}<span class="t">${esc(d.label||d.name)}</span>${d.icon?icon(d.icon):''}</div>`;
+}
+map.insertAdjacentHTML('beforeend',html);
+map.querySelectorAll('.n').forEach(e=>{els[e.dataset.id]=e;});
+const kind=d=>L.kinds[d.kind]||'';
+function setPlay(t,ic){playBtn.innerHTML=icon(ic)+' '+esc(t);}
+let timer=null,i=-1;
+function stop(){ if(timer){clearInterval(timer);timer=null;} setPlay(L.play,'play_arrow'); }
+function show(id){
+  stop(); const d=N[id]; const on=new Set([id,...(d.links||[])]);
+  map.classList.add('dim'); for(const [k,e] of Object.entries(els)) e.classList.toggle('on',on.has(k)); tok.style.opacity=0;
+  panel.innerHTML=`<span class="k">${esc(kind(d))}</span><h3>${esc(d.name)}</h3>${d.q?`<p class="q">${esc(d.q)}</p>`:''}<p>${esc(d.what||'')}</p>${d.ex?`<div class="ex"><b>${esc(L.example)}${L.example_tag?` <span class="tag">${esc(L.example_tag)}</span>`:''}</b>${esc(d.ex)}</div>`:''}${(d.links||[]).length?`<span class="step">${esc(L.links)}</span><div class="chips">${d.links.map(l=>`<button data-go="${esc(l)}">${esc(N[l].name)}</button>`).join('')}</div>`:''}`;
+}
+function overview(){
+  stop(); map.classList.remove('dim'); for(const e of Object.values(els)) e.classList.remove('on'); tok.style.opacity=0;
+  const o=C.overview; panel.innerHTML=`<span class="k">${esc(o.k)}</span><h3>${esc(o.h)}</h3>${o.p.map(x=>`<p>${esc(x)}</p>`).join('')}<div class="ex"><b>${esc(o.try_k)}</b>${esc(o.try_t)}</div>`;
+}
+function moveTok(id){ const e=els[id]; if(!e) return; const m=map.getBoundingClientRect(), r=e.getBoundingClientRect();
+  tok.style.left=(r.left-m.left+r.width/2)+'px'; tok.style.top=(r.top-m.top+Math.min(r.height/2,40))+'px'; tok.style.opacity=1; }
+function stepTo(n){
+  const s=TRACE[n]; const on=new Set(s.ids); map.classList.add('dim');
+  for(const [k,e] of Object.entries(els)) e.classList.toggle('on',on.has(k)); moveTok(s.ids[0]);
+  panel.innerHTML=`<span class="k">${esc(L.trace)}${L.example_tag?` <span class="tag">${esc(L.example_tag)}</span>`:''}</span><span class="step">${esc(L.step)} ${n+1} / ${TRACE.length}</span><div class="prog"><i style="width:${(n+1)/TRACE.length*100}%"></i></div><h3>${esc(s.k)}</h3><p style="font-size:17px;color:var(--ink)">${esc(s.txt)}</p><span class="step">${esc(L.related)}</span><div class="chips">${s.ids.map(l=>`<button data-go="${esc(l)}">${esc(N[l].name)}</button>`).join('')}</div><div class="chips"><button data-nav="-1">${esc(L.prev)}</button><button data-nav="1">${esc(L.next)}</button></div>`;
+}
+function play(){ if(timer){stop();return;} i=-1; const tick=()=>{i++; if(i>=TRACE.length){stop();return;} stepTo(i);}; tick(); timer=setInterval(tick,C.step_ms||2600); setPlay(L.pause,'pause'); }
+map.addEventListener('click',ev=>{const n=ev.target.closest('.n'); if(n) show(n.dataset.id);});
+map.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const n=ev.target.closest('.n'); if(n){ev.preventDefault();show(n.dataset.id);}}});
+panel.addEventListener('click',ev=>{
+  const g=ev.target.closest('[data-go]'); if(g){show(g.dataset.go);return;}
+  const v=ev.target.closest('[data-nav]'); if(v){ if(timer){clearInterval(timer);timer=null;setPlay(L.resume,'play_arrow');} i=Math.max(0,Math.min(TRACE.length-1,(i<0?0:i)+Number(v.dataset.nav))); stepTo(i); }
+});
+playBtn.addEventListener('click',play);
+document.getElementById('reset').addEventListener('click',overview);
+const ro=new ResizeObserver(()=>{ if(i>=0 && tok.style.opacity==='1') moveTok(TRACE[i].ids[0]); }); ro.observe(map);
+overview();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent PDP v2 Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (both): portrait ~800x1200, white page, rounded panels with a dark header tab "N TITLE" and optional grey description to the right.
+   Boxes: rounded, light tinted fill, icon left or top, bold title, small description; Thai line under each label. Closing slogan bar full width, dark. */
+:root{--bg:#fff;--ink:#14213a;--muted:#55627a;--line:#c9d3e0;--soft:#f3f7fb}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#fff;--ink:#14213a;--muted:#55627a;--line:#c9d3e0;--soft:#f3f7fb; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#fff;--ink:#14213a;--muted:#55627a;--line:#c9d3e0;--soft:#f3f7fb; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Google Sans",Prompt,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden}
+.pg{max-width:900px;margin:0 auto;padding:18px 14px 24px}
+.series{text-align:center;font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--ink);margin:0}
+h1{margin:4px 0 0;text-align:center;font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:-.01em;color:var(--hd)}
+.tsub{text-align:center;font-size:clamp(14px,1.8vw,17px);margin:4px 0 12px}
+.tsub .th,.th{font-family:Prompt;color:var(--muted)}
+.tsub .th{display:block;font-size:.9em}
+.pn{border:1.5px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden;background:#fff}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tab{background:var(--hd);color:#fff;font-weight:800;font-size:16px;letter-spacing:.03em;padding:7px 16px;border-radius:0 0 12px 0;display:flex;gap:10px;align-items:center}
+.tab .n{background:#fff;color:var(--hd);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:14px}
+.tab .th{color:#d8e2ee;font-weight:500;font-size:13px;letter-spacing:0}
+.pd{font-size:12.5px;color:var(--muted)}
+.pd .th{display:block;font-size:11.5px}
+.pb{padding:12px}
+.bx{border:1.5px solid var(--bc,#8fb3c9);background:var(--bf,#eef6f8);border-radius:8px;padding:8px;font-size:11.5px;line-height:1.3;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.bx b{display:block;font-size:13px}
+.bx .th{display:block;font-size:10.5px}
+.bx .ms{font-size:24px;color:var(--ic,var(--hd))}
+.ih{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:start}
+.dk{--bf:var(--hd);--bc:var(--hd);color:#fff}.dk .th{color:#cfe0ea}.dk .ms{color:#fff}
+.bl{--bf:#dde9fb;--bc:#3b6fc4}
+.tl{--bf:#dcefe9;--bc:#2a8a74}
+.or{--bf:#fdeedd;--bc:#d9822b;--ic:#d9822b}
+.gn{--bf:#e3f3e7;--bc:#3a9a5b;--ic:#3a9a5b}
+.rd{--bf:#fbe3e1;--bc:#c9463d;--ic:#c9463d}
+.yl{--bf:#fdf3d6;--bc:#d4a21c;--ic:#c08a10}
+.flow{display:grid;align-items:center;gap:4px}
+.ar{text-align:center;font-size:20px;color:var(--ink);line-height:1}
+.ar small{display:block;font-size:10px;font-weight:700}
+.ar small .th{font-weight:400}
+.dash{border:1.5px dashed var(--ink);border-radius:8px;background:#fff}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.two>.pn{margin-top:12px}
+.topsv{width:72%;margin:0 0 8px auto}
+.num{display:grid;grid-template-columns:24px 26px 1fr;gap:6px;align-items:start}
+.num .c{width:22px;height:22px;border-radius:50%;background:#dbe7f3;display:grid;place-items:center;font-weight:800;font-size:12px}
+ul.dots{margin:4px 0 0;padding-left:16px;font-size:11.5px}
+ul.dots li::marker{color:#3a9a5b}
+table.ct{width:100%;border-collapse:collapse;font-size:11.5px}
+table.ct td{border:1px solid var(--line);padding:6px 7px;vertical-align:top}
+table.ct td:first-child{font-weight:700;width:38%;white-space:normal}
+table.ct .ms{font-size:16px;vertical-align:-3px;margin-right:4px;color:var(--hd)}
+table.ct th{background:var(--hd);color:#fff;text-align:left;padding:6px 7px;font-size:12px}
+.funnel{display:grid;gap:6px;justify-items:center}
+.funnel div{color:#fff;text-align:center;padding:8px;font-size:12.5px;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.funnel b{font-weight:800}
+.funnel .th{display:block;color:#e2ecf8;font-size:11px}
+.okbar{margin-top:8px;background:#e3f3e7;border-radius:6px;padding:7px;text-align:center;font-weight:700;font-size:12.5px}
+.slogan{margin-top:14px;background:var(--hd);color:#fff;border-radius:10px;padding:12px;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:800;font-style:var(--sst,normal)}
+.slogan .th{display:block;color:#cfdbe8;font-size:.55em;font-weight:500;font-style:normal}
+.slogan em{color:#f2c14e;font-style:normal}
+.credit{margin-top:10px;text-align:center;font-family:Prompt;font-size:11.5px;color:var(--muted)}
+@media (max-width:760px){
+ .g4,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr;gap:0}
+ .topsv{width:100%}
+ .flow{grid-template-columns:1fr!important}.flow .ar{font-size:0;line-height:1;padding:2px 0}.flow .ar::before{content:"↓";font-size:20px;display:block}
+}
+</style>
+</head>
+<body>
+
+<style>
+/* Layout spec (image 100, ~800x1340 portrait, cream page):
+   header: series line between two rules, navy title, subtitle.
+   01 CONTROL PLANE: full-width navy header bar "01 | TITLE"; row PAP → Versioned Policy Store → PDP (dark) ← PIP (IAM • CMDB • ITSM • Risk context).
+   02 RUNTIME AUTHORIZATION: left column chain User ↓ Supervisor Agent ↓ Specialist Agent ↓ PEP (light blue);
+      middle: "Authorization request →" and "← Decision + obligations"; right: dark navy PDP panel with EVALUATION DIMENSIONS (8) in a 2x4 grid of white chips.
+      Below: teal/amber/red branch lines into PERMIT (green) · CONDITIONAL (amber) · DENY (red); green "Governed execution" bar under PERMIT, full width.
+   03 CLOUDOPS EXAMPLE table (light blue header) | 04 GUARDRAILS & EVIDENCE two boxes.
+   footer: navy slogan bar, series line between rules. */
+body,.pg{background:#f8f4ea}
+.pg{--hd:#14305a;max-width:860px}
+.series2{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;font-weight:700;color:var(--hd);font-size:14px;letter-spacing:.02em}
+.series2::before,.series2::after{content:"";height:2px;background:#2a7f8f}
+.series2.sm{font-size:12px;letter-spacing:.14em;margin-top:12px}
+.pn{background:#fffdf8;border-color:#b9c7d8}
+.hbar{background:var(--hd);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;font-weight:800;font-size:17px;letter-spacing:.02em}
+.hbar .n{font-size:18px;padding-right:12px;border-right:2px solid #fff}
+.hbar .th{font-family:Prompt;font-weight:500;font-size:13px;color:#cfdbe8;letter-spacing:0}
+.wb{--bf:#fff;--bc:var(--hd)}
+.lb{--bf:#e4eefb;--bc:var(--hd)}
+.ar{color:#2a7f8f}
+.cp{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1.2fr)}
+.pip small{display:block;border-top:1px solid #b9c7d8;margin-top:5px;padding-top:4px;font-size:11px;font-weight:700}
+.rt{display:grid;grid-template-columns:minmax(0,.85fr) 110px minmax(0,1.6fr);gap:8px;align-items:center}
+.chain{display:grid;gap:2px}
+.chain .ar{font-size:16px}
+.mid{display:grid;gap:26px;font-size:11.5px;font-weight:700;text-align:center;color:var(--ink)}
+.mid .th{display:block;font-weight:400}
+.mid i{font-style:normal;display:block;font-size:20px;color:#2a7f8f;line-height:1}
+.pdpp{background:var(--hd);color:#fff;border-radius:10px;padding:10px}
+.pdpp h3{margin:0 0 6px;font-size:16px;display:flex;gap:8px;align-items:center;justify-content:center;border-bottom:1px solid #6a86a8;padding-bottom:6px}
+.pdpp h3 .th{color:#cfdbe8;font-weight:400;font-size:12px}
+.pdpp .ed{text-align:center;font-size:11.5px;letter-spacing:.06em;font-weight:700;margin-bottom:6px}
+.pdpp .ed .th{color:#cfdbe8;letter-spacing:0;font-weight:400}
+.dm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dm div{background:#fff;color:var(--ink);border-radius:6px;padding:6px 8px;font-size:12px;display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:center;font-weight:600}
+.dm .ms{font-size:20px;color:var(--hd)}
+.dm .th{display:block;font-size:10.5px;font-weight:400}
+.branch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.branch>div{display:grid;justify-items:center}
+.branch .ln{width:3px;height:22px}
+.oc{width:100%;border:2px solid var(--k);background:var(--s);border-radius:10px;padding:8px;text-align:center;font-size:12.5px}
+.oc b{display:flex;gap:6px;justify-content:center;align-items:center;font-size:17px;color:var(--k);border-bottom:1px solid var(--k);padding-bottom:5px;margin-bottom:5px}
+.oc b .ms{font-size:22px}
+.oc .th{display:block;font-size:11px}
+.pm{--k:#2f8a4a;--s:#eaf6ec}.cd{--k:#d39418;--s:#fdf3dc}.dy{--k:#c9463d;--s:#fbe6e3}
+.gov{margin-top:10px;border:2px solid #2f8a4a;background:#eef8f0;border-radius:10px;padding:8px 12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.gov .ms{font-size:24px;color:#2f8a4a}
+.gov .th{font-size:11.5px}
+table.ct th{background:#dbe8f7;color:var(--ink)}
+table.ct td .th{display:block;font-weight:400;font-size:10.5px}
+table.ct td .ms{font-size:18px}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lst{border:1.5px solid #b9c7d8;border-radius:8px;padding:8px;background:#fff}
+.lst h4{margin:0;display:flex;gap:6px;align-items:center;font-size:13px;border-bottom:1px solid #b9c7d8;padding-bottom:5px}
+.lst h4 .ms{font-size:20px;color:var(--hd)}
+.lst ul{margin:6px 0 0;padding-left:16px;font-size:12px}
+.lst li .th{display:block;font-size:10.5px}
+@media (max-width:760px){
+ .cp{grid-template-columns:1fr!important}
+ .rt{grid-template-columns:1fr}.mid{grid-template-columns:1fr 1fr;gap:8px}
+ .branch{grid-template-columns:1fr}.branch .ln{display:none}
+ .g2b{grid-template-columns:1fr}
+}
+</style>
+<div class="pg"><p class="series2">Enterprise Architecture Practitioner Series</p><h1>AGENT POLICY DECISION POINT (PDP)</h1><p class="tsub">Runtime authorization for sensitive agent actions<span class="th">ตัดสินสิทธิ์ขณะรันสำหรับการกระทำที่อ่อนไหวของ agent</span></p><section class="pn"><div class="hbar"><span class="n">01</span>CONTROL PLANE<span class="th">ชั้นควบคุม policy</span></div><div class="pb"><div class="flow cp"><div class="bx wb ih"><span class="ms" aria-hidden="true">description</span><span><b>Policy Administration Point (PAP)</b><span class="th">จุดเขียนและอนุมัติ policy</span></span></div><div class="ar" aria-hidden="true">→</div><div class="bx wb ih"><span class="ms" aria-hidden="true">database</span><span><b>Versioned Policy Store</b><span class="th">คลัง policy แบบมีเวอร์ชัน</span></span></div><div class="ar" aria-hidden="true">→</div><div class="bx dk ih"><span class="ms" aria-hidden="true">verified_user</span><span><b>Policy Decision Point (PDP)</b><span class="th">จุดตัดสินสิทธิ์</span></span></div><div class="ar" aria-hidden="true">←</div><div class="bx wb ih pip"><span class="ms" aria-hidden="true">database</span><span><b>Policy Information Point (PIP)</b><span class="th">แหล่งข้อมูลบริบท</span><small>IAM • CMDB • ITSM • Risk context</small></span></div></div></div></section><section class="pn"><div class="hbar"><span class="n">02</span>RUNTIME AUTHORIZATION<span class="th">ตัดสินสิทธิ์ขณะรัน</span></div><div class="pb"><div class="rt"><div class="chain"><div class="bx wb ih"><span class="ms" aria-hidden="true">person</span><span><b>User</b><span class="th">ผู้ใช้</span></span></div><div class="ar" aria-hidden="true">↓</div><div class="bx wb ih"><span class="ms" aria-hidden="true">smart_toy</span><span><b>Supervisor Agent</b><span class="th">agent หัวหน้า</span></span></div><div class="ar" aria-hidden="true">↓</div><div class="bx wb ih"><span class="ms" aria-hidden="true">smart_toy</span><span><b>Specialist Agent</b><span class="th">agent เฉพาะทาง</span></span></div><div class="ar" aria-hidden="true">↓</div><div class="bx lb ih"><span class="ms" aria-hidden="true">verified_user</span><span><b>Policy Enforcement Point (PEP)</b><span class="th">ด่านบังคับ</span></span></div></div><div class="mid"><span><i>→</i>Authorization request<span class="th">ส่งคำขอตัดสิน</span></span><span><i>←</i>Decision + obligations<span class="th">คำตัดสิน + เงื่อนไข</span></span></div><div class="pdpp"><h3><span class="ms" aria-hidden="true">verified_user</span>Policy Decision Point (PDP)<span class="th">จุดตัดสินสิทธิ์</span></h3><div class="ed">EVALUATION DIMENSIONS (8)<span class="th"> · แปดมิติที่ใช้ประเมิน</span></div><div class="dm"><div><span class="ms" aria-hidden="true">badge</span><span>Agent identity<span class="th">ตัวตน agent</span></span></div><div><span class="ms" aria-hidden="true">groups</span><span>Delegated authority<span class="th">สิทธิ์ที่ได้รับมอบ</span></span></div><div><span class="ms" aria-hidden="true">build</span><span>Tool &amp; action<span class="th">เครื่องมือและคำสั่ง</span></span></div><div><span class="ms" aria-hidden="true">deployed_code</span><span>Target resource<span class="th">ทรัพยากรเป้าหมาย</span></span></div><div><span class="ms" aria-hidden="true">layers</span><span>Tenant &amp; environment<span class="th">tenant และสภาพแวดล้อม</span></span></div><div><span class="ms" aria-hidden="true">warning</span><span>Business risk<span class="th">ความเสี่ยงทางธุรกิจ</span></span></div><div><span class="ms" aria-hidden="true">calendar_month</span><span>Change window<span class="th">ช่วงเปลี่ยนระบบ</span></span></div><div><span class="ms" aria-hidden="true">savings</span><span>Budget &amp; compliance<span class="th">งบและ compliance</span></span></div></div></div></div><div class="branch"><div><span class="ln" style="background:#2a7f8f"></span><div class="oc pm"><b><span class="ms" aria-hidden="true">check_circle</span>PERMIT</b>Scoped execution<span class="th">ทำได้ในขอบเขต</span></div></div><div><span class="ln" style="background:#d39418"></span><div class="oc cd"><b><span class="ms" aria-hidden="true">error</span>CONDITIONAL</b>Obtain approval, re-evaluate<span class="th">ขออนุมัติ แล้วประเมินใหม่</span></div></div><div><span class="ln" style="background:#c9463d"></span><div class="oc dy"><b><span class="ms" aria-hidden="true">cancel</span>DENY</b>Block and log<span class="th">บล็อกและบันทึก</span></div></div></div><div class="gov"><span class="ms" aria-hidden="true">cloud</span><b>Governed execution:</b> Cloud APIs • MCP tools • ITSM • Databases<span class="th">ลงมือภายใต้การกำกับ</span></div></div></section><div class="two"><section class="pn"><div class="hbar"><span class="n">03</span>CLOUDOPS EXAMPLE<span class="th">ตัวอย่าง CloudOps</span></div><div class="pb"><table class="ct"><tr><th>Agent action<span class="th" style="color:inherit"> · การกระทำ</span></th><th>PDP decision<span class="th" style="color:inherit"> · คำตัดสิน</span></th></tr><tr><td>Read pod logs<span class="th">อ่าน log ของ pod</span></td><td><span class="ms" aria-hidden="true" style="color:#2f8a4a">check_circle</span>Permit<span class="th">อนุญาต</span></td></tr><tr><td>Restart production workload<span class="th">restart ระบบ production</span></td><td><span class="ms" aria-hidden="true" style="color:#d39418">error</span>Approval required<span class="th">ต้องอนุมัติ</span></td></tr><tr><td>Delete production database<span class="th">ลบฐานข้อมูล production</span></td><td><span class="ms" aria-hidden="true" style="color:#c9463d">cancel</span>Deny<span class="th">ปฏิเสธ</span></td></tr></table></div></section><section class="pn"><div class="hbar"><span class="n">04</span>GUARDRAILS &amp; EVIDENCE<span class="th">รั้วกันและหลักฐาน</span></div><div class="pb"><div class="g2b"><div class="lst"><h4><span class="ms" aria-hidden="true">shield</span>GUARDRAILS<span class="th" style="font-weight:400"> · รั้วกัน</span></h4><ul class="dots"><li>Default deny<span class="th">ปฏิเสธเป็นค่าตั้งต้น</span></li><li>Least privilege<span class="th">ให้สิทธิ์น้อยที่สุด</span></li><li>Short-lived credentials<span class="th">บัตรผ่านอายุสั้น</span></li><li>Fail closed<span class="th">ระบบตัดสินล่ม ให้ปิดไว้ก่อน</span></li></ul></div><div class="lst"><h4><span class="ms" aria-hidden="true">description</span>EVIDENCE<span class="th" style="font-weight:400"> · หลักฐาน</span></h4><ul class="dots"><li>Decision ID<span class="th">รหัสคำตัดสิน</span></li><li>Policy version<span class="th">เวอร์ชัน policy</span></li><li>Delegation chain<span class="th">สายการมอบสิทธิ์</span></li><li>Execution evidence<span class="th">หลักฐานการลงมือ</span></li></ul></div></div></div></section></div><div class="slogan">The agent proposes. The PDP authorizes. The PEP enforces.<span class="th">agent เสนอ · PDP อนุญาต · PEP บังคับ</span></div><p class="series2 sm">ENTERPRISE ARCHITECTURE PRACTITIONER SERIES</p><p class="credit">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของภาพ "Agent Policy Decision Point (PDP) — Runtime authorization for sensitive agent actions" ในซีรีส์ Enterprise Architecture Practitioner Series · ผู้เขียนไม่ระบุ</p></div>
+
+</body>
+</html>

@@ -213,6 +213,7 @@ tags: [#ai-adoption, #organisation-culture, #people, #change-management, #leader
 - [[hub-ai-agent-engineering]] — คนอยู่ที่ต้นและปลาย
 
 ---
+- [[2026-12-02-ai-skills-context-engineering-data-architecture]] — ทักษะและโครงสร้างคนก่อนลงทุนเครื่องมือ
 
 ## ภาคผนวก
 

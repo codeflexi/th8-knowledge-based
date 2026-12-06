@@ -232,6 +232,7 @@ tags: [#enterprise-architecture, #ai-adoption, #manufacturing, #OT-IT, #AI-gover
 - [[hub-ai-agent-engineering]] — คนอยู่ที่ต้นและปลาย
 
 ---
+- [[2026-12-02-ea-reference-model-smart-manufacturing]] — ตัวอย่างโรงเหล็ก OEE ที่เดินจากผลลัพธ์ลงถึง OT, Purdue และ decision gate
 
 ## ภาคผนวก
 

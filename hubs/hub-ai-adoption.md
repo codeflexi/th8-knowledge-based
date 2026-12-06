@@ -1,7 +1,7 @@
 ---
 title: Hub — AI ในองค์กร
 type: hub
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [#hub, #AI-adoption]
 ---
 
@@ -83,6 +83,21 @@ tags: [#hub, #AI-adoption]
 - [[2026-11-30-board-5-questions-ai-budget]] — 5 คำถามที่บอร์ดควรถามก่อนอนุมัติงบ AI — และใช้กับแอปที่ทำง่ายในยุค AI ได้อย่างไร
 - [[2026-11-30-ai-governance-vs-ai-control-plane]] — AI Governance vs AI Control Plane — กติกาบนกระดาษ กับกลไกที่บังคับใช้ตอนระบบทำงาน
 - [[2026-12-01-ai-theater-10-20-70-ai-native]] — AI การละคร vs AI-Native — 10-20-70, พีระมิด Use · Reshape · Invent และองค์กรรูปเพชร (คุณกระทิง)
+- [[2026-12-01-nine-ai-pilot-debts-fde]] — 9 หนี้ AI pilot: ปัญหาถูก · ระบบจริง · ใช้ทุกวัน — จ่ายหนี้ตั้งแต่ต้นถูกกว่า
+- [[2026-12-01-accountability-without-authority-ai-handoff]] — AI Handoff Date: ผล · คง · โอน · เงื่อนไข · ตัดสิน — ให้อำนาจคู่กับความรับผิดชอบ
+- [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — ห้าคำห้าคำถาม: governance · risk · compliance · assurance · audit (ตัวอย่าง AI คัดใบสมัคร)
+- [[2026-12-02-judgement-work-agent-governance-controls]] — วาง agent ที่จุดตัดสินใจ แล้วคุมด้วยข้อมูล ด่านความปลอดภัย log และ ITGC (ตัวอย่างพักเครดิตคำสั่งซื้อ)
+- [[2026-12-02-eight-ai-risks-cto-owners]] — แปดความเสี่ยง AI แปดเจ้าของ และคำถาม ทดสอบล่าสุดเมื่อไร (ตัวอย่างผู้ช่วยสัญญาหลายลูกค้า)
+- [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — จากนโยบายสู่การลงมือ: AI governance หกชั้นที่มีหลักฐาน + decision architecture (ตัวอย่างเคลมประกันรถ)
+- [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] — มาตรฐาน AI หกตัวแยกตามความบังคับ + guardrails แปดด่าน + privacy controls 50 ข้อ (ถอดคู่กับ reference/master data)
+- [[2026-12-03-human-ai-organization-capability-not-value]] — AI Capability ≠ Business Value + องค์กรที่คนกับ AI ทำงานร่วมกัน: เจ็ดความล้มเหลวและห้าชั้นขององค์กร
+- [[2026-12-03-digital-twin-simulation-agent]] — Digital Twin · Simulation · AI Agent — สามคำถาม สามชั้น: เห็น · ลอง · ทำ
+- [[2026-12-03-gcc-tech-opportunities-2027]] — 10 Tech Business Opportunities in the GCC 2027 — ขายการใช้งาน ไม่ใช่ความจุ · สี่กุญแจเข้าตลาด
+- [[2026-12-03-data-governance-to-ai-governance]] — Turn Data Governance Into AI Governance — ต่อยอดหกตัวควบคุมเดิม เริ่มที่ AI inventory
+- [[2026-12-03-internal-fde-team-six-layers]] — ทีม FDE ภายในหกชั้น: ส่วนใหญ่ติดที่ adoption และ ownership
+- [[2026-12-03-fde-vs-engineer-consultant]] — FDE ต่างจากวิศวกรและที่ปรึกษา: สี่ขั้นเดียวกัน ทำต่างกัน
+- [[2026-12-04-ai-shaped-organization-roles-merge]] — The AI-Shaped Organization (Gartner) — บทบาทรวมกัน ทีมใหม่เกิด หัวหน้าเป็นโค้ช
+- [[2026-12-04-de-re-organization-six-shifts-2570]] — De-Re-Organization — 6 การเปลี่ยนแปลงของโลกการทำงานจากปี 2570 (outcome-centric, tiny teams, workslop, work intensification)
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Deployment gap / Value-realization gap]] · [[glossary#High performer (McKinsey)]] · [[glossary#Shadow AI]] · [[glossary#Workflow redesign]] · [[glossary#10-20-70]] · [[glossary#Productivity J-curve]] · [[glossary#Baseline]] · [[glossary#Stage-gate]] · [[glossary#Agent washing / Error compounding]] · [[glossary#Decision intelligence]]

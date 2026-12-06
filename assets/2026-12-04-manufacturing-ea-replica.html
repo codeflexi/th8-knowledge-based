@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manufacturing EA Slides (TH/EN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE. Layout spec from the 3 source slides (16:9, white):
+   common: navy titles #13245a; blue L-frame top-right (#1c9ad6 thick bars); logo bottom-left (not reproduced, text only)
+   S1 "AI Workflow Examples": title left-top; two numbered columns 1–7 / 8–17; bold centred note; blue footer band with ownership line + logo box
+   S2 "From Strategy to Execution": left = big 3-line title + one italic arrow bullet; right = white card with shadow holding the EA diagram:
+      light-blue rounded container "Enterprise Architecture", arrow ruler Why? | What? | How?, Strategy → Goals → [yellow Business Architecture:
+      Strategic Initiatives → Customer Journeys / Value Streams → Required Capabilities] ← 3 project boxes → orange IT Architecture (Target Architecture, TOM)
+   S3 "Our Differentiator": left = centred big title + bullets with sub-checkbox list; right = white card "Unvalidated Manufacturing Level-1 Capability Map",
+      12 lavender boxes in 2 columns with a small grid icon, footer credit line. Page numbers "- 3 -" "- 4 -" under the card. */
+:root{color-scheme:light;--navy:#13245a;--ink:#1b1f2a;--muted:#5b6478;--blue:#1c9ad6;--band:#1565c0;
+ --ea:#dff1fb;--eaB:#79c6ea;--box:#aedbf4;--boxB:#3d8fc6;--ba:#fbf8c8;--baB:#e9dc6e;--it:#f7941d;--itB:#c86f00;--lav:#d4dbf6;--lavB:#4b62c4;
+ --font:'Google Sans','Prompt',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2b2f36;color:var(--ink);font:15px/1.4 var(--font);padding:20px max(10px,env(safe-area-inset-right)) 40px max(10px,env(safe-area-inset-left))}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;font-feature-settings:'liga';-webkit-font-smoothing:antialiased}
+.top{max-width:1200px;margin:0 auto 12px;color:#c9d0dc;font-size:14px}
+.slide{position:relative;max-width:1200px;margin:0 auto 26px;background:#fff;overflow:hidden;min-height:620px;padding:40px 56px 40px}
+.frame{position:absolute;right:28px;top:22px;width:190px;bottom:70px;pointer-events:none}
+.frame::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:var(--blue)}
+.frame::after{content:"";position:absolute;right:0;top:0;bottom:0;width:30px;background:var(--blue)}
+.bi{display:inline-flex;flex-direction:column;vertical-align:top}
+.bi .en{font-size:.8em;opacity:.7;line-height:1.25}
+h2.t{margin:0;color:var(--navy);font-weight:700;line-height:1.08}
+h2.t .bi .en{font-size:.55em;opacity:.75;margin-top:4px}
+.logo{display:flex;gap:6px;align-items:center;color:var(--blue);font-weight:700;font-size:13px;line-height:1.1}
+.logo .ms{font-size:44px;color:#3b8be0}
+.logo b{display:block;color:var(--navy);font-size:20px;letter-spacing:.04em}
+.pg{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:14px;color:#333}
+/* S1 */
+.s1 h2.t{font-size:clamp(24px,3vw,34px);margin:24px 0 20px 30px;max-width:900px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;padding:0 210px 0 70px;font-size:16px}
+.cols ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.cols li{display:grid;grid-template-columns:34px 1fr;gap:4px}
+.cols li>span:first-child{text-align:right;padding-right:8px;font-variant-numeric:tabular-nums}
+.s1 .note{margin:26px 120px 80px;text-align:center;font-weight:700;font-size:16px}
+.s1 .note .bi{display:flex;align-items:center}
+.band{position:absolute;left:0;right:0;bottom:0;height:62px;background:var(--band);display:flex;justify-content:flex-end;align-items:center;gap:14px;padding-right:40px;color:#fff;font-size:12px;font-weight:700;text-align:center}
+.band .lg{background:#fff;color:var(--navy);padding:4px 10px;font-size:12px;line-height:1.15}
+.s1 .frame{bottom:62px}
+/* S2 / S3 shared split */
+.split{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:30px;align-items:start}
+.left h2.t{font-size:clamp(34px,4.6vw,58px)}
+.left .pts{margin:34px 0 0;padding:0;list-style:none;font-style:italic;font-size:19px;color:var(--navy);display:grid;gap:10px}
+.left .pts li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.left .pts li::before{content:"➢";font-style:normal}
+.left .sub{list-style:none;padding:0 0 0 30px;margin:6px 0 0;display:grid;gap:8px}
+.left .sub li::before{content:"❑";font-size:16px}
+.left .logo{margin-top:40px}
+.card{position:relative;z-index:1;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.28);padding:22px 18px 18px;margin-right:40px;margin-top:-6px}
+/* S2 diagram */
+.s2 .split{grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr)}
+.s2 .card{margin-right:16px}
+.s2 .left h2.t{font-size:clamp(30px,3.6vw,46px)}
+.s2 .left .pts{font-size:17px}
+.ea{background:var(--ea);border:2px solid var(--eaB);border-radius:26px;padding:10px 12px 14px;margin-top:40px}
+.ea h3{margin:0;text-align:center;color:var(--navy);font-size:20px}
+.ruler{display:grid;grid-template-columns:2fr 2.2fr 1fr;align-items:center;margin:8px 0 10px;font-size:12px;font-weight:700;color:var(--navy);position:relative}
+.ruler::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--boxB)}
+.ruler span{justify-self:center;position:relative;background:var(--box);border:1px solid var(--boxB);padding:1px 8px;border-radius:3px}
+.dg{display:grid;grid-template-columns:minmax(0,.8fr) 12px minmax(0,.8fr) 12px minmax(0,2.6fr) 14px minmax(0,1fr) 12px minmax(0,1.05fr);align-items:center;font-size:11px}
+.bx{background:var(--box);border:1.5px solid var(--boxB);border-radius:6px;padding:5px 5px;text-align:center;color:var(--navy)}
+.bx b{display:block;font-size:12px}
+.bx ul{list-style:none;margin:3px 0 0;padding:0;text-align:left;font-size:10.5px}
+.bx em{display:block;font-size:10.5px;text-align:left}
+.ar{color:var(--navy);text-align:center;font-size:12px}
+.baw{background:var(--ba);border:2px solid var(--baB);border-radius:12px;padding:8px;display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1.2fr) 12px minmax(0,1.1fr);align-items:center;gap:0}
+.baw h4{grid-column:1/-1;margin:0 0 8px;text-align:center;color:var(--navy);font-size:15px}
+.mid{display:grid;gap:30px}
+.proj{display:grid;gap:12px}
+.itw{background:var(--it);border:2px solid var(--itB);border-radius:12px;padding:8px 6px;display:grid;gap:8px}
+.itw h4{margin:0;text-align:center;color:#fff;font-size:14px;line-height:1.15}
+.itw .bx{background:var(--it);border-color:#fff;color:#fff}
+.cr{font-size:10px;font-weight:700;text-align:right;margin-top:8px;color:#222}
+/* S3 map */
+.s3 .left{text-align:left}.s3 .left h2.t{text-align:center}
+.card h3.mt{margin:0 0 10px;text-align:center;color:var(--navy);font-size:clamp(18px,2vw,24px);line-height:1.2}
+.l1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.l1 div{background:var(--lav);border:1.5px solid var(--lavB);padding:8px 10px;min-height:52px;display:grid;grid-template-columns:24px 1fr;gap:6px;font-size:14px;color:#26314f}
+.l1 .ms{font-size:18px;color:#46506a}
+.s3 .cr{text-align:right;color:var(--navy)}
+@media (max-width:1000px){
+ .slide{padding:26px 18px 60px;min-height:0}
+ .frame{display:none}
+ .cols{grid-template-columns:minmax(0,1fr);padding:0 0 0 0}
+ .s1 h2.t{margin:0 0 16px}
+ .s1 .note{margin:20px 0 70px}
+ .split,.s2 .split{grid-template-columns:minmax(0,1fr)}
+ .card{margin:0}
+ .ea{margin-top:10px}
+ .dg,.baw{grid-template-columns:minmax(0,1fr);gap:6px}
+ .ar{font-size:0;line-height:1;display:block;height:16px}.ar::after{content:"↓";font-size:14px}
+ .ruler{grid-template-columns:repeat(3,1fr);font-size:10px}.ruler span{padding:1px 3px}
+ .mid{gap:6px}
+ .band{position:static;margin:20px -18px -60px;justify-content:center;flex-wrap:wrap;padding:10px;height:auto}
+}
+@media (max-width:560px){.l1{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<p class="top">ฉบับจำลองสไลด์ 3 แผ่น ไทยคู่อังกฤษ · Replica of 3 source slides, Thai with English</p>
+<section class="slide s1" aria-label="Slide 1">
+<span class="frame" aria-hidden="true"></span>
+<h2 class="t"><span class="bi"><span class="th">ตัวอย่าง AI Workflow สำหรับสถาปัตยกรรมองค์กร (EA)</span><span class="en">AI Workflow Examples for Enterprise Architecture</span></span></h2>
+<div class="cols"><ol><li><span>1.</span><span class="bi"><span class="th">จับคู่แอปพลิเคชันกับ capability</span><span class="en">Application-to-Capability Mapping</span></span></li><li><span>2.</span><span class="bi"><span class="th">สร้าง roadmap จาก capability</span><span class="en">Capability-Based Roadmap Generation</span></span></li><li><span>3.</span><span class="bi"><span class="th">ลดความซ้ำซ้อนและปลดระวางแอปพลิเคชัน</span><span class="en">Application Rationalization and Decommissioning</span></span></li><li><span>4.</span><span class="bi"><span class="th">ตรวจย้อนจากกลยุทธ์ถึงการลงมือ</span><span class="en">Strategy-to-Execution Traceability</span></span></li><li><span>5.</span><span class="bi"><span class="th">ประเมินต้นทุนรวมตลอดอายุ (TCO) และ ROI</span><span class="en">Total Cost of Ownership and ROI Establishment</span></span></li><li><span>6.</span><span class="bi"><span class="th">กำกับ AI และตรวจย้อนโมเดล</span><span class="en">AI Governance and Model Traceability</span></span></li><li><span>7.</span><span class="bi"><span class="th">รวบรวม token การใช้งาน และค่าใช้จ่ายจากบริการ AI ที่เชื่อมอยู่ แล้วทำรายงานการปันส่วน การใช้ และแนวโน้ม</span><span class="en">Collect Available Token, Usage &amp; Cost from Connected AI Services and Generate Allocation, Consumption and Trend Reporting</span></span></li></ol><ol><li><span>8.</span><span class="bi"><span class="th">เชื่อม PPM, BPM/BPMS และ BI/รายงาน</span><span class="en">Bridge PPM, BPM/BPMS, and BI/reporting</span></span></li><li><span>9.</span><span class="bi"><span class="th">แมปข้อมูลการเงินเข้ากับแนวคิด EA</span><span class="en">Map Financial Data to EA Concepts</span></span></li><li><span>10.</span><span class="bi"><span class="th">วิเคราะห์ผลกระทบไซเบอร์และการพึ่งพากัน</span><span class="en">Cyber Impact and Dependency Analysis</span></span></li><li><span>11.</span><span class="bi"><span class="th">เปรียบเทียบ business case และทางเลือก</span><span class="en">Business Case and Solution Comparison</span></span></li><li><span>12.</span><span class="bi"><span class="th">ยึดคำตอบกับความรู้ขององค์กร</span><span class="en">Enterprise Knowledge Grounding</span></span></li><li><span>13.</span><span class="bi"><span class="th">ค้นหา value stream และจัดให้ตรงกับ capability</span><span class="en">Value Stream Discovery and Capability Alignment</span></span></li><li><span>14.</span><span class="bi"><span class="th">ประสานขั้นตอนอนุมัติด้าน governance</span><span class="en">Governance Approval Orchestration</span></span></li><li><span>15.</span><span class="bi"><span class="th">ซิงก์ Digital Twin</span><span class="en">Digital Twin Synchronization</span></span></li><li><span>16.</span><span class="bi"><span class="th">ปรับเอกสารสถาปัตยกรรมให้เป็นปัจจุบัน</span><span class="en">Architecture Artifact Refresh</span></span></li><li><span>17.</span><span class="bi"><span class="th">สถาปัตยกรรมและวิศวกรรมไอที</span><span class="en">IT Architecture and Engineering</span></span></li></ol></div>
+<p class="note"><span class="bi"><span class="th">ลำดับความสำคัญของ workflow ต่างกันไปในแต่ละบริษัท แต่ละ workflow ปรับให้ตรงกับความต้องการของลูกค้าและเปิดใช้เป็น Agent ได้</span><span class="en">Workflow priority varies from one company to [t]he next. Each workflow can be customized to the customer’s requirements and enabled as Agents.</span></span></p>
+<div class="band"><span><span class="bi"><span class="th">เนื้อหาเป็นของ Business Architecture Info – 2026 – สงวนลิขสิทธิ์</span><span class="en">Content Owned by Business Architecture Info - 2026 – All Rights Reserved</span></span></span><span class="lg">BUSINESS ARCHITECTURE<br><b>INFO</b></span></div>
+</section><section class="slide s2" aria-label="Slide 2">
+<span class="frame" aria-hidden="true"></span>
+<div class="split">
+ <div class="left">
+  <h2 class="t"><span class="bi"><span class="th">จากกลยุทธ์<br>สู่การลงมือทำ</span><span class="en">From<br>Strategy to<br>Execution</span></span></h2>
+  <ul class="pts"><li><span class="bi"><span class="th">ด้วย AI agent ของเรา เราเร่งให้ทีมของคุณออกแบบและลงมือทำ roadmap ด้านธุรกิจและไอที เปลี่ยนกลยุทธ์เป็นรายละเอียดที่ลงมือได้ เร็วขึ้นและแม่นยำขึ้น</span><span class="en">Using our AI agents, we accelerate how your team designs and executes business and IT roadmaps, turning strategy into actionable detail, faster and with higher fidelity.</span></span></li></ul>
+  <div class="logo"><span class="ms" aria-hidden="true">hub</span><div>BUSINESS ARCHITECTURE<b>INFO</b></div></div>
+ </div>
+ <div class="card">
+  <div class="ea">
+   <h3><span class="bi"><span class="th">สถาปัตยกรรมองค์กร</span><span class="en">Enterprise Architecture</span></span></h3>
+   <div class="ruler" aria-hidden="true"><span><span class="bi"><span class="th">ทำไม?</span><span class="en">Why?</span></span></span><span><span class="bi"><span class="th">อะไร?</span><span class="en">What?</span></span></span><span><span class="bi"><span class="th">อย่างไร?</span><span class="en">How?</span></span></span></div>
+   <div class="dg">
+    <div class="bx"><b><span class="bi"><span class="th">กลยุทธ์</span><span class="en">Strategy</span></span></b><em>➢ <span class="bi"><span class="th">เลือกเกมที่จะชนะ?</span><span class="en">Picking the winners?</span></span></em><ul><li>○ <span class="bi"><span class="th">กลุ่มลูกค้า</span><span class="en">Customer Segments</span></span></li><li>○ <span class="bi"><span class="th">สินค้า</span><span class="en">Products</span></span></li><li>○ <span class="bi"><span class="th">พื้นที่</span><span class="en">Territory</span></span></li><li>○ <span class="bi"><span class="th">ช่องทาง</span><span class="en">Channels</span></span></li><li>○ <span class="bi"><span class="th">พันธมิตร</span><span class="en">Partners</span></span></li></ul></div>
+    <span class="ar">→</span>
+    <div class="bx"><b><span class="bi"><span class="th">เป้าหมาย</span><span class="en">Goals</span></span></b><em>➢ <span class="bi"><span class="th">วัดความก้าวหน้าเชิงกลยุทธ์?</span><span class="en">Measuring strategic progress?</span></span></em></div>
+    <span class="ar">→</span>
+    <div class="baw"><h4><span class="bi"><span class="th">สถาปัตยกรรมธุรกิจ</span><span class="en">Business Architecture</span></span></h4>
+     <div class="bx"><b><span class="bi"><span class="th">โครงการริเริ่มเชิงกลยุทธ์</span><span class="en">Strategic Initiatives</span></span></b><em>➢ <span class="bi"><span class="th">หาจุดที่ลงแรงแล้วได้ผลสูง</span><span class="en">Identification of areas with high leverage for strategic actions</span></span></em></div>
+     <span class="ar">→</span>
+     <div class="mid"><div class="bx"><b><span class="bi"><span class="th">Customer Journey</span><span class="en">Customer Journeys</span></span></b></div><div class="bx"><b><span class="bi"><span class="th">Value Stream</span><span class="en">Value Streams</span></span></b></div></div>
+     <span class="ar">→</span>
+     <div class="bx"><b><span class="bi"><span class="th">Capability ที่ต้องมี</span><span class="en">Required Capabilities</span></span></b></div>
+    </div>
+    <span class="ar">←</span>
+    <div class="proj"><div class="bx"><b><span class="bi"><span class="th">โครงการกลยุทธ์ด้านการค้าและการตลาด</span><span class="en">Commercial and Marketing Strategic Projects</span></span></b></div><div class="bx"><b><span class="bi"><span class="th">โครงการกลยุทธ์ด้านไอที</span><span class="en">IT Strategic Projects</span></span></b></div><div class="bx"><b><span class="bi"><span class="th">โครงการกลยุทธ์ด้านปฏิบัติการ</span><span class="en">Operational Strategic Projects</span></span></b></div></div>
+    <span class="ar">→</span>
+    <div class="itw"><h4><span class="bi"><span class="th">สถาปัตยกรรมไอที</span><span class="en">IT Architecture</span></span></h4><div class="bx"><b><span class="bi"><span class="th">สถาปัตยกรรมเป้าหมาย</span><span class="en">Target Architecture</span></span></b></div><div class="bx"><b><span class="bi"><span class="th">โมเดลการดำเนินงานเป้าหมาย</span><span class="en">Target Operational Model (TOM)</span></span></b></div></div>
+   </div>
+  </div>
+  <p class="cr"><span class="bi"><span class="th">เนื้อหาโดย Business Architecture Info – 2025 – สงวนลิขสิทธิ์</span><span class="en">Content made by Business Architecture Info – 2025 – All Rights Reserved</span></span></p>
+ </div>
+</div>
+<p class="pg">- 4 -</p>
+</section><section class="slide s3" aria-label="Slide 3">
+<span class="frame" aria-hidden="true"></span>
+<div class="split">
+ <div class="left">
+  <h2 class="t"><span class="bi"><span class="th">จุดต่าง<br>ของเรา</span><span class="en">Our<br>Differentiator</span></span></h2>
+  <ul class="pts"><li><span class="bi"><span class="th">EA เฉพาะอุตสาหกรรมด้วย Generative AI</span><span class="en">Industry-Tailored EA with Generative AI</span></span></li>
+   <li><span><span class="bi"><span class="th">เราผสาน:</span><span class="en">We combine:</span></span><ul class="sub">
+    <li><span class="bi"><span class="th">กรอบสถาปัตยกรรมการผลิตที่เป็นกรรมสิทธิ์ของเรา (3,000+ capabilities)</span><span class="en">A proprietary Manufacturing architecture framework (3,000+ capabilities)</span></span></li>
+    <li><span class="bi"><span class="th">AI agent ด้านสถาปัตยกรรมองค์กรที่สร้างเฉพาะ</span><span class="en">Custom AI enterprise architecture agents</span></span></li>
+    <li><span class="bi"><span class="th">workshop ร่วมกันที่มุ่งผลลัพธ์</span><span class="en">Collaborative result-driven workshop</span></span></li></ul></span></li></ul>
+  <div class="logo"><span class="ms" aria-hidden="true">hub</span><div>BUSINESS ARCHITECTURE<b>INFO</b></div></div>
+ </div>
+ <div class="card">
+  <h3 class="mt"><span class="bi"><span class="th">แผนที่ Capability ระดับ 1 ด้านการผลิต (ยังไม่ผ่านการยืนยัน)</span><span class="en">Unvalidated Manufacturing Level-1 Capability Map</span></span></h3>
+  <div class="l1"><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารเครื่องจักรและอุปกรณ์</span><span class="en">1. Equipment Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารอาคารและสถานที่</span><span class="en">2- Facility Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารสินค้าคงคลัง</span><span class="en">3. Inventory Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารสัญญาด้านการผลิต</span><span class="en">4. Manufacturing Contract Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารความยั่งยืนด้านการผลิต</span><span class="en">5. Manufacturing Sustainability Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารวัตถุดิบและชิ้นส่วน</span><span class="en">6. Material / Component Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารผลิตภัณฑ์</span><span class="en">7. Product Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">วางแผนกำลังการผลิต</span><span class="en">8. Production Capacity Planning</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารการดำเนินการผลิต</span><span class="en">9. Production Execution Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">วางแผนการผลิต</span><span class="en">10. Production Planning</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารห่วงโซ่อุปทาน</span><span class="en">11. Supply Chain Management</span></span></div><div><span class="ms" aria-hidden="true">grid_view</span><span class="bi"><span class="th">บริหารกำลังคน</span><span class="en">12. Workforce Management</span></span></div></div>
+  <p class="cr"><span class="bi"><span class="th">เนื้อหาเป็นของ Business Architecture Info – ทำด้วย Ardoq 2025 – สงวนลิขสิทธิ์</span><span class="en">Content Owned by Business Architecture Info – Made with Ardoq 2025 – All Rights Reserved</span></span></p>
+ </div>
+</div>
+<p class="pg">- 3 -</p>
+</section>
+<p class="top" style="font-size:12px">ฉบับไทย/อังกฤษ อ้างอิงโครงและสีจากสไลด์ของ Business Architecture Info (2025–2026, สงวนลิขสิทธิ์) · ไม่ได้เพิ่มเนื้อหา · โลโก้เขียนเป็นข้อความ · ข้อความอังกฤษคงตามต้นฉบับ รวมคำพิมพ์ผิด "he next" (แสดงเป็น [t]he) · Re-drawn following the layout and colours of Business Architecture Info slides; logos shown as text; no content added.</p>
+</body></html>

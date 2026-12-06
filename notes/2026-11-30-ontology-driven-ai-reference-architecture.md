@@ -152,6 +152,11 @@ tags: [#enterprise-architecture, #ontology, #knowledge-graph, #ai-architecture, 
 - [[hub-data-platform]]
 
 ---
+- [[2026-12-01-semantic-model-ontology-knowledge-graph]] — สถาปัตยกรรม AI ที่ขับด้วย ontology
+- [[2026-12-03-ai-native-enterprise-h2l-ontology]] — ชั้นความหมายคั่นระหว่างข้อมูลกับ AI โน้ตนี้ใช้ชั้นเดียวกันกับงานปรับระบบ
+- [[2026-12-03-ontology-connective-tissue-agentic-ai]] — ภาพสถาปัตยกรรมเต็มที่มีชั้นความหมายคั่นกลาง
+- [[2026-12-03-shared-enterprise-ontology-agents]] — ontology วางตรงไหนในสถาปัตยกรรม
+- [[2026-12-03-ontology-knowledge-layer-answer-path]] — ตำแหน่งของชั้นความหมายในสถาปัตยกรรม
 
 ## ภาคผนวก
 

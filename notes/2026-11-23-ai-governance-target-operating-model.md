@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#ai-governance, #operating-model, #three-lines, #raci, #audit]
-related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-gartner-boat-orchestration]]
+related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
 ---
 
 # AI Governance Target Operating Model — สิทธิ์ตัดสินใจ สามแนว และเจ้าของ control
@@ -132,6 +132,7 @@ related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-
 - [[2026-11-23-ai-data-lineage-provenance-trust]] — ซีรีส์เดียวกัน (ตอน 30) ตาราง Control Ownership ในโน้ตนั้นมี Data Owner และหลักฐาน data lineage ซึ่งโน้ตนี้ขยายความ
 - [[2026-11-23-adding-ai-vs-redesigning-workflow]] — decision rights และ oversight by design อยู่ใน TOM
 - [[2026-11-23-gartner-boat-orchestration]] — Governance & Observability ของ BOAT คือหลักฐานที่ TOM ต้องการ
+- [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — สามแนวและสิทธิ์ตัดสินใจ ตรงกับ governance และ independent assurance ในโน้ตนี้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

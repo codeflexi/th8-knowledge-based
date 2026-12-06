@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Internal FDE Team</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: six numbered layers on one vertical track with the reconciliation scene; layers 5-6 shaded as the stall zone */
+:root{--bg:#f6f6f3;--paper:#fff;--ink:#1b1c1e;--muted:#5c5f66;--rule:#dad8d2;--alert:#b3261e;--alert-soft:#f9e3e1;--a:#b3261e;--a-soft:#f9e3e1;--b:#1b1b1b;--b-soft:#ececec;--c:#9a7a2a;--c-soft:#f6efd9}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141412;--paper:#1e1e1b;--ink:#ecebe7;--muted:#a8a69f;--rule:#36352f;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#f08a80;--a-soft:#3a1d1b;--b:#eee;--b-soft:#2a2a2a;--c:#e2c56a;--c-soft:#352d16; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141412;--paper:#1e1e1b;--ink:#ecebe7;--muted:#a8a69f;--rule:#36352f;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#f08a80;--a-soft:#3a1d1b;--b:#eee;--b-soft:#2a2a2a;--c:#e2c56a;--c-soft:#352d16; color-scheme: dark; }
+.en{display:block;font-family:"Google Sans",sans-serif;font-weight:400;color:var(--muted);font-size:.78em;line-height:1.35;margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em} .lead .en{font-size:.85em}
+.t{table-layout:fixed;width:100%}.t td,.t th{overflow-wrap:anywhere}
+.arr{text-align:center;color:var(--muted)}.arr .ms{font-size:28px}
+.trk{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:0;border-left:3px solid var(--ink);margin-left:12px}
+.trk li{position:relative;padding:10px 12px 12px 26px;border-bottom:1px dashed var(--rule);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:12px}
+.trk li::before{content:attr(data-n);position:absolute;left:-15px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+.trk b{font-size:17px;display:block}
+.trk .nick{font-size:13px;color:var(--muted);font-style:italic}
+.trk p{margin:0;font-size:14.5px}
+.trk .lim{display:block;margin-top:4px;font-size:13px;color:var(--alert)}
+.trk li.st{background:var(--alert-soft)}
+.trk li.st::before{border-color:var(--alert);color:var(--alert)}
+.stall{display:inline-block;margin:8px 0 0;background:var(--alert);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px}
+@media (max-width:700px){.trk li{grid-template-columns:1fr;gap:4px}}
+.trk>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero"><span class="eyebrow">Internal FDE team · 6 layers</span>
+<h1>สร้างเสร็จยังไม่จบ ต้องมีคนใช้และมีเจ้าของ<span class="en">Don't turn your internal FDE team into another ticket queue</span></h1>
+<p class="lead">ทีม AI สี่คนของโรงงานสร้างเครื่องมือกระทบยอดให้ฝ่ายบัญชีเสร็จในสามสัปดาห์ สามเดือนต่อมาทุกคนยังใช้ Excel และเมื่อ ERP อัปเดตเครื่องมือก็พังเงียบ ๆ <span class="tag">ตัวอย่างสมมติ</span><span class="en">Six layers, walked through one reconciliation tool.</span></p>
+<ol class="trk"><li data-n="1" class=""><div><b>Intake</b><span class="nick">"The front door"</span></div><p>รับโจทย์จากบัญชีเป็นปัญหา คัดด้วยผลกระทบ ความพร้อมข้อมูล ผู้สนับสนุน<span class="lim">Limit: ไม่มีการคัด ทีมกลายเป็นคิวตั๋ว</span></p></li><li data-n="2" class=""><div><b>Discovery</b><span class="nick">"The shadowing"</span></div><p>นั่งข้างพนักงานบัญชีหนึ่งวัน เห็นว่าใบรับสินค้ามาช้า<span class="lim">Limit: ข้ามขั้นนี้ = ทำอัตโนมัติให้กระบวนการที่ผิด</span></p></li><li data-n="3" class=""><div><b>Build</b><span class="nick">"The hands"</span></div><p>ต้นแบบกระทบยอดบนข้อมูลจริง ใช้แพลตฟอร์มกลาง ทำซ้ำรายสัปดาห์<span class="lim">Limit: ของทำครั้งเดียวกลายเป็นหนี้ดูแล</span></p></li><li data-n="4" class=""><div><b>Deploy</b><span class="nick">"Go live"</span></div><p>ใช้สิทธิ์ของผู้ใช้ ทดสอบ เฝ้าดู รีวิวความปลอดภัย<span class="lim">Limit: เดโมที่ไม่ถึง production มีคุณค่าเป็นศูนย์</span></p></li><li data-n="5" class="st"><div><b>Adoption</b><span class="nick">"People actually use it"</span></div><p>ฝึกพนักงาน เลิกส่ง Excel คู่ขนาน วัดการใช้งานรายสัปดาห์<span class="lim">Limit: เปิดใช้ไม่ใช่ใช้จริง</span></p></li><li data-n="6" class="st"><div><b>Ownership</b><span class="nick">"Who keeps it alive"</span></div><p>หัวหน้าบัญชีเป็นเจ้าของ มีคู่มือเมื่อ ERP อัปเดต หรือปิดอย่างตั้งใจ<span class="lim">Limit: ไม่มีเจ้าของ = พังเงียบหลังทีมย้ายไป</span></p></li></ol>
+<span class="stall">ทีมส่วนใหญ่ติดที่ชั้น 5–6 · Most internal FDE teams stall here</span></section>
+<section><h2>วัดอะไร<span class="en">The real measure</span></h2><p>ไม่ใช่จำนวนเครื่องมือที่สร้าง แต่คือจำนวนที่ยังสร้างคุณค่าหลังทีมย้ายไปทำงานอื่น<span class="en">Not how many solutions you build, but how many keep delivering after you move on.</span></p></section>
+<section><h2>ระวัง<span class="en">Watch out</span></h2><div class="cautions"><div class="caution"><span class="h"><span class="ms" aria-hidden="true">confirmation_number</span>รับงานเป็นตั๋ว</span><p>ทีมจะทำตามคิว ไม่ได้เลือกโจทย์ที่มีผลกระทบ<span class="en">Problems, not tickets</span></p></div><div class="caution"><span class="h"><span class="ms" aria-hidden="true">slideshow</span>เดโมผ่านแล้วถือว่าจบ</span><p>ต้องเสริมสิทธิ์ การทดสอบ และการเฝ้าดูก่อน<span class="en">Demo is not production</span></p></div><div class="caution"><span class="h"><span class="ms" aria-hidden="true">person_off</span>ไม่กำหนดเจ้าของก่อนสร้าง</span><p>หาเจ้าของทีหลังยากกว่ามาก<span class="en">Agree the owner before you build</span></p></div></div></section>
+<section><div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ · เครื่องมือหกเดือนที่ผ่านมา<span class="en">Start tomorrow</span></h3><div class="fields"><div class="fd"><span>มีคนใช้สัปดาห์นี้ไหม</span>นับผู้ใช้จริง</div><div class="fd"><span>ใครเป็นเจ้าของตอนนี้</span>ชื่อคนหรือทีม</div><div class="fd"><span>ส่งต่อหรือปิด</span>ตัดสินภายในเดือนนี้</div></div></div></section>
+<section class="close"><p class="q">เครื่องมือที่ทีมคุณสร้างปีนี้ ตัวไหนจะยังทำงานอยู่ถ้าคนสร้างลาออกพรุ่งนี้<span class="en">Which of this year's tools would survive if its builder left tomorrow?</span></p><p class="src">ที่มา: "6 Layers of an Internal FDE Team" โดย Naman Pandey (ภาพ + โพสต์ LinkedIn) · ฉากโรงงานเป็นตัวอย่างสมมติ · TH8 · วัดก่อน ค่อยขยาย</p></section>
+</main>
+
+</body>
+</html>

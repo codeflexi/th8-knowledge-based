@@ -1,0 +1,492 @@
+# id | English | ไทย | build (L3: M patient app · C clinician (bedside, EMR tablet) · D medical device & IoT · O partner API (payer, insurer, lab, referral, MOPH) · P ops portal · A AI agent) | core note (L2) | systems (L2: HIS LIS PACS PHA RCM SAP CRM FC)
+A | Strategy, Network & Payers | กลยุทธ์ เครือข่าย และผู้จ่ายเงิน | | |
+A1 | Strategy & Service Line Planning | กลยุทธ์และวางแผนสายบริการ | | ข้อมูลผู้ป่วยจาก HIS · ต้นทุนจาก SAP | HIS,SAP,FC
+A1.1 | Service Line Strategy | กลยุทธ์สายบริการ | PA | |
+A1.1.1 | Centre of Excellence Plans (heart, cancer, brain) | แผนศูนย์ความเป็นเลิศ (หัวใจ มะเร็ง สมอง) | | |
+A1.1.2 | Market & Catchment Analysis | วิเคราะห์ตลาดและพื้นที่บริการ | | |
+A1.1.3 | New Service Business Case | business case บริการใหม่ | | |
+A1.2 | Capacity Planning | วางแผนกำลังรองรับ | PA | |
+A1.2.1 | Bed & Theatre Capacity | เตียงและห้องผ่าตัด | | |
+A1.2.2 | Demand Forecast by Specialty | พยากรณ์ความต้องการตามสาขา | | |
+A1.2.3 | Capital Equipment Plan | แผนเครื่องมือแพทย์ราคาสูง | | |
+A1.3 | Performance Management | บริหารผลการดำเนินงาน | P | |
+A1.3.1 | Hospital KPI Scorecard | scorecard KPI โรงพยาบาล | | |
+A1.3.2 | Service Line P&L | กำไรขาดทุนรายสายบริการ | | |
+A1.3.3 | Clinical Outcome Dashboard | dashboard ผลการรักษา | | |
+A2 | Network & Referral Management | บริหารเครือข่ายและการส่งต่อ | | ข้อมูลส่งต่อใน HIS · ช่องทางกับโรงพยาบาลเครือข่าย | HIS,CRM
+A2.1 | Hospital Network Operations | บริหารเครือข่ายโรงพยาบาล | P | |
+A2.1.1 | Shared Services across Hospitals | งานบริการร่วมข้ามโรงพยาบาล | | |
+A2.1.2 | Standard Clinical Pathways | แนวทางการรักษามาตรฐานร่วม | | |
+A2.1.3 | Group Purchasing | จัดซื้อร่วม | | |
+A2.2 | Inbound & Outbound Referral | รับและส่งต่อผู้ป่วย | OPA | |
+A2.2.1 | Referral Request & Acceptance | ขอและตอบรับการส่งต่อ | | |
+A2.2.2 | Transfer Logistics (ambulance) | จัดรถส่งต่อ | | |
+A2.2.3 | Referral Letter & Summary | หนังสือส่งตัวและสรุปการรักษา | | |
+A2.3 | Physician Partner Network | เครือข่ายแพทย์พันธมิตร | MP | |
+A2.3.1 | Visiting Doctor Arrangements | การจัดแพทย์ที่มาตรวจ | | |
+A2.3.2 | Clinic Partner Programmes | โครงการคลินิกพันธมิตร | | |
+A2.3.3 | Referrer Feedback | แจ้งผลกลับให้ผู้ส่งต่อ | | |
+A3 | Payer & Corporate Contracts | สัญญากับผู้จ่ายเงินและองค์กร | | สัญญาและอัตราใน RCM · ลูกค้าองค์กรใน CRM | RCM,CRM,SAP
+A3.1 | Insurer Contracts | สัญญากับบริษัทประกัน | OP | |
+A3.1.1 | Tariff & Package Negotiation | เจรจาอัตราและแพ็กเกจ | | |
+A3.1.2 | Direct Billing Agreements | ข้อตกลงวางบิลตรง | | |
+A3.1.3 | Contract Performance Review | ทบทวนผลสัญญา | | |
+A3.2 | Public Scheme Participation | การเข้าร่วมสิทธิ์รัฐ | OP | |
+A3.2.1 | Social Security Scheme (SSO) | ประกันสังคม | | |
+A3.2.2 | Universal Coverage (NHSO) Services | บริการตามสิทธิ์หลักประกันสุขภาพถ้วนหน้า | | |
+A3.2.3 | Civil Servant Scheme (CSMBS) | สิทธิ์ข้าราชการ | | |
+A3.3 | Corporate Health Contracts | สัญญาสุขภาพกับองค์กร | MP | |
+A3.3.1 | Employee Check-up Contracts | สัญญาตรวจสุขภาพพนักงาน | | |
+A3.3.2 | Corporate Credit Accounts | บัญชีเครดิตองค์กร | | |
+A3.3.3 | Occupational Health Services | บริการอาชีวเวชกรรม | | |
+B | Patient Access & Experience | การเข้าถึงและประสบการณ์ผู้ป่วย | | |
+B1 | Marketing & Patient Acquisition | การตลาดและหาผู้ป่วยใหม่ | | CRM และ marketing automation · ข้อมูลยินยอมตาม PDPA | CRM,HIS
+B1.1 | Campaigns & Content | แคมเปญและเนื้อหา | MPA | |
+B1.1.1 | Health Content & SEO | เนื้อหาสุขภาพและ SEO | | |
+B1.1.2 | Package Promotion | โปรโมชันแพ็กเกจ | | |
+B1.1.3 | Advertising Compliance Check | ตรวจโฆษณาตามกฎหมายสถานพยาบาล | | |
+B1.2 | Lead & Enquiry Management | จัดการผู้สนใจและคำถาม | MPA | |
+B1.2.1 | Omnichannel Enquiry (LINE, phone, web) | รับคำถามหลายช่องทาง | | |
+B1.2.2 | Cost Estimate Requests | ขอประเมินค่าใช้จ่าย | | |
+B1.2.3 | Lead to Appointment Conversion | เปลี่ยนผู้สนใจเป็นนัดหมาย | | |
+B1.3 | Consent & Preference Management | ความยินยอมและความชอบของผู้ป่วย | MP | |
+B1.3.1 | Marketing Consent (PDPA) | ความยินยอมทางการตลาด | | |
+B1.3.2 | Communication Preferences | ช่องทางที่ผู้ป่วยต้องการ | | |
+B1.3.3 | Opt-out Handling | จัดการการขอยกเลิก | | |
+B2 | Scheduling & Registration | นัดหมายและลงทะเบียน | | HIS เป็นที่เก็บนัดและเวชระเบียนหลัก | HIS,RCM,FC
+B2.1 | Appointment Booking | จองนัดหมาย | MOA | |
+B2.1.1 | Doctor Schedule & Slots | ตารางแพทย์และช่วงเวลา | | |
+B2.1.2 | Self-booking in App | จองเองผ่านแอป | | |
+B2.1.3 | No-show Prediction & Reminders | พยากรณ์ผู้ไม่มาตามนัดและเตือน | | |
+B2.2 | Registration & Identity | ลงทะเบียนและยืนยันตัวตน | MP | |
+B2.2.1 | Patient Master Index (HN) | ทะเบียนผู้ป่วยหลัก (HN) | | |
+B2.2.2 | ID Card Reading & e-KYC | อ่านบัตรประชาชนและยืนยันตัวตน | | |
+B2.2.3 | Duplicate Record Merge | รวมเวชระเบียนซ้ำ | | |
+B2.3 | Queue & Flow Management | จัดคิวและการไหลของผู้ป่วย | MDPA | |
+B2.3.1 | Queue Display & Mobile Queue | จอคิวและคิวบนมือถือ | | |
+B2.3.2 | Waiting Time Tracking | ติดตามเวลารอ | | |
+B2.3.3 | Patient Flow Prediction | พยากรณ์ผู้ป่วยหนาแน่น | | |
+B3 | Digital Front Door & Engagement | ช่องทางดิจิทัลและการดูแลความสัมพันธ์ | | แอปผู้ป่วยต่อ HIS ผ่าน API · ข้อความใน CRM | HIS,CRM,RCM
+B3.1 | Patient App & Portal | แอปและ portal ผู้ป่วย | MA | |
+B3.1.1 | Lab Results & Reports View | ดูผลแล็บและรายงาน | | |
+B3.1.2 | Bills & Payments | บิลและชำระเงิน | | |
+B3.1.3 | Symptom Checker & Navigation | ตรวจอาการเบื้องต้นและแนะนำแผนก | | |
+B3.2 | Patient Communication | สื่อสารกับผู้ป่วย | MA | |
+B3.2.1 | Pre-visit Instructions | คำแนะนำก่อนมาโรงพยาบาล | | |
+B3.2.2 | Post-discharge Follow-up | ติดตามหลังกลับบ้าน | | |
+B3.2.3 | Chatbot with Nurse Escalation | chatbot ที่ส่งต่อพยาบาลได้ | | |
+B3.3 | Feedback & Complaints | ความคิดเห็นและข้อร้องเรียน | MPA | |
+B3.3.1 | Satisfaction Surveys | สำรวจความพึงพอใจ | | |
+B3.3.2 | Complaint Handling | จัดการข้อร้องเรียน | | |
+B3.3.3 | Sentiment Analysis | วิเคราะห์ความรู้สึกจากความเห็น | | |
+B4 | International Patient Services | บริการผู้ป่วยต่างชาติ | | ข้อมูลใน CRM และ HIS · อัตราแลกเปลี่ยนใน RCM | CRM,HIS,RCM
+B4.1 | International Enquiry & Quotation | คำถามและใบเสนอราคาต่างชาติ | MOA | |
+B4.1.1 | Medical Record Review before Travel | ทบทวนประวัติก่อนเดินทาง | | |
+B4.1.2 | Treatment Quotation | ใบเสนอราคาการรักษา | | |
+B4.1.3 | Agent & Facilitator Management | บริหารตัวแทนและผู้ประสานงาน | | |
+B4.2 | Travel & Concierge | การเดินทางและบริการต้อนรับ | MP | |
+B4.2.1 | Medical Visa Letters | หนังสือรับรองวีซ่ารักษาตัว | | |
+B4.2.2 | Airport Transfer & Accommodation | รับส่งสนามบินและที่พัก | | |
+B4.2.3 | Embassy Coordination | ประสานสถานทูต | | |
+B4.3 | Language & Interpretation | ภาษาและล่าม | MCA | |
+B4.3.1 | Interpreter Scheduling | จัดตารางล่าม | | |
+B4.3.2 | Translated Documents | แปลเอกสาร | | |
+B4.3.3 | Real-time Translation Support | ช่วยแปลแบบทันที | | |
+B5 | Package & Service Sales | ขายแพ็กเกจและบริการ | | แคตตาล็อกแพ็กเกจและราคาใน HIS · ลูกค้าองค์กรใน CRM | CRM,HIS,RCM
+B5.1 | Package Catalogue & Promotions | แคตตาล็อกแพ็กเกจและโปรโมชัน | MP | |
+B5.1.1 | Package Design & Pricing Approval | ออกแบบแพ็กเกจและอนุมัติราคา | | |
+B5.1.2 | Promotion Rules & Validity | เงื่อนไขและอายุโปรโมชัน | | |
+B5.1.3 | Package Margin Check | ตรวจกำไรแพ็กเกจก่อนขาย | | |
+B5.2 | Online & Counter Sales | ขายออนไลน์และหน้าเคาน์เตอร์ | MP | |
+B5.2.1 | Online Package Purchase & e-Voucher | ซื้อแพ็กเกจออนไลน์และ e-Voucher | | |
+B5.2.2 | Voucher Redemption & Expiry | ใช้สิทธิ์และวันหมดอายุของ voucher | | |
+B5.2.3 | Unearned Revenue Hand-off to Finance | ส่งยอดรายได้รับล่วงหน้าให้บัญชี | | |
+B5.3 | Corporate & Agent Sales | ขายองค์กรและตัวแทน | OPA | |
+B5.3.1 | Corporate Check-up Quotation & Contract | ใบเสนอราคาและสัญญาตรวจสุขภาพองค์กร | | |
+B5.3.2 | Sales Pipeline & Targets | ท่อการขายและเป้าการขาย | | |
+B5.3.3 | Agent & Facilitator Commissions | ค่าคอมมิชชันตัวแทนและผู้ประสานงาน | | |
+C | Clinical Care Delivery | การให้บริการรักษาพยาบาล | | |
+C1 | Outpatient Care | ผู้ป่วยนอก | | EMR ใน HIS · ใบสั่งแล็บ ภาพ ยา ส่งต่อระบบเฉพาะ | HIS,LIS,PACS,PHA
+C1.1 | Triage & Screening | คัดกรองผู้ป่วย | CDA | |
+C1.1.1 | Vital Signs Capture | วัดสัญญาณชีพ | | |
+C1.1.2 | Nurse Screening | พยาบาลคัดกรอง | | |
+C1.1.3 | Risk Flags (allergy, fall, infection) | ป้ายเตือนความเสี่ยง (แพ้ยา หกล้ม ติดเชื้อ) | | |
+C1.2 | Doctor Consultation | แพทย์ตรวจ | CA | |
+C1.2.1 | Clinical Notes & Diagnosis (ICD-10) | บันทึกการตรวจและวินิจฉัย | | |
+C1.2.2 | Orders (lab, imaging, medication) | สั่งตรวจและสั่งยา | | |
+C1.2.3 | Ambient Note Drafting | AI ร่างบันทึกจากบทสนทนา | | |
+C1.3 | Clinic Operations | บริหารคลินิก | P | |
+C1.3.1 | Clinic Room Allocation | จัดห้องตรวจ | | |
+C1.3.2 | Procedure Room Booking | จองห้องหัตถการ | | |
+C1.3.3 | Day-end Reconciliation | ปิดยอดสิ้นวัน | | |
+C2 | Emergency & Critical Care | ฉุกเฉินและวิกฤต | | HIS + ระบบ ICU และเครื่องเฝ้าระวัง | HIS,LIS,PACS,FC
+C2.1 | Emergency Department | ห้องฉุกเฉิน | CDA | |
+C2.1.1 | ESI Triage | คัดแยกระดับความรุนแรง | | |
+C2.1.2 | Fast Track (stroke, STEMI) | ช่องทางด่วน (stroke, หัวใจ) | | |
+C2.1.3 | ED Crowding Dashboard | dashboard ความแออัดห้องฉุกเฉิน | | |
+C2.2 | Pre-hospital & Ambulance | ก่อนถึงโรงพยาบาลและรถพยาบาล | MDO | |
+C2.2.1 | Emergency Call & Dispatch | รับแจ้งและส่งรถ | | |
+C2.2.2 | In-ambulance Telemetry | ส่งข้อมูลจากรถพยาบาล | | |
+C2.2.3 | 1669 Coordination | ประสานระบบ 1669 | | |
+C2.3 | Intensive Care | หอผู้ป่วยวิกฤต | CDA | |
+C2.3.1 | Bedside Monitor Integration | เชื่อมเครื่องเฝ้าระวังข้างเตียง | | |
+C2.3.2 | Early Warning Score | คะแนนเตือนอาการทรุด | | |
+C2.3.3 | Sepsis Prediction | พยากรณ์ภาวะติดเชื้อในกระแสเลือด | | |
+C3 | Inpatient & Nursing Care | ผู้ป่วยในและการพยาบาล | | EMR และบันทึกพยาบาลใน HIS · ยาผ่าน PHA | HIS,PHA,FC
+C3.1 | Admission & Bed Management | รับผู้ป่วยในและบริหารเตียง | PA | |
+C3.1.1 | Admission Orders | คำสั่งรับผู้ป่วย | | |
+C3.1.2 | Bed Board | กระดานเตียง | | |
+C3.1.3 | Discharge Prediction | พยากรณ์วันกลับบ้าน | | |
+C3.2 | Nursing Documentation | บันทึกทางการพยาบาล | CDA | |
+C3.2.1 | Nursing Assessment & Care Plan | ประเมินและแผนการพยาบาล | | |
+C3.2.2 | Medication Administration Record | บันทึกการให้ยา | | |
+C3.2.3 | Shift Handover Summary | สรุปส่งเวร | | |
+C3.3 | Discharge Planning | วางแผนจำหน่าย | MCA | |
+C3.3.1 | Discharge Summary | สรุปการจำหน่าย | | |
+C3.3.2 | Home Medication Reconciliation | ทวนสอบยากลับบ้าน | | |
+C3.3.3 | Follow-up Booking | นัดติดตาม | | |
+C4 | Surgery & Procedures | ผ่าตัดและหัตถการ | | HIS + ระบบห้องผ่าตัด · วัสดุสิ้นเปลืองใน SAP | HIS,SAP,FC
+C4.1 | Theatre Scheduling | จัดตารางห้องผ่าตัด | PA | |
+C4.1.1 | Case Booking | จองเคสผ่าตัด | | |
+C4.1.2 | Surgeon & Anaesthetist Rostering | ตารางศัลยแพทย์และวิสัญญีแพทย์ | | |
+C4.1.3 | Utilisation Optimisation | เพิ่มการใช้ห้องผ่าตัด | | |
+C4.2 | Perioperative Care | ดูแลช่วงผ่าตัด | CD | |
+C4.2.1 | Pre-op Assessment | ประเมินก่อนผ่าตัด | | |
+C4.2.2 | Surgical Safety Checklist | รายการตรวจความปลอดภัยการผ่าตัด | | |
+C4.2.3 | Anaesthesia Record | บันทึกการให้ยาระงับความรู้สึก | | |
+C4.3 | Implants & Instruments | อุปกรณ์ฝังในและเครื่องมือผ่าตัด | DP | |
+C4.3.1 | Implant Traceability (UDI) | ติดตามอุปกรณ์ฝังใน | | |
+C4.3.2 | Sterile Instrument Tracking (CSSD) | ติดตามเครื่องมือปราศจากเชื้อ | | |
+C4.3.3 | Case Cost Capture | ต้นทุนรายเคส | | |
+D | Clinical Support Services | บริการสนับสนุนทางคลินิก | | |
+D1 | Laboratory & Pathology | ห้องปฏิบัติการและพยาธิวิทยา | | LIS เป็นที่เก็บผลแล็บหลัก | LIS,HIS
+D1.1 | Specimen Management | จัดการสิ่งส่งตรวจ | CDP | |
+D1.1.1 | Specimen Labelling & Tracking | ติดฉลากและติดตามสิ่งส่งตรวจ | | |
+D1.1.2 | Courier to Reference Labs | ส่งต่อแล็บภายนอก | | |
+D1.1.3 | Rejection & Recollection | ปฏิเสธและเก็บใหม่ | | |
+D1.2 | Analysis & Result Validation | วิเคราะห์และยืนยันผล | DA | |
+D1.2.1 | Analyser Interface | เชื่อมเครื่องวิเคราะห์ | | |
+D1.2.2 | Auto-verification Rules | กฎยืนยันผลอัตโนมัติ | | |
+D1.2.3 | Critical Value Alerts | เตือนค่าวิกฤต | | |
+D1.3 | Lab Quality | คุณภาพห้องแล็บ | P | |
+D1.3.1 | Internal QC | ควบคุมคุณภาพภายใน | | |
+D1.3.2 | External Quality Assessment | ประเมินคุณภาพภายนอก | | |
+D1.3.3 | ISO 15189 Records | บันทึกตาม ISO 15189 | | |
+D2 | Imaging & Radiology | รังสีวิทยาและภาพทางการแพทย์ | | RIS/PACS เก็บภาพและรายงาน · เชื่อม HIS ด้วย HL7/DICOM | PACS,HIS
+D2.1 | Imaging Scheduling | นัดตรวจทางรังสี | MP | |
+D2.1.1 | Modality Slot Booking (CT, MRI) | จองเครื่อง CT MRI | | |
+D2.1.2 | Preparation Instructions | คำแนะนำการเตรียมตัว | | |
+D2.1.3 | Contrast Safety Screening | คัดกรองความปลอดภัยสารทึบรังสี | | |
+D2.2 | Image Acquisition & Storage | ถ่ายและเก็บภาพ | DP | |
+D2.2.1 | Modality Worklist | รายการงานของเครื่อง | | |
+D2.2.2 | PACS Archive | คลังภาพ | | |
+D2.2.3 | Radiation Dose Tracking | ติดตามปริมาณรังสี | | |
+D2.3 | Reporting | อ่านผลและรายงาน | CA | |
+D2.3.1 | Radiologist Worklist | รายการอ่านผลของรังสีแพทย์ | | |
+D2.3.2 | AI Triage of Urgent Findings | AI จัดลำดับภาพที่น่าจะด่วน | | |
+D2.3.3 | Teleradiology | อ่านผลทางไกล | | |
+D3 | Pharmacy & Medication Management | เภสัชกรรมและการจัดการยา | | ระบบเภสัชกรรมต่อ HIS · สต็อกยาใน SAP | PHA,HIS,SAP,FC
+D3.1 | Prescribing Safety | ความปลอดภัยการสั่งยา | CA | |
+D3.1.1 | Drug Interaction & Allergy Check | ตรวจยาตีกันและแพ้ยา | | |
+D3.1.2 | Dose Range Check | ตรวจขนาดยา | | |
+D3.1.3 | Pharmacist Verification | เภสัชกรตรวจสอบ | | |
+D3.2 | Dispensing | จ่ายยา | DP | |
+D3.2.1 | OPD Dispensing & Counselling | จ่ายยาผู้ป่วยนอกและให้คำแนะนำ | | |
+D3.2.2 | IPD Unit Dose & Cabinets | ยาผู้ป่วยในแบบมื้อและตู้จ่ายยา | | |
+D3.2.3 | Narcotic & Controlled Drug Register | ทะเบียนยาเสพติดและวัตถุออกฤทธิ์ | | |
+D3.3 | Drug Inventory & Formulary | สต็อกยาและบัญชียา | PA | |
+D3.3.1 | Formulary Management | บริหารบัญชียาโรงพยาบาล | | |
+D3.3.2 | Expiry & Recall Handling | ยาหมดอายุและการเรียกคืน | | |
+D3.3.3 | Drug Demand Forecast | พยากรณ์ความต้องการยา | | |
+E | Care Continuity & Population Health | การดูแลต่อเนื่องและสุขภาพประชากร | | |
+E1 | Telemedicine & Virtual Care | การแพทย์ทางไกล | | แพลตฟอร์ม telemedicine ต่อ HIS · ส่งยาผ่าน PHA | HIS,PHA,RCM
+E1.1 | Video Consultation | ตรวจผ่านวิดีโอ | MCA | |
+E1.1.1 | Tele-consult Booking | จองตรวจทางไกล | | |
+E1.1.2 | Identity & Consent before Call | ยืนยันตัวตนและความยินยอมก่อนตรวจ | | |
+E1.1.3 | Tele-consult Notes | บันทึกการตรวจทางไกล | | |
+E1.2 | Tele-pharmacy & Delivery | เภสัชกรรมทางไกลและส่งยา | MOP | |
+E1.2.1 | Pharmacist Video Counselling | เภสัชกรแนะนำผ่านวิดีโอ | | |
+E1.2.2 | Medicine Delivery Tracking | ติดตามการส่งยา | | |
+E1.2.3 | Cold-chain Delivery | ส่งยาควบคุมอุณหภูมิ | | |
+E1.3 | Remote Monitoring | ติดตามอาการทางไกล | MDA | |
+E1.3.1 | Home Device Readings (BP, glucose) | ค่าจากเครื่องวัดที่บ้าน | | |
+E1.3.2 | Alert Rules & Nurse Review | กฎเตือนและพยาบาลตรวจ | | |
+E1.3.3 | Deterioration Prediction | พยากรณ์อาการแย่ลง | | |
+E2 | Home & Post-acute Care | ดูแลที่บ้านและหลังระยะเฉียบพลัน | | ใบงานเยี่ยมบ้านใน HIS · ข้อมูลอุปกรณ์จาก IoT | HIS,FC
+E2.1 | Home Visits | เยี่ยมบ้าน | MCP | |
+E2.1.1 | Visit Scheduling & Routing | นัดและจัดเส้นทาง | | |
+E2.1.2 | Home Nursing Records | บันทึกพยาบาลที่บ้าน | | |
+E2.1.3 | Caregiver Instructions | คำแนะนำผู้ดูแล | | |
+E2.2 | Rehabilitation | ฟื้นฟูสมรรถภาพ | MCD | |
+E2.2.1 | Rehab Programmes | โปรแกรมฟื้นฟู | | |
+E2.2.2 | Progress Measurement | วัดความก้าวหน้า | | |
+E2.2.3 | Home Exercise App | แอปกายภาพที่บ้าน | | |
+E2.3 | Elderly & Long-term Care | ผู้สูงอายุและการดูแลระยะยาว | MDA | |
+E2.3.1 | Fall Detection | ตรวจจับการหกล้ม | | |
+E2.3.2 | Care Package Plans | แผนแพ็กเกจดูแล | | |
+E2.3.3 | Family Updates | แจ้งความคืบหน้าให้ครอบครัว | | |
+E3 | Check-up, Wellness & Chronic Care | ตรวจสุขภาพ สุขภาวะ และโรคเรื้อรัง | | ผลตรวจใน HIS/LIS · ข้อมูลสมาชิกใน CRM | HIS,LIS,CRM,FC
+E3.1 | Health Check-up Programmes | โปรแกรมตรวจสุขภาพ | MPA | |
+E3.1.1 | Package Booking & Flow | จองแพ็กเกจและเส้นทางตรวจ | | |
+E3.1.2 | Combined Result Report | รายงานผลรวม | | |
+E3.1.3 | Abnormal Result Follow-up | ติดตามผลผิดปกติ | | |
+E3.2 | Chronic Disease Management | ดูแลโรคเรื้อรัง | MCA | |
+E3.2.1 | Diabetes & Hypertension Registers | ทะเบียนเบาหวานและความดัน | | |
+E3.2.2 | Care Gap Alerts | เตือนการดูแลที่ขาดไป | | |
+E3.2.3 | Risk Stratification | แบ่งกลุ่มความเสี่ยง | | |
+E3.3 | Membership & Wellness | สมาชิกและสุขภาวะ | MP | |
+E3.3.1 | Membership Plans | แผนสมาชิก | | |
+E3.3.2 | Vaccination Reminders | เตือนวัคซีน | | |
+E3.3.3 | Wellness Content | เนื้อหาสุขภาวะ | | |
+F | Clinical Quality, Safety & Governance | คุณภาพ ความปลอดภัย และธรรมาภิบาลทางคลินิก | | |
+F1 | Quality & Accreditation | คุณภาพและการรับรอง | | ระบบบริหารคุณภาพและเอกสาร · ตัวชี้วัดจาก HIS | HIS
+F1.1 | Accreditation Readiness (HA, JCI) | เตรียมรับรองคุณภาพ (HA, JCI) | PA | |
+F1.1.1 | Standards Gap Assessment | ประเมินช่องว่างตามมาตรฐาน | | |
+F1.1.2 | Evidence Library | คลังหลักฐาน | | |
+F1.1.3 | Mock Survey | ตรวจเยี่ยมจำลอง | | |
+F1.2 | Clinical Quality Indicators | ตัวชี้วัดคุณภาพทางคลินิก | PA | |
+F1.2.1 | Indicator Definitions | นิยามตัวชี้วัด | | |
+F1.2.2 | Automated Measurement from EMR | วัดอัตโนมัติจากเวชระเบียน | | |
+F1.2.3 | Benchmarking | เทียบกับมาตรฐาน | | |
+F1.3 | Policy & Document Control | ควบคุมนโยบายและเอกสาร | CP | |
+F1.3.1 | Policy & Procedure Library | คลังนโยบายและขั้นตอน | | |
+F1.3.2 | Version & Review Cycle | เวอร์ชันและรอบทบทวน | | |
+F1.3.3 | Staff Acknowledgement | ยืนยันการรับทราบของพนักงาน | | |
+F2 | Patient Safety & Infection Control | ความปลอดภัยผู้ป่วยและควบคุมการติดเชื้อ | | ระบบรายงานอุบัติการณ์ · ข้อมูลเชื้อจาก LIS | HIS,LIS,FC
+F2.1 | Incident Reporting & Learning | รายงานอุบัติการณ์และเรียนรู้ | CPA | |
+F2.1.1 | Incident Report Form | แบบรายงานอุบัติการณ์ | | |
+F2.1.2 | Root Cause Analysis | วิเคราะห์หาสาเหตุ | | |
+F2.1.3 | Trend & Hotspot Analysis | วิเคราะห์แนวโน้มและจุดเสี่ยง | | |
+F2.2 | Infection Prevention & Control | ป้องกันและควบคุมการติดเชื้อ | CDA | |
+F2.2.1 | Hand Hygiene Compliance | การล้างมือ | | |
+F2.2.2 | Hospital-acquired Infection Surveillance | เฝ้าระวังการติดเชื้อในโรงพยาบาล | | |
+F2.2.3 | Outbreak Detection | ตรวจจับการระบาด | | |
+F2.3 | Antimicrobial Stewardship | ใช้ยาต้านจุลชีพอย่างสมเหตุผล | CA | |
+F2.3.1 | Antibiotic Use Review | ทบทวนการใช้ยาปฏิชีวนะ | | |
+F2.3.2 | Antibiogram | รายงานความไวต่อยา | | |
+F2.3.3 | Restricted Drug Approval | อนุมัติยาควบคุม | | |
+F3 | Medical Staff & Clinical Governance | บุคลากรการแพทย์และธรรมาภิบาลทางคลินิก | | ทะเบียนแพทย์และสิทธิ์ในระบบบุคคล · การใช้สิทธิ์ใน HIS | HIS,SAP
+F3.1 | Credentialing & Privileging | ตรวจคุณสมบัติและกำหนดสิทธิ์การรักษา | P | |
+F3.1.1 | Licence Verification (Medical Council) | ตรวจใบอนุญาตประกอบวิชาชีพ | | |
+F3.1.2 | Clinical Privileges by Procedure | สิทธิ์ทำหัตถการ | | |
+F3.1.3 | Re-credentialing Cycle | รอบตรวจซ้ำ | | |
+F3.2 | Peer Review & Morbidity Meetings | ทบทวนโดยเพื่อนแพทย์และประชุม M&M | CP | |
+F3.2.1 | Case Selection | เลือกเคส | | |
+F3.2.2 | Review Records | บันทึกการทบทวน | | |
+F3.2.3 | Improvement Actions | การปรับปรุง | | |
+F3.3 | Clinical Decision Support Governance | กำกับระบบช่วยตัดสินใจทางคลินิก | PA | |
+F3.3.1 | Rule & Model Register | ทะเบียนกฎและโมเดล | | |
+F3.3.2 | Clinical Validation before Use | ยืนยันทางคลินิกก่อนใช้ | | |
+F3.3.3 | Override & Outcome Monitoring | ติดตามการไม่ทำตามและผลลัพธ์ | | |
+G | Revenue Cycle | วงจรรายได้ | | |
+G1 | Eligibility & Pre-authorisation | ตรวจสิทธิ์และขออนุมัติล่วงหน้า | | สิทธิ์และอัตราใน RCM · เชื่อมผู้จ่ายเงินผ่าน API | RCM,HIS
+G1.1 | Coverage Check | ตรวจสิทธิ์การรักษา | MOA | |
+G1.1.1 | Insurance Card & Policy Check | ตรวจบัตรและกรมธรรม์ | | |
+G1.1.2 | Public Scheme Eligibility | ตรวจสิทธิ์รัฐ | | |
+G1.1.3 | Deposit & Self-pay Estimate | มัดจำและประเมินส่วนที่จ่ายเอง | | |
+G1.2 | Pre-authorisation | ขออนุมัติก่อนรักษา | OPA | |
+G1.2.1 | Guarantee of Payment Request | ขอหนังสือรับรองการจ่าย | | |
+G1.2.2 | Clinical Justification Pack | แฟ้มเหตุผลทางการแพทย์ | | |
+G1.2.3 | Approval Status Tracking | ติดตามสถานะอนุมัติ | | |
+G1.3 | Price Transparency | ความโปร่งใสด้านราคา | MP | |
+G1.3.1 | Package Price List | ราคาแพ็กเกจ | | |
+G1.3.2 | Cost Estimate Engine | ประเมินค่าใช้จ่ายรายเคส | | |
+G1.3.3 | Medicine Price Disclosure | แสดงราคายาและค่าบริการ | | |
+G2 | Charge Capture & Coding | บันทึกค่าบริการและให้รหัส | | ค่าบริการเกิดใน HIS · รหัสและการตรวจใน RCM | RCM,HIS,FC
+G2.1 | Charge Capture | บันทึกค่าบริการ | CDA | |
+G2.1.1 | Order-to-Charge Link | ผูกคำสั่งรักษากับค่าบริการ | | |
+G2.1.2 | Supply Charge Scanning | สแกนค่าวัสดุ | | |
+G2.1.3 | Missing Charge Detection | ตรวจค่าบริการตกหล่น | | |
+G2.2 | Clinical Coding | ให้รหัสทางการแพทย์ | CA | |
+G2.2.1 | ICD-10 & ICD-9-CM Coding | ให้รหัส ICD | | |
+G2.2.2 | DRG Grouping | จัดกลุ่ม DRG | | |
+G2.2.3 | Coding Assist & Audit | AI ช่วยให้รหัสและตรวจ | | |
+G2.3 | Documentation Quality | คุณภาพเอกสารทางคลินิก | CA | |
+G2.3.1 | Query to Physician | สอบถามแพทย์เพื่อความครบถ้วน | | |
+G2.3.2 | Record Completeness Check | ตรวจความครบของเวชระเบียน | | |
+G2.3.3 | Medical Record Audit | ตรวจสอบเวชระเบียน | | |
+G3 | Billing, Claims & Collections | วางบิล เรียกเก็บ และติดตามเงิน | | RCM เป็นที่วางบิล · บัญชีลูกหนี้ใน SAP FI | RCM,SAP,FC
+G3.1 | Patient Billing | วางบิลผู้ป่วย | MP | |
+G3.1.1 | Interim & Final Bills | บิลระหว่างพักและบิลสุดท้าย | | |
+G3.1.2 | Payment Channels (card, QR) | ช่องทางชำระ | | |
+G3.1.3 | Payment Plans | ผ่อนชำระ | | |
+G3.2 | Claims Submission | ส่งเบิกค่ารักษา | OA | |
+G3.2.1 | Insurer e-Claims | เบิกบริษัทประกันแบบอิเล็กทรอนิกส์ | | |
+G3.2.2 | NHSO / SSO / CSMBS Claims | เบิกตามสิทธิ์รัฐ | | |
+G3.2.3 | Pre-submission Scrubbing | ตรวจก่อนส่งเบิก | | |
+G3.3 | Denials & Collections | การปฏิเสธจ่ายและติดตามหนี้ | OPA | |
+G3.3.1 | Denial Root Cause | สาเหตุการปฏิเสธจ่าย | | |
+G3.3.2 | Appeal Pack | แฟ้มอุทธรณ์ | | |
+G3.3.3 | Aged Receivables Follow-up | ติดตามลูกหนี้ค้างนาน | | |
+H | Supply, Facilities & Biomedical | พัสดุ อาคาร และวิศวกรรมชีวการแพทย์ | | |
+H1 | Medical Supply Chain | ห่วงโซ่พัสดุการแพทย์ | | SAP MM เป็นที่เก็บพัสดุ · ใช้ที่หอผู้ป่วยบันทึกใน HIS | SAP,HIS,FC
+H1.1 | Sourcing & Contracts | จัดหาและสัญญา | OP | |
+H1.1.1 | Value Analysis Committee | คณะกรรมการประเมินคุณค่าพัสดุ | | |
+H1.1.2 | Supplier Contracts & Rebates | สัญญาผู้ขายและส่วนลด | | |
+H1.1.3 | Consignment Stock | พัสดุฝากขาย | | |
+H1.2 | Inventory & Replenishment | สต็อกและเติมของ | DPA | |
+H1.2.1 | Ward Par Levels | ระดับสต็อกหอผู้ป่วย | | |
+H1.2.2 | RFID & Smart Cabinets | RFID และตู้อัจฉริยะ | | |
+H1.2.3 | Demand-driven Replenishment | เติมของตามความต้องการ | | |
+H1.3 | Traceability & Recall | ตรวจย้อนกลับและเรียกคืน | DP | |
+H1.3.1 | Lot & Expiry Tracking | ติดตาม lot และวันหมดอายุ | | |
+H1.3.2 | Recall Notification | แจ้งเรียกคืน | | |
+H1.3.3 | Patient-level Usage Link | ผูกการใช้กับผู้ป่วย | | |
+H2 | Biomedical Engineering | วิศวกรรมชีวการแพทย์ | | ทะเบียนเครื่องมือแพทย์ใน EAM หรือ SAP PM | SAP,FC
+H2.1 | Medical Equipment Register | ทะเบียนเครื่องมือแพทย์ | DP | |
+H2.1.1 | Asset Tagging | ติดป้ายทรัพย์สิน | | |
+H2.1.2 | Location Tracking (RTLS) | ติดตามตำแหน่ง | | |
+H2.1.3 | Utilisation of High-cost Equipment | การใช้เครื่องราคาสูง | | |
+H2.2 | Maintenance & Calibration | บำรุงรักษาและสอบเทียบ | DP | |
+H2.2.1 | Preventive Maintenance Plans | แผนบำรุงรักษาเชิงป้องกัน | | |
+H2.2.2 | Calibration Records | บันทึกการสอบเทียบ | | |
+H2.2.3 | Breakdown Repair | ซ่อมเมื่อเสีย | | |
+H2.3 | Device Safety & Cyber | ความปลอดภัยและไซเบอร์ของเครื่องมือ | DPA | |
+H2.3.1 | Device Alerts & Field Notices | ประกาศเตือนเครื่องมือ | | |
+H2.3.2 | Connected Device Security | ความปลอดภัยเครื่องที่ต่อเครือข่าย | | |
+H2.3.3 | Failure Prediction | พยากรณ์เครื่องเสีย | | |
+H3 | Facilities, Hotel & Support Services | อาคาร บริการโรงแรม และงานสนับสนุน | | ใบงานอาคารใน CAFM · ค่าใช้จ่ายใน SAP | SAP
+H3.1 | Facilities & Utilities | อาคารและระบบสาธารณูปโภค | DP | |
+H3.1.1 | Medical Gas & Power Backup | ก๊าซทางการแพทย์และไฟสำรอง | | |
+H3.1.2 | HVAC & Clean Room Pressure | ระบบปรับอากาศและแรงดันห้องสะอาด | | |
+H3.1.3 | Energy Management | บริหารพลังงาน | | |
+H3.2 | Patient Hotel Services | บริการด้านที่พักผู้ป่วย | MP | |
+H3.2.1 | Dietary Orders & Meals | สั่งอาหารตามแผนโภชนาการ | | |
+H3.2.2 | Housekeeping & Bed Turnaround | ทำความสะอาดและเตรียมเตียง | | |
+H3.2.3 | Porter Requests | ขอเวรเปล | | |
+H3.3 | Waste & Environment | ขยะและสิ่งแวดล้อม | P | |
+H3.3.1 | Infectious Waste Tracking | ติดตามขยะติดเชื้อ | | |
+H3.3.2 | Waste Contractor Manifest | ใบกำกับการขนส่งขยะ | | |
+H3.3.3 | Sustainability Reporting | รายงานความยั่งยืน | | |
+H4 | Purchasing Operations | งานจัดซื้อประจำวัน | | PR → PO → รับของ → ใบแจ้งหนี้ ใน SAP MM | SAP,PHA
+H4.1 | Purchase Requisition | ใบขอซื้อ | PA | |
+H4.1.1 | Department PR with Budget Check | ขอซื้อจากหน่วยงานพร้อมตรวจงบ | | |
+H4.1.2 | PR Approval by Value | อนุมัติตามวงเงิน | | |
+H4.1.3 | Urgent & Patient-specific Purchases | ซื้อเร่งด่วนและซื้อเฉพาะผู้ป่วย | | |
+H4.2 | Purchase Order | ใบสั่งซื้อ | OP | |
+H4.2.1 | PO from Contract Prices | ออก PO ตามราคาสัญญา | | |
+H4.2.2 | Supplier Confirmation & Delivery Date | ผู้ขายยืนยันและวันส่งของ | | |
+H4.2.3 | Implant & Consignment Usage PO | ออก PO ตามการใช้รากเทียมและของฝากขาย | | |
+H4.3 | Receipt & Three-way Match | รับของและจับคู่สามทาง | OA | |
+H4.3.1 | Goods Receipt with Lot & Expiry | รับของพร้อม lot และวันหมดอายุ | | |
+H4.3.2 | Three-way Match (PO, receipt, invoice) | จับคู่ PO ใบรับของ และใบแจ้งหนี้ | | |
+H4.3.3 | Price & Quantity Variance Alerts | เตือนราคาและจำนวนไม่ตรง | | |
+H5 | Central Store & Inventory Control | คลังกลางและควบคุมสต็อก | | สต็อกหลายคลังใน SAP MM · ยาใน PHA · มูลค่าใน FI | SAP,PHA,FC
+H5.1 | Central Store Operations | งานคลังกลาง | DP | |
+H5.1.1 | Receiving & Put-away | รับและจัดเก็บ | | |
+H5.1.2 | Issue to Wards & Departments | เบิกจ่ายให้หอผู้ป่วยและแผนก | | |
+H5.1.3 | Inter-branch Stock Transfer | โอนสต็อกข้ามสาขา | | |
+H5.2 | Inventory Control & Valuation | ควบคุมและตีมูลค่าสต็อก | PA | |
+H5.2.1 | Cycle Count & Adjustments | ตรวจนับรอบและปรับยอด | | |
+H5.2.2 | Stock Valuation (moving average) | ตีมูลค่าสต็อก (ถัวเฉลี่ย) | | |
+H5.2.3 | Near-expiry, Slow-moving & Write-off | ใกล้หมดอายุ เคลื่อนไหวช้า และตัดจำหน่าย | | |
+H5.3 | Usage & Cost Reconciliation | กระทบยอดการใช้กับต้นทุน | PA | |
+H5.3.1 | Ward Usage vs Patient Charges | การใช้ของหอผู้ป่วยเทียบค่าบริการที่เก็บ | | |
+H5.3.2 | Stock Cost to Department | ลงต้นทุนสต็อกเข้าแผนก | | |
+H5.3.3 | Shrinkage & Loss Alerts | เตือนของหายและสูญเสีย | | |
+I | Corporate, Data & Research | งานองค์กร ข้อมูล และวิจัย | | |
+I1 | People & Clinical Workforce | บุคลากรและกำลังคนทางคลินิก | | HRIS + ระบบจัดเวร · ใบอนุญาตวิชาชีพเก็บในระบบบุคคล | SAP,FC
+I1.1 | Workforce Planning & Rostering | วางแผนกำลังคนและจัดเวร | MPA | |
+I1.1.1 | Nurse Staffing by Acuity | อัตรากำลังพยาบาลตามความหนักของผู้ป่วย | | |
+I1.1.2 | Shift Roster & Swaps | ตารางเวรและแลกเวร | | |
+I1.1.3 | Overtime & Fatigue Monitoring | ติดตามโอทีและความล้า | | |
+I1.2 | Recruitment & Licences | สรรหาและใบอนุญาต | P | |
+I1.2.1 | Clinical Recruitment | สรรหาบุคลากรทางคลินิก | | |
+I1.2.2 | Professional Licence Expiry | วันหมดอายุใบอนุญาตวิชาชีพ | | |
+I1.2.3 | Foreign Staff Permits | ใบอนุญาตบุคลากรต่างชาติ | | |
+I1.3 | Education & Competency | การศึกษาและสมรรถนะ | MP | |
+I1.3.1 | Continuing Education Credits | หน่วยกิตการศึกษาต่อเนื่อง | | |
+I1.3.2 | Competency Checklists | รายการตรวจสมรรถนะ | | |
+I1.3.3 | Simulation Training | ฝึกด้วยสถานการณ์จำลอง | | |
+I2 | Health Data, Privacy & Cyber | ข้อมูลสุขภาพ ความเป็นส่วนตัว และไซเบอร์ | | data platform รวมจาก HIS LIS PACS · กติกาตาม PDPA ข้อมูลอ่อนไหว | HIS,LIS,PACS,FC
+I2.1 | Health Data Platform & Interoperability | แพลตฟอร์มข้อมูลและการเชื่อมต่อ | OPA | |
+I2.1.1 | HL7 / FHIR Integration | เชื่อมต่อด้วย HL7 และ FHIR | | |
+I2.1.2 | Health Information Exchange | แลกเปลี่ยนข้อมูลสุขภาพข้ามหน่วยงาน | | |
+I2.1.3 | Clinical Data Warehouse | คลังข้อมูลทางคลินิก | | |
+I2.2 | Privacy & Consent | ความเป็นส่วนตัวและความยินยอม | MPA | |
+I2.2.1 | Sensitive Data Consent (PDPA) | ความยินยอมข้อมูลอ่อนไหว | | |
+I2.2.2 | Access Logging & Break-glass | บันทึกการเข้าถึงและการเปิดฉุกเฉิน | | |
+I2.2.3 | Data Subject Requests | คำขอของเจ้าของข้อมูล | | |
+I2.3 | Cybersecurity & Resilience | ความปลอดภัยไซเบอร์และความต่อเนื่อง | P | |
+I2.3.1 | Ransomware Protection & Backup | ป้องกัน ransomware และสำรองข้อมูล | | |
+I2.3.2 | Downtime Procedures | ขั้นตอนเมื่อระบบล่ม | | |
+I2.3.3 | AI Agent Access Control | ควบคุมสิทธิ์ของ AI agent | | |
+I3 | Research & Clinical Trials | วิจัยและการทดลองทางคลินิก | | ข้อมูลการศึกษาในระบบวิจัย · ข้อมูลผู้ป่วยจาก HIS | HIS,LIS
+I3.1 | Research Governance | กำกับงานวิจัย | P | |
+I3.1.1 | Ethics Committee Submission | ยื่นคณะกรรมการจริยธรรม | | |
+I3.1.2 | Research Contract & Budget | สัญญาและงบวิจัย | | |
+I3.1.3 | Research Data Access Approval | อนุมัติการใช้ข้อมูลวิจัย | | |
+I3.2 | Clinical Trial Operations | ดำเนินการทดลองทางคลินิก | MCO | |
+I3.2.1 | Patient Recruitment Matching | จับคู่ผู้ป่วยเข้าการศึกษา | | |
+I3.2.2 | Visit & Sample Schedule | ตารางนัดและเก็บตัวอย่าง | | |
+I3.2.3 | Sponsor Data Exchange | ส่งข้อมูลให้ผู้สนับสนุน | | |
+I3.3 | Real-world Evidence | หลักฐานจากการใช้จริง | PA | |
+I3.3.1 | De-identified Datasets | ชุดข้อมูลไม่ระบุตัวตน | | |
+I3.3.2 | Outcome Registries | ทะเบียนผลการรักษา | | |
+I3.3.3 | Publication Support | สนับสนุนการตีพิมพ์ | | |
+J | Finance & Accounting | การเงินและบัญชี | | |
+J1 | General Accounting & Reporting | บัญชีทั่วไปและรายงาน | | SAP FI เป็น system of record · รายได้จาก RCM | SAP,RCM,FC
+J1.1 | General Ledger | บัญชีแยกประเภท | P | |
+J1.1.1 | Chart of Accounts by Department & Branch | ผังบัญชีตามแผนกและสาขา | | |
+J1.1.2 | Revenue Posting from HIS / RCM | ลงรายได้จาก HIS และระบบวางบิล | | |
+J1.1.3 | Intercompany Accounting | บัญชีระหว่างบริษัทในกลุ่ม | | |
+J1.2 | Period Close | ปิดงวดบัญชี | PA | |
+J1.2.1 | Accruals incl. Unbilled Inpatient Revenue | ค้างรับรวมรายได้ผู้ป่วยในที่ยังไม่วางบิล | | |
+J1.2.2 | Reconciliations | กระทบยอด | | |
+J1.2.3 | Close Checklist & Anomaly Flags | รายการปิดงวดและชี้รายการผิดปกติ | | |
+J1.3 | Financial Reporting | รายงานทางการเงิน | P | |
+J1.3.1 | Financial Statements (TFRS) | งบการเงินตามมาตรฐาน TFRS | | |
+J1.3.2 | Group Consolidation | งบรวมกลุ่ม | | |
+J1.3.3 | Management Reports by Service Line | รายงานผู้บริหารตามสายบริการ | | |
+J2 | Payables & Doctor Fees | เจ้าหนี้และค่าแพทย์ | | SAP FI-AP · DF จาก HIS | SAP,HIS
+J2.1 | Supplier Invoices | ใบแจ้งหนี้ผู้ขาย | OA | |
+J2.1.1 | e-Tax Invoice Capture | รับใบกำกับภาษีอิเล็กทรอนิกส์ | | |
+J2.1.2 | Duplicate Invoice Detection | ตรวจใบแจ้งหนี้ซ้ำ | | |
+J2.1.3 | Supplier Statement Reconciliation | กระทบยอดกับผู้ขาย | | |
+J2.2 | Doctor Fee (DF) | ค่าแพทย์ | CPA | |
+J2.2.1 | DF Calculation Rules by Contract | กติกาคำนวณ DF ตามสัญญาแพทย์ | | |
+J2.2.2 | DF Statement for Doctors | ใบแจ้งยอด DF ให้แพทย์ | | |
+J2.2.3 | DF on Collected vs Billed Revenue | DF ตามเงินที่เก็บได้หรือตามบิล | | |
+J2.3 | Payment Run | รอบจ่ายเงิน | P | |
+J2.3.1 | Payment Proposal & Approval | เสนอและอนุมัติรายการจ่าย | | |
+J2.3.2 | Withholding Tax Certificates | หนังสือรับรองหักภาษี ณ ที่จ่าย | | |
+J2.3.3 | Payment Calendar & Cash Plan | ปฏิทินจ่ายเงินและแผนเงินสด | | |
+J3 | Receivables, Cashier & Treasury | ลูกหนี้ แคชเชียร์ และบริหารเงิน | | SAP FI-AR · เงินรับจาก RCM · ข้อมูลธนาคาร | SAP,RCM,FC
+J3.1 | Cashier & Deposits | แคชเชียร์และเงินมัดจำ | P | |
+J3.1.1 | Cashier Shift Close | ปิดกะแคชเชียร์ | | |
+J3.1.2 | Patient Deposits & Refunds | เงินมัดจำและคืนเงินผู้ป่วย | | |
+J3.1.3 | Card & QR Settlement Matching | จับคู่ยอดบัตรและ QR กับธนาคาร | | |
+J3.2 | Payer Receivables | ลูกหนี้ผู้จ่ายเงิน | PA | |
+J3.2.1 | Insurer & Corporate Receivable Ledger | บัญชีลูกหนี้ประกันและองค์กร | | |
+J3.2.2 | Public Scheme Receivable Reconciliation | กระทบยอดลูกหนี้สิทธิ์รัฐ | | |
+J3.2.3 | Bad Debt Provision | ค่าเผื่อหนี้สงสัยจะสูญ | | |
+J3.3 | Cash & Treasury | บริหารเงินสด | PA | |
+J3.3.1 | Daily Cash Position | ฐานะเงินสดรายวัน | | |
+J3.3.2 | Cash Collection Forecast by Payer | พยากรณ์เงินเข้าตามผู้จ่าย | | |
+J3.3.3 | Bank Reconciliation | กระทบยอดธนาคาร | | |
+J4 | Costing, Budget & Performance | ต้นทุน งบประมาณ และผลการดำเนินงาน | | SAP CO · ข้อมูลกิจกรรมจาก HIS | SAP,HIS,FC
+J4.1 | Costing | ต้นทุน | PA | |
+J4.1.1 | Case-level Costing | ต้นทุนรายเคส | | |
+J4.1.2 | Department Cost Allocation | ปันส่วนต้นทุนแผนก | | |
+J4.1.3 | Package Profitability | กำไรรายแพ็กเกจ | | |
+J4.2 | Budget & Forecast | งบประมาณและพยากรณ์ | PA | |
+J4.2.1 | Volume & Revenue Forecast | พยากรณ์จำนวนผู้ป่วยและรายได้ | | |
+J4.2.2 | Capex Planning | วางแผนงบลงทุน | | |
+J4.2.3 | Rolling Forecast | พยากรณ์แบบต่อเนื่อง | | |
+J4.3 | Performance Review | ทบทวนผลการดำเนินงาน | P | |
+J4.3.1 | Revenue per Bed & per Visit | รายได้ต่อเตียงและต่อครั้ง | | |
+J4.3.2 | Payer Mix & Margin | สัดส่วนผู้จ่ายเงินและกำไร | | |
+J4.3.3 | Variance Commentary | คำอธิบายผลต่างจากงบ | | |
+J5 | Tax & Fixed Assets | ภาษีและสินทรัพย์ถาวร | | SAP FI-AA · ภาษีจาก FI | SAP
+J5.1 | Tax | ภาษี | PA | |
+J5.1.1 | VAT: Exempt Medical vs Taxable Revenue | แยกรายได้รักษาพยาบาลที่ยกเว้น VAT กับรายได้ที่ต้องเสีย | | |
+J5.1.2 | Withholding Tax Filing (ภ.ง.ด.1, 3, 53) | ยื่นภาษีหัก ณ ที่จ่าย | | |
+J5.1.3 | Corporate Income Tax | ภาษีเงินได้นิติบุคคล | | |
+J5.2 | Fixed Asset Accounting | บัญชีสินทรัพย์ถาวร | P | |
+J5.2.1 | Medical Equipment Capitalisation | บันทึกเครื่องมือแพทย์เป็นสินทรัพย์ | | |
+J5.2.2 | Depreciation | ค่าเสื่อมราคา | | |
+J5.2.3 | Disposal & Impairment | จำหน่ายและด้อยค่า | | |
+J5.3 | Leases | สัญญาเช่า | P | |
+J5.3.1 | Equipment & Building Leases (TFRS 16) | สัญญาเช่าเครื่องมือและอาคาร | | |
+J5.3.2 | Reagent-rental Agreements | สัญญาให้ใช้เครื่องแลกซื้อน้ำยา | | |
+J5.3.3 | Lease Liability Schedule | ตารางหนี้สินตามสัญญาเช่า | | |

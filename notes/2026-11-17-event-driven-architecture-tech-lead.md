@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#event-driven, #integration-architecture, #kafka, #reliability, #system-design]
-related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-ai-replayability]], [[2026-11-23-kafka-llm-event-driven-backbone]]
+related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-ai-replayability]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-03-kafka-consumption-patterns]], [[2026-12-04-seven-cloud-native-patterns]]
 ---
 
 # Event-driven architecture สำหรับ tech lead — เป้าหมายคือลดการพึ่งพากัน
@@ -90,6 +90,9 @@ related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-1
 - [[2026-11-17-integration-to-autonomous-orchestration]] — event streaming ที่เป็นรางหนึ่งในหกของ orchestration fabric รวมวินัยของ event
 - [[2026-11-17-ai-replayability]] — event replay ใน EDA ใช้ประมวลผลซ้ำ ส่วน replay ของ AI ใช้อธิบายและตรวจ
 - [[2026-11-23-kafka-llm-event-driven-backbone]] — หลัก event-driven ทั่วไป โน้ตนี้คือการใช้กับ AI
+- [[2026-12-03-core-banking-to-ai-first-banking]] — วินัยของ event (idempotent, schema, replay) ที่ขั้น 04 ต้องใช้
+- [[2026-12-03-kafka-consumption-patterns]] — มุม tech lead ของ event-driven
+- [[2026-12-04-seven-cloud-native-patterns]] — ข้อ 3 ของภาพนี้ในเชิงลึก: ออกแบบทางพัง retry DLQ และวินัยของ event
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CJ Express EA Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Replica of a book-cover poster: deep red cover with white/yellow centred title lines,
+   a white diagram card with soft white glow: title + subtitle; 3 columns
+   (Guiding priorities | dashed connectors | outcomes + 6 layer rows + foundation | dashed | Cross-cutting enablers);
+   footer two lines left, publisher name right. Fixed palette (printed object), same in light and dark. */
+:root{--red:#b3201c;--red2:#a51b18;--yel:#f3c437;--ink:#1d1d1d;--mut:#4a4a4a;--line:#8b8b8b;--soft:#f3f3f3;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+.cover{max-width:1180px;margin:0 auto;padding:44px max(4vw,16px) 30px;color:#fff;text-align:center}
+.cover h1{font-size:clamp(24px,3.2vw,36px);line-height:1.2;margin:0;font-weight:700}
+.en{display:block;font-size:.78em;opacity:.82;font-weight:400}
+.cover h1 .th{display:block;font-size:.62em;font-weight:500;margin-top:6px;opacity:.9}
+.ed{color:var(--yel);font-weight:700;font-size:19px;margin:18px 0 0}
+.ed .en,.lib .en{color:var(--yel)}
+.lead{font-size:17px;margin:22px 0 0}
+.lib{color:var(--yel);font-size:19px;margin:16px 0 0}
+.card{max-width:1180px;margin:20px auto 0;background:var(--paper);padding:18px 18px 20px;box-shadow:0 0 22px 8px rgba(255,255,255,.75)}
+.dh{text-align:center;position:relative}
+.dh h2{margin:0;font-size:clamp(17px,2vw,22px);letter-spacing:.02em;font-weight:700}
+.dh h2 .en{font-size:.62em;letter-spacing:.04em;color:var(--mut);opacity:1}
+.dh .sub{font-size:13px;margin-top:4px;color:var(--ink)}
+.dh .sub .en{font-size:12px;color:var(--mut);opacity:1}
+.copy{position:absolute;right:4px;top:0;font-size:12px}
+.grid{display:grid;grid-template-columns:170px 26px minmax(0,1fr) 26px 170px;gap:0;margin-top:12px;align-items:stretch}
+.side{border:1.5px solid #555;border-radius:8px;padding:10px 10px;text-align:center}
+.side h3{margin:0 0 6px;font-size:13px;font-weight:700;line-height:1.25}
+.side h3 .en{font-size:11px;color:var(--mut);opacity:1}
+.pr{border-top:1px solid #bbb;padding:10px 0 8px}
+.pr b{display:block;font-size:13px;line-height:1.25}
+.pr b .en{font-size:11px;color:var(--mut);opacity:1;font-weight:600}
+.pr p{margin:4px 0 0;font-size:12px;line-height:1.35;color:var(--ink)}
+.pr p .en{font-size:11px;color:var(--mut);opacity:1}
+.cut{color:var(--red);font-size:11px}
+.con{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:60px 0 120px;position:relative}
+.con::before{content:"";position:absolute;top:60px;bottom:120px;left:50%;border-left:1.5px dashed var(--line)}
+.con .ms{font-size:16px;color:#555;background:var(--paper);position:relative;width:auto}
+.mid{display:flex;flex-direction:column;gap:8px}
+.box{border:1.5px solid #555;border-radius:8px}
+.out{padding:8px 12px;text-align:center}
+.out h3{margin:0;font-size:15px;display:flex;justify-content:center;align-items:center;gap:8px}
+.out h3 .ms{font-size:24px}
+.out h3 .en{display:inline;font-size:12px;color:var(--mut);opacity:1;font-weight:600;margin-left:4px}
+.olist{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;margin-top:4px;font-size:13px}
+.olist span{padding:0 10px;border-right:1px solid #999}
+.olist span:last-child{border-right:0}
+.olist .en{display:block;font-size:11px;color:var(--mut);opacity:1}
+.ly{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.55fr);align-items:center;padding:9px 12px;gap:12px}
+.ly>.ms{font-size:30px;color:#333;width:auto;text-align:center;border-right:1px solid #bbb;padding-right:10px}
+.ly h4{margin:0;font-size:14px;line-height:1.3}
+.ly h4 .en{font-size:11px;color:var(--mut);opacity:1;font-weight:600;letter-spacing:.02em}
+.ly p{margin:0;font-size:12.5px;line-height:1.4}
+.ly p .en{font-size:11px;color:var(--mut);opacity:1}
+.ly .ex{margin-top:5px;font-size:12px}
+.fd{padding:8px 10px}
+.fd h3{margin:0 0 6px;text-align:center;font-size:14px;display:flex;justify-content:center;align-items:center;gap:6px}
+.fd h3 .ms{font-size:20px}
+.fd h3 .en{display:inline;font-size:11px;color:var(--mut);opacity:1;margin-left:4px}
+.fcols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #bbb}
+.fcols div{padding:6px 6px 2px;text-align:center;border-right:1px solid #ccc;font-size:11.5px;line-height:1.3}
+.fcols div:last-child{border-right:0}
+.fcols b{display:block;font-size:12px}
+.fcols b .en{font-size:10.5px;color:var(--mut);opacity:1;font-weight:600}
+.fcols .en{color:var(--mut);opacity:1;font-size:10.5px}
+.foot{max-width:1180px;margin:0 auto;padding:26px max(4vw,16px) 18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.foot p{margin:0;font-size:15px;line-height:1.4}
+.pub{font-family:Georgia,'Times New Roman',serif;font-size:20px}
+.credit{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 30px;color:#ffd9d6;font-size:12.5px;line-height:1.5}
+@media(max-width:900px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .con{display:none}
+ .side.l{order:2;margin-top:10px}.mid{order:1}.side.r{order:3;margin-top:10px}
+ .ly{grid-template-columns:40px minmax(0,1fr)}
+ .ly p.d{grid-column:1/-1}
+ .ly>.ms{font-size:24px;border:0;padding:0}
+ .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fcols div{border-right:0;border-bottom:1px solid #ddd}
+ .copy{position:static;display:block;margin-top:4px}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+ <h1>Enterprise Architecture Reference Model — Community Retail Edition<span class="th">โมเดลอ้างอิงสถาปัตยกรรมองค์กร ฉบับร้านค้าปลีกชุมชน</span></h1>
+ <p class="ed">ตัวอย่าง CJ Express | มองจากภายนอก | ธันวาคม 2026<span class="en">CJ Express example | Outsider view | December 2026</span></p>
+ <p class="lead">ปรับจากแผนภาพโรงงานอัจฉริยะของ Transform Partner ให้เป็นเครือร้านค้าปลีกที่เปิดสาขาเร็ว<span class="en">Adapted from Transform Partner's smart-manufacturing model for a fast-growing retail chain</span></p>
+ <p class="lib">CJ MORE ครบ 2,000 สาขา (เม.ย. 2026) | แผนเปิดเพิ่มราว 500 สาขาต่อปี<span class="en">CJ MORE reached 2,000 stores (Apr 2026) | Plan: about 500 more a year</span></p>
+</header>
+
+<section class="card">
+ <div class="dh">
+  <h2>โมเดลอ้างอิงสถาปัตยกรรมองค์กรสำหรับร้านค้าปลีกชุมชน<span class="en">ENTERPRISE ARCHITECTURE REF MODEL FOR COMMUNITY RETAIL</span></h2>
+  <div class="sub">ขับด้วย capability | ข้อมูลมีบริบท | ประกอบได้ | ปรับตัวได้<span class="en">CAPABILITY-DRIVEN | DATA-CONTEXTUALIZED | COMPOSABLE | ADAPTIVE</span></div>
+  <span class="copy">ปรับจาก © Transform Partner</span>
+ </div>
+
+ <div class="grid">
+  <aside class="side l">
+   <h3>หลักนำทาง<span class="en">GUIDING PRIORITIES</span></h3>
+   <div class="pr"><b>ยึดผลที่ชั้นวาง<span class="en">Shelf Outcome Driven</span></b><p>สถาปัตยกรรมมีไว้เพื่อผลที่หน้าร้านและชั้นวาง<span class="en">Architecture exists to improve store and shelf performance.</span></p></div>
+   <div class="pr"><b>บริบทธุรกิจมาก่อน<span class="en">Business Context First</span></b><p>ข้อมูลและเทคโนโลยีออกแบบรอบความหมายของสินค้า สาขา และการตัดสินใจ<span class="en">Data and technology are designed around item, store and decision meaning.</span></p></div>
+   <div class="pr"><b>พนักงานสาขาใช้ได้จริง<span class="en">People, Process &amp; Technology</span></b><p>ออกแบบให้พนักงานสาขาใหม่ใช้ได้ตั้งแต่วันแรก<span class="en">Architect for new store staff on day one.</span></p></div>
+   <div class="pr"><b>มาตรฐานร่วม ยืดหยุ่นตามชุมชน<span class="en">Standardize with Flexibility</span></b><p>บังคับเฉพาะรหัส การเชื่อมต่อ และความปลอดภัย สินค้าและโปรต่างกันได้ตามพื้นที่<span class="en">Standardize codes, integration and security; allow local range and promotions.</span></p></div>
+   <div class="pr"><b>วัดสิ่งที่สำคัญ<span class="en">Measure What Matters</span></b><p>วัดด้วยของมีบนชั้น ของเสีย และเวลาเปิดสาขา<span class="en">Measure by availability, waste and time to open.</span></p></div>
+  </aside>
+
+  <div class="con" aria-hidden="true"><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span></div>
+
+  <div class="mid">
+   <div class="box out">
+    <h3><span class="ms" aria-hidden="true">track_changes</span>ผลลัพธ์ระดับผู้บริหาร<span class="en">EXECUTIVE OUTCOMES</span></h3>
+    <div class="olist">
+     <span>ของมีบนชั้นมากขึ้น<span class="en">Higher On-shelf Availability</span></span>
+     <span>ของเสียและสูญหายลดลง<span class="en">Reduced Waste &amp; Shrink</span></span>
+     <span>ยอดขายต่อสาขาโตขึ้น<span class="en">Sales per Store Growth</span></span>
+     <span>เปิดสาขาเร็วขึ้น<span class="en">Faster Store Opening</span></span>
+    </div>
+    <div class="olist">
+     <span>ค่าไฟต่อสาขาลดลง<span class="en">Store Energy Efficiency</span></span>
+     <span>ช่องทางขายใหม่และความคล่องตัว<span class="en">Omnichannel Agility &amp; Resilience</span></span>
+    </div>
+   </div>
+
+   <div class="box ly"><span class="ms" aria-hidden="true">groups</span>
+    <h4>1. สถาปัตยกรรมธุรกิจ (Capability และ Value Stream)<span class="en">1. BUSINESS ARCHITECTURE (Capabilities &amp; Value Streams)</span></h4>
+    <p class="d">กำหนดกลยุทธ์เครือข่ายสาขา capability หลัก value stream และ operating model ของร้านค้าปลีกชุมชน<span class="en">Define network strategy, core capabilities, value streams and the operating model of community retail.</span>
+    <span class="ex">ตัวอย่าง capability: จัดหมวดสินค้า | เติมสินค้า | กระจายสินค้า | เปิดสาขา | ดูแลร้าน | สมาชิก<span class="en">Example Capabilities: Category Mgmt | Replenishment | Distribution | Store Opening | Store Ops | Loyalty</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">database</span>
+    <h4>2. สถาปัตยกรรมข้อมูล<span class="en">2. INFORMATION ARCHITECTURE</span></h4>
+    <p class="d">ข้อมูลหลักสินค้า สาขา supplier และสมาชิก รหัสเหตุผลของเสีย และเส้นข้อมูลจาก supplier → DC → สาขา → ใบเสร็จ<span class="en">Item, store, supplier and member master data, waste-reason codes, and the supplier-to-receipt data thread.</span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">grid_view</span>
+    <h4>3. สถาปัตยกรรมแอปพลิเคชัน<span class="en">3. APPLICATION ARCHITECTURE</span></h4>
+    <p class="d">ERP, POS, WMS, TMS, แอปสั่งของสาขา และแอปสมาชิก ต่อกันเป็นบริการที่ใช้ซ้ำได้<span class="en">ERP, POS, WMS, TMS, store ordering and member apps as reusable services.</span>
+    <span class="ex">หลักการ: Reuse | Composability | API-first | Experience-driven<span class="en">Principles: Reuse | Composability | API-first | Experience-driven</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">sync_alt</span>
+    <h4>4. สถาปัตยกรรมการเชื่อมต่อ<span class="en">4. INTEGRATION ARCHITECTURE</span></h4>
+    <p class="d">เชื่อมสาขากับสำนักงานใหญ่ supplier และแพลตฟอร์มส่งของ อย่างปลอดภัย และยังทำงานได้เมื่อเน็ตสาขาหลุด<span class="en">Store–HQ, supplier and delivery-platform integration that keeps working when a store goes offline.</span>
+    <span class="ex">มาตรฐาน: APIs | Event Streaming | EDI | REST | Messaging | Store-and-forward<span class="en">Standards: APIs | Event Streaming | EDI | REST | Messaging | Store-and-forward</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">storefront</span>
+    <h4>5. สถาปัตยกรรมเทคโนโลยีหน้าร้าน<span class="en">5. STORE EDGE TECHNOLOGY ARCHITECTURE</span></h4>
+    <p class="d">อุปกรณ์ในร้านที่ขาย ตรวจจับ และสร้างข้อมูลหน้าร้าน<span class="en">In-store devices that sell, sense and create store data.</span>
+    <span class="ex">ส่วนประกอบ: POS | Scanners | Chillers &amp; Sensors | CCTV | Self-checkout | Store Edge<span class="en">Components: POS | Scanners | Chillers &amp; Sensors | CCTV | Self-checkout | Store Edge</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">cloud</span>
+    <h4>6. สถาปัตยกรรมเทคโนโลยี<span class="en">6. TECHNOLOGY ARCHITECTURE</span></h4>
+    <p class="d">เครือข่ายทุกสาขา cloud และแพลตฟอร์ม ที่ขยายตามจำนวนสาขาได้และเห็นว่าสาขาไหนข้อมูลไม่มา<span class="en">Network for every store, cloud and platforms that scale with store count and show which stores stop sending data.</span>
+    <span class="ex">ตัวช่วย: Store Network | Cloud | Compute | Storage | Platforms | Observability<span class="en">Enablers: Store Network | Cloud | Compute | Storage | Platforms | Observability</span></span></p>
+   </div>
+
+   <div class="box fd">
+    <h3><span class="ms" aria-hidden="true">account_balance</span>ขีดความสามารถด้านสถาปัตยกรรมองค์กร (ฐานราก)<span class="en">ENTERPRISE ARCHITECTURE CAPABILITY (FOUNDATION)</span></h3>
+    <div class="fcols">
+     <div><b>ธรรมาภิบาลสถาปัตยกรรม<span class="en">Architecture Governance</span></b>นโยบาย มาตรฐาน และผังอ้างอิงของสาขา<span class="en">Policies, standards, store reference design</span></div>
+     <div><b>สิทธิ์ตัดสินใจ<span class="en">Decision Rights</span></b>อะไรสาขาหรือภาคเลือกเองได้ อะไรต้องผ่านส่วนกลาง<span class="en">What regions decide vs. head office</span></div>
+     <div><b>มาตรฐานและแบบอ้างอิง<span class="en">Standards &amp; Reference</span></b>ชุดระบบสาขาใหม่ รหัสกลาง การเชื่อมต่อ<span class="en">New-store kit, shared codes, integration</span></div>
+     <div><b>ธรรมาภิบาลการลงทุน<span class="en">Investment Governance</span></b>จัดลำดับ business case และ portfolio ที่ตรวจสอบได้<span class="en">Prioritization, business cases, auditable portfolio</span></div>
+     <div><b>กฎระเบียบและความเสี่ยง<span class="en">Compliance &amp; Risk</span></b>PDPA ข้อมูลบัตร อาหารปลอดภัย ภาษี<span class="en">PDPA, card data, food safety, tax</span></div>
+     <div><b>การเปลี่ยนแปลงและวงจรชีวิต<span class="en">Change &amp; Lifecycle</span></b>ปล่อยระบบสู่สาขา change control และ vendor<span class="en">Store rollout, change control, vendor management</span></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="con" aria-hidden="true"><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span></div>
+
+  <aside class="side r">
+   <h3>ปัจจัยที่ตัดผ่านทุกชั้น<span class="en">CROSS-CUTTING ENABLERS</span></h3>
+   <div class="pr"><b>ความปลอดภัยและความไว้วางใจ<span class="en">Security &amp; Trust</span></b><p>Zero Trust, PCI DSS, PDPA, IAM และความทนทาน<span class="en">Zero Trust, PCI DSS, PDPA, IAM and resilience.</span></p></div>
+   <div class="pr"><b>ข้อมูลเป็นสินทรัพย์องค์กร<span class="en">Data as an Enterprise Asset</span></b><p>ยอดขาย สต็อก และของเสียที่เชื่อถือได้ ทุกฝ่ายใช้ชุดเดียวกัน<span class="en">Trusted sales, stock and waste data, one version for all.</span></p></div>
+   <div class="pr"><b>ประกอบได้<span class="en">Composability</span></b><p>ชุดระบบสาขาเป็นชิ้นที่ประกอบและใช้ซ้ำได้<span class="en">Store systems as reusable building blocks.</span></p></div>
+   <div class="pr"><b>ทำงานร่วมกันได้<span class="en">Interoperability</span></b><p>มาตรฐานเปิดกับ supplier และแพลตฟอร์มส่งของ<span class="en">Open standards with suppliers and delivery platforms.</span></p></div>
+   <div class="pr"><b>ปรับตัวต่อเนื่อง<span class="en">Continuous Adaptation</span></b><p>เรียนจากสาขาที่เปิดใหม่แล้วปรับชุดมาตรฐาน<span class="en">Learn from new stores and update the standard kit.</span></p></div>
+  </aside>
+ </div>
+</section>
+
+<footer class="foot">
+ <p>สถาปัตยกรรมองค์กรที่ใช้ได้จริง<br>ผลที่ชั้นวางที่จับต้องได้<span class="en">Practical Enterprise Architecture · Practical Shelf Outcomes</span></p>
+ <span class="pub">ฉบับปรับ · Adaptation</span>
+</footer>
+<p class="credit">ฉบับปรับเนื้อหาเป็นร้านค้าปลีก ทำตามเลย์เอาต์และสีของแผนภาพ "Enterprise Architecture Ref Model for Smart Manufacturing" © Transform Partner (ปก ArchitectEdge, ก.ค. 2026) · ใช้ CJ Express เป็นตัวอย่างจากข้อมูลสาธารณะ ไม่ใช่เอกสารหรือมุมมองของบริษัท และไม่ได้ใช้โลโก้ของใคร · ข้อเท็จจริงจำนวนสาขา: ไทยรัฐ (เม.ย. 2026) และ Brand Buffet (ก.ย. 2026) · ชื่อระบบและการแบ่งชั้นเป็นการอนุมาน</p>
+
+</body>
+</html>

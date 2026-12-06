@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#RAG, #AI-architecture, #context-engineering, #LLMOps]
-related: [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-18-claude-ai-operating-system]]
+related: [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-18-claude-ai-operating-system]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 ---
 
 # RAG 8 ขั้น — คำตอบผิดส่วนใหญ่มาจากสิ่งที่ค้นได้ ไม่ใช่จากโมเดล
@@ -111,6 +111,9 @@ related: [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-enterprise-
 - [[2026-11-17-enterprise-ai-orchestration-engine]] — enterprise RAG และ context compression คือขั้น context orchestration ของภาพนั้น
 - [[2026-11-17-ai-replayability]] — การเก็บ chunk ที่ใช้ตอบคือส่วนหนึ่งของ runtime snapshot
 - [[2026-11-18-claude-ai-operating-system]] — Project ที่ไฟล์เยอะสลับเป็น RAG จึงมีจุดพังแบบเดียวกัน
+- [[2026-12-01-controlling-hallucinations-agentic-ai]] — grounding คือ RAG ที่มี rerank และอ้างอิง
+- [[2026-12-02-ai-skills-context-engineering-data-architecture]] — ช่อง Retrieved docs และท่า Select แบบละเอียด
+- [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — จุดรั่วของข้อมูลและ RAG pipeline
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

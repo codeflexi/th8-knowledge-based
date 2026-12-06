@@ -1,0 +1,424 @@
+ID,Level,Parent,Capability (EN),ความสามารถ (TH),Consumer / e-commerce,Trade / retailer app,Field handheld,Factory floor,Partner API / EDI,Ops Web Portal,AI Agent,SAP S/4HANA,MES,QMS / LIMS,WMS,TMS,DMS / SFA,Prediction,Core / system of record,Status
+A,L1,,"Strategy, Brand & Product",กลยุทธ์ แบรนด์ และผลิตภัณฑ์,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+A1,L2,A,Strategy & Performance,กลยุทธ์และผลการดำเนินงาน,,,,,,,,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.1,L3,A1,Business & Portfolio Strategy,กลยุทธ์ธุรกิจและพอร์ตสินค้า,,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.1.1,L4,A1.1,Category & Market Choice,เลือกหมวดสินค้าและตลาด,,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.1.2,L4,A1.1,Plant Footprint & Capacity Strategy,กลยุทธ์โรงงานและกำลังผลิต,,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.1.3,L4,A1.1,Export Market Entry,เข้าตลาดส่งออกใหม่,,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.2,L3,A1,Performance Management,บริหารผลการดำเนินงาน,,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.2.1,L4,A1.2,"KPI Scorecard (volume, share, margin)",scorecard KPI (ปริมาณ ส่วนแบ่งตลาด กำไร),,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.2.2,L4,A1.2,Monthly Business Review,ทบทวนธุรกิจรายเดือน,,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.2.3,L4,A1.2,"Profitability by SKU, Channel & Customer",กำไรราย SKU ช่องทาง และลูกค้า,,,,,,Y,Y,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.3,L3,A1,Change & Investment Portfolio,พอร์ตโครงการและการลงทุน,,,,,,Y,,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.3.1,L4,A1.3,Initiative Prioritisation,จัดลำดับโครงการ,,,,,,Y,,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.3.2,L4,A1.3,CAPEX Approval & Tracking,อนุมัติและติดตามงบลงทุน,,,,,,Y,,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A1.3.3,L4,A1.3,Architecture Governance,กำกับสถาปัตยกรรม,,,,,,Y,,Y,,,,,,Y,นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และยอด sell-out,ตัวอย่าง / draft
+A2,L2,A,Brand & Product Innovation,นวัตกรรมแบรนด์และผลิตภัณฑ์,,,,,,,,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.1,L3,A2,Consumer Insight,ความเข้าใจผู้บริโภค,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.1.1,L4,A2.1,Consumer Research & Panel Data,วิจัยผู้บริโภคและข้อมูล panel,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.1.2,L4,A2.1,Social Listening,ฟังเสียงผู้บริโภคบนโซเชียล,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.1.3,L4,A2.1,Usage & Attitude Tracking,ติดตามพฤติกรรมและทัศนคติการดื่ม,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.2,L3,A2,New Product Development,พัฒนาผลิตภัณฑ์ใหม่,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.2.1,L4,A2.2,Stage-gate NPD,NPD แบบ stage-gate,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.2.2,L4,A2.2,Concept & Taste Test,ทดสอบแนวคิดและรสชาติ,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.2.3,L4,A2.2,Launch Readiness Checklist,เช็กลิสต์ความพร้อมก่อนออกสินค้า,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.3,L3,A2,Recipe & Specification Management,บริหารสูตรและสเปก,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.3.1,L4,A2.3,Recipe Versioning,ควบคุมเวอร์ชันสูตร,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.3.2,L4,A2.3,Nutrition & Sugar per 100 ml Calculation,คำนวณโภชนาการและน้ำตาลต่อ 100 มล.,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.3.3,L4,A2.3,Raw Material Spec & Allergen,สเปกวัตถุดิบและสารก่อภูมิแพ้,,,,,,Y,Y,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.4,L3,A2,Packaging Development,พัฒนาบรรจุภัณฑ์,,,,,,Y,,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.4.1,L4,A2.4,Artwork Approval Workflow,ขั้นตอนอนุมัติ artwork,,,,,,Y,,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.4.2,L4,A2.4,Label Regulatory Check,ตรวจฉลากตามกฎ อย.,,,,,,Y,,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+A2.4.3,L4,A2.4,Pack Size & Cost Engineering,ขนาดแพ็กและต้นทุนบรรจุภัณฑ์,,,,,,Y,,Y,,Y,,,,,SAP: material master และสูตร (recipe) · PLM ถ้ามี,ตัวอย่าง / draft
+B,L1,,"Marketing, Trade & Revenue",การตลาด การค้า และรายได้,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+B1,L2,B,Brand Marketing,การตลาดแบรนด์,,,,,,,,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.1,L3,B1,Media & Campaign Planning,วางแผนสื่อและแคมเปญ,,,,,,Y,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.1.1,L4,B1.1,Media Mix Planning,วางสัดส่วนสื่อ,,,,,,Y,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.1.2,L4,B1.1,Campaign Calendar,ปฏิทินแคมเปญ,,,,,,Y,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.1.3,L4,B1.1,Marketing ROI Measurement,วัดผลตอบแทนการตลาด,,,,,,Y,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.2,L3,B1,Digital & Direct-to-Consumer,ดิจิทัลและขายตรงถึงผู้บริโภค,Y,,,,,,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.2.1,L4,B1.2,Brand Site & LINE OA,เว็บแบรนด์และ LINE OA,Y,,,,,,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.2.2,L4,B1.2,Brand Store on Marketplaces,ร้านแบรนด์บน marketplace,Y,,,,,,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.2.3,L4,B1.2,Consumer Data & Consent (PDPA),ข้อมูลผู้บริโภคและความยินยอม (PDPA),Y,,,,,,Y,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.3,L3,B1,Sponsorship & Sampling,สปอนเซอร์และแจกตัวอย่าง,,,Y,,,Y,,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.3.1,L4,B1.3,Event & Sampling Activation,กิจกรรมและแจกชิม,,,Y,,,Y,,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.3.2,L4,B1.3,School & Sport Programmes,โครงการโรงเรียนและกีฬา,,,Y,,,Y,,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B1.3.3,L4,B1.3,Sample Stock Tracking,ติดตามสต็อกสินค้าตัวอย่าง,,,Y,,,Y,,Y,,,,,,,นอก SAP: martech · งบการตลาดใน SAP CO,ตัวอย่าง / draft
+B2,L2,B,Trade Marketing & Promotion,การตลาดเพื่อการค้าและโปรโมชัน,,,,,,,,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.1,L3,B2,Trade Promotion Planning,วางแผนโปรโมชันกับร้านค้า,,,,,,Y,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.1.1,L4,B2.1,Promotion Calendar by Customer,ปฏิทินโปรฯ รายลูกค้า,,,,,,Y,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.1.2,L4,B2.1,Promotion Uplift Forecast,พยากรณ์ยอดเพิ่มจากโปรฯ,,,,,,Y,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.1.3,L4,B2.1,Trade Budget Allocation,จัดสรรงบการค้า,,,,,,Y,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.2,L3,B2,Promotion Execution & Claims,ดำเนินโปรฯ และเคลม,,,,,Y,Y,,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.2.1,L4,B2.2,Promotion Agreement with Modern Trade,ข้อตกลงโปรฯ กับ modern trade,,,,,Y,Y,,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.2.2,L4,B2.2,Claim Validation,ตรวจความถูกต้องของเคลม,,,,,Y,Y,,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.2.3,L4,B2.2,Deduction & Settlement,หักลดและชำระเคลม,,,,,Y,Y,,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.3,L3,B2,In-store Execution,การจัดหน้าร้าน,,,Y,,,,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.3.1,L4,B2.3,Display & POSM,จัด display และสื่อ ณ จุดขาย,,,Y,,,,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.3.2,L4,B2.3,Shelf Share Photo Audit,ตรวจสัดส่วนชั้นวางด้วยภาพถ่าย,,,Y,,,,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B2.3.3,L4,B2.3,Retail Audit,ตรวจร้านค้าปลีก,,,Y,,,,Y,Y,,,,,Y,Y,SAP: เงื่อนไขโปรฯ และตั้งค้างจ่าย · TPM ถ้ามี,ตัวอย่าง / draft
+B3,L2,B,Revenue Growth Management,บริหารการเติบโตของรายได้,,,,,,,,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.1,L3,B3,Pricing & Price-Pack Architecture,ราคาและโครงสร้างราคาต่อแพ็ก,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.1.1,L4,B3.1,List Price & Price Change,ราคาตั้งและการปรับราคา,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.1.2,L4,B3.1,Price-Pack Architecture,โครงสร้างราคาต่อขนาดแพ็ก,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.1.3,L4,B3.1,Price Elasticity Model,โมเดลความยืดหยุ่นราคา,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.2,L3,B3,Mix & Margin Optimisation,ปรับ mix และกำไร,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.2.1,L4,B3.2,SKU Mix Optimisation,ปรับสัดส่วน SKU,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.2.2,L4,B3.2,Customer Profitability,กำไรรายลูกค้า,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.2.3,L4,B3.2,Cost-to-Serve,ต้นทุนการให้บริการลูกค้า,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.3,L3,B3,Sugar Tax & Reformulation Economics,ภาษีน้ำตาลและความคุ้มของการปรับสูตร,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.3.1,L4,B3.3,Sugar Tax Tier Impact by SKU,ผลของขั้นภาษีน้ำตาลราย SKU,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.3.2,L4,B3.3,Reformulation Cost-Benefit,ต้นทุนและประโยชน์ของการปรับสูตร,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+B3.3.3,L4,B3.3,Healthier Range Scenario,ฉากทัศน์สินค้าน้ำตาลน้อย,,,,,,Y,Y,Y,,,,,,Y,SAP: pricing conditions · นอก SAP: โมเดล RGM,ตัวอย่าง / draft
+C,L1,,Sales & Distribution,การขายและการจัดจำหน่าย,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+C1,L2,C,Modern Trade Key Accounts,ลูกค้า modern trade รายใหญ่,,,,,,,,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.1,L3,C1,Key Account Planning,วางแผนลูกค้ารายใหญ่,,,,,,Y,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.1.1,L4,C1.1,Joint Business Plan,แผนธุรกิจร่วมกับลูกค้า,,,,,,Y,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.1.2,L4,C1.1,Listing & Range Negotiation,เจรจาวางสินค้าและกลุ่มสินค้า,,,,,,Y,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.1.3,L4,C1.1,Account Scorecard,scorecard รายลูกค้า,,,,,,Y,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.2,L3,C1,EDI Order Management,รับคำสั่งซื้อผ่าน EDI,,,,,Y,Y,,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.2.1,L4,C1.2,EDI PO Intake from Retailers,รับ PO จากค้าปลีกผ่าน EDI,,,,,Y,Y,,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.2.2,L4,C1.2,Order Validation & ATP,ตรวจคำสั่งซื้อและสต็อกที่สัญญาได้ (ATP),,,,,Y,Y,,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.2.3,L4,C1.2,ASN & Invoice to Retailer,ส่ง ASN และใบแจ้งหนี้ให้ค้าปลีก,,,,,Y,Y,,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.3,L3,C1,Collaborative Replenishment,เติมสินค้าร่วมกับค้าปลีก,,,,,Y,,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.3.1,L4,C1.3,Retailer POS & Stock Data Sharing,รับข้อมูลยอดขายและสต็อกจากค้าปลีก,,,,,Y,,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.3.2,L4,C1.3,VMI / CPFR,VMI / CPFR,,,,,Y,,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C1.3.3,L4,C1.3,On-shelf Availability Alerts,แจ้งเตือนของขาดชั้น,,,,,Y,,Y,Y,,,,,,Y,SAP SD: order-to-cash · EDI hub,ตัวอย่าง / draft
+C2,L2,C,Traditional Trade & Distributors,ร้านค้าทั่วไปและผู้แทนจำหน่าย,,,,,,,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.1,L3,C2,Distributor Management,บริหารผู้แทนจำหน่าย,,,,,Y,Y,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.1.1,L4,C2.1,Distributor Appointment & Territory,แต่งตั้งผู้แทนจำหน่ายและเขตขาย,,,,,Y,Y,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.1.2,L4,C2.1,Distributor Stock & Sell-out,สต็อกและยอดขายออกของผู้แทนจำหน่าย,,,,,Y,Y,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.1.3,L4,C2.1,Distributor Incentive,ค่าตอบแทนผู้แทนจำหน่าย,,,,,Y,Y,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.2,L3,C2,Sales Force Automation,ระบบงานขายภาคสนาม,,,Y,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.2.1,L4,C2.2,Route & Call Plan,แผนเส้นทางและการเยี่ยมร้าน,,,Y,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.2.2,L4,C2.2,Order Taking at Shop,รับคำสั่งซื้อที่ร้าน,,,Y,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.2.3,L4,C2.2,Merchandising Checklist,เช็กลิสต์จัดสินค้า,,,Y,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.3,L3,C2,Van Sales,ขายผ่านรถ (van sales),,,Y,,,,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.3.1,L4,C2.3,Van Load & Settlement,โหลดรถและปิดยอด,,,Y,,,,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.3.2,L4,C2.3,Invoice & Cash Collection on Handheld,ออกบิลและเก็บเงินบนเครื่องมือถือ,,,Y,,,,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.3.3,L4,C2.3,Van Stock Reconciliation,กระทบยอดสต็อกบนรถ,,,Y,,,,,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.4,L3,C2,Retailer Ordering App,แอปสั่งของสำหรับร้านค้า,,Y,,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.4.1,L4,C2.4,Shop Reorder App,แอปสั่งซ้ำของร้านค้า,,Y,,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.4.2,L4,C2.4,Recommended Order,คำสั่งซื้อแนะนำ,,Y,,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C2.4.3,L4,C2.4,Shop Owner Loyalty,สะสมแต้มเจ้าของร้าน,,Y,,,,,Y,Y,,,,,Y,Y,DMS ของผู้แทนจำหน่ายส่ง sell-out กลับ · SAP เก็บ sell-in,ตัวอย่าง / draft
+C3,L2,C,E-commerce & Food Service,อีคอมเมิร์ซและ food service,,,,,,,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.1,L3,C3,Marketplace Operations,ดำเนินงานบน marketplace,Y,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.1.1,L4,C3.1,Listing & Price on Marketplaces,ลงสินค้าและราคาบน marketplace,Y,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.1.2,L4,C3.1,Order & Stock Sync,ซิงก์คำสั่งซื้อและสต็อก,Y,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.1.3,L4,C3.1,Online Returns,รับคืนสินค้าออนไลน์,Y,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.2,L3,C3,Food Service & Vending,food service และตู้กด,,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.2.1,L4,C3.2,Café & HoReCa Accounts,ลูกค้าร้านกาแฟและ HoReCa,,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.2.2,L4,C3.2,Vending & Dispenser Operations,ดูแลตู้กดและเครื่องจ่ายเครื่องดื่ม,,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C3.2.3,L4,C3.2,Contract Pricing,ราคาตามสัญญา,,,,,Y,Y,,Y,,,Y,,,Y,SAP SD + ตัวเชื่อม marketplace,ตัวอย่าง / draft
+C4,L2,C,Export & International,ส่งออกและต่างประเทศ,,,,,,,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.1,L3,C4,Export Order & Documentation,คำสั่งซื้อและเอกสารส่งออก,,,,,Y,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.1.1,L4,C4.1,Export Order Processing,ดำเนินคำสั่งซื้อส่งออก,,,,,Y,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.1.2,L4,C4.1,Certificate of Origin & Health Certificate,ใบรับรองถิ่นกำเนิดและใบรับรองสุขภาพ,,,,,Y,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.1.3,L4,C4.1,Customs & Shipping Documents,เอกสารศุลกากรและขนส่ง,,,,,Y,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.2,L3,C4,Market-specific Labelling,ฉลากตามประเทศ,,,,,,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.2.1,L4,C4.2,Label Variant per Country,ฉลากแยกตามประเทศ,,,,,,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.2.2,L4,C4.2,Registration Dossier per Market,เอกสารขึ้นทะเบียนรายประเทศ,,,,,,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C4.2.3,L4,C4.2,Regulatory Change Watch,ติดตามกฎที่เปลี่ยนในต่างประเทศ,,,,,,Y,,Y,,,,Y,,,SAP SD + global trade (ถ้ามี),ตัวอย่าง / draft
+C5,L2,C,Customer Service & Order-to-Cash,บริการลูกค้าและ order-to-cash,,,,,,,,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.1,L3,C5,Order Desk & Customer Care,ฝ่ายรับคำสั่งซื้อและดูแลลูกค้า,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.1.1,L4,C5.1,Order Entry & Tracking,บันทึกและติดตามคำสั่งซื้อ,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.1.2,L4,C5.1,Consumer & Trade Complaint Intake,รับเรื่องร้องเรียนจากผู้บริโภคและร้านค้า,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.1.3,L4,C5.1,Complaint Hand-off to QA,ส่งเรื่องร้องเรียนให้ QA,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.2,L3,C5,Credit & Collection,สินเชื่อการค้าและเก็บเงิน,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.2.1,L4,C5.2,Credit Limit Management,บริหารวงเงินลูกค้า,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.2.2,L4,C5.2,Collections,ติดตามเก็บเงิน,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+C5.2.3,L4,C5.2,Dispute Resolution,แก้ไขข้อโต้แย้งยอดเงิน,,,,,,Y,Y,Y,,,,,Y,,SAP SD / FI-AR,ตัวอย่าง / draft
+D,L1,,Planning & Prediction,การวางแผนและการพยากรณ์,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+D1,L2,D,Demand Forecasting,พยากรณ์ความต้องการ,,,,,,,,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.1,L3,D1,Statistical & ML Forecast,พยากรณ์ด้วยสถิติและ ML,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.1.1,L4,D1.1,"Baseline by SKU, Customer & Week",baseline ราย SKU ลูกค้า และสัปดาห์,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.1.2,L4,D1.1,"Sell-out Signals (MT POS, DMS)",สัญญาณยอดขายออก (POS ค้าปลีก DMS),,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.1.3,L4,D1.1,"Weather, Season & School Term Drivers",ปัจจัยอากาศ ฤดูกาล และเปิดเทอม,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.2,L3,D1,Promotion & Launch Forecast,พยากรณ์โปรฯ และสินค้าใหม่,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.2.1,L4,D1.2,Promotion Uplift,ยอดเพิ่มจากโปรฯ,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.2.2,L4,D1.2,New Product Forecast,พยากรณ์สินค้าใหม่,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.2.3,L4,D1.2,Cannibalisation,การแย่งยอดกันเองของสินค้า,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.3,L3,D1,Forecast Collaboration,ปรับพยากรณ์ร่วมกัน,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.3.1,L4,D1.3,Sales Input & Consensus,ฝ่ายขายใส่ข้อมูลและตกลงตัวเลข,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.3.2,L4,D1.3,Forecast Accuracy & Bias,ความแม่นยำและความเอนเอียงของพยากรณ์,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D1.3.3,L4,D1.3,Exception Review,ทบทวนรายการผิดปกติ,,,,,,Y,Y,Y,,,,,Y,Y,Prediction platform → แผนใน SAP (IBP หรือเครื่องมือวางแผนอื่น),ตัวอย่าง / draft
+D2,L2,D,Supply & Production Planning,วางแผนจัดหาและการผลิต,,,,,,,,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.1,L3,D2,Supply Network Planning,วางแผนเครือข่ายจัดหา,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.1.1,L4,D2.1,DC Stock Deployment,กระจายสต็อกไป DC,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.1.2,L4,D2.1,Inventory Targets & Safety Stock,เป้าสต็อกและ safety stock,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.1.3,L4,D2.1,Multi-plant Allocation,จัดสรรระหว่างโรงงาน,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.2,L3,D2,Master Production Schedule,ตารางการผลิตหลัก,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.2.1,L4,D2.2,MPS by Line & Week,MPS รายไลน์และสัปดาห์,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.2.2,L4,D2.2,Rough-cut Capacity Check,ตรวจกำลังผลิตคร่าว ๆ,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.2.3,L4,D2.2,Campaign vs Make-to-Stock,ผลิตแบบรอบใหญ่หรือผลิตเก็บ,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.3,L3,D2,Detailed Scheduling & Sequencing,จัดลำดับการผลิตรายละเอียด,,,,Y,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.3.1,L4,D2.3,"Line Sequencing (allergen, flavour)",เรียงลำดับไลน์ (สารก่อภูมิแพ้ รสชาติ),,,,Y,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.3.2,L4,D2.3,Changeover Minimisation,ลดเวลาเปลี่ยนรุ่น,,,,Y,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.3.3,L4,D2.3,Schedule Adherence,ผลิตตรงตามตาราง,,,,Y,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.4,L3,D2,Material Requirements Planning,วางแผนความต้องการวัตถุดิบ,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.4.1,L4,D2.4,MRP Run,รัน MRP,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.4.2,L4,D2.4,Shelf-life Aware Raw Material Planning,วางแผนวัตถุดิบตามอายุ,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D2.4.3,L4,D2.4,Packaging Material Planning,วางแผนวัสดุบรรจุภัณฑ์,,,,,,Y,Y,Y,Y,,,,,Y,SAP PP / MRP · ตารางผลิตส่งให้ MES,ตัวอย่าง / draft
+D3,L2,D,S&OP / Integrated Business Planning,S&OP / วางแผนธุรกิจร่วม,,,,,,,,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.1,L3,D3,Monthly S&OP Cycle,รอบ S&OP รายเดือน,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.1.1,L4,D3.1,Demand Review,ทบทวนอุปสงค์,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.1.2,L4,D3.1,Supply Review,ทบทวนการจัดหา,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.1.3,L4,D3.1,Executive S&OP Decision,ผู้บริหารตัดสินใจ S&OP,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.2,L3,D3,Scenario & Risk Planning,วางแผนฉากทัศน์และความเสี่ยง,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.2.1,L4,D3.2,What-if on Price & Sugar Tax,what-if เรื่องราคาและภาษีน้ำตาล,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.2.2,L4,D3.2,Capacity Scenarios,ฉากทัศน์กำลังผลิต,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D3.2.3,L4,D3.2,Commodity Price Scenarios,ฉากทัศน์ราคาวัตถุดิบ,,,,,,Y,Y,Y,,,,,,Y,SAP IBP หรือเครื่องมือวางแผน (ตัวอย่าง),ตัวอย่าง / draft
+D4,L2,D,Inventory & Shelf-life Management,สต็อกและอายุสินค้า,,,,,,,,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.1,L3,D4,Inventory Optimisation,ปรับระดับสต็อก,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.1.1,L4,D4.1,Multi-echelon Optimisation,ปรับสต็อกหลายชั้น,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.1.2,L4,D4.1,Slow-moving & Obsolete Stock,สต็อกเคลื่อนไหวช้าและล้าสมัย,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.1.3,L4,D4.1,Working Capital Tracking,ติดตามเงินทุนหมุนเวียน,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.2,L3,D4,Shelf-life & Freshness,อายุสินค้าและความสด,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.2.1,L4,D4.2,Remaining Shelf-life Rule per Customer,กฎอายุคงเหลือตามลูกค้า,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.2.2,L4,D4.2,Near-expiry Prediction,พยากรณ์สินค้าใกล้หมดอายุ,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+D4.2.3,L4,D4.2,Redistribution & Markdown,ย้ายสต็อกและลดราคา,,,,,,Y,Y,Y,,,Y,,,Y,SAP batch management + WMS,ตัวอย่าง / draft
+E,L1,,Procurement & Supplier,จัดซื้อและผู้ขาย,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+E1,L2,E,Strategic Sourcing & Commodities,จัดหาเชิงกลยุทธ์และวัตถุดิบหลัก,,,,,,,,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.1,L3,E1,Category Sourcing,จัดหาตามหมวด,,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.1.1,L4,E1.1,Malt & Milk Powder,มอลต์และนมผง,,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.1.2,L4,E1.1,Cocoa & Sugar,โกโก้และน้ำตาล,,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.1.3,L4,E1.1,"Packaging (tin, sachet, UHT carton)",บรรจุภัณฑ์ (กระป๋อง ซอง กล่อง UHT),,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.2,L3,E1,Commodity Risk,ความเสี่ยงราคาวัตถุดิบ,,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.2.1,L4,E1.2,Commodity Price Watch,ติดตามราคาวัตถุดิบ,,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.2.2,L4,E1.2,Forward Buying,ซื้อล่วงหน้า,,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.2.3,L4,E1.2,FX Exposure,ความเสี่ยงอัตราแลกเปลี่ยน,,,,,,Y,Y,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.3,L3,E1,Contract Management,บริหารสัญญา,,,,,,Y,,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.3.1,L4,E1.3,Contract Lifecycle,วงจรสัญญา,,,,,,Y,,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.3.2,L4,E1.3,Price Agreements,ข้อตกลงราคา,,,,,,Y,,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E1.3.3,L4,E1.3,Supplier Terms,เงื่อนไขผู้ขาย,,,,,,Y,,Y,,,,,,Y,SAP MM · e-sourcing (ถ้ามี),ตัวอย่าง / draft
+E2,L2,E,Purchase-to-Pay,จัดซื้อถึงจ่ายเงิน,,,,,,,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.1,L3,E2,Requisition & Purchase Order,ใบขอซื้อและใบสั่งซื้อ,,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.1.1,L4,E2.1,Auto PO from MRP,ออก PO อัตโนมัติจาก MRP,,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.1.2,L4,E2.1,Scheduling Agreements,สัญญาส่งของตามรอบ,,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.1.3,L4,E2.1,Supplier Confirmation,ผู้ขายยืนยันการส่ง,,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.2,L3,E2,Goods Receipt & Inspection,รับของและตรวจรับ,,,,Y,,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.2.1,L4,E2.2,Goods Receipt with Batch,รับของพร้อมเลข batch,,,,Y,,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.2.2,L4,E2.2,Incoming Inspection Link,ส่งตรวจคุณภาพขาเข้า,,,,Y,,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.2.3,L4,E2.2,Reject & Return to Vendor,ปฏิเสธและคืนผู้ขาย,,,,Y,,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.3,L3,E2,Invoice & Payment,ใบแจ้งหนี้และจ่ายเงิน,,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.3.1,L4,E2.3,Three-way Match,จับคู่ 3 ทาง (PO รับของ ใบแจ้งหนี้),,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.3.2,L4,E2.3,e-Tax Invoice Receipt,รับใบกำกับภาษีอิเล็กทรอนิกส์,,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E2.3.3,L4,E2.3,Payment Run,รอบจ่ายเงิน,,,,,Y,Y,,Y,,,Y,,,,SAP MM / FI-AP,ตัวอย่าง / draft
+E3,L2,E,Supplier Quality & Sustainability,คุณภาพผู้ขายและความยั่งยืน,,,,,,,,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.1,L3,E3,Supplier Approval & Audit,อนุมัติและตรวจผู้ขาย,,,,,,Y,Y,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.1.1,L4,E3.1,Approved Supplier List,รายชื่อผู้ขายที่อนุมัติ,,,,,,Y,Y,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.1.2,L4,E3.1,Supplier Audit & CoA,ตรวจผู้ขายและใบ CoA,,,,,,Y,Y,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.1.3,L4,E3.1,Supplier Scorecard,scorecard ผู้ขาย,,,,,,Y,Y,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.2,L3,E3,Traceable & Responsible Sourcing,จัดหาที่ตรวจย้อนได้และรับผิดชอบ,,,,,Y,Y,,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.2.1,L4,E3.2,"Origin Traceability (cocoa, dairy)",ตรวจย้อนแหล่งที่มา (โกโก้ นม),,,,,Y,Y,,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.2.2,L4,E3.2,Due Diligence for Export Markets,ตรวจสอบห่วงโซ่ตามตลาดส่งออก,,,,,Y,Y,,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+E3.2.3,L4,E3.2,Supplier Sustainability Data,ข้อมูลความยั่งยืนของผู้ขาย,,,,,Y,Y,,Y,,Y,,,,,QMS + SAP vendor master,ตัวอย่าง / draft
+F,L1,,Manufacturing & Quality,การผลิตและคุณภาพ,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+F1,L2,F,Production Execution,ดำเนินการผลิต,,,,,,,,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.1,L3,F1,Process Order Execution,ดำเนิน process order,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.1.1,L4,F1.1,Order Release to Line,ปล่อยคำสั่งผลิตลงไลน์,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.1.2,L4,F1.1,Electronic Batch Record,บันทึก batch อิเล็กทรอนิกส์,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.1.3,L4,F1.1,Material Consumption & Backflush,ตัดใช้วัตถุดิบและ backflush,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.2,L3,F1,"Process Control (mixing, drying, extrusion)",ควบคุมกระบวนการ (ผสม อบแห้ง อัดขึ้นรูป),,,,Y,,,,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.2.1,L4,F1.2,Recipe Download to PLC / SCADA,ส่งสูตรลง PLC / SCADA,,,,Y,,,,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.2.2,L4,F1.2,Critical Parameter Monitoring,เฝ้าค่าพารามิเตอร์สำคัญ,,,,Y,,,,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.2.3,L4,F1.2,Batch Genealogy,ประวัติ batch ตั้งแต่วัตถุดิบ,,,,Y,,,,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.3,L3,F1,Packing & Line Performance,บรรจุและประสิทธิภาพไลน์,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.3.1,L4,F1.3,OEE Tracking,ติดตาม OEE,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.3.2,L4,F1.3,Downtime Reason Capture,บันทึกสาเหตุเครื่องหยุด,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F1.3.3,L4,F1.3,Fill Weight Control,ควบคุมน้ำหนักบรรจุ,,,,Y,,,Y,Y,Y,,,,,,MES ต่อ SAP PP: รับ process order ส่ง confirmation กลับ,ตัวอย่าง / draft
+F2,L2,F,Quality & Food Safety,คุณภาพและความปลอดภัยอาหาร,,,,,,,,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.1,L3,F2,HACCP & GMP Management,บริหาร HACCP และ GMP,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.1.1,L4,F2.1,Hazard Analysis & CCP,วิเคราะห์อันตรายและจุดวิกฤต (CCP),,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.1.2,L4,F2.1,CCP Monitoring,เฝ้าจุดวิกฤต,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.1.3,L4,F2.1,GMP & Food Safety Audit,ตรวจ GMP และระบบความปลอดภัยอาหาร,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.2,L3,F2,Laboratory & Batch Release,ห้องแล็บและปล่อย batch,,,,Y,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.2.1,L4,F2.2,Sampling Plan,แผนสุ่มตัวอย่าง,,,,Y,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.2.2,L4,F2.2,"Lab Tests (micro, moisture)",ผลแล็บ (จุลินทรีย์ ความชื้น),,,,Y,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.2.3,L4,F2.2,Batch Release,ปล่อย batch,,,,Y,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.3,L3,F2,Non-conformance & CAPA,สิ่งไม่เป็นไปตามข้อกำหนดและ CAPA,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.3.1,L4,F2.3,Deviation Report,รายงานความเบี่ยงเบน,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.3.2,L4,F2.3,CAPA,แก้ไขและป้องกัน (CAPA),,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.3.3,L4,F2.3,Quality Hold & Release,กักและปล่อยสินค้า,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.4,L3,F2,Recall & Traceability,เรียกคืนและตรวจย้อน,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.4.1,L4,F2.4,One-up One-down Trace,ตรวจย้อนหนึ่งขั้นขึ้นและลง,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.4.2,L4,F2.4,Mock Recall,ซ้อมเรียกคืน,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F2.4.3,L4,F2.4,Recall Execution & Notification,เรียกคืนและแจ้งหน่วยงาน,,,,,,Y,Y,Y,Y,Y,,,,,"QMS / LIMS ต่อ SAP QM (inspection lot, batch status)",ตัวอย่าง / draft
+F3,L2,F,Maintenance & Engineering,ซ่อมบำรุงและวิศวกรรม,,,,,,,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.1,L3,F3,Preventive Maintenance,ซ่อมบำรุงเชิงป้องกัน,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.1.1,L4,F3.1,Maintenance Plan,แผนซ่อมบำรุง,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.1.2,L4,F3.1,Work Orders on Tablet,ใบงานบนแท็บเล็ต,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.1.3,L4,F3.1,Spare Parts,อะไหล่,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.2,L3,F3,Predictive Maintenance,ซ่อมบำรุงเชิงพยากรณ์,,,,Y,,,Y,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.2.1,L4,F3.2,"Sensor Monitoring (vibration, temperature)",เฝ้าเซนเซอร์ (การสั่น อุณหภูมิ),,,,Y,,,Y,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.2.2,L4,F3.2,Failure Prediction,พยากรณ์เครื่องเสีย,,,,Y,,,Y,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.2.3,L4,F3.2,Maintenance Window Aligned to Schedule,หาช่วงซ่อมให้ตรงตารางผลิต,,,,Y,,,Y,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.3,L3,F3,Utilities & Energy,สาธารณูปโภคและพลังงาน,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.3.1,L4,F3.3,"Steam, Boiler & Compressed Air",ไอน้ำ หม้อไอน้ำ และลมอัด,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.3.2,L4,F3.3,Energy per Tonne,พลังงานต่อตัน,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F3.3.3,L4,F3.3,Water & Wastewater,น้ำและน้ำเสีย,,,,Y,,Y,,Y,Y,,,,,Y,SAP PM + sensor / IoT,ตัวอย่าง / draft
+F4,L2,F,Production Costing & Yield,ต้นทุนการผลิตและ yield,,,,,,,,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.1,L3,F4,Standard Costing,ต้นทุนมาตรฐาน,,,,,,Y,,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.1.1,L4,F4.1,BOM & Routing Cost,ต้นทุนตาม BOM และ routing,,,,,,Y,,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.1.2,L4,F4.1,Cost Roll-up,คำนวณต้นทุนรวม,,,,,,Y,,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.1.3,L4,F4.1,Variance Analysis,วิเคราะห์ผลต่างต้นทุน,,,,,,Y,,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.2,L3,F4,Yield & Waste,yield และของเสีย,,,,,,Y,Y,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.2.1,L4,F4.2,Yield by Batch,yield ราย batch,,,,,,Y,Y,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.2.2,L4,F4.2,Waste & Rework,ของเสียและงานทำซ้ำ,,,,,,Y,Y,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F4.2.3,L4,F4.2,Loss Root Cause,หาต้นเหตุการสูญเสีย,,,,,,Y,Y,Y,Y,,,,,,SAP CO-PC · ข้อมูล yield จาก MES,ตัวอย่าง / draft
+F5,L2,F,Plant Safety & Environment,ความปลอดภัยและสิ่งแวดล้อมในโรงงาน,,,,,,,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.1,L3,F5,Occupational Safety,ความปลอดภัยในการทำงาน,,,,Y,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.1.1,L4,F5.1,Incident Reporting,รายงานอุบัติเหตุ,,,,Y,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.1.2,L4,F5.1,Permit to Work,ใบอนุญาตทำงาน,,,,Y,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.1.3,L4,F5.1,Safety Training,อบรมความปลอดภัย,,,,Y,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.2,L3,F5,Environmental Compliance,การปฏิบัติตามกฎสิ่งแวดล้อม,,,,,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.2.1,L4,F5.2,Emission & Wastewater Reports,รายงานมลพิษและน้ำเสีย,,,,,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.2.2,L4,F5.2,Waste Manifest,บันทึกการขนกากของเสีย,,,,,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+F5.2.3,L4,F5.2,ESG Data Collection,เก็บข้อมูล ESG,,,,,,Y,,,Y,,,,,,EHS นอก SAP · ข้อมูลจาก MES,ตัวอย่าง / draft
+G,L1,,Warehouse & Transportation,คลังสินค้าและขนส่ง,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+G1,L2,G,Plant & DC Warehousing,คลังโรงงานและ DC,,,,,,,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.1,L3,G1,Inbound & Putaway,รับเข้าและจัดเก็บ,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.1.1,L4,G1.1,Raw Material Receipt by Batch,รับวัตถุดิบราย batch,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.1.2,L4,G1.1,Quarantine until QA Release,กักไว้จน QA ปล่อย,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.1.3,L4,G1.1,Putaway & Slotting,จัดเก็บและกำหนดตำแหน่ง,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.2,L3,G1,Line Feeding,ส่งวัตถุดิบเข้าไลน์,,,,Y,,,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.2.1,L4,G1.2,Line Call / Kanban,เรียกของเข้าไลน์ / kanban,,,,Y,,,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.2.2,L4,G1.2,Staging,เตรียมของรอผลิต,,,,Y,,,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.2.3,L4,G1.2,Return to Stock,คืนของที่เหลือเข้าคลัง,,,,Y,,,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.3,L3,G1,Finished Goods Storage & Picking,เก็บและหยิบสินค้าสำเร็จรูป,,,,Y,,Y,Y,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.3.1,L4,G1.3,FEFO Picking,หยิบตามวันหมดอายุก่อน (FEFO),,,,Y,,Y,Y,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.3.2,L4,G1.3,Pallet & Case Picking,หยิบเต็มพาเลทและรายลัง,,,,Y,,Y,Y,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.3.3,L4,G1.3,Cycle Count,นับสต็อกหมุนเวียน,,,,Y,,Y,Y,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.4,L3,G1,Dispatch & Loading,ปล่อยของและโหลดรถ,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.4.1,L4,G1.4,Load Building,จัดของขึ้นรถ,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.4.2,L4,G1.4,Loading Check & Seal,ตรวจโหลดและซีลรถ,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G1.4.3,L4,G1.4,Dispatch Confirmation to SAP,ยืนยันการส่งเข้า SAP,,,,Y,,Y,,Y,,Y,Y,,,,"WMS (เช่น SAP EWM) ต่อ SAP: stock, batch, delivery",ตัวอย่าง / draft
+G2,L2,G,Transportation,การขนส่ง,,,,,,,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.1,L3,G2,Transport Planning,วางแผนขนส่ง,,,,,,Y,Y,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.1.1,L4,G2.1,Route & Load Optimisation,ปรับเส้นทางและการบรรทุก,,,,,,Y,Y,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.1.2,L4,G2.1,Carrier Selection,เลือกผู้ขนส่ง,,,,,,Y,Y,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.1.3,L4,G2.1,Delivery Appointment with Retailer DC,นัดส่งของกับ DC ค้าปลีก,,,,,,Y,Y,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.2,L3,G2,Execution & Tracking,ขนส่งและติดตาม,,,Y,,Y,,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.2.1,L4,G2.2,Driver App,แอปคนขับ,,,Y,,Y,,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.2.2,L4,G2.2,GPS & ETA,GPS และเวลาถึง,,,Y,,Y,,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.2.3,L4,G2.2,Electronic Proof of Delivery,หลักฐานการส่งอิเล็กทรอนิกส์,,,Y,,Y,,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.3,L3,G2,Freight Cost & Carrier Management,ค่าขนส่งและผู้ขนส่ง,,,,,Y,Y,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.3.1,L4,G2.3,Freight Rates,อัตราค่าขนส่ง,,,,,Y,Y,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.3.2,L4,G2.3,Freight Audit,ตรวจบิลค่าขนส่ง,,,,,Y,Y,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G2.3.3,L4,G2.3,Carrier Scorecard,scorecard ผู้ขนส่ง,,,,,Y,Y,,Y,,,,Y,,Y,TMS (เช่น SAP TM) · รถ 3PL,ตัวอย่าง / draft
+G3,L2,G,Reverse Logistics,โลจิสติกส์ขากลับ,,,,,,,,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.1,L3,G3,Returns from Trade,รับคืนจากร้านค้า,,,Y,,,Y,,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.1.1,L4,G3.1,Return Authorisation,อนุมัติการคืน,,,Y,,,Y,,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.1.2,L4,G3.1,Return Pickup,รับของคืน,,,Y,,,Y,,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.1.3,L4,G3.1,Inspection & Disposition,ตรวจและตัดสินใจจัดการ,,,Y,,,Y,,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.2,L3,G3,Expired & Damaged Goods,สินค้าหมดอายุและเสียหาย,,,,,,Y,Y,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.2.1,L4,G3.2,Write-off,ตัดจำหน่าย,,,,,,Y,Y,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.2.2,L4,G3.2,Destruction with Evidence,ทำลายพร้อมหลักฐาน,,,,,,Y,Y,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+G3.2.3,L4,G3.2,Root Cause by Customer,หาต้นเหตุรายลูกค้า,,,,,,Y,Y,Y,,Y,Y,,,,WMS + SAP SD returns · QA ตัดสินว่าทำอะไรต่อ,ตัวอย่าง / draft
+H,L1,,"Finance, Compliance & People",การเงิน การกำกับ และบุคลากร,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+H1,L2,H,Finance & Controlling,การเงินและบัญชีบริหาร,,,,,,,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.1,L3,H1,Record to Report,ปิดบัญชีและรายงาน,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.1.1,L4,H1.1,Ledger Close,ปิดบัญชี,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.1.2,L4,H1.1,Intercompany with Parent Group,รายการระหว่างกันกับบริษัทแม่,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.1.3,L4,H1.1,Group Reporting,รายงานรวมกลุ่ม,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.2,L3,H1,Planning & Budgeting,วางแผนและงบประมาณ,,,,,,Y,Y,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.2.1,L4,H1.2,Annual Budget,งบประมาณประจำปี,,,,,,Y,Y,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.2.2,L4,H1.2,Rolling Forecast,พยากรณ์การเงินแบบหมุนเวียน,,,,,,Y,Y,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.2.3,L4,H1.2,Channel P&L,กำไรขาดทุนรายช่องทาง,,,,,,Y,Y,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.3,L3,H1,Tax & Excise,ภาษีและภาษีสรรพสามิต,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.3.1,L4,H1.3,VAT & e-Tax Invoice,VAT และ e-Tax invoice,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.3.2,L4,H1.3,Sugar Excise by SKU,ภาษีสรรพสามิตความหวานราย SKU,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H1.3.3,L4,H1.3,Transfer Pricing,ราคาโอนระหว่างกัน,,,,,,Y,,Y,,,,,,,SAP FI/CO · รายงานรวมกลุ่ม,ตัวอย่าง / draft
+H2,L2,H,Regulatory Affairs,งานทะเบียนและกฎระเบียบ,,,,,,,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.1,L3,H2,Product Registration,ขึ้นทะเบียนผลิตภัณฑ์,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.1.1,L4,H2.1,Thai FDA Number Registration,ขอเลข อย.,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.1.2,L4,H2.1,Registration Renewal,ต่ออายุทะเบียน,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.1.3,L4,H2.1,Variation on Recipe Change,แจ้งแก้ไขเมื่อเปลี่ยนสูตร,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.2,L3,H2,Label & Claim Compliance,ฉลากและคำกล่าวอ้าง,,,,,,Y,Y,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.2.1,L4,H2.2,Nutrition Label & GDA,ฉลากโภชนาการและ GDA,,,,,,Y,Y,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.2.2,L4,H2.2,Health Claim Check,ตรวจคำกล่าวอ้างทางสุขภาพ,,,,,,Y,Y,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.2.3,L4,H2.2,Healthier Choice Logo,สัญลักษณ์ทางเลือกสุขภาพ,,,,,,Y,Y,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.3,L3,H2,Certifications,การรับรอง,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.3.1,L4,H2.3,Halal Certification,การรับรองฮาลาล,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.3.2,L4,H2.3,Food Safety System Certificates,ใบรับรองระบบความปลอดภัยอาหาร,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H2.3.3,L4,H2.3,Export Certificates,ใบรับรองสำหรับส่งออก,,,,,,Y,,Y,,Y,,,,,QMS + ระบบเอกสาร · เลข อย. ผูกกับ material ใน SAP,ตัวอย่าง / draft
+H3,L2,H,People & Workforce,บุคลากรและกำลังคน,,,,,,,,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.1,L3,H3,Workforce Planning & Shifts,วางแผนกำลังคนและกะ,,,,,,Y,Y,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.1.1,L4,H3.1,Plant Shift Planning,จัดกะโรงงาน,,,,,,Y,Y,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.1.2,L4,H3.1,Skill Matrix,ตารางทักษะ,,,,,,Y,Y,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.1.3,L4,H3.1,Overtime Control,คุมการทำงานล่วงเวลา,,,,,,Y,Y,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.2,L3,H3,Talent & Learning,พัฒนาบุคลากร,,,,,,Y,,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.2.1,L4,H3.2,GMP Hygiene Training Records,บันทึกการอบรมสุขลักษณะ GMP,,,,,,Y,,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.2.2,L4,H3.2,Performance Management,บริหารผลงาน,,,,,,Y,,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H3.2.3,L4,H3.2,Succession Planning,วางแผนสืบทอดตำแหน่ง,,,,,,Y,,Y,Y,,,,,,HCM (เช่น SuccessFactors) · กะโรงงานจาก MES,ตัวอย่าง / draft
+H4,L2,H,"Risk, Legal & Privacy",ความเสี่ยง กฎหมาย และข้อมูลส่วนบุคคล,,,,,,,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.1,L3,H4,Enterprise Risk & Continuity,ความเสี่ยงองค์กรและความต่อเนื่อง,,,,,,Y,Y,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.1.1,L4,H4.1,Risk Register,ทะเบียนความเสี่ยง,,,,,,Y,Y,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.1.2,L4,H4.1,Business Continuity (single plant),แผนต่อเนื่องธุรกิจ (โรงงานเดียว),,,,,,Y,Y,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.1.3,L4,H4.1,Insurance,ประกันภัย,,,,,,Y,Y,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.2,L3,H4,PDPA & Consumer Data,PDPA และข้อมูลผู้บริโภค,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.2.1,L4,H4.2,Consent Records,บันทึกความยินยอม,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.2.2,L4,H4.2,Data Subject Requests,คำขอของเจ้าของข้อมูล,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.2.3,L4,H4.2,Breach Response,รับมือข้อมูลรั่ว,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.3,L3,H4,Trade & Competition Law,กฎหมายการค้าและการแข่งขัน,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.3.1,L4,H4.3,Trade Terms Review,ทบทวนเงื่อนไขการค้า,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.3.2,L4,H4.3,Promotion & Lucky Draw Permits,ใบอนุญาตโปรฯ และชิงโชค,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+H4.3.3,L4,H4.3,Anti-corruption,ต่อต้านคอร์รัปชัน,,,,,,Y,,Y,,,,,,,GRC (ถ้ามี),ตัวอย่าง / draft
+I,L1,,"Data, Technology & AI",ข้อมูล เทคโนโลยี และ AI,,,,,,,,,,,,,,,,ตัวอย่าง / draft
+I1,L2,I,SAP S/4HANA Platform,แพลตฟอร์ม SAP S/4HANA,,,,,,,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.1,L3,I1,Master Data Governance,กำกับข้อมูลหลัก,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.1.1,L4,I1.1,Material & Recipe Master,ข้อมูลหลักสินค้าและสูตร,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.1.2,L4,I1.1,Customer & Distributor Master,ข้อมูลหลักลูกค้าและผู้แทนจำหน่าย,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.1.3,L4,I1.1,Vendor Master,ข้อมูลหลักผู้ขาย,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.2,L3,I1,Clean Core & Extensions,clean core และส่วนขยาย,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.2.1,L4,I1.2,Side-by-side Extensions on BTP,ส่วนขยายบน BTP,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.2.2,L4,I1.2,Release Upgrades,อัปเกรดเวอร์ชัน,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.2.3,L4,I1.2,Custom Code Control,คุมโค้ดที่เขียนเพิ่ม,,,,,,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.3,L3,I1,Integration,การเชื่อมระบบ,,,,,Y,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.3.1,L4,I1.3,"OData API, IDoc & Business Events","OData API, IDoc และ event",,,,,Y,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.3.2,L4,I1.3,EDI Hub,EDI hub,,,,,Y,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I1.3.3,L4,I1.3,"MES, WMS & TMS Interfaces",ตัวเชื่อม MES WMS TMS,,,,,Y,Y,,Y,,,,,,,S/4HANA: ERP ที่รันบนฐานข้อมูล HANA,ตัวอย่าง / draft
+I2,L2,I,Data & Analytics,ข้อมูลและการวิเคราะห์,,,,,,,,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.1,L3,I2,Data Platform,แพลตฟอร์มข้อมูล,,,,,,Y,,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.1.1,L4,I2.1,Sell-in & Sell-out Data Lake,data lake ยอดขายเข้าและออก,,,,,,Y,,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.1.2,L4,I2.1,Data Quality,คุณภาพข้อมูล,,,,,,Y,,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.1.3,L4,I2.1,Data Catalogue,แคตตาล็อกข้อมูล,,,,,,Y,,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.2,L3,I2,BI & Control Tower,BI และ control tower,,,,,,Y,Y,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.2.1,L4,I2.2,Executive Dashboards,dashboard ผู้บริหาร,,,,,,Y,Y,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.2.2,L4,I2.2,Supply Chain Control Tower,control tower ซัพพลายเชน,,,,,,Y,Y,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I2.2.3,L4,I2.2,Self-service Analytics,วิเคราะห์ด้วยตัวเอง,,,,,,Y,Y,Y,,,,,Y,Y,data platform รับ sell-in จาก SAP และ sell-out จาก DMS / ค้าปลีก,ตัวอย่าง / draft
+I3,L2,I,AI & Prediction Platform,แพลตฟอร์ม AI และการพยากรณ์,,,,,,,,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.1,L3,I3,Model Development & MLOps,พัฒนาโมเดลและ MLOps,,,,,,Y,,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.1.1,L4,I3.1,Feature Store,feature store,,,,,,Y,,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.1.2,L4,I3.1,Model Monitoring & Drift,เฝ้าโมเดลและ drift,,,,,,Y,,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.1.3,L4,I3.1,Retraining Pipeline,pipeline เทรนใหม่,,,,,,Y,,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.2,L3,I3,AI Agents & Copilots,AI agent และผู้ช่วย,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.2.1,L4,I3.2,Sales Rep Copilot,ผู้ช่วยพนักงานขาย,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.2.2,L4,I3.2,Planner Agent,agent ช่วยนักวางแผน,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.2.3,L4,I3.2,Quality Deviation Assistant,ผู้ช่วยสรุปความเบี่ยงเบนคุณภาพ,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.3,L3,I3,AI Governance,กำกับ AI,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.3.1,L4,I3.3,Agent Permissions,สิทธิ์ของ agent,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.3.2,L4,I3.3,Evaluation,การประเมินผล,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I3.3.3,L4,I3.3,Audit Trail,บันทึกตรวจสอบย้อนหลัง,,,,,,Y,Y,,,,,,,Y,ML platform · ผลพยากรณ์ส่งเข้า SAP และระบบงาน,ตัวอย่าง / draft
+I4,L2,I,OT & Plant Technology,เทคโนโลยีโรงงาน (OT),,,,,,,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.1,L3,I4,OT/IT Integration,เชื่อม OT กับ IT,,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.1.1,L4,I4.1,Process Historian,เก็บข้อมูลเครื่องจักร (historian),,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.1.2,L4,I4.1,ISA-95 Integration,เชื่อมตาม ISA-95,,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.1.3,L4,I4.1,Edge Computing,ประมวลผลที่ขอบ (edge),,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.2,L3,I4,OT Security,ความปลอดภัย OT,,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.2.1,L4,I4.2,Network Segmentation,แบ่งโซนเครือข่าย,,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.2.2,L4,I4.2,OT Patching,แพตช์ระบบ OT,,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I4.2.3,L4,I4.2,Remote Vendor Access,การเข้าถึงจากผู้ขายระยะไกล,,,,Y,,Y,,,Y,,,,,,SCADA / historian ต่อ MES (ISA-95),ตัวอย่าง / draft
+I5,L2,I,Infrastructure & Security,โครงสร้างพื้นฐานและความปลอดภัย,,,,,,,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.1,L3,I5,Cloud & Infrastructure,cloud และโครงสร้างพื้นฐาน,,,,,,Y,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.1.1,L4,I5.1,Hosting & Backup,hosting และสำรองข้อมูล,,,,,,Y,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.1.2,L4,I5.1,Disaster Recovery,กู้คืนระบบ,,,,,,Y,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.1.3,L4,I5.1,Cost Management,บริหารค่าใช้จ่าย cloud,,,,,,Y,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.2,L3,I5,Cyber Security,ความปลอดภัยไซเบอร์,,,,,,Y,Y,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.2.1,L4,I5.2,Identity & Access,ตัวตนและสิทธิ์,,,,,,Y,Y,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.2.2,L4,I5.2,Security Monitoring,เฝ้าระวังภัย,,,,,,Y,Y,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.2.3,L4,I5.2,Incident Response,รับมือเหตุการณ์,,,,,,Y,Y,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.3,L3,I5,Field & Floor Devices,อุปกรณ์ภาคสนามและหน้าไลน์,,,Y,Y,,,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.3.1,L4,I5.3,Handheld Fleet Management,ดูแลเครื่องมือถือภาคสนาม,,,Y,Y,,,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.3.2,L4,I5.3,Plant Tablets & Scanners,แท็บเล็ตและเครื่องสแกนในโรงงาน,,,Y,Y,,,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft
+I5.3.3,L4,I5.3,Offline Sync,ซิงก์ข้อมูลเมื่อไม่มีเน็ต,,,Y,Y,,,,,,,,,,,cloud และ data centre,ตัวอย่าง / draft

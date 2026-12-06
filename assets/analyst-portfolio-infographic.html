@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analyst Portfolio Retail</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = the 11.11 decision chain (price & promotion → demand → inventory → fulfilment) as stations with the portfolio project that trains each one hanging under it; two gap cells (inventory, fulfilment) have no project — optimization; side line: segmentation → recommendation, classification → fraud; dashboard band watches the whole chain. Then three points, a 5-line write-up form with a worked line each, cautions. Palette: teal = decisions, green = portfolio project, amber = gap, red = risk. */
+:root{--bg:#f6f5f2;--paper:#ffffff;--ink:#1d2330;--muted:#5d6472;--rule:#dcd9d2;
+ --a:#16708c;--a-soft:#dff0f5;--b:#2c8a4b;--b-soft:#e0f3e6;--c:#c06f0c;--c-soft:#fbecd6;--alert:#b8322a;--alert-soft:#f8e1de;--d:#6b46b0;--d-soft:#efe8fa}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#12151b;--paper:#1a1f28;--ink:#e7e9ee;--muted:#a5acb9;--rule:#2f3542;
+ --a:#78c6de;--a-soft:#13303a;--b:#79d39a;--b-soft:#123020;--c:#f1b45f;--c-soft:#382711;--alert:#f19a90;--alert-soft:#3c1f1c;--d:#c3a6f2;--d-soft:#271e3c; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#12151b;--paper:#1a1f28;--ink:#e7e9ee;--muted:#a5acb9;--rule:#2f3542;
+ --a:#78c6de;--a-soft:#13303a;--b:#79d39a;--b-soft:#123020;--c:#f1b45f;--c-soft:#382711;--alert:#f19a90;--alert-soft:#3c1f1c;--d:#c3a6f2;--d-soft:#271e3c; color-scheme: dark; }
+.en{display:block;font-size:.8em;color:var(--muted);font-weight:400;margin-top:2px}
+h2 .en{font-size:.62em}
+.hero h1 .en{font-size:.5em;margin-top:6px}
+.board{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px;display:grid;gap:10px}
+.dash{display:flex;align-items:center;gap:10px;background:var(--a-soft);color:var(--a);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;flex-wrap:wrap}
+.dash small{font-weight:400;color:var(--muted)}
+.rowlab{font-size:12.5px;color:var(--muted);font-weight:600}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);gap:6px;align-items:stretch}
+.stn{background:var(--a);color:#fff;border-radius:10px;padding:10px;display:grid;gap:3px;align-content:start}
+@dark{.stn{color:#0d1d24}}
+.stn b{font-size:16px;line-height:1.2}
+.stn small{font-size:12px;opacity:.9}
+.stn .ms{font-size:24px}
+.ar{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.pj{border:2px solid var(--b);background:var(--b-soft);border-radius:10px;padding:8px 10px;font-size:13.5px;display:grid;gap:2px;align-content:start}
+.pj b{color:var(--b);font-size:14.5px}
+.pj small{color:var(--muted);font-size:12px}
+.gap{border:2px dashed var(--c);background:var(--c-soft)}
+.gap b{color:var(--c)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:6px;align-items:stretch}
+.pair .stn{background:var(--paper);color:var(--a);border:2px solid var(--a)}
+.pair .stn.r{color:var(--alert);border-color:var(--alert)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pt{border-top:3px solid var(--ink);padding-top:10px;display:grid;gap:6px;align-content:start}
+.pt h3{margin:0;font-size:18px}
+.pt p{margin:0;font-size:15px}
+.pt .sc2{font-size:14px;color:var(--muted);border-left:3px solid var(--b);padding-left:10px}
+.mn{font-size:17px;margin-top:14px}
+.mn b{color:var(--a)}
+.wl{display:grid;gap:0}
+.wl div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.wl div b{font-size:14.5px}
+.wl div b .en{font-size:12px}
+.wl div:last-child{background:var(--b-soft);border-radius:8px;padding:9px 10px;border-bottom:none}
+@media (max-width:820px){
+ .chain{grid-template-columns:1fr 1fr}
+ .chain .ar{display:none}
+ .side,.pts{grid-template-columns:1fr}
+ .pair .ar{display:none}
+ .pair{grid-template-columns:1fr 1fr}
+ .wl div{grid-template-columns:1fr;gap:2px}
+}
+.c1{grid-column:1}.c3{grid-column:3}.c5{grid-column:5}.c7{grid-column:7}
+@media (max-width:820px){.c1,.c3,.c5,.c7{grid-column:auto}
+ .chain{grid-template-columns:1fr;gap:4px}
+ .stn.c1{order:1}.pj.c1{order:2;margin-bottom:8px}.stn.c3{order:3}.pj.c3{order:4;margin-bottom:8px}.stn.c5{order:5}.pj.c5{order:6;margin-bottom:8px}.stn.c7{order:7}.pj.c7{order:8}}
+.lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.ly{border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;font-size:14px}
+.ly .ms{font-size:26px}
+.ly b{display:block;font-size:15.5px}
+.ly small{display:block;color:var(--muted);font-size:12.5px}
+.l-m{background:var(--a-soft)}.l-m .ms,.l-m b{color:var(--a)}
+.l-s{background:var(--paper);border:1.5px solid var(--ink)}
+.l-l{background:var(--d-soft)}.l-l .ms,.l-l b{color:var(--d)}
+.mx{width:100%;border-collapse:collapse;font-size:14px}
+.mx th{font-size:12.5px;color:var(--muted);text-align:left;padding:6px 8px;border-bottom:2px solid var(--ink)}
+.mx td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.mx td:first-child{font-weight:600;white-space:nowrap}
+.mx td.m{border-left:4px solid var(--a)}
+.mx td.s{border-left:4px solid var(--ink)}
+.mx td.l{border-left:4px solid var(--d);background:var(--d-soft)}
+.mx td.no{color:var(--muted)}
+.rule3{margin-top:12px;font-size:16px}
+.rule3 b{color:var(--a)}.rule3 i{font-style:normal;font-weight:700}.rule3 em{font-style:normal;font-weight:700;color:var(--d)}
+@media (max-width:820px){.lay{grid-template-columns:1fr}.mx thead{display:none}.mx tr{display:grid;padding:8px 0;border-bottom:1px solid var(--rule)}.mx td{border-bottom:none;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px}.mx td::before{content:attr(data-l);font-size:12px;color:var(--muted);font-weight:400}.mx td:first-child{white-space:normal;font-size:15.5px;display:block}.mx td:first-child::before{content:none}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">DATA ANALYST PORTFOLIO · RETAIL DATA SCIENCE</span>
+  <h1>โปรเจกต์ในพอร์ต คือฉบับย่อของการตัดสินใจจริงในค้าปลีก<span class="en">Portfolio projects are small versions of real retail decisions.</span></h1>
+  <p class="lead">ภาพหนึ่งเสนอ 5 โปรเจกต์ที่นักวิเคราะห์ข้อมูลควรมี อีกภาพแสดง 6 งาน data science ที่ร้านค้าปลีกใช้ช่วง Black Friday วางคู่กันแล้วเห็นว่า งานจริงต่อกันเป็นโซ่ และมีสองสถานีที่พอร์ตทั่วไปยังไม่ได้ฝึก<span class="en">Put side by side, the real work forms a chain, and two stations are missing from a typical portfolio.</span></p>
+  <div class="board">
+    <div class="dash"><span class="ms" aria-hidden="true">monitoring</span>Interactive Dashboard ดูทั้งสายระหว่างแคมเปญ<small>ยอดรายชั่วโมง · ของขาด · ออร์เดอร์ค้าง (อนุมาน)</small></div>
+    <span class="rowlab">สายตัดสินใจแคมเปญ 11.11 · Campaign decision chain <span class="tag">ตัวอย่างสมมติ</span></span>
+    <div class="chain">
+      <div class="stn c1"><span class="ms" aria-hidden="true">sell</span><b>ราคาและโปรโมชัน</b><small>Pricing &amp; Promotions · ลดเท่าไรไม่กิน margin</small></div>
+      <div class="ar ms" aria-hidden="true">arrow_forward</div>
+      <div class="stn c3"><span class="ms" aria-hidden="true">trending_up</span><b>ดีมานด์</b><small>Demand Forecasting · ขายได้เท่าไร สาขาไหน</small></div>
+      <div class="ar ms" aria-hidden="true">arrow_forward</div>
+      <div class="stn c5"><span class="ms" aria-hidden="true">inventory_2</span><b>สต็อก</b><small>Inventory Optimization · วางของที่ไหนเท่าไร</small></div>
+      <div class="ar ms" aria-hidden="true">arrow_forward</div>
+      <div class="stn c7"><span class="ms" aria-hidden="true">local_shipping</span><b>จัดส่ง</b><small>Fulfillment Optimization · ส่งจากไหน ใช้คนเท่าไร</small></div>
+      <div class="pj c1"><b>A/B Testing</b>พิสูจน์ว่าการเปลี่ยนแปลงได้ผลจริง<small>Python · SciPy · Statsmodels</small></div>
+      <div class="pj c3"><b>Time-Series Forecasting</b>แนวโน้ม ฤดูกาล วัดความแม่น<small>Statsmodels · Prophet</small></div>
+      <div class="pj gap c5"><b>ยังไม่มีในพอร์ต</b>ต้องใช้ optimization (LP/MIP)<small>ความเห็น</small></div>
+      <div class="pj gap c7"><b>ยังไม่มีในพอร์ต</b>routing · staffing · queueing<small>ความเห็น</small></div>
+    </div>
+    <span class="rowlab">งานข้างสาย · Alongside the chain</span>
+    <div class="side">
+      <div class="pair"><div class="pj"><b>Customer Segmentation</b>แบ่งกลุ่มแบบ RFM</div><div class="ar ms" aria-hidden="true">arrow_forward</div><div class="stn"><b>Recommendation</b><small>แนะนำสินค้าเพิ่มตะกร้า</small></div></div>
+      <div class="pair"><div class="pj"><b>Classification</b>ทายรายตัว เช่น churn</div><div class="ar ms" aria-hidden="true">arrow_forward</div><div class="stn r"><b>Fraud Detection</b><small>จับออร์เดอร์ผิดปกติแบบเรียลไทม์</small></div></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--a)"></i>งานจริงช่วงแคมเปญ (ภาพ 2)</span><span><i style="background:var(--b)"></i>โปรเจกต์ในพอร์ต (ภาพ 1)</span><span><i style="background:var(--c)"></i>ช่องว่าง: การจับคู่นี้เป็นการตีความของเรา</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 เรื่องที่ต้องจำ<span class="en">Three things to remember</span></h2>
+  <div class="pts">
+    <div class="pt"><h3>1 · ห้าโปรเจกต์ คือห้าทักษะ<span class="en">Five projects, five skills</span></h3><p>ดูภาพรวม แบ่งกลุ่ม พิสูจน์ คาดอนาคต และทายรายตัว ครบห้าอย่างจึงเห็นฝีมือรอบด้าน</p><p class="sc2">แต่ละอย่างคือชิ้นหนึ่งของแคมเปญ 11.11</p></div>
+    <div class="pt"><h3>2 · ทุกโปรเจกต์จบที่ข้อแนะนำ<span class="en">End every project with a recommendation</span></h3><p>ตัวเลขยังไม่ใช่คำตอบ ต้องบอกว่าใครควรทำอะไร และวัดผลด้วยอะไร</p><p class="sc2">ไม่ใช่ "ยอดจะโต" แต่คือ "เพิ่มสต็อกสินค้าไหน เท่าไร ก่อนวันไหน"</p></div>
+    <div class="pt"><h3>3 · คิดเป็นโซ่<span class="en">Think in chains</span></h3><p>โปรโมชันเปลี่ยนดีมานด์ ดีมานด์เปลี่ยนสต็อก สต็อกเปลี่ยนการจัดส่ง ผลของโมเดลหนึ่งคือวัตถุดิบของการตัดสินใจถัดไป</p><p class="sc2">เพิ่มส่วนลดหลังพยากรณ์เสร็จ ต้องคำนวณสต็อกใหม่ทั้งสาย</p></div>
+  </div>
+  <p class="mn">คำช่วยจำ: <b>ห้าทักษะ · จบที่ข้อแนะนำ · คิดเป็นโซ่</b><span class="en">Five skills · End with a recommendation · Think in chains</span></p>
+</section>
+
+<section>
+  <h2>เขียนทุกโปรเจกต์ให้ครบ 5 บรรทัด<span class="en">Document every project in five lines · example: forecasting</span></h2>
+  <div class="wl">
+    <div><b>ปัญหาธุรกิจ<span class="en">Business problem</span></b><span>ช่วง 11.11 สาขาไหนจะขายสินค้าหมวดใดได้เท่าไร</span></div>
+    <div><b>วิธีวิเคราะห์<span class="en">Analytical approach</span></b><span>พยากรณ์ยอดรายสาขารายวันจากยอดย้อนหลังและแคมเปญปีก่อน</span></div>
+    <div><b>ทำไมเลือกเทคนิคนี้<span class="en">Why this technique</span></b><span>เริ่มจากโมเดลที่อธิบายฤดูกาลได้ แล้วเทียบกับโมเดลที่ซับซ้อนกว่า</span></div>
+    <div><b>สิ่งที่พบ<span class="en">Key findings</span></b><span>สาขาใกล้ออฟฟิศขายช่วงเที่ยงสูงกว่าสาขาชานเมืองชัดเจน</span></div>
+    <div><b>ข้อแนะนำ<span class="en">Recommendation</span></b><span>เติมสินค้าพร้อมทานให้สาขาใกล้ออฟฟิศก่อน 10:00 น. และวัดของขาดหลังแคมเปญ <span class="tag">ตัวอย่างสมมติ</span></span></div>
+  </div>
+</section>
+
+<section>
+  <h2>LLM ช่วยตรงไหน ส่วนไหนต้องสร้างเอง<span class="en">Where an LLM helps, and what you must build</span></h2>
+  <div class="lay">
+    <div class="ly l-m"><span class="ms" aria-hidden="true">calculate</span><span><b>โมเดลจากข้อมูลร้าน · สร้างเอง</b>เครื่องคิดเลขที่ป้อนยอดขายย้อนหลังของร้าน<small>Trained on your data · forecasts, scores</small></span></div>
+    <div class="ly l-s"><span class="ms" aria-hidden="true">rule</span><span><b>Solver · สร้างเอง</b>คนจัดตารางที่ต้องเคารพกฎทุกข้อ<small>Optimization · plans within constraints</small></span></div>
+    <div class="ly l-l"><span class="ms" aria-hidden="true">chat</span><span><b>LLM · ใช้ได้เลย</b>พนักงานที่อ่านเขียนเก่ง แต่ไม่เคยเห็นสมุดบัญชีร้าน<small>Reads, writes, explains · around the core</small></span></div>
+  </div>
+  <div style="overflow-x:auto"><table class="mx"><thead><tr><th>งาน · Job</th><th>โมเดลจากข้อมูลร้าน</th><th>Solver</th><th>LLM ช่วยได้เลย</th></tr></thead><tbody><tr><td>Demand Forecasting</td><td class="m" data-l="โมเดลข้อมูลร้าน">พยากรณ์จากยอดขายรายสาขา รายสินค้า</td><td class="s no" data-l="Solver">—</td><td class="l" data-l="LLM ช่วยได้เลย">อธิบายผล · ช่วยเขียนโค้ด · อ่านปฏิทินแคมเปญ</td></tr><tr><td>Inventory Optimization</td><td class="m" data-l="โมเดลข้อมูลร้าน">ใช้ผลพยากรณ์เป็นข้อมูลเข้า</td><td class="s" data-l="Solver">LP/MIP จัดสรรสต็อกตามความจุ</td><td class="l" data-l="LLM ช่วยได้เลย">ร่างข้อจำกัดจากกฎธุรกิจ · อธิบายแผน</td></tr><tr><td>Pricing &amp; Promotions</td><td class="m" data-l="โมเดลข้อมูลร้าน">วัด elasticity และ uplift จากยอดขายและการทดลอง</td><td class="s no" data-l="Solver">—</td><td class="l" data-l="LLM ช่วยได้เลย">เขียนข้อความโปรโมชัน · สรุปผลทดลอง (ไม่ตั้งราคา)</td></tr><tr><td>Recommendation</td><td class="m" data-l="โมเดลข้อมูลร้าน">collaborative filtering จากตะกร้าลูกค้าร้าน</td><td class="s no" data-l="Solver">—</td><td class="l" data-l="LLM ช่วยได้เลย">embedding สำเร็จรูปหาสินค้าคล้ายกัน · เขียนเหตุผล "ซื้อคู่กับ"</td></tr><tr><td>Fraud Detection</td><td class="m" data-l="โมเดลข้อมูลร้าน">หาความผิดปกติ / จำแนก ตอบในเสี้ยววินาที</td><td class="s no" data-l="Solver">—</td><td class="l" data-l="LLM ช่วยได้เลย">สรุปเคสที่ถูกจับให้คนตรวจ (ไม่รันทุกธุรกรรม)</td></tr><tr><td>Fulfillment Optimization</td><td class="m" data-l="โมเดลข้อมูลร้าน">คาดเวลาส่ง (ETA)</td><td class="s" data-l="Solver">จัดเส้นทาง จัดกะ · queueing</td><td class="l" data-l="LLM ช่วยได้เลย">แชตบอตตอบว่าของถึงเมื่อไร จากค่า ETA</td></tr></tbody></table></div>
+  <p class="rule3"><b>ตัวเลข</b>มาจากโมเดลที่สอนด้วยข้อมูลร้าน · <i>แผน</i>มาจาก solver · <em>คำพูด</em>มาจาก LLM <span class="tag">ความเห็น</span><span class="en">Numbers from models trained on your data · plans from a solver · words from the LLM. "Build" means fit off-the-shelf libraries to your data, then measure and monitor them.</span></p>
+</section>
+
+<section>
+  <h2>ข้อควรระวัง<span class="en">Cautions</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">calendar_month</span>"ใหญ่ที่สุด" ต้องบอกว่าวัดอะไร</span><p>ข้อมูล Adobe ปี 2025 ยอดออนไลน์สหรัฐฯ วัน Cyber Monday สูงกว่า Black Friday ในไทย 11.11 และ 12.12 อาจสำคัญกว่า<span class="en">In US online spend (Adobe 2025), Cyber Monday beat Black Friday.</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">tune</span>ชื่อโมเดลไม่ใช่คำตอบ</span><p>ภาพบอกชื่อโมเดลให้เลือก แต่ไม่มีผลวัดหรือเคสบริษัท เริ่มจากโมเดลง่ายที่อธิบายได้<span class="en">Model names are options, not results.</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">storefront</span>A/B test หน้าร้านยากกว่าบนเว็บ</span><p>สุ่มลูกค้ารายคนไม่ได้ มักต้องเทียบรายสาขา และระวังแอบดูผลก่อนครบขนาดตัวอย่าง<span class="en">In stores you often test by branch, not by customer.</span></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้ · Do tomorrow</h3>
+    <div class="fields">
+      <div class="fd"><span>เลือก</span>โปรเจกต์เก่าหนึ่งชิ้นในพอร์ต</div>
+      <div class="fd"><span>เพิ่ม</span>ย่อหน้า "ข้อแนะนำทางธุรกิจ"</div>
+      <div class="fd"><span>ระบุ</span>ใครทำอะไร และวัดผลด้วยอะไร</div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">พอร์ตของคุณตอนนี้ มีโปรเจกต์ไหนที่จบด้วยการตัดสินใจจริงบ้าง<span class="en">Which project in your portfolio ends in a real decision?</span></p>
+  <p class="src">สรุปจากภาพ "5 Projects Every Data Analyst Should Have" และ "The Data Science Behind Black Friday" โดย Gowthami Peri (The Practical Data Scientist) · การจับคู่สองภาพ ฉาก 11.11 และตัวอย่างการเขียนเป็นการตีความและตัวอย่างสมมติของเรา · ตัวเลข Cyber Monday จาก Adobe (ธ.ค. 2025) · ตรวจเมื่อ 2 ธ.ค. 2026</p>
+</section>
+</main>
+
+</body>
+</html>

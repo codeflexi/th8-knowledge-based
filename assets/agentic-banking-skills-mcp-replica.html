@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bank Stack Skills MCP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec — two posters stacked (~860px), source colours fixed.
+   P1 Arosti Nahas: cream-grey ground; black title band with gold words; user icon top; main column = layer rows (label tile left gold or navy, 4 grey boxes right) joined by down arrows;
+     Model + Data side by side with a two-way arrow; gold "Response assembled" band; Compute row. Right column: navy Security pillar (4 boxes), navy GRC pillar (4 boxes). Author photo omitted.
+   P2 Kongara: brown title band; top panel cream "Agent Skills": user (left) → AI Agent + context window (centre) ↔ numbered arrows 1–6 → Skills Folder tree (right); result card 7; three pills.
+     Bottom panel pink "MCP": user → AI Agent (MCP client) + context window ↔ arrows 1–5 → MCP Server (Postgres, CRM, SaaS APIs); live answer card; pills. Closing star line. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e6e4df;color:#1f2937;font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+.en{display:block;font-size:.8em;opacity:.75;font-weight:400}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,3vw) 40px;display:grid;gap:28px}
+.intro{font-size:14px;color:#4b5563;margin:0}
+.poster{border-radius:6px;overflow:hidden;border:1px solid #c9c5bb}
+.credit{font-size:12.5px;color:#4b5563;padding:10px 16px;background:#fff;border-top:1px solid #d6d3cc}
+/* P1 */
+.p1{background:#eeece7;padding:16px 16px 20px}
+.tband{background:#141414;color:#fff;border-radius:10px;padding:12px 16px;text-align:center;font:700 clamp(19px,3.4vw,28px)/1.2 'Prompt',system-ui}
+.tband em{font-style:normal;color:#d4b46a}
+.tband .en{font-size:.6em;color:#ddd}
+.user{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0 6px;font-weight:600}
+.user .ms{font-size:40px;color:#1f3b63}
+.p1grid{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px}
+.col{display:grid;gap:4px}
+.down{text-align:center;color:#1f3b63;font-size:18px;line-height:1}
+.lyr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;background:var(--lb);padding:8px;border-radius:6px}
+.tile{background:var(--lt);color:#fff;border-radius:6px;padding:10px;font-weight:700;font-size:14px;display:flex;flex-direction:column;justify-content:center}
+.tile .en{font-size:.78em;opacity:.85}
+.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.boxes span{background:#fff;border-radius:6px;padding:6px;font-size:12.5px;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.boxes span .en{font-size:.88em}
+.gold{--lb:#e3d3a8;--lt:#9c7a2c}
+.navy{--lb:#cfd6e0;--lt:#1f3b63}
+.pairrow{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:6px;align-items:center}
+.pc{background:#cfd6e0;border-radius:6px;padding:8px}
+.pc .tile{margin-bottom:6px}
+.pc .boxes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tw{text-align:center;font-size:22px;color:#1f3b63}
+.resp{background:#a8822f;color:#fff;border-radius:999px;text-align:center;padding:8px;font-weight:700;font-size:14px}
+.pillar{background:#fff;border:2px solid #1f3b63;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pillar h3{margin:0;background:#1f3b63;color:#fff;font-size:15px;padding:10px;text-align:center}
+.pillar h3 .ms{display:block;margin:0 auto 4px;font-size:34px}
+.pillar>span{margin:6px 8px 0;background:#ecebe7;border-radius:4px;padding:8px 6px;text-align:center;font-size:12.5px;line-height:1.3}
+.pillar>span:last-child{margin-bottom:8px}
+.pillar>span .en{font-size:.88em}
+.pillars{display:grid;gap:14px;align-content:start}
+/* P2 */
+.p2{background:#f5ece3;padding:16px}
+.p2 .tband{background:#6b3a26;font-size:clamp(20px,3.6vw,30px)}
+.p2 .tband .en{color:#f1dccb}
+.panel{margin-top:14px;border-radius:12px;border:1.5px solid var(--pb);background:var(--pg);overflow:hidden}
+.panel>h2{margin:0;background:var(--ph);color:#fff;text-align:center;font-size:19px;padding:6px}
+.panel>h2 .en{display:inline;font-size:.75em;margin-left:6px}
+.pr{display:grid;grid-template-columns:120px 200px minmax(0,1fr) 170px;gap:10px;padding:12px;align-items:start}
+.usr{text-align:center;font-weight:700}
+.usr .bub{background:#fff;border:2px solid #3a2a22;border-radius:14px;padding:6px 8px;font-size:13px;font-weight:600;margin-bottom:8px}
+.usr .ms{font-size:40px;color:#2b5c9e}
+.res{margin-top:10px;background:#fff;border:1.5px solid #3a2a22;border-radius:8px;padding:8px;font-size:12.5px;text-align:left}
+.res b{display:block;font-size:13.5px}
+.agent{background:#fffaf4;border:1.5px solid #c9a98f;border-radius:12px;padding:10px;text-align:center}
+.agent .ms{font-size:28px;color:#2b5c9e}
+.agent b{display:block}
+.agent small{color:#6b5a50;font-size:12px}
+.cw{margin-top:8px;border:1.5px solid #c9a98f;border-radius:10px;padding:8px;text-align:left;background:var(--pg)}
+.cw h4{margin:0 0 6px;color:var(--ph);font-size:15px}
+.cw div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:12.5px;background:#fff;border:1px solid #e1c9b6;border-radius:6px;padding:5px;margin-top:5px}
+.nm{width:20px;height:20px;border-radius:50%;background:#1a1a1a;color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:700}
+.arrows{display:grid;gap:7px;font-size:13px}
+.arw{border-top:2px solid #3a2a22;padding-top:4px;position:relative;font-weight:600}
+.arw.back{border-top-style:solid}
+.arw::after{content:"▶";position:absolute;right:-4px;top:-10px;font-size:11px}
+.arw.back::after{content:"◀";right:auto;left:-4px}
+.arw .nm{margin-right:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips code{background:#fff;border:1.5px solid #c9a98f;border-radius:6px;padding:2px 6px;font-size:12px}
+.chips code.hl{background:#f6d9cf}
+.note{font-size:12px;color:#6b5a50}
+.tgt{background:#fff;border:1.5px solid #c9a98f;border-radius:12px;padding:10px;font-size:13px}
+.tgt h3{margin:0 0 6px;font-size:16px;text-align:center}
+.tgt h3 .ms{display:block;margin:0 auto 4px;font-size:30px;color:#2b5c9e}
+.tree{font:12.5px/1.6 ui-monospace,monospace;color:#7a3e22}
+.tgt .sys{display:grid;gap:5px}
+.tgt .sys span{border:1.5px solid #3a2a22;border-radius:6px;padding:3px 8px;display:flex;gap:6px;align-items:center}
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 12px 12px}
+.pills span{background:#fff;border:1.5px solid #3a2a22;border-radius:999px;padding:2px 10px;font-size:12.5px}
+.closer{margin-top:14px;background:#fffaf4;border:1.5px solid #c9a98f;border-radius:10px;padding:10px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.closer .ms{color:#d99a1e}
+@media(max-width:760px){.p1grid{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.lyr{grid-template-columns:minmax(0,1fr)}.boxes{grid-template-columns:repeat(2,minmax(0,1fr))}.pairrow{grid-template-columns:minmax(0,1fr)}.tw{display:none}
+ .pr{grid-template-columns:minmax(0,1fr)}.arw::after,.arw.back::after{display:none}}
+@media(max-width:460px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<main class="page">
+<p class="intro">ฉบับไทย–อังกฤษของสองภาพต้นฉบับ วางตามโครงและสีเดิม ไม่ใส่รูปบุคคล · Thai–English rebuild of two source images, same layout and colours, without author photos.</p>
+
+<section class="poster"><div class="p1">
+ <div class="tband"><em>สถาปัตยกรรม 8 ชั้น</em> ที่ขับเคลื่อน <em>AI agent ในธนาคาร</em> ปี 2026<span class="en">8-layer architecture powering agentic banking AI in 2026</span></div>
+ <div class="user"><span class="ms" aria-hidden="true">account_circle</span>ลูกค้า / พนักงานธนาคาร · Customer / Banker</div>
+ <div class="p1grid">
+  <div class="col">
+   <div class="down">▼</div>
+   <div class="lyr gold"><div class="tile">ชั้นแอปและช่องทาง<span class="en">Application &amp; Channel Layer</span></div><div class="boxes"><span>หน้าจอธนาคารที่มี agent<span class="en">Agent-Powered Banking Interfaces</span></span><span>การเงินฝังในบริการอื่น จัดชุดอัจฉริยะ<span class="en">Embedded Finance, Smart Bundling</span></span><span>co-pilot ให้พนักงาน contact centre<span class="en">Contact centre co-pilots for bankers</span></span><span>ปรับให้เข้ากับลูกค้าแต่ละคนแบบ real-time<span class="en">Real-time 1:1 personalization at scale</span></span></div></div>
+   <div class="down">▼</div>
+   <div class="lyr navy"><div class="tile">ชั้น AI Gateway<span class="en">AI Gateway Layer</span></div><div class="boxes"><span>ปิด PII ก่อนเรียกโมเดล<span class="en">PII redaction before model calls</span></span><span>คิดต้นทุนรายทีม จำกัดอัตรา<span class="en">Team Cost Attribution &amp; Rate Limits</span></span><span>log prompt/คำตอบ และนโยบาย<span class="en">Prompt/Response Logs &amp; Policy Controls</span></span><span>จุดควบคุมเดียวสำหรับเข้าถึงโมเดล<span class="en">Single control point for model access</span></span></div></div>
+   <div class="down">▼</div>
+   <div class="lyr gold"><div class="tile">ชั้น orchestration และ agent<span class="en">Orchestration &amp; Agent Layer</span></div><div class="boxes"><span>ประสาน agent หลายตัวในงานธนาคาร<span class="en">Multi-Agent Banking Orchestration</span></span><span>เชื่อมเครื่องมือและระบบด้วย MCP<span class="en">MCP-based tool and system integration</span></span><span>แตกงานตั้งแต่ต้นจนจบ<span class="en">End-to-End Task Decomposition</span></span><span>แยก agent ออกจาก ledger ของระบบหลัก<span class="en">Thin-Core Agent–Ledger Decoupling</span></span></div></div>
+   <div class="down">▼</div>
+   <div class="pairrow">
+    <div class="pc"><div class="tile" style="--lt:#1f3b63;background:#1f3b63">ชั้นโมเดล<span class="en">Model Layer</span></div><div class="boxes"><span>โมเดลพื้นฐาน + SLM ที่ปรับแต่ง<span class="en">Foundation models plus fine-tuned SLMs</span></span><span>โมเดลเฉพาะงานสินเชื่อ ทุจริต<span class="en">Domain models for underwriting, fraud</span></span><span>ทะเบียนความเสี่ยงโมเดลตาม SR 11-7<span class="en">Model risk inventory per SR 11-7</span></span><span>ลดความละเอียด INT8/INT4 เพื่อต้นทุน<span class="en">INT8/INT4 Quantization for Cost</span></span></div></div>
+    <div class="tw">⇄</div>
+    <div class="pc"><div class="tile" style="background:#1f3b63">ชั้นฐานข้อมูล<span class="en">Data Foundation Layer</span></div><div class="boxes"><span>data fabric รวมแบบ real-time<span class="en">Real-time unified data fabric</span></span><span>medallion ที่พร้อมสำหรับ AI<span class="en">AI-Ready Medallion Architecture</span></span><span>feature store เก็บสัญญาณใช้ซ้ำ<span class="en">Feature stores for reusable signals</span></span><span>CDC ป้อน inference สด<span class="en">CDC pipelines feeding live inference</span></span></div></div>
+   </div>
+   <div class="down">▼</div>
+   <div class="resp">ประกอบคำตอบ ส่งกลับผ่าน gateway ถึงผู้ใช้ · Response assembled - Returned via gateway to user</div>
+   <div class="down">▼</div>
+   <div class="lyr navy"><div class="tile">ชั้นประมวลผลและโครงสร้างพื้นฐาน<span class="en">Compute &amp; Infrastructure Layer</span></div><div class="boxes"><span>คลัสเตอร์ GPU/TPU สำหรับ inference<span class="en">GPU/TPU Clusters for Inference</span></span><span>confidential computing สำหรับข้อมูลอ่อนไหว<span class="en">Confidential Computing for Sensitive Data</span></span><span>ผสม hybrid cloud, VPC, on-prem<span class="en">Hybrid cloud, VPC, on-prem mix</span></span><span>ที่ตั้งข้อมูลกำหนดการ deploy<span class="en">Data Residency Drives Deployment</span></span></div></div>
+  </div>
+  <div class="pillars">
+   <div class="pillar"><h3><span class="ms" aria-hidden="true">shield_person</span>ชั้นความปลอดภัย<span class="en">Security Layer</span></h3><span>zero-trust ให้ตัวตนของ agent<span class="en">Zero-trust access for agent identities</span></span><span>tokenization ลดขอบเขต PCI DSS<span class="en">Tokenization for PCI DSS scope</span></span><span>ทดสอบโจมตี ป้องกัน prompt injection<span class="en">Adversarial testing, prompt-injection defenses</span></span><span>เข้ารหัสทั้งส่งและเก็บ<span class="en">Encryption in transit and at rest</span></span></div>
+   <div class="pillar"><h3><span class="ms" aria-hidden="true">account_balance</span>Governance, Risk &amp; Compliance<span class="en">ธรรมาภิบาล ความเสี่ยง และการปฏิบัติตาม</span></h3><span>คนในวงสำหรับการตัดสินใจผลกระทบสูง<span class="en">Human-in-the-loop for high-impact decisions</span></span><span>log อธิบายเหตุผลให้ผู้กำกับตรวจ<span class="en">Explainability logs for regulatory review</span></span><span>เช็กระดับ high-risk ตาม EU AI Act<span class="en">EU AI Act high-risk classification checks</span></span><span>เฝ้าดูโมเดลเพี้ยนต่อเนื่อง<span class="en">Continuous model monitoring for drift</span></span></div>
+  </div>
+ </div>
+</div><p class="credit">ฉบับไทยตามโครงและสีของ "8-layer architecture powering agentic banking AI in 2026" โดย Arosti Nahas (Think AI First) · ตัดรูปบุคคลและลายน้ำออก</p></section>
+
+<section class="poster"><div class="p2">
+ <div class="tband">AI Agents: Agent Skills กับ MCP อธิบายให้ชัด<span class="en">AI Agents: Agent Skills vs MCP: Clearly Explained</span></div>
+ <div class="panel" style="--pb:#c9a98f;--pg:#fbf3ea;--ph:#8a4b2a"><h2>Agent Skills<span class="en">ทักษะของ agent</span></h2>
+  <div class="pr">
+   <div class="usr"><div class="bub">ทำสไลด์ยอดขาย Q3<span class="en">Make a Q3 sales deck</span></div><span class="ms" aria-hidden="true">face</span><div>ผู้ใช้ · User</div><div class="res"><b>Q3 Sales Review</b>Q3_sales.pptx<span class="en"><span class="nm">7</span> ส่งไฟล์กลับ</span></div></div>
+   <div class="agent"><span class="ms" aria-hidden="true">smart_toy</span><b>AI Agent</b><small>Claude Code, Codex, …</small><div class="cw"><h4>หน้าต่างบริบท · Context window</h4><div><span class="nm">1</span><span>ชื่อ + คำอธิบาย skill<span class="en">Skill names + descriptions</span></span></div><div><span class="nm">4</span><span>pptx/SKILL.md เมื่อถูกเรียก<span class="en">on trigger</span></span></div><div><span class="nm">6</span><span>เฉพาะผลของสคริปต์<span class="en">Script output only</span></span></div></div></div>
+   <div class="arrows">
+    <div class="arw"><span class="nm">1</span>โหลดชื่อ + คำอธิบายของทุก skill<span class="en">Load name + description of every skill</span></div>
+    <div class="chips"><code>…</code><code class="hl">pptx: build decks</code><code>pdf: fill forms</code></div><p class="note" style="margin:0">ราว 100 token ต่อ skill อยู่ในบริบทเสมอ · ~100 tokens per skill, always in context</p>
+    <div class="arw"><span class="nm">3</span>งานตรงกับ pptx → อ่าน SKILL.md<span class="en">Task matches pptx → read its SKILL.md</span></div>
+    <div class="arw back"><span class="nm">4</span>คำแนะนำเต็มเข้าบริบท (&lt; 5k token)<span class="en">Full instructions enter context</span></div>
+    <div class="arw"><span class="nm">5</span><code>Python scripts/build_deck.py</code><span class="en">agent รันสคริปต์ที่แนบมา · Agent runs the bundled script</span></div>
+    <div class="arw back"><span class="nm">6</span>ส่งกลับมาเฉพาะผลของสคริปต์<span class="en">Only the script output comes back</span></div>
+   </div>
+   <div class="tgt"><h3><span class="ms" aria-hidden="true">folder_open</span>โฟลเดอร์ Skills<span class="en">Skills Folder on the agent's filesystem</span></h3><div class="tree">skills/<br>&nbsp;pptx/<br>&nbsp;&nbsp;SKILL.md<br>&nbsp;&nbsp;scripts/<br>&nbsp;&nbsp;templates/<br>&nbsp;pdf/<br>&nbsp;brand-guide/</div><p class="note">ชื่อ + คำอธิบายอยู่ใน frontmatter ของ SKILL.md · name + description in SKILL.md frontmatter</p></div>
+  </div>
+  <div class="pills"><span>โหลดเมื่อใช้ · On demand</span><span>อยู่กับ agent · Lives with agent</span><span>สอนวิธีทำ · Teaches HOW</span></div>
+ </div>
+ <div class="panel" style="--pb:#d9a3a3;--pg:#fbe9e7;--ph:#7d1f2a"><h2>MCP<span class="en">Model Context Protocol</span></h2>
+  <div class="pr">
+   <div class="usr"><div class="bub">ยอดขาย Q3 เท่าไร<span class="en">What were Q3 sales?</span></div><span class="ms" aria-hidden="true">face</span><div>ผู้ใช้ · User</div><div class="res"><b>✓ คำตอบสด · Live answer</b>รายได้ Q3: $4.2M เพิ่ม 12% QoQ<span class="en">Q3 revenue: $4.2M, up 12% QoQ</span></div></div>
+   <div class="agent"><span class="ms" aria-hidden="true">smart_toy</span><b>AI Agent</b><small>ทำหน้าที่เป็น MCP client · Acts as the MCP client</small><div class="cw"><h4>หน้าต่างบริบท · Context window</h4><div><span class="nm">2</span><span>schema ทุกเครื่องมือ โหลดตั้งแต่ต้น<span class="en">All tool schemas, loaded upfront</span></span></div><div><span class="nm">5</span><span>การเรียกเครื่องมือ + ผล JSON<span class="en">Tool call + JSON result</span></span></div></div></div>
+   <div class="arrows">
+    <div class="arw"><span class="nm">1</span>เริ่มต้น + tools/list<span class="en">Initialize + tools/list</span></div>
+    <div class="arw back"><span class="nm">2</span>รายการเครื่องมือ + JSON schema<span class="en">Available tools + JSON schemas</span></div>
+    <div class="chips"><code>query_sales</code><code>get_customer</code><code>send_email</code></div>
+    <div class="arw"><span class="nm">4</span>tools/call: <code>query_sales({"quarter": "Q3"})</code><span class="en">ชื่อเครื่องมือ · Tool name — อาร์กิวเมนต์ · Arguments</span></div>
+    <div class="arw back"><span class="nm">5</span>ผลเป็น JSON · result as JSON</div>
+    <div class="chips"><code>{"revenue": 4200000, "qoq": "+12%"}</code></div>
+   </div>
+   <div class="tgt"><h3><span class="ms" aria-hidden="true">power</span>MCP Server<span class="en">แยก process · separate process</span></h3><p class="note" style="text-align:center">เชื่อมระบบจริง · connects to live systems</p><div class="sys"><span><span class="ms" aria-hidden="true">database</span>Postgres</span><span><span class="ms" aria-hidden="true">dns</span>CRM</span><span><span class="ms" aria-hidden="true">language</span>SaaS APIs</span></div><p class="note">local (stdio) หรือ remote (HTTP)</p></div>
+  </div>
+  <div class="pills"><span>ข้อมูลสด · Live data</span><span>อยู่นอก agent · Runs outside agent</span><span>ให้การเข้าถึง · Gives Access</span></div>
+ </div>
+ <p class="closer"><span class="ms" aria-hidden="true">star</span><span>MCP ดึงตัวเลข Q3 แล้ว pptx Skill เปลี่ยนเป็นสไลด์<span class="en">MCP fetches the Q3 numbers, the pptx Skill turns them into the deck.</span></span></p>
+</div><p class="credit">ฉบับไทยตามโครงและสีของ "AI Agents: Agent Skills vs MCP: Clearly Explained" โดย Poornachandra Kongara · ตัดรูปบุคคลออก · ตัวเลข Q3 เป็นตัวอย่างของต้นฉบับ · โครงภาพทั้งสองเป็นงานออกแบบของผู้ทำต้นฉบับ หากเผยแพร่ต่อควรคงเครดิตไว้</p></section>
+</main>
+
+</body>
+</html>

@@ -144,6 +144,7 @@ Governance กับ Control Plane ต่างกันอย่างไร �
 5. ทดสอบ 60 วินาที → นโยบายหนึ่งข้อ: ใครเป็นเจ้าของ · บังคับใช้ที่ไหน · มีหลักฐานว่าได้ผลไหม
 
 ## เชื่อมโยง
+- [[2026-12-01-ai-guardrails-working-layers]] — ด่าน guardrail ที่ control plane ควรรวมไว้ตรงกลาง
 - [[2026-12-01-ai-theater-10-20-70-ai-native]] — สไลด์คุณกระทิง: Control System (supervisor) และ Bounded Authority
 - [[2026-12-01-supply-chain-agentic-architecture]] — ตัวอย่าง control plane เฉพาะซัพพลายเชน: tie-out, กักข้อมูลขาด, เพดาน PO
 - [[2026-12-01-ea-bpm-principles-in-ai-era]] — สังเคราะห์: หลักการนี้ในยุค AI ยังใช้ได้แค่ไหน
@@ -156,6 +157,9 @@ Governance กับ Control Plane ต่างกันอย่างไร �
 - [[2026-11-30-board-5-questions-ai-budget]] — ระดับความเสี่ยงของแอป
 
 ---
+- [[2026-12-01-agentic-sandbox-pattern]] — sandbox คือส่วน runtime control ของ control plane
+- [[2026-12-01-accountability-without-authority-ai-handoff]] — governance อยู่ส่วนกลาง การดำเนินงานกระจายได้
+- [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — governance กำหนด control plane บังคับใช้ ส่วน assurance พิสูจน์ว่าได้ผล
 
 ## ภาคผนวก
 

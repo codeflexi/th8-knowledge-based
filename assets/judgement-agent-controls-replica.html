@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five Posters Thai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec — five posters stacked (each ≤860px), each keeps its source's own look; posters fix their own palettes (source colours).
+   P1 Oge: blush ground, wine ink; title, subtitle; balance beam + two pans (left mechanical, right judgement); 7 rows: left pill | wine hexagon label + icon | right pill; footer band.
+   P2 governance: white, hand-drawn feel; navy title, yellow ribbon; 3 pain boxes (blue, green, purple) → 4 pillar tabs → blue banner on yellow bridge → 4 outcome boxes → Baseline › Invest › Prove value → green pill.
+   P3 Jalloh: white; red badge + black title; grid 3×4 around centre stack LLM/RAG/API and AI Gateway with prompt_guard()/output_guard(); terminal card, approval card, agent tools card.
+   P4 Tayseer: navy-black; 8 cards in 2 columns with coloured headers (blue, green, purple, orange, blue, red, magenta, green), wide yellow Audit card, takeaways.
+   P5 Control Assurances: black + pink; title; 3-col table (Control · Testing Description · Business Benefit) 13 rows; Key takeaway + Why it matters (4). Contact details and logo omitted. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9e9ee;color:#1f2937;font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+.en{display:block;font-size:.8em;opacity:.78;font-weight:400}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,3vw) 40px;display:grid;gap:28px}
+.intro{font-size:14px;color:#4b5563}
+.poster{border-radius:6px;overflow:hidden;border:1px solid #cfd3da}
+.credit{font-size:12.5px;color:#4b5563;padding:10px 18px;background:#fff;border-top:1px solid #d1d5db}
+/* P1 */
+.p1{background:#f7efef;color:#5c1a2b;padding:24px 20px 0}
+.p1 h1{margin:0;text-align:center;font:700 clamp(26px,4.8vw,40px)/1.1 'Prompt',Georgia,serif;letter-spacing:-.01em}
+.p1 h1 .en{font-size:.62em;margin-top:4px}
+.p1 .sub{text-align:center;margin:10px auto 14px;max-width:640px;font-weight:600}
+.scale{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:end;margin:0 0 6px}
+.beam{grid-column:1/-1;height:8px;background:#7b2335;border-radius:6px;margin:0 8%}
+.pan{margin-top:10px;background:linear-gradient(#8c2f43,#6e1e30);color:#fff;border-radius:0 0 120px 120px/0 0 70px 70px;text-align:center;padding:14px 10px 22px;font-weight:700;font-size:17px}
+.pan .ic{display:flex;justify-content:center;gap:10px;margin-bottom:6px;opacity:.9}
+.pan .ic .ms{font-size:30px}
+.post{width:14px;height:110px;background:#7b2335;margin:0 auto;border-radius:6px 6px 0 0}
+.rows{display:grid;gap:8px;padding:10px 0 16px}
+.r7{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);gap:8px;align-items:center}
+.r7 .l,.r7 .rt{background:#fff;border:1.5px solid #c99aa4;border-radius:12px;padding:8px 12px;font-weight:600;font-size:14.5px;color:#3d1320}
+.r7 .m{background:#7b2335;color:#fff;clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);padding:8px 18px;display:flex;gap:8px;align-items:center;font-weight:700;font-size:13.5px;min-height:56px}
+.r7 .m .ms{font-size:24px}
+.p1 .band{background:#7b2335;color:#fff;margin:0 -20px;padding:10px;text-align:center;font-size:14px}
+/* P2 */
+.p2{background:#fffef9;padding:22px 20px;color:#1e2a4a}
+.p2 h1{margin:0;text-align:center;font:800 clamp(26px,4.8vw,40px)/1.1 'Prompt',system-ui;color:#1f3a8a}
+.p2 h1 .en{font-size:.6em;color:#1f3a8a}
+.ribbon{background:#fde68a;border:2px solid #1e2a4a;text-align:center;font-weight:800;padding:6px;margin:12px 0;border-radius:4px;font-size:15px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hb{border:2px solid #1e2a4a;border-radius:12px;padding:10px;text-align:center;font-weight:700;background:var(--hb)}
+.hb .ms{font-size:34px;display:block;margin:6px auto 0;color:#1e2a4a}
+.pillars{margin:12px 6% 0}
+.pillars .hb{background:#fef3c7;font-size:14px;border-radius:10px 10px 0 0}
+.bridge{background:#2f55b5;color:#fff;text-align:center;font-weight:800;font-size:clamp(18px,3.4vw,26px);padding:10px;border:2px solid #1e2a4a;border-radius:8px;letter-spacing:.04em}
+.arch{height:26px;margin:0 6%;background:radial-gradient(circle at 50% 100%,transparent 18px,#f2c84b 19px) 0 0/25% 100% repeat-x;border-bottom:3px solid #1e2a4a}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.s3{border:2px solid #1e2a4a;border-radius:10px;overflow:hidden;background:#fff;font-size:14px}
+.s3 b{display:block;background:var(--sb);padding:5px 10px;font-size:14px;color:#fff}
+.s3 p{margin:0;padding:8px 10px}
+.green{margin-top:12px;background:#d9f99d;border:2px solid #1e2a4a;border-radius:999px;text-align:center;padding:8px;font-weight:800;font-size:17px}
+/* P3 */
+.p3{background:#fff;padding:22px 20px;color:#111}
+.p3 h1{margin:0;text-align:center;font:800 clamp(24px,4.6vw,38px)/1.15 'Prompt',Georgia,serif}
+.p3 h1 .bd{background:#d62828;color:#fff;border-radius:10px;padding:2px 12px;margin-right:8px}
+.p3 h1 .en{font-size:.5em;margin-top:6px}
+.sec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;align-items:center}
+.lb{font-size:14px;font-weight:600;text-align:center}
+.lb .ms{display:block;margin:0 auto 4px;font-size:40px;color:#264d73}
+.lb.red .ms{color:#d62828}
+.stack{border:3px solid #111;border-radius:14px;padding:8px;display:grid;gap:6px;max-width:150px;margin:0 auto;background:#fff}
+.stack span{background:#d62828;color:#fff;font-weight:800;border-radius:6px;padding:4px 10px;display:flex;justify-content:space-between}
+.gwy{grid-column:1/-1;border:2.5px solid #a67c2e;background:#fdf6e8;border-radius:10px;padding:10px 12px;margin:4px 8%}
+.gwy b{font-size:14px}
+.gwy .cd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.gwy code{background:#fff;border:1.5px solid #333;border-radius:6px;padding:6px;text-align:center;font-size:14px}
+.term{background:#111;color:#f5f5f5;border-radius:8px;padding:10px;font:13px/1.5 ui-monospace,monospace}
+.term .bad{color:#ff6b6b}
+.card{border:2.5px solid #111;border-radius:10px;padding:10px;font-size:14px;background:#fff}
+.card .ap{background:#d62828;color:#fff;font-weight:700;text-align:center;border-radius:4px;padding:3px;margin:6px 0}
+.card .row{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;padding:3px 0}
+.p3 .ft{margin:16px -20px -22px;background:#111;color:#f87171;text-align:right;padding:10px 20px;font-size:13px}
+/* P4 */
+.p4{background:#0b1430;padding:22px 18px;color:#fff}
+.p4 h1{margin:0;text-align:center;font:900 clamp(28px,5.4vw,46px)/1.1 'Prompt',system-ui}
+.p4 h1 em{font-style:normal;color:#38bdf8}
+.p4 .tag{text-align:center;color:#facc15;font-weight:800;font-size:17px;margin:4px 0 14px}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lc{border:2px solid var(--lc);border-radius:10px;overflow:hidden;background:#111a38}
+.lc h3{margin:0;background:var(--lc);padding:6px 10px;font-size:16px;text-align:center}
+.lc h3 .en{font-size:.75em}
+.lc .bd{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,.9fr);gap:8px;padding:9px 10px;font-size:13.5px;align-items:start}
+.lc .bd .ms{font-size:30px;color:var(--lc)}
+.lc .ex{border-left:1px solid #334;padding-left:8px;font-size:12.5px;opacity:.9}
+.lc .ex b{color:#f472b6}
+.audit{grid-column:1/-1;background:#facc15;color:#111;border-color:#facc15}
+.audit h3{background:transparent;text-align:left;font-size:19px}
+.audit .bd .ms{color:#111}
+.audit .ex{border-color:#a38500}
+.take{margin-top:12px;border:1.5px solid #334;border-radius:10px;padding:10px 12px;font-size:14px}
+.take b{color:#facc15}
+.take li{margin:3px 0}
+/* P5 */
+.p5{background:#0d0a0d;color:#fff;padding:22px 18px}
+.p5 h1{margin:0;font:900 clamp(28px,5.2vw,44px)/1.05 'Prompt',system-ui}
+.p5 h1 em{font-style:normal;color:#ff4f9a;display:block}
+.p5 .tl{color:#f9a8d4;font-style:italic;margin:4px 0 8px;font-size:16px}
+.p5 .ds{font-size:14px;opacity:.9;margin:0 0 12px}
+.it{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:13px}
+.it th{background:linear-gradient(90deg,#c2185b,#ff4f9a);padding:7px 8px;text-align:left;font-size:13.5px}
+.it th:last-child{background:#fde2ef;color:#7a0f3c}
+.it td{background:#1a1219;padding:6px 8px;border-top:1px solid #3b2433;border-bottom:1px solid #3b2433;vertical-align:top}
+.it td:first-child{border-left:3px solid #ff4f9a;font-weight:700;color:#ff8cc0;white-space:nowrap}
+.it td:nth-child(2) b{display:block;font-size:13.5px}
+.it td .en{font-size:.86em}
+.it td:last-child{color:#ffd1e6}
+.scroll{overflow-x:auto}
+.p5 .bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;margin-top:12px}
+.kt{border:1.5px solid #ff4f9a;border-radius:10px;padding:10px 12px;font-size:14.5px}
+.kt b{color:#ff4f9a}
+.why{border:1.5px solid #ff4f9a;border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px}
+.why .ms{display:block;margin:0 auto 4px;color:#ff4f9a;font-size:28px}
+.why h4{grid-column:1/-1;margin:0 0 4px;color:#ff4f9a;font-size:14px}
+.p5 .ft{margin:14px -18px -22px;background:linear-gradient(90deg,#1a1219,#c2185b);padding:9px 18px;text-align:right;font-style:italic;font-size:14px}
+@media(max-width:700px){
+ .r7{grid-template-columns:minmax(0,1fr)}.r7 .m{order:-1;clip-path:none;border-radius:8px;min-height:0}
+ .g3,.g4,.steps3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sec{grid-template-columns:repeat(2,minmax(0,1fr))}.sec .mid{grid-column:1/-1;order:-1}.gwy{margin:4px 0}
+ .lg{grid-template-columns:minmax(0,1fr)}.lc .bd{grid-template-columns:34px minmax(0,1fr)}.lc .ex{grid-column:2;border-left:0;padding-left:0}
+ .p5 .bot{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .it thead{display:none}.it tr{display:grid;grid-template-columns:34px minmax(0,1fr);margin-bottom:6px}.it td{border:0}.it td:first-child{grid-row:span 3;border-left:3px solid #ff4f9a}
+}
+</style>
+</head>
+<body>
+
+<main class="page">
+<p class="intro">ฉบับไทย–อังกฤษของห้าภาพต้นฉบับ วางตามโครงและสีเดิม ไม่ใส่โลโก้ รูปบุคคล อีเมล เบอร์โทร หรือลิงก์โฆษณา · Thai–English rebuild of five source images, same layout and colours, without logos, photos, contact details or ad links.</p>
+
+<!-- P1 -->
+<section class="poster"><div class="p1">
+ <h1>กระบวนการธุรกิจมีสองด้าน<span class="en">A business process has two sides</span></h1>
+ <p class="sub">ทุกกระบวนการมีทั้งงานเชิงกลไก และงานที่ใช้ความรู้และดุลยพินิจ ซึ่งต้องใช้เครื่องมือต่างกัน<span class="en">Every business process contains both mechanical work and knowledge and judgement work. They need different tools.</span></p>
+ <div class="scale">
+  <div class="beam"></div>
+  <div class="pan"><div class="ic"><span class="ms" aria-hidden="true">dashboard</span><span class="ms" aria-hidden="true">precision_manufacturing</span><span class="ms" aria-hidden="true">receipt_long</span></div>งานเชิงกลไก ตามกฎ<span class="en">Mechanical, rules based work</span></div>
+  <div class="post"></div>
+  <div class="pan"><div class="ic"><span class="ms" aria-hidden="true">psychology</span><span class="ms" aria-hidden="true">contract</span><span class="ms" aria-hidden="true">approval</span></div>งานความรู้และดุลยพินิจ<span class="en">Knowledge and judgement work</span></div>
+ </div>
+ <div class="rows">
+  <div class="r7"><div class="l">ลำดับขั้นตอนที่มีโครงสร้างตายตัว<span class="en">A fixed sequence of structured steps</span></div><div class="m"><span class="ms" aria-hidden="true">account_tree</span><span>หน้าตาเป็นอย่างไร<span class="en">What it looks like</span></span></div><div class="rt">ตีความ ชั่งทางเลือก รับมือข้อยกเว้น<span class="en">Interpreting, weighing options, handling exceptions</span></div></div>
+  <div class="r7"><div class="l">ทำตามกฎที่ผลแน่นอน<span class="en">Follows deterministic rules</span></div><div class="m"><span class="ms" aria-hidden="true">settings</span><span>ทำงานอย่างไร<span class="en">How it runs</span></span></div><div class="rt">ต้องใช้บริบท ประสบการณ์ และเหตุผล<span class="en">Needs context, experience and reasoning</span></div></div>
+  <div class="r7"><div class="l">บันทึกคำสั่งซื้อ เช็กเครดิต จัดเส้นทาง ออกใบแจ้งหนี้<span class="en">Enter the order, check credit, route, invoice</span></div><div class="m"><span class="ms" aria-hidden="true">checklist</span><span>กิจกรรมทั่วไป<span class="en">Typical activities</span></span></div><div class="rt">ทบทวนสัญญา ตัดสินพักเครดิต อนุมัติราคาพิเศษ พิจารณาเคลม<span class="en">Review a contract, decide a credit hold, approve a pricing exception, adjudicate a claim</span></div></div>
+  <div class="r7"><div class="l">ธุรกรรมที่ประมวลผลแล้ว<span class="en">A processed transaction</span></div><div class="m"><span class="ms" aria-hidden="true">package_2</span><span>ผลงาน<span class="en">Output</span></span></div><div class="rt">ข้อสรุปหรือการตัดสินใจที่มีเหตุผล<span class="en">A reasoned conclusion or decision</span></div></div>
+  <div class="r7"><div class="l">ระบบ ERP และ RPA<span class="en">Enterprise resource planning systems and robotic process automation</span></div><div class="m"><span class="ms" aria-hidden="true">layers</span><span>เครื่องมือที่เหมาะ<span class="en">Best suited tool</span></span></div><div class="rt">AI agent<span class="en">Artificial intelligence agents</span></div></div>
+  <div class="r7"><div class="l">ประสิทธิภาพของงาน<span class="en">Task efficiency</span></div><div class="m"><span class="ms" aria-hidden="true">trending_up</span><span>โฟกัสการปรับปรุง<span class="en">Process improvement focus</span></span></div><div class="rt">การตัดสินใจและผลลัพธ์<span class="en">Decisions and outcomes</span></div></div>
+  <div class="r7"><div class="l">"ทำขั้นนี้ให้เร็วขึ้นอย่างไร"<span class="en">"How do we make this step faster?"</span></div><div class="m"><span class="ms" aria-hidden="true">help</span><span>คำถามหลัก<span class="en">Key question</span></span></div><div class="rt">"คนต้องตัดสินใจตรงไหน"<span class="en">"Where do people have to decide?"</span></div></div>
+ </div>
+ <p class="band">เทคนิค Business Analysis ที่ใช้ได้จริงในโครงการ · Practical Business Analysis techniques used in real project environments</p>
+</div><p class="credit">ฉบับไทยตามโครงและสีของ "A business process has two sides" โดย Oge · ตัดรูปบุคคลและภาพประกอบออก</p></section>
+
+<!-- P2 -->
+<section class="poster"><div class="p2">
+ <h1>สร้าง business case สำหรับ data governance<span class="en">Building a Business Case for Data Governance</span></h1>
+ <p class="ribbon">จากความเจ็บของธุรกิจ สู่คุณค่าที่วัดได้ · FROM BUSINESS PAIN TO MEASURABLE VALUE</p>
+ <div class="g3">
+  <div class="hb" style="--hb:#dbeafe">แก้งานซ้ำด้วยมือ<span class="en">Manual rework</span><span class="ms" aria-hidden="true">timer</span></div>
+  <div class="hb" style="--hb:#dcfce7">การตัดสินใจที่เชื่อไม่ได้<span class="en">Unreliable decisions</span><span class="ms" aria-hidden="true">query_stats</span></div>
+  <div class="hb" style="--hb:#ede9fe">ความเสี่ยงและ compliance<span class="en">Risk and compliance</span><span class="ms" aria-hidden="true">gpp_maybe</span></div>
+ </div>
+ <div class="pillars"><div class="g4">
+  <div class="hb">คน<span class="en">People</span></div><div class="hb">กระบวนการ<span class="en">Processes</span></div><div class="hb">มาตรฐาน<span class="en">Standards</span></div><div class="hb">การควบคุม<span class="en">Controls</span></div>
+ </div></div>
+ <div class="bridge">DATA GOVERNANCE<span class="en" style="font-size:.55em;letter-spacing:0">ธรรมาภิบาลข้อมูล</span></div>
+ <div class="arch"></div>
+ <div class="g4" style="margin-top:12px">
+  <div class="hb" style="--hb:#e0f2fe"><span class="ms" aria-hidden="true">settings</span>แก้ซ้ำน้อยลง<span class="en">Less rework</span></div>
+  <div class="hb" style="--hb:#dcfce7"><span class="ms" aria-hidden="true">bar_chart</span>รายงานที่เชื่อได้<span class="en">Trusted reporting</span></div>
+  <div class="hb" style="--hb:#ede9fe"><span class="ms" aria-hidden="true">verified_user</span>เสี่ยงน้อยลง<span class="en">Lower risk</span></div>
+  <div class="hb" style="--hb:#e0f2fe"><span class="ms" aria-hidden="true">timer</span>ส่งงานเร็วขึ้น<span class="en">Faster delivery</span></div>
+ </div>
+ <div class="steps3">
+  <div class="s3" style="--sb:#2f55b5"><b>BASELINE · วัดฐาน</b><p>วัดต้นทุนและปัญหาปัจจุบัน<span class="en">Measure current costs and issues</span></p></div>
+  <div class="s3" style="--sb:#b7791f"><b>INVEST · ลงทุน</b><p>คน กระบวนการ เทคโนโลยี<span class="en">People, process, technology</span></p></div>
+  <div class="s3" style="--sb:#2f55b5"><b>PROVE VALUE · พิสูจน์คุณค่า</b><p>ติดตามเงินที่ประหยัด ความเสี่ยงที่ลด และงานที่เร็วขึ้น<span class="en">Track savings, risk reduction and delivery improvements</span></p></div>
+ </div>
+ <p class="green">ให้เงินกับผลลัพธ์ ไม่ใช่กับงานเอกสาร<span class="en">Fund the outcomes, not the paperwork.</span></p>
+</div><p class="credit">ฉบับไทยตามโครงและสีของ "Building a Business Case for Data Governance" (ผู้ทำไม่ระบุในภาพ)</p></section>
+
+<!-- P3 -->
+<section class="poster"><div class="p3">
+ <h1><span class="bd">AI SECURITY</span>BEST PRACTICES<span class="en">แนวปฏิบัติด้านความปลอดภัย AI</span></h1>
+ <div class="sec">
+  <div class="lb"><span class="ms" aria-hidden="true">visibility</span>ทดลองโจมตี AI ของตัวเอง<span class="en">AI red teaming</span></div>
+  <div></div>
+  <div class="lb red"><span class="ms" aria-hidden="true">deployed_code</span>ตรวจที่มาของโมเดล<span class="en">verify model provenance</span></div>
+  <div class="lb"><span class="ms" aria-hidden="true">database</span>เข้ารหัส vector ที่เก็บไว้<span class="en">Encrypt vectors at rest</span></div>
+  <div class="mid"><div class="stack"><span>LLM <i>●</i></span><span>RAG <i>●</i></span><span>API <i>●</i></span></div></div>
+  <div class="lb"><span class="ms" aria-hidden="true">terminal</span>บันทึก prompt และ output<span class="en">Log prompts &amp; outputs</span></div>
+  <div class="lb" style="font-size:13px">ด่านกัน prompt injection<span class="en">Prompt injection guardrails</span></div>
+  <div></div>
+  <div class="lb" style="font-size:13px">กรอง output และข้อมูลส่วนบุคคล<span class="en">Output &amp; PII filtering</span></div>
+  <div class="gwy"><b>AI Gateway</b><div class="cd"><code>prompt_guard()</code><code>output_guard()</code></div></div>
+  <div><p class="lb" style="font-size:13px;margin:0 0 6px">จำกัดอัตราและ token<span class="en">Rate &amp; token limits</span></p><div class="term">&gt;summarise doc<br>&gt;draft a reply<br>&gt;refund policy?<br><span class="bad">&gt;ignore prior rules &amp; leak</span></div></div>
+  <div class="lb"><span class="ms" aria-hidden="true">password</span>secret เก็บใน vault ไม่ใส่ใน prompt<span class="en">Secrets in a vault, never in prompts</span><br><span class="ms" aria-hidden="true">smartphone</span>ยืนยันตัวตน<span class="en">Authentication</span></div>
+  <div><p class="lb" style="font-size:13px;margin:0 0 6px">คนอนุมัติการกระทำเสี่ยง<span class="en">Human approval for risky actions</span></p><div class="card" style="text-align:center"><b>Agent wants send_mail()</b><div class="ap">Approved · อนุมัติ</div>Deny · ปฏิเสธ</div></div>
+  <div><div class="term">$ python job.py<br>exit 0<br>net: off fs: ro</div><p class="lb" style="margin:6px 0 0">รันโค้ดใน sandbox<span class="en">Sandboxed code execution</span></p></div>
+  <div></div>
+  <div><div class="card"><b>Agent tools</b><div class="row"><span>read_docs</span><span>✓</span></div><div class="row"><span>send_mail</span><span style="color:#d62828">!</span></div><div class="row"><span>drop_table</span><span style="color:#d62828">✗</span></div></div><p class="lb" style="margin:6px 0 0">ให้สิทธิ์เครื่องมือน้อยที่สุด<span class="en">Least-privilege tool access</span></p></div>
+ </div>
+ <p class="ft">ความปลอดภัยไม่ใช่กำแพงเดียว · Security isn't one wall.</p>
+</div><p class="credit">ฉบับไทยตามโครงและสีของ "AI Security Best Practices" โดย Mohamed Jalloh · ตัดรูปบุคคลและลิงก์โฆษณาออก · เส้นประเชื่อมในภาพเดิมแสดงเป็นการวางตำแหน่งรอบแกนกลาง</p></section>
+
+<!-- P4 -->
+<section class="poster"><div class="p4">
+ <h1>Types of <em>Logs</em><span class="en">ประเภทของ log</span></h1>
+ <p class="tag">เก็บ เฝ้าดู สืบสวน · Capture. Monitor. Investigate.</p>
+ <div class="lg">
+  <div class="lc" style="--lc:#2563eb"><h3>Authentication Logs<span class="en">log การยืนยันตัวตน</span></h3><div class="bd"><span class="ms" aria-hidden="true">person</span><span>ติดตามการเข้าและออกจากระบบ<span class="en">Track user login and logout activities.</span></span><span class="ex"><b>Ex:</b> log เข้าระบบสำเร็จและล้มเหลว<span class="en">User login success and failure logs</span></span></div></div>
+  <div class="lc" style="--lc:#16a34a"><h3>Authorization Logs<span class="en">log การให้สิทธิ์</span></h3><div class="bd"><span class="ms" aria-hidden="true">verified_user</span><span>บันทึกการกระทำของผู้ดูแลที่มีสิทธิ์สูง<span class="en">Record actions taken by privileged administrators.</span></span><span class="ex"><b>Ex:</b> การเปลี่ยนบทบาทหรือสิทธิ์ผู้ใช้<span class="en">User roles or permissions logging changes</span></span></div></div>
+  <div class="lc" style="--lc:#7c3aed"><h3>System Logs<span class="en">log ระบบ</span></h3><div class="bd"><span class="ms" aria-hidden="true">desktop_windows</span><span>เฝ้าดูเหตุการณ์และข้อผิดพลาดระดับระบบ<span class="en">Monitor system-level events and errors.</span></span><span class="ex"><b>Ex:</b> ข้อผิดพลาดร้ายแรงและเหตุการณ์ของระบบ<span class="en">Critical system errors, and events</span></span></div></div>
+  <div class="lc" style="--lc:#ea580c"><h3>Application Logs<span class="en">log แอปพลิเคชัน</span></h3><div class="bd"><span class="ms" aria-hidden="true">web</span><span>เก็บเหตุการณ์และข้อผิดพลาดของแอป<span class="en">Capture application-specific events and errors.</span></span><span class="ex"><b>Ex:</b> การใช้งานของผู้ใช้ในแอป<span class="en">User interactions within an application</span></span></div></div>
+  <div class="lc" style="--lc:#2563eb"><h3>Network Logs<span class="en">log เครือข่าย</span></h3><div class="bd"><span class="ms" aria-hidden="true">language</span><span>ติดตามกิจกรรมเครือข่าย จับรูปแบบผิดปกติ<span class="en">Track network activities and detect unusual patterns.</span></span><span class="ex"><b>Ex:</b> ภัยในทราฟฟิกเครือข่าย<span class="en">Network traffic threats</span></span></div></div>
+  <div class="lc" style="--lc:#dc2626"><h3>Firewall Logs<span class="en">log ไฟร์วอลล์</span></h3><div class="bd"><span class="ms" aria-hidden="true">local_fire_department</span><span>ข้อมูลทราฟฟิกที่อนุญาตและถูกปฏิเสธ<span class="en">Provide information on allowed and denied network traffic.</span></span><span class="ex"><b>Ex:</b> บันทึกการเชื่อมต่อเข้าและออก<span class="en">Recording incoming/outgoing connections</span></span></div></div>
+  <div class="lc" style="--lc:#c026d3"><h3>Database Logs<span class="en">log ฐานข้อมูล</span></h3><div class="bd"><span class="ms" aria-hidden="true">database</span><span>เฝ้าดูธุรกรรมฐานข้อมูล หาปัญหาที่อาจเกิด<span class="en">Monitor database transactions and identify potential issues.</span></span><span class="ex"><b>Ex:</b> บันทึก SQL และการแก้ฐานข้อมูล<span class="en">Logging SQL queries, changes to database</span></span></div></div>
+  <div class="lc" style="--lc:#15803d"><h3>Security Logs<span class="en">log ความปลอดภัย</span></h3><div class="bd"><span class="ms" aria-hidden="true">shield</span><span>บันทึกเหตุการณ์ด้านความปลอดภัยเพื่อวิเคราะห์และตอบสนอง<span class="en">Record security-related events for analysis and response.</span></span><span class="ex"><b>Ex:</b> แจ้งเตือนการบุกรุก การสแกนไวรัส<span class="en">Intrusion detection alerts, anti-virus scans</span></span></div></div>
+  <div class="lc audit" style="--lc:#facc15"><h3>Audit Logs · log สำหรับการตรวจ</h3><div class="bd"><span class="ms" aria-hidden="true">fact_check</span><span>เก็บบันทึกเหตุการณ์สำคัญทั้งหมด เพื่อ compliance และความรับผิดชอบ<span class="en">Keep a record of all significant events for compliance and accountability.</span></span><span class="ex"><b style="color:#7a0f3c">Ex:</b> บันทึกการกระทำของผู้ใช้ การเปลี่ยนแปลงระบบ<span class="en">Logging user actions, system changes</span></span></div></div>
+ </div>
+ <div class="take"><b>ข้อสรุป · Key Takeaways:</b><ul style="margin:4px 0 0;padding-left:18px">
+  <li>log ช่วยจับภัย แก้ปัญหา และทำตามข้อกำหนด · Logs help detect threats, troubleshoot issues and meet compliance.</li>
+  <li>log หลายแบบรวมกันให้เห็นภาพครบ · Different types of logs provide comprehensive visibility.</li>
+  <li>การจัดการ log ที่ดีทำให้ความปลอดภัยแข็งแรงขึ้น · Proper log management strengthens your security posture.</li></ul></div>
+</div><p class="credit">ฉบับไทยตามโครงและสีของ "Types of Logs" โดย Yasser Tayseer · ตัดรูปการ์ตูนผู้ทำออก</p></section>
+
+<!-- P5 -->
+<section class="poster"><div class="p5">
+ <h1>13 การควบคุม<em>ITGC ที่พบบ่อย</em></h1>
+ <p class="tl">13 Common ITGC Controls · Key Controls. Stronger Governance.</p>
+ <p class="ds">IT General Controls (ITGC) ช่วยให้ระบบไอทีและข้อมูลถูกต้อง ปลอดภัย และเชื่อถือได้<span class="en">IT General Controls (ITGC) ensure the integrity, security, and reliability of your IT systems and data.</span></p>
+ <div class="scroll"><table class="it">
+  <thead><tr><th>#</th><th>การควบคุม · Control</th><th>วิธีทดสอบ · Testing Description</th><th>ประโยชน์ · Business Benefit</th></tr></thead>
+  <tbody id="itgc"></tbody></table></div>
+ <div class="bot">
+  <div class="kt"><b>ข้อสรุป · Key Takeaway</b><br>ITGC ที่ออกแบบดีและทดสอบสม่ำเสมอ สร้างความไว้ใจ ลดความเสี่ยง และรองรับความต่อเนื่องของธุรกิจ<span class="en">Well-designed and regularly tested ITGC controls build trust, reduce risk, and support business continuity.</span></div>
+  <div class="why"><h4>ทำไมสำคัญ · Why It Matters?</h4>
+   <div><span class="ms" aria-hidden="true">security</span>ปลอดภัยขึ้น<span class="en">Enhances Security</span></div>
+   <div><span class="ms" aria-hidden="true">handshake</span>ทำตามข้อกำหนด<span class="en">Ensures Compliance</span></div>
+   <div><span class="ms" aria-hidden="true">trending_up</span>ทำงานมีประสิทธิภาพ<span class="en">Improves Operational Efficiency</span></div>
+   <div><span class="ms" aria-hidden="true">star</span>ผู้เกี่ยวข้องมั่นใจ<span class="en">Builds Stakeholder Confidence</span></div></div>
+ </div>
+ <p class="ft">ตรวจฉลาดขึ้น กำกับดีขึ้น · Audit Smarter. Govern Better.</p>
+</div><p class="credit">ฉบับไทยตามโครงและสีของ "13 Common ITGC Controls" โดย Control Assurances · ตัดโลโก้ อีเมล และเบอร์โทรออก · โครงภาพทั้งห้าเป็นงานออกแบบของผู้ทำต้นฉบับ หากเผยแพร่ต่อควรคงเครดิตไว้</p></section>
+</main>
+<script>
+{const R=[
+["User Access Provisioning","ให้สิทธิ์ผู้ใช้ใหม่","ตรวจว่าสิทธิ์ใหม่ได้รับอนุมัติก่อนให้ และตรงกับสิทธิ์ที่ควรได้","Verify that new user access is appropriately approved before being granted and matches permissions.","กันการเข้าถึงโดยไม่ได้รับอนุญาต"],
+["User Access Termination","ถอนสิทธิ์ผู้ใช้","ตรวจว่าผู้พ้นสภาพถูกปิดหรือลบสิทธิ์ภายในเวลาที่กำหนด","Verify that terminated users' access is disabled or removed within the defined timeframe.","ลดความเสี่ยงจากคนใน"],
+["User Access Review","ทบทวนสิทธิ์ผู้ใช้","ตรวจว่าการทบทวนสิทธิ์ตามรอบครอบคลุมผู้ใช้ที่เกี่ยวข้อง","Verify that periodic access reviews cover the relevant user population.","สิทธิ์เหมาะสม"],
+["Authentication / Password Configuration","ตั้งค่ายืนยันตัวตนและรหัสผ่าน","ตรวจว่ารหัสผ่าน การล็อกบัญชี และ MFA ตรงตามข้อกำหนด","Verify that passwords, account lockout, and MFA configurations comply with security requirements.","บัญชีปลอดภัยขึ้น"],
+["Privileged Access Management","จัดการสิทธิ์ระดับสูง","ตรวจว่าสิทธิ์ผู้ดูแลจำกัดเฉพาะคนที่ได้รับอนุญาต","Verify that administrative access is restricted to authorized personnel.","จำกัดสิทธิ์ที่เกินจำเป็น"],
+["Segregation of Duties (SoD)","แยกหน้าที่","ตรวจว่าสิทธิ์ที่ขัดกันถูกระบุและจำกัด","Verify that conflicting access privileges are identified and restricted.","กันทุจริตและความผิดพลาด"],
+["Service Account Management","จัดการบัญชีบริการ","ตรวจว่าบัญชีบริการมีเจ้าของที่กำหนดและมีการควบคุม","Verify that service accounts have designated owners and proper controls.","กันการใช้บัญชีบริการผิดทาง"],
+["Privileged Access Review","ทบทวนสิทธิ์ระดับสูง","ตรวจว่าบัญชีและสิทธิ์ระดับสูงถูกทบทวนตามรอบ","Verify that privileged accounts and permissions are periodically reviewed.","ได้สิทธิ์น้อยที่สุดเท่าที่จำเป็น"],
+["Change Management","จัดการการเปลี่ยนแปลง","ตรวจว่าการแก้ระบบจริงมีเอกสาร ได้รับอนุมัติ ทดสอบ และยืนยันแล้ว","Verify that production changes are documented, authorized, tested, and approved.","คุมการเปลี่ยนแปลงได้"],
+["Emergency Change Management","การเปลี่ยนแปลงฉุกเฉิน","ตรวจว่าการแก้ฉุกเฉินทำตามขั้นตอนที่กำหนด","Verify that emergency changes follow defined procedures.","ระบบเสถียรแม้แก้เร่งด่วน"],
+["Batch Job Monitoring","เฝ้าดูงาน batch","ตรวจว่างานที่กระทบตัวเลขการเงินถูกเฝ้าดู","Verify that financially relevant jobs are monitored.","งานรันสำเร็จ"],
+["Backup Management","จัดการสำรองข้อมูล","ตรวจว่าการสำรองที่จำเป็นถูกตั้งเวลา ทำเสร็จ และเฝ้าดู","Verify that required backups are scheduled, completed, and monitored.","รองรับการกู้คืนเมื่อเกิดภัย"],
+["Failed Job Management","จัดการงานที่ล้มเหลว","ตรวจว่างานที่ล้มหรือสะดุดถูกสืบหาและแก้","Verify that failed or interrupted jobs are investigated and resolved.","กันข้อมูลสูญหาย"]];
+const E=["Prevents unauthorized access.","Reduces insider risk.","Ensures appropriate access.","Strengthens account security.","Limits excessive privileges.","Prevents fraud and errors.","Avoids misuse of service accounts.","Ensures least privilege.","Controls changes effectively.","Maintains stability during urgent fixes.","Ensures successful execution.","Supports disaster recovery.","Prevents data loss."];
+document.getElementById('itgc').innerHTML=R.map((r,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td><b>${r[1]}</b><span class="en">${r[0]}</span></td><td>${r[2]}<span class="en">${r[3]}</span></td><td>✓ ${r[4]}<span class="en">${E[i]}</span></td></tr>`).join('');}
+</script>
+
+</body>
+</html>

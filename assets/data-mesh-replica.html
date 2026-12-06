@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Mesh Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (source: light, ~800x800, 4-column grid top to bottom)
+   title centred, "Data Mesh" blue, blue swoosh under
+   r1: 4 principle cards (blue / green / purple / orange), icon left of coloured title, text below
+   r2: lavender band "Federated Computational Governance" + 5 items split by |
+   r3: 4 purple dashed down arrows
+   r4: 4 domain columns, each: coloured header bar (icon + name), sources box (icons), brace, Ingest & Transform (gear), arrow, solid product box (db icon, title, sub)
+   r5: L-connectors from Sales and Finance products into pill "Cross-Domain Product Reuse" (cols 2-3)
+   r6: green band "Published Data Products & Catalog" + 5 items
+   r7: 4 green down arrows; r8: 4 consumer boxes (blue icon); r9: blue-grey band "Self-Serve Data Platform" + 9 items */
+:root{--bg:#ffffff;--paper:#ffffff;--ink:#14213d;--muted:#4c5672;--rule:#d4dbe8;
+ --bl:#1f63c6;--bls:#e7f0fc;--blb:#a9c6ef;--gr:#1d8a3e;--grs:#e6f5ea;--grb:#a8d8b5;--pu:#6b3fc6;--pus:#f0eafc;--pub:#c9b6f0;--or:#e9780f;--ors:#fdf0e1;--orb:#f3c48f;--sl:#eef2f8}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f131c;--paper:#171e2b;--ink:#e6eaf3;--muted:#a3acc2;--rule:#2c3549;
+ --bl:#8db4f5;--bls:#172a48;--blb:#2f4f86;--gr:#78d49a;--grs:#12301f;--grb:#2c6640;--pu:#bfa5f6;--pus:#241c3e;--pub:#4b3a80;--or:#f3a85c;--ors:#35230f;--orb:#7a4a1c;--sl:#1a2231; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f131c;--paper:#171e2b;--ink:#e6eaf3;--muted:#a3acc2;--rule:#2c3549;
+ --bl:#8db4f5;--bls:#172a48;--blb:#2f4f86;--gr:#78d49a;--grs:#12301f;--grb:#2c6640;--pu:#bfa5f6;--pus:#241c3e;--pub:#4b3a80;--or:#f3a85c;--ors:#35230f;--orb:#7a4a1c;--sl:#1a2231; color-scheme: dark; }
+*{box-sizing:border-box;min-width:0}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 "Google Sans","Prompt",system-ui,sans-serif;margin:0}
+.rep{max-width:1100px;margin:0 auto;padding:22px max(2vw,16px) 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+.full{grid-column:1/-1}
+.en{display:block;font-size:.8em;color:var(--muted);font-weight:400}
+h1{grid-column:1/-1;text-align:center;margin:0;font-size:38px;line-height:1.1;font-weight:800}
+h1 em{font-style:normal;color:var(--bl)}
+h1 .en{font-size:15px;margin-top:6px}
+.sw{grid-column:1/-1;justify-self:center;width:300px;height:8px;border-bottom:4px solid var(--bl);border-radius:0 0 50% 50%;margin-top:-10px}
+.pc{border-radius:12px;border:1.5px solid var(--rule);padding:12px;display:grid;gap:6px;align-content:start}
+.pc h3{margin:0;display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:center;font-size:18px;line-height:1.15}
+.pc h3 .ms{font-size:36px}
+.pc h3 .en{font-size:12.5px}
+.pc p{margin:0;font-size:13.5px}
+.c-bl{background:var(--bls);border-color:var(--blb)}.c-bl h3{color:var(--bl)}
+.c-gr{background:var(--grs);border-color:var(--grb)}.c-gr h3{color:var(--gr)}
+.c-pu{background:var(--pus);border-color:var(--pub)}.c-pu h3{color:var(--pu)}
+.c-or{background:var(--ors);border-color:var(--orb)}.c-or h3{color:var(--or)}
+.band{border-radius:12px;border:1.5px solid var(--rule);padding:10px 14px;text-align:center}
+.band h2{margin:0;display:flex;justify-content:center;align-items:center;gap:10px;font-size:23px;flex-wrap:wrap}
+.band h2 .ms{font-size:34px}
+.band h2 .en{flex-basis:100%;font-size:13px}
+.band .it{margin-top:6px;display:flex;justify-content:center;flex-wrap:wrap;gap:2px 0;font-size:13.5px}
+.band .it span{padding:0 12px;border-left:1.5px solid var(--muted)}
+.band .it span:first-child{border-left:none}
+.band .it small{display:block;color:var(--muted);font-size:11.5px}
+.gov{background:var(--pus);border-color:var(--pub)}.gov h2{color:var(--pu)}
+.cat{background:var(--grs);border-color:var(--grb)}.cat h2{color:var(--gr)}
+.plat{background:var(--sl);border-color:var(--blb)}.plat h2{color:var(--ink)}.plat h2 .ms{color:var(--bl)}
+.dn{text-align:center;font-size:26px;line-height:1}
+.dn.pu{color:var(--pu)}.dn.gr{color:var(--gr)}
+.dm{border:2px solid var(--rule);border-radius:12px;overflow:hidden;display:grid;gap:8px;padding-bottom:10px;background:var(--paper)}
+.dm>h3{margin:0;color:#fff;padding:8px 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+.dm>h3 .ms{font-size:24px}
+.dm>h3 small{font-weight:400;opacity:.9;font-size:12px;margin-left:auto}
+@dark{.dm>h3{color:#0e1420}}
+.sources{margin:0 10px;border:1.5px solid var(--rule);border-radius:8px;padding:6px;display:flex;justify-content:space-around;gap:4px;text-align:center;font-size:12.5px;font-weight:600}
+.sources div{display:grid;justify-items:center;gap:2px}
+.sources .ms{font-size:24px}
+.brace{margin:-6px 18px 0;height:10px;border:2px solid var(--muted);border-top:none;border-radius:0 0 10px 10px;opacity:.6}
+.ing{margin:0 18px;border:1.5px solid var(--rule);border-radius:8px;padding:6px;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:6px;font-weight:600;font-size:13.5px;line-height:1.2}
+.ing .ms{font-size:24px}
+.ing .en{font-size:11px}
+.dar{text-align:center;color:var(--muted);font-size:20px;margin:-6px 0}
+.prod{margin:0 10px;border-radius:9px;color:#fff;padding:8px;display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px;align-items:center}
+.prod .ms{font-size:30px}
+.prod b{font-size:15px;line-height:1.15;display:block}
+.prod small{display:block;font-size:11.5px;opacity:.92}
+@dark{.prod{color:#0e1420}}
+.d-bl{border-color:var(--blb)}.d-bl>h3,.d-bl .prod{background:var(--bl)}.d-bl .sources .ms,.d-bl .ing .ms{color:var(--bl)}.d-bl .sources,.d-bl .ing{background:var(--bls)}
+.d-gr{border-color:var(--grb)}.d-gr>h3,.d-gr .prod{background:var(--gr)}.d-gr .sources .ms,.d-gr .ing .ms{color:var(--gr)}.d-gr .sources,.d-gr .ing{background:var(--grs)}
+.d-or{border-color:var(--orb)}.d-or>h3,.d-or .prod{background:var(--or)}.d-or .sources .ms,.d-or .ing .ms{color:var(--or)}.d-or .sources,.d-or .ing{background:var(--ors)}
+.d-pu{border-color:var(--pub)}.d-pu>h3,.d-pu .prod{background:var(--pu)}.d-pu .sources .ms,.d-pu .ing .ms{color:var(--pu)}.d-pu .sources,.d-pu .ing{background:var(--pus)}
+.reuse{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px;align-items:center;margin-top:-4px}
+.lc{height:30px;position:relative}
+.lc i{position:absolute;top:0;bottom:50%;border:2px solid var(--ink);border-top:none}
+.lc.l i{left:50%;right:-14px;border-right:none;border-radius:0 0 0 10px}
+.lc.r i{right:50%;left:-14px;border-left:none;border-radius:0 0 10px 0}
+.pill{grid-column:2/4;justify-self:stretch;margin:0 10px;background:var(--bls);border:1.5px solid var(--blb);border-radius:999px;text-align:center;padding:6px 10px;font-weight:700;font-size:16px;position:relative;z-index:1}
+.pill .en{font-size:11.5px}
+.cons{border:1.5px solid var(--blb);background:var(--bls);border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px}
+.cons .ms{font-size:30px;color:var(--bl)}
+.cons .en{font-size:11.5px}
+.cue{display:none}
+.dn.ms,.dar.ms{display:block;width:auto}
+.credit{grid-column:1/-1;font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:8px;margin:4px 0 0}
+@media (max-width:860px){
+ .rep{grid-template-columns:1fr 1fr}
+ .dn,.reuse .lc{display:none}
+ .reuse{grid-template-columns:1fr}
+ .pill{grid-column:1}
+ .cue{display:block;grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--muted)}
+ h1{font-size:28px}
+}
+@media (max-width:520px){.rep{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<main class="rep">
+<h1>End-to-End <em>Data Mesh</em> Architecture<span class="en">สถาปัตยกรรม Data Mesh ครบวง</span></h1>
+<div class="sw"></div>
+
+<div class="pc c-bl"><h3><span class="ms" aria-hidden="true">account_tree</span><span>Domain Ownership<span class="en">ฝ่ายเป็นเจ้าของ</span></span></h3><p>ฝ่ายธุรกิจเป็นเจ้าของ พัฒนา และดูแล data product<span class="en">Business domains own, develop and operate data products.</span></p></div>
+<div class="pc c-gr"><h3><span class="ms" aria-hidden="true">package_2</span><span>Data as a Product<span class="en">ข้อมูลคือสินค้า</span></span></h3><p>เผยแพร่พร้อมอินเทอร์เฟซที่กำหนด มาตรฐานคุณภาพ และเจ้าของ<span class="en">Published with defined interfaces, quality standards and owners.</span></p></div>
+<div class="pc c-pu"><h3><span class="ms" aria-hidden="true">stacks</span><span>Self-Serve Data Platform<span class="en">แพลตฟอร์มบริการตัวเอง</span></span></h3><p>บริการแพลตฟอร์มร่วมช่วยให้แต่ละฝ่ายสร้างและดูแลสินค้าได้เอง<span class="en">Shared platform services enable domains to build and maintain products.</span></p></div>
+<div class="pc c-or"><h3><span class="ms" aria-hidden="true">verified_user</span><span>Federated Governance<span class="en">กำกับดูแลร่วม</span></span></h3><p>แต่ละฝ่ายอิสระ ภายใต้นโยบายความปลอดภัย การปฏิบัติตามกฎ และการทำงานร่วมกันชุดเดียว<span class="en">Domain autonomy within common security, compliance and interoperability policies.</span></p></div>
+
+<div class="band gov full"><h2><span class="ms" aria-hidden="true">shield</span>Federated Computational Governance<span class="en">กติกากลางที่ตกลงร่วมกันและให้ระบบบังคับ</span></h2>
+  <div class="it"><span>Security<small>ความปลอดภัย</small></span><span>Policies<small>นโยบาย</small></span><span>Contracts<small>สเปกข้อมูล</small></span><span>Standards<small>มาตรฐาน</small></span><span>Compliance<small>กฎระเบียบ</small></span></div></div>
+
+<div class="dn pu ms" aria-hidden="true">arrow_downward</div><div class="dn pu ms" aria-hidden="true">arrow_downward</div><div class="dn pu ms" aria-hidden="true">arrow_downward</div><div class="dn pu ms" aria-hidden="true">arrow_downward</div>
+
+<div class="dm d-bl"><h3><span class="ms" aria-hidden="true">shopping_cart</span>Sales Domain<small>ฝ่ายขาย</small></h3>
+  <div class="sources"><div><span class="ms" aria-hidden="true">point_of_sale</span>POS</div><div><span class="ms" aria-hidden="true">groups</span>CRM</div><div><span class="ms" aria-hidden="true">shopping_bag</span>eCommerce</div></div><div class="brace"></div>
+  <div class="ing"><span class="ms" aria-hidden="true">settings</span><span>Ingest &amp; Transform<span class="en">ดึงและแปลง</span></span></div><div class="dar ms" aria-hidden="true">arrow_downward</div>
+  <div class="prod"><span class="ms" aria-hidden="true">database</span><span><b>Orders Data Product</b><small>คำสั่งซื้อ · ธุรกรรม · การคืน</small><small>Orders · Transactions · Returns</small></span></div></div>
+<div class="dm d-gr"><h3><span class="ms" aria-hidden="true">group</span>Customer Domain<small>ฝ่ายลูกค้า</small></h3>
+  <div class="sources"><div><span class="ms" aria-hidden="true">badge</span>CRM</div><div><span class="ms" aria-hidden="true">person</span>Profiles</div></div><div class="brace"></div>
+  <div class="ing"><span class="ms" aria-hidden="true">settings</span><span>Ingest &amp; Transform<span class="en">ดึงและแปลง</span></span></div><div class="dar ms" aria-hidden="true">arrow_downward</div>
+  <div class="prod"><span class="ms" aria-hidden="true">database</span><span><b>Customer Data Product</b><small>โปรไฟล์ลูกค้า · กลุ่มลูกค้า</small><small>Customer Profile · Segments</small></span></div></div>
+<div class="dm d-or"><h3><span class="ms" aria-hidden="true">local_shipping</span>Supply Chain Domain<small>ซัพพลายเชน</small></h3>
+  <div class="sources"><div><span class="ms" aria-hidden="true">database</span>ERP</div><div><span class="ms" aria-hidden="true">warehouse</span>WMS</div></div><div class="brace"></div>
+  <div class="ing"><span class="ms" aria-hidden="true">settings</span><span>Ingest &amp; Transform<span class="en">ดึงและแปลง</span></span></div><div class="dar ms" aria-hidden="true">arrow_downward</div>
+  <div class="prod"><span class="ms" aria-hidden="true">database</span><span><b>Inventory Data Product</b><small>สต็อก · การจัดส่ง · คงคลัง</small><small>Inventory · Shipments · Stock</small></span></div></div>
+<div class="dm d-pu"><h3><span class="ms" aria-hidden="true">payments</span>Finance Domain<small>ฝ่ายการเงิน</small></h3>
+  <div class="sources"><div><span class="ms" aria-hidden="true">receipt_long</span>Billing</div><div><span class="ms" aria-hidden="true">credit_card</span>Payments</div></div><div class="brace"></div>
+  <div class="ing"><span class="ms" aria-hidden="true">settings</span><span>Ingest &amp; Transform<span class="en">ดึงและแปลง</span></span></div><div class="dar ms" aria-hidden="true">arrow_downward</div>
+  <div class="prod"><span class="ms" aria-hidden="true">database</span><span><b>Revenue Data Product</b><small>รายได้ · กำไร</small><small>Revenue · Profitability</small></span></div></div>
+
+<div class="reuse"><div class="lc l"><i></i></div><div class="pill">Cross-Domain Product Reuse<span class="en">ใช้ data product ข้ามฝ่าย (Sales ↔ Finance)</span></div><div class="lc r"><i></i></div></div>
+
+<div class="band cat full"><h2><span class="ms" aria-hidden="true">manage_search</span>Published Data Products &amp; Catalog<span class="en">สินค้าข้อมูลที่เผยแพร่ และสารบัญข้อมูล</span></h2>
+  <div class="it"><span>Owners<small>เจ้าของ</small></span><span>Quality Checks<small>ตรวจคุณภาพ</small></span><span>SLOs (Freshness, Availability)<small>ระดับบริการ: ความสด ความพร้อม</small></span><span>Metadata &amp; Lineage<small>ข้อมูลกำกับ ที่มา</small></span><span>Governed Access<small>สิทธิ์ที่ควบคุม</small></span></div></div>
+
+<div class="dn gr ms" aria-hidden="true">arrow_downward</div><div class="dn gr ms" aria-hidden="true">arrow_downward</div><div class="dn gr ms" aria-hidden="true">arrow_downward</div><div class="dn gr ms" aria-hidden="true">arrow_downward</div>
+
+<div class="cons"><span class="ms" aria-hidden="true">bar_chart</span><span>BI &amp; Reporting<span class="en">รายงาน</span></span></div>
+<div class="cons"><span class="ms" aria-hidden="true">database</span><span>SQL Analytics<span class="en">วิเคราะห์ด้วย SQL</span></span></div>
+<div class="cons"><span class="ms" aria-hidden="true">memory</span><span>ML &amp; AI<span class="en">โมเดลและ AI</span></span></div>
+<div class="cons"><span class="ms" aria-hidden="true">code</span><span>Applications<span class="en">แอปพลิเคชัน</span></span></div>
+
+<div class="band plat full"><h2><span class="ms" aria-hidden="true">layers</span>Self-Serve Data Platform<span class="en">แพลตฟอร์มข้อมูลกลางแบบบริการตัวเอง</span></h2>
+  <div class="it"><span>Ingestion<small>นำเข้า</small></span><span>Storage<small>จัดเก็บ</small></span><span>Compute<small>ประมวลผล</small></span><span>CI/CD</span><span>Orchestration<small>จัดลำดับงาน</small></span><span>Data Quality<small>คุณภาพข้อมูล</small></span><span>Observability<small>เฝ้าดู</small></span><span>Provisioning<small>จัดเตรียมทรัพยากร</small></span><span>FinOps<small>คุมค่าใช้จ่าย</small></span></div></div>
+
+<p class="credit">ฉบับไทย-อังกฤษ ตามโครงและสีของภาพ "End-to-End Data Mesh Architecture" (ผู้เขียนไม่ระบุ) · ไม่มีโลโก้หรือภาพของเจ้าของเดิม</p>
+</main>
+
+</body>
+</html>

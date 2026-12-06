@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hallucination Defence Layers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: a call transcript — the same customer question travels down six layers, and the answer is rewritten at each one, from a confident wrong number to a cited, checked, escalated reply; then what each layer stops and measures, and the five production checks. */
+:root{--bg:#f7f6f3;--paper:#ffffff;--ink:#1b1d24;--muted:#5d6070;--rule:#dcdad3;
+ --a:#1f6b5c;--a-soft:#e1f1ec;--b:#2c5aa8;--b-soft:#e4ecf9;--c:#b0701a;--c-soft:#faefdd;--alert:#c0392b;--alert-soft:#fbe5e2}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121318;--paper:#1b1d25;--ink:#eceef3;--muted:#a4a8b6;--rule:#30333e;
+ --a:#7fd3bf;--a-soft:#15332c;--b:#94b6f0;--b-soft:#1b2843;--c:#ecbf74;--c-soft:#3a2b14;--alert:#f29a8f;--alert-soft:#3d2220; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121318;--paper:#1b1d25;--ink:#eceef3;--muted:#a4a8b6;--rule:#30333e;
+ --a:#7fd3bf;--a-soft:#15332c;--b:#94b6f0;--b-soft:#1b2843;--c:#ecbf74;--c-soft:#3a2b14;--alert:#f29a8f;--alert-soft:#3d2220; color-scheme: dark; }
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400;margin-top:2px}
+.hero{display:grid;gap:10px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--alert);font-weight:600}
+.hero h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.15;text-wrap:balance}
+.hero h1 .en{font-size:.5em;margin-top:6px}
+.hero p{margin:0;font-size:17px;max-width:64ch}
+.q{background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 16px;font-size:16px;display:grid;gap:4px}
+.q small{color:#c9ccd6;font-size:12.5px}
+.trace{display:grid;gap:0;border-left:3px solid var(--rule);margin-left:12px}
+.tr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0 10px 18px;position:relative}
+.tr::before{content:"";position:absolute;left:-9px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--a)}
+.tr.bad::before{border-color:var(--alert)}
+.tr .l b{display:block;font-size:16px}
+.tr .l span{font-size:12.5px;color:var(--muted)}
+.ans{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:9px 12px;font-size:15px}
+.ans .t{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.bad .ans{border-color:var(--alert);background:var(--alert-soft)}
+.ans code{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--b-soft);padding:1px 5px;border-radius:4px}
+.ok{color:var(--a);font-weight:700}.no{color:var(--alert);font-weight:700}
+.lay{overflow-x:auto}
+.lay table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+.lay th,.lay td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.lay th{font-size:12.5px;color:var(--muted);font-weight:600}
+.lay td.n{font-weight:700;color:var(--a);font-variant-numeric:tabular-nums;width:30px}
+.lay td .en{font-size:12.5px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper)}
+.five div{padding:12px;border-left:1px solid var(--rule);font-size:14px}
+.five div:first-child{border-left:0}
+.five b{display:block;font-size:15px;color:var(--a);letter-spacing:.04em}
+.note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.note div{font-size:15px}
+.note h3{margin:0 0 6px;font-size:17px}
+.close{font-size:18px;font-weight:600;border-left:4px solid var(--a);padding:6px 0 6px 14px}
+.src{font-size:13px;color:var(--muted)}
+@media (max-width:820px){
+ .tr{grid-template-columns:1fr;gap:6px}
+ .five{grid-template-columns:1fr 1fr}
+ .five div:nth-child(odd){border-left:0}
+ .five div:nth-child(n+3){border-top:1px solid var(--rule)}
+ .note{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">AGENTIC AI · 6 LAYERS OF DEFENCE</span>
+  <h1>โมเดลไม่ได้โกหก มันเดา และ agent ลงมือตามที่เดา<span class="en">Controlling hallucinations: ground, constrain, verify, watch.</span></h1>
+  <p>ดูคำถามเดียวไหลผ่านหกชั้น คำตอบเปลี่ยนจากตัวเลขผิดที่พูดอย่างมั่นใจ เป็นคำตอบที่อ้างอิง ถามกลับ ตรวจแล้ว และส่งให้คนอนุมัติ<span class="en">One question, six layers, one answer that can be trusted.</span></p>
+  <div class="q">"จ่ายค่าโรงพยาบาล ₹3.2 lakh ผ่าน UPI ได้ไหม"<small>"Can I pay my ₹3.2 lakh hospital bill by UPI?" · ตัวอย่างจากภาพต้นฉบับ (อินเดีย)</small></div>
+  <div class="trace" aria-label="คำตอบที่เปลี่ยนไปในแต่ละชั้น">
+    <div class="tr bad"><div class="l"><b>โมเดลเปล่า</b><span>bare LLM</span></div><div class="ans">"ไม่ได้ สูงสุด ₹1 lakh" <span class="no">ผิด</span><span class="t">จำเพดานทั่วไปได้ แต่ไม่รู้กฎเฉพาะของโรงพยาบาล</span></div></div>
+    <div class="tr"><div class="l"><b>1 Grounding</b><span>หาแหล่งที่เชื่อได้</span></div><div class="ans">"ได้ สูงสุด ₹5 lakh" พร้อมอ้างอิงประกาศ<span class="t">hybrid search → rerank: ประกาศทางการ 0.94 · FAQ ธนาคาร 0.87 · กระทู้ปี 2022 0.31 ตัดทิ้ง</span></div></div>
+    <div class="tr"><div class="l"><b>2 Reasoning</b><span>ไม่แน่ใจให้ถาม</span></div><div class="ans">"ใช้ธนาคารไหนครับ ธนาคารอาจตั้งเพดานต่ำกว่า"<span class="t">ความมั่นใจเรื่องเพดานของธนาคาร 0.46 ต่ำกว่าเกณฑ์ 0.80 จึงถามก่อน</span></div></div>
+    <div class="tr"><div class="l"><b>3 Verification</b><span>ตรวจด้วยเครื่องมือ</span></div><div class="ans"><code>check_upi_limit(mcc="8062")</code> → cap 500,000 · verified <span class="ok">ข้ออ้างถูก</span><span class="t">₹5,00,000 ≥ ₹3,20,000 · ข้ออ้าง "₹1 lakh max" ไม่ผ่าน</span></div></div>
+    <div class="tr"><div class="l"><b>4 Guardrails</b><span>กั้นสิ่งที่ทำได้</span></div><div class="ans">"การจ่ายต้องใช้ OTP และการอนุมัติของคุณ"<span class="t">ปิดเลขบัญชี 5010••••4821 · pay_bill(₹3.2L) ถูกบล็อกรอคน · คำตอบผ่านนโยบาย</span></div></div>
+    <div class="tr"><div class="l"><b>5 Observability</b><span>บันทึกทุกขั้น</span></div><div class="ans">trace a91f · 1.8 วินาที · faithfulness 0.95<span class="t">เห็นทุก prompt, retrieval, tool call · แจ้งเตือนเมื่อ faithfulness ต่ำกว่า 0.85</span></div></div>
+    <div class="tr"><div class="l"><b>6 Eval loop</b><span>ผิดแล้วไม่ซ้ำ</span></div><div class="ans">ข้อผิดพลาด ₹1 lakh กลายเป็นข้อสอบใน gold set<span class="t">ทุกเวอร์ชันต้องผ่านข้อนี้ก่อนปล่อย</span></div></div>
+  </div>
+  <p class="src">ตัวเลขคะแนน ความมั่นใจ และ faithfulness ทั้งหมด ภาพต้นฉบับระบุว่าเป็นตัวเลขจำลอง <span class="tag">simulated</span></p>
+</section>
+
+<section>
+  <h2>แต่ละชั้นหยุดอะไร วัดด้วยอะไร<span class="en">What each layer stops, and how to measure it</span></h2>
+  <div class="lay"><table>
+    <thead><tr><th>#</th><th>ชั้น</th><th>ทำอะไร</th><th>หยุด</th><th>วัดด้วย</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Grounding</td><td>ตอบจากแหล่งที่เชื่อได้ ใหม่ อ้างอิงได้</td><td>ข้อเท็จจริงที่แต่งขึ้น</td><td>citation coverage</td></tr>
+      <tr><td class="n">2</td><td>Reasoning</td><td>วางแผนเป็นขั้น ถามหรืองดตอบเมื่อไม่แน่ใจ</td><td>การเดาอย่างมั่นใจ</td><td>abstain rate</td></tr>
+      <tr><td class="n">3</td><td>Verification</td><td>ตรวจข้ออ้างด้วยเครื่องมือหรือ schema</td><td>ตัวเลขที่แต่งขึ้น</td><td>schema pass rate</td></tr>
+      <tr><td class="n">4</td><td>Guardrails</td><td>ปิดข้อมูลส่วนบุคคล นโยบาย จำกัดเครื่องมือ คนอนุมัติ</td><td>agent ทำเกินหน้าที่</td><td>policy violations</td></tr>
+      <tr><td class="n">5</td><td>Observability</td><td>trace ทุก call แจ้งเตือนเมื่อคุณภาพตก</td><td>คุณภาพตกเงียบ ๆ</td><td>faithfulness</td></tr>
+      <tr><td class="n">6</td><td>Eval loop</td><td>ทุกความผิดพลาดเป็นข้อสอบ</td><td>ความผิดพลาดซ้ำ</td><td>gold-set pass rate</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>พร้อมขึ้น production เมื่อครบ 5 ข้อ<span class="en">Production-ready if all five hold</span></h2>
+  <div class="five">
+    <div><b>GROUNDED</b>คำตอบอ้างแหล่งที่เชื่อได้</div>
+    <div><b>VERIFIABLE</b>ข้ออ้างตรวจด้วยเครื่องมือ</div>
+    <div><b>CONSTRAINED</b>มีนโยบายและ guardrails กำกับ</div>
+    <div><b>OBSERVABLE</b>มี trace, eval และการแจ้งเตือน</div>
+    <div><b>ESCALATABLE</b>คนอนุมัติงานเสี่ยงสูง</div>
+  </div>
+</section>
+
+<section>
+  <h2>อ่านให้ถูก<span class="en">Read it right</span></h2>
+  <div class="note">
+    <div><h3>ตัวอย่าง UPI ถูกต้อง แต่ป้ายอ้างอิงไม่ตรง</h3>โรงพยาบาลที่ยืนยันแล้วจ่าย UPI ได้ถึง ₹5 lakh ต่อรายการจริง (RBI ประกาศ ธ.ค. 2023 บังคับใช้ ม.ค. 2024) แต่ป้าย "[NPCI, Sep '25]" ในภาพ ผมหาประกาศที่ตรงกันไม่พบ <span class="tag">ยังไม่ยืนยัน</span> ภาพเรื่อง hallucination เองก็ยังต้องผ่านชั้น verification</div>
+    <div><h3>เกณฑ์ 0.80 ต้องวัดเอง</h3>"ความมั่นใจ" ที่โมเดลรายงานมักไม่ตรงกับความถูกต้องจริง ต้องวัดในระบบของเราก่อนตั้งเกณฑ์ถามกลับ งานความเสี่ยงต่ำอาจไม่ต้องครบหกชั้น <span class="tag">ความเห็น</span></div>
+  </div>
+</section>
+
+<section>
+  <p class="close">เริ่มพรุ่งนี้: เก็บคำถามที่ AI ของทีมเคยตอบผิด 10 ข้อพร้อมคำตอบที่ถูก นั่นคือ gold set ชุดแรก<span class="en">Which layer is missing in your stack?</span></p>
+</section>
+<p class="src">สรุปจากภาพและโพสต์ "Controlling Hallucinations in Agentic AI" ของ oolooroo · ตรวจเพดาน UPI กับข่าว RBI/NPCI และรหัส MCC 8062 เมื่อ 1 ธ.ค. 2026</p>
+</main>
+
+</body>
+</html>

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-12
 type: infographic
 tags: [#agentic-AI, #context-engineering, #AI-governance, #data-privacy, #AI-architecture]
-related: [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-20-ai-agent-cost-context-engineering]]
+related: [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-03-second-brain-para-code-ai-era]], [[2026-12-04-context-engineering-one-page]]
 ---
 
 # Context ของ AI agent 10 แบบ — ตัดสินว่าอะไรต้องจำกัด ไม่ใช่ให้เห็นทุกอย่าง
@@ -179,6 +179,10 @@ related: [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-gove
 - [[2026-11-17-visualizing-rag-pipeline]] — retrieved docs คือ context แบบ "รู้" ที่มีราคาเป็น token
 - [[2026-11-18-claude-ai-operating-system]] — ME.md, Projects, Skills คือบริบทคนละชนิด (ตัวตน ความรู้ วิธีทำ)
 - [[2026-11-20-ai-agent-cost-context-engineering]] — ชนิดของบริบท agent ที่ต้องเลือกส่งต่อขั้น
+- [[2026-12-02-agentic-memory-short-long-term]] — ประเภทของ context และ context rot
+- [[2026-12-03-systematic-ai-backend-solo-work]] — HOW-TO-WORK, DECISIONS, HANDOFF ตรงกับประเภทบริบทที่ agent ต้องได้
+- [[2026-12-03-second-brain-para-code-ai-era]] — DECISIONS และ HOW-TO-WORK คือบริบทประเภทกติกาและประวัติ
+- [[2026-12-04-context-engineering-one-page]] — แยกชนิด context ที่ agent ใช้ ภาพนี้จัดเป็นหกช่องในหน้าต่างเดียว
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

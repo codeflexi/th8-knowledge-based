@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Sandbox Pattern</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: a lab fume-hood — the request travels left to right, the dashed sandbox box sits in the middle with tools inside and secrets outside; everything below explains the box. */
+:root{--bg:#f4f6f8;--paper:#ffffff;--ink:#16202a;--muted:#5a6672;--rule:#d8dee5;
+ --a:#2f5fd0;--a-soft:#e5ecfb;--b:#1f8a5b;--b-soft:#e1f3ea;--c:#d08a17;--c-soft:#fbf0dc;--alert:#c43d3d;--alert-soft:#fbe6e6}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11161b;--paper:#1a2129;--ink:#e8edf2;--muted:#9eabb8;--rule:#2d3743;
+ --a:#86a8f2;--a-soft:#1c2943;--b:#6fd1a2;--b-soft:#163327;--c:#f0bd63;--c-soft:#3a2c14;--alert:#f08a8a;--alert-soft:#3d2121; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#11161b;--paper:#1a2129;--ink:#e8edf2;--muted:#9eabb8;--rule:#2d3743;
+ --a:#86a8f2;--a-soft:#1c2943;--b:#6fd1a2;--b-soft:#163327;--c:#f0bd63;--c-soft:#3a2c14;--alert:#f08a8a;--alert-soft:#3d2121; color-scheme: dark; }
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400;margin-top:2px}
+.hero{display:grid;gap:10px}
+.hero .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--a);font-weight:600}
+.hero h1{margin:0;font-size:clamp(30px,6vw,48px);line-height:1.15;text-wrap:balance}
+.hero h1 .en{font-size:.5em;margin-top:6px}
+.hero p{margin:0;font-size:17px;max-width:62ch}
+.path{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-top:8px}
+.step{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:10px;text-align:center;font-size:14px;font-weight:600;min-width:0}
+.step .ms{display:block;font-size:24px;color:var(--a);margin-bottom:4px}
+.step.ok .ms{color:var(--b)}
+.box{border:2px dashed var(--a);border-radius:14px;background:var(--a-soft);padding:12px;display:grid;gap:8px;min-width:0}
+.box b{color:var(--a);letter-spacing:.08em;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:4px 8px;font-size:12.5px}
+.box .lane{font-size:12px;color:var(--muted);border-top:1px dashed var(--a);padding-top:6px}
+.box .foot{font-size:13px;font-style:italic;text-align:center}
+.side{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.side .lead{background:var(--ink);color:var(--paper);border-radius:8px;padding:6px 10px;font-weight:600}
+.side span:not(.lead){border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--paper)}
+.practices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.practices div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--rule)}
+.practices .n{font-size:22px;font-weight:700;color:var(--a);font-variant-numeric:tabular-nums}
+.practices b{font-size:17px}
+.practices p{margin:4px 0 0;font-size:15px}
+.practices p .en{font-size:13px}
+.loop{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;counter-reset:s}
+.loop div{border-top:3px solid var(--ink);padding-top:8px;font-size:14px}
+.loop b{display:block;font-size:16px}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.verdict div{border-radius:10px;padding:10px 12px;font-size:14px}
+.verdict b{display:block;font-size:16px}
+.v-ok{background:var(--b-soft);color:var(--ink)}.v-ok b{color:var(--b)}
+.v-no{background:var(--alert-soft)}.v-no b{color:var(--alert)}
+.v-up{background:var(--c-soft)}.v-up b{color:var(--c)}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:150px minmax(0,1fr) 200px;gap:12px;align-items:center;font-size:14px}
+.rung b{font-size:16px;display:block}
+.bar{height:14px;border-radius:7px;background:var(--rule);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--a);border-radius:7px}
+.axis{font-size:13px;color:var(--muted);text-align:center}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl th{font-size:13px;color:var(--muted);font-weight:600}
+.tbl td.bad{color:var(--alert);font-weight:600}
+.tbl td.st{white-space:nowrap}
+.ok{color:var(--b);font-weight:600}.wait{color:var(--c);font-weight:600}
+.mn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:12px;background:var(--paper);overflow:hidden}
+.mn div{padding:14px;border-left:1px solid var(--rule)}
+.mn div:first-child{border-left:0}
+.mn b{font-size:24px;color:var(--a);display:block}
+.mn span{font-size:14px}
+.close{font-size:18px;font-weight:600;border-left:4px solid var(--b);padding:6px 0 6px 14px}
+.src{font-size:13px;color:var(--muted)}
+@media (max-width:860px){
+ .path{grid-template-columns:1fr 1fr}
+ .path .box{grid-column:1/-1}
+ .practices{grid-template-columns:1fr}
+ .loop{grid-template-columns:1fr 1fr}
+ .verdict{grid-template-columns:1fr}
+ .rung{grid-template-columns:1fr}
+ .mn{grid-template-columns:1fr 1fr}
+ .mn div:nth-child(3){border-left:0}
+ .mn div:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">AGENTIC DESIGN PATTERN · SANDBOX</span>
+  <h1>ให้ agent ลงมือในกล่อง ถ้าพลาดก็พังแค่ในกล่อง<span class="en">Contain the blast radius when agents run code, call tools and touch files</span></h1>
+  <p>sandbox ไม่ได้ทำให้ agent ฉลาดขึ้น แต่กำหนดว่าความผิดพลาดครั้งเดียวจะลามไปได้ไกลแค่ไหน<span class="en">A sandbox doesn't make the agent smarter. It decides how far a mistake can travel.</span></p>
+  <div class="path" aria-label="เส้นทางจากคำขอถึงผล">
+    <div class="step"><span class="ms" aria-hidden="true">person</span>คำขอ<span class="en">Request</span></div>
+    <div class="step"><span class="ms" aria-hidden="true">policy</span>ด่านนโยบาย<span class="en">Policy &amp; risk gate</span></div>
+    <div class="step"><span class="ms" aria-hidden="true">smart_toy</span>agent วางแผน<span class="en">Agent plans</span></div>
+    <div class="box">
+      <b>SANDBOX · แยกขาด · ใช้แล้วทิ้ง · ถูกเฝ้าดู</b>
+      <div class="chips"><span>Isolation</span><span>Least privilege</span><span>Egress allowlist</span><span>Resource caps</span><span>Ephemeral FS</span><span>Snapshots</span></div>
+      <div class="lane">เครื่องมือในกล่อง · tools inside</div>
+      <div class="chips"><span>Code runner</span><span>Browser</span><span>File system</span><span>Scoped APIs</span><span>MCP tools</span><span>Shell</span></div>
+      <div class="foot">เครื่องมืออยู่ข้างใน ความลับอยู่ข้างนอก · Tools live inside. Secrets stay outside.</div>
+    </div>
+    <div class="step"><span class="ms" aria-hidden="true">fact_check</span>ตรวจผล<span class="en">Output validation</span></div>
+    <div class="step ok"><span class="ms" aria-hidden="true">check_circle</span>ผลที่ปลอดภัย<span class="en">Safe result</span></div>
+  </div>
+  <div class="side"><span class="lead">เฝ้าดูทุกขั้น · Monitoring</span><span>Logs &amp; traces</span><span>Alerts</span><span>Audit trail</span><span>Human approval</span></div>
+</section>
+
+<section>
+  <h2>8 แนวปฏิบัติ<span class="en">8 sandbox best practices</span></h2>
+  <div class="practices">
+    <div><span class="n">1</span><span><b>แยกจริง · Isolation</b><p>รันใน container, gVisor หรือ microVM ไม่รันบนเครื่องหลัก<span class="en">Never on the host.</span></p></span></div>
+    <div><span class="n">2</span><span><b>เลือกขอบเขตให้ถูก · Right boundary</b><p>container แชร์ kernel ส่วน microVM มี kernel ของตัวเอง<span class="en">Containers share the kernel; microVMs don't.</span></p></span></div>
+    <div><span class="n">3</span><span><b>สิทธิ์น้อยที่สุด · Least privilege</b><p>ให้เครื่องมือ ไฟล์ และ API เท่าที่งานต้องใช้<span class="en">Only what the task needs.</span></p></span></div>
+    <div><span class="n">4</span><span><b>ปิดการออกเน็ตก่อน · Default-deny egress</b><p>อนุญาตเฉพาะปลายทางที่เชื่อถือ ข้อมูลจะได้ไม่ถูกส่งออก<span class="en">Allowlist trusted hosts.</span></p></span></div>
+    <div><span class="n">5</span><span><b>ความลับอยู่นอกกล่อง · Secrets outside</b><p>ใช้ token อายุสั้นที่จำกัดขอบเขต ไม่ฝัง key ไว้ในกล่อง<span class="en">Short-lived, scoped tokens.</span></p></span></div>
+    <div><span class="n">6</span><span><b>จำกัดทรัพยากร · Resource limits</b><p>จำกัด CPU หน่วยความจำ และเวลา กัน loop ไม่หยุดจนเผางบ<span class="en">Cap CPU, memory and runtime.</span></p></span></div>
+    <div><span class="n">7</span><span><b>ใช้แล้วทิ้ง ย้อนได้ · Snapshots</b><p>ไฟล์ทิ้งได้เป็นค่าตั้งต้น และมีจุดย้อนกลับเมื่อพลาด<span class="en">Throwaway files, rollback.</span></p></span></div>
+    <div><span class="n">8</span><span><b>เฝ้าดูและตั้งด่าน · Observe &amp; gate</b><p>log ทุกการกระทำ ตรวจผล ส่งสิ่งที่ย้อนไม่ได้ให้คนอนุมัติ<span class="en">Irreversible actions go to a human.</span></p></span></div>
+  </div>
+</section>
+
+<section>
+  <h2>ทุกการกระทำวนหกขั้นเดิม<span class="en">The same six checks on every action</span></h2>
+  <div class="loop">
+    <div><b>1 วางแผน</b>Plan · เลือกเครื่องมือถัดไป</div>
+    <div><b>2 ตรวจนโยบาย</b>Check policy · เครื่องมือและปลายทางนี้อนุญาตไหม</div>
+    <div><b>3 ลงมือ</b>Execute · รันในกล่อง สิทธิ์จำกัด</div>
+    <div><b>4 สังเกต</b>Observe · เก็บผลและผลข้างเคียง</div>
+    <div><b>5 ตรวจผล</b>Validate · รูปแบบและความปลอดภัย</div>
+    <div><b>6 ตัดสิน</b>Decide · ปล่อย บล็อก หรือส่งต่อ</div>
+  </div>
+  <div class="verdict">
+    <div class="v-ok"><b>ปล่อย · Allow</b>ปลอดภัยและอยู่ในนโยบาย ส่งผลกลับ</div>
+    <div class="v-no"><b>บล็อก · Block</b>หยุด ทิ้ง และย้อนกลับ</div>
+    <div class="v-up"><b>ส่งให้คน · Escalate</b>เสี่ยงสูงหรือไม่ชัด ให้คนตัดสิน</div>
+  </div>
+</section>
+
+<section>
+  <h2>เลือกระดับการแยก<span class="en">Pick your isolation level</span></h2>
+  <div class="ladder">
+    <div class="rung"><span><b>Container</b>runc · แชร์ kernel</span><span class="bar" aria-hidden="true"><i style="width:25%"></i></span><span>เร็ว แต่ขอบเขตอ่อนสุด</span></div>
+    <div class="rung"><span><b>gVisor</b>kernel ใน user space</span><span class="bar" aria-hidden="true"><i style="width:50%"></i></span><span>ดัก system call ก่อนถึง kernel จริง</span></div>
+    <div class="rung"><span><b>microVM</b>Firecracker · Kata</span><span class="bar" aria-hidden="true"><i style="width:75%"></i></span><span>มี kernel ของตัวเอง</span></div>
+    <div class="rung"><span><b>Full VM</b>เครื่องเฉพาะ</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span>แข็งแรงสุด ช้าสุด</span></div>
+    <p class="axis">แยกแข็งแรงขึ้น → เริ่มช้าและ overhead มากขึ้น · stronger isolation → more cold-start and overhead <span class="tag">ลำดับเชิงคุณภาพ ไม่ใช่ตัวเลขวัดจริง</span></p>
+  </div>
+</section>
+
+<section>
+  <h2>สิ่งที่ sandbox ไม่แก้<span class="en">What a sandbox won't fix</span></h2>
+  <div class="tbl"><table>
+    <thead><tr><th>ปัญหา · Problem</th><th>ทางแก้ · Fix</th></tr></thead>
+    <tbody>
+      <tr><td class="bad">ความลับอยู่ในกล่อง<span class="en">Secrets mounted inside</span></td><td>token อายุสั้น จำกัดขอบเขต<span class="en">Short-lived scoped tokens</span></td></tr>
+      <tr><td class="bad">ออกอินเทอร์เน็ตได้หมด<span class="en">Open internet egress</span></td><td>ปิดเป็นค่าตั้งต้น อนุญาตราย host<span class="en">Default-deny, allowlist hosts</span></td></tr>
+      <tr><td class="bad">Prompt injection</td><td>ตั้งด่านก่อนการกระทำที่ย้อนไม่ได้<span class="en">Gate irreversible actions</span></td></tr>
+      <tr><td class="bad">repo หรือฐานข้อมูล production ที่เขียนได้<span class="en">Writable repo or prod DB</span></td><td>mount อ่านอย่างเดียว + snapshot<span class="en">Read-only mounts + snapshots</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>เครื่องมือที่ทำได้วันนี้<span class="en">Tools that do this today (checked 1 Dec 2026)</span></h2>
+  <div class="tbl"><table>
+    <thead><tr><th>เครื่องมือ</th><th>วิธีแยก</th><th>สถานะที่ตรวจ</th></tr></thead>
+    <tbody>
+      <tr><td>E2B · Vercel Sandbox</td><td>Firecracker microVM</td><td class="st ok">ยืนยันแล้ว</td></tr>
+      <tr><td>AWS AgentCore Code Interpreter</td><td>microVM ต่อ session</td><td class="st ok">ยืนยันแล้ว</td></tr>
+      <tr><td>Azure Container Apps dynamic sessions</td><td>Hyper-V sandbox ต่อ session</td><td class="st ok">ยืนยันแล้ว</td></tr>
+      <tr><td>GKE Agent Sandbox</td><td>gVisor (รองรับ Kata)</td><td class="st ok">ยืนยันแล้ว</td></tr>
+      <tr><td>Modal Sandboxes</td><td>gVisor (มี VM sandbox ด้วยตามผู้ผลิต)</td><td class="st ok">ยืนยันแล้ว</td></tr>
+      <tr><td>Anthropic sandbox-runtime</td><td>ระดับ OS: Seatbelt / bubblewrap</td><td class="st ok">ยืนยันแล้ว · research preview</td></tr>
+      <tr><td>Docker Sandboxes</td><td>microVM ต่อ agent</td><td class="st ok">ยืนยันจากผู้ผลิต</td></tr>
+      <tr><td>Daytona · Cloudflare Sandbox SDK · Blaxel · Northflank · smolagents · OpenHands · AutoGen</td><td>ตามภาพ</td><td class="st wait">ยังไม่ได้ตรวจ</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">ตัวอย่างโค้ด Agno + E2B ในภาพเป็นแบบย่อ เอกสาร E2B แนะนำให้เลือกเฉพาะเครื่องมือที่ใช้ (<code>include_tools</code>) และปิดอินเทอร์เน็ต (<code>allow_internet_access: False</code>) ตามหลักข้อ 3–4</p>
+</section>
+
+<section>
+  <h2>จำให้ได้ 4 คำ<span class="en">Remember four words</span></h2>
+  <div class="mn">
+    <div><b>แยก</b><span>กล่องแยกจริง ระดับตามความเสี่ยง<span class="en">Isolate</span></span></div>
+    <div><b>แคบ</b><span>สิทธิ์ เน็ต ความลับ ให้น้อยที่สุด<span class="en">Narrow</span></span></div>
+    <div><b>ทิ้ง</b><span>ใช้แล้วทิ้ง ย้อนกลับได้<span class="en">Disposable</span></span></div>
+    <div><b>ดู</b><span>log ทุกขั้น คนอนุมัติสิ่งที่ย้อนไม่ได้<span class="en">Observe</span></span></div>
+  </div>
+  <p class="close">ไม่มี sandbox ความผิดพลาดไปถึง production มี sandbox มันไปถึงแค่กล่องที่ทิ้งได้<span class="en">Without a sandbox, a bad tool call hits prod. With one, it hits a disposable box.</span></p>
+  <p>เริ่มพรุ่งนี้: ไล่ดูว่า agent ตัวไหนรันโค้ดบนเครื่องจริง และมี API key อยู่ในที่ที่ agent อ่านได้หรือไม่</p>
+</section>
+<p class="src">สรุปจากภาพและโพสต์ "Agentic Design Pattern: Sandbox" โดย Ashish Patel (@ashishpatel2604) · ตรวจสถานะเครื่องมือจากเอกสารผู้ผลิต 1 ธ.ค. 2026 · ภาพเปรียบเทียบระดับการแยกเป็นลำดับเชิงคุณภาพ</p>
+</main>
+
+</body>
+</html>

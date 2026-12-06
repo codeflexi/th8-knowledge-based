@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: post + infographic
 tags: [#enterprise-architecture, #executive-communication, #architect-roles, #technical-debt]
-related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-18-field-cto-operating-model]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-board-questions-architecture-spectrum]]
+related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-18-field-cto-operating-model]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-01-five-ways-assess-ea-maturity]]
 ---
 
 # อธิบาย EA ให้บอร์ดเข้าใจใน 15 วินาที — EA ปกป้องความคุ้มค่าของการเปลี่ยนแปลง
@@ -264,6 +264,7 @@ related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-a
 - [[2026-11-23-ea-vs-sa-direction-and-design]] — โน้ตนั้นแยก EA/SA ด้วยภาพผังเมืองกับบ้านหลังเดียว เรื่องนี้เพิ่มว่าสองบทบาทส่งข้อมูลอะไรให้กัน
 - [[2026-11-23-ea-transition-domain-to-enterprise-leadership]] — ฐาน Strategy · Investment · Risk · Value คือภาษาที่ใช้ pitch EA ให้บอร์ด
 - [[2026-11-23-board-questions-architecture-spectrum]] — พูดกับบอร์ดให้สั้น เมื่อคำถามมาถึง
+- [[2026-12-01-five-ways-assess-ea-maturity]] — คะแนนและผลลัพธ์คือวัตถุดิบของการเล่าให้บอร์ดฟัง
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

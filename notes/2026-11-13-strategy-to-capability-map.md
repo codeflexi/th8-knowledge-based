@@ -5,7 +5,7 @@ source_date: 2026-11-13
 captured: 2026-11-13
 type: article
 tags: [#enterprise-architecture, #capability-map, #strategy, #business-architecture]
-related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-23-why-ea-fails-to-influence-decisions]]
+related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-23-why-ea-fails-to-influence-decisions]], [[2026-12-04-capability-based-budgeting]], [[2026-12-04-manufacturing-ea-ai-agents]]
 ---
 
 # จากกลยุทธ์ธุรกิจสู่ capability map — capability ที่องค์กร 5 พันล้านขึ้นไปต้องมี และตัวอย่างทีละขั้น
@@ -315,6 +315,8 @@ related: [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-cio
 - [[2026-11-19-strategic-governance-architecture]] — strategic intent ที่ governance ต้องดูแล
 - [[2026-11-20-capability-based-initiative-roadmap]] — วิธีเดียวกันแบบละเอียด 8 ขั้นพร้อมตัวอย่าง
 - [[2026-11-23-why-ea-fails-to-influence-decisions]] — วิธีต่อสายโซ่ช่วงกลยุทธ์ → capability
+- [[2026-12-04-capability-based-budgeting]] — สร้าง capability map จากกลยุทธ์
+- [[2026-12-04-manufacturing-ea-ai-agents]] — วิธีทำ capability map จากกลยุทธ์แบบเดียวกับ Why-What-How
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

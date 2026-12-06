@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Backend Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE: "My Systematic AI Backend" (Grid & Dots)
+   canvas: white, black 2px boxes, lime step labels, crimson human gates
+   nodes row (left→right): Me · Stellar · Task queue (Todoist above) · Human Review · AI workers (dashed, 3 sub-agents) · Polish agents (Rop, Algebra) · Output · Human Review (outlined)
+   top: title (left) · Tools box (centre, 6 tools) · Routines (right, 4 rows)
+   labels: 1 above Stellar→Todoist · 2 above Human Review · 3 above Polish · 4 under Polish
+   bottom: Work Ledger (left, under Stellar/queue) · Second brain (right, 4 folders + file strip)
+   edges: horizontal arrows on the node row (red from Stellar→queue and Output→Review); vertical labels between node row and base */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--muted:#5a5f63;--rule:#111111;--soft:#e7e9ea;--lime:#e2f35b;--lime-ink:#1b1f00;--red:#dc1f4f;--red-soft:#fde6ec;--blue:#3567d6;--font:'Google Sans','Prompt',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121314;--ink:#f1f1f1;--muted:#a9aeb2;--rule:#e9e9e9;--soft:#2b2e31;--lime:#d3e64a;--lime-ink:#141700;--red:#ff4f7a;--red-soft:#3b1520;--blue:#86a8ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121314;--ink:#f1f1f1;--muted:#a9aeb2;--rule:#e9e9e9;--soft:#2b2e31;--lime:#d3e64a;--lime-ink:#141700;--red:#ff4f7a;--red-soft:#3b1520;--blue:#86a8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.4;padding-block:28px 36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:clip}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;white-space:nowrap;display:inline-block;-webkit-font-smoothing:antialiased;font-feature-settings:'liga'}
+.en{display:block;font-size:.78em;color:var(--muted);font-weight:400}
+.sc{overflow-x:auto}
+.cv{width:1400px;margin:0 auto;display:grid;grid-template-columns:76px 26px 160px 26px 190px 26px 160px 26px 270px 26px 170px 26px 110px 26px 130px;row-gap:14px;align-items:center}
+.ttl{grid-column:1/5;grid-row:1;align-self:start;font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.ttl i{font-style:normal;color:var(--red)}
+.ttl .en{font-size:18px;margin-top:6px;letter-spacing:0}
+.tools{grid-column:5/11;grid-row:1/3;border:2px solid var(--rule);padding:12px 18px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+.tools>b{font-size:24px;line-height:1.1}
+.tools>b .en{font-size:12px}
+.tl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:500}
+.tl .ms{font-size:30px}
+.rout{grid-column:11/16;grid-row:1/3;align-self:start;border:2px solid var(--rule);padding:12px 16px}
+.rout h3{margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline;font-size:21px;border-bottom:1px solid var(--soft);padding-bottom:6px}
+.rout h3 small{font-size:12.5px;font-weight:400;color:var(--muted)}
+.rr{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.rr b{font-size:14px}.rr span{font-size:12.5px;color:var(--muted)}.rr em{font-style:normal;font-size:13px;white-space:nowrap}
+.lab{background:var(--lime);color:var(--lime-ink);font-weight:600;font-size:15px;padding:8px 12px;text-align:center;line-height:1.25}
+.lab .en{color:var(--lime-ink);opacity:.75}
+.l1{grid-column:3/6;grid-row:3}.l2{grid-column:7/10;grid-row:3;justify-self:start;margin-left:0}.l3{grid-column:11/14;grid-row:3}
+.l4{grid-column:11/16;grid-row:6;justify-self:end}
+.bx{border:2px solid var(--rule);padding:10px 12px;text-align:center;background:var(--bg)}
+.bx>b{display:block;font-size:20px}
+.bx .d{font-size:13px;color:var(--muted)}
+.me{grid-column:1;grid-row:5;text-align:center;font-weight:700;font-size:18px}
+.me .ms{font-size:58px;font-weight:200}
+.ar{grid-row:5;text-align:center;color:var(--ink)}
+.ar .ms{font-size:24px}
+.ar.r{color:var(--red)}
+.ste{grid-column:3;grid-row:4/6;align-self:end}
+.ste .ms{font-size:34px}
+.ste hr{border:0;border-top:1px solid var(--soft);margin:8px 0}
+.todo{grid-column:5;grid-row:4;text-align:left}
+.todo>b{display:flex;justify-content:space-between;align-items:center;font-size:19px}
+.todo>b small{font-size:12.5px;font-weight:400}
+.q{grid-column:5;grid-row:5;text-align:left}
+.q>b{text-align:center;font-size:21px}
+.ck{display:flex;align-items:center;gap:6px;margin:6px 0;font-size:15px}
+.ck .ms{font-size:22px}
+.q code{display:block;text-align:center;font-family:var(--font);font-size:13px;margin-top:6px}
+.hr1{grid-column:7;grid-row:5;background:var(--red);border-color:var(--red);color:#fff;padding:22px 12px}
+.hr1>b{font-size:23px;line-height:1.15}.hr1 .d{color:#ffe3ea;font-size:14px;margin-top:4px}
+.aiw{grid-column:9;grid-row:4/6;border-style:dashed}
+.aiw>b{margin-bottom:8px}
+.aiw .tw{border:2px solid var(--rule);padding:8px;display:flex;justify-content:center;gap:14px;font-weight:600;font-size:15px}
+.aiw .tw .ms{font-size:20px;vertical-align:-4px;color:var(--red)}
+.aiw .tw .a .ms{color:var(--blue)}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:22px;position:relative}
+.subs::before{content:"";position:absolute;left:16%;right:16%;top:-12px;border-top:2px solid var(--rule)}
+.subs::after{content:"";position:absolute;left:50%;top:-22px;height:10px;border-left:2px solid var(--rule)}
+.subs div{border:2px solid var(--rule);padding:6px 2px;font-size:13.5px;position:relative}
+.subs div::before{content:"";position:absolute;left:50%;top:-12px;height:10px;border-left:2px solid var(--rule)}
+.aiw .d{margin-top:8px}
+.pol{grid-column:11;grid-row:4/6}
+.pol .ag{border:2px solid var(--rule);padding:6px;margin-top:8px}
+.pol .ag b{font-size:18px}.pol .ag div{font-size:13px}.pol .ag span{font-size:12px;color:var(--muted)}
+.out{grid-column:13;grid-row:5;padding:22px 6px}.out>b{font-size:21px}
+.hr2{grid-column:15;grid-row:5;border-color:var(--red);text-align:left;padding:14px 12px}
+.hr2>b{font-size:18px;line-height:1.15;display:block}.hr2>b i{font-style:normal;color:var(--red);font-weight:700;margin-right:4px}
+.vt{grid-row:6;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.vt .ms{font-size:20px}
+.v1{grid-column:3/5}.v2{grid-column:5}.v3{grid-column:6/7}.v4{grid-column:8/9;justify-self:start}.v5{grid-column:9/11;justify-self:end}
+.led{grid-column:1/6;grid-row:7;text-align:left;align-self:stretch}
+.led>b{display:flex;justify-content:space-between;align-items:center;font-size:21px}
+.led>b small{font-size:12.5px;font-weight:400}
+.led>b .ms{color:#1e8e3e;margin-right:6px}
+.led p{margin:6px 0 8px;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--ink);color:var(--bg);text-align:left;padding:6px 8px;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid var(--soft)}
+td:first-child{font-weight:600}
+.sb{grid-column:7/16;grid-row:7;text-align:left;align-self:stretch}
+.sb>b{display:flex;justify-content:space-between;align-items:center;font-size:24px}
+.sb>b small{font-size:13px;font-weight:400}
+.fd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+.fd div{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:0 14px}
+.fd div+div{border-left:1px solid var(--soft)}
+.fd .ms{font-size:34px;font-weight:200}
+.fd b{font-size:19px}.fd span{display:block;font-size:13px;color:var(--muted)}
+.fs{border-top:1px solid var(--soft);padding-top:10px;text-align:center;font-size:13.5px}
+.fs b{font-weight:700}
+.brand{grid-column:11/16;grid-row:8;justify-self:end;font-weight:700;font-size:18px}
+.credit{max-width:1400px;margin:18px auto 0;font-size:13px;color:var(--muted);border-top:1px solid var(--soft);padding-top:10px}
+.mob-ar{display:none}
+@media (max-width:1000px){
+ .sc{overflow:visible}
+ .cv{width:auto;max-width:560px;grid-template-columns:minmax(0,1fr);row-gap:10px}
+ .cv>*{grid-column:1!important;grid-row:auto!important;justify-self:stretch!important}
+ .ar,.vt,.v1,.v2,.v3,.v4,.v5{display:none}
+ .mob-ar{display:block;text-align:center;color:var(--muted)}
+ .ttl{font-size:34px}
+ .tools{flex-wrap:wrap;justify-content:center}
+ .tools>b{width:100%;text-align:center}
+ .fd{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+ .fd div:nth-child(3){border-left:0}
+ .fd div{flex-direction:column;gap:2px}
+ .fd .ms{font-size:30px}
+ .me{display:flex;align-items:center;justify-content:center;gap:10px}
+ .brand{justify-self:end!important}
+ .order1{order:1}.order2{order:2}.order3{order:3}.order4{order:4}.order5{order:5}.order6{order:6}.order7{order:7}.order8{order:8}.order9{order:9}.order10{order:10}.order11{order:11}.order12{order:12}.order13{order:13}.order14{order:14}.order15{order:15}.order16{order:16}.order17{order:17}.order18{order:18}.order19{order:19}.order20{order:20}.order21{order:21}.order22{order:22}.order23{order:23}.order24{order:24}.order25{order:25}
+}
+</style>
+</head>
+<body>
+
+<div class="sc">
+<div class="cv">
+  <div class="ttl order1">My Systematic<br>AI Backend<i>.</i><span class="en">ระบบหลังบ้าน AI ของคนทำงานคนเดียว</span></div>
+
+  <div class="tools order22"><b>Tools<span class="en">เครื่องมือ</span></b>
+    <div class="tl"><span class="ms" aria-hidden="true">mail</span>Gmail</div>
+    <div class="tl"><span class="ms" aria-hidden="true">calendar_month</span>Calendar</div>
+    <div class="tl"><span class="ms" aria-hidden="true">table_chart</span>Sheets</div>
+    <div class="tl"><span class="ms" aria-hidden="true">add_to_drive</span>Drive</div>
+    <div class="tl"><span class="ms" aria-hidden="true">checklist</span>Todoist</div>
+    <div class="tl"><span class="ms" aria-hidden="true">code</span>GitHub</div>
+  </div>
+
+  <div class="rout order23"><h3>Routines<small>รันเองตามเวลา · runs on schedule</small></h3>
+    <div class="rr"><div><b>Housekeeping</b><span class="en">ตรวจไฟล์และงานตกค้าง · stale files &amp; tasks</span></div><em>เช้า · เย็น</em></div>
+    <div class="rr"><div><b>Life OS</b><span class="en">สรุปตารางและงานส่วนตัว · personal agenda</span></div><em>วันละ 4 รอบ</em></div>
+    <div class="rr"><div><b>Finance</b><span class="en">อัปเดตรายรับรายจ่าย · income &amp; spending</span></div><em>อัตโนมัติ</em></div>
+    <div class="rr"><div><b>Rule review</b><span class="en">ทบทวนกติกาที่เสนอไว้ · proposed rules</span></div><em>ทุกวันจันทร์</em></div>
+  </div>
+
+  <div class="lab l1 order3">1. สั่งงาน แยกคน / เข้าคิว<span class="en">Assign, split, queue</span></div>
+  <div class="lab l2 order6">2. ดูแผน แล้วอนุมัติ<span class="en">Review and approve the plan</span></div>
+  <div class="lab l3 order10">3. แตกงาน แล้วขัดเกลา<span class="en">Split the work, then polish</span></div>
+
+  <div class="me order2"><span class="ms" aria-hidden="true">person</span><div>Me<span class="en">ฉัน</span></div></div>
+  <div class="ar" style="grid-column:2"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="bx ste order4"><span class="ms" aria-hidden="true">smart_toy</span><b>Stellar</b><div class="d">เลขาฯ AI · จดคิว<span class="en">AI secretary · queues work</span></div><hr><b style="font-size:16px">สรุปเช้า · เย็น</b><div class="d">การ์ดให้กดตอบ<span class="en">Morning/evening brief, tap-to-reply cards</span></div></div>
+  <div class="ar" style="grid-column:4;grid-row:4"><span class="ms" aria-hidden="true">north_east</span></div>
+  <div class="ar r" style="grid-column:4"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="bx todo order5"><b><span><span class="ms" aria-hidden="true" style="color:var(--red)">checklist</span> Todoist</span><small>งานคน · human tasks</small></b><div class="d" style="text-align:left">to-do list เดียว · ทำเอง<span class="en">One list · done by me</span></div></div>
+
+  <div class="bx q order5"><b>Task queue<span class="en">คิวงาน</span></b>
+    <div class="ck"><span class="ms" aria-hidden="true">check_box_outline_blank</span>งานรอทำ <span class="en" style="display:inline">· to do</span></div>
+    <div class="ck"><span class="ms" aria-hidden="true">check_box</span>เสร็จ + ลิงก์ <span class="en" style="display:inline">· done + link</span></div>
+    <code>NEXT_ACTIONS.md</code></div>
+  <div class="ar" style="grid-column:6"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="bx hr1 order7"><b>Human Review</b><div class="d">อนุมัติแผน · approve the plan</div></div>
+  <div class="ar" style="grid-column:8"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="bx aiw order8"><b>AI workers<span class="en">ทีม AI ลงมือ</span></b>
+    <div class="tw"><span><span class="ms" aria-hidden="true">auto_awesome</span> Claude Code</span><span class="a"><span class="ms" aria-hidden="true">change_history</span> Antigravity</span></div>
+    <div class="subs"><div>Sub-agent</div><div>Sub-agent</div><div>Sub-agent</div></div>
+    <div class="d">แตกงานเมื่อจำเป็น<span class="en">Split only when needed</span></div></div>
+  <div class="ar" style="grid-column:10"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="bx pol order11"><b>Polish agents<span class="en">ทีมขัดเกลา</span></b>
+    <div class="ag"><b>Rop</b><div>Doppelganger · ร่างแยก</div><span>ตรวจก่อนส่งออก · checks before it leaves</span></div>
+    <div class="ag"><b>Algebra</b><span>ตรวจตัวเลข · checks the numbers</span></div></div>
+  <div class="ar" style="grid-column:12"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="bx out order12"><b>Output</b><div class="d">ผลงาน</div></div>
+  <div class="ar r" style="grid-column:14"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="bx hr2 order13"><b><i>II</i>Human Review</b><div class="d" style="margin-top:6px">ตรวจ · กดส่งเอง<span class="en">I check, I hit send</span></div></div>
+
+  <div class="vt v1"><span class="ms" aria-hidden="true">swap_vert</span>เปิด · เช็ก Job ID <span class="en" style="display:inline">open · check</span></div>
+  <div class="vt v2"><span class="ms" aria-hidden="true">south</span>Job ID</div>
+  <div class="vt v3"><span class="ms" aria-hidden="true">north</span>Check คิว <span class="en" style="display:inline">check queue</span></div>
+  <div class="vt v4"><span class="ms" aria-hidden="true">north</span>ROUTING · อ่านก่อนเริ่ม</div>
+  <div class="vt v5"><span class="ms" aria-hidden="true">south</span>จดกลับ · write back</div>
+  <div class="lab l4 order14">4. ครั้งหน้าอ่านต่อได้ ไม่ต้องเล่าใหม่<span class="en">Next time it picks up where it left off</span></div>
+
+  <div class="bx led order20"><b><span><span class="ms" aria-hidden="true">table_chart</span>Work Ledger</span><small>Google Sheet</small></b>
+    <p>ฐานข้อมูลงานและเงิน · มี Job ID ทุกงาน<span class="en">Work and money in one sheet · every job has a Job ID</span></p>
+    <div style="overflow-x:auto"><table><thead><tr><th>Job ID</th><th>สถานะงาน · job</th><th>สถานะเงิน · money</th></tr></thead>
+    <tbody><tr><td>ตัวอย่าง-01</td><td>กำลังทำ · in progress</td><td>รอวางบิล · to invoice</td></tr><tr><td>ตัวอย่าง-02</td><td>ปิดงาน · closed</td><td>รับครบ · paid</td></tr></tbody></table></div></div>
+
+  <div class="bx sb order21"><b><span><span class="ms" aria-hidden="true" style="color:#1e8e3e">add_to_drive</span> Second brain</span><small>ระบบ folder บน Google Drive "All Things Pat"</small></b>
+    <div class="fd">
+      <div><span class="ms" aria-hidden="true">folder</span><div><b>01 Work</b><span>โปรเจกต์ · งานหลัก<br>Projects · main work</span></div></div>
+      <div><span class="ms" aria-hidden="true">folder</span><div><b>02 Life</b><span>เรื่องส่วนตัว<br>Personal</span></div></div>
+      <div><span class="ms" aria-hidden="true">folder</span><div><b>03 Toolkit</b><span>Skills · Scripts</span></div></div>
+      <div><span class="ms" aria-hidden="true">folder</span><div><b>99 Archive</b><span>งานที่จบแล้ว<br>Finished work</span></div></div>
+    </div>
+    <div class="fs"><b>ROUTING</b> (หาโฟลเดอร์ · where) · <b>HOW-TO-WORK</b> (วิธีทำ · how) · <b>DECISIONS</b> (ตัดสินแล้ว · decided) · <b>SKILLS</b> (สกิล) · <b>HANDOFF</b> (ถึงไหน · where we left off)</div></div>
+
+  <div class="brand order25">Grid &amp; Dots</div>
+</div>
+</div>
+<p class="credit">ฉบับไทย-อังกฤษ ทำตามเลย์เอาต์และสีของภาพ "My Systematic AI Backend" โดย Grid &amp; Dots (ไม่ระบุชื่อผู้เขียน) · ไอคอนเครื่องมือใช้ไอคอนทั่วไปแทนโลโก้ · Thai–English version following the layout and colours of the original by Grid &amp; Dots.</p>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Policy & Decision Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec — two posters stacked, source colours fixed (P1 light, P2 dark in both themes).
+   P1 "From policy to implementation" (white, dot grid): eyebrow blue caps; huge title, line 2 purple→pink gradient; subtitle; top-right "Per layer" box with green Solution + blue Evidence pills.
+     Dark bar: Policy (green check) → Implementation (purple gear, outlined) → AI Assurance (six coloured squares 1–6).
+     Cards 3×2: 1 SEE purple · 2 CLASSIFY pink (★ Lever #1) · 3 SECURE orange / 4 TRACE green · 5 STOP teal · 6 PROVE blue. Each: number badge, title caps, subtitle, text, mini diagram, SOLUTION box, EVIDENCE box, standard pills.
+     Core message band blue→pink gradient with dark "CORE MESSAGE" pill; hashtag pills; footnote; author line left, date right.
+   P2 "Decision architecture" (navy #0b1630, gold #f2c94c frames): title caps white + gold "MISSING LINK"; right tagline box gold text.
+     Row 1: EDA definition (left, chess image → omitted) | Eight blocks around a central EDA circle, each block its own colour (gold, blue, gold, teal, blue, purple, green, blue) | Evidence lifecycle three bands (blue, teal, purple).
+     Row 2: "EDA in the ETA canon" label + six boxes with chevrons (teal, gold, purple, gold, blue, green).
+     Row 3: maturity five chevrons (grey→blue→teal→purple→gold) | leadership three columns | key takeaway gold-framed box + author signature. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e8e9ef;color:#15172a;font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em;flex:none}
+.en{display:block;font-size:.8em;opacity:.72;font-weight:400}
+.page{max-width:1200px;margin:0 auto;padding:24px max(16px,3vw) 40px;display:grid;gap:28px}
+.intro{font-size:14px;color:#4b5060;margin:0}
+.poster{border-radius:10px;overflow:hidden;border:1px solid #c9cbd6}
+.credit{font-size:12.5px;color:#4b5060;padding:10px 16px;background:#fff;border-top:1px solid #d9dbe5;margin:0}
+ul{margin:0;padding-left:18px}
+/* ---------- P1 ---------- */
+.p1{background:#fbfbfd radial-gradient(#d9dbe6 1px,transparent 1.3px) 0 0/18px 18px;padding:22px}
+.p1 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.eyb{color:#3b5bdb;font-weight:700;letter-spacing:.12em;font-size:13px}
+.p1 h2{margin:6px 0 4px;font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-.02em;color:#121426}
+.p1 h2 .g{background:linear-gradient(90deg,#5b3fd6,#9b3fd0,#e0409a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p1 h2 .en{font-size:.4em;letter-spacing:0;margin-top:6px;opacity:.6;color:#121426}
+.p1 .sub{font-size:16px;color:#3c4052;max-width:720px;margin:6px 0 0}
+.per{background:#fff;border:1px solid #d5d8e3;border-radius:10px;padding:10px 12px;font-size:13px;text-align:center}
+.pill{display:inline-block;border-radius:6px;padding:3px 9px;font-weight:700;font-size:12.5px}
+.pg{background:#dff3e7;color:#167a46}.pb{background:#e0e9ff;color:#2850c8}
+.bar{margin-top:16px;background:#111426;color:#fff;border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.bar .it{display:flex;gap:10px;align-items:center;font-weight:700}
+.bar .it small{display:block;font-weight:400;color:#b8bbcc;font-size:12px}
+.bar .ico{width:30px;height:30px;border-radius:7px;display:grid;place-items:center}
+.bar .impl{border:1.5px solid #7a63e8;border-radius:10px;padding:6px 10px;background:#221f45}
+.bar .ar{color:#8b8fa6}
+.sq{display:flex;gap:4px}.sq i{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font:700 12px/1 'Google Sans',sans-serif;font-style:normal;color:#fff}
+.bar .ass{border:1.5px solid #6a5be0;border-radius:10px;padding:6px 10px;display:flex;gap:10px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.cd{border:2px solid var(--c);border-radius:12px;background:var(--s);padding:12px;display:flex;flex-direction:column;gap:8px}
+.cd .h{display:flex;gap:10px;align-items:flex-start}
+.cd .nb{width:30px;height:30px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.cd .t{font-weight:800;font-size:19px;color:var(--c);letter-spacing:.02em;line-height:1.1}
+.cd .t small{display:block;font-size:12.5px;color:#3c4052;letter-spacing:0;font-weight:600;margin-top:2px}
+.cd .lv{margin-left:auto;background:#fff;border:1.5px solid var(--c);color:var(--c);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+.cd>p{margin:0;font-size:14px}
+.viz{background:#fff;border-radius:8px;padding:10px;font-size:12.5px;min-height:118px;display:grid;align-content:center;gap:6px}
+.box{border-radius:8px;padding:8px 10px;font-size:13px;background:#fff;border-left:0}
+.box b{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--c)}
+.box.sol{background:color-mix(in srgb,var(--c) 10%,#fff)}
+.box.evi b{color:#b3261e}
+.std{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.std span{border:1.5px solid var(--c);color:var(--c);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600;background:#fff}
+.chips{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center}
+.chips .l{display:grid;gap:4px}.chips .l span{border:1.5px solid #6a4fd8;border-radius:999px;padding:1px 10px;text-align:center;font-size:12px}
+.reg{border:1.5px solid #111;border-radius:8px;padding:6px;text-align:center;font-weight:700}
+.reg i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fb36a;margin:2px}
+.reg .red{background:#e0362c}
+.pyr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:center}
+.pyr .tri{display:grid;gap:2px;justify-items:center;font-weight:700;color:#fff;font-size:12px}
+.pyr .tri span{display:block;text-align:center;padding:3px 0;border-radius:3px}
+.pyr .side{display:grid;gap:4px}.pyr .side span{border:1.5px solid #d6408f;border-radius:7px;padding:2px 6px;text-align:center;font-size:12px}
+.flowr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;font-size:12px}
+.flowr .n{border:1.5px solid #e8701a;border-radius:7px;padding:3px 6px;background:#fff}
+.flowr .n.f{background:#e8701a;color:#fff}
+.risk{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.risk span{background:#fde3cf;color:#b3540c;border-radius:999px;padding:1px 8px;font-size:11.5px}
+.tl{display:flex;justify-content:space-between;border-top:2px solid #2a9d57;padding-top:4px;font-size:11.5px;color:#1d7a43;font-weight:600}
+.con{background:#141729;color:#d6d9e8;border-radius:6px;padding:6px 8px;font:12px/1.5 ui-monospace,monospace}
+.con .ok{color:#6fdc8c}
+.gate{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.gate span{border:1.5px solid #11998e;border-radius:7px;padding:3px 7px}
+.gate .irr{border-color:#e0362c;color:#c62828;background:#fdecea}
+.ovr{font-size:12px;color:#0d7a70;text-align:center}
+.stairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;height:110px}
+.stairs div{background:#3a76e8;color:#fff;border-radius:6px 6px 0 0;display:grid;place-items:end center;padding:4px;font-weight:700;font-size:12px}
+.stairs div:first-child{background:#8fb2f2;color:#14233a}
+.core{margin-top:16px;border-radius:12px;background:linear-gradient(90deg,#3b5bdb,#8a3fd0,#e0409a);color:#fff;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;font-weight:600;font-size:16px}
+.core .k{background:#141729;border-radius:8px;padding:6px 12px;letter-spacing:.1em;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tags span{border:1.5px solid #3b5bdb;color:#2850c8;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;background:#fff}
+.foot{margin-top:10px;font-size:12px;color:#5a5e70}
+.foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px;color:#15172a}
+/* ---------- P2 ---------- */
+.p2{background:radial-gradient(circle at 70% 0,#1c2c5a,#0b1630 60%);color:#e9eef8;padding:22px}
+.gold{color:#f2c94c}
+.frame{border:1.5px solid #c9a23a;border-radius:12px;background:rgba(10,20,46,.7);padding:14px}
+.p2 .top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.p2 h2{margin:0;font-size:clamp(24px,3.6vw,38px);line-height:1.1;text-transform:uppercase;letter-spacing:.01em}
+.p2 h2 .en{font-size:.45em;text-transform:none;margin-top:6px}
+.p2 .lead{margin:8px 0 0;font-size:15.5px;color:#d5dcec}
+.tag2{border-left:3px solid #c9a23a;padding:4px 0 4px 14px;font-weight:700;text-transform:uppercase;font-size:16px;line-height:1.3}
+.r1{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:14px;margin-top:16px}
+.r1 h3,.r2 h3,.r3 h3{margin:0 0 8px;font-size:18px;text-transform:uppercase;letter-spacing:.02em}
+.r1 h3 .en,.r2 h3 .en,.r3 h3 .en{text-transform:none;letter-spacing:0}
+.def p{margin:0;font-size:14px;color:#d5dcec}
+.def .chess{margin-top:14px;display:grid;place-items:center;height:90px;border-radius:8px;background:radial-gradient(circle,#3a2d10,#0b1630 70%)}
+.def .chess .ms{font-size:64px;color:#f2c94c}
+.eight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:10px}
+.blk{border:1.5px solid var(--k);border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--k) 16%,#0b1630);font-size:12.5px;color:#d5dcec}
+.blk b{display:flex;gap:6px;align-items:center;color:var(--k);font-size:14px;text-transform:uppercase}
+.blk b .ms{font-size:20px}
+.blk .en{font-size:11.5px}
+.hub{grid-column:2;grid-row:2/4;border-radius:50%;aspect-ratio:1;align-self:center;border:2px solid #f2c94c;box-shadow:0 0 24px rgba(242,201,76,.45);display:grid;place-items:center;text-align:center;font-weight:800;font-size:14px;padding:12px;background:#0f1d40;text-transform:uppercase}
+.hub .ms{font-size:34px;color:#f2c94c;display:block;margin:0 auto 4px}
+.life{display:grid;gap:10px}
+.lf{border:1.5px solid var(--k);border-radius:10px;padding:8px 12px;background:color-mix(in srgb,var(--k) 18%,#0b1630)}
+.lf b{display:block;text-transform:uppercase;font-size:14px}
+.lf b span{color:var(--k)}
+.lf ul{font-size:12.5px;columns:2;column-gap:16px;margin-top:4px;color:#d5dcec}
+.r2{margin-top:14px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center}
+.r2 h3{font-size:20px}
+.canon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.cn{border:1.5px solid var(--k);border-radius:10px;padding:8px;background:color-mix(in srgb,var(--k) 16%,#0b1630);position:relative;font-size:12px;color:#d5dcec}
+.cn b{display:block;color:#fff;font-size:13.5px;line-height:1.2}
+.cn .ms{color:var(--k);font-size:24px}
+.cn:not(:last-child)::after{content:"›";position:absolute;right:-11px;top:38%;color:#f2c94c;font-size:22px;font-weight:700}
+.r3{margin-top:14px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.mat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.mt{text-align:center;font-size:11.5px;color:#d5dcec}
+.mt .chev{background:var(--k);clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%,12% 50%);height:58px;display:grid;place-items:center;color:#fff}
+.mt:first-child .chev{clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%)}
+.mt b{display:block;margin:6px 0 2px;font-size:10.5px;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
+.lead3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12.5px;color:#d5dcec}
+.lead3>div{padding:0 8px;text-align:center}
+.lead3>div+div{border-left:1px solid #3a4870}
+.lead3 .ms{font-size:28px;color:#f2c94c}
+.lead3 b{display:block;color:#f2c94c;text-transform:uppercase;font-size:13px;margin:4px 0}
+.take{border:2px solid #f2c94c;box-shadow:0 0 18px rgba(242,201,76,.3)}
+.take p{margin:0;font-size:14px}
+.sig{margin-top:10px;text-align:right;font-size:13px;color:#d5dcec}
+.sig b{display:block;font:italic 600 22px/1.2 Georgia,serif;color:#f2c94c}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.r1{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r1>.frame:nth-child(2){grid-column:1/-1;grid-row:1}.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r3>.frame:first-child{grid-column:1/-1}.canon{grid-template-columns:repeat(3,minmax(0,1fr))}.cn:nth-child(3)::after{display:none}.r2{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:auto auto auto}.bar .ass{grid-column:1/-1}.bar .ar:nth-of-type(2){display:none}}
+@media(max-width:700px){.p1,.p2{padding:14px}.p1 .top,.p2 .top{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr)}.bar .ar{display:none}.core{grid-template-columns:minmax(0,1fr)}.r1,.r3{grid-template-columns:minmax(0,1fr)}.r3>.frame:first-child{grid-column:auto}.eight{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hub{grid-column:1/-1;grid-row:auto;aspect-ratio:auto;border-radius:12px;padding:10px}.lf ul{columns:1}.canon{grid-template-columns:repeat(2,minmax(0,1fr))}.cn::after{display:none}.mat{grid-template-columns:minmax(0,1fr)}.mt .chev{height:40px;clip-path:none;border-radius:8px}.lead3{grid-template-columns:minmax(0,1fr)}.lead3>div+div{border-left:0;border-top:1px solid #3a4870;padding-top:8px;margin-top:8px}}
+</style>
+</head>
+<body>
+
+<main class="page">
+<p class="intro">ฉบับภาษาไทยของสองภาพต้นฉบับ คงตำแหน่ง สี และลำดับของกล่องตามต้นฉบับ ข้อความไทยอยู่บน อังกฤษอยู่ใต้ · Thai versions of two source images, keeping their layout and colours.</p>
+
+<!-- ================= POSTER 1 ================= -->
+<article class="poster">
+<div class="p1">
+ <div class="top">
+  <div>
+   <div class="eyb">AI GOVERNANCE · AI ASSURANCE</div>
+   <h2>จากนโยบาย<br><span class="g">สู่การลงมือจริง</span><span class="en">From policy to implementation.</span></h2>
+   <p class="sub">หกชั้น แต่ละชั้นมีทางแก้ที่จับต้องได้หนึ่งอย่างและหลักฐานหนึ่งชิ้น ปิดช่องว่างระหว่างนโยบายกับการปฏิบัติ และทำให้ AI governance ตรวจสอบได้<span class="en">6 layers, each with one concrete solution and one piece of evidence – closing the policy-to-practice gap and making AI governance auditable.</span></p>
+  </div>
+  <div class="per">ต่อหนึ่งชั้น · Per layer<br><span class="pill pg">Solution</span> + <span class="pill pb">Evidence</span></div>
+ </div>
+ <div class="bar">
+  <div class="it"><span class="ico" style="background:#2fb36a"><span class="ms" aria-hidden="true">check</span></span><span>นโยบาย · Policy<small>กฎ ข้อห้าม · Rules, prohibitions</small></span></div>
+  <span class="ms ar" aria-hidden="true">arrow_forward</span>
+  <div class="it impl"><span class="ico" style="background:#5b3fd6"><span class="ms" aria-hidden="true">settings</span></span><span>การลงมือ · Implementation<small>6 การควบคุมที่จับต้องได้ · 6 concrete controls</small></span></div>
+  <span class="ms ar" aria-hidden="true">arrow_forward</span>
+  <div class="ass"><span class="sq"><i style="background:#6a4fd8">1</i><i style="background:#d6408f">2</i><i style="background:#e8701a">3</i><i style="background:#2a9d57">4</i><i style="background:#11998e">5</i><i style="background:#3a76e8">6</i></span><span style="font-weight:700">AI Assurance<small style="display:block;font-weight:400;color:#b8bbcc;font-size:12px">6 ชั้น อิงหลักฐาน · 6 layers · evidence-based</small></span></div>
+ </div>
+
+ <div class="cards">
+  <!-- 1 SEE -->
+  <section class="cd" style="--c:#6a4fd8;--s:#f5f2fe">
+   <div class="h"><span class="nb">1</span><div class="t">SEE · มองเห็น<small>AI Inventory · Shadow AI</small></div></div>
+   <p>เทียบทะเบียนกับ license, API key, แอป SSO และข้อมูลเครือข่าย อะไรที่ขาดจากทะเบียนคือ shadow AI<span class="en">Reconcile the register with licences, API keys, SSO apps and network data. Whatever is missing is shadow AI.</span></p>
+   <div class="viz"><div class="chips"><div class="l"><span>Licences</span><span>API keys</span><span>SSO apps</span><span>Network</span></div><span class="ms" style="color:#6a4fd8;font-size:30px" aria-hidden="true">search</span><div class="reg">ทะเบียน AI<br><small>AI register</small><br><i></i><i></i><i></i><i></i><br><i class="red"></i><i class="red"></i> <small style="color:#c62828">Shadow AI</small></div></div></div>
+   <div class="box sol"><b>SOLUTION</b>ต้องลงทะเบียนก่อนขึ้นระบบ · เทียบกับแอป SSO, license, API key และข้อมูล proxy ทุกไตรมาส<span class="en">Registration mandatory before go-live; quarterly reconciliation with SSO apps, licences, API keys and proxy data.</span></div>
+   <div class="box evi"><b>EVIDENCE</b>log การเทียบ · ทะเบียนที่มีเจ้าของ โมเดล connector<span class="en">Reconciliation log; register with owner, model, connectors</span></div>
+   <div class="std"><span>ISO 42001 A.4</span><span>NIST GV 1.6</span></div>
+  </section>
+  <!-- 2 CLASSIFY -->
+  <section class="cd" style="--c:#d6408f;--s:#fdf1f7">
+   <div class="h"><span class="nb">2</span><div class="t">CLASSIFY · จัดระดับ<small>Risk Tiering · Materiality</small></div><span class="lv">★ Lever #1</span></div>
+   <p>จัดระดับ use case ไม่ใช่เครื่องมือ: ชั้นความเสี่ยงตาม AI Act, materiality, ประเภทข้อมูล<span class="en">Classify the use case, not the tool: AI Act risk class, materiality, data categories.</span></p>
+   <div class="viz"><div class="pyr"><div class="tri"><span style="color:#c62828;background:none;font-size:11.5px">Prohibited · ห้ามใช้</span><span style="background:#e0362c;width:40%">High</span><span style="background:#f5a623;width:68%">Limited</span><span style="background:#2fb36a;width:96%">Minimal</span></div><div class="side"><span>€ Materiality</span><span>Data categories</span><span>Rationale · เหตุผล</span></div></div></div>
+   <div class="box sol"><b>SOLUTION</b>แบบฟอร์มจัดระดับต่อ use case มีช่องบังคับและ checklist materiality · compliance เซ็นรับ<span class="en">Classification form per use case with mandatory fields and a materiality checklist; sign-off by compliance.</span></div>
+   <div class="box evi"><b>EVIDENCE</b>ระดับที่มีเหตุผลรองรับ ไม่มี "ไม่แน่ใจ" ใน production<span class="en">Justified rating – no "not sure" in production</span></div>
+   <div class="std"><span>AI Act Art. 6 · Annex III</span><span>ISO 42005</span><span>NIST MAP</span></div>
+  </section>
+  <!-- 3 SECURE -->
+  <section class="cd" style="--c:#e8701a;--s:#fff4ea">
+   <div class="h"><span class="nb">3</span><div class="t">SECURE · ปลอดภัย<small>Least Privilege · Agentic AI</small></div></div>
+   <p>agent ต้องมีตัวตนที่ไม่ใช่คนของตัวเอง อ่านเป็นค่าเริ่มต้น การเขียนผ่าน tool call ต้องมีเหตุผล<span class="en">Agents need their own non-human identities. Read is the default; a write via tool call needs a reason.</span></p>
+   <div class="viz"><div style="text-align:right;font-size:11.5px">read ✓ · write with approval</div><div class="flowr"><span class="n">User</span>›<span class="n f">SSO</span>›<span class="n">AI agent</span>›<span class="n">Connector</span>›<span class="n">ERP</span></div><div class="risk"><span>Prompt injection</span><span>Secrets</span><span>Oversharing</span></div></div>
+   <div class="box sol"><b>SOLUTION</b>ตัวตนต่อ agent · allowlist เครื่องมือ · สิทธิ์เขียนเมื่อมีเหตุผลเท่านั้น · ทบทวนสิทธิ์ก่อนเปิด copilot ทุกครั้ง<span class="en">Own identity per agent, tool allowlist, write access only with justification; access review before every copilot rollout.</span></div>
+   <div class="box evi"><b>EVIDENCE</b>รายการสิทธิ์ต่อ agent · รับรองสิทธิ์ซ้ำ · วิเคราะห์ SoD<span class="en">Permission list per agent, recertification, SoD analysis</span></div>
+   <div class="std"><span>ISO 27001</span><span>OWASP LLM01 · 06</span><span>AI Act Art. 15</span></div>
+  </section>
+  <!-- 4 TRACE -->
+  <section class="cd" style="--c:#2a9d57;--s:#eef8f1">
+   <div class="h"><span class="nb">4</span><div class="t">TRACE · ตามรอย<small>Audit Trail · Model Change</small></div></div>
+   <p>audit trail ที่มี prompt, บริบทที่ค้นมา, รุ่นโมเดล และการเรียกเครื่องมือ พร้อมการอนุมัติ<span class="en">Audit trail with prompt, retrieval context, model version and tool calls – plus the approval.</span></p>
+   <div class="viz"><div class="tl"><span>Prompt v1</span><span>Prompt v2</span><span>Model v4.1</span><span>today</span></div><div style="text-align:center;font-size:11.5px;color:#1d7a43">pinned · change ticket</div><div class="con">10:02 Agent reads invoice<br>10:03 Agent proposes change<br><span class="ok">10:04 Approval: 4-eyes ✓</span></div></div>
+   <div class="box sol"><b>SOLUTION</b>ตรึงรุ่นโมเดล · จัดเวอร์ชัน prompt เหมือนโค้ด · log prompt บริบท tool call และการอนุมัติ<span class="en">Pin model versions, version prompts like code, log prompt, context, tool calls and approval.</span></div>
+   <div class="box evi"><b>EVIDENCE</b>change ticket · คลัง prompt · log ตั้งแต่ต้นจนจบ<span class="en">Change tickets, prompt repository, end-to-end log extract</span></div>
+   <div class="std"><span>AI Act Art. 12 · 26(6)</span><span>ISO 42001 A.6</span><span>GITC</span></div>
+  </section>
+  <!-- 5 STOP -->
+  <section class="cd" style="--c:#11998e;--s:#ecf8f6">
+   <div class="h"><span class="nb">5</span><div class="t">STOP · หยุด<small>Human Oversight · Automation Bias</small></div></div>
+   <p>อนุมัติก่อน tool call ที่ย้อนไม่ได้ โดยเห็นแหล่งข้อมูลและขั้นกลาง<span class="en">Approval before the irreversible tool call – with visibility of sources and intermediate steps.</span></p>
+   <div class="viz"><div class="gate"><span>AI proposal</span>›<span>Human</span>›<span>Approval</span>›<span class="irr">Action € irreversible</span></div><div class="ovr"><b>Override rate · อัตราค้าน</b><br>within plausible range ✓ · seeded errors caught ✓</div></div>
+   <div class="box sol"><b>SOLUTION</b>ด่านอนุมัติที่ระบบบังคับก่อนจ่ายเงิน ส่ง หรือแก้ข้อมูล · ติดตาม override rate เป็น KRI<span class="en">Technically enforced approval gate before payment, sending and data changes; monitor override rate as a KRI.</span></div>
+   <div class="box evi"><b>EVIDENCE</b>สถิติการอนุมัติ · ผลทดสอบข้อผิดที่แอบใส่<span class="en">Approval statistics, results of seeded test errors</span></div>
+   <div class="std"><span>AI Act Art. 14</span><span>NIST MANAGE</span><span>OWASP LLM06</span></div>
+  </section>
+  <!-- 6 PROVE -->
+  <section class="cd" style="--c:#3a76e8;--s:#eef3fe">
+   <div class="h"><span class="nb">6</span><div class="t">PROVE · พิสูจน์<small>Evidence · Assurance</small></div></div>
+   <p>eval, red teaming และการทบทวน log เป็นหลักฐานต่อ use case และให้ผู้ตรวจอิสระตรวจ<span class="en">Evals, red teaming and log reviews as evidence per use case – independently audited.</span></p>
+   <div class="viz"><div style="text-align:center;color:#2850c8;font-style:italic;font-weight:600">"compliant" = พิสูจน์ได้ ไม่ใช่รู้สึก<span class="en">proven, not felt</span></div><div class="stairs"><div style="height:45%">Criteria ✓</div><div style="height:70%">Evidence ✓</div><div style="height:100%">Audit ✓</div></div></div>
+   <div class="box sol"><b>SOLUTION</b>นิยาม "compliant" · แฟ้มหลักฐานต่อ use case · ตรวจอิสระสม่ำเสมอ<span class="en">Criteria for "compliant", evidence folder per use case, regular independent audit.</span></div>
+   <div class="box evi"><b>EVIDENCE</b>แคตตาล็อกเกณฑ์ · หลักฐานต่อ use case · รายงานตรวจ<span class="en">Criteria catalogue, evidence per use case, audit report</span></div>
+   <div class="std"><span>ISO 42001 Cl. 9</span><span>IDW PS 861</span><span>Three Lines</span></div>
+  </section>
+ </div>
+
+ <div class="core"><span class="k">CORE MESSAGE</span><span>AI governance ได้ผลเมื่อทุกชั้นมีการควบคุมและหลักฐานจริง เริ่มที่การจัดระดับ เพราะมันตัดสินว่าต้องใช้การควบคุมใด<span class="en">AI governance becomes effective when every layer has a concrete control and evidence. Start with classification – it decides which controls apply.</span></span></div>
+ <div class="tags"><span>#AIAssurance</span><span>#PolicyToPractice</span><span>#AgenticAI</span><span>#ShadowAI</span><span>#HumanInTheLoop</span><span>#AutomationBias</span><span>#ContinuousAssurance</span><span>#EUAIAct</span></div>
+ <div class="foot">AI Act มาตรา 12, 14, 15, 26: หน้าที่ของระบบ high-risk ตั้งแต่ 2 ธ.ค. 2027 นอกนั้นเป็นแนวปฏิบัติที่ดี ทางแก้เป็นตัวอย่าง ต้องปรับตาม use case<span class="en">AI Act Art. 12, 14, 15, 26: obligations for high-risk systems from 2 Dec 2027 – best practice beyond that. Solutions are examples and need tailoring per use case.</span>
+  <div class="row"><b>Nina Sagareishvili · IT Audit &amp; AI Governance</b><span>As of November 2026 · EU AI Act incl. AI Omnibus (Reg. 2026/1744)</span></div></div>
+</div>
+<p class="credit">ฉบับไทยตามเลย์เอาต์และสีของ "From policy to implementation" โดย Nina Sagareishvili · ภาพย่อในการ์ดวาดใหม่แบบง่าย</p>
+</article>
+
+<!-- ================= POSTER 2 ================= -->
+<article class="poster">
+<div class="p2">
+ <div class="top">
+  <div>
+   <h2>สถาปัตยกรรมการตัดสินใจ อาจเป็น<span class="gold">ข้อต่อที่ขาดหาย</span>ใน AI transformation ของคุณ<span class="en">Your decision architecture may be the missing link in your AI transformation</span></h2>
+   <p class="lead">intelligence สร้างมูลค่าที่เป็นไปได้ Decision Architecture เป็นตัวกำหนดว่า intelligence นั้นจะกลายเป็นการลงมือที่ประสานกัน การเรียนรู้ขององค์กร และผลงานที่ยั่งยืนหรือไม่<span class="en">Intelligence creates potential value. Decision Architecture determines whether that intelligence is converted into coordinated action, organisational learning and sustained enterprise performance.</span></p>
+  </div>
+  <div class="tag2">องค์กรอัจฉริยะ<span class="gold"> ออกแบบ กำกับ และปรับปรุงระบบการตัดสินใจอย่างต่อเนื่อง</span><span class="en" style="text-transform:none">The intelligent enterprise designs, governs and continuously improves its decision systems.</span></div>
+ </div>
+
+ <div class="r1">
+  <div class="frame def">
+   <h3>Enterprise Decision <span class="gold">Architecture (EDA)</span></h3>
+   <p>ระบบที่เชื่อมกันของการคัดสรรข้อมูล สิทธิ์ตัดสินใจ การไหลของ intelligence วิจารณญาณของคน ความสามารถของ AI governance กลไกการลงมือ และวงป้อนกลับ ที่องค์กรใช้แปลง intelligence เป็นการลงมือ มูลค่า และการเรียนรู้<span class="en">The interconnected system through which an enterprise converts intelligence into coordinated action, value and learning.</span></p>
+   <div class="chess"><span class="ms" aria-hidden="true">chess</span></div>
+  </div>
+  <div class="frame">
+   <h3 style="text-align:center">แปดองค์ประกอบของ <span class="gold">EDA</span><span class="en">The eight building blocks of EDA</span></h3>
+   <div class="eight">
+    <div class="blk" style="--k:#f2c94c;grid-column:1/-1;max-width:420px;justify-self:center"><b><span class="ms" aria-hidden="true">database</span>1. Data &amp; Digital Curation</b>คัดเลือก รับรอง ใส่บริบท และเก็บรักษาหลักฐานที่เชื่อถือได้<span class="en">Select, assure, contextualise and preserve trusted, fit-for-purpose evidence.</span></div>
+    <div class="blk" style="--k:#4aa3ff"><b><span class="ms" aria-hidden="true">insights</span>2. Intelligence</b>ต้องรู้อะไรจึงจะตัดสินได้<span class="en">What intelligence is required to make decisions?</span></div>
+    <div class="hub"><div><span class="ms" aria-hidden="true">psychology</span>Enterprise Decision Architecture (EDA)</div></div>
+    <div class="blk" style="--k:#f2c94c"><b><span class="ms" aria-hidden="true">gavel</span>3. Authority</b>ใครหรืออะไรมีอำนาจตัดสิน<span class="en">Who or what is authorised to decide?</span></div>
+    <div class="blk" style="--k:#2cc4b0"><b><span class="ms" aria-hidden="true">account_tree</span>4. Orchestration</b>การตัดสินที่พึ่งกันประสานทั่วองค์กรอย่างไร<span class="en">How are interdependent decisions coordinated?</span></div>
+    <div class="blk" style="--k:#4aa3ff"><b><span class="ms" aria-hidden="true">handshake</span>5. Human–AI Collaboration</b>เรื่องไหนคนนำ AI ช่วย หรือ AI ทำเอง<span class="en">Human-led, AI-assisted or AI-executed?</span></div>
+    <div class="blk" style="--k:#a77cf2"><b><span class="ms" aria-hidden="true">verified_user</span>6. Governance</b>การควบคุม ขอบเขตจริยธรรม ความรับผิด<span class="en">What controls, ethical boundaries and accountabilities apply?</span></div>
+    <div class="blk" style="--k:#3ccf7a"><b><span class="ms" aria-hidden="true">settings</span>7. Execution</b>แปลงการตัดสินเป็นการลงมือที่ประสานกันอย่างไร<span class="en">How are decisions translated into coordinated action?</span></div>
+    <div class="blk" style="--k:#4aa3ff;grid-column:1/-1;max-width:420px;justify-self:center"><b><span class="ms" aria-hidden="true">autorenew</span>8. Learning</b>ผลลัพธ์ช่วยให้การตัดสินครั้งหน้าดีขึ้นอย่างไร<span class="en">How do outcomes inform future decisions and improve performance?</span></div>
+   </div>
+  </div>
+  <div class="frame">
+   <h3>วงจรหลักฐานการตัดสินใจ<span class="en">The decision evidence lifecycle</span></h3>
+   <p style="margin:0 0 10px;font-size:13px;color:#d5dcec">บทบาทของข้อมูลและการคัดสรรตลอดเส้นทางการตัดสินใจ<span class="en">The role of data and digital curation across the decision journey.</span></p>
+   <div class="life">
+    <div class="lf" style="--k:#4aa3ff"><b><span>Pre-decision</span> · ก่อนตัดสิน: ความพร้อมของหลักฐาน</b><ul><li>คุณภาพและการตรวจข้อมูล</li><li>อำนาจและที่มาของแหล่ง</li><li>metadata และบริบท</li><li>เหมาะกับการตัดสินใจ</li></ul></div>
+    <div class="lf" style="--k:#2cc4b0"><b><span>During</span> · ระหว่างตัดสิน: ความถูกต้องของการตัดสิน</b><ul><li>เก็บหลักฐานและสมมติฐาน</li><li>ที่มาของโมเดลและผล</li><li>เหตุผลของการตัดสิน</li><li>วิจารณญาณและการแทรกแซงของคน</li><li>บันทึกอำนาจและการอนุมัติ</li></ul></div>
+    <div class="lf" style="--k:#a77cf2"><b><span>Post-decision</span> · หลังตัดสิน: ความจำองค์กร</b><ul><li>เก็บบันทึกการตัดสินใจ</li><li>หลักฐานผลลัพธ์</li><li>ตรวจย้อนและตามรอยได้</li><li>บทเรียน · นำความรู้กลับมาใช้</li></ul></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="frame r2">
+  <h3>EDA ใน ETA Canon:<span class="gold" style="display:block">จาก intelligence สู่มูลค่า</span><span class="en">From intelligence to value</span></h3>
+  <div class="canon">
+   <div class="cn" style="--k:#2cc4b0"><span class="ms" aria-hidden="true">layers</span><b>Enterprise Intelligence Capital (EIC)</b>ข้อมูล · สารสนเทศ · ความรู้ · ความสามารถ · เทคโนโลยี</div>
+   <div class="cn" style="--k:#f2c94c"><span class="ms" aria-hidden="true">database</span><b>Data &amp; Digital Curation</b>หลักฐานที่เชื่อได้ มีบริบท ใช้ซ้ำได้</div>
+   <div class="cn" style="--k:#a77cf2"><span class="ms" aria-hidden="true">shield</span><b>Trust Layer</b>Curation · Context · Reconciliation · Confidence · Authority · Accountability</div>
+   <div class="cn" style="--k:#f2c94c"><span class="ms" aria-hidden="true">psychology</span><b>EDA</b>แปลง intelligence เป็นการตัดสินใจที่เชื่อถือได้</div>
+   <div class="cn" style="--k:#4aa3ff"><span class="ms" aria-hidden="true">settings</span><b>Coordinated Execution</b>เปลี่ยนการตัดสินเป็นการลงมือขององค์กร</div>
+   <div class="cn" style="--k:#3ccf7a"><span class="ms" aria-hidden="true">trending_up</span><b>Enterprise Intelligence Return (EIR)</b>มูลค่าทางการเงิน ปฏิบัติการ กลยุทธ์ และผู้มีส่วนได้เสียที่วัดได้</div>
+  </div>
+ </div>
+
+ <div class="r3">
+  <div class="frame">
+   <h3>วิวัฒนาการ<span class="gold">ความพร้อม</span>ของ decision architecture<span class="en">The decision architecture maturity evolution</span></h3>
+   <div class="mat">
+    <div class="mt" style="--k:#4b566e"><div class="chev"><span class="ms" aria-hidden="true">grid_view</span></div><b>Fragmented</b>แยกส่วน ตัดสินตามฝ่าย</div>
+    <div class="mt" style="--k:#2f6fd6"><div class="chev"><span class="ms" aria-hidden="true">settings</span></div><b>Developing</b>มีมาตรฐาน ใช้สารสนเทศช่วย</div>
+    <div class="mt" style="--k:#178f88"><div class="chev"><span class="ms" aria-hidden="true">hub</span></div><b>Integrated</b>เชื่อมกัน ข้ามฝ่าย</div>
+    <div class="mt" style="--k:#7a4fd8"><div class="chev"><span class="ms" aria-hidden="true">psychology</span></div><b>Intelligent</b>รู้บริบท ใช้ intelligence</div>
+    <div class="mt" style="--k:#c9a23a"><div class="chev"><span class="ms" aria-hidden="true">all_inclusive</span></div><b>Adaptive</b>กระจาย เรียนรู้ต่อเนื่อง ในขอบเขต governance</div>
+   </div>
+  </div>
+  <div class="frame">
+   <h3>ผลต่อ<span class="gold">ผู้นำ</span><span class="en">The leadership implications</span></h3>
+   <div class="lead3">
+    <div><span class="ms" aria-hidden="true">groups</span><b>Boards · บอร์ด</b>กำกับระบบการตัดสินใจ ไม่ใช่แค่ทบทวนผล</div>
+    <div><span class="ms" aria-hidden="true">person</span><b>CEOs</b>ออกแบบความสามารถในการตัดสินใจทั้งองค์กร ไม่ใช่แค่เร่งกระบวนการเดิม</div>
+    <div><span class="ms" aria-hidden="true">layers</span><b>Enterprise Architects</b>ขยายจากวิธีทำงาน ไปถึงวิธีคิด ตัดสิน ลงมือ และเรียนรู้</div>
+   </div>
+  </div>
+  <div class="frame take">
+   <h3><span class="ms gold" aria-hidden="true">target</span> <span class="gold">ข้อสรุปสำคัญ</span><span class="en">The key takeaway</span></h3>
+   <p>ความได้เปรียบขององค์กรอัจฉริยะไม่ได้มาจากการมี intelligence ที่เหนือกว่าเพียงอย่างเดียว แต่มาจากความสามารถที่เหนือกว่าในการแปลง intelligence เป็นการตัดสินใจที่เชื่อถือได้ การลงมือที่ประสานกัน และมูลค่าที่ยั่งยืน<span class="en">The advantage will come from a superior ability to convert intelligence into trusted decisions, coordinated action and sustained value.</span></p>
+   <div class="sig"><b>Gaitsewe Lenepa</b>Enterprise Transformation Leader &amp; Architect</div>
+  </div>
+ </div>
+</div>
+<p class="credit">ฉบับไทยตามเลย์เอาต์และสีของ "Your Decision Architecture May Be the Missing Link in Your AI Transformation" โดย Gaitsewe Lenepa · ไม่ได้ทำซ้ำภาพถ่าย (ภูเขา หมากรุก) และลายเซ็นเขียนมือ</p>
+</article>
+</main>
+
+</body>
+</html>

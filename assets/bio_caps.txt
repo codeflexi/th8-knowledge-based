@@ -1,0 +1,421 @@
+# id | English | ไทย | build (L3: M patient/HCP app · L lab bench (instruments, tablet) · F GMP floor · S field (CRA, rep, MSL) · O partner API (CRO, CDMO, regulator) · P ops portal · A AI agent) | core note (L2) | systems (L2: SAP ELN LIMS MES QMS CTMS RIM FC)
+A | Strategy, Portfolio & Partnering | กลยุทธ์ พอร์ตโครงการ และพันธมิตร | | |
+A1 | Strategy & Pipeline Portfolio | กลยุทธ์และพอร์ตโครงการวิจัย | | นอก SAP: portfolio tool · ต้นทุนโครงการจาก SAP PS | SAP,FC
+A1.1 | Pipeline Portfolio Management | บริหารพอร์ต pipeline | PA | |
+A1.1.1 | Asset Prioritisation (rNPV) | จัดลำดับโครงการด้วย rNPV | | |
+A1.1.2 | Stage-gate Decisions | ตัดสินใจไปต่อหรือหยุดตามขั้น | | |
+A1.1.3 | Resource Allocation across Programmes | จัดสรรคนและงบข้ามโครงการ | | |
+A1.2 | Performance Management | บริหารผลการดำเนินงาน | PA | |
+A1.2.1 | KPI Scorecard | scorecard KPI | | |
+A1.2.2 | Programme Budget vs Actual | งบโครงการเทียบจ่ายจริง | | |
+A1.2.3 | Milestone Tracking | ติดตาม milestone | | |
+A1.3 | Investment & Funding | การลงทุนและแหล่งทุน | P | |
+A1.3.1 | Government Grants & BCG Programmes | ทุนรัฐและโครงการ BCG | | |
+A1.3.2 | Funding Rounds & Investor Reporting | ระดมทุนและรายงานผู้ลงทุน | | |
+A1.3.3 | Facility CAPEX | งบลงทุนอาคารและโรงงาน | | |
+A2 | Business Development & Alliances | พัฒนาธุรกิจและพันธมิตร | | CRM / alliance tool · สัญญาและ royalty ใน SAP | SAP
+A2.1 | Licensing & Partnering | ซื้อขายสิทธิ์และหาพันธมิตร | PA | |
+A2.1.1 | Asset Scouting | หาโครงการหรือเทคโนโลยีที่น่าสนใจ | | |
+A2.1.2 | Due Diligence Data Room | data room สำหรับ due diligence | | |
+A2.1.3 | Deal Model & Term Sheet | โมเดลดีลและ term sheet | | |
+A2.2 | Alliance Management | บริหารพันธมิตร | OP | |
+A2.2.1 | Joint Steering Committee | คณะกรรมการร่วม | | |
+A2.2.2 | Milestone & Royalty Tracking | ติดตาม milestone และ royalty | | |
+A2.2.3 | Partner Data Exchange | แลกเปลี่ยนข้อมูลกับพันธมิตร | | |
+A2.3 | CRO & CDMO Outsourcing | จ้าง CRO และ CDMO | OP | |
+A2.3.1 | Vendor Selection | เลือกผู้รับจ้าง | | |
+A2.3.2 | Work Orders & Budgets | ใบสั่งงานและงบ | | |
+A2.3.3 | Vendor Oversight | กำกับผู้รับจ้าง | | |
+B | Research & Discovery | วิจัยและค้นพบ | | |
+B1 | Target & Biology Research | วิจัยเป้าหมายและชีววิทยา | | ELN บันทึกการทดลอง · ผลวัดใน LIMS | ELN,LIMS
+B1.1 | Target Identification | หาเป้าหมายการรักษา | LA | |
+B1.1.1 | Literature & Omics Mining | ค้นงานวิจัยและข้อมูล omics | | |
+B1.1.2 | Target Validation Experiments | ทดลองยืนยันเป้าหมาย | | |
+B1.1.3 | Target Dossier | แฟ้มข้อมูลเป้าหมาย | | |
+B1.2 | Assay Development | พัฒนาวิธีทดสอบ (assay) | L | |
+B1.2.1 | Assay Design | ออกแบบ assay | | |
+B1.2.2 | Assay Validation | ยืนยัน assay | | |
+B1.2.3 | Protocol Versioning | ควบคุมเวอร์ชันโปรโตคอล | | |
+B1.3 | Omics & Bioinformatics | omics และชีวสารสนเทศ | PA | |
+B1.3.1 | Sequencing Pipelines | pipeline ข้อมูลลำดับเบส | | |
+B1.3.2 | Analysis Workflows | ขั้นตอนวิเคราะห์ข้อมูล | | |
+B1.3.3 | Reference Databases | ฐานข้อมูลอ้างอิง | | |
+B2 | Candidate Discovery | ค้นหาโมเลกุลผู้สมัคร | | ELN + LIMS · ผลคัดกรองเข้า data platform | ELN,LIMS,FC
+B2.1 | Antibody & Protein Engineering | วิศวกรรมแอนติบอดีและโปรตีน | LA | |
+B2.1.1 | Library Design | ออกแบบคลังโมเลกุล | | |
+B2.1.2 | Screening Campaigns | รอบคัดกรอง | | |
+B2.1.3 | Developability Assessment | ประเมินว่าผลิตได้จริงไหม | | |
+B2.2 | High-throughput Screening | คัดกรองปริมาณมาก | L | |
+B2.2.1 | Plate Management | จัดการเพลต | | |
+B2.2.2 | Robot Scheduling | จัดคิวหุ่นยนต์ | | |
+B2.2.3 | Hit Triage | คัดผลที่น่าสนใจ | | |
+B2.3 | AI-assisted Design | ออกแบบโดยใช้ AI ช่วย | PA | |
+B2.3.1 | Structure Prediction | ทำนายโครงสร้าง | | |
+B2.3.2 | Generative Design Proposals | AI เสนอโมเลกุลใหม่ | | |
+B2.3.3 | Model-guided Experiment Selection | เลือกการทดลองตามโมเดล | | |
+B3 | Preclinical Research | วิจัยก่อนคลินิก | | LIMS + ระบบจัดการการศึกษา · GLP ที่ CRO | LIMS,ELN,QMS
+B3.1 | In-vitro & In-vivo Studies | การศึกษาในหลอดทดลองและในสัตว์ | L | |
+B3.1.1 | Study Design & Animal Ethics Approval | ออกแบบการศึกษาและขออนุมัติจริยธรรมสัตว์ | | |
+B3.1.2 | Animal Facility Management | บริหารสถานที่เลี้ยงสัตว์ทดลอง | | |
+B3.1.3 | Dosing & Observation Records | บันทึกการให้ยาและการสังเกต | | |
+B3.2 | GLP Toxicology | พิษวิทยาตาม GLP | OP | |
+B3.2.1 | GLP Study at CRO | ศึกษา GLP ที่ CRO | | |
+B3.2.2 | Study Report Review | ตรวจรายงานการศึกษา | | |
+B3.2.3 | GLP Archive | คลังเอกสาร GLP | | |
+B3.3 | Sample & Biobank Management | ตัวอย่างและธนาคารชีวภาพ | LP | |
+B3.3.1 | Sample Registration & Barcoding | ลงทะเบียนและติดบาร์โค้ดตัวอย่าง | | |
+B3.3.2 | Freezer Inventory & Chain of Custody | สต็อกตู้แช่และสายการครอบครอง | | |
+B3.3.3 | Consent Linkage for Human Samples | ผูกความยินยอมกับตัวอย่างจากคน | | |
+C | Development & CMC | พัฒนากระบวนการผลิตและ CMC | | |
+C1 | Process Development | พัฒนากระบวนการผลิต | | ELN + historian ข้อมูลกระบวนการ | ELN,LIMS,MES
+C1.1 | Upstream (cell line, culture) | ต้นน้ำ (เซลล์ไลน์ การเพาะเลี้ยง) | L | |
+C1.1.1 | Cell Line Development & Cell Bank | พัฒนาเซลล์ไลน์และ cell bank | | |
+C1.1.2 | Media & Feed Optimisation | ปรับอาหารเลี้ยงเซลล์ | | |
+C1.1.3 | Bioreactor Scale-down Models | โมเดลถังหมักขนาดเล็ก | | |
+C1.2 | Downstream (purification, formulation) | ปลายน้ำ (ทำให้บริสุทธิ์ สูตรยา) | L | |
+C1.2.1 | Chromatography Development | พัฒนาโครมาโทกราฟี | | |
+C1.2.2 | Viral Clearance Studies | ศึกษาการกำจัดไวรัส | | |
+C1.2.3 | Formulation & Fill Development | พัฒนาสูตรและการบรรจุ | | |
+C1.3 | Process Characterisation | กำหนดลักษณะกระบวนการ | PA | |
+C1.3.1 | Design of Experiments | ออกแบบการทดลอง (DoE) | | |
+C1.3.2 | Critical Process Parameters | พารามิเตอร์สำคัญของกระบวนการ | | |
+C1.3.3 | Control Strategy | กลยุทธ์การควบคุม | | |
+C2 | Analytical Development | พัฒนาวิธีวิเคราะห์ | | LIMS · วิธีวิเคราะห์ส่งต่อ QC | LIMS,ELN,QMS
+C2.1 | Method Development & Validation | พัฒนาและยืนยันวิธีวิเคราะห์ | L | |
+C2.1.1 | Method Development | พัฒนาวิธี | | |
+C2.1.2 | Method Validation | ยืนยันวิธี | | |
+C2.1.3 | Method Transfer to QC | ส่งต่อวิธีให้ QC | | |
+C2.2 | Stability Programme | โปรแกรมความคงตัว | LP | |
+C2.2.1 | Stability Protocol | โปรโตคอลความคงตัว | | |
+C2.2.2 | Pull Schedule | ตารางดึงตัวอย่าง | | |
+C2.2.3 | Shelf-life Estimation | ประเมินอายุยา | | |
+C2.3 | Reference Standards | สารมาตรฐานอ้างอิง | L | |
+C2.3.1 | Reference Standard Qualification | รับรองสารมาตรฐาน | | |
+C2.3.2 | Reference Standard Inventory | สต็อกสารมาตรฐาน | | |
+C2.3.3 | Requalification | รับรองซ้ำ | | |
+C3 | Tech Transfer & Scale-up | ถ่ายทอดเทคโนโลยีและขยายขนาด | | สูตรเข้า MES · BOM และ master recipe ใน SAP | MES,SAP,QMS
+C3.1 | Tech Transfer Package | ชุดถ่ายทอดเทคโนโลยี | P | |
+C3.1.1 | Process Description | คำอธิบายกระบวนการ | | |
+C3.1.2 | BOM & Master Recipe Build | สร้าง BOM และ master recipe | | |
+C3.1.3 | Site Gap Assessment | ประเมินช่องว่างของโรงงานรับ | | |
+C3.2 | Engineering & PPQ Batches | batch ทดลองและ PPQ | FP | |
+C3.2.1 | Engineering Runs | การผลิตทดลอง | | |
+C3.2.2 | Process Performance Qualification | รับรองสมรรถนะกระบวนการ (PPQ) | | |
+C3.2.3 | Continued Process Verification | ยืนยันกระบวนการต่อเนื่อง | | |
+D | Clinical Development | การพัฒนาทางคลินิก | | |
+D1 | Clinical Planning & Operations | วางแผนและดำเนินการทดลองทางคลินิก | | CTMS · งบและสัญญาสถานวิจัยใน SAP | CTMS,SAP,FC
+D1.1 | Clinical Development Plan | แผนพัฒนาทางคลินิก | PA | |
+D1.1.1 | Protocol Design | ออกแบบโปรโตคอล | | |
+D1.1.2 | Feasibility & Site Selection | ประเมินความเป็นไปได้และเลือกสถานวิจัย | | |
+D1.1.3 | Enrolment Forecast | พยากรณ์การรับอาสาสมัคร | | |
+D1.2 | Study Start-up | เตรียมเริ่มการศึกษา | OP | |
+D1.2.1 | Ethics Committee & Thai FDA Submissions | ยื่นคณะกรรมการจริยธรรมและ อย. | | |
+D1.2.2 | Site Contracts & Budgets | สัญญาและงบสถานวิจัย | | |
+D1.2.3 | Site Activation | เปิดสถานวิจัย | | |
+D1.3 | Study Conduct & Monitoring | ดำเนินและกำกับการศึกษา | SA | |
+D1.3.1 | CRA Monitoring Visits | เยี่ยมกำกับโดย CRA | | |
+D1.3.2 | Risk-based Monitoring | กำกับตามความเสี่ยง | | |
+D1.3.3 | Protocol Deviations | การเบี่ยงเบนจากโปรโตคอล | | |
+D2 | Clinical Data & Biostatistics | ข้อมูลคลินิกและชีวสถิติ | | EDC + CTMS · ข้อมูลตามมาตรฐาน CDISC | CTMS,FC
+D2.1 | Data Capture | เก็บข้อมูล | MO | |
+D2.1.1 | EDC & eCRF | EDC และ eCRF | | |
+D2.1.2 | ePRO / eCOA Patient App | แอปผู้ป่วยรายงานผลเอง | | |
+D2.1.3 | Central Lab Data Transfer | รับข้อมูลจากแล็บกลาง | | |
+D2.2 | Data Management | บริหารข้อมูล | PA | |
+D2.2.1 | Data Cleaning & Queries | ทำความสะอาดข้อมูลและ query | | |
+D2.2.2 | Medical Coding | ลงรหัสทางการแพทย์ | | |
+D2.2.3 | Database Lock | ล็อกฐานข้อมูล | | |
+D2.3 | Biostatistics | ชีวสถิติ | PA | |
+D2.3.1 | Statistical Analysis Plan | แผนวิเคราะห์ทางสถิติ | | |
+D2.3.2 | Tables, Listings & Figures | ตาราง รายการ และกราฟผล | | |
+D2.3.3 | Interim Analysis | วิเคราะห์ระหว่างทาง | | |
+D3 | Clinical Supply | ยาสำหรับการทดลองทางคลินิก | | IRT + SAP batch | CTMS,SAP,FC
+D3.1 | Clinical Supply Planning | วางแผนยาทดลอง | PA | |
+D3.1.1 | Demand Forecast by Site | พยากรณ์ความต้องการรายสถานวิจัย | | |
+D3.1.2 | Blinded Packaging & Labelling | บรรจุและติดฉลากแบบปกปิด | | |
+D3.1.3 | Expiry Management | บริหารวันหมดอายุ | | |
+D3.2 | Randomisation & IRT | การสุ่มและ IRT | OS | |
+D3.2.1 | Randomisation | การสุ่ม | | |
+D3.2.2 | Kit Assignment | จ่ายชุดยา | | |
+D3.2.3 | Site Resupply | เติมยาให้สถานวิจัย | | |
+D3.3 | Trial Master File | แฟ้มหลักการศึกษา (TMF) | P | |
+D3.3.1 | eTMF | eTMF | | |
+D3.3.2 | Inspection Readiness | ความพร้อมรับการตรวจ | | |
+D3.3.3 | Archiving | เก็บถาวร | | |
+D4 | Patient Recruitment & Engagement | รับและดูแลอาสาสมัคร | | CTMS + แอปอาสาสมัคร | CTMS
+D4.1 | Recruitment | รับอาสาสมัคร | MA | |
+D4.1.1 | Pre-screening | คัดกรองเบื้องต้น | | |
+D4.1.2 | Site Referral | ส่งต่อไปสถานวิจัย | | |
+D4.1.3 | Recruitment Diversity | ความหลากหลายของอาสาสมัคร | | |
+D4.2 | Participant Support | ดูแลอาสาสมัคร | M | |
+D4.2.1 | eConsent | ความยินยอมอิเล็กทรอนิกส์ | | |
+D4.2.2 | Visit Reminders | แจ้งเตือนนัด | | |
+D4.2.3 | Travel Reimbursement | ชดเชยค่าเดินทาง | | |
+E | Regulatory, Safety & Medical | ทะเบียนยา ความปลอดภัย และการแพทย์ | | |
+E1 | Regulatory Affairs | งานทะเบียนยา | | RIM · เลขทะเบียนผูกกับ material ใน SAP | RIM,QMS,SAP
+E1.1 | Regulatory Strategy | กลยุทธ์ทะเบียน | PA | |
+E1.1.1 | Pathway Choice (Thai FDA, reliance) | เลือกเส้นทางขึ้นทะเบียน (อย. และการอ้างอิงประเทศอื่น) | | |
+E1.1.2 | Scientific Advice Meetings | ประชุมขอคำแนะนำจากหน่วยงาน | | |
+E1.1.3 | Regulatory Intelligence | ติดตามกฎที่เปลี่ยน | | |
+E1.2 | Submissions & Dossiers | ยื่นเอกสารและแฟ้มทะเบียน | OP | |
+E1.2.1 | eCTD Dossier Compilation | รวบรวมแฟ้ม eCTD | | |
+E1.2.2 | Clinical Trial Applications | ยื่นขออนุญาตทดลอง | | |
+E1.2.3 | Marketing Authorisation | ขอขึ้นทะเบียนตำรับ | | |
+E1.3 | Lifecycle & Variations | ดูแลทะเบียนตลอดอายุ | PA | |
+E1.3.1 | Variation Filings | ยื่นแก้ไขทะเบียน | | |
+E1.3.2 | Renewals | ต่ออายุทะเบียน | | |
+E1.3.3 | Labelling Updates | ปรับฉลากและเอกสารกำกับยา | | |
+E2 | Pharmacovigilance | การเฝ้าระวังความปลอดภัยของยา | | safety database · เชื่อม RIM และ QMS | RIM,QMS
+E2.1 | Case Intake & Processing | รับและจัดการรายงานอาการไม่พึงประสงค์ | MOA | |
+E2.1.1 | Adverse Event Intake | รับรายงานอาการไม่พึงประสงค์ | | |
+E2.1.2 | Case Processing & Coding | จัดการและลงรหัส case | | |
+E2.1.3 | Expedited Reporting | รายงานเร่งด่วนต่อหน่วยงาน | | |
+E2.2 | Signal Management | จัดการสัญญาณความปลอดภัย | PA | |
+E2.2.1 | Signal Detection | ตรวจจับสัญญาณ | | |
+E2.2.2 | Risk Management Plan | แผนจัดการความเสี่ยง (RMP) | | |
+E2.2.3 | Periodic Safety Reports | รายงานความปลอดภัยตามรอบ | | |
+E2.3 | PV System & Agreements | ระบบ PV และข้อตกลง | P | |
+E2.3.1 | PV System Master File | แฟ้มหลักระบบ PV | | |
+E2.3.2 | Safety Data Exchange Agreements | ข้อตกลงแลกเปลี่ยนข้อมูลความปลอดภัย | | |
+E2.3.3 | PV Audits | ตรวจระบบ PV | | |
+E3 | Medical Affairs | งานการแพทย์ | | medical CRM · ข้อมูลตอบคำถามแพทย์ | RIM
+E3.1 | Scientific Exchange | แลกเปลี่ยนวิชาการ | SP | |
+E3.1.1 | MSL Engagement | งานของ MSL กับแพทย์ | | |
+E3.1.2 | Medical Information Requests | ตอบคำถามข้อมูลยา | | |
+E3.1.3 | Advisory Boards | คณะที่ปรึกษาผู้เชี่ยวชาญ | | |
+E3.2 | Evidence Generation | สร้างหลักฐาน | PA | |
+E3.2.1 | Real-world Evidence Studies | ศึกษาข้อมูลการใช้จริง | | |
+E3.2.2 | Investigator-initiated Studies | การศึกษาที่ผู้วิจัยริเริ่ม | | |
+E3.2.3 | Publications | ตีพิมพ์ผลงาน | | |
+F | GMP Manufacturing & Quality | การผลิตตาม GMP และคุณภาพ | | |
+F1 | Drug Substance Manufacturing | ผลิตตัวยา (drug substance) | | MES (eBR) ↔ SAP PP-PI · ผลตรวจจาก LIMS | MES,SAP,LIMS
+F1.1 | Cell Culture Production | ผลิตด้วยการเพาะเลี้ยงเซลล์ | F | |
+F1.1.1 | Seed Train | ขยายเชื้อตั้งต้น | | |
+F1.1.2 | Bioreactor Runs | รันถังหมัก | | |
+F1.1.3 | In-process Controls | ตรวจระหว่างผลิต | | |
+F1.2 | Purification | ทำให้บริสุทธิ์ | F | |
+F1.2.1 | Chromatography Runs | รันโครมาโทกราฟี | | |
+F1.2.2 | Filtration & Viral Inactivation | กรองและทำลายไวรัส | | |
+F1.2.3 | Bulk Drug Substance | ตัวยาบัลก์ | | |
+F1.3 | Electronic Batch Record | บันทึก batch อิเล็กทรอนิกส์ | FA | |
+F1.3.1 | eBR Execution | บันทึก eBR หน้าไลน์ | | |
+F1.3.2 | Review by Exception | ตรวจเฉพาะรายการผิดปกติ | | |
+F1.3.3 | Batch Genealogy | ประวัติ batch | | |
+F2 | Drug Product & Fill-Finish | ผลิตยาสำเร็จรูปและบรรจุ | | MES ↔ SAP · รหัส serialisation | MES,SAP
+F2.1 | Aseptic Fill | บรรจุปลอดเชื้อ | F | |
+F2.1.1 | Formulation & Filling | ผสมสูตรและบรรจุ | | |
+F2.1.2 | Lyophilisation | ทำแห้งแบบเยือกแข็ง | | |
+F2.1.3 | Visual Inspection | ตรวจด้วยสายตาหรือกล้อง | | |
+F2.2 | Packaging & Serialisation | บรรจุหีบห่อและรหัสเฉพาะ | FP | |
+F2.2.1 | Labelling & Packaging | ติดฉลากและบรรจุ | | |
+F2.2.2 | Serial Number Assignment | ให้รหัสเฉพาะรายชิ้น | | |
+F2.2.3 | Aggregation | ผูกรหัสชิ้นกับกล่องและพาเลท | | |
+F3 | Quality Control | ควบคุมคุณภาพ (QC) | | LIMS ↔ SAP QM · ข้อมูลเครื่องมือ | LIMS,QMS,SAP
+F3.1 | QC Testing | ทดสอบ QC | LA | |
+F3.1.1 | Sample Management | จัดการตัวอย่าง | | |
+F3.1.2 | Test Execution & Instrument Data | ทดสอบและดึงข้อมูลเครื่องมือ | | |
+F3.1.3 | OOS Investigation | สอบสวนผลนอกเกณฑ์ (OOS) | | |
+F3.2 | Environmental Monitoring | เฝ้าระวังสภาพแวดล้อม | FL | |
+F3.2.1 | Cleanroom EM Plan | แผน EM ห้องสะอาด | | |
+F3.2.2 | Viable & Non-viable Counts | นับเชื้อและอนุภาค | | |
+F3.2.3 | Trend & Excursion | แนวโน้มและค่าเกิน | | |
+F3.3 | Raw Material Testing | ทดสอบวัตถุดิบ | L | |
+F3.3.1 | Identity Testing | ทดสอบเอกลักษณ์ | | |
+F3.3.2 | Supplier CoA Check | ตรวจ CoA ผู้ขาย | | |
+F3.3.3 | Material Release | ปล่อยวัตถุดิบ | | |
+F4 | Quality Assurance | ประกันคุณภาพ (QA) | | eQMS · สถานะ batch ใน SAP | QMS,SAP,MES
+F4.1 | Deviation, CAPA & Change Control | ความเบี่ยงเบน CAPA และควบคุมการเปลี่ยนแปลง | PA | |
+F4.1.1 | Deviations | ความเบี่ยงเบน | | |
+F4.1.2 | CAPA | แก้ไขและป้องกัน | | |
+F4.1.3 | Change Control | ควบคุมการเปลี่ยนแปลง | | |
+F4.2 | Batch Disposition | ตัดสินผล batch | PA | |
+F4.2.1 | Batch Record Review | ตรวจบันทึก batch | | |
+F4.2.2 | QA Release | QA ปล่อย batch | | |
+F4.2.3 | Quarantine & Reject | กักและปฏิเสธ | | |
+F4.3 | Documents, Training & Data Integrity | เอกสาร การอบรม และความถูกต้องของข้อมูล | P | |
+F4.3.1 | SOP Lifecycle | วงจร SOP | | |
+F4.3.2 | Training Compliance | การอบรมครบตามกำหนด | | |
+F4.3.3 | Data Integrity (ALCOA+) | ความถูกต้องของข้อมูล (ALCOA+) | | |
+F4.4 | Audits & Inspections | ตรวจประเมินและรับตรวจ | OP | |
+F4.4.1 | Internal Audits | ตรวจภายใน | | |
+F4.4.2 | Supplier & CDMO Audits | ตรวจผู้ขายและ CDMO | | |
+F4.4.3 | Regulator Inspections (PIC/S GMP) | รับตรวจจากหน่วยงาน (PIC/S GMP) | | |
+F5 | Validation & Facilities | การรับรองและอาคาร | | ระบบ validation + SAP PM · sensor | QMS,SAP,MES
+F5.1 | Equipment Qualification | รับรองเครื่องมือ | FP | |
+F5.1.1 | IQ / OQ / PQ | IQ / OQ / PQ | | |
+F5.1.2 | Calibration | สอบเทียบ | | |
+F5.1.3 | Requalification | รับรองซ้ำ | | |
+F5.2 | Computer System Validation | รับรองระบบคอมพิวเตอร์ | P | |
+F5.2.1 | CSV / CSA | CSV / CSA | | |
+F5.2.2 | Periodic Review | ทบทวนตามรอบ | | |
+F5.2.3 | Audit Trail Review | ตรวจ audit trail | | |
+F5.3 | Facility & Utilities | อาคารและสาธารณูปโภค | FP | |
+F5.3.1 | HVAC & Cleanroom | ระบบปรับอากาศและห้องสะอาด | | |
+F5.3.2 | Water for Injection & Clean Steam | น้ำสำหรับฉีดและไอน้ำสะอาด | | |
+F5.3.3 | Predictive Maintenance | ซ่อมบำรุงเชิงพยากรณ์ | | |
+G | Supply Chain & Cold Chain | ซัพพลายเชนและห่วงโซ่ความเย็น | | |
+G1 | Supply Planning | วางแผนซัพพลาย | | SAP + เครื่องมือวางแผน | SAP,FC
+G1.1 | Demand & Supply Planning | วางแผนอุปสงค์และอุปทาน | PA | |
+G1.1.1 | Commercial Demand Forecast | พยากรณ์ความต้องการเชิงพาณิชย์ | | |
+G1.1.2 | Campaign Planning | วางแผนผลิตเป็นรอบ | | |
+G1.1.3 | Capacity (internal + CDMO) | กำลังผลิต (ของตัวเองและ CDMO) | | |
+G1.2 | Inventory & Shelf-life | สต็อกและอายุยา | PA | |
+G1.2.1 | Safety Stock for Long Lead Time | safety stock สำหรับของที่รอนาน | | |
+G1.2.2 | Expiry Risk | ความเสี่ยงหมดอายุ | | |
+G1.2.3 | Allocation in Shortage | จัดสรรเมื่อของขาด | | |
+G2 | Procurement | จัดซื้อ | | SAP MM · คุณสมบัติผู้ขายใน QMS | SAP,QMS
+G2.1 | Critical Materials Sourcing | จัดหาวัตถุดิบสำคัญ | PA | |
+G2.1.1 | Single-use, Resins & Media | ถุงใช้ครั้งเดียว เรซิน และอาหารเลี้ยงเซลล์ | | |
+G2.1.2 | Dual Sourcing | มีผู้ขายสองราย | | |
+G2.1.3 | Supplier Qualification Link | เชื่อมผลรับรองผู้ขาย | | |
+G2.2 | Purchase-to-Pay | จัดซื้อถึงจ่ายเงิน | OP | |
+G2.2.1 | Purchase Order | ใบสั่งซื้อ | | |
+G2.2.2 | Goods Receipt to Quarantine | รับของเข้าสถานะกัก | | |
+G2.2.3 | Invoice & Payment | ใบแจ้งหนี้และจ่ายเงิน | | |
+G3 | GxP Warehousing & Cold Chain | คลังตาม GxP และห่วงโซ่ความเย็น | | WMS (เช่น SAP EWM) · sensor อุณหภูมิ | SAP,QMS
+G3.1 | Controlled Storage | การเก็บแบบควบคุม | FP | |
+G3.1.1 | 2–8 °C, Frozen & Ultra-cold Storage | เก็บ 2–8 °C แช่แข็ง และเย็นจัด | | |
+G3.1.2 | Temperature Mapping & Monitoring | แผนที่และเฝ้าอุณหภูมิ | | |
+G3.1.3 | Stock Status (quarantine, released) | สถานะสต็อก (กัก ปล่อยแล้ว) | | |
+G3.2 | GDP Distribution | การกระจายตาม GDP | OSP | |
+G3.2.1 | Qualified Shippers & Lanes | กล่องและเส้นทางที่รับรองแล้ว | | |
+G3.2.2 | Temperature Loggers | เครื่องบันทึกอุณหภูมิ | | |
+G3.2.3 | Excursion Management | จัดการอุณหภูมิเกิน | | |
+G3.3 | Returns & Recall | รับคืนและเรียกคืน | P | |
+G3.3.1 | Returns Assessment | ประเมินของคืน | | |
+G3.3.2 | Recall Execution | ดำเนินการเรียกคืน | | |
+G3.3.3 | Destruction | ทำลาย | | |
+H | Commercial & Market Access | การตลาดและการเข้าถึงตลาด | | |
+H1 | Market Access & Pricing | การเข้าถึงตลาดและราคา | | ราคาและสัญญาใน SAP · โมเดลเศรษฐศาสตร์สาธารณสุขนอก SAP | SAP,FC
+H1.1 | Health Economics | เศรษฐศาสตร์สาธารณสุข | PA | |
+H1.1.1 | HTA Dossier | แฟ้มประเมินเทคโนโลยีสุขภาพ | | |
+H1.1.2 | Budget Impact Model | โมเดลผลกระทบงบประมาณ | | |
+H1.1.3 | Value Story | เรื่องเล่าคุณค่าของยา | | |
+H1.2 | Reimbursement & Listing | การเบิกจ่ายและการเข้าบัญชียา | P | |
+H1.2.1 | National Essential Medicines List Submission | ยื่นเข้าบัญชียาหลักแห่งชาติ | | |
+H1.2.2 | Hospital Formulary Listing | เข้าบัญชียาโรงพยาบาล | | |
+H1.2.3 | Tender Pricing | ราคาสำหรับประมูล | | |
+H1.3 | Government & Hospital Tenders | ประมูลรัฐและโรงพยาบาล | OP | |
+H1.3.1 | Tender Response | ยื่นประมูล | | |
+H1.3.2 | Contract Management | บริหารสัญญา | | |
+H1.3.3 | Delivery Commitments | ข้อผูกพันการส่งมอบ | | |
+H2 | Sales & Customer Engagement | การขายและดูแลลูกค้า | | CRM · order-to-cash ใน SAP SD | SAP,FC
+H2.1 | HCP Engagement | ดูแลบุคลากรทางการแพทย์ | SA | |
+H2.1.1 | Rep Call Planning | แผนเยี่ยมของผู้แทน | | |
+H2.1.2 | Approved Promotional Materials | สื่อที่ผ่านการอนุมัติ | | |
+H2.1.3 | Omnichannel Engagement | สื่อสารหลายช่องทาง | | |
+H2.2 | Key Account Management | ลูกค้ารายใหญ่ | PA | |
+H2.2.1 | Hospital Account Plans | แผนรายโรงพยาบาล | | |
+H2.2.2 | KOL Mapping | แผนผังผู้เชี่ยวชาญ | | |
+H2.2.3 | Account Profitability | กำไรรายลูกค้า | | |
+H2.3 | Order-to-Cash | คำสั่งซื้อถึงรับเงิน | OP | |
+H2.3.1 | Hospital & Distributor Orders | คำสั่งซื้อจากโรงพยาบาลและผู้แทนจำหน่าย | | |
+H2.3.2 | Distributor Management | บริหารผู้แทนจำหน่าย | | |
+H2.3.3 | Credit & Collection | วงเงินและเก็บเงิน | | |
+H3 | Patient Services & Complaints | บริการผู้ป่วยและข้อร้องเรียน | | patient app · ข้อร้องเรียนส่งเข้า QMS และ PV | QMS,RIM
+H3.1 | Patient Support Programmes | โปรแกรมดูแลผู้ป่วย | MP | |
+H3.1.1 | Programme Enrolment | ลงทะเบียนโปรแกรม | | |
+H3.1.2 | Adherence Support | ช่วยให้ใช้ยาต่อเนื่อง | | |
+H3.1.3 | Affordability Support | ช่วยเรื่องค่าใช้จ่าย | | |
+H3.2 | Product Complaints | ข้อร้องเรียนผลิตภัณฑ์ | MOA | |
+H3.2.1 | Complaint Intake | รับข้อร้องเรียน | | |
+H3.2.2 | Link to QA Investigation | ส่งต่อให้ QA สอบสวน | | |
+H3.2.3 | Complaint Trending | แนวโน้มข้อร้องเรียน | | |
+I | Finance, Legal & People | การเงิน กฎหมาย และบุคลากร | | |
+I1 | Finance & Controlling | การเงินและบัญชีบริหาร | | SAP FI/CO · ต้นทุนโครงการใน SAP PS | SAP
+I1.1 | R&D Cost & Project Accounting | ต้นทุนวิจัยและบัญชีโครงการ | P | |
+I1.1.1 | Project Cost (WBS) | ต้นทุนรายโครงการ (WBS) | | |
+I1.1.2 | R&D Capitalisation | บันทึก R&D เป็นสินทรัพย์ | | |
+I1.1.3 | R&D Tax & BOI Incentives | สิทธิภาษี R&D และ BOI | | |
+I1.2 | Record to Report | ปิดบัญชีและรายงาน | P | |
+I1.2.1 | Ledger Close | ปิดบัญชี | | |
+I1.2.2 | Revenue, Milestones & Royalties | รายได้ milestone และ royalty | | |
+I1.2.3 | Consolidation | งบรวม | | |
+I1.3 | Planning & Budgeting | วางแผนและงบประมาณ | PA | |
+I1.3.1 | Annual Budget | งบประมาณประจำปี | | |
+I1.3.2 | Cash Runway Forecast | พยากรณ์เงินสดที่เหลือใช้ | | |
+I1.3.3 | Scenario Planning | วางแผนฉากทัศน์ | | |
+I2 | IP & Legal | ทรัพย์สินทางปัญญาและกฎหมาย | | IP management system |
+I2.1 | Patent Management | บริหารสิทธิบัตร | PA | |
+I2.1.1 | Invention Disclosure | แจ้งการประดิษฐ์ | | |
+I2.1.2 | Patent Filing & Prosecution | ยื่นและติดตามคำขอสิทธิบัตร | | |
+I2.1.3 | Freedom to Operate | ตรวจว่าไม่ละเมิดสิทธิบัตรผู้อื่น | | |
+I2.2 | Contracts | สัญญา | P | |
+I2.2.1 | CDA & MTA | สัญญารักษาความลับและโอนวัสดุ | | |
+I2.2.2 | Clinical Trial Agreements | สัญญาการวิจัยทางคลินิก | | |
+I2.2.3 | Licensing Contracts | สัญญาอนุญาตใช้สิทธิ์ | | |
+I2.3 | Compliance & Ethics | การปฏิบัติตามกฎและจริยธรรม | P | |
+I2.3.1 | HCP Interaction Rules | กฎการติดต่อบุคลากรการแพทย์ | | |
+I2.3.2 | Transparency Reporting | รายงานความโปร่งใส | | |
+I2.3.3 | Whistleblowing | ช่องทางแจ้งเบาะแส | | |
+I3 | People | บุคลากร | | HCM · บันทึกการอบรม GMP ใน QMS | SAP,QMS
+I3.1 | Scientific Talent | บุคลากรวิทยาศาสตร์ | P | |
+I3.1.1 | Recruitment | สรรหา | | |
+I3.1.2 | Competency & GMP Training | สมรรถนะและอบรม GMP | | |
+I3.1.3 | Career Paths | เส้นทางอาชีพ | | |
+I3.2 | Workforce Planning | วางแผนกำลังคน | PA | |
+I3.2.1 | Headcount by Programme | จำนวนคนรายโครงการ | | |
+I3.2.2 | GMP Shift Planning | จัดกะงาน GMP | | |
+I3.2.3 | Contractors | ผู้รับจ้าง | | |
+I4 | Biosafety, EHS & Data Privacy | ความปลอดภัยชีวภาพ สิ่งแวดล้อม และข้อมูลส่วนบุคคล | | QMS + EHS system | QMS
+I4.1 | Biosafety & Biosecurity | ความปลอดภัยและความมั่นคงทางชีวภาพ | LP | |
+I4.1.1 | Biosafety Level Lab Controls | ควบคุมห้องแล็บตามระดับความปลอดภัยชีวภาพ | | |
+I4.1.2 | Pathogen & Toxin Inventory | ทะเบียนเชื้อโรคและพิษจากสัตว์ | | |
+I4.1.3 | Institutional Biosafety Committee | คณะกรรมการความปลอดภัยทางชีวภาพ | | |
+I4.2 | Environment, Health & Safety | สิ่งแวดล้อม อาชีวอนามัย และความปลอดภัย | FP | |
+I4.2.1 | Chemical & Biowaste | ของเสียเคมีและชีวภาพ | | |
+I4.2.2 | Incident Reporting | รายงานอุบัติเหตุ | | |
+I4.2.3 | Environmental Permits | ใบอนุญาตสิ่งแวดล้อม | | |
+I4.3 | PDPA & Genomic Data | PDPA และข้อมูลพันธุกรรม | P | |
+I4.3.1 | Consent for Sensitive Data | ความยินยอมสำหรับข้อมูลอ่อนไหว | | |
+I4.3.2 | Data Subject Requests | คำขอของเจ้าของข้อมูล | | |
+I4.3.3 | Cross-border Transfer | ส่งข้อมูลข้ามประเทศ | | |
+J | Data, Technology & AI | ข้อมูล เทคโนโลยี และ AI | | |
+J1 | SAP S/4HANA Platform | แพลตฟอร์ม SAP S/4HANA | | S/4HANA: ERP ที่รันบนฐานข้อมูล HANA · ใช้งาน GxP ต้อง validate | SAP
+J1.1 | Master Data Governance | กำกับข้อมูลหลัก | P | |
+J1.1.1 | Material & Batch Master | ข้อมูลหลักวัสดุและ batch | | |
+J1.1.2 | Customer, Site & Vendor Master | ข้อมูลหลักลูกค้า สถานที่ และผู้ขาย | | |
+J1.1.3 | GxP Master Data Controls | ควบคุมข้อมูลหลักที่กระทบ GxP | | |
+J1.2 | Clean Core & Validated Upgrades | clean core และอัปเกรดแบบ validate | P | |
+J1.2.1 | BTP Extensions | ส่วนขยายบน BTP | | |
+J1.2.2 | Validated Release Upgrades | อัปเกรดพร้อม validate | | |
+J1.2.3 | Custom Code Control | คุมโค้ดที่เขียนเพิ่ม | | |
+J1.3 | Integration | การเชื่อมระบบ | OP | |
+J1.3.1 | MES, LIMS & WMS Interfaces | ตัวเชื่อม MES LIMS WMS | | |
+J1.3.2 | CDMO & 3PL Data Exchange | แลกข้อมูลกับ CDMO และ 3PL | | |
+J1.3.3 | Serialisation Repository | คลังรหัส serialisation | | |
+J2 | Scientific Data Platform | แพลตฟอร์มข้อมูลวิทยาศาสตร์ | | data platform รับข้อมูลจาก ELN LIMS เครื่องมือ และ CTMS | ELN,LIMS,FC
+J2.1 | FAIR Data Management | บริหารข้อมูลแบบ FAIR | P | |
+J2.1.1 | Data Standards | มาตรฐานข้อมูล | | |
+J2.1.2 | Metadata & Ontologies | metadata และ ontology | | |
+J2.1.3 | Instrument Data Capture | ดึงข้อมูลจากเครื่องมือ | | |
+J2.2 | Analytics & Control Tower | การวิเคราะห์และ control tower | PA | |
+J2.2.1 | R&D Dashboards | dashboard งานวิจัย | | |
+J2.2.2 | Manufacturing Control Tower | control tower การผลิต | | |
+J2.2.3 | Clinical Portfolio Dashboard | dashboard พอร์ตคลินิก | | |
+J3 | AI & Prediction Platform | แพลตฟอร์ม AI และการพยากรณ์ | | ML platform · โมเดลที่ใช้กับงาน GxP ต้อง validate | FC
+J3.1 | MLOps for GxP | MLOps สำหรับงาน GxP | P | |
+J3.1.1 | Model Registry | ทะเบียนโมเดล | | |
+J3.1.2 | Model Validation for GxP Use | validate โมเดลก่อนใช้กับงาน GxP | | |
+J3.1.3 | Monitoring & Drift | เฝ้าโมเดลและ drift | | |
+J3.2 | AI Agents & Copilots | AI agent และผู้ช่วย | AP | |
+J3.2.1 | Literature Agent | agent ค้นงานวิจัย | | |
+J3.2.2 | Batch Record Review Assistant | ผู้ช่วยตรวจบันทึก batch | | |
+J3.2.3 | Regulatory Writing Assistant | ผู้ช่วยร่างเอกสารทะเบียน | | |
+J3.3 | AI Governance | กำกับ AI | PA | |
+J3.3.1 | Agent Permissions | สิทธิ์ของ agent | | |
+J3.3.2 | Evaluation | การประเมินผล | | |
+J3.3.3 | Audit Trail | บันทึกตรวจสอบย้อนหลัง | | |
+J4 | Infrastructure & Security | โครงสร้างพื้นฐานและความปลอดภัย | | cloud ที่ผ่าน qualification · เครือข่ายแล็บและ OT |
+J4.1 | Lab & OT Infrastructure | โครงสร้างแล็บและ OT | LF | |
+J4.1.1 | Instrument Network | เครือข่ายเครื่องมือ | | |
+J4.1.2 | OT Segmentation | แบ่งโซนเครือข่าย OT | | |
+J4.1.3 | HPC for Bioinformatics | เครื่องคำนวณสมรรถนะสูงสำหรับชีวสารสนเทศ | | |
+J4.2 | Cyber Security | ความปลอดภัยไซเบอร์ | PA | |
+J4.2.1 | Identity & Access | ตัวตนและสิทธิ์ | | |
+J4.2.2 | Security Monitoring | เฝ้าระวังภัย | | |
+J4.2.3 | Incident Response | รับมือเหตุการณ์ | | |
+J4.3 | Cloud & Backup | cloud และสำรองข้อมูล | P | |
+J4.3.1 | GxP Cloud Qualification | รับรอง cloud สำหรับงาน GxP | | |
+J4.3.2 | Backup & Long-term Archive | สำรองและเก็บถาวรระยะยาว | | |
+J4.3.3 | Disaster Recovery | กู้คืนระบบ | | |

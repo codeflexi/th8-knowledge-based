@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#AI-governance, #AI-security, #AI-agent]
-related: [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-zero-trust-ai-agents-reference]]
+related: [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-03-ai-agent-security-control-map]]
 ---
 
 # AI governance vs AI security — สองคำถามที่ต่างกัน แต่มาบรรจบตอน agent ลงมือ
@@ -249,6 +249,10 @@ related: [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-a
 - [[2026-11-23-governance-stack-reliable-ai-agents]] — อีกมุมของ governance: แบ่งตามทิศทาง ขาเข้า / ขาออก / ตอนรัน
 - [[2026-11-23-cybersecurity-trends-2026-cheatsheet]] — ภาพนี้มอง AI ในมือผู้โจมตี โน้ตนั้นมอง AI ในองค์กรเองที่ต้องกำกับและป้องกัน
 - [[2026-11-23-zero-trust-ai-agents-reference]] — โน้ตนั้นแยก governance กับ security ภาพนี้คือฝั่ง security ของ agent แบบละเอียด
+- [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — แยกคำถาม "ควรทำ" กับ "ถูกทำให้ทำ"
+- [[2026-12-02-eight-ai-risks-cto-owners]] — แยกเรื่องที่ governance ดูแลกับที่ security ดูแล
+- [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — governance เป็นชั้น และ assurance คือการพิสูจน์
+- [[2026-12-03-ai-agent-security-control-map]] — governance ตัดสินว่าควรทำ security ทำให้เป็นจริง
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

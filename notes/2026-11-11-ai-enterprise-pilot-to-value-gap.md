@@ -5,7 +5,7 @@ source_date: 2026-11-11
 captured: 2026-11-11
 type: report
 tags: [#AI-adoption, #value-realization, #enterprise-architecture, #governance, #thailand]
-related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-23-project-risk-five-questions-act-deadline]], [[2026-11-23-adding-ai-vs-redesigning-workflow]]
+related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-redis-ten-use-cases]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-23-project-risk-five-questions-act-deadline]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-12-01-nine-ai-pilot-debts-fde]]
 ---
 
 # AI ในองค์กร — หลุด pilot แล้ว แต่ยังไม่ถึงกำไร
@@ -292,6 +292,7 @@ related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-u
 - [[2026-11-19-government-intelligence-value-chain]] — ทำไมลงทุน AI แล้วไม่ถึงคุณค่า
 - [[2026-11-23-project-risk-five-questions-act-deadline]] — เกณฑ์ขยาย/ปรับ/หยุดของ pilot ก็คือการตั้งเส้นตายตัดสินใจล่วงหน้า
 - [[2026-11-23-adding-ai-vs-redesigning-workflow]] — ช่องว่างจาก pilot ถึงมูลค่า เรื่องเดียวกันจากอีกมุม
+- [[2026-12-01-nine-ai-pilot-debts-fde]] — หลักฐานว่า pilot ติดที่ไหน และข้อวิจารณ์ตัวเลข MIT NANDA
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

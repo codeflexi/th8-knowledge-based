@@ -1,7 +1,7 @@
 ---
 title: Hub — Banking
 type: hub
-updated: 2026-11-12
+updated: 2026-12-03
 tags: [#hub, #banking]
 ---
 
@@ -10,6 +10,8 @@ tags: [#hub, #banking]
 **หัวข้อนี้คืออะไร:** ธนาคารทำงานยังไง ทั้งเงิน กฎ คน และระบบ ใช้เตรียมสัมภาษณ์และคุยงานกับลูกค้าธนาคาร
 
 **Infographic:** [banking-infographic.html](../assets/banking-infographic.html) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)
+
+**Capability map ธนาคารในเอเชีย L1–L4:** [asia-bank-capability-map-l1-l4.html](../assets/asia-bank-capability-map-l1-l4.html) · [CSV](../assets/asia-bank-capability-map-l1-l4.csv) · [JSON](../assets/asia-bank-capability-map-l1-l4.json) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UfKTaE2L3cu9PKdpEoNrne) (ส่วนตัว) — ร่างของเราเอง (ตัวอย่าง) 8 L1 · 34 L2 · 90 L3 · 287 L4 · ป้ายช่องทาง Mobile / Open API / Ops Portal / AI Agent / Thought Machine Vault · ป้าย BOT + ตารางเกณฑ์ ธปท. 18 เรื่อง (อัปเดต 2026-12-04)
 
 ## ภาพรวมจากทุกโน้ตในหัวข้อนี้
 ```
@@ -21,6 +23,8 @@ tags: [#hub, #banking]
 1. [[2026-11-11-how-a-bank-works-interview]] — แผนที่ธนาคารทั้งภาพ พร้อมตารางเทียบคำอินเดีย/สากลกับไทย และคำถามสัมภาษณ์
 2. [[2026-11-11-integration-architecture-design-for-failure]] — payments และ core banking ต้องออกแบบทางพัง: idempotency, reconciliation
 3. [[2026-11-12-ai-governance-raci-who-owns-ai]] — AI ในธนาคาร: RACI + three lines + แนวทาง AI ของ ธปท.
+- [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — แปดชั้นของ agent ในธนาคาร และ Skills สอน MCP เชื่อม (ตัวอย่างสไลด์พอร์ต SME)
+- [[2026-12-03-core-banking-to-ai-first-banking]] — จาก Core Banking สู่ AI-First Banking: ห้าขั้น monolith → API-first → microservices → event-driven → AI-first โดย ledger ยังเป็นตัวจริง
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Basel III / CET1 ratio]] · [[glossary#Risk-weighted assets (RWA)]] · [[glossary#LCR / NSFR]] · [[glossary#Net interest income (NII)]] · [[glossary#ALCO / ALM]] · [[glossary#Three lines model]] · [[glossary#Core banking system]] · [[glossary#KYC / AML]]

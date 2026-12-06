@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic Memory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* cbars */
+.cbars { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
+.cbars .row { display: grid; grid-template-columns: 76px minmax(0,1fr) 54px; gap: 10px; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cbars .t { height: 16px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.cbars .t i { display: block; height: 100%; background: var(--a); }
+.cbars .row.end .t i { background: var(--alert); }
+.cbars .row.end b { color: var(--alert); }
+@media (max-width: 640px) {
+  .cbars .row { grid-template-columns: 62px minmax(0,1fr) 48px; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: desk vs cabinet — amber = context (thinking now, paid every call), teal = memory (kept for later). Signature: cumulative input tokens drawn to scale. */
+:root{--bg:#f4f5f2;--paper:#ffffff;--ink:#1b2430;--muted:#5a6573;--rule:#d8ddd8;
+ --a:#b86a0b;--a-soft:#fbefdc;--b:#16756f;--b-soft:#dcf0ee;--c:#33507a;--c-soft:#e3e9f3;--alert:#b3261e;--alert-soft:#f9e3e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#12161b;--paper:#1a2027;--ink:#e6eaef;--muted:#a3adb9;--rule:#2d3540;
+ --a:#f0b35c;--a-soft:#3a2a12;--b:#6fd0c7;--b-soft:#123532;--c:#9cb6e2;--c-soft:#1d2840;--alert:#f19a90;--alert-soft:#3d2020; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#12161b;--paper:#1a2027;--ink:#e6eaef;--muted:#a3adb9;--rule:#2d3540;
+ --a:#f0b35c;--a-soft:#3a2a12;--b:#6fd0c7;--b-soft:#123532;--c:#9cb6e2;--c-soft:#1d2840;--alert:#f19a90;--alert-soft:#3d2020; color-scheme: dark; }
+.en{display:block;font-size:.8em;color:var(--muted);font-weight:400;margin-top:2px}
+h2 .en{font-size:.62em}
+.hero h1 .en{font-size:.5em;margin-top:6px}
+.hl{color:var(--a)}.hm{color:var(--b)}
+.cost{display:grid;gap:10px}
+.cost .cbars .row{grid-template-columns:minmax(0,150px) 1fr minmax(0,90px)}
+.cost .cbars .t i{background:var(--a)}
+.cost .note{font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.side{border-top:4px solid var(--sc);padding-top:12px;display:grid;gap:10px;min-width:0}
+.side h3{margin:0;color:var(--sc)}
+.side.now{--sc:var(--a)}.side.later{--sc:var(--b)}
+.stack{display:grid;gap:3px;font-size:14px}
+.stack div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 10px;border-radius:6px;background:var(--sbg);min-width:0}
+.stack div span:last-child{color:var(--muted);font-size:12.5px}
+.stack .free{--sbg:transparent;border:1.5px dashed var(--rule)}
+.stack .add{--sbg:var(--a-soft)}
+.stack .base{--sbg:var(--c-soft)}
+.grp{font-size:12px;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tech div{font-size:14.5px;border:1px solid var(--rule);border-radius:8px;padding:8px 10px;min-width:0}
+.tech b{display:block;font-size:15px}
+.mem{display:grid;gap:0}
+.mem .r{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.mem .r b{color:var(--b)}
+.mem .r small{display:block;color:var(--muted);font-size:12.5px}
+.maint{font-size:14px;color:var(--muted)}
+.steps10{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px;counter-reset:s}
+.steps10 div{border-top:2px solid var(--ink);padding-top:6px;font-size:14px;min-width:0}
+.steps10 div b{display:block;font-size:15px}
+.steps10 .m{border-color:var(--b)}.steps10 .m b{color:var(--b)}
+.steps10 .h{border-color:var(--a)}.steps10 .h b{color:var(--a)}
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.filter span.p{border:1.5px solid var(--b);color:var(--b);border-radius:999px;padding:5px 12px;background:var(--b-soft)}
+.filter .ms{color:var(--muted)}
+.evals{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.evals div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;min-width:0}
+.evals b{display:block;font-size:16px}
+@media (max-width:760px){
+ .two,.evals,.tech{grid-template-columns:1fr}
+ .steps10{grid-template-columns:1fr 1fr}
+ .cost .cbars .row{grid-template-columns:minmax(0,92px) 1fr minmax(0,64px)}
+ .mem .r{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">AGENTIC MEMORY · CONTEXT ENGINEERING</span>
+  <h1><span class="hl">Context</span> ใช้คิดตอนนี้ <span class="hm">Memory</span> เก็บไว้ใช้ทีหลัง<span class="en">Context is for thinking now. Memory is for later.</span></h1>
+  <p class="lead">agent จะน่าเชื่อถือหรือไม่ ขึ้นกับว่า harness คุมได้ดีแค่ไหนว่าอะไรเข้าโมเดลในแต่ละรอบ และอะไรถูกเก็บไว้ข้ามครั้ง โมเดลเปลี่ยนได้ แต่ความจำที่สะสมไว้เป็นของเรา<span class="en">Reliability depends on how the harness controls what the model sees. Models can be swapped; the memory you build stays yours.</span></p>
+  <div class="panel cost">
+    <h3>Context เป็นต้นทุนทบต้น<span class="en">Context is a compounding cost: start 20K tokens, +3K per step, no compaction</span></h3>
+    <div class="cbars">
+      <div class="row"><span>10 รอบ · calls</span><span class="t"><i style="width:10.7%"></i></span><span class="num">335K</span></div>
+      <div class="row"><span>20 รอบ · calls</span><span class="t"><i style="width:30.9%"></i></span><span class="num">970K</span></div>
+      <div class="row"><span>30 รอบ · calls</span><span class="t"><i style="width:60.7%"></i></span><span class="num">1.9M</span></div>
+      <div class="row end"><span>40 รอบ · calls</span><span class="t"><i style="width:100%"></i></span><b class="num">3.1M</b></div>
+    </div>
+    <p class="note">input tokens สะสม เพราะทุกรอบโมเดลอ่าน context ใหม่ทั้งก้อน รอบที่ 40 ก้อนเดียวหนัก 137K · prompt caching ลดค่าใช้จ่าย แต่ไม่ลดขนาดหน้าต่าง <span class="tag">ตัวอย่างคำนวณ</span><span class="en">Cumulative input tokens. Caching lowers the cost, not the size of the window. 20 and 40 from the post; 10 and 30 calculated the same way.</span></p>
+  </div>
+</section>
+
+<section>
+  <h2>โต๊ะกับตู้: ความจำสองชั้น<span class="en">Two layers of memory: the desk and the cabinet</span></h2>
+  <div class="two">
+    <div class="side now">
+      <h3>ชั้น 1 · ระยะสั้น = context window<span class="en">Short-term: the context window</span></h3>
+      <div class="stack">
+        <div class="free"><span>ที่ว่างให้คิดและตอบ · Free space</span><span>ต้องเหลือไว้</span></div>
+        <span class="grp">เพิ่มระหว่างงาน · ADDED DURING THE TASK</span>
+        <div class="add"><span>ผลจากเครื่องมือ · Tool results</span><span>โตเร็วที่สุด</span></div>
+        <div class="add"><span>ประวัติสนทนา · Conversation history</span><span>ข้อความ + tool call</span></div>
+        <div class="add"><span>ความจำที่ดึงมา · Retrieved memory</span><span>เฉพาะงานนี้</span></div>
+        <span class="grp">โหลดตอนเริ่ม · แคชได้ · LOADED AT START · CACHED</span>
+        <div class="base"><span>Memory files</span><span>memory.md</span></div>
+        <div class="base"><span>Tool and MCP definitions</span><span>schema</span></div>
+        <div class="base"><span>System prompt</span><span>บทบาท กติกา</span></div>
+      </div>
+      <div class="tech">
+        <div><b>โหลดเมื่อจำเป็น</b>Just-in-time loading</div>
+        <div><b>ย่อ context</b>Compaction</div>
+        <div><b>ล้างผลเครื่องมือเก่า</b>Tool result clearing</div>
+        <div><b>แยกงานให้ subagent</b>Subagent isolation</div>
+      </div>
+    </div>
+    <div class="side later">
+      <h3>ชั้น 2 · ระยะยาว = เก็บข้ามครั้ง<span class="en">Long-term: persists across sessions</span></h3>
+      <div class="mem">
+        <div class="r"><b>Semantic</b><span>ข้อเท็จจริงและกติกาธุรกิจ<small>Facts and domain rules · graph, vector store</small></span></div>
+        <div class="r"><b>Episodic</b><span>เคสที่ผ่านมาและผลลัพธ์<small>Past cases and outcomes · session logs</small></span></div>
+        <div class="r"><b>Procedural</b><span>วิธีทำงาน<small>How the work gets done · memory.md, playbooks</small></span></div>
+        <div class="r"><b>User profile</b><span>ความชอบ บทบาท น้ำเสียง<small>Preferences, role, tone · profile store</small></span></div>
+      </div>
+      <p class="maint">ดูแลตู้: ลบซ้ำ · อัปเดต · หมดอายุ · ลบเมื่อถูกขอ<span class="en">Maintenance: deduplicate · update · expire · delete on request</span></p>
+      <p class="cap">เก็บได้ทั้ง vector/hybrid RAG · GraphRAG · memory files · database<span class="en">Stores: vector or hybrid RAG, GraphRAG, memory files, databases</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>สิบขั้นที่ harness คุมความจำ<span class="en">Ten steps where the harness controls memory</span></h2>
+  <div class="steps10">
+    <div><b>1 Request</b>ผู้ใช้ขอและรับคำตอบ</div>
+    <div><b>2 Assemble</b>ประกอบ context</div>
+    <div class="m"><b>3 Retrieve</b>ค้น จัดอันดับ ฉีดความจำ</div>
+    <div class="h"><b>4 Load on demand</b>โหลดเมื่อจำเป็น</div>
+    <div><b>5 Reason</b>LLM คิดและเลือกเครื่องมือ</div>
+    <div><b>6 Approve</b>คนอนุมัติงานเสี่ยงสูง</div>
+    <div><b>7 Act</b>ลงมือกับระบบจริง</div>
+    <div><b>8 Observe</b>ผลกลับเข้า context</div>
+    <div class="h"><b>9 Auto-compaction</b>ย่อเมื่อใกล้เต็ม</div>
+    <div class="m"><b>10 Write memory</b>เขียนผลลัพธ์และบทเรียน</div>
+  </div>
+  <p class="cap">สีส้ม = คุมโต๊ะ (context) · สีเขียว = เข้าออกตู้ (memory)<span class="en">Amber steps manage the context; teal steps move data in and out of memory.</span></p>
+</section>
+
+<section>
+  <h2>เก็บง่าย หยิบให้ถูกยาก<span class="en">Saving is easy. Retrieving the right piece is hard.</span></h2>
+  <div class="filter">
+    <span class="p">Metadata filter</span><span class="ms" aria-hidden="true">arrow_forward</span>
+    <span class="p">Rerank</span><span class="ms" aria-hidden="true">arrow_forward</span>
+    <span class="p">Deduplicate</span><span class="ms" aria-hidden="true">arrow_forward</span>
+    <span class="p">Expiry</span><span class="ms" aria-hidden="true">arrow_forward</span>
+    <span>เข้า context เฉพาะที่เกี่ยวและยังไม่เก่า</span>
+  </div>
+  <div class="evals">
+    <div><b>วัด Retrieval relevance</b>ชิ้นที่ดึงมาเกี่ยวกับงานจริงไหม<span class="en">Did we fetch the right pieces?</span></div>
+    <div><b>วัด Grounding</b>คำตอบยืนอยู่บนชิ้นที่ดึงมาไหม<span class="en">Is the answer supported by what was fetched?</span></div>
+  </div>
+  <p class="sub">context ที่ดีช่วยลด hallucination แต่ไม่ได้ทำให้หายไป fine-tune ใช้ปรับพฤติกรรม ส่วนข้อเท็จจริงที่เปลี่ยนบ่อยให้ใช้ retrieval<span class="en">Good context reduces hallucinations but does not eliminate them. Fine-tuning shapes behaviour; retrieval supplies facts that change.</span></p>
+</section>
+
+<section>
+  <h2>ข้อควรระวัง<span class="en">Cautions</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">warning</span>ความจำผิด แย่กว่าไม่มี</span><p>agent ตอบผิดอย่างมั่นใจจากข้อมูลเก่า ต้องมีวันหมดอายุและเจ้าของ<span class="en">Bad memory can be worse than no memory.</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lock</span>ใครเข้าถึง ใครลบ</span><p>กรองตามสิทธิ์ตอนค้น และลบข้อมูลส่วนบุคคลได้เมื่อมีคนขอ <span class="tag">ความเห็น</span><span class="en">Filter by permission; support deletion requests.</span></p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">rule</span>Procedural เขียนเองเสี่ยงสุด</span><p>ถ้า agent แก้วิธีทำงานของตัวเอง ต้องมีคนตรวจ (CoALA 2023 เตือนไว้)<span class="en">Self-written procedures need review.</span></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>เช็ก agent ของคุณสัปดาห์นี้ · Check one agent this week</h3>
+    <div class="fields">
+      <div class="fd"><span>1 · ต้นทุน</span>input tokens ต่อรอบโตแค่ไหนเมื่องานยาวขึ้น</div>
+      <div class="fd"><span>2 · ความจำ</span>เก็บอะไรข้ามครั้ง ใครเป็นเจ้าของ หมดอายุเมื่อไร</div>
+      <div class="fd"><span>3 · คุณภาพ</span>วัดหรือยังว่าที่ดึงมาเกี่ยวข้องจริง</div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">ถ้าพรุ่งนี้คุณเปลี่ยนไปใช้โมเดลตัวใหม่ ความจำที่ agent สะสมไว้จะย้ายตามไปได้ไหม<span class="en">If you switched models tomorrow, would your agent's memory come with you?</span></p>
+  <p class="src">สรุปจากภาพและโพสต์ "Agentic Memory" ของ Sonpaorong M. · ตัวเลข 10 และ 30 รอบคำนวณเพิ่มด้วยสูตรเดียวกับโพสต์ · ตรวจกับเอกสาร Anthropic (context editing, prompt caching), Chroma Context Rot (2025) และ CoALA (2023) เมื่อ 2 ธ.ค. 2026</p>
+</section>
+</main>
+
+</body>
+</html>

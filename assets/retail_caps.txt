@@ -1,0 +1,380 @@
+# id | English | ไทย | build (L3: M customer app · S store/POS & handheld · O partner API · P ops web portal · A AI agent) | core note (L2) | systems (L2: SAP POS WMS TMS FC)
+A | Strategy, Merchandising & Pricing | กลยุทธ์ การจัดสินค้า และราคา | | |
+A1 | Strategy & Performance | กลยุทธ์และผลการดำเนินงาน | | นอก SAP: BI / EPM ใช้ข้อมูลจาก SAP และ POS | SAP,POS
+A1.1 | Store Network Strategy | กลยุทธ์เครือข่ายสาขา | PA | |
+A1.1.1 | Store Format Strategy (supermarket, mini, express) | กลยุทธ์รูปแบบร้าน (ซูเปอร์มาร์เก็ต มินิ express) | | |
+A1.1.2 | New Store Site Selection | เลือกทำเลสาขาใหม่ | | |
+A1.1.3 | Store Cannibalisation Analysis | วิเคราะห์การแย่งยอดขายกันเองของสาขา | | |
+A1.2 | Performance Management | บริหารผลการดำเนินงาน | PA | |
+A1.2.1 | KPI & Store Scorecard | KPI และ scorecard สาขา | | |
+A1.2.2 | Daily Sales Flash | รายงานยอดขายรายวัน | | |
+A1.2.3 | Profitability by Store & Category | กำไรรายสาขาและหมวดสินค้า | | |
+A1.3 | Change & Investment Portfolio | พอร์ตโครงการและการลงทุน | P | |
+A1.3.1 | Initiative Prioritisation | จัดลำดับโครงการ | | |
+A1.3.2 | Benefit Tracking | ติดตามผลประโยชน์ | | |
+A1.3.3 | Architecture Governance | กำกับสถาปัตยกรรม | | |
+A2 | Category & Assortment Management | บริหารหมวดและกลุ่มสินค้า | | SAP S/4HANA: article master และ assortment ต่อสาขา | SAP,FC
+A2.1 | Category Strategy | กลยุทธ์หมวดสินค้า | PA | |
+A2.1.1 | Category Role & Targets | บทบาทและเป้าของหมวดสินค้า | | |
+A2.1.2 | Category Review with Suppliers | ทบทวนหมวดสินค้ากับคู่ค้า | | |
+A2.1.3 | New Item Introduction | นำสินค้าใหม่เข้าร้าน | | |
+A2.2 | Assortment Planning | วางแผนกลุ่มสินค้า | PA | |
+A2.2.1 | Store Cluster Assortment | จัดกลุ่มสินค้าตามกลุ่มสาขา | | |
+A2.2.2 | Localised Range by Trade Area | ปรับสินค้าตามย่านและลูกค้าท้องถิ่น | | |
+A2.2.3 | Delisting & SKU Rationalisation | ตัดสินค้าและลดจำนวน SKU | | |
+A2.3 | Space & Planogram | พื้นที่และผังชั้นวาง | SPA | |
+A2.3.1 | Planogram Design | ออกแบบผังชั้นวาง | | |
+A2.3.2 | Planogram Compliance Check (photo) | ตรวจชั้นวางตามผังด้วยภาพถ่าย | | |
+A2.3.3 | Shelf Capacity Sync to Replenishment | ส่งความจุชั้นวางให้ระบบเติมสินค้า | | |
+A3 | Pricing & Promotion | ราคาและโปรโมชัน | | SAP S/4HANA: pricing conditions → ไฟล์ราคาไป POS | SAP,POS,FC
+A3.1 | Price Management | บริหารราคา | PA | |
+A3.1.1 | Base Price Setting | ตั้งราคาปกติ | | |
+A3.1.2 | Competitor Price Monitoring | ติดตามราคาคู่แข่ง | | |
+A3.1.3 | Price Change Publishing to POS & Shelf Labels | ส่งราคาใหม่ไป POS และป้ายราคา | | |
+A3.2 | Promotion Management | บริหารโปรโมชัน | MSPA | |
+A3.2.1 | Promotion Planning & Calendar | วางแผนและปฏิทินโปรโมชัน | | |
+A3.2.2 | Promotion Mechanics (bundle, member price, coupon) | รูปแบบโปรฯ (ซื้อคู่ ราคาสมาชิก คูปอง) | | |
+A3.2.3 | Promotion Uplift Prediction | พยากรณ์ยอดที่เพิ่มจากโปรฯ | | |
+A3.3 | Markdown & Clearance | ลดราคาและระบายสินค้า | SPA | |
+A3.3.1 | Fresh End-of-day Markdown | ลดราคาของสดช่วงปิดวัน | | |
+A3.3.2 | Short-dated Clearance | ระบายสินค้าใกล้หมดอายุ | | |
+A3.3.3 | Markdown Effectiveness | วัดผลการลดราคา | | |
+A4 | Private Label | สินค้าแบรนด์ของร้าน | | SAP S/4HANA: article + vendor · PLM นอก SAP | SAP
+A4.1 | Private Label Development | พัฒนาสินค้าแบรนด์ของร้าน | PA | |
+A4.1.1 | Product Concept & Spec | แนวคิดและสเปกสินค้า | | |
+A4.1.2 | Manufacturer Selection | เลือกผู้ผลิต | | |
+A4.1.3 | Packaging & Label Approval | อนุมัติบรรจุภัณฑ์และฉลาก | | |
+A4.2 | Product Quality | คุณภาพสินค้า | PA | |
+A4.2.1 | Product Testing | ทดสอบสินค้า | | |
+A4.2.2 | Quality Complaint Tracking | ติดตามข้อร้องเรียนด้านคุณภาพ | | |
+A4.2.3 | Recall Readiness | เตรียมพร้อมเรียกคืนสินค้า | | |
+B | Customer, Loyalty & Omnichannel | ลูกค้า สมาชิก และ omnichannel | | |
+B1 | Customer & Loyalty | ลูกค้าและสมาชิก | | CRM / loyalty นอก SAP · POS ส่งรายการซื้อ | POS
+B1.1 | Membership Management | บริหารสมาชิก | MSP | |
+B1.1.1 | Member Registration (app, POS) | สมัครสมาชิก (แอป และที่ POS) | | |
+B1.1.2 | Points Earn at POS | สะสมแต้มที่ POS | | |
+B1.1.3 | Points Redemption | แลกแต้ม | | |
+B1.2 | Customer Insight | ข้อมูลเชิงลึกลูกค้า | PA | |
+B1.2.1 | Basket Analysis | วิเคราะห์ตะกร้าสินค้า | | |
+B1.2.2 | Customer Segmentation | แบ่งกลุ่มลูกค้า | | |
+B1.2.3 | Churn & Next-best-offer Prediction | พยากรณ์ลูกค้าเลิกซื้อและข้อเสนอถัดไป | | |
+B1.3 | Consent & Privacy (PDPA) | ความยินยอมและข้อมูลส่วนบุคคล (PDPA) | MP | |
+B1.3.1 | Consent Capture & Revocation | รับและเพิกถอนความยินยอม | | |
+B1.3.2 | Data Subject Requests | คำขอของเจ้าของข้อมูล | | |
+B1.3.3 | Marketing Preferences | ความต้องการรับข่าวสาร | | |
+B2 | Digital Commerce & Delivery | ขายออนไลน์และส่งถึงบ้าน | | e-commerce / OMS นอก SAP · stock จาก SAP และ POS | SAP,POS,TMS
+B2.1 | Online Ordering | สั่งซื้อออนไลน์ | MA | |
+B2.1.1 | Catalogue & Store Stock View | แคตตาล็อกและสต็อกของสาขาใกล้บ้าน | | |
+B2.1.2 | Cart & Checkout | ตะกร้าและชำระเงิน | | |
+B2.1.3 | Order Status Tracking | ติดตามสถานะคำสั่งซื้อ | | |
+B2.2 | Order Fulfilment from Store | จัดคำสั่งซื้อออนไลน์จากสาขา | SPA | |
+B2.2.1 | Store Picking for Online Orders | หยิบสินค้าออนไลน์ในสาขา | | |
+B2.2.2 | Substitution Handling | จัดการสินค้าทดแทน | | |
+B2.2.3 | Hand-off to Rider | ส่งต่อให้ไรเดอร์ | | |
+B2.3 | Delivery Platform Partners | พันธมิตรแพลตฟอร์มส่งอาหารและของ | OP | |
+B2.3.1 | Partner Catalogue & Stock Sync | ส่งรายการสินค้าและสต็อกให้พันธมิตร | | |
+B2.3.2 | Partner Order Intake | รับคำสั่งซื้อจากพันธมิตร | | |
+B2.3.3 | Partner Settlement | กระทบยอดและรับเงินจากพันธมิตร | | |
+B3 | Marketing & Retail Media | การตลาดและสื่อในร้าน | | นอก SAP: marketing platform + ข้อมูลสมาชิก |
+B3.1 | Campaign Management | บริหารแคมเปญ | MPA | |
+B3.1.1 | Campaign Targeting | เลือกกลุ่มเป้าหมายแคมเปญ | | |
+B3.1.2 | Coupon Issuance | ออกคูปอง | | |
+B3.1.3 | Campaign Measurement | วัดผลแคมเปญ | | |
+B3.2 | Retail Media | สื่อโฆษณาในร้านและในแอป | OPA | |
+B3.2.1 | In-store Screen & App Ad Slots | พื้นที่โฆษณาบนจอในร้านและในแอป | | |
+B3.2.2 | Supplier-funded Campaigns | แคมเปญที่คู่ค้าออกเงิน | | |
+B3.2.3 | Ad Performance Reporting for Suppliers | รายงานผลโฆษณาให้คู่ค้า | | |
+B4 | Customer Service | บริการลูกค้า | | case management นอก SAP · ข้อมูลรายการจาก POS | POS
+B4.1 | Customer Contact | ติดต่อลูกค้า | MPA | |
+B4.1.1 | Chat & Call Centre | แชทและคอลเซ็นเตอร์ | | |
+B4.1.2 | Complaint Handling | จัดการข้อร้องเรียน | | |
+B4.1.3 | Refund & Return Approval | อนุมัติคืนเงินและคืนสินค้า | | |
+B4.2 | In-store Services | บริการเสริมในร้าน | S | |
+B4.2.1 | Bill Payment & Top-up | รับชำระบิลและเติมเงิน | | |
+B4.2.2 | Parcel Drop-off & Pickup | ฝากและรับพัสดุ | | |
+B4.2.3 | Banking Agent Services | บริการตัวแทนธนาคาร | | |
+C | Store Operations & POS | งานสาขาและ POS | | |
+C1 | Point of Sale | ระบบขายหน้าร้าน (POS) | | POS → SAP S/4HANA (ยอดขาย สต็อก บัญชี) ทุกวันหรือใกล้เวลาจริง | POS,SAP
+C1.1 | Checkout | ชำระเงินที่แคชเชียร์ | SA | |
+C1.1.1 | Item Scan & Price Lookup | สแกนสินค้าและดึงราคา | | |
+C1.1.2 | Self-checkout | จุดชำระเงินด้วยตนเอง | | |
+C1.1.3 | Age-restricted Item Check (alcohol, tobacco) | ตรวจอายุเมื่อขายเหล้าและบุหรี่ | | |
+C1.2 | Payments at POS | รับชำระที่ POS | MS | |
+C1.2.1 | Cash Handling | รับเงินสดและทอน | | |
+C1.2.2 | Card, QR (PromptPay) & e-Wallet | บัตร QR (PromptPay) และ e-Wallet | | |
+C1.2.3 | Government Welfare & Co-payment Schemes | บัตรสวัสดิการและโครงการรัฐ | | |
+C1.3 | POS Platform Management | บริหารแพลตฟอร์ม POS | PA | |
+C1.3.1 | POS Master Data Download (price, promo, article) | ส่งข้อมูลหลักลง POS (ราคา โปรฯ สินค้า) | | |
+C1.3.2 | Offline Mode & Store Sync | ขายได้ตอนเน็ตล่มและ sync ทีหลัง | | |
+C1.3.3 | POS Device & Software Rollout | ติดตั้งและอัปเดตเครื่อง POS | | |
+C1.4 | Sales Audit | ตรวจยอดขาย | PA | |
+C1.4.1 | Transaction Log (TLog) Validation | ตรวจ transaction log | | |
+C1.4.2 | Void, Refund & Exception Review | ตรวจรายการยกเลิก คืนเงิน และผิดปกติ | | |
+C1.4.3 | Sales Posting to SAP | ลงยอดขายเข้า SAP | | |
+C2 | Store Inventory | สต็อกในสาขา | | SAP S/4HANA: stock ต่อสาขา · แอป handheld | SAP,POS
+C2.1 | Store Receiving | รับสินค้าเข้าสาขา | SA | |
+C2.1.1 | Receiving from DC (scan, ASN match) | รับของจาก DC (สแกนเทียบ ASN) | | |
+C2.1.2 | Direct Store Delivery from Suppliers | รับของที่คู่ค้าส่งตรงสาขา | | |
+C2.1.3 | Receiving Discrepancy Claims | แจ้งของขาดเกินตอนรับ | | |
+C2.2 | Stock Control | ควบคุมสต็อก | SPA | |
+C2.2.1 | Cycle Count | นับสต็อกหมุนเวียน | | |
+C2.2.2 | Stock Adjustment & Shrink Recording | ปรับสต็อกและบันทึกของหาย | | |
+C2.2.3 | Out-of-shelf Detection (camera, sales gap) | ตรวจของหมดชั้น (กล้อง หรือยอดขายหายผิดปกติ) | | |
+C2.3 | Fresh & Expiry | ของสดและวันหมดอายุ | SPA | |
+C2.3.1 | Expiry Date Tracking | ติดตามวันหมดอายุ | | |
+C2.3.2 | Waste Recording | บันทึกของเสีย | | |
+C2.3.3 | Fresh Production Planning (bakery, ready meals) | วางแผนผลิตของสดในร้าน (เบเกอรี่ อาหารพร้อมทาน) | | |
+C3 | Store Workforce & Tasks | พนักงานและงานในสาขา | | workforce management นอก SAP · HR ใน SAP หรือ HCM | SAP
+C3.1 | Labour Scheduling | จัดตารางพนักงาน | PA | |
+C3.1.1 | Traffic-based Staffing Forecast | พยากรณ์จำนวนพนักงานตามจำนวนลูกค้า | | |
+C3.1.2 | Shift Roster | ตารางกะ | | |
+C3.1.3 | Time & Attendance | ลงเวลาทำงาน | | |
+C3.2 | Task Management | บริหารงานในสาขา | SA | |
+C3.2.1 | HQ-to-store Task Push | ส่งงานจากสำนักงานใหญ่ถึงสาขา | | |
+C3.2.2 | Store Checklist & Audit | เช็กลิสต์และตรวจสาขา | | |
+C3.2.3 | Task Completion Tracking | ติดตามงานที่ทำเสร็จ | | |
+C4 | Store Network & Facilities | เครือข่ายสาขาและอาคาร | | real estate / facility นอก SAP · ทรัพย์สินใน SAP | SAP
+C4.1 | Store Development | พัฒนาสาขา | P | |
+C4.1.1 | Site Acquisition & Lease | หาทำเลและทำสัญญาเช่า | | |
+C4.1.2 | Store Build & Opening | สร้างและเปิดสาขา | | |
+C4.1.3 | Store Refit | ปรับปรุงสาขา | | |
+C4.2 | Facilities & Energy | อาคารและพลังงาน | PA | |
+C4.2.1 | Equipment Maintenance (fridges, POS) | ซ่อมบำรุงอุปกรณ์ (ตู้เย็น POS) | | |
+C4.2.2 | Energy Monitoring & Solar | ติดตามพลังงานและโซลาร์ | | |
+C4.2.3 | Cold Equipment Alarm Response | รับมือสัญญาณเตือนตู้แช่ | | |
+D | Supply Chain Planning & Prediction | วางแผนซัพพลายเชนและการพยากรณ์ | | |
+D1 | Demand Prediction | พยากรณ์ความต้องการ | | Prediction platform (เช่น RELEX) อ่านยอดจาก POS และข้อมูลหลักจาก SAP | FC,POS,SAP
+D1.1 | Demand Forecasting | พยากรณ์ยอดขาย | PA | |
+D1.1.1 | Store × SKU × Day Forecast | พยากรณ์รายสาขา รายสินค้า รายวัน | | |
+D1.1.2 | Promotion & Event Uplift | ผลของโปรฯ และเทศกาล | | |
+D1.1.3 | Weather, Holiday & Payday Effects | ผลของอากาศ วันหยุด และวันเงินเดือนออก | | |
+D1.2 | New Item & New Store Forecast | พยากรณ์สินค้าใหม่และสาขาใหม่ | PA | |
+D1.2.1 | Like-item Forecast | พยากรณ์จากสินค้าที่คล้ายกัน | | |
+D1.2.2 | New Store Ramp-up Curve | เส้นยอดขายช่วงเปิดสาขาใหม่ | | |
+D1.2.3 | Seasonal Item Forecast | พยากรณ์สินค้าตามฤดูกาล | | |
+D1.3 | Forecast Quality | คุณภาพการพยากรณ์ | PA | |
+D1.3.1 | Forecast Accuracy Tracking (MAPE, bias) | ติดตามความแม่นยำ (MAPE และ bias) | | |
+D1.3.2 | Forecast Exception Alerts | แจ้งเตือนเมื่อพยากรณ์ผิดปกติ | | |
+D1.3.3 | Model Retraining & Drift Check | ฝึกโมเดลใหม่และตรวจการเพี้ยน | | |
+D2 | Replenishment & Allocation | เติมและกระจายสินค้า | | Prediction platform → PO และใบโอนสินค้าใน SAP S/4HANA | FC,SAP
+D2.1 | Store Replenishment | เติมสินค้าสาขา | SPA | |
+D2.1.1 | Automatic Store Orders | สั่งเติมสาขาอัตโนมัติ | | |
+D2.1.2 | Order Proposal Review by Store | สาขาตรวจข้อเสนอสั่งซื้อ | | |
+D2.1.3 | Shelf Capacity & Pack-size Rules | กฎความจุชั้นวางและขนาดแพ็ก | | |
+D2.2 | DC Replenishment | เติมสินค้าเข้า DC | PA | |
+D2.2.1 | Supplier Orders to DC | สั่งคู่ค้าส่งเข้า DC | | |
+D2.2.2 | Constrained Ordering (truck, budget, supplier capacity) | สั่งซื้อภายใต้ข้อจำกัด (รถ งบ กำลังผลิตคู่ค้า) | | |
+D2.2.3 | Lead-time Management | บริหาร lead time | | |
+D2.3 | Allocation & Push | จัดสรรและส่งสินค้าล่วงหน้า | PA | |
+D2.3.1 | New Item Allocation | จัดสรรสินค้าใหม่ลงสาขา | | |
+D2.3.2 | Promotion Push to Stores | ส่งสินค้าโปรฯ ล่วงหน้า | | |
+D2.3.3 | Fair-share Allocation in Shortage | แบ่งสินค้าเมื่อของขาด | | |
+D3 | Inventory Optimisation | ปรับระดับสต็อก | | Prediction platform + stock จาก SAP และ WMS | FC,SAP,WMS
+D3.1 | Service Level & Stock Targets | ระดับบริการและเป้าสต็อก | PA | |
+D3.1.1 | Safety Stock Setting | ตั้ง safety stock | | |
+D3.1.2 | Days-on-hand Targets | เป้าจำนวนวันของสต็อก | | |
+D3.1.3 | Availability vs Stock Trade-off | ชั่งของพร้อมขายกับเงินจมในสต็อก | | |
+D3.2 | Fresh & Waste Prediction | พยากรณ์ของสดและของเสีย | SPA | |
+D3.2.1 | Spoilage Prediction | พยากรณ์ของเสีย | | |
+D3.2.2 | Fresh Order Optimisation | ปรับคำสั่งซื้อของสด | | |
+D3.2.3 | Waste-to-markdown Recommendation | แนะนำลดราคาก่อนเป็นของเสีย | | |
+D3.3 | Supply Chain Diagnostics | วินิจฉัยซัพพลายเชน | PA | |
+D3.3.1 | Out-of-stock Root Cause | หาต้นเหตุของหมด | | |
+D3.3.2 | Excess Stock Alerts | แจ้งเตือนสต็อกเกิน | | |
+D3.3.3 | Network Inventory Visibility (DC + store) | เห็นสต็อกทั้งเครือข่าย (DC และสาขา) | | |
+D4 | Sales & Operations Planning | วางแผนขายและปฏิบัติการ (S&OP) | | planning นอก SAP + แผนใน SAP | FC,SAP,WMS,TMS
+D4.1 | Capacity Planning | วางแผนกำลังการรองรับ | PA | |
+D4.1.1 | DC Capacity Forecast (labour, space) | พยากรณ์กำลัง DC (คน พื้นที่) | | |
+D4.1.2 | Transport Capacity Forecast | พยากรณ์จำนวนรถที่ต้องใช้ | | |
+D4.1.3 | Peak Season Planning | วางแผนช่วงขายสูง | | |
+D4.2 | S&OP Cycle | รอบ S&OP | P | |
+D4.2.1 | Demand Review | ทบทวนความต้องการ | | |
+D4.2.2 | Supply Review | ทบทวนการจัดหา | | |
+D4.2.3 | Executive S&OP Decision | ผู้บริหารตัดสินแผน | | |
+E | Procurement & Supplier | จัดซื้อและคู่ค้า | | |
+E1 | Supplier Management | บริหารคู่ค้า | | SAP S/4HANA: business partner (vendor) | SAP
+E1.1 | Supplier Onboarding | รับคู่ค้าใหม่ | OP | |
+E1.1.1 | Supplier Registration & Documents | ลงทะเบียนและเอกสารคู่ค้า | | |
+E1.1.2 | Vendor Master Creation in SAP | สร้างข้อมูลผู้ขายใน SAP | | |
+E1.1.3 | Supplier Compliance (FDA, halal, licences) | ตรวจใบอนุญาตคู่ค้า (อย. ฮาลาล ใบอนุญาตอื่น) | | |
+E1.2 | Supplier Performance | ผลงานคู่ค้า | PA | |
+E1.2.1 | Fill Rate & On-time Tracking | ติดตามส่งครบและตรงเวลา | | |
+E1.2.2 | Supplier Scorecard | scorecard คู่ค้า | | |
+E1.2.3 | Supplier Issue Resolution | แก้ปัญหากับคู่ค้า | | |
+E1.3 | Supplier Collaboration Portal | พอร์ทัลทำงานร่วมกับคู่ค้า | OP | |
+E1.3.1 | Forecast & Order Sharing | แชร์พยากรณ์และคำสั่งซื้อกับคู่ค้า | | |
+E1.3.2 | ASN & Delivery Appointment Booking | ส่ง ASN และจองเวลาส่งของ | | |
+E1.3.3 | Sales & Stock Data Sharing | แชร์ยอดขายและสต็อกให้คู่ค้า | | |
+E2 | Purchasing | การสั่งซื้อ | | SAP S/4HANA (MM): PO รับของ ใบแจ้งหนี้ | SAP,FC
+E2.1 | Purchase Order Management | บริหารใบสั่งซื้อ | OPA | |
+E2.1.1 | PO Creation from Replenishment | สร้าง PO จากระบบเติมสินค้า | | |
+E2.1.2 | PO Changes & Cancellation | แก้ไขและยกเลิก PO | | |
+E2.1.3 | PO Confirmation from Supplier (EDI / API) | คู่ค้ายืนยัน PO (EDI หรือ API) | | |
+E2.2 | Invoice Matching & Payables | ตรวจใบแจ้งหนี้และจ่ายเงิน | PA | |
+E2.2.1 | Three-way Match (PO, GR, invoice) | เทียบสามทาง (PO รับของ ใบแจ้งหนี้) | | |
+E2.2.2 | e-Tax Invoice Receipt | รับใบกำกับภาษีอิเล็กทรอนิกส์ | | |
+E2.2.3 | Payment Run | รอบจ่ายเงินคู่ค้า | | |
+E3 | Trade Terms & Rebates | เงื่อนไขการค้าและเงินคืนจากคู่ค้า | | SAP S/4HANA: condition contract และ settlement | SAP
+E3.1 | Trade Agreement | ข้อตกลงการค้า | PA | |
+E3.1.1 | Annual Term Negotiation | ต่อรองเงื่อนไขประจำปี | | |
+E3.1.2 | Listing & Display Fees | ค่าวางสินค้าและค่าพื้นที่ | | |
+E3.1.3 | Promotion Funding Agreements | ข้อตกลงเงินสนับสนุนโปรฯ | | |
+E3.2 | Rebate Settlement | เคลียร์เงินคืน | PA | |
+E3.2.1 | Rebate Accrual | ตั้งค้างรับเงินคืน | | |
+E3.2.2 | Rebate Claim to Supplier | เรียกเก็บเงินคืนจากคู่ค้า | | |
+E3.2.3 | Supplier Dispute Resolution | แก้ข้อโต้แย้งกับคู่ค้า | | |
+F | Warehouse & Transportation | คลังสินค้าและขนส่ง | | |
+F1 | DC Inbound | รับสินค้าเข้าคลัง | | WMS (เช่น SAP EWM หรือ WMS อื่น) ↔ SAP S/4HANA | WMS,SAP
+F1.1 | Dock & Appointment | ท่าเทียบและนัดหมาย | OPA | |
+F1.1.1 | Supplier Appointment Scheduling | จัดตารางนัดคู่ค้า | | |
+F1.1.2 | Yard & Dock Door Assignment | จัดลานจอดและประตูท่า | | |
+F1.1.3 | Gate Check-in | ลงทะเบียนรถเข้าประตู | | |
+F1.2 | Receiving & Quality Check | รับสินค้าและตรวจคุณภาพ | SPA | |
+F1.2.1 | ASN-based Receiving | รับของตาม ASN | | |
+F1.2.2 | Quality & Temperature Check | ตรวจคุณภาพและอุณหภูมิ | | |
+F1.2.3 | Expiry Date Capture | บันทึกวันหมดอายุ | | |
+F1.3 | Putaway | จัดเก็บเข้าตำแหน่ง | SA | |
+F1.3.1 | System-directed Putaway | ระบบสั่งตำแหน่งจัดเก็บ | | |
+F1.3.2 | Slotting Optimisation | จัดตำแหน่งสินค้าให้หยิบเร็ว | | |
+F1.3.3 | Cross-dock Flagging | ระบุของที่ส่งต่อทันที (cross-dock) | | |
+F2 | DC Inventory & Fulfilment | สต็อกในคลังและจัดสินค้า | | WMS + stock ใน SAP S/4HANA | WMS,SAP
+F2.1 | DC Inventory Control | ควบคุมสต็อกในคลัง | SPA | |
+F2.1.1 | Location Stock & Cycle Count | สต็อกรายตำแหน่งและนับหมุนเวียน | | |
+F2.1.2 | Lot & Expiry Control (FEFO) | คุมล็อตและวันหมดอายุ (FEFO) | | |
+F2.1.3 | Damage & Write-off | ของเสียหายและตัดจำหน่าย | | |
+F2.2 | Order Picking | หยิบสินค้า | SA | |
+F2.2.1 | Store Order Wave Planning | จัดรอบหยิบตามคำสั่งสาขา | | |
+F2.2.2 | Pick-by-scan, Voice or Light | หยิบด้วยสแกน เสียง หรือไฟ | | |
+F2.2.3 | Pick Productivity Tracking | ติดตามผลิตภาพการหยิบ | | |
+F2.3 | Cross-dock & Flow-through | cross-dock และ flow-through | PA | |
+F2.3.1 | Supplier-to-store Cross-dock | ส่งต่อจากคู่ค้าถึงสาขาโดยไม่เก็บ | | |
+F2.3.2 | Fresh Flow-through | ของสดผ่านคลังภายในวัน | | |
+F2.3.3 | Sortation by Store Route | คัดแยกตามเส้นทางสาขา | | |
+F2.4 | Packing & Dispatch | แพ็กและปล่อยรถ | SPA | |
+F2.4.1 | Roll Cage & Tote Build | จัดลงกรงและลัง | | |
+F2.4.2 | Load Sequencing by Drop Order | เรียงขึ้นรถตามลำดับส่ง | | |
+F2.4.3 | Dispatch Confirmation to SAP | ยืนยันปล่อยของเข้า SAP | | |
+F3 | Transportation Management | บริหารการขนส่ง | | TMS (เช่น SAP TM หรือ TMS อื่น) + GPS | TMS,SAP
+F3.1 | Route & Load Planning | วางแผนเส้นทางและการบรรทุก | PA | |
+F3.1.1 | Store Delivery Route Optimisation | จัดเส้นทางส่งสาขา | | |
+F3.1.2 | Truck Load Optimisation | จัดของเต็มรถ | | |
+F3.1.3 | Delivery Window by Store | ช่วงเวลารับของของแต่ละสาขา | | |
+F3.2 | Carrier & Fleet Management | บริหารผู้ขนส่งและรถ | OPA | |
+F3.2.1 | Own Fleet & 3PL Allocation | แบ่งงานรถตัวเองและ 3PL | | |
+F3.2.2 | Freight Cost Calculation | คำนวณค่าขนส่ง | | |
+F3.2.3 | Carrier Performance | ผลงานผู้ขนส่ง | | |
+F3.3 | Delivery Execution | การส่งของ | MSA | |
+F3.3.1 | Driver App & Proof of Delivery | แอปคนขับและหลักฐานการส่ง | | |
+F3.3.2 | Real-time Tracking & ETA to Store | ติดตามรถและเวลาถึงสาขา | | |
+F3.3.3 | Delivery Exception Handling | จัดการปัญหาระหว่างส่ง | | |
+F3.4 | Cold Chain | ห่วงโซ่ความเย็น | SPA | |
+F3.4.1 | Temperature Logging in Truck | บันทึกอุณหภูมิในรถ | | |
+F3.4.2 | Cold Chain Breach Alert | เตือนเมื่ออุณหภูมิหลุด | | |
+F3.4.3 | Chilled & Frozen Handling Rules | กฎจัดการของแช่เย็นและแช่แข็ง | | |
+F4 | Reverse Logistics | โลจิสติกส์ย้อนกลับ | | WMS + TMS + การคืนของใน SAP | WMS,TMS,SAP
+F4.1 | Returns from Stores | รับคืนจากสาขา | SP | |
+F4.1.1 | Return Request & Approval | ขอคืนและอนุมัติ | | |
+F4.1.2 | Backhaul Planning | วางแผนรถขากลับ | | |
+F4.1.3 | Return Receiving at DC | รับของคืนที่ DC | | |
+F4.2 | Return to Supplier & Disposal | คืนคู่ค้าและทำลาย | PA | |
+F4.2.1 | Return-to-vendor Claims | เรียกเก็บคืนจากคู่ค้า | | |
+F4.2.2 | Recycling & Packaging Return | รีไซเคิลและคืนบรรจุภัณฑ์ | | |
+F4.2.3 | Disposal Records | บันทึกการทำลาย | | |
+G | Finance, Compliance & People | การเงิน การกำกับ และบุคลากร | | |
+G1 | Finance & Accounting | การเงินและบัญชี | | SAP S/4HANA (FI/CO) บนฐานข้อมูล HANA | SAP,POS
+G1.1 | General Ledger & Close | บัญชีแยกประเภทและปิดงบ | PA | |
+G1.1.1 | Daily Sales Posting from POS | ลงยอดขายรายวันจาก POS | | |
+G1.1.2 | Month-end Close | ปิดงบสิ้นเดือน | | |
+G1.1.3 | Store & Category P&L | กำไรขาดทุนรายสาขาและหมวด | | |
+G1.2 | Store Cash & Banking | เงินสดสาขาและธนาคาร | SPA | |
+G1.2.1 | Cash Pickup & Deposit Reconciliation | กระทบยอดรถรับเงินและเงินฝาก | | |
+G1.2.2 | Card & QR Settlement Reconciliation | กระทบยอดบัตรและ QR | | |
+G1.2.3 | Cash Variance Investigation | ตรวจเงินขาดเกิน | | |
+G1.3 | Tax | ภาษี | PA | |
+G1.3.1 | VAT & e-Tax Invoice / e-Receipt | VAT และใบกำกับภาษีหรือใบรับอิเล็กทรอนิกส์ | | |
+G1.3.2 | Licence Fees (alcohol, tobacco) | ค่าใบอนุญาต (สุรา ยาสูบ) | | |
+G1.3.3 | Withholding Tax | ภาษีหัก ณ ที่จ่าย | | |
+G2 | Regulatory Compliance | การกำกับตามกฎหมาย | | ทะเบียนกฎนอก SAP · กฎขายบังคับที่ POS | POS
+G2.1 | Restricted Product Rules | กฎสินค้าควบคุม | SPA | |
+G2.1.1 | Alcohol Sale-hour Blocking at POS | ล็อกเวลาขายเหล้าที่ POS | | |
+G2.1.2 | Tobacco Display & Sales Rules | กฎการแสดงและขายบุหรี่ | | |
+G2.1.3 | Licence Tracking per Store | ติดตามใบอนุญาตรายสาขา | | |
+G2.2 | Food Safety & Labelling | ความปลอดภัยอาหารและฉลาก | PA | |
+G2.2.1 | Thai FDA Label Check | ตรวจฉลากตาม อย. | | |
+G2.2.2 | Food Safety Audit | ตรวจความปลอดภัยอาหาร | | |
+G2.2.3 | Product Recall Execution | เรียกคืนสินค้าจากทุกสาขา | | |
+G2.3 | Data Protection | คุ้มครองข้อมูล | PA | |
+G2.3.1 | PDPA Record of Processing | บันทึกกิจกรรมการประมวลผล (PDPA) | | |
+G2.3.2 | CCTV & Customer Data Retention | เก็บและลบข้อมูล CCTV และลูกค้า | | |
+G2.3.3 | Data Breach Response | รับมือข้อมูลรั่ว | | |
+G3 | People | บุคลากร | | SAP HCM / SuccessFactors หรือระบบ HR อื่น | SAP
+G3.1 | Recruitment & Onboarding | สรรหาและรับพนักงานใหม่ | MPA | |
+G3.1.1 | Store Staff Hiring | รับพนักงานสาขา | | |
+G3.1.2 | Onboarding & Training | ปฐมนิเทศและอบรม | | |
+G3.1.3 | Staff Mobile App | แอปพนักงาน | | |
+G3.2 | Performance & Pay | ผลงานและค่าตอบแทน | PA | |
+G3.2.1 | Incentive by Store KPI | ค่าตอบแทนตาม KPI สาขา | | |
+G3.2.2 | Payroll | เงินเดือน | | |
+G3.2.3 | Staff Turnover Prediction | พยากรณ์พนักงานลาออก | | |
+H | Data, Technology & AI | ข้อมูล เทคโนโลยี และ AI | | |
+H1 | SAP S/4HANA Platform | แพลตฟอร์ม SAP S/4HANA | | SAP S/4HANA (ERP บนฐานข้อมูล HANA) เป็น system of record | SAP
+H1.1 | Master Data Management | บริหารข้อมูลหลัก | PA | |
+H1.1.1 | Article Master (SKU, barcode, unit) | ข้อมูลสินค้า (SKU บาร์โค้ด หน่วย) | | |
+H1.1.2 | Site Master (store, DC) | ข้อมูลสาขาและ DC | | |
+H1.1.3 | Vendor & Customer Master | ข้อมูลคู่ค้าและลูกค้า | | |
+H1.2 | SAP Configuration & Release | ตั้งค่าและปล่อยเวอร์ชัน SAP | P | |
+H1.2.1 | Retail Configuration (site, assortment, pricing) | ตั้งค่าค้าปลีก (สาขา กลุ่มสินค้า ราคา) | | |
+H1.2.2 | Transport & Release Management | บริหาร transport และรอบปล่อย | | |
+H1.2.3 | Clean-core Extensions (BTP) | ส่วนขยายแบบ clean core (BTP) | | |
+H1.3 | SAP Integration | เชื่อม SAP | OP | |
+H1.3.1 | OData / API for Apps | OData และ API ให้แอป | | |
+H1.3.2 | IDoc & Event Integration with POS and WMS | เชื่อม POS และ WMS ด้วย IDoc หรือ event | | |
+H1.3.3 | Business Events to Data Platform | ส่ง business event ไป data platform | | |
+H1.4 | SAP Operations | ดูแลระบบ SAP | PA | |
+H1.4.1 | Batch Job Monitoring | เฝ้างาน batch | | |
+H1.4.2 | HANA Performance & Sizing | ประสิทธิภาพและขนาด HANA | | |
+H1.4.3 | Upgrade & Patch Planning | วางแผนอัปเกรดและแพตช์ | | |
+H2 | Integration & Store Connectivity | การเชื่อมระบบและเครือข่ายสาขา | | integration platform กลางระหว่าง SAP POS WMS TMS | SAP,POS,WMS,TMS
+H2.1 | API & Event Management | บริหาร API และ event | OP | |
+H2.1.1 | API Gateway | API gateway | | |
+H2.1.2 | Event Streaming | event streaming | | |
+H2.1.3 | Partner API Onboarding | รับพันธมิตรเข้าใช้ API | | |
+H2.2 | Store IT & Network | ไอทีและเครือข่ายสาขา | SP | |
+H2.2.1 | Store Network & SD-WAN | เครือข่ายสาขาและ SD-WAN | | |
+H2.2.2 | Device Management (POS, handheld) | บริหารอุปกรณ์ (POS handheld) | | |
+H2.2.3 | Store IT Helpdesk | helpdesk ไอทีสาขา | | |
+H3 | Data & Prediction Platform | ข้อมูลและแพลตฟอร์มพยากรณ์ | | data platform อ่านจาก SAP POS WMS TMS · ส่งผลพยากรณ์กลับ | SAP,POS,WMS,TMS,FC
+H3.1 | Data Platform | แพลตฟอร์มข้อมูล | PA | |
+H3.1.1 | Sales & Stock Data Lake | data lake ยอดขายและสต็อก | | |
+H3.1.2 | Near-real-time POS Feed | ข้อมูล POS ใกล้เวลาจริง | | |
+H3.1.3 | Data Quality Monitoring | เฝ้าคุณภาพข้อมูล | | |
+H3.2 | Prediction Models (ML) | โมเดลพยากรณ์ (ML) | PA | |
+H3.2.1 | Model Development | พัฒนาโมเดล | | |
+H3.2.2 | Feature Store (sales, weather, events) | คลัง feature (ยอดขาย อากาศ เทศกาล) | | |
+H3.2.3 | Model Monitoring | เฝ้าโมเดล | | |
+H3.3 | Data Governance | กำกับข้อมูล | P | |
+H3.3.1 | Data Ownership & Glossary | เจ้าของข้อมูลและอภิธานศัพท์ | | |
+H3.3.2 | Data Access Control | ควบคุมสิทธิ์เข้าถึงข้อมูล | | |
+H3.3.3 | Data Sharing with Suppliers | แชร์ข้อมูลกับคู่ค้า | | |
+H4 | AI & Agent Management | บริหาร AI และ agent | | agent platform → API ของ SAP POS WMS TMS ตามสิทธิ์ |
+H4.1 | Agent Registry & Identity | ทะเบียนและตัวตนของ agent | PA | |
+H4.1.1 | Agent Catalogue & Owner | แคตตาล็อก agent และเจ้าของ | | |
+H4.1.2 | Agent Permissions | สิทธิ์ของ agent | | |
+H4.1.3 | Tool Access Policy (read vs write to SAP) | นโยบายเครื่องมือ (อ่าน หรือเขียนเข้า SAP) | | |
+H4.2 | Agent Control & Guardrails | ควบคุม agent และ guardrail | PA | |
+H4.2.1 | Human Approval Routing (PO, price, markdown) | ส่งให้คนอนุมัติ (PO ราคา ลดราคา) | | |
+H4.2.2 | Action Audit Trail | บันทึกการกระทำของ agent | | |
+H4.2.3 | Kill Switch & Rollback | ปุ่มหยุดและย้อนกลับ | | |
+H4.3 | Model & Agent Quality | คุณภาพโมเดลและ agent | PA | |
+H4.3.1 | Evaluation Sets | ชุดทดสอบ | | |
+H4.3.2 | Cost & Drift Monitoring | ติดตามค่าใช้จ่ายและการเพี้ยน | | |
+H4.3.3 | Business KPI Check | ตรวจผลต่อ KPI ธุรกิจ | | |
+H5 | Security | ความปลอดภัย | | IAM และ SOC · ข้อมูลบัตรที่ POS | POS,SAP
+H5.1 | Identity & Access | ตัวตนและสิทธิ์ | P | |
+H5.1.1 | Staff SSO & Roles | SSO และบทบาทพนักงาน | | |
+H5.1.2 | Segregation of Duties in SAP | แบ่งแยกหน้าที่ใน SAP | | |
+H5.1.3 | Privileged Access | สิทธิ์ผู้ดูแลระบบ | | |
+H5.2 | Security Operations | ปฏิบัติการความปลอดภัย | PA | |
+H5.2.1 | Card Data Protection at POS (PCI DSS) | ปกป้องข้อมูลบัตรที่ POS (PCI DSS) | | |
+H5.2.2 | Threat Monitoring | เฝ้าระวังภัย | | |
+H5.2.3 | Incident Response | รับมือเหตุ | | |

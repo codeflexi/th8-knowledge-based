@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>วินิจฉัยก่อนสร้าง AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* cbars */
+.cbars { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
+.cbars .row { display: grid; grid-template-columns: 76px minmax(0,1fr) 54px; gap: 10px; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cbars .t { height: 16px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.cbars .t i { display: block; height: 100%; background: var(--a); }
+.cbars .row.end .t i { background: var(--alert); }
+.cbars .row.end b { color: var(--alert); }
+@media (max-width: 640px) {
+  .cbars .row { grid-template-columns: 62px minmax(0,1fr) 48px; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one claim question traced from diagnosis → shared harness → permission-aware RAG; then six BA steps, AS-IS→TO-BE ledger, harness build-once/configure-many, four roles of secure RAG */
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#16202a;--muted:#55616d;--rule:#d6dde3;
+ --a:#1f4e8c;--a-soft:#e3ecf7;--b:#1d6b52;--b-soft:#e2f1ea;--c:#5b3a96;--c-soft:#ede7f6;--alert:#b3261e;--alert-soft:#fbe7e5}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11161b;--paper:#19212a;--ink:#e8edf2;--muted:#9aa7b3;--rule:#2c3742;
+ --a:#7fa8e0;--a-soft:#1c2a3c;--b:#6cc3a0;--b-soft:#16302a;--c:#b49be3;--c-soft:#261f38;--alert:#f08a80;--alert-soft:#3a1d1b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#11161b;--paper:#19212a;--ink:#e8edf2;--muted:#9aa7b3;--rule:#2c3742;
+ --a:#7fa8e0;--a-soft:#1c2a3c;--b:#6cc3a0;--b-soft:#16302a;--c:#b49be3;--c-soft:#261f38;--alert:#f08a80;--alert-soft:#3a1d1b; color-scheme: dark; }
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400}
+h1 .en{font-size:.5em;margin-top:6px}h2 .en{font-size:.6em}.st .k{flex-wrap:wrap}.st .k .en{flex-basis:100%;padding-left:28px}
+.trace{display:grid;gap:0;border:1px solid var(--rule);border-radius:14px;background:var(--paper);overflow:hidden}
+.trace .ask{padding:14px 18px;background:var(--a-soft);display:flex;gap:10px;align-items:center;font-weight:600}
+.trace .ask .ms{color:var(--a)}
+.st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 18px;border-top:1px solid var(--rule)}
+.st .k{font-weight:700;color:var(--z);display:flex;gap:8px;align-items:flex-start}
+.st .k .ms{font-size:20px}
+.st p{margin:0}
+.st .cbars{margin-top:8px}
+.out{padding:14px 18px;border-top:2px solid var(--ink);display:flex;gap:10px;align-items:center}
+.out .ms{color:var(--b)}
+.route{grid-template-columns:repeat(6,minmax(0,1fr))}
+.why{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+.why span:not(.ms){padding:4px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.why span.root{border-color:var(--alert);color:var(--alert);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
+.two>div{padding:14px 16px 4px}
+.two>div+div{border-left:1px solid var(--rule)}
+.two h3{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.two ul{margin:0;padding-left:18px}
+.two li{margin:0 0 6px}
+.loop{font:600 14px/1.5 ui-monospace,monospace;color:var(--b);overflow-wrap:anywhere}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.roles>div{padding:14px 14px 6px}
+.roles>div+div{border-left:1px solid var(--rule)}
+.roles b{display:block;font-size:18px}
+.roles .v{font-size:13px;color:var(--muted)}
+.roles .who{color:var(--c);font-weight:600;margin-top:6px}
+.rules li{margin-bottom:6px}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr);gap:4px}.two{grid-template-columns:minmax(0,1fr)}.two>div+div{border-left:0;border-top:1px solid var(--rule)}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.roles>div:nth-child(3){border-left:0}.roles>div:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">AS-IS → TO-BE · AI HARNESS · SECURE RAG</p>
+ <h1>วินิจฉัยก่อนสั่งยา แล้วสร้าง AI บนฐานที่คุมสิทธิ์<span class="en">Diagnose before you prescribe, then build AI on a base that enforces permissions</span></h1>
+ <p class="lead">สามภาพต่อกันเป็นเรื่องเดียว: นักวิเคราะห์ธุรกิจหาสาเหตุก่อนเลือกทางแก้ ถ้าทางแก้มี agent ให้เสียบเข้า harness กลาง และเมื่อ agent ค้นเอกสาร ต้องแยกว่าเจอ เปิดได้ และบอกได้<span class="en">Three images, one story: find the cause first, plug agents into one shared harness, and keep relevant, accessible and disclosable apart.</span></p>
+ <div class="trace" role="group" aria-label="เส้นทางของคำถามหนึ่งข้อ">
+  <div class="ask"><span class="ms" aria-hidden="true">person</span><span>พนักงานขายถาม: "เบิกค่ารับรองลูกค้าได้เท่าไร"<span class="en">A sales rep asks: "How much client entertainment can I claim?"</span></span> <span class="tag">ตัวอย่างสมมติ</span></div>
+  <div class="st" style="--z:var(--a)"><span class="k"><span class="ms" aria-hidden="true">fact_check</span>วินิจฉัย<span class="en">Diagnose</span></span><p>BA ถามทำไมห้าครั้ง พบว่าใบเบิกไม่ครบเพราะพนักงานไม่รู้กติกา ทางแก้จึงมีผู้ช่วยตอบนโยบาย คู่กับพอร์ทัลที่ตรวจใบซ้ำ</p></div>
+  <div class="st" style="--z:var(--b)"><span class="k"><span class="ms" aria-hidden="true">hub</span>harness กลาง<span class="en">Shared harness</span></span><p>คำถามผ่าน gateway (ตัวตน, สิทธิ์, ตัวกรองข้อมูลส่วนบุคคล) ไปถึง sub-harness "ตอบนโยบายเบิกจ่าย" ที่มี prompt, เครื่องมือ และขอบเขตความจำของตัวเอง</p></div>
+  <div class="st" style="--z:var(--c)"><span class="k"><span class="ms" aria-hidden="true">filter_alt</span>ค้นแบบรู้สิทธิ์<span class="en">Authorized retrieval</span></span><div><p>ค้นพร้อมตัวกรองสิทธิ์ แล้วตรวจกับระบบต้นทางอีกรอบ จากนั้นตัดสินว่าบอกอะไรได้ <span class="tag">ตัวเลขตัวอย่าง</span></p>
+   <div class="cbars"><div class="row"><span>เกี่ยวข้อง · relevant</span><span class="t"><i style="width:100%"></i></span><span>12</span></div><div class="row"><span>เปิดได้ · accessible</span><span class="t"><i style="width:33.3%"></i></span><span>4</span></div><div class="row end"><span>บอกได้ · disclosable</span><span class="t"><i style="width:25%"></i></span><b>3</b></div></div></div></div>
+  <div class="out"><span class="ms" aria-hidden="true">task_alt</span><span>ตอบจากระเบียบที่พนักงานคนนี้เปิดได้ ไม่ใช่จากใบเบิกของผู้จัดการ<span class="en">The answer comes from policy this person may read, not from a manager's claims.</span></span></div>
+ </div>
+</section>
+
+<section>
+ <h2>หกขั้นของ BA<span class="en">A business analyst's six steps</span></h2>
+ <p class="sub">ภาพแรกเรียงซ้ายไปขวา ในงานจริงวนกลับได้ เช่นวัดแล้วกลับไปหาสาเหตุ</p>
+ <div class="route">
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">flag</span></span><b>เข้าใจโจทย์</b><span class="d">เป้าหมาย ขอบเขต เกณฑ์สำเร็จ คนเกี่ยวข้อง</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">account_tree</span></span><b>วาด AS-IS</b><span class="d">กระบวนการวันนี้ และจุดที่ติด</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">psychology</span></span><b>หาสาเหตุราก</b><span class="d">5 Whys · ก้างปลา · gap analysis</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">settings</span></span><b>ออกแบบ TO-BE</b><span class="d">ตัดขั้น ตรวจอัตโนมัติ workflow</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">checklist</span></span><b>เขียนความต้องการ</b><span class="d">จัดลำดับด้วย MoSCoW</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">insights</span></span><b>ทดสอบและวัด</b><span class="d">UAT แล้วติดตาม KPI</span></div>
+ </div>
+ <p class="cap">ถาม "ทำไม" ในฉากของเรา:</p>
+ <div class="why"><span>ได้เงินช้า</span><span class="ms" aria-hidden="true">arrow_forward</span><span>บัญชีตีกลับ</span><span class="ms" aria-hidden="true">arrow_forward</span><span>ใบเบิกไม่ครบ</span><span class="ms" aria-hidden="true">arrow_forward</span><span>ไม่รู้ว่าต้องแนบอะไร</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="root">ระเบียบอยู่ในไฟล์ที่ไม่มีใครเปิด</span></div>
+</section>
+
+<section>
+ <h2>AS-IS เทียบ TO-BE<span class="en">From manual to digital</span></h2>
+ <p class="sub">ทางแก้ในภาพยังเป็นพอร์ทัลกับ workflow ไม่ใช่ AI เพราะ AI เป็นแค่ทางเลือกหนึ่ง</p>
+ <div class="ledger">
+  <div class="r"><span class="dim">ยื่น</span><span class="from">Excel แนบอีเมล</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ยื่นผ่านพอร์ทัล</span></div>
+  <div class="r"><span class="dim">ตรวจ</span><span class="from">บัญชีไล่ตรวจทีละใบ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ตรวจความครบและใบซ้ำอัตโนมัติ</span></div>
+  <div class="r"><span class="dim">อนุมัติ</span><span class="from">หัวหน้าอนุมัติในอีเมล</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">workflow อนุมัติ</span></div>
+  <div class="r"><span class="dim">สถานะ</span><span class="from">ไม่รู้ว่าค้างที่ใคร</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">จ่ายเงินพร้อมแจ้งเตือน</span></div>
+  <div class="r"><span class="dim">เวลา</span><span class="from">5–7 วัน <span class="tag">ตัวอย่างในภาพ</span></span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">≤ 2 วัน <span class="tag">ต้องวัดของจริง</span></span></div>
+ </div>
+</section>
+
+<section>
+ <h2>สร้างครั้งเดียว ตั้งค่าหลายตัว<span class="en">Build the harness once, configure many sub-harnesses</span></h2>
+ <p class="sub">ถ้าแต่ละฝ่ายสร้างบอทเอง จะได้ไซโลแบบเดิมกลับมา ภาพสองจึงแยกงานกลางออกจากงานของแต่ละโดเมน</p>
+ <div class="two">
+  <div><h3><span class="ms" aria-hidden="true">shield_lock</span>harness กลาง · ทีม platform ดูแล</h3><ul>
+   <li>ตัวตนและ session (OAuth2) · RBAC · LLM router</li>
+   <li>ตัวกรองข้อมูลส่วนบุคคลและความปลอดภัย · telemetry</li>
+   <li>ความจำแยก namespace · ทะเบียนเครื่องมือ · sandbox</li>
+   <li>นโยบายเป็นโค้ด (OPA) · คนอนุมัติ · ตัวจัดการ error</li>
+   <li class="loop">Plan → Select Tool → Execute → Verify → Iterate</li></ul></div>
+  <div><h3><span class="ms" aria-hidden="true">tune</span>sub-harness · ทีมโดเมนตั้งค่า</h3><ul>
+   <li><b>prompt</b> ของงานนั้น</li>
+   <li><b>เครื่องมือ</b> เช่น ดึงใบเบิก ตรวจใบซ้ำ</li>
+   <li><b>ขอบเขตความจำ</b> ที่เห็นได้</li>
+   <li><b>เกณฑ์ประเมิน</b> ว่าตอบดีพอไหม</li>
+   <li class="cap">ตัวอย่างในภาพ: Code · DevOps · Knowledge · Analytics · Custom</li></ul></div>
+ </div>
+</section>
+
+<section>
+ <h2>เจอ ≠ เปิดได้ ≠ บอกได้<span class="en">Relevance is not authorization</span></h2>
+ <p class="sub">ภาพสามแบ่งหน้าที่เป็นสี่ชั้น แต่ละชั้นตอบคำถามต่างกัน</p>
+ <div class="roles">
+  <div><b>หาสิ่งที่เกี่ยว</b><span class="v">Find what is relevant</span><div class="who">vector database</div></div>
+  <div><b>ตัดสินว่าเปิดได้</b><span class="v">Decide what is accessible</span><div class="who">ชั้นสิทธิ์ (PDP)</div></div>
+  <div><b>เขียนคำตอบ</b><span class="v">Generate the answer</span><div class="who">LLM</div></div>
+  <div><b>ตัดสินว่าบอกได้</b><span class="v">Decide what can be disclosed</span><div class="who">ชั้น governance</div></div>
+ </div>
+ <ol class="rules">
+  <li><b>ตั้งแต่ขาเข้า:</b> จัดชั้นความลับ หา PII แล้ว tokenize ตัด chunk พร้อมเจ้าของและ ACL</li>
+  <li><b>กรองในขั้นค้น:</b> ถ้ากรองหลังได้ top-K ผลอาจขาด และจำนวนที่หายบอกว่ามีเอกสารลับ</li>
+  <li><b>ตรวจสิทธิ์อีกรอบ</b> กับระบบต้นทางก่อนใส่บริบท สิทธิ์ที่เปลี่ยนจึงมีผลทันที</li>
+  <li><b>เอกสารคือข้อมูล ไม่ใช่คำสั่ง:</b> ป้องกันคำสั่งแฝงในเอกสารที่ค้นมา</li>
+  <li><b>cache ผูกกับสิทธิ์:</b> คำถามคล้ายกันไม่ได้แปลว่าควรได้คำตอบเดียวกัน</li>
+  <li><b>วัดมากกว่าความแม่น:</b> Precision@K · Recall@K · อัตราค้นเจอหรือเปิดเผยโดยไม่มีสิทธิ์ · ต้านทาน injection</li>
+ </ol>
+</section>
+
+<section>
+ <h2>ข้อควรระวัง<span class="en">Cautions</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">warning</span>ตัวเลขในภาพเป็นตัวอย่าง</span><p>5–7 วันและ ≤ 2 วันไม่มีแหล่งที่มา วัด baseline ของบริษัทเองก่อนตั้งเป้า</p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">block</span>ยังกัน injection ไม่ได้ทั้งหมด</span><p>OWASP LLM01:2025 บอกว่ายังไม่มีวิธีที่กันได้แน่นอน ต้องจำกัดสิทธิ์และมีคนอนุมัติงานเสี่ยงด้วย</p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">error</span>harness กลางเป็นจุดล่มเดียว</span><p>ถ้าทีมกลางช้า ทีมโดเมนจะแอบสร้างบอทเอง ต้องมีบริการที่เร็วและวัดได้</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้</h3><div class="fields">
+  <div class="fd"><span>กระบวนการที่มีคนขอ AI</span>เช่น เบิกค่าใช้จ่าย</div>
+  <div class="fd"><span>ถามทำไมห้าครั้ง สาเหตุรากคือ</span>……</div>
+  <div class="fd"><span>ทางแก้ต่ำสุดที่ได้ผล</span>กติกา · พอร์ทัล · workflow · AI</div>
+ </div></div>
+</section>
+
+<section class="close">
+ <p class="q">agent ตัวต่อไปของทีมคุณ จะสร้างใหม่ทั้งหมด หรือเสียบเข้าฐานเดิม<span class="en">Will your next agent be built from scratch, or plugged into the base you already have?</span></p>
+ <p class="src">ที่มา: ภาพ "AS-IS vs TO-BE: A Business Analyst's Approach to Process Improvement" · "AI HARNESS — Reference Architecture Pattern" · "Secure Enterprise RAG" (AI at Scale | Enterprise Architecture Series) ผู้เขียนไม่ระบุในสิ่งที่ได้รับ · ตรวจกับ IIBA, CNCF, OWASP, Elastic, Redis · ฉากบริษัทเป็นตัวอย่างสมมติ</p>
+</section>
+</main>
+
+</body>
+</html>

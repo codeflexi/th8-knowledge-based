@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#strategy-management, #information-architecture, #data-curation, #strategic-intelligence, #ESMS]
-related: [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]]
+related: [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 ---
 
 # Strategic information architecture — ปัญหาไม่ได้อยู่ที่กลยุทธ์ แต่อยู่ที่ข้อมูลที่ใช้ตัดสินกลยุทธ์
@@ -161,6 +161,7 @@ related: [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19
 - [[2026-11-17-ea-decision-ready-advice]] — decision support จาก EA
 - [[2026-11-19-strategic-governance-architecture]] — ESMS Post 11 ต่อจากนี้: ข้อมูลที่ governance ต้องใช้
 - [[2026-11-19-government-intelligence-value-chain]] — ห่วงโซ่เดียวกันในบริบทการบริหารกลยุทธ์
+- [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — ตอนก่อนหน้าของผู้เขียนภาพสองเรื่อง decision architecture และ curation
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

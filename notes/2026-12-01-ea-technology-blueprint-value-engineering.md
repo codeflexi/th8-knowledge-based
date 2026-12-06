@@ -194,6 +194,7 @@ Business (เป้าองค์กร) → Capability (6 กลุ่ม) →
 - [[2026-12-01-ea-bpm-principles-in-ai-era]] — กรอบนี้อยู่กลุ่ม "เปลี่ยนวิธีทำ": ต้องเติม agent, runtime control และ evals
 
 ---
+- [[2026-12-01-five-ways-assess-ea-maturity]] — value engineering คือฝั่งผลลัพธ์ที่ต้องวางคู่กับคะแนน maturity
 
 ## ภาคผนวก
 

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Manufacturing EA Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Replica of a book-cover poster: deep red cover with white/yellow centred title lines,
+   a white diagram card with soft white glow: title + subtitle; 3 columns
+   (Guiding priorities | dashed connectors | outcomes + 6 layer rows + foundation | dashed | Cross-cutting enablers);
+   footer two lines left, publisher name right. Fixed palette (printed object), same in light and dark. */
+:root{--red:#b3201c;--red2:#a51b18;--yel:#f3c437;--ink:#1d1d1d;--mut:#4a4a4a;--line:#8b8b8b;--soft:#f3f3f3;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+.cover{max-width:1180px;margin:0 auto;padding:44px max(4vw,16px) 30px;color:#fff;text-align:center}
+.cover h1{font-size:clamp(24px,3.2vw,36px);line-height:1.2;margin:0;font-weight:700}
+.en{display:block;font-size:.78em;opacity:.82;font-weight:400}
+.cover h1 .th{display:block;font-size:.62em;font-weight:500;margin-top:6px;opacity:.9}
+.ed{color:var(--yel);font-weight:700;font-size:19px;margin:18px 0 0}
+.ed .en,.lib .en{color:var(--yel)}
+.lead{font-size:17px;margin:22px 0 0}
+.lib{color:var(--yel);font-size:19px;margin:16px 0 0}
+.card{max-width:1180px;margin:20px auto 0;background:var(--paper);padding:18px 18px 20px;box-shadow:0 0 22px 8px rgba(255,255,255,.75)}
+.dh{text-align:center;position:relative}
+.dh h2{margin:0;font-size:clamp(17px,2vw,22px);letter-spacing:.02em;font-weight:700}
+.dh h2 .en{font-size:.62em;letter-spacing:.04em;color:var(--mut);opacity:1}
+.dh .sub{font-size:13px;margin-top:4px;color:var(--ink)}
+.dh .sub .en{font-size:12px;color:var(--mut);opacity:1}
+.copy{position:absolute;right:4px;top:0;font-size:12px}
+.grid{display:grid;grid-template-columns:170px 26px minmax(0,1fr) 26px 170px;gap:0;margin-top:12px;align-items:stretch}
+.side{border:1.5px solid #555;border-radius:8px;padding:10px 10px;text-align:center}
+.side h3{margin:0 0 6px;font-size:13px;font-weight:700;line-height:1.25}
+.side h3 .en{font-size:11px;color:var(--mut);opacity:1}
+.pr{border-top:1px solid #bbb;padding:10px 0 8px}
+.pr b{display:block;font-size:13px;line-height:1.25}
+.pr b .en{font-size:11px;color:var(--mut);opacity:1;font-weight:600}
+.pr p{margin:4px 0 0;font-size:12px;line-height:1.35;color:var(--ink)}
+.pr p .en{font-size:11px;color:var(--mut);opacity:1}
+.cut{color:var(--red);font-size:11px}
+.con{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:60px 0 120px;position:relative}
+.con::before{content:"";position:absolute;top:60px;bottom:120px;left:50%;border-left:1.5px dashed var(--line)}
+.con .ms{font-size:16px;color:#555;background:var(--paper);position:relative;width:auto}
+.mid{display:flex;flex-direction:column;gap:8px}
+.box{border:1.5px solid #555;border-radius:8px}
+.out{padding:8px 12px;text-align:center}
+.out h3{margin:0;font-size:15px;display:flex;justify-content:center;align-items:center;gap:8px}
+.out h3 .ms{font-size:24px}
+.out h3 .en{display:inline;font-size:12px;color:var(--mut);opacity:1;font-weight:600;margin-left:4px}
+.olist{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;margin-top:4px;font-size:13px}
+.olist span{padding:0 10px;border-right:1px solid #999}
+.olist span:last-child{border-right:0}
+.olist .en{display:block;font-size:11px;color:var(--mut);opacity:1}
+.ly{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.55fr);align-items:center;padding:9px 12px;gap:12px}
+.ly>.ms{font-size:30px;color:#333;width:auto;text-align:center;border-right:1px solid #bbb;padding-right:10px}
+.ly h4{margin:0;font-size:14px;line-height:1.3}
+.ly h4 .en{font-size:11px;color:var(--mut);opacity:1;font-weight:600;letter-spacing:.02em}
+.ly p{margin:0;font-size:12.5px;line-height:1.4}
+.ly p .en{font-size:11px;color:var(--mut);opacity:1}
+.ly .ex{margin-top:5px;font-size:12px}
+.fd{padding:8px 10px}
+.fd h3{margin:0 0 6px;text-align:center;font-size:14px;display:flex;justify-content:center;align-items:center;gap:6px}
+.fd h3 .ms{font-size:20px}
+.fd h3 .en{display:inline;font-size:11px;color:var(--mut);opacity:1;margin-left:4px}
+.fcols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #bbb}
+.fcols div{padding:6px 6px 2px;text-align:center;border-right:1px solid #ccc;font-size:11.5px;line-height:1.3}
+.fcols div:last-child{border-right:0}
+.fcols b{display:block;font-size:12px}
+.fcols b .en{font-size:10.5px;color:var(--mut);opacity:1;font-weight:600}
+.fcols .en{color:var(--mut);opacity:1;font-size:10.5px}
+.foot{max-width:1180px;margin:0 auto;padding:26px max(4vw,16px) 18px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.foot p{margin:0;font-size:15px;line-height:1.4}
+.pub{font-family:Georgia,'Times New Roman',serif;font-size:20px}
+.credit{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 30px;color:#ffd9d6;font-size:12.5px;line-height:1.5}
+@media(max-width:900px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .con{display:none}
+ .side.l{order:2;margin-top:10px}.mid{order:1}.side.r{order:3;margin-top:10px}
+ .ly{grid-template-columns:40px minmax(0,1fr)}
+ .ly p.d{grid-column:1/-1}
+ .ly>.ms{font-size:24px;border:0;padding:0}
+ .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fcols div{border-right:0;border-bottom:1px solid #ddd}
+ .copy{position:static;display:block;margin-top:4px}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+ <h1>ArchitectEdge Enterprise Architecture Leadership Library<span class="th">คลังความรู้ภาวะผู้นำด้านสถาปัตยกรรมองค์กร</span></h1>
+ <p class="ed">พิมพ์ครั้งแรก | กรกฎาคม 2026<span class="en">First Edition | July 2026</span></p>
+ <p class="lead">คลังความรู้คัดสรรสำหรับ CIO และผู้นำด้านสถาปัตยกรรมองค์กร<span class="en">A curated knowledge library for CIOs and Enterprise Architecture leaders</span></p>
+ <p class="lib">คู่มือผู้บริหาร 14 เล่ม | Playbook เฉพาะ 2 เล่ม<span class="en">14 Executive Guides | 2 Signature Playbooks</span></p>
+</header>
+
+<section class="card">
+ <div class="dh">
+  <h2>โมเดลอ้างอิงสถาปัตยกรรมองค์กรสำหรับการผลิตอัจฉริยะ<span class="en">ENTERPRISE ARCHITECTURE REF MODEL FOR SMART MANUFACTURING</span></h2>
+  <div class="sub">ขับด้วย capability | ข้อมูลมีบริบท | ประกอบได้ | ปรับตัวได้<span class="en">CAPABILITY-DRIVEN | DATA-CONTEXTUALIZED | COMPOSABLE | ADAPTIVE</span></div>
+  <span class="copy">© Transform Partner</span>
+ </div>
+
+ <div class="grid">
+  <aside class="side l">
+   <h3>หลักนำทาง<span class="en">GUIDING PRIORITIES</span></h3>
+   <div class="pr"><b>ยึดผลลัพธ์<span class="en">Outcome Driven</span></b><p>สถาปัตยกรรมมีไว้เพื่อยกระดับผลการผลิต<span class="en">Architecture exists to improve manufacturing performance.</span></p></div>
+   <div class="pr"><b>บริบทธุรกิจมาก่อน<span class="en">Business Context First</span></b><p>ออกแบบข้อมูลและเทคโนโลยีรอบความหมายและการตัดสินใจทางธุรกิจ<span class="en">Data and technology are designed around business meaning and decisions.</span></p></div>
+   <div class="pr"><b>คน กระบวนการ เทคโนโลยี<span class="en">People, Process &amp; Technology</span></b><p>ออกแบบให้คนใช้จริง ใช้ง่าย และเห็นผลที่หน้างาน<span class="en">Architect for adoption, usability and operational impact.</span></p></div>
+   <div class="pr"><b>มาตรฐานที่ยืดหยุ่น<span class="en">Standardize with Flexibility</span></b><p>กำหนดมาตรฐานเฉพาะสิ่งที่สำคัญ เปิดให้แต่ละโรงงานต่างกันได้<span class="en">Standardize what matters; allow flexibility for plant diversity.</span></p></div>
+   <div class="pr"><b>วัดสิ่งที่สำคัญ<span class="en">Measure What Matters</span></b><p>วัดสถาปัตยกรรมด้วยผลลัพธ์ทางธุรกิจ <span class="cut">[ภาพถูกตัด]</span><span class="en">Measure architecture by business outcomes, …</span></p></div>
+  </aside>
+
+  <div class="con" aria-hidden="true"><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span></div>
+
+  <div class="mid">
+   <div class="box out">
+    <h3><span class="ms" aria-hidden="true">track_changes</span>ผลลัพธ์ระดับผู้บริหาร<span class="en">EXECUTIVE OUTCOMES</span></h3>
+    <div class="olist">
+     <span>OEE และผลิตภาพสูงขึ้น<span class="en">Higher OEE &amp; Productivity</span></span>
+     <span>คุณภาพและ yield ดีขึ้น<span class="en">Superior Quality &amp; Yield</span></span>
+     <span>downtime และต้นทุนลดลง<span class="en">Reduced Downtime &amp; Cost</span></span>
+     <span>ออกสู่ตลาดเร็วขึ้น<span class="en">Faster Time to Market</span></span>
+    </div>
+    <div class="olist">
+     <span>ความยั่งยืนและประสิทธิภาพพลังงาน<span class="en">Sustainability &amp; Energy Efficiency</span></span>
+     <span>องค์กรคล่องตัวและฟื้นตัวเร็ว<span class="en">Enterprise Agility &amp; Resilience</span></span>
+    </div>
+   </div>
+
+   <div class="box ly"><span class="ms" aria-hidden="true">groups</span>
+    <h4>1. สถาปัตยกรรมธุรกิจ (Capability และ Value Stream)<span class="en">1. BUSINESS ARCHITECTURE (Capabilities &amp; Value Streams)</span></h4>
+    <p class="d">กำหนดกลยุทธ์การผลิต capability หลัก value stream โครงสร้างองค์กร และ operating model ที่สร้างคุณค่าทางธุรกิจ<span class="en">Define manufacturing strategy, core capabilities, value streams, organizational structure and operating model that drive business value.</span>
+    <span class="ex">ตัวอย่าง capability: งานผลิต | คุณภาพ | ซ่อมบำรุง | ซัพพลายเชน | วิศวกรรม<span class="en">Example Capabilities: Manufacturing Operations | Quality | Maintenance | Supply Chain | Engineering</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">database</span>
+    <h4>2. สถาปัตยกรรมข้อมูล<span class="en">2. INFORMATION ARCHITECTURE</span></h4>
+    <p class="d">วางโมเดลข้อมูลองค์กร master &amp; reference data, lineage, ความหมายของข้อมูล และ digital thread เพื่อให้บริบทธุรกิจที่เชื่อถือได้แก่การตัดสินใจทั้งงานประจำวันและกลยุทธ์<span class="en">Establish the enterprise information model, master &amp; reference data, lineage, semantics, and digital thread to provide trusted business context for operational and strategic decisions.</span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">grid_view</span>
+    <h4>3. สถาปัตยกรรมแอปพลิเคชัน<span class="en">3. APPLICATION ARCHITECTURE</span></h4>
+    <p class="d">กำหนดภาพรวมแอปที่รองรับ capability ผ่าน systems of record, systems of engagement และ composable services<span class="en">Define the application landscape to support capabilities through systems of record, systems of engagement and composable services.</span>
+    <span class="ex">หลักการ: Reuse | Composability | API-first | Experience-driven<span class="en">Principles: Reuse | Composability | API-first | Experience-driven</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">sync_alt</span>
+    <h4>4. สถาปัตยกรรมการเชื่อมต่อ<span class="en">4. INTEGRATION ARCHITECTURE</span></h4>
+    <p class="d">เชื่อม IT กับ OT อย่างปลอดภัยและเชื่อถือได้ ให้ระบบองค์กรและระบบหน้างานทำงานร่วมกันได้<span class="en">Enable secure and reliable IT–OT convergence and interoperability across enterprise and operational ecosystems.</span>
+    <span class="ex">มาตรฐาน: APIs | Event Streaming | OPC UA | MQTT | REST | Messaging<span class="en">Standards: APIs | Event Streaming | OPC UA | MQTT | REST | Messaging</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">precision_manufacturing</span>
+    <h4>5. สถาปัตยกรรมเทคโนโลยีปฏิบัติการ (OT)<span class="en">5. OPERATIONAL TECHNOLOGY ARCHITECTURE</span></h4>
+    <p class="d">จำลองเครื่องจักร ระบบควบคุม อุปกรณ์ IIoT, edge platform และระบบอัตโนมัติที่ตรวจจับ สั่งงาน และสร้างข้อมูลปฏิบัติการ<span class="en">Model industrial assets, control systems, IIoT devices, edge platforms and automation systems that sense, act and create operational data.</span>
+    <span class="ex">ส่วนประกอบ: PLCs | DCS | SCADA | Robotics | Sensors | Edge | Safety Systems<span class="en">Components: PLCs | DCS | SCADA | Robotics | Sensors | Edge | Safety Systems</span></span></p>
+   </div>
+   <div class="box ly"><span class="ms" aria-hidden="true">cloud</span>
+    <h4>6. สถาปัตยกรรมเทคโนโลยี<span class="en">6. TECHNOLOGY ARCHITECTURE</span></h4>
+    <p class="d">จัดโครงสร้างพื้นฐานและแพลตฟอร์มให้มีสมรรถนะ ขยายได้ พร้อมใช้งาน และทนต่อเหตุขัดข้อง<span class="en">Provide the infrastructure and technology platforms for performance, scalability, availability and operational resilience.</span>
+    <span class="ex">ตัวช่วย: Edge | Network | Cloud | Compute | Storage | Platforms | Observability<span class="en">Enablers: Edge | Network | Cloud | Compute | Storage | Platforms | Observability</span></span></p>
+   </div>
+
+   <div class="box fd">
+    <h3><span class="ms" aria-hidden="true">account_balance</span>ขีดความสามารถด้านสถาปัตยกรรมองค์กร (ฐานราก)<span class="en">ENTERPRISE ARCHITECTURE CAPABILITY (FOUNDATION)</span></h3>
+    <div class="fcols">
+     <div><b>ธรรมาภิบาลสถาปัตยกรรม<span class="en">Architecture Governance</span></b>นโยบาย มาตรฐาน สถาปัตยกรรมอ้างอิง<span class="en">Policies, standards, reference architectures</span></div>
+     <div><b>สิทธิ์ตัดสินใจ<span class="en">Decision Rights</span></b>ทบทวนสถาปัตยกรรมข้ามฝ่ายและชี้ขาด<span class="en">Cross-functional architecture review and adjudication</span></div>
+     <div><b>มาตรฐานและแบบอ้างอิง<span class="en">Standards &amp; Reference</span></b>มาตรฐานข้อมูล การเชื่อมต่อ ความปลอดภัย เทคโนโลยี แพลตฟอร์ม<span class="en">Data, integration, security, technology and platform standards</span></div>
+     <div><b>ธรรมาภิบาลการลงทุน<span class="en">Investment Governance</span></b>จัดลำดับ โมเดลงบ business case และ portfolio<span class="en">Prioritization, funding model, business case and portfolio management</span></div>
+     <div><b>กฎระเบียบและความเสี่ยง<span class="en">Compliance &amp; Risk</span></b>ปฏิบัติตามกฎ บริหารความเสี่ยง audit และ assurance<span class="en">Regulatory compliance, risk management, audit &amp; assurance</span></div>
+     <div><b>การเปลี่ยนแปลงและวงจรชีวิต<span class="en">Change &amp; Lifecycle</span></b>วงจรชีวิตสถาปัตยกรรม change control และบริหาร vendor<span class="en">Architecture lifecycle, change control and vendor management</span></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="con" aria-hidden="true"><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span><span class="ms">sync_alt</span></div>
+
+  <aside class="side r">
+   <h3>ปัจจัยที่ตัดผ่านทุกชั้น<span class="en">CROSS-CUTTING ENABLERS</span></h3>
+   <div class="pr"><b>ความปลอดภัยและความไว้วางใจ<span class="en">Security &amp; Trust</span></b><p>Zero Trust, IEC 62443, IAM, การปกป้องข้อมูล และความทนทาน<span class="en">Zero Trust, IEC 62443, IAM, data protection and resilience.</span></p></div>
+   <div class="pr"><b>ข้อมูลเป็นสินทรัพย์องค์กร<span class="en">Data as an Enterprise Asset</span></b><p>มีการกำกับดูแล เชื่อถือได้ และทุกคนเข้าถึงได้<span class="en">Governed, trusted and accessible information for all.</span></p></div>
+   <div class="pr"><b>ประกอบได้<span class="en">Composability</span></b><p>services, API และ modular pattern เพื่อใช้ซ้ำและคล่องตัว<span class="en">Services, APIs and modular patterns for reuse and agility.</span></p></div>
+   <div class="pr"><b>ทำงานร่วมกันได้<span class="en">Interoperability</span></b><p>มาตรฐานเปิดและ loose coupling ข้าม ecosystem<span class="en">Open standards and loose coupling across ecosystems.</span></p></div>
+   <div class="pr"><b>ปรับตัวต่อเนื่อง<span class="en">Continuous Adaptation</span></b><p>ติดตาม เรียนรู้ และ … <span class="cut">[ภาพถูกตัด]</span><span class="en">Monitor, learn and …</span></p></div>
+  </aside>
+ </div>
+</section>
+
+<footer class="foot">
+ <p>สถาปัตยกรรมองค์กรที่ใช้ได้จริง<br>ผลลัพธ์ธุรกิจที่จับต้องได้<span class="en">Practical Enterprise Architecture · Practical Business Outcomes</span></p>
+ <span class="pub">Transform Partner</span>
+</footer>
+<p class="credit">ฉบับไทย-อังกฤษ ทำตามเลย์เอาต์และสีของภาพปก "ArchitectEdge Enterprise Architecture Leadership Library" และแผนภาพ "Enterprise Architecture Ref Model for Smart Manufacturing" © Transform Partner · ไม่ได้ทำซ้ำโลโก้ · ข้อความที่ภาพต้นฉบับถูกตัดขอบไว้ ระบุ [ภาพถูกตัด]</p>
+
+</body>
+</html>

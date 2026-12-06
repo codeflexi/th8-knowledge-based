@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modern data engineering stack · Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 800×1000 white poster)
+   header: two-line title (black / blue) left, ORDER card right; grey subtitle
+   row A: 5 Orchestrate label + Airflow/Dagster pills left; three pill timeline (ingest → build models → refresh, 02:00 / 02:20·retry / 02:40) right
+   row B: 1 Sources (event logs doc · app DB cylinder · SaaS window) left | 2 Ingest right: Batch ELT row of file squares → "files", Streaming row of dots → "events", teal line down to Data lake
+   row C: 3 Store pills; lakehouse/warehouse building with Bronze/Silver/Gold tiers (table name + 4 boxes + dashed slot) left; Data lake bucket with JSON/CSV/parquet right, arrow into Bronze
+   row D: 4 Transform (dbt) model chain raw_orders → stg_orders (tests) → fct_daily_revenue left | 6 Serve: BI dashboard monitor + Looker/Power BI/Tableau, ML/AI feature table + vector index + Redis right
+   bottom: blue takeaway, small note, author footer */
+/* Shared look of the four AI Coach John posters: white, navy ink, royal blue + teal, soft blue fills, mono labels, gradient top rule, author footer */
+:root { --ink:#121c33; --muted:#5b6579; --bl:#2563d4; --bl-d:#1d4fb0; --bl-bg:#e7eefc; --te:#1597ad; --te-bg:#e1f3f6; --gr:#2a8f87; --gr-bg:#e0f2ef; --nv:#1d3a6e; --rule:#c9d3e3; --soft:#f3f6fb }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; color:var(--ink); background:#fff; font:14px/1.4 'Google Sans','Prompt',system-ui,sans-serif }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; display:inline-block; white-space:nowrap; font-feature-settings:'liga'; vertical-align:-4px; flex:none }
+.mono { font-family:ui-monospace,'SF Mono',Menlo,monospace }
+.th { display:block; font-size:.84em; color:var(--muted); font-weight:400; font-style:normal; letter-spacing:0; text-transform:none; font-family:'Google Sans','Prompt',system-ui,sans-serif }
+.topbar { height:8px; background:linear-gradient(90deg,#1b2b52,#2563d4 45%,#5bc3e0) }
+.page { max-width:1080px; margin:0 auto; padding:22px 22px 0 }
+h1 { margin:0; font-weight:800; letter-spacing:-.02em; line-height:1.02; font-size:clamp(32px,5.4vw,56px) }
+h1 .bl { color:var(--bl) }
+h1 .th { font-size:.4em; font-weight:600; margin-top:6px; color:var(--ink); letter-spacing:0 }
+.lead { color:var(--muted); font-size:19px; font-weight:500; margin:6px 0 0 }
+.pill { display:inline-block; border:1.5px solid var(--bl); color:var(--bl-d); background:#fff; border-radius:999px; padding:2px 10px; font-weight:600; font-size:13px; white-space:nowrap }
+.badge { width:30px; height:30px; border-radius:50%; background:var(--k,var(--bl)); color:#fff; display:inline-grid; place-items:center; font-weight:700; font-size:16px; flex:none }
+.foot { border-top:1px solid var(--rule); margin-top:18px; padding:12px 22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; max-width:1080px; margin-left:auto; margin-right:auto }
+.foot .av { width:46px; height:46px; border-radius:50%; background:var(--bl-bg); color:var(--bl); display:grid; place-items:center; border:2px solid var(--bl) }
+.foot b { font-size:19px }
+.foot .fl { background:var(--bl-bg); border-radius:999px; padding:6px 16px; font-weight:600 }
+.foot .rp { margin-left:auto; display:flex; gap:6px; align-items:center; font-size:17px }
+.credit { font-size:11.5px; color:var(--muted); text-align:center; margin:4px auto 16px; max-width:900px; padding:0 16px }
+
+.hd { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:16px; align-items:end }
+.order { border:2px solid var(--bl); border-radius:10px; padding:8px 14px; display:flex; gap:14px; align-items:center }
+.order .k { color:var(--bl); font-weight:700; letter-spacing:.08em; font-size:13px; border-right:1px solid var(--rule); padding-right:12px }
+.order b { font-size:18px; display:block }
+.sec { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:16px }
+.sec h2 { margin:0; font-size:24px; font-weight:700 }
+.sec + p, .sp { margin:2px 0 0; color:var(--muted); font-size:15px }
+.orc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:16px; align-items:center }
+.tline { display:grid; grid-template-columns:auto 24px auto 24px auto; align-items:center; justify-content:end; row-gap:4px }
+.tline .p { border:2px solid var(--ink); border-radius:999px; padding:4px 14px; font-weight:600; text-align:center }
+.tline .a { height:2px; background:var(--ink); position:relative } .tline .a::after { content:""; position:absolute; right:-1px; top:-5px; border:6px solid transparent; border-left:7px solid var(--ink) }
+.tline .t { font-size:13px; text-align:center; color:var(--muted) } .tline .t.b { color:var(--bl) }
+.si { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:22px }
+.srcs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:10px; text-align:center; font-weight:600 }
+.ic { height:86px; border:2px solid var(--ink); border-radius:8px; display:grid; place-items:center; margin-bottom:6px; padding:6px; font-weight:500 }
+.ic.doc { justify-items:start; align-content:center; font-size:13px; text-align:left }
+.ic.db { border-radius:50% / 18%; background:var(--bl-bg) }
+.ic.db .ms { font-size:36px; color:var(--nv) }
+.ic.saas { align-content:start; gap:4px; border-top-width:10px; border-top-color:var(--bl-bg) }
+.ic.saas span { background:var(--bl-bg); border-radius:999px; padding:1px 8px; font-size:12px }
+.lane { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; margin-top:10px }
+.lane .lb b { font-size:16px } .lane .lb small { color:var(--muted); margin-left:6px }
+.files { display:flex; gap:22px; border-bottom:2px solid var(--te); padding-bottom:6px; justify-content:flex-end }
+.files i { width:40px; height:22px; border:2px solid var(--nv); border-radius:4px; background:var(--bl-bg) }
+.dots { display:flex; gap:12px; border-bottom:2px solid var(--te); padding-bottom:6px; justify-content:space-between }
+.dots i { width:11px; height:11px; border-radius:50%; border:2px solid var(--te); background:#fff } .dots i:nth-child(odd) { background:var(--te) }
+.lane .out { color:var(--te); font-family:ui-monospace,monospace; font-weight:700; font-size:13px }
+.kafka { display:flex; gap:6px; align-items:center; font-weight:600 }
+.down { text-align:right; color:var(--te); font-size:22px }
+.store { display:grid; grid-template-columns:minmax(0,1.9fr) 30px minmax(0,1fr); gap:6px; align-items:center; margin-top:8px }
+.house { border:2px solid var(--ink); border-top:none; padding:0 10px 10px; position:relative; background:linear-gradient(#fff,#f7f9fd) }
+.roof { height:30px; border-top:2px solid var(--ink); margin:0 -10px 8px; clip-path:none; text-align:center; color:var(--bl-d); font-weight:600; padding-top:4px; background:linear-gradient(var(--bl-bg),#fff) }
+.tier { display:grid; grid-template-columns:70px minmax(0,1fr) auto auto; gap:10px; align-items:center; border:1.5px solid var(--rule); border-radius:4px; padding:8px 10px; margin-top:6px; background:var(--tb) }
+.tier b { font-size:16px } .tier .d { font-size:13px }
+.tier .tn { font-family:ui-monospace,monospace; color:var(--bl-d); font-weight:600; font-size:13px }
+.tier .bx { display:flex; gap:6px } .tier .bx i { width:30px; height:18px; border:2px solid var(--nv); border-radius:3px; background:#fff } .tier .bx i:last-child { border-style:dashed; background:transparent }
+.tier.go { color:#fff } .tier.go .d, .tier.go .tn { color:#fff } .tier.go .th { color:#e2e8f5 }
+.arrow-l { color:var(--nv); font-size:26px; text-align:center }
+.lake { text-align:center }
+.lake .h { font-weight:700; display:flex; gap:6px; justify-content:center; align-items:center } .lake .h .ms { color:#6aa84f }
+.bucket { margin:8px auto 0; width:min(160px,100%); height:150px; border:2px solid var(--ink); border-radius:50% 50% 14px 14px / 14% 14% 6px 6px; position:relative; display:grid; align-content:center; justify-items:center; gap:8px; padding-top:20px }
+.bucket span { border:1.5px solid var(--ink); border-radius:4px; padding:1px 8px; font-family:ui-monospace,monospace; font-size:12px; background:#fff }
+.ts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px }
+.models { display:grid; gap:4px; margin-top:8px }
+.m { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:center }
+.m b { border:2px solid var(--ink); border-radius:999px; padding:4px 14px; font-family:ui-monospace,monospace; font-size:13px; white-space:nowrap }
+.m span { font-family:ui-monospace,monospace; font-size:12px; color:var(--muted); overflow-wrap:anywhere }
+.m .ok { color:var(--bl); border:1.5px solid var(--bl); border-radius:999px; padding:0 8px; font-family:inherit; margin-left:6px }
+.vline { width:2px; height:12px; background:var(--ink); margin-left:40px }
+.serve { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:14px; margin-top:8px; align-items:start }
+.mon { border:3px solid var(--ink); border-radius:8px; overflow:hidden }
+.mon .bar { background:var(--nv); color:#fff; font-weight:700; padding:4px 10px; font-size:13px }
+.mon .bd { padding:8px 12px } .mon .v { font-size:28px; font-weight:800 }
+.mon .bars { display:flex; gap:8px; align-items:flex-end; height:40px; margin-top:4px } .mon .bars i { flex:1; background:#a9c9e3; border-radius:2px } .mon .bars i:last-child { background:#1f78a8 }
+.tools { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; justify-content:center }
+.tools span { border:1.5px solid var(--ink); border-radius:999px; padding:1px 10px; font-size:12.5px; font-weight:600 }
+.ml .ft { border:2px solid var(--ink); border-radius:4px; margin-top:4px } .ml .ft b { display:block; background:var(--bl-bg); padding:2px 8px; font-size:12.5px } .ml .ft span { display:block; padding:4px 8px; font-family:ui-monospace,monospace; font-size:12.5px }
+.ml .vi { display:flex; gap:10px; align-items:center; margin-top:10px; font-weight:600; font-size:13px } .ml .vi .ms { font-size:34px; color:var(--te) } .ml .vi .rd { color:#d23b2e }
+.take { text-align:center; font-size:21px; font-weight:700; margin:20px 0 2px } .take em { font-style:normal; color:var(--bl) }
+.note { text-align:center; font-size:12.5px; color:var(--muted); margin:0 }
+@media (max-width:760px) { .hd, .orc, .si, .ts, .serve { grid-template-columns:minmax(0,1fr) } .tline { justify-content:start } .store { grid-template-columns:minmax(0,1fr) } .arrow-l { display:none } .tier { grid-template-columns:60px minmax(0,1fr) } .tier .bx, .tier .tn { grid-column:2 } }
+@media (max-width:460px) { .tline { grid-template-columns:minmax(0,1fr) } .tline .a { display:none } .srcs { grid-template-columns:repeat(3,minmax(0,1fr)) } .lane { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+<main class="page">
+<div class="hd">
+ <h1>Modern data engineering stack<br><span class="bl">one order's journey</span><span class="th">Data stack ยุคใหม่ ผ่านเส้นทางของออร์เดอร์เดียว</span></h1>
+ <div class="order"><span class="k">ORDER</span><span><b>#2048 · $89 · Mumbai</b><span class="th">placed in the shop app · สั่งผ่านแอปร้านค้า</span></span></div>
+</div>
+<p class="lead">From the app database to a dashboard and an ML model<span class="th">จากฐานข้อมูลแอป ไปถึง dashboard และโมเดล ML</span></p>
+
+<div class="orc">
+ <div><div class="sec"><span class="badge">5</span><h2>Orchestrate</h2><span class="pill">Airflow</span><span class="pill">Dagster</span></div><p class="sp">Runs every stage on time, retries failures<span class="th">รันทุกขั้นตรงเวลา ลองใหม่เมื่อพัง</span></p></div>
+ <div class="tline"><span class="p">ingest<span class="th">ดึงข้อมูล</span></span><span class="a"></span><span class="p">build models<span class="th">สร้างตาราง</span></span><span class="a"></span><span class="p">refresh<span class="th">รีเฟรช</span></span>
+  <span class="t mono">02:00</span><span></span><span class="t b mono">02:20 · retry ↻</span><span></span><span class="t mono">02:40</span></div>
+</div>
+
+<div class="si">
+ <div><div class="sec"><span class="badge">1</span><h2>Sources</h2></div><p class="sp">Where the data is born<span class="th">ที่ที่ข้อมูลเกิด</span></p>
+  <div class="srcs">
+   <div><div class="ic doc mono">view<br>cart<br><span style="color:var(--bl)">pay</span></div>event logs<span class="th">บันทึกเหตุการณ์</span></div>
+   <div><div class="ic db"><span class="ms" aria-hidden="true">database</span></div>app DB<span class="th">ฐานข้อมูลแอป</span></div>
+   <div><div class="ic saas"><span>Stripe</span><span>Salesforce</span></div>SaaS apps<span class="th">แอปบริการภายนอก</span></div>
+  </div></div>
+ <div><div class="sec"><span class="badge">2</span><h2>Ingest</h2></div><p class="sp">Copy data into one place<span class="th">คัดลอกข้อมูลมารวมที่เดียว</span></p>
+  <div class="lane"><span class="lb"><b>Batch ELT</b><small>every hour</small><span class="th">ย้ายเป็นรอบ ทุกชั่วโมง</span><span class="pill" style="border-color:var(--te);color:var(--te)">Fivetran</span> <span class="pill" style="border-color:var(--te);color:var(--te)">Airbyte</span></span><div class="files"><i></i><i></i><i></i><i></i></div><span class="out">files<span class="th">ไฟล์</span></span></div>
+  <div class="lane"><span class="lb"><b>Streaming</b><small>real time</small><span class="th">ส่งต่อทันที</span><span class="kafka"><span class="ms" aria-hidden="true">hub</span>Kafka</span></span><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="out">events<span class="th">เหตุการณ์</span></span></div>
+  <div class="down ms" aria-hidden="true">south</div>
+ </div>
+</div>
+
+<div class="sec"><span class="badge">3</span><h2>Store</h2><span class="pill"><span class="ms" aria-hidden="true" style="font-size:15px">ac_unit</span> Snowflake</span><span class="pill">Databricks</span><span class="pill">BigQuery</span></div>
+<p class="sp">Lake keeps files, warehouse keeps tables<span class="th">lake เก็บไฟล์ warehouse เก็บตาราง</span></p>
+<div class="store">
+ <div class="house"><div class="roof">lakehouse / warehouse</div>
+  <div class="tier" style="--tb:#eef1f6"><b>Bronze</b><span class="d">raw, as it came<span class="th">ดิบ ตามที่มา</span></span><span class="tn">raw_orders</span><span class="bx"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="tier" style="--tb:#d9e1ee"><b>Silver</b><span class="d">cleaned + checked<span class="th">ล้างและตรวจแล้ว</span></span><span class="tn">stg_orders</span><span class="bx"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div class="tier go" style="--tb:#6f86ad"><b>Gold</b><span class="d">business-ready<span class="th">พร้อมใช้ทางธุรกิจ</span></span><span class="tn">fct_daily_revenue</span><span class="bx"><i></i><i></i><i></i><i></i><i></i></span></div>
+ </div>
+ <div class="arrow-l ms" aria-hidden="true">west</div>
+ <div class="lake"><span class="h"><span class="ms" aria-hidden="true">inventory_2</span>Data lake</span><span class="th">files in object storage · ไฟล์ใน object storage</span>
+  <div class="bucket"><span>JSON</span><span>CSV</span><span>parquet</span></div></div>
+</div>
+
+<div class="ts">
+ <div><div class="sec"><span class="badge">4</span><h2>Transform</h2><span class="pill">dbt</span></div><p class="sp">SQL models clean, test and add up<span class="th">โมเดล SQL ล้าง ทดสอบ และรวมยอด</span></p>
+  <div class="models">
+   <div class="m"><b>raw_orders</b><span>{"amt":"89.00","city":"mumbai"}</span></div><div class="vline"></div>
+   <div class="m"><b>stg_orders</b><span>2048 | 89.00 | Mumbai <span class="ok">✓ tests · ผ่านเทสต์</span></span></div><div class="vline"></div>
+   <div class="m"><b>fct_daily_revenue</b><span>Nov 29 | $12,400</span></div>
+  </div></div>
+ <div><div class="sec"><span class="badge">6</span><h2>Serve</h2></div><p class="sp">Answers for people and AI<span class="th">คำตอบสำหรับคนและ AI</span></p>
+  <div class="serve">
+   <div><div class="mon"><div class="bar">BI dashboard</div><div class="bd">Revenue today <span class="th">รายได้วันนี้</span><div class="v">$12,311</div><div class="bars"><i style="height:45%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:40%"></i><i style="height:70%"></i></div></div></div>
+    <div class="tools"><span>Looker</span><span>Power BI</span><span>Tableau</span></div></div>
+   <div class="ml"><b>ML / AI</b><div class="ft"><b>feature table</b><span>Mumbai · 7d: 412</span></div>
+    <div class="vi"><span class="ms" aria-hidden="true">hub</span><span>vector index<span class="th">ดัชนีเวกเตอร์</span></span><span class="rd">Redis</span></div></div>
+  </div></div>
+</div>
+
+<p class="take">Ingest → store → transform → serve. <em>Orchestrate all of it.</em><span class="th" style="font-size:.72em">ย้าย → เก็บ → แปลง → ใช้ และคุมจังหวะทั้งหมด</span></p>
+<p class="note">Tools are examples, not the only choices. Order and numbers illustrative. · เครื่องมือเป็นตัวอย่าง ลำดับและตัวเลขเป็นตัวอย่าง</p>
+</main>
+<footer class="foot"><span class="av ms" aria-hidden="true">person</span><b>AI Coach John</b><span class="fl">Follow</span><span class="rp"><span class="ms" aria-hidden="true">repeat</span>Repost</span></footer>
+<p class="credit">ฉบับไทย–อังกฤษตามโครงและสีของ "Modern data engineering stack: one order's journey" โดย AI Coach John (ProITBridge) · คำแปลไทยเป็นของเรา · ไม่ได้ใช้รูปถ่ายและโลโก้จริง</p>
+
+</body>
+</html>

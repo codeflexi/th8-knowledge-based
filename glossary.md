@@ -24,7 +24,7 @@
 ## Local vs enterprise optimization
 - **ความหมาย:** ดีที่สุดสำหรับส่วนย่อย กับดีที่สุดสำหรับทั้งองค์กร ซึ่งไม่จำเป็นต้องตรงกัน
 - **ตัวอย่าง:** แต่ละทีมซื้อ AI tool ของตัวเอง ทุกทีมดีขึ้น แต่องค์กรมีของซ้ำ
-- **พบใน:** [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-20-making-ea-happen-political-architecture]]
+- **พบใน:** [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-12-02-data-analyst-portfolio-retail-data-science]]
 
 ## Shared enterprise foundations
 - **ความหมาย:** ฐานกลางที่ทุก capability ใช้ร่วมกัน ได้แก่ Data, Integration, Security, Semantics, Observability, Governance และ AI
@@ -35,7 +35,7 @@
 ## Reuse / Compose / Extend
 - **ความหมาย:** ใช้ของเดิมซ้ำ / ประกอบหลายชิ้นเข้าด้วยกัน / ต่อเติมของเดิม
 - **เชิงธุรกิจ:** ทำให้โครงการถัดไปเร็วขึ้นและถูกลง
-- **พบใน:** [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-ea-enabled-ai-architecture-overview]]
+- **พบใน:** [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-01-assess-before-building-ai-agent]]
 
 ## Semantics
 - **ความหมาย:** ความหมายร่วมของข้อมูลและคำศัพท์ธุรกิจ เช่น business glossary หรือ semantic layer
@@ -45,7 +45,7 @@
 ## Observability
 - **ความหมาย:** ความสามารถในการมองเห็นว่าระบบหรือ AI ทำงานอย่างไร ผ่าน log, trace และ eval
 - **เชิงธุรกิจ:** ลดเวลาแก้ปัญหา และตรวจคุณภาพ AI ได้ต่อเนื่อง
-- **พบใน:** [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+- **พบใน:** [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 
 ## KPI evidence
 - **ความหมาย:** หลักฐานจากตัวชี้วัดว่าการยกระดับมีเหตุผลจริง
@@ -94,7 +94,7 @@
 - **ความหมาย:** Directly Responsible Individual คือคนเดียวที่รับผิดชอบงานนั้นโดยตรง Apple ใช้คำนี้มาตั้งแต่ยุค Steve Jobs
 - **เชิงธุรกิจ:** งานทุกเรื่องมีเจ้าของชัด ไม่ใช่ "ทุกคนช่วยกันดู"
 - **กับดัก:** ให้ชื่อแต่ไม่ให้อำนาจ ใช้เป็นที่หาคนผิด หรือให้คนเดียวเป็น DRI หลายเรื่องเกินไป
-- **พบใน:** [[2026-11-11-unbeatable-krathing-mission-to-the-moon]] · เกี่ยวข้องกับ [[glossary#Shared enterprise foundations]] (ฐานกลางต้องมี DRI), [[2026-12-01-ai-theater-10-20-70-ai-native]]
+- **พบใน:** [[2026-11-11-unbeatable-krathing-mission-to-the-moon]] · เกี่ยวข้องกับ [[glossary#Shared enterprise foundations]] (ฐานกลางต้องมี DRI), [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-02-eight-ai-risks-cto-owners]]
 
 ## Founder mode
 - **ความหมาย:** ผู้บริหารลงลึกถึงงานจริงเหมือนผู้ก่อตั้ง (บทความของ Paul Graham ปี 2024)
@@ -135,7 +135,7 @@
 - **ความหมาย:** พนักงานใช้ AI ส่วนตัวนอกการอนุมัติขององค์กร (KPMG/Melbourne: 57% ปิดบังการใช้)
 - **เชิงธุรกิจ:** เป็นทั้งความเสี่ยงด้านข้อมูลและแหล่ง use case ที่ดีที่สุด
 - **กับดัก:** ห้ามอย่างเดียว ยิ่งดันให้หลบลงใต้ดิน
-- **พบใน:** [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]]
+- **พบใน:** [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-03-data-governance-to-ai-governance]]
 
 ## Workflow redesign
 - **ความหมาย:** ออกแบบขั้นตอนงานใหม่รอบความสามารถของ AI แทนการเสียบ AI กับขั้นตอนเดิม
@@ -162,7 +162,7 @@
 - **ความหมาย:** ค่าตั้งต้นของตัวชี้วัดก่อนเริ่มใช้ AI เช่น cycle time ต้นทุนต่อธุรกรรม และอัตราความผิดพลาด
 - **เชิงธุรกิจ:** ไม่มีก็พิสูจน์ ROI ไม่ได้ (ไทย 49.4% ไม่เคยวัดผล) เป็นรูปธรรมของ [[glossary#KPI evidence]]
 - **กับดัก:** เริ่มวัดหลังจากเริ่มโครงการไปแล้ว
-- **พบใน:** [[2026-11-11-ai-enterprise-pilot-to-value-gap]]
+- **พบใน:** [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-01-five-ways-assess-ea-maturity]]
 
 ## Stage-gate
 - **ความหมาย:** จุดตัดสินใจที่มีเกณฑ์ชัดว่าจะหยุดหรือขยายผล
@@ -171,7 +171,7 @@
 
 ## Workslop
 - **ความหมาย:** งานที่ AI ทำแล้วดูดี แต่ไม่ช่วยให้งานคืบหน้า และผลักภาระไปให้คนรับงานต่อ (HBR, ก.ย. 2025)
-- **พบใน:** [[2026-11-11-ai-enterprise-pilot-to-value-gap]]
+- **พบใน:** [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-12-04-de-re-organization-six-shifts-2570]]
 
 ## Agent washing / Error compounding
 - **ความหมาย:** Agent washing คือการเรียกผลิตภัณฑ์ธรรมดาว่า agent (Gartner: มีราว 130 รายที่เป็น agentic จริง) ส่วน error compounding คือความผิดพลาดที่สะสมข้ามหลายขั้นตอน เช่น 0.95^20 ≈ 36% (ตัวอย่างคำนวณ)
@@ -216,7 +216,7 @@
 ## Target Operating Model (TOM) / Value case
 - **ความหมาย:** TOM คือภาพเป้าหมายว่าองค์กรจะทำงานอย่างไร ส่วน value case คือเหตุผลทางการเงินของการลงทุน
 - **กับดัก:** ทำ TOM แล้วไม่มีใครใช้ หรือประเมิน value case สูงเกินจริงเพื่อให้ผ่านอนุมัติ
-- **พบใน:** [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-23-ai-governance-target-operating-model]]
+- **พบใน:** [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-03-ea-value-realization-governance]]
 
 ## Cost-to-serve
 - **ความหมาย:** ต้นทุนรวมในการให้บริการลูกค้าหรือออร์เดอร์หนึ่ง เช่น ค่าส่ง ค่าแพ็ก และค่าจัดการคืนของ
@@ -235,7 +235,7 @@
 ## Process mining / BPMN
 - **ความหมาย:** Process mining คือการวิเคราะห์ log จากระบบเพื่อดูว่างานไหลจริงอย่างไร ส่วน BPMN คือภาษามาตรฐานสำหรับวาดขั้นตอนงาน
 - **อธิบายแบบง่าย:** process mining เหมือนดูกล้องวงจรปิดเพื่อรู้ว่าคิวติดตรงไหน แทนการถามพนักงาน
-- **พบใน:** [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-23-gartner-boat-orchestration]]
+- **พบใน:** [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-02-agile-bpm-framework]]
 
 ## Decision intelligence
 - **ความหมาย:** ออกแบบการตัดสินใจด้วยกฎ ข้อมูล และโมเดล เช่น การเติมของ ราคา และ assortment
@@ -312,12 +312,12 @@
 ## Three lines model
 - **ความหมาย:** line 1 ธุรกิจ / line 2 risk & compliance / line 3 internal audit (IIA 2020)
 - **อธิบายแบบง่าย:** คนทำ คนคุม คนตรวจ แยกกัน
-- **พบใน:** [[2026-11-11-how-a-bank-works-interview]], [[2026-11-23-ai-governance-target-operating-model]]
+- **พบใน:** [[2026-11-11-how-a-bank-works-interview]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
 
 ## Core banking system
 - **ความหมาย:** ระบบหลักที่ถือบัญชี ledger คิดดอกเบี้ย ปิดยอดสิ้นวัน
 - **อธิบายแบบง่าย:** สมุดบัญชีกลางของทั้งธนาคาร
-- **พบใน:** [[2026-11-11-how-a-bank-works-interview]]
+- **พบใน:** [[2026-11-11-how-a-bank-works-interview]], [[2026-12-03-core-banking-to-ai-first-banking]]
 
 ## KYC / AML
 - **ความหมาย:** รู้จักลูกค้า / ป้องกันการฟอกเงิน
@@ -327,7 +327,7 @@
 ## Medallion architecture
 - **ความหมาย:** แบ่งข้อมูลเป็น Bronze (ดิบ) → Silver (สะอาด เชื่อมกัน) → Gold (พร้อมใช้)
 - **อธิบายแบบง่าย:** ครัวกลาง: รับของ → ล้างหั่น → ของพร้อมส่งสาขา
-- **พบใน:** [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]]
+- **พบใน:** [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-04-data-stack-one-order-journey]]
 
 ## Gold layer
 - **ความหมาย:** ชั้นข้อมูลพร้อมใช้ทางธุรกิจ ต้องบอกได้ว่าพร้อมให้ใคร
@@ -352,7 +352,7 @@
 ## Semantic model
 - **ความหมาย:** ชั้นนิยาม measure ความสัมพันธ์ และสิทธิ์ให้เครื่องมือ BI
 - **อธิบายแบบง่าย:** พจนานุกรมว่า "ยอดขาย" คำนวณยังไง
-- **พบใน:** [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-19-strategic-information-architecture]]
+- **พบใน:** [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-19-strategic-information-architecture]], [[2026-12-01-semantic-model-ontology-knowledge-graph]]
 
 ## Slowly Changing Dimension (SCD)
 - **ความหมาย:** วิธีเก็บประวัติเมื่อข้อมูล dimension เปลี่ยน (Type 1 ทับ, Type 2 เก็บประวัติ)
@@ -377,17 +377,17 @@
 ## Data mesh
 - **ความหมาย:** domain ธุรกิจเป็นเจ้าของและปล่อยข้อมูลเป็นผลิตภัณฑ์ ภายใต้ governance ร่วม
 - **อธิบายแบบง่าย:** ห้องสมุดแต่ละคณะดูแลหนังสือตัวเอง แต่ลงทะเบียนมาตรฐานเดียว
-- **พบใน:** [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-23-data-modelling-architecture-wheel]]
+- **พบใน:** [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## Data product
 - **ความหมาย:** ชุดข้อมูลที่มีเจ้าของ คำอธิบาย คุณภาพ และสิทธิ์ใช้ชัดเจน
 - **อธิบายแบบง่าย:** หนังสือที่ลงทะเบียนครบ ยืมได้จริง
-- **พบใน:** [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-11-23-board-questions-architecture-spectrum]]
+- **พบใน:** [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-04-anatomy-of-a-data-product]]
 
 ## Federated governance
 - **ความหมาย:** กติกากลางที่ทุก domain ใช้ร่วม บังคับใช้แบบกระจาย
 - **อธิบายแบบง่าย:** มาตรฐานลงทะเบียนหนังสือของทุกห้องสมุด
-- **พบใน:** [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-data-fabric-mesh-knowledge-graph]]
+- **พบใน:** [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-02-end-to-end-data-mesh-architecture]]
 
 ## External data sharing
 - **ความหมาย:** แชร์ข้อมูลข้าม Fabric tenant ฝั่งรับได้ shortcut ไม่ใช่สำเนา (preview)
@@ -397,7 +397,7 @@
 ## API Gateway
 - **ความหมาย:** ประตูหน้าที่ทุก request ต้องผ่าน คุม security, rate limit, routing
 - **อธิบายแบบง่าย:** ป้อมยามหน้าหมู่บ้าน ตรวจบัตรและบอกทาง
-- **พบใน:** [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]]
+- **พบใน:** [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-04-seven-cloud-native-patterns]]
 
 ## Event bus / Message broker
 - **ความหมาย:** ตัวกลางรับส่งข้อความระหว่างระบบโดยไม่ต้องรอกัน
@@ -407,7 +407,7 @@
 ## Idempotency
 - **ความหมาย:** เรียกซ้ำกี่ครั้ง ผลลัพธ์เหมือนเรียกครั้งเดียว
 - **อธิบายแบบง่าย:** กดลิฟต์ซ้ำสิบครั้ง ลิฟต์ก็มาครั้งเดียว
-- **พบใน:** [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-23-kafka-llm-event-driven-backbone]]
+- **พบใน:** [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-01-assess-before-building-ai-agent]]
 
 ## Dead-letter queue (DLQ)
 - **ความหมาย:** คิวเก็บข้อความที่ประมวลผลไม่ได้หรือหมดเวลา พร้อมเหตุผล
@@ -427,7 +427,7 @@
 ## Transactional outbox
 - **ความหมาย:** บันทึก event ลงตารางใน transaction เดียวกับข้อมูลธุรกิจ แล้วค่อยส่งออก แก้ dual-write
 - **อธิบายแบบง่าย:** จดลงสมุดก่อน แล้วค่อยมีคนเอาไปส่ง
-- **พบใน:** [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-23-kafka-llm-event-driven-backbone]]
+- **พบใน:** [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-core-banking-to-ai-first-banking]]
 
 ## Redis
 - **ความหมาย:** ฐานข้อมูลในหน่วยความจำแบบ key-value ที่มีโครงสร้างข้อมูลหลายแบบ
@@ -482,7 +482,7 @@
 ## Handoff
 - **ความหมาย:** agent หนึ่งส่งงานและบริบทต่อให้อีก agent
 - **อธิบายแบบง่าย:** ส่งเวรพร้อมสมุดบันทึก
-- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]]
+- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-12-01-accountability-without-authority-ai-handoff]]
 
 ## Blackboard / Shared context
 - **ความหมาย:** พื้นที่กลางที่ทุก agent อ่านเขียนผลงานและสถานะ
@@ -497,17 +497,17 @@
 ## Human-in-the-loop / Approval gate
 - **ความหมาย:** จุดที่คนต้องตรวจหรืออนุมัติก่อน agent ทำต่อ
 - **อธิบายแบบง่าย:** ลายเซ็นผู้จัดการก่อนจ่ายเงิน
-- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-gartner-boat-orchestration]]
+- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-04-workflow-vs-agent-refund]]
 
 ## Evals
 - **ความหมาย:** ชุดทดสอบวัดคุณภาพผลลัพธ์ของ AI อย่างสม่ำเสมอ
 - **อธิบายแบบง่าย:** ข้อสอบมาตรฐานที่ใช้ซ้ำทุกครั้งที่แก้ระบบ
-- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-03-fde-vs-engineer-consultant]], [[2026-12-04-six-agent-design-patterns]]
 
 ## MCP (Model Context Protocol)
 - **ความหมาย:** มาตรฐานเปิดให้ AI เรียกใช้ tool และข้อมูลภายนอก
 - **อธิบายแบบง่าย:** ปลั๊กมาตรฐานที่เสียบได้ทุกเครื่อง
-- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-01-supply-chain-agentic-architecture]]
+- **พบใน:** [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-01-supply-chain-agentic-architecture]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-04-ai-enabled-ea-practice]]
 
 ## Architecture Lifecycle Management
 - **ความหมาย:** บริหาร architecture ตั้งแต่ร่างจนปลดระวาง มีประตูและหลักฐานทุกขั้น
@@ -517,7 +517,7 @@
 ## Architecture Review Board (ARB)
 - **ความหมาย:** คณะที่รีวิวและอนุมัติแบบ ข้อยกเว้น และการเปลี่ยนแปลงใหญ่
 - **อธิบายแบบง่าย:** กรรมการตรวจแบบก่อนสร้าง
-- **พบใน:** [[2026-11-12-architecture-lifecycle-management]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-23-why-ea-fails-to-influence-decisions]]
+- **พบใน:** [[2026-11-12-architecture-lifecycle-management]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-23-why-ea-fails-to-influence-decisions]], [[2026-12-03-ea-value-realization-governance]]
 
 ## Architecture Decision Record (ADR)
 - **ความหมาย:** บันทึกสั้นของการตัดสินใจสำคัญ: บริบท การตัดสิน ผลที่ตามมา (Nygard, 2011)
@@ -532,7 +532,7 @@
 ## Conformance / Dispensation
 - **ความหมาย:** ตรวจว่าของจริงตรงแบบ / อนุญาตให้เบี่ยงจากมาตรฐานแบบมีเงื่อนไขและมีเวลา
 - **อธิบายแบบง่าย:** ใบอนุญาตก่อสร้างชั่วคราวที่มีวันหมดอายุ
-- **พบใน:** [[2026-11-12-architecture-lifecycle-management]], [[2026-11-23-ea-vs-sa-direction-and-design]]
+- **พบใน:** [[2026-11-12-architecture-lifecycle-management]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-12-02-agile-bpm-framework]]
 
 ## Architecture repository
 - **ความหมาย:** ที่เก็บกลางของ architecture พร้อม ID เจ้าของ version สถานะ dependency
@@ -547,17 +547,17 @@
 ## SLO / FinOps
 - **ความหมาย:** เป้าระดับบริการที่วัดได้ / การบริหารค่าใช้จ่าย cloud ร่วมระหว่าง tech กับการเงิน
 - **อธิบายแบบง่าย:** สัญญาว่าจะดีแค่ไหน + ดูบิลค่าไฟรายเดือน
-- **พบใน:** [[2026-11-12-architecture-lifecycle-management]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-12-architecture-lifecycle-management]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-02-eight-ai-risks-cto-owners]]
 
 ## RACI
 - **ความหมาย:** ตารางบทบาท: Responsible ทำ, Accountable เจ้าของผล (คนเดียว), Consulted ให้ความเห็นก่อน, Informed แจ้งหลัง
 - **อธิบายแบบง่าย:** ใครทำ ใครรับผิด ใครถาม ใครรู้
-- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ai-governance-target-operating-model]]
+- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-01-accountability-without-authority-ai-handoff]]
 
 ## AI inventory
 - **ความหมาย:** ทะเบียนระบบ AI ทั้งหมดที่องค์กรใช้ ทั้งสร้างเองและซื้อ
 - **อธิบายแบบง่าย:** สมุดทะเบียนครุภัณฑ์ของ AI
-- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]]
+- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-03-data-governance-to-ai-governance]]
 
 ## Model owner
 - **ความหมาย:** เจ้าของระบบ AI หนึ่งระบบ รับผิดชอบการใช้งาน การเฝ้าดู และความเสี่ยง
@@ -572,32 +572,32 @@
 ## Risk appetite / Risk tier
 - **ความหมาย:** ระดับความเสี่ยงที่องค์กรรับได้ / การจัดระดับความเสี่ยงของแต่ละ use case
 - **อธิบายแบบง่าย:** บอกว่ากล้าเสี่ยงแค่ไหน แล้วแยกเคสเบากับหนัก
-- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]]
+- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
 
 ## DPIA (Data Protection Impact Assessment)
 - **ความหมาย:** ประเมินผลกระทบต่อข้อมูลส่วนบุคคลก่อนเริ่มประมวลผล
 - **อธิบายแบบง่าย:** ตรวจว่าการใช้ข้อมูลนี้เสี่ยงต่อเจ้าของข้อมูลแค่ไหน
-- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]]
+- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
 
 ## Red teaming
 - **ความหมาย:** ให้ทีมพยายามโจมตีหรือหลอกระบบ AI เพื่อหาช่องโหว่ก่อน
 - **อธิบายแบบง่าย:** ซ้อมปล้นเพื่อหาจุดอ่อนของระบบกันขโมย
-- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]]
+- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 
 ## Model drift
 - **ความหมาย:** ผลงานของโมเดลแย่ลงเพราะข้อมูลหรือสภาพแวดล้อมเปลี่ยน
 - **อธิบายแบบง่าย:** แผนที่เก่าที่ถนนเปลี่ยนไปแล้ว
-- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]]
+- **พบใน:** [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-12-01-data-engineering-vs-ai-engineering]]
 
 ## Context engineering
 - **ความหมาย:** เลือกและจัดข้อมูลที่ส่งให้โมเดล ให้ได้ชิ้นที่ให้สัญญาณสูงสุดในจำนวนน้อยที่สุด
 - **อธิบายแบบง่าย:** จัดแฟ้มให้พนักงานก่อนคุยกับลูกค้า เอาเฉพาะที่ต้องใช้
-- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-03-second-brain-para-code-ai-era]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-04-context-engineering-one-page]]
 
 ## Context rot
 - **ความหมาย:** ความแม่นของโมเดลลดลงเมื่อ input ยาวขึ้น แม้งานจะง่าย (Chroma, 2025)
 - **อธิบายแบบง่าย:** อ่านแฟ้มหนาเกินจนพลาดบรรทัดสำคัญ
-- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## Static / Dynamic context
 - **ความหมาย:** ส่วนที่คงที่ (นโยบาย, บทบาท) / ส่วนที่เปลี่ยนทุกครั้ง (input, session)
@@ -607,27 +607,27 @@
 ## Agent memory (historical context)
 - **ความหมาย:** ความจำระยะยาวของ agent จากการโต้ตอบในอดีต
 - **อธิบายแบบง่าย:** สมุดบันทึกลูกค้าของพนักงาน
-- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-claude-ai-operating-system]]
+- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-18-claude-ai-operating-system]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-04-context-engineering-one-page]]
 
 ## Least privilege (สำหรับ agent)
 - **ความหมาย:** ให้ข้อมูลและสิทธิ์เท่าที่งานต้องใช้เท่านั้น
 - **อธิบายแบบง่าย:** พนักงานใหม่เปิดได้เฉพาะแฟ้มของงานตัวเอง
-- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-theater-10-20-70-ai-native]]
+- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-ai-agent-security-control-map]]
 
 ## Data residency
 - **ความหมาย:** ข้อกำหนดว่าข้อมูลต้องถูกเก็บหรือประมวลผลในพื้นที่ที่กำหนด
 - **อธิบายแบบง่าย:** ห้ามเอาแฟ้มลูกค้าออกนอกสาขา
-- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-23-board-questions-architecture-spectrum]]
+- **พบใน:** [[2026-11-12-ai-agent-context-types]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
 
 ## Ontology
 - **ความหมาย:** แบบจำลองแนวคิดทางธุรกิจและความสัมพันธ์ระหว่างกัน
 - **อธิบายแบบง่าย:** 4 สลึง = 1 บาท ในร้านทอง
-- **พบใน:** [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]] (นิยามของ Gruber 1993: explicit specification of a conceptualization · ontology = กติกา, knowledge graph = ข้อเท็จจริง)
+- **พบใน:** [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]] (นิยามของ Gruber 1993: explicit specification of a conceptualization · ontology = กติกา, knowledge graph = ข้อเท็จจริง), [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-04-agent-wrong-answers-three-context-gaps]]
 
 ## Semantic layer
 - **ความหมาย:** ชั้นกลางที่นิยาม metric และความสัมพันธ์ไว้ที่เดียว ให้ทุกเครื่องมือใช้ร่วม
 - **อธิบายแบบง่าย:** ตาชั่งที่ผ่านการรับรองจากชั่งตวงวัด
-- **พบใน:** [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-data-fabric-mesh-knowledge-graph]]
+- **พบใน:** [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-03-five-pillars-modern-data-career]], [[2026-12-04-agent-wrong-answers-three-context-gaps]]
 
 ## Metric view (Databricks)
 - **ความหมาย:** นิยาม metric ด้วย YAML ใน Unity Catalog แยก measure จาก dimension (Public Preview)
@@ -662,12 +662,12 @@
 ## Data catalog / Lineage
 - **ความหมาย:** ที่รวมคำอธิบาย เจ้าของ ป้าย และเส้นทางที่มาของข้อมูล
 - **อธิบายแบบง่าย:** สารบัญ + ประวัติว่าของชิ้นนี้มาจากไหน
-- **พบใน:** [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ai-replayability]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-strategic-information-architecture]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-23-ai-data-lineage-provenance-trust]]
+- **พบใน:** [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ai-replayability]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-strategic-information-architecture]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-02-end-to-end-data-mesh-architecture]]
 
 ## Certified dataset
 - **ความหมาย:** ข้อมูลหรือ metric ที่เจ้าของรับรองว่าใช้ได้
 - **อธิบายแบบง่าย:** ตราผ่านการตรวจ
-- **พบใน:** [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-23-governance-stack-reliable-ai-agents]]
+- **พบใน:** [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-12-01-assess-before-building-ai-agent]]
 
 ## Ingestion metadata / Provenance
 - **ความหมาย:** คอลัมน์ที่บันทึกว่าข้อมูลแถวนี้มาจากไหน เมื่อไหร่ (_source_file, _ingested_at)
@@ -741,7 +741,7 @@
 - **ความหมาย:** ติดตามว่าผลประโยชน์ใน business case เกิดขึ้นจริงแค่ไหนหลังลงระบบ
 - **อธิบายแบบง่าย:** เช็กว่าแอร์ inverter ลดค่าไฟได้ตามโฆษณาไหม
 - **กับดัก:** วัดแค่ขึ้นระบบตรงเวลาแล้วถือว่าสำเร็จ
-- **พบใน:** [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-12-01-gears-of-business-value]]
+- **พบใน:** [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-12-01-gears-of-business-value]], [[2026-12-03-ea-value-realization-governance]], [[2026-12-03-human-ai-organization-capability-not-value]]
 
 ## Decision latency
 - **ความหมาย:** เวลาตั้งแต่มีข้อมูลพอจะตัดสินใจ จนถึงตัดสินใจและลงมือ
@@ -759,7 +759,7 @@
 - **ความหมาย:** KPI นำ = สัญญาณที่ขยับก่อน (adoption, data quality); KPI ตาม = ผลปลายทาง (รายได้, EBITDA)
 - **อธิบายแบบง่าย:** ดูเมฆก่อนฝนตก กับนับปริมาณฝนหลังตก
 - **กับดัก:** ดูแต่ KPI ตาม แล้วรู้ตัวเมื่อสายไป
-- **พบใน:** [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-business-capability-value-stream-architecture]]
+- **พบใน:** [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-12-02-data-analyst-portfolio-retail-data-science]]
 
 ## ROIC
 - **ความหมาย:** Return on Invested Capital: กำไรจากการดำเนินงานหลังภาษี หารด้วยเงินทุนที่ใช้
@@ -771,7 +771,7 @@
 - **ความหมาย:** เส้นทางสร้างคุณค่าตั้งแต่ต้นจนจบ มองจากมุมลูกค้าหรือเงิน ผ่านหลาย capability เช่น Order-to-Cash
 - **อธิบายแบบง่าย:** เส้นทางของจานอาหารตั้งแต่ลูกค้าสั่งจนจ่ายเงิน
 - **กับดัก:** วาดละเอียดจนกลายเป็น BPMN
-- **พบใน:** [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-20-capability-based-initiative-roadmap]]
+- **พบใน:** [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-12-03-who-defines-value-stakeholders]]
 
 ## S&OP
 - **ความหมาย:** Sales & Operations Planning: ประชุมรายเดือนที่ขาย ผลิต ซัพพลายเชน การเงิน ตกลงแผนชุดเดียว
@@ -789,7 +789,7 @@
 - **ความหมาย:** ข้อมูลอ้างอิงที่ใช้ร่วมกันทั้งองค์กร เช่น สินค้า ลูกค้า ผู้ขาย หน่วยนับ
 - **อธิบายแบบง่าย:** สมุดรายชื่อและรหัสสินค้าของร้าน ถ้าเขียนซ้ำหลายแบบ นับของไม่ตรง
 - **กับดัก:** ล้างครั้งเดียวแล้วไม่มีเจ้าของดูแลต่อ
-- **พบใน:** [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-12-01-supply-chain-agentic-architecture]]
+- **พบใน:** [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-12-01-supply-chain-agentic-architecture]], [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-02-ea-reference-model-cj-express]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
 
 ## Showback / Chargeback
 - **ความหมาย:** showback = แสดงให้หน่วยงานเห็นค่าใช้จ่ายของตัวเอง; chargeback = เรียกเก็บเข้างบหน่วยงานจริง
@@ -825,25 +825,25 @@
 - **ความหมาย:** องค์กรที่ประกอบระบบจากชิ้นตาม business capability (Packaged Business Capability — Gartner) ซื้อหรือสร้าง เปลี่ยนแยกกันได้
 - **อธิบายแบบง่าย:** เฟอร์นิเจอร์ modular เปลี่ยนตู้ทีละใบได้
 - **กับดัก:** แยกชิ้นละเอียดเกินจนต้นทุน integration สูงกว่าประโยชน์
-- **พบใน:** [[2026-11-13-target-enterprise-architecture-layers]]
+- **พบใน:** [[2026-11-13-target-enterprise-architecture-layers]], [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-02-ea-reference-model-cj-express]]
 
 ## Zero Trust
 - **ความหมาย:** หลักความปลอดภัยที่ไม่เชื่อใจตามตำแหน่งเครือข่าย ตรวจตัวตน สิทธิ์ และสถานะทุกครั้งที่เข้าถึง (NIST SP 800-207)
 - **อธิบายแบบง่าย:** ตึกที่ต้องแตะบัตรทุกชั้นทุกห้อง ไม่ใช่แค่ประตูหน้า
 - **กับดัก:** คิดว่าซื้อผลิตภัณฑ์ชื่อ Zero Trust แล้วจบ
-- **พบใน:** [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-zero-trust-ai-agents-reference]]
+- **พบใน:** [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
 
 ## API-first & event-driven
 - **ความหมาย:** API-first = ออกแบบสัญญา API ก่อนสร้างระบบ; event-driven = ระบบประกาศเหตุการณ์ให้ระบบอื่นรับไปทำต่อ
 - **อธิบายแบบง่าย:** API = เมนูที่สั่งได้; event = เสียงตามสายในตลาด ใครเกี่ยวก็ไปทำ
 - **กับดัก:** event ไม่มีเจ้าของและ schema จนยุ่งแบบใหม่
-- **พบใน:** [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-23-kafka-llm-event-driven-backbone]]
+- **พบใน:** [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-core-banking-to-ai-first-banking]]
 
 ## Application portfolio rationalization
 - **ความหมาย:** ประเมินแอปทั้งพอร์ตเพื่อตัดสินว่าเก็บ ลงทุน ย้าย แทน หรือปลด
 - **อธิบายแบบง่าย:** จัดตู้เสื้อผ้า: ทุกตัวต้องได้คำตอบว่าเก็บ ซ่อม หรือบริจาค
 - **กับดัก:** ทำครั้งเดียวแล้วไม่ทบทวน พอร์ตกลับมารก
-- **พบใน:** [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-23-why-ea-fails-to-influence-decisions]], [[2026-12-01-ea-technology-blueprint-value-engineering]]
+- **พบใน:** [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-23-why-ea-fails-to-influence-decisions]], [[2026-12-01-ea-technology-blueprint-value-engineering]], [[2026-12-03-ea-value-realization-governance]]
 
 ## TIME model
 - **ความหมาย:** จัดแอปเป็น Tolerate · Invest · Migrate · Eliminate ตามคุณค่าธุรกิจและความเหมาะสมทางเทคนิค
@@ -873,7 +873,7 @@
 - **ความหมาย:** สเกลวัดความพร้อมเป็นระดับ; CMMI 5 ระดับ: Initial → Managed → Defined → Quantitatively Managed → Optimizing (องค์กรได้ appraisal ไม่ใช่ certification)
 - **อธิบายแบบง่าย:** ระดับสายคาดเทควันโด ต้องผ่านทีละขั้น
 - **กับดัก:** ใช้สเกลของตัวเองแต่เรียกว่ามาตรฐาน / ตั้งเป้าระดับ 5 ทุกตัว
-- **พบใน:** [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]]
+- **พบใน:** [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-12-01-five-ways-assess-ea-maturity]]
 
 ## Strategic / Core / Supporting processes
 - **ความหมาย:** strategic = กำหนดทิศทาง; core = ส่งคุณค่าให้ลูกค้าโดยตรง; supporting = ทำให้สองอย่างแรกทำงานได้
@@ -903,7 +903,7 @@
 - **ความหมาย:** ตรวจความปลอดภัยและคุณภาพตั้งแต่ต้นสายพาน และเขียนนโยบายเป็นโค้ดให้ระบบตรวจอัตโนมัติ
 - **อธิบายแบบง่าย:** ตรวจวัตถุดิบตอนรับเข้าครัว ไม่ใช่ตอนอาหารออกจากครัว
 - **กับดัก:** เขียน policy เยอะจนทีมถูกบล็อกทุกวัน
-- **พบใน:** [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-23-ai-quality-engineering-lifecycle]]
+- **พบใน:** [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 
 ## GreenOps
 - **ความหมาย:** ดูแลการใช้ทรัพยากร IT ให้ลดพลังงานและคาร์บอน ควบคู่กับ FinOps
@@ -951,31 +951,31 @@
 - **ความหมาย:** เก็บข้อมูลเป็น entity และความสัมพันธ์ เพื่อให้คนและ AI เข้าใจบริบท
 - **อธิบายแบบง่าย:** แผนผังเครือญาติที่บอกว่าใครเป็นอะไรกับใคร
 - **กับดัก:** สร้างกราฟใหญ่โดยไม่มีเจ้าของข้อมูลแต่ละส่วน
-- **พบใน:** [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-20-ea-enabled-ai-architecture-overview]]
+- **พบใน:** [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-04-agent-wrong-answers-three-context-gaps]]
 
 ## Agentic AI
 - **ความหมาย:** AI ที่วางแผนและลงมือทำงานหลายขั้นเองผ่านเครื่องมือและ API ภายใต้ขอบเขตที่กำหนด
 - **อธิบายแบบง่าย:** ผู้ช่วยที่จองตั๋ว ส่งอีเมล กรอกฟอร์มให้ ไม่ใช่แค่ตอบ
 - **กับดัก:** ให้สิทธิ์เกินจำเป็น ไม่มี audit trail
-- **พบใน:** [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-20-supply-chain-ai-three-tiers]]
+- **พบใน:** [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-01-what-is-agentic-ai-loop]]
 
 ## Guardrail
 - **ความหมาย:** ชั้นตรวจขาเข้า/ขาออกของ AI เช่น prompt injection, PII, ขอบเขตงาน
 - **อธิบายแบบง่าย:** ยามหน้าตึกที่ตรวจบัตรและกระเป๋า
 - **กับดัก:** ตรวจแค่ขาเข้า ลืมผลจากเครื่องมือ
-- **พบใน:** [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-nine-ai-concepts-before-buying]]
+- **พบใน:** [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-04-six-agent-design-patterns]]
 
 ## Prompt injection
 - **ความหมาย:** แทรกคำสั่งให้ LLM ทำสิ่งที่ผู้ออกแบบไม่ต้องการ แบบตรง (ผู้ใช้) หรืออ้อม (ซ่อนในเว็บ/เอกสาร) — LLM01 ใน OWASP LLM Top 10 2025
 - **อธิบายแบบง่าย:** จดหมายที่แอบเขียนว่า "ผู้อ่านจงโอนเงินให้ผู้ส่ง"
 - **กับดัก:** คิดว่า filter คำต้องห้ามแล้วปลอดภัย ต้องป้องกันหลายชั้น
-- **พบใน:** [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-zero-trust-ai-agents-reference]]
+- **พบใน:** [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-03-ai-agent-security-control-map]]
 
 ## Critic agent / LLM-as-a-judge
 - **ความหมาย:** ใช้ LLM ตรวจและให้คะแนนผลงานของ LLM อื่น ตีกลับได้
 - **อธิบายแบบง่าย:** บรรณาธิการตรวจทานก่อนข่าวออก
 - **กับดัก:** judge มี bias (ชอบแบบตัวเอง ลำดับคำตอบ) ต้องเทียบกับคนเป็นระยะ
-- **พบใน:** [[2026-11-16-newsroom-multi-agent-architecture]]
+- **พบใน:** [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-12-01-ai-guardrails-working-layers]]
 
 ## Governor layer
 - **ความหมาย:** ชั้นควบคุมระบบ agent: งบ token ต่อคำขอ จำนวนรอบ tracing evals
@@ -987,7 +987,7 @@
 - **ความหมาย:** agent มีเครื่องมือ สิทธิ์ หรือความอิสระเกินจำเป็น จนผลลัพธ์ที่ผิดหรือถูกชักนำกลายเป็นการกระทำที่เสียหาย — LLM06 ใน OWASP LLM Top 10 2025
 - **อธิบายแบบง่าย:** ให้กุญแจทุกห้องกับพนักงานใหม่ที่ใครหลอกก็เชื่อ
 - **กับดัก:** คิดว่าเขียน prompt ห้ามไว้แล้วพอ ต้องทำ authorization ที่ระบบปลายทาง
-- **พบใน:** [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-zero-trust-ai-agents-reference]]
+- **พบใน:** [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]]
 
 ## Tool contract
 - **ความหมาย:** ข้อกำหนดของเครื่องมือที่ agent เรียก: input schema, สิทธิ์, side effect, timeout, error, version
@@ -1041,7 +1041,7 @@
 - **ความหมาย:** แผนที่การไหลของงาน วัสดุ และข้อมูล ตั้งแต่รับคำขอจนส่งมอบ พร้อมเวลาและคุณภาพทุกขั้น (lean)
 - **อธิบายแบบง่าย:** จดเวลาทุกช่วงของการเดินทาง ว่าขับจริงกี่ชั่วโมง รอกี่ชั่วโมง
 - **กับดัก:** วาดสวยแต่ไม่มี metrics และไม่มีแผน
-- **พบใน:** [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-19-value-stream-in-enterprise-architecture]]
+- **พบใน:** [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-12-03-who-defines-value-stakeholders]]
 
 ## Value stream charter
 - **ความหมาย:** เอกสารหน้าเดียวที่ sponsor ลงนาม: ขอบเขต เป้า "จาก X เป็น Y" สิ่งที่ห้ามเปลี่ยน กรอบเวลา ผู้รับผิดชอบ
@@ -1077,13 +1077,13 @@
 - **ความหมาย:** วงจรพัฒนาซอฟต์แวร์ที่ agent หลายตัวลงมือในแต่ละขั้น โดยคนอนุมัติที่จุดสำคัญ
 - **อธิบายแบบง่าย:** ครัวที่ผู้ช่วยเตรียมและปรุงตามสูตร แต่เชฟชิมและตัดสินก่อนเสิร์ฟ
 - **กับดัก:** ใส่ agent ใน process เดิมโดยไม่ออกแบบใหม่
-- **พบใน:** [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-traditional-vs-agentic-development]]
+- **พบใน:** [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-12-04-sdlc-to-adlc-artifact-chain]]
 
 ## Spec-driven development
 - **ความหมาย:** เขียน spec ที่ชัดและทดสอบได้ก่อน แล้วให้ agent สร้างโค้ดและเทสต์ตาม spec
 - **อธิบายแบบง่าย:** สั่งตัดชุดด้วยแบบและขนาดที่ชัด
 - **กับดัก:** spec ยาวแต่ทดสอบไม่ได้
-- **พบใน:** [[2026-11-16-levi-strauss-17-agents-sdlc]] · [[2026-11-24-spec-driven-development-vs-waterfall]] (ต่างจาก waterfall: spec สั้น วนเร็ว อยู่ข้างโค้ด)
+- **พบใน:** [[2026-11-16-levi-strauss-17-agents-sdlc]] · [[2026-11-24-spec-driven-development-vs-waterfall]] (ต่างจาก waterfall: spec สั้น วนเร็ว อยู่ข้างโค้ด), [[2026-12-04-sdlc-to-adlc-artifact-chain]]
 
 ## EARS (Easy Approach to Requirements Syntax)
 - **ความหมาย:** แม่แบบเขียน requirement "WHILE … WHEN … the system SHALL …" (Mavin, Rolls-Royce, IEEE RE'09)
@@ -1113,13 +1113,13 @@
 - **ความหมาย:** ข้อตกลงระหว่างผู้ส่งกับผู้ใช้ข้อมูล: schema, format, ความสด, คุณภาพ, การแจ้งเปลี่ยนแปลง
 - **อธิบายแบบง่าย:** สัญญาซื้อขายที่ระบุสเปกสินค้า
 - **กับดัก:** เขียนแล้วไม่มีใครบังคับใช้
-- **พบใน:** [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-23-data-modelling-architecture-wheel]]
+- **พบใน:** [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-03-five-pillars-modern-data-career]], [[2026-12-04-anatomy-of-a-data-product]]
 
 ## Schema drift
 - **ความหมาย:** โครงสร้างข้อมูลจาก source เปลี่ยนไปตามเวลา (เปลี่ยนชื่อ เพิ่ม ลบคอลัมน์)
 - **อธิบายแบบง่าย:** ร้านค้าเปลี่ยนแบบฟอร์มสั่งของโดยไม่บอก
 - **กับดัก:** แก้เฉพาะหน้าทุกครั้งโดยไม่มี gate
-- **พบใน:** [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-medallion-architecture-three-infographics]]
+- **พบใน:** [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-12-01-data-engineering-vs-ai-engineering]]
 
 ## Incident knowledge log
 - **ความหมาย:** ไฟล์บันทึก incident ทุกครั้ง (อาการ สาเหตุ วิธีแก้) ให้คนและ AI อ่านก่อนสืบสวน
@@ -1131,7 +1131,7 @@
 - **ความหมาย:** โฟลเดอร์ .claude/skills/<name>/ ที่มี SKILL.md (คำอธิบาย + ขั้นตอน) และสคริปต์ ให้ Claude Code เรียกใช้ซ้ำ
 - **อธิบายแบบง่าย:** คู่มือทำงานที่ผู้ช่วยหยิบมาใช้ได้ทันที
 - **กับดัก:** skill ยาวเกินจนสับสน
-- **พบใน:** [[2026-11-16-claude-code-data-engineer]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-20-supply-chain-ai-three-tiers]]
+- **พบใน:** [[2026-11-16-claude-code-data-engineer]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-04-sdlc-to-adlc-artifact-chain]]
 
 ## Zachman Framework
 - **ความหมาย:** ตารางจำแนกสิ่งที่ต้องอธิบายเกี่ยวกับองค์กร (what, how, where, who, when, why) ในหลายมุมมอง เริ่ม 1984 ตีพิมพ์ 1987
@@ -1179,13 +1179,13 @@
 - **ความหมาย:** ผลประโยชน์ที่ฝ่ายการเงินยืนยันว่าเกิดจริงในบัญชี
 - **อธิบายแบบง่าย:** ให้คนทำบัญชีเป็นคนนับเงินที่ประหยัดได้
 - **กับดัก:** นับ cost avoidance เป็นเงินที่ลดได้
-- **พบใน:** [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-18-finance-systems-modernization]]
+- **พบใน:** [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-18-finance-systems-modernization]], [[2026-12-03-ea-value-realization-governance]]
 
 ## Self-serve data platform
 - **ความหมาย:** platform กลางที่ให้ domain สร้างและเผยแพร่ data product ได้เองโดยไม่ต้องรอทีมกลาง
 - **อธิบายแบบง่าย:** ครัวกลางในศูนย์อาหาร: เตาและตู้เย็นมีให้ แต่ละร้านทำเมนูเอง
 - **กับดัก:** ซื้อเครื่องมือแล้วเรียก self-service ทั้งที่ยังต้องเปิด ticket
-- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-data-fabric-mesh-knowledge-graph]]
+- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-02-end-to-end-data-mesh-architecture]]
 
 ## Data marketplace
 - **ความหมาย:** ที่ค้น อ่านรายละเอียด ขอสิทธิ์ และให้คะแนน data product
@@ -1197,7 +1197,7 @@
 - **ความหมาย:** ดึงเฉพาะแถวที่เปลี่ยนจากฐานข้อมูลต้นทางโดยอ่าน log การเปลี่ยนแปลง
 - **อธิบายแบบง่าย:** ส่งเฉพาะรายการที่แก้ในสมุดบัญชี ไม่ถ่ายเอกสารทั้งเล่ม
 - **กับดัก:** ลืมจัดการการลบและการเปลี่ยน schema
-- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]]
+- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
 
 ## Operational Data Store (ODS)
 - **ความหมาย:** ที่เก็บข้อมูลล่าสุดจากหลายระบบสำหรับงานปฏิบัติการ ไม่เก็บประวัติยาว
@@ -1215,13 +1215,13 @@
 - **ความหมาย:** ที่เก็บ feature ของ ML ให้ตอน train กับตอนใช้งานจริงคำนวณแบบเดียวกัน
 - **อธิบายแบบง่าย:** สูตรน้ำซุปกลางที่ทุกสาขาใช้ รสเท่ากันทั้งตอนทดลองและตอนขาย
 - **กับดัก:** ทำ feature ซ้ำหลายที่โดยไม่มีเจ้าของ
-- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]]
+- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-04-genai-databases-nine-types]], [[2026-12-04-data-stack-one-order-journey]]
 
 ## A2A (Agent2Agent)
 - **ความหมาย:** โปรโตคอลเปิดให้ agent ต่างระบบคุยและส่งงานกัน (Google เปิดตัว 2025 มอบให้ Linux Foundation)
 - **อธิบายแบบง่าย:** วิทยุสื่อสารมาตรฐานที่หน่วยกู้ภัยต่างสังกัดใช้คุยกันได้
 - **กับดัก:** คิดว่าโปรโตคอลจัดการเรื่องสิทธิ์ให้ทั้งหมด
-- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-20-enterprise-agentops-security-observability-governance]]
+- **พบใน:** [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-12-02-agent-evolution-mcp-api-identity]]
 
 ## Data culture & enablement
 - **ความหมาย:** การฝึก ชุมชน และ CoE ที่ทำให้คนใช้ข้อมูลเป็น
@@ -1241,7 +1241,7 @@
 - **อธิบายแบบง่าย:** โกดังใหญ่ราคาถูก ที่มีระบบลงทะเบียนสต็อกแบบร้านค้า
 - **ความหมายเชิงธุรกิจ:** ใช้ที่เดียวทั้ง BI และ ML ไม่ต้องคัดลอกข้อมูลสองที่
 - **กับดัก:** คิดว่าซื้อ lakehouse แล้วข้อมูลจะสะอาดเอง
-- **พบใน:** [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]]
+- **พบใน:** [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-03-five-pillars-modern-data-career]], [[2026-12-04-data-stack-one-order-journey]]
 
 ## Immutable (Bronze)
 - **ความหมาย:** ข้อมูลที่บันทึกแล้วไม่ถูกแก้ มีแต่เพิ่มใหม่
@@ -1318,14 +1318,14 @@
 - **อธิบายแบบง่าย:** ตู้ ATM ที่ไม่ให้ถอนเกินวงเงิน ไม่ต้องมีพนักงานคอยอนุมัติ
 - **ความหมายเชิงธุรกิจ:** อนุมัติเร็วขึ้นโดยยังควบคุมได้
 - **กับดัก:** เขียนกติกาเข้มจนทีมหาทางเลี่ยง
-- **พบใน:** [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]]
+- **พบใน:** [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-agent-policy-decision-point]]
 
 ## Decision rights
 - **ความหมาย:** การกำหนดว่าใครมีสิทธิ์ตัดสิน อนุมัติ ให้งบ และควบคุมเรื่องอะไร
 - **อธิบายแบบง่าย:** ใครเซ็นใบสั่งซื้อได้ถึงวงเงินเท่าไร
 - **ความหมายเชิงธุรกิจ:** ลดการรอและความขัดแย้ง
 - **กับดัก:** เขียนไว้แต่ทุกเรื่องยังขึ้นไปถึงผู้บริหาร
-- **พบใน:** [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-23-why-ea-fails-to-influence-decisions]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-adding-ai-vs-redesigning-workflow]]
+- **พบใน:** [[2026-11-17-ea-operating-model-transformation]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-23-why-ea-fails-to-influence-decisions]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 
 ## Decision model (System One model)
 - **ความหมาย:** โมเดลที่อ่านสถานะแล้วตอบเป็นการตัดสินแบบมีโครงสร้าง (เลือกข้อ / ใช่ไม่ใช่ / คะแนน) พร้อมความน่าจะเป็น ในรอบเดียว ไม่เขียนข้อความยาว
@@ -1423,14 +1423,14 @@
 - **อธิบายแบบง่าย:** ข้อสอบปฏิบัติ ให้ทำจริงแล้วตรวจผล ไม่ใช่ถามทฤษฎี
 - **ความหมายเชิงธุรกิจ:** ตัดสินใจปล่อยใช้จริงจากตัวเลข ไม่ใช่ความรู้สึก
 - **กับดัก:** ชุดทดสอบง่ายเกิน ไม่มีเคสยากหรือเคสหลอก
-- **พบใน:** [[2026-11-17-traditional-vs-agentic-development]] · [[2026-11-20-enterprise-agentops-security-observability-governance]]
+- **พบใน:** [[2026-11-17-traditional-vs-agentic-development]] · [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-12-01-what-is-agentic-ai-loop]]
 
 ## Semantic memory
 - **ความหมาย:** ความจำระยะยาวของ agent ที่เก็บข้อเท็จจริงและความสัมพันธ์ ค้นตามความหมายได้
 - **อธิบายแบบง่าย:** สมุดบันทึกลูกค้าประจำของพนักงานขาย
 - **ความหมายเชิงธุรกิจ:** agent จำบริบทลูกค้าและองค์กรข้ามบทสนทนา
 - **กับดัก:** จำข้อมูลส่วนบุคคลเกินจำเป็น หรือจำของผิดแล้วใช้ต่อ
-- **พบใน:** [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+- **พบใน:** [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-02-agentic-memory-short-long-term]]
 
 ## Data Vault
 - **ความหมาย:** วิธี model ข้อมูลระดับองค์กรด้วย hub (business key), link (ความสัมพันธ์), satellite (รายละเอียดพร้อมเวลา) เพิ่มต้นทางใหม่ได้โดยไม่แก้ของเดิม
@@ -1444,7 +1444,7 @@
 - **อธิบายแบบง่าย:** สมุดบัญชีที่มีหน้าสารบัญ ใครก็เปิดอ่านได้ และรู้ว่าหน้าไหนแก้เมื่อไร
 - **ความหมายเชิงธุรกิจ:** ไม่ผูกกับ vendor เดียว เปลี่ยน engine ได้
 - **กับดัก:** หลาย engine เขียนพร้อมกันโดยไม่มี catalog กลาง ตารางเสียได้
-- **พบใน:** [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]]
+- **พบใน:** [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## BigLake (ปัจจุบันชื่อ Lakehouse)
 - **ความหมาย:** บริการของ Google Cloud ที่ให้ BigQuery และ engine อื่นเข้าถึงตารางบน Cloud Storage พร้อมสิทธิ์ละเอียด
@@ -1507,7 +1507,7 @@
 - **อธิบายแบบง่าย:** สรุปแฟ้มคนไข้หนา ๆ เหลือหน้าเดียวก่อนส่งหมอ
 - **ความหมายเชิงธุรกิจ:** ลด token และลดโอกาสโมเดลหลงกับข้อมูลไม่เกี่ยว
 - **กับดัก:** ย่อจนตัดรายละเอียดสำคัญ เช่น ตัวเลขหรือเงื่อนไข
-- **พบใน:** [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## Groundedness check
 - **ความหมาย:** ตรวจว่าทุกข้ออ้างในคำตอบมีที่มาจากบริบทที่ให้ไป
@@ -1528,7 +1528,7 @@
 - **อธิบายแบบง่าย:** พนักงานสำรองที่เข้าแทนเมื่อคนหลักลา
 - **ความหมายเชิงธุรกิจ:** บริการไม่สะดุดเมื่อผู้ให้บริการโมเดลมีปัญหา
 - **กับดัก:** โมเดลสำรองไม่ได้ทดสอบกับ prompt เดิม คุณภาพตกแบบเงียบ ๆ
-- **พบใน:** [[2026-11-17-enterprise-ai-orchestration-engine]]
+- **พบใน:** [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-eight-ai-risks-cto-owners]]
 
 ## Pyramid principle
 - **ความหมาย:** วิธีเรียงสารแบบบนลงล่างของ Barbara Minto: คำตอบหลักก่อน ตามด้วยเหตุผลสนับสนุน แล้วข้อมูล
@@ -1591,14 +1591,14 @@
 - **อธิบายแบบง่าย:** สั่งยาด้วยชื่อและล็อตการผลิต ไม่ใช่แค่ชื่อกลุ่มยา
 - **ความหมายเชิงธุรกิจ:** รู้ว่าการตัดสินใจเกิดจากโมเดลตัวไหนจริง
 - **กับดัก:** ผู้ให้บริการปลดเวอร์ชัน แล้วรันซ้ำไม่ได้อีก
-- **พบใน:** [[2026-11-17-ai-replayability]], [[2026-11-23-ai-data-lineage-provenance-trust]]
+- **พบใน:** [[2026-11-17-ai-replayability]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 
 ## Data fabric
 - **ความหมาย:** แนวทางสถาปัตยกรรมที่ให้ความสามารถกลาง (integration, metadata, lineage, quality, governance, access, automation) เพื่อเชื่อมและส่งข้อมูลข้ามระบบและสภาพแวดล้อม
 - **อธิบายแบบง่าย:** ถนน ท่อประปา สายไฟ ที่เชื่อมทุกย่านของเมือง
 - **ความหมายเชิงธุรกิจ:** ทีมใช้ข้อมูลข้ามระบบได้โดยไม่ต้องสร้างท่อเองทุกครั้ง
 - **กับดัก:** ซื้อเป็นผลิตภัณฑ์เดียวแล้วคิดว่าได้ governance มาด้วย
-- **พบใน:** [[2026-11-17-data-fabric-mesh-knowledge-graph]]
+- **พบใน:** [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## Active metadata
 - **ความหมาย:** metadata ที่ระบบใช้ทำงานจริง เช่น แจ้งเตือน แนะนำ หรือสั่งงานอัตโนมัติ ไม่ใช่แค่เก็บไว้อ่าน
@@ -1612,7 +1612,7 @@
 - **อธิบายแบบง่าย:** สำนักงานเขตดูแลถนนในเขตตัวเอง
 - **ความหมายเชิงธุรกิจ:** คนที่รู้ความหมายข้อมูลดีที่สุดรับผิดชอบคุณภาพ
 - **กับดัก:** ให้ชื่อเจ้าของแต่ไม่ให้คนและงบ
-- **พบใน:** [[2026-11-17-data-fabric-mesh-knowledge-graph]]
+- **พบใน:** [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-02-end-to-end-data-mesh-architecture]]
 
 ## Marketecture
 - **ความหมาย:** แผนผังสถาปัตยกรรมที่ใช้ขายมากกว่าใช้สร้าง ฟังดีแต่ไม่บอกว่าทำงานอย่างไร
@@ -1647,14 +1647,14 @@
 - **อธิบายแบบง่าย:** รปภ. ตรวจกระเป๋าก่อนออกจากอาคาร
 - **ความหมายเชิงธุรกิจ:** ลดโอกาสพนักงานส่งข้อมูลลับออกโดยไม่ตั้งใจ
 - **กับดัก:** ตรวจแค่รูปแบบตัวเลข ไม่จับเนื้อสัญญาหรือโค้ด
-- **พบใน:** [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-23-zero-trust-ai-agents-reference]]
+- **พบใน:** [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 
 ## Permission-aware retrieval
 - **ความหมาย:** การค้นเอกสารให้ RAG โดยกรองตามสิทธิ์ของผู้ใช้คนนั้นที่ server ก่อนส่งเข้า context
 - **อธิบายแบบง่าย:** บรรณารักษ์หยิบให้เฉพาะหนังสือที่บัตรสมาชิกคุณยืมได้
 - **ความหมายเชิงธุรกิจ:** กันพนักงานเห็นเอกสารนอกสิทธิ์ผ่าน AI
 - **กับดัก:** กรองหลังโมเดลอ่านแล้ว ซึ่งสายไป
-- **พบใน:** [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-23-governance-stack-reliable-ai-agents]]
+- **พบใน:** [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-03-enterprise-ready-ai-agent]]
 
 ## Zero data retention
 - **ความหมาย:** ข้อตกลงที่ผู้ให้บริการโมเดลไม่เก็บ prompt และคำตอบหลังประมวลผล
@@ -1668,7 +1668,7 @@
 - **อธิบายแบบง่าย:** สมุดรายชื่อผู้รับที่พนักงานส่งเอกสารส่งให้ได้
 - **ความหมายเชิงธุรกิจ:** agent ส่งข้อมูลไปที่แปลกไม่ได้ แม้ถูกหลอก
 - **กับดัก:** allowlist กว้างเกินจนไม่มีความหมาย
-- **พบใน:** [[2026-11-17-enterprise-ai-data-leak-points]]
+- **พบใน:** [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-12-01-agentic-sandbox-pattern]]
 
 ## Markdown image exfiltration
 - **ความหมาย:** การฉีดคำสั่งให้ AI สร้างรูป Markdown ที่ URL แนบข้อมูลลับ เมื่อหน้าจอโหลดรูป ข้อมูลก็ถูกส่งไปที่ผู้โจมตี
@@ -1682,21 +1682,21 @@
 - **อธิบายแบบง่าย:** เชฟชิมแล้วปรับรสซ้ำจนพอใจ
 - **ความหมายเชิงธุรกิจ:** งานหลายขั้นจบได้โดยคนไม่ต้องส่งต่อทีละขั้น
 - **กับดัก:** ไม่มีเงื่อนไขหยุด วนจนหมดงบ
-- **พบใน:** [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-23-nine-ai-concepts-before-buying]]
+- **พบใน:** [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-02-agentic-harness-case-study]]
 
 ## Context window
 - **ความหมาย:** ทุกข้อความที่ส่งให้โมเดลในหนึ่งครั้ง: system prompt, เครื่องมือ, memory, เอกสาร, ผลเครื่องมือ
 - **อธิบายแบบง่าย:** ถาดที่วางทุกอย่างที่เชฟจะใช้ทำจานนี้
 - **ความหมายเชิงธุรกิจ:** ของที่ไม่อยู่ในถาด โมเดลไม่รู้ ของที่อยู่ในถาดมีราคาเป็น token
 - **กับดัก:** ใส่ทุกอย่างเผื่อไว้ ต้นทุนบาน และข้อมูลลับรั่วได้
-- **พบใน:** [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-04-context-engineering-one-page]]
 
 ## Tool call
 - **ความหมาย:** คำขอแบบมีโครงสร้างที่โมเดลส่งออกมาให้แอปรันฟังก์ชันพร้อมพารามิเตอร์
 - **อธิบายแบบง่าย:** ใบสั่งของที่เชฟเขียนให้ผู้ช่วย
 - **ความหมายเชิงธุรกิจ:** ทำให้ตรวจ บันทึก และอนุมัติได้ก่อนลงมือ
 - **กับดัก:** คิดว่าโมเดล "รันเอง" เลยไม่ใส่ด่านตรวจ
-- **พบใน:** [[2026-11-17-ai-agent-end-to-end-loop]]
+- **พบใน:** [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-12-01-what-is-agentic-ai-loop]]
 
 ## Stop limits
 - **ความหมาย:** เกณฑ์หยุดวง: จำนวนรอบ, token budget, เวลา, ข้อผิดพลาดซ้ำ
@@ -1717,7 +1717,7 @@
 - **อธิบายแบบง่าย:** หยิบหน้าคู่มือที่ถูกวางให้พนักงานก่อนตอบลูกค้า
 - **ความหมายเชิงธุรกิจ:** AI ตอบเรื่องในบริษัทได้โดยไม่ต้องฝึกโมเดลใหม่
 - **กับดัก:** คิดว่าใส่เอกสารเข้าไปแล้วจบ ไม่ดูแลเนื้อหา
-- **พบใน:** [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-ai-data-lineage-provenance-trust]]
+- **พบใน:** [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-04-context-engineering-one-page]]
 
 ## Chunking
 - **ความหมาย:** ตัดเอกสารเป็นชิ้นขนาดพอดีให้ค้นและใส่ context ได้ มักมีส่วนซ้อนกันระหว่างชิ้น
@@ -1738,14 +1738,14 @@
 - **อธิบายแบบง่าย:** ถามบรรณารักษ์ที่ทั้งดูชื่อหนังสือและเข้าใจเรื่องที่ถาม
 - **ความหมายเชิงธุรกิจ:** จับได้ทั้งคำเฉพาะ (รหัส ชื่อสินค้า) และความหมาย
 - **กับดัก:** ตั้งน้ำหนักสองทางไม่เหมาะกับข้อมูล
-- **พบใน:** [[2026-11-17-visualizing-rag-pipeline]]
+- **พบใน:** [[2026-11-17-visualizing-rag-pipeline]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-agentic-memory-short-long-term]]
 
 ## Reranking
 - **ความหมาย:** ใช้โมเดลอีกตัวจัดลำดับผลค้นใหม่ให้แม่นขึ้น ก่อนส่งเข้า context
 - **อธิบายแบบง่าย:** หัวหน้าคัดเอกสารจากกองที่ลูกน้องหามาให้เหลือที่ใช่ที่สุด
 - **ความหมายเชิงธุรกิจ:** ใส่ context น้อยลงแต่ตรงขึ้น
 - **กับดัก:** เพิ่มเวลาตอบและค่าใช้จ่าย
-- **พบใน:** [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-agentic-memory-short-long-term]]
 
 ## Lost in the middle
 - **ความหมาย:** โมเดลใช้ข้อมูลที่อยู่ต้นหรือท้าย context ได้ดี แต่ใช้ข้อมูลตรงกลางได้แย่ลง
@@ -1822,7 +1822,7 @@
 - **อธิบายแบบง่าย:** ตารางวงเงินอนุมัติสินเชื่อของสาขา ภาค และกรรมการ
 - **ความหมายเชิงธุรกิจ:** ตัดสินเร็วที่ระดับล่าง โดยไม่หลุดกรอบความเสี่ยง
 - **กับดัก:** เขียนไว้แต่ระบบไม่บังคับ คนก็ข้ามได้
-- **พบใน:** [[2026-11-18-retail-decision-authority-engineering]]
+- **พบใน:** [[2026-11-18-retail-decision-authority-engineering]], [[2026-12-03-agent-delegation-architecture]]
 
 ## Decision table
 - **ความหมาย:** ตารางกฎ: เงื่อนไขชุดหนึ่งให้ผลตัดสินแบบหนึ่ง มาตรฐานคือ DMN ของ OMG
@@ -1864,7 +1864,7 @@
 - **อธิบายแบบง่าย:** ฝ่ายซ่อมบำรุงและ QC ของสายการผลิตที่ใช้ LLM
 - **ความหมายเชิงธุรกิจ:** คุณภาพไม่ตกโดยไม่รู้ตัว ต้นทุน token ควบคุมได้
 - **กับดัก:** มีแต่ deploy ไม่มีชุดทดสอบและการติดตาม
-- **พบใน:** [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-01-data-engineering-vs-ai-engineering]]
 
 ## Evaluation pass rate
 - **ความหมาย:** สัดส่วนของรุ่นหรือคำตอบที่ผ่านเกณฑ์ประเมินคุณภาพ ความแม่น และความปลอดภัย
@@ -1941,7 +1941,7 @@
 - **อธิบายแบบง่าย:** สัญลักษณ์ในแบบบ้านที่ช่างทุกคนอ่านตรงกัน
 - **ความหมายเชิงธุรกิจ:** ธุรกิจ IT และทีมทดสอบเข้าใจกระบวนการเดียวกัน
 - **กับดัก:** วาดตามใจโดยอ้างว่าเป็น BPMN
-- **พบใน:** [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-23-gartner-boat-orchestration]]
+- **พบใน:** [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 
 ## Gateway
 - **ความหมาย:** ข้าวหลามตัดที่ควบคุมทางไหล: exclusive (×) เลือกทางเดียว, parallel (+) ทุกทาง, inclusive (○) หนึ่งทางขึ้นไป
@@ -1993,13 +1993,13 @@
 - **ความหมาย:** กรอบบริหารความเสี่ยง AI ของ NIST สหรัฐฯ ใช้โดยสมัครใจ 4 ฟังก์ชัน Govern · Map · Measure · Manage (1.0 ออก ม.ค. 2023)
 - **อธิบายแบบง่าย:** คู่มือมาตรฐานที่ไม่บังคับ แต่หลายองค์กรใช้เป็นแม่แบบ
 - **กับดัก:** เข้าใจว่าเป็นกฎหมาย หรือใช้แล้วผ่านกฎหมายไทยอัตโนมัติ
-- **พบใน:** [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-ai-governance-target-operating-model]]
+- **พบใน:** [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
 
 ## Agent identity
 - **ความหมาย:** ตัวตนและสิทธิ์ของ agent ที่แยกจากคนและระบบอื่น
 - **อธิบายแบบง่าย:** บัตรพนักงานของ agent ที่ระบุว่าเข้าห้องไหนได้
 - **กับดัก:** ใช้ service account ร่วมกันหลาย agent จนแยกไม่ออกว่าใครทำ
-- **พบใน:** [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-theater-10-20-70-ai-native]]
+- **พบใน:** [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-agent-policy-decision-point]]
 
 ## Governance gate
 - **ความหมาย:** จุดตรวจนโยบายและการอนุมัติก่อน agent ลงมือ
@@ -2011,19 +2011,19 @@
 - **ความหมาย:** ร่องรอยระดับการตัดสินใจ: บริบท นโยบายที่ตรวจ การอนุมัติ ผลลัพธ์
 - **อธิบายแบบง่าย:** สมุดบันทึกที่บอกเหตุผล ไม่ใช่แค่เวลาเข้าออก
 - **กับดัก:** เก็บแค่ log ว่าเรียก API อะไร
-- **พบใน:** [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-quality-engineering-lifecycle]]
+- **พบใน:** [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 
 ## Decision architecture
 - **ความหมาย:** การออกแบบว่าการตัดสินใจสำคัญเกิดที่ไหน ใครตัดสิน ใช้ข้อมูลและกติกาอะไร
 - **อธิบายแบบง่าย:** ผังว่าเรื่องไหนใครเซ็น และใช้เอกสารอะไรประกอบ
 - **กับดัก:** วาดแต่ระบบ ไม่วาดจุดตัดสินใจ
-- **พบใน:** [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-government-intelligence-value-chain]]
+- **พบใน:** [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 
 ## Explainability vs Transparency
 - **ความหมาย:** Transparency = เปิดเผยว่าใช้ AI และตัดสินผ่านขั้นตอนใด / Explainability = อธิบายเหตุผลของผลรายเคสได้
 - **อธิบายแบบง่าย:** ใบเสร็จบอกรายการ กับพนักงานอธิบายได้ว่าทำไมคิดราคานี้
 - **กับดัก:** คิดว่าเปิด log ได้ = อธิบายได้
-- **พบใน:** [[2026-11-18-ai-governance-architecture-discipline]]
+- **พบใน:** [[2026-11-18-ai-governance-architecture-discipline]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
 
 ## Decision accountability model
 - **ความหมาย:** ระดับของแต่ละจุดตัดสินใจ: คนตัดสิน · AI ช่วย · AI เสนอคนอนุมัติ · AI ทำเองภายใน guardrail
@@ -2155,13 +2155,13 @@
 - **ความหมาย:** ความรู้และบทเรียนขององค์กรที่อยู่รอดแม้คนเปลี่ยน
 - **อธิบายแบบง่าย:** สมุดบันทึกประจำตำแหน่งที่ส่งต่อให้คนรับช่วง
 - **กับดัก:** ความรู้อยู่ในหัวคนที่ใกล้เกษียณ
-- **พบใน:** [[2026-11-19-government-intelligence-value-chain]]
+- **พบใน:** [[2026-11-19-government-intelligence-value-chain]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 
 ## Data provenance
 - **ความหมาย:** ที่มาและเส้นทางของข้อมูล ใครสร้าง เมื่อไร ผ่านการแปลงอะไร
 - **อธิบายแบบง่าย:** ฉลากบอกแหล่งที่มาของอาหาร
 - **กับดัก:** ใช้ตัวเลขที่ไม่รู้ที่มาตัดสินนโยบาย
-- **พบใน:** [[2026-11-19-government-intelligence-value-chain]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-ai-data-lineage-provenance-trust]]
+- **พบใน:** [[2026-11-19-government-intelligence-value-chain]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-02-judgement-work-agent-governance-controls]]
 
 ## After-action review
 - **ความหมาย:** ทบทวนหลังเหตุการณ์ว่าคาดอะไร เกิดอะไร ทำไมต่าง และครั้งหน้าจะทำอะไรต่าง
@@ -2173,19 +2173,19 @@
 - **ความหมาย:** ตัวกรองข้อความเข้าและออกจาก LLM: injection, jailbreak, หัวข้อต้องห้าม, toxicity, PII, grounding
 - **อธิบายแบบง่าย:** เครื่องตรวจโลหะทั้งขาเข้าและขาออกของสาขา
 - **กับดัก:** กรองแค่ขาเข้า
-- **พบใน:** [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]]
+- **พบใน:** [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
 
 ## Grounding check
 - **ความหมาย:** ตรวจว่าคำตอบอ้างอิงจากแหล่งที่ให้จริง
 - **อธิบายแบบง่าย:** ถามว่า "อ้างจากเอกสารหน้าไหน"
 - **กับดัก:** เชื่อว่า RAG ไม่มั่ว
-- **พบใน:** [[2026-11-19-ai-governance-map-6-layers]]
+- **พบใน:** [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-03-ontology-connective-tissue-agentic-ai]]
 
 ## Tenant isolation
 - **ความหมาย:** แยกข้อมูลของลูกค้าหรือหน่วยงานแต่ละรายไม่ให้ปนกัน
 - **อธิบายแบบง่าย:** ตู้เซฟแยกตามลูกค้า
 - **กับดัก:** ใช้ index เดียวแล้วกรองด้วย metadata
-- **พบใน:** [[2026-11-19-ai-governance-map-6-layers]]
+- **พบใน:** [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-02-eight-ai-risks-cto-owners]]
 
 ## Tamper-proof audit trail
 - **ความหมาย:** log ที่เพิ่มได้อย่างเดียว แก้หรือลบไม่ได้ และตรวจได้ว่าถูกแก้หรือไม่
@@ -2221,7 +2221,7 @@
 - **ความหมาย:** ตัวกลางที่ทุกคำขอไปยังโมเดลต้องผ่าน ทำหน้าที่ identity, policy/DLP, routing, budget, fallback, guardrail, telemetry
 - **อธิบายแบบง่าย:** ด่านศุลกากรของสนามบิน
 - **กับดัก:** คิดว่าเป็นแค่ proxy ส่งต่อ
-- **พบใน:** [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]]
+- **พบใน:** [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
 
 ## Agent gateway
 - **ความหมาย:** ตัวกลางที่คุมการเรียกเครื่องมือของ agent (MCP, A2A) ตัวตน สิทธิ์ การมอบหมาย และการอนุมัติ
@@ -2288,7 +2288,7 @@
 - **อธิบายแบบง่าย:** แบ่งสินค้าในร้านเป็นของขายดีขายสม่ำเสมอ กับของนาน ๆ ขายที
 - **ความหมายเชิงธุรกิจ:** ตั้งนโยบายสต็อกและวิธีพยากรณ์ต่างกันตามกลุ่ม
 - **กับดัก:** ใช้เกณฑ์ตัดแบ่งชุดเดียวทุกหมวดสินค้า
-- **พบใน:** [[2026-11-20-supply-chain-ai-three-tiers]]
+- **พบใน:** [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-02-data-analyst-portfolio-retail-data-science]]
 
 ## ASN (Advance shipping notice)
 - **ความหมาย:** ข้อมูลแจ้งล่วงหน้าจากผู้ส่งว่าของอะไร เท่าไร มาเมื่อไร
@@ -2351,7 +2351,7 @@
 - **อธิบายแบบง่าย:** ร้านจะทำน้ำซุปเองหรือใช้ซุปจากครัวกลาง
 - **ความหมายเชิงธุรกิจ:** กันการลงทุนซ้ำ และเลือกลงทุนในจุดที่แข่งขันได้
 - **กับดัก:** ตัดสินตามความชอบของแต่ละทีม ไม่มีเกณฑ์กลาง
-- **พบใน:** [[2026-11-20-ea-enabled-ai-architecture-overview]]
+- **พบใน:** [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-01-assess-before-building-ai-agent]]
 
 ## Political architecture
 - **ความหมาย:** โครงของงบ อำนาจ อิทธิพล แรงจูงใจ ความเป็นเจ้าของ และความสัมพันธ์ ที่กำหนดว่าการตัดสินใจจะเกิดจริงไหม
@@ -2393,7 +2393,7 @@
 - **อธิบายแบบง่าย:** ร้านกาแฟจำออร์เดอร์ประจำ ไม่ต้องอธิบายใหม่ทุกวัน
 - **ความหมายเชิงธุรกิจ:** ลดต้นทุนและเวลาของส่วนที่ส่งซ้ำ เช่น system prompt และ schema
 - **กับดัก:** วางส่วนที่เปลี่ยนบ่อยไว้หน้า prompt จนแคชไม่ติด
-- **พบใน:** [[2026-11-20-ai-agent-cost-context-engineering]]
+- **พบใน:** [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-agentic-memory-short-long-term]]
 
 ## Dynamic tool loading
 - **ความหมาย:** เปิดเฉพาะ schema ของเครื่องมือที่งานนี้น่าจะใช้ แทนการส่งทุกตัวทุกครั้ง
@@ -2428,7 +2428,7 @@
 - **อธิบายแบบง่าย:** สมุดจดว่าอะไรอาจพัง ใครดูแล
 - **ความหมายเชิงธุรกิจ:** เครื่องมือให้ผู้บริหารตัดสินใจเรื่องความเสี่ยงได้จากที่เดียว
 - **กับดัก:** ทำครั้งเดียวตอนเริ่มโครงการแล้วไม่เปิดอีก
-- **พบใน:** [[2026-11-23-project-risk-five-questions-act-deadline]]
+- **พบใน:** [[2026-11-23-project-risk-five-questions-act-deadline]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
 
 ## Warning trigger
 - **ความหมาย:** สัญญาณที่บอกเจ้าของว่าถึงเวลาลงมือตามแผนรับมือ
@@ -2449,7 +2449,7 @@
 - **อธิบายแบบง่าย:** ติดกันขโมยแล้ว แต่ยังมีโอกาสโดนอยู่บ้าง
 - **ความหมายเชิงธุรกิจ:** บอกว่าต้องยอมรับหรือทำอะไรเพิ่ม
 - **กับดัก:** คิดว่ารับมือแล้วเท่ากับหมดความเสี่ยง
-- **พบใน:** [[2026-11-23-project-risk-five-questions-act-deadline]]
+- **พบใน:** [[2026-11-23-project-risk-five-questions-act-deadline]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
 
 ## Expected monetary value (EMV)
 - **ความหมาย:** โอกาสเกิด × ผลกระทบเป็นเงิน ใช้เทียบค่ารับมือ
@@ -2540,14 +2540,14 @@
 - **อธิบายแบบง่าย:** โกดังที่ของทุกชิ้นติดป้ายวางบนชั้นแล้ว
 - **ความหมายเชิงธุรกิจ:** ตัวเลขรายงานตรงกันทั้งองค์กร
 - **กับดัก:** ใส่ข้อมูลไม่เป็นตาราง (รูป เอกสาร) ไม่ได้หรือแพง
-- **พบใน:** [[2026-11-23-data-modelling-architecture-wheel]]
+- **พบใน:** [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## Data lake
 - **ความหมาย:** ที่เก็บข้อมูลดิบทุกชนิดราคาถูกบน object storage ใส่โครงตอนอ่าน
 - **อธิบายแบบง่าย:** ห้องเก็บของที่โยนทุกอย่างเข้าไปก่อน ค่อยจัดตอนใช้
 - **ความหมายเชิงธุรกิจ:** เก็บได้มาก ถูก รองรับ ML
 - **กับดัก:** ไม่มี catalog จนกลายเป็น data swamp
-- **พบใน:** [[2026-11-23-data-modelling-architecture-wheel]]
+- **พบใน:** [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## Schema-on-read
 - **ความหมาย:** กำหนดโครงสร้างข้อมูลตอนอ่าน ไม่ใช่ตอนเขียน
@@ -2568,14 +2568,14 @@
 - **อธิบายแบบง่าย:** กฎจราจรที่แยกจักรยาน รถเก๋ง และรถบรรทุกสารเคมีออกจากกัน
 - **ความหมายเชิงธุรกิจ:** บริษัทไทยที่ให้บริการ AI ในตลาด EU ต้องปฏิบัติตาม
 - **กับดัก:** อ้างกำหนดการเดิม ทั้งที่ AI Omnibus เลื่อนกฎ high-risk (Annex III) ไปเป็น 2 ธ.ค. 2027
-- **พบใน:** [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-ai-governance-target-operating-model]]
+- **พบใน:** [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
 
 ## ISO/IEC 42001
 - **ความหมาย:** มาตรฐานระบบบริหาร AI (AI management system) ที่รับรองได้
 - **อธิบายแบบง่าย:** คล้าย ISO 9001 แต่ใช้กับการบริหาร AI
 - **ความหมายเชิงธุรกิจ:** แสดงต่อคู่ค้าว่ามีระบบดูแล AI ที่ตรวจสอบได้
 - **กับดัก:** ได้ใบรับรองแล้วคิดว่า agent ทุกตัวปลอดภัย
-- **พบใน:** [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-governance-target-operating-model]]
+- **พบใน:** [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-03-data-governance-to-ai-governance]]
 
 ## OWASP Top 10 (LLM / Agentic)
 - **ความหมาย:** รายการความเสี่ยงหลักของแอป LLM (ฉบับ 2025) และของ agentic application (ฉบับ 2026 ออก ธ.ค. 2025)
@@ -2603,7 +2603,7 @@
 - **อธิบายแบบง่าย:** ตื๊อพนักงานจนยอมทำเรื่องที่ห้าม
 - **ความหมายเชิงธุรกิจ:** โมเดลตอบสิ่งที่ผิดนโยบายในนามบริษัท
 - **กับดัก:** ทดสอบแค่รอบเดียว ทั้งที่การโจมตีหลายรอบได้ผลกว่า
-- **พบใน:** [[2026-11-23-ai-red-teaming-quick-guide]]
+- **พบใน:** [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-12-01-ai-guardrails-working-layers]]
 
 ## Crescendo (multi-turn attack)
 - **ความหมาย:** การโจมตีที่ค่อย ๆ พาบทสนทนาไปทีละขั้นจนโมเดลยอม
@@ -2687,7 +2687,7 @@
 - **อธิบายแบบง่าย:** รายการที่ต้องติ๊กก่อนรับบ้าน
 - **ความหมายเชิงธุรกิจ:** ธุรกิจกับทีมพัฒนาตกลงความหมายของ "เสร็จ" ร่วมกัน
 - **กับดัก:** เขียนกว้างจนทดสอบไม่ได้
-- **พบใน:** [[2026-11-23-ai-quality-engineering-lifecycle]]
+- **พบใน:** [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-12-04-ba-60-questions-by-stage]]
 
 ## Value Realization Office (VRO)
 - **ความหมาย:** หน่วยที่ติดตามว่าประโยชน์ที่สัญญาไว้ในโครงการเกิดจริงหรือไม่ โดยมีฝ่ายการเงินรับรอง
@@ -2778,7 +2778,7 @@
 - **อธิบายแบบง่าย:** ห้องเช่าที่มีมิเตอร์น้ำไฟแยกห้อง
 - **ความหมายเชิงธุรกิจ:** ปฏิบัติตามกฎหรือออกจากตลาดได้ทันเวลา
 - **กับดัก:** ต้นทุนสูง ถ้าทำกับทุกระบบตั้งแต่วันแรก
-- **พบใน:** [[2026-11-23-board-questions-architecture-spectrum]]
+- **พบใน:** [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-03-gcc-tech-opportunities-2027]]
 
 ## Foundation runway vs innovation runway
 - **ความหมาย:** แยกงบและแผนงานฐาน (API, data model, IAM) ออกจากงานฟีเจอร์ใหม่
@@ -2792,7 +2792,7 @@
 - **อธิบายแบบง่าย:** ก่อนเปิดร้านต้องมีพ่อครัว สูตร และเตา ครบทั้งสามอย่าง
 - **ความหมายเชิงธุรกิจ:** ลดโอกาสซื้อแพลตฟอร์มแล้วไม่มีคนใช้
 - **กับดัก:** ทำแค่ช่อง Technology ให้ละเอียด อีกสองช่องเขียนลอย ๆ
-- **พบใน:** [[2026-11-23-aws-enterprise-multimodal-ai-architecture]]
+- **พบใน:** [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-12-02-judgement-work-agent-governance-controls]]
 
 ## Multimodal AI
 - **ความหมาย:** AI ที่รับข้อมูลหลายรูปแบบ: ข้อความ เอกสาร ภาพ เสียง
@@ -2848,14 +2848,14 @@
 - **อธิบายแบบง่าย:** ครัวที่ตั้งไว้ให้พ่อครัว: สูตร วัตถุดิบ อุปกรณ์ และคนชิมก่อนเสิร์ฟ เปลี่ยนพ่อครัวได้ ครัวยังอยู่
 - **ความหมายเชิงธุรกิจ:** เป็นสินทรัพย์ขององค์กรที่ควรย้ายได้เมื่อเปลี่ยนผู้ให้บริการ
 - **กับดัก:** สร้างไว้ในระบบปิดของผู้ให้บริการ ย้ายไม่ได้
-- **พบใน:** [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+- **พบใน:** [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 
 ## Subagent
 - **ความหมาย:** AI ตัวย่อยที่รับงานเฉพาะทางจาก AI หลัก เช่น ค้นข้อมูล เขียน ตรวจ
 - **อธิบายแบบง่าย:** หัวหน้างานที่แบ่งงานให้ลูกทีมแต่ละคนถนัดคนละเรื่อง
 - **ความหมายเชิงธุรกิจ:** งานซับซ้อนแบ่งได้ แต่ต้นทุนและจุดผิดพลาดเพิ่ม
 - **กับดัก:** ใช้หลายตัวทั้งที่ตัวเดียวพอ
-- **พบใน:** [[2026-11-23-nine-ai-concepts-before-buying]]
+- **พบใน:** [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-ai-skills-context-engineering-data-architecture]]
 
 ## Token
 - **ความหมาย:** หน่วยย่อยของข้อความที่ AI อ่านและเขียน และเป็นหน่วยคิดเงิน
@@ -2960,14 +2960,14 @@
 - **อธิบายแบบง่าย:** ใบสั่งโต๊ะเดียวกันเสียบรางเดียวกัน
 - **ความหมายเชิงธุรกิจ:** รักษาลำดับข้อความของลูกค้าแต่ละราย
 - **กับดัก:** ลูกค้ารายใหญ่รายเดียวทำ partition ร้อน
-- **พบใน:** [[2026-11-23-kafka-llm-event-driven-backbone]]
+- **พบใน:** [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-kafka-consumption-patterns]]
 
 ## Share group (Queues for Kafka)
 - **ความหมาย:** consumer หลายตัวรับงานจาก partition เดียวกันได้แบบคิวงาน (KIP-932)
 - **อธิบายแบบง่าย:** พ่อครัวหลายคนช่วยกันหยิบใบสั่งจากรางเดียว
 - **ความหมายเชิงธุรกิจ:** ขยาย worker LLM ได้มากกว่าจำนวน partition
 - **กับดัก:** ไม่รับประกันลำดับแบบ consumer group ปกติ · production-ready ตั้งแต่ Kafka 4.2
-- **พบใน:** [[2026-11-23-kafka-llm-event-driven-backbone]]
+- **พบใน:** [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-kafka-consumption-patterns]]
 
 ## Fan-out pattern
 - **ความหมาย:** event เดียวกระตุ้นหลายงานที่ทำขนานกัน
@@ -3044,7 +3044,7 @@
 - **อธิบายแบบง่าย:** ระบบดับเพลิงที่ต้องมีทุกชั้นของอาคาร
 - **ความหมายเชิงธุรกิจ:** ถ้าเติมทีหลัง ต้องแก้ทุกชั้น
 - **กับดัก:** ให้ทีมเดียวรับผิดชอบทั้งหมดโดยไม่มีมาตรฐานกลาง
-- **พบใน:** [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+- **พบใน:** [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-02-ea-reference-model-cj-express]]
 
 ## DAMA-DMBOK
 - **ความหมาย:** Data Management Body of Knowledge ของ DAMA International แบ่งงานจัดการข้อมูลเป็น 11 knowledge areas มี data governance อยู่กลาง ฉบับปัจจุบัน 2 Revised (2024); 3.0 อยู่ระหว่างพัฒนา
@@ -3063,12 +3063,14 @@
 - **อธิบายแบบง่าย:** เจ้าของบ้านตัดสินว่าห้องไหนใช้ทำอะไร แม่บ้านดูแลทุกวัน ช่างดูแลไฟและน้ำ
 - **กับดัก:** ให้ IT เป็น owner, steward ที่ไม่มีเวลาจริง
 - โน้ต: [[2026-11-24-data-governance-14-topics-ai-era]]
+- **พบใน:** [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
 
 ## Data quality dimensions
 - **ความหมาย:** 6 มิติของ DAMA UK (2013): accuracy · completeness · consistency · timeliness · uniqueness · validity — ใช้เป็นภาษากลางของ DQ rule
 - **อธิบายแบบง่าย:** ตรวจใบเสร็จ: ตัวเลขถูก ครบทุกช่อง ตรงกับสมุดบัญชี มาทันเวลา ไม่ซ้ำ รูปแบบถูก
 - **กับดัก:** ตรวจที่ dashboard ปลายทางแทนตอนข้อมูลเข้า
 - โน้ต: [[2026-11-24-data-governance-14-topics-ai-era]]
+- **พบใน:** [[2026-12-01-data-engineering-vs-ai-engineering]]
 
 ## Data literacy
 - **ความหมาย:** ความสามารถอ่าน ถาม และใช้ข้อมูลตัดสินใจ — ยุค AI เพิ่มการรู้ว่า AI ตอบจากอะไรและตรวจคำตอบเป็น
@@ -3093,6 +3095,7 @@
 - **อธิบายแบบง่าย:** ห้องสมุดที่มีบรรณารักษ์ — หนังสือเก่าถูกถอนออก ห้องเอกสารลับต้องมีบัตร
 - **กับดัก:** โยนทั้ง SharePoint เข้า vector store สิทธิ์และเวอร์ชันหายตั้งแต่วันแรก
 - โน้ต: [[2026-11-24-data-governance-14-topics-ai-era]]
+- **พบใน:** [[2026-12-03-ontology-knowledge-layer-answer-path]]
 
 ## AI-ready data
 - **ความหมาย:** ข้อมูลที่พร้อมสำหรับ AI use case ที่ระบุ — Gartner มองว่าความพร้อมขึ้นกับ use case ไม่ใช่คะแนนรวมขององค์กร; Gartner (ก.พ. 2025) คาดว่าจนถึงปี 2026 องค์กรจะทิ้ง 60% ของโครงการ AI ที่ไม่มีข้อมูลพร้อมรองรับ
@@ -3123,6 +3126,7 @@
 - **อธิบายแบบง่าย:** ตรวจสุขภาพประจำ แต่ถี่กว่า
 - **กับดัก:** วัดแต่ไม่มีใครรับผิดชอบเมื่อคะแนนตก
 - โน้ต: [[2026-11-24-ai-build-order-pilot-production-scale]]
+- **พบใน:** [[2026-12-01-controlling-hallucinations-agentic-ai]]
 
 ## Definition of done (ต่อชั้น AI)
 - **ความหมาย:** เกณฑ์ที่วัดได้ว่าชั้นหนึ่งของระบบ AI เสร็จแล้ว เช่น knowledge base: แหล่งที่ถูกอยู่ใน top 5 สำหรับ 90% ของคำถามทดสอบ
@@ -3141,6 +3145,7 @@
 - **อธิบายแบบง่าย:** ล็อกเกอร์ที่ใส่ของซ้ำได้ แต่เปิดได้เฉพาะเจ้าของ
 - **กับดัก:** cache ตามข้อความคำถามอย่างเดียว
 - โน้ต: [[2026-11-24-fifteen-ai-layers-what-breaks]]
+- **พบใน:** [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 
 ## Vibe coding
 - **ความหมาย:** สร้างซอฟต์แวร์ด้วยการ prompt และโค้ดที่ AI เขียนเป็นหลัก (prompt → generate → iterate) เน้นเร็ว มักไม่อ่านโค้ด — Karpathy ตั้งคำนี้ ก.พ. 2025
@@ -3219,6 +3224,7 @@
 - **อธิบายแบบง่าย:** หมวดสินค้าในห้าง อาหาร → ขนม → ขนมขบเคี้ยว
 - **กับดัก:** เรียกต้นไม้หมวดหมู่ว่า ontology
 - โน้ต: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]]
+- **พบใน:** [[2026-12-01-semantic-model-ontology-knowledge-graph]]
 
 ## Reasoner
 - **ความหมาย:** ซอฟต์แวร์ที่อนุมานข้อเท็จจริงใหม่จากกฎใน ontology (เช่น OWL) และจับ record ที่ผิดกฎ
@@ -3315,12 +3321,14 @@
 - **อธิบายแบบง่าย:** คะแนนรวมว่ารถวิ่งได้ วิ่งเร็ว และไม่เสียของ
 - **กับดัก:** ใช้ OEE เป็นหลักฐานสาเหตุ
 - โน้ต: [[2026-11-24-ai-use-case-to-enterprise-architecture-steel-oee]]
+- **พบใน:** [[2026-12-02-ea-reference-model-smart-manufacturing]]
 
 ## Purdue model / IDMZ
 - **ความหมาย:** การแบ่งระดับระบบโรงงาน L0 (กระบวนการ) – L5 (องค์กร); L3.5/IDMZ คือเขตกลาง OT–IT ที่ทุกการเชื่อมต้องผ่านตัวกลางที่ควบคุม — เกี่ยวกับ ISA-95 แต่ไม่เหมือนกัน ตำแหน่งแอปต่างกันตามโรงงาน
 - **อธิบายแบบง่าย:** ผังชั้นอาคาร กับประตูรักษาความปลอดภัยระหว่างโรงงานกับสำนักงาน
 - **กับดัก:** เปิดเส้นทางตรงให้ AI ถึง PLC
 - โน้ต: [[2026-11-24-ai-use-case-to-enterprise-architecture-steel-oee]]
+- **พบใน:** [[2026-12-02-ea-reference-model-smart-manufacturing]]
 
 ## Bounded agent
 - **ความหมาย:** agent ที่ใช้ได้เฉพาะข้อมูล/เครื่องมือที่อนุมัติ เตรียมข้อเสนอได้ แต่อยู่ในข้อจำกัด — คำแนะนำ ≠ คำสั่งผลิต, สิทธิ์ API ≠ อำนาจธุรกิจ
@@ -3340,12 +3348,14 @@
 - **อธิบายแบบง่าย:** พนักงานที่พูดออกมาว่าจะทำอะไรก่อนลงมือ
 - **กับดัก:** เก็บความคิดไว้แต่ไม่มีใครอ่าน
 - โน้ต: [[2026-11-30-agentic-ai-complete-course]]
+- **พบใน:** [[2026-12-01-what-is-agentic-ai-loop]]
 
 ## Vector database / HNSW
 - **ความหมาย:** ฐานข้อมูลที่ค้นเวกเตอร์ใกล้สุดได้เร็วด้วย index แบบกราฟ (HNSW) และวัดด้วย cosine similarity — เช่น Pinecone, Weaviate, Qdrant, Chroma, Milvus, pgvector
 - **อธิบายแบบง่าย:** แผนที่พาไปหาเพื่อนบ้านใกล้สุดโดยไม่ต้องเคาะทุกบ้าน
 - **กับดัก:** คิดว่ามี vector DB แล้วคำตอบจะถูกเสมอ
 - โน้ต: [[2026-11-30-agentic-ai-complete-course]] · ดู [[glossary#Vector index / KNN]]
+- **พบใน:** [[2026-12-04-genai-databases-nine-types]]
 
 ## Agentic RAG
 - **ความหมาย:** ให้ agent ตัดสินเองว่าจะค้นเมื่อไร ค้นอะไร และค้นซ้ำกี่รอบ — retrieval เป็นเครื่องมือหนึ่ง ไม่ใช่ pipeline ตายตัว
@@ -3358,12 +3368,14 @@
 - **อธิบายแบบง่าย:** สมุดบันทึกว่าคุยอะไรกับลูกค้าแต่ละครั้ง
 - **กับดัก:** เก็บทุกอย่างโดยไม่มีนโยบายลบ (PDPA)
 - โน้ต: [[2026-11-30-agentic-ai-complete-course]]
+- **พบใน:** [[2026-12-02-agentic-memory-short-long-term]]
 
 ## Reflection (agent)
 - **ความหมาย:** agent ทบทวนว่าพลาดเพราะอะไร แล้วลองใหม่โดยใช้บทเรียนนั้น — ได้ผลดีกับงานที่ตรวจผลได้ เช่นโค้ด
 - **อธิบายแบบง่าย:** นักเรียนที่ตรวจข้อสอบตัวเองแล้วแก้
 - **กับดัก:** ทบทวนโดยไม่มีตัวตรวจผลจริง
 - โน้ต: [[2026-11-30-agentic-ai-complete-course]]
+- **พบใน:** [[2026-12-02-agentic-harness-case-study]]
 
 ## Cognitive debt (codebase)
 - **ความหมาย:** ช่องว่างระหว่างสิ่งที่ระบบทำจริงกับความเข้าใจร่วมของทีมว่าทำอย่างไรและออกแบบมาเพราะอะไร — โตเร็วขึ้นเมื่อ AI/coding agent เปลี่ยนโค้ดเร็ว (Thoughtworks Radar 15 เม.ย. 2026, Caution)
@@ -3394,6 +3406,7 @@
 - **อธิบายแบบง่าย:** สมุดบัญชีเล่มเดียวของบริษัท
 - **กับดัก:** ใช้กับ MRP/การวางแผนแบบตรงตัว
 - โน้ต: [[2026-11-30-ledger-core-erp-thought-machine]]
+- **พบใน:** [[2026-12-03-core-banking-to-ai-first-banking]]
 
 ## Headless ERP
 - **ความหมาย:** ERP ที่เปิดแกน (ledger, master data, กติกา) ผ่าน API ให้ agent และแอปใช้ โดยไม่ต้องพึ่งหน้าจอของตัวเอง
@@ -3460,6 +3473,7 @@
 - **อธิบายแบบง่าย:** บรรณารักษ์ที่ดูทั้งเนื้อหาและบัตรโยงหนังสือที่เกี่ยวกัน
 - **กับดัก:** สร้าง graph ใหญ่ก่อนมีคำถามธุรกิจชัด
 - โน้ต: [[2026-11-30-ontology-driven-ai-reference-architecture]]
+- **พบใน:** [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-03-ai-native-enterprise-h2l-ontology]]
 
 ## Knowledge-driven enterprise
 - **ความหมาย:** องค์กรที่ตัดสินใจและใช้ AI บนข้อมูลที่เชื่อมกับความหมาย ความสัมพันธ์ และบริบททางธุรกิจแล้ว
@@ -3472,6 +3486,7 @@
 - **อธิบายแบบง่าย:** ช่างที่มานั่งทำงานที่บ้านลูกค้า
 - **กับดัก:** กลายเป็นงานรับจ้างทำตามสั่งที่ไม่ขยายผล
 - โน้ต: [[2026-11-30-fde-decision-making-framework]]
+- **พบใน:** [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-03-internal-fde-team-six-layers]], [[2026-12-03-fde-vs-engineer-consultant]], [[2026-12-04-ai-shaped-organization-roles-merge]]
 
 ## Risk gate (AI)
 - **ความหมาย:** ด่านตรวจที่ระบบ AI ต้องผ่านก่อนขึ้นจริง เช่น quality, safety, performance, security, compliance
@@ -3503,6 +3518,7 @@
 - **อธิบายแบบง่าย:** แผนที่ร้อนเย็นของจุดที่ต้องซ่อม
 - **กับดัก:** คะแนนจากความรู้สึกคนเดียว ไม่มีเกณฑ์
 - โน้ต: [[2026-12-01-strategy-to-pilots-capabilities-value-streams]]
+- **พบใน:** [[2026-12-04-capability-based-budgeting]]
 
 ## Progressive capability elaboration
 - **ความหมาย:** ทำ capability ระดับบน (L1 และ L2 สำคัญ) ก่อน แล้วเติมระดับล่างเฉพาะส่วนที่ value stream หรือโครงการต้องใช้
@@ -3521,6 +3537,7 @@
 - **อธิบายแบบง่าย:** สารบัญของคู่มือการทำงาน
 - **กับดัก:** วาดละเอียดทุกกระบวนการก่อนรู้ว่าอันไหนสำคัญ
 - โน้ต: [[2026-12-01-business-model-canvas-to-processes]]
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
 
 ## Minimum Viable Business Architecture (MVBA)
 - **ความหมาย:** ภาพร่างสถาปัตยกรรมธุรกิจขั้นต่ำ เชื่อม value stream, capability (พร้อมระดับความสำคัญ), data และทีมในหน้าเดียว พอใช้ตัดสินใจ และท้าทายหรือปรับต่อได้
@@ -3551,6 +3568,7 @@
 - **อธิบายแบบง่าย:** ศูนย์ที่ช่วยทุกแผนกปรับวิธีทำงาน
 - **กับดัก:** เป็นแค่ทีมวาดแผนผังที่ไม่มีใครใช้
 - โน้ต: [[2026-12-01-bpm-center-of-excellence-framework]]
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
 
 ## BPM services portfolio
 - **ความหมาย:** รายการบริการที่ BPM CoE ให้ได้ พร้อมขอบเขต วิธีขอใช้ และการวัดผล
@@ -3653,11 +3671,2153 @@
 - **อธิบายแบบง่าย:** เขียนแล้วอ่านทวน แก้ก่อนส่ง
 - **เชิงธุรกิจ:** ลดงานผิดที่หลุดถึงลูกค้า
 - **กับดัก:** วนไม่รู้จบ หรือ check ด้วยโมเดลเดียวกันจนจับผิดไม่ได้
-- **พบใน:** [[2026-12-01-ai-theater-10-20-70-ai-native]]
+- **พบใน:** [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-03-human-ai-organization-capability-not-value]]
 
 ## Agent sandbox
 - **ความหมาย:** สภาพแวดล้อมทดลองที่ agent ลงมือได้โดยไม่กระทบระบบจริง
 - **อธิบายแบบง่าย:** ห้องซ้อมก่อนขึ้นเวที
 - **เชิงธุรกิจ:** ลองได้เร็วโดยไม่เสี่ยง
 - **กับดัก:** ข้อมูลทดสอบไม่เหมือนจริง ผลจึงหลอก
-- **พบใน:** [[2026-12-01-ai-theater-10-20-70-ai-native]]
+- **พบใน:** [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-02-agent-evolution-mcp-api-identity]]
+
+## Reuse · Adapt · Build · Acquire
+- **ความหมาย:** สี่ทางเลือกสำหรับแต่ละความสามารถ: ใช้ซ้ำ · ปรับ · สร้าง · ซื้อ
+- **อธิบายแบบง่าย:** ของในบ้าน: ใช้ต่อ ซ่อม ทำเอง หรือซื้อ
+- **เชิงธุรกิจ:** ลดการลงทุนซ้ำ
+- **กับดัก:** เลือก build เพราะทีมอยากสร้าง
+- **พบใน:** [[2026-12-01-assess-before-building-ai-agent]]
+
+## AI fitness (ของทรัพย์สินเดิม)
+- **ความหมาย:** ความพร้อมของระบบเดิมให้ AI เรียกใช้อย่างปลอดภัย
+- **อธิบายแบบง่าย:** เครื่องมือเดิมใช้กับผู้ช่วยใหม่ได้ไหม
+- **เชิงธุรกิจ:** บอกว่าต้อง adapt อะไรก่อน
+- **กับดัก:** คิดว่ามี API แล้วพร้อมเลย
+- **พบใน:** [[2026-12-01-assess-before-building-ai-agent]]
+
+## Action guardrail
+- **ความหมาย:** ด่านที่ตรวจการเรียกเครื่องมือของ AI ก่อนลงมือ: เครื่องมือที่อนุญาต สิทธิ์ และคนอนุมัติ
+- **อธิบายแบบง่าย:** ยามตรวจบัตรก่อนเข้าห้องเซิร์ฟเวอร์
+- **เชิงธุรกิจ:** กันความเสียหายจาก agent ที่ทำเกินหน้าที่
+- **กับดัก:** ตรวจแค่คำพูด ไม่ตรวจการกระทำ
+- **พบใน:** [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
+
+## Redaction
+- **ความหมาย:** ปิดบังข้อมูลอ่อนไหวในคำตอบก่อนส่ง แทนการบล็อกทั้งคำตอบ
+- **อธิบายแบบง่าย:** ใช้ปากกาดำทับเลขบัตรในเอกสาร
+- **เชิงธุรกิจ:** ตอบได้ต่อโดยไม่รั่ว
+- **กับดัก:** ปิดไม่ครบทุกรูปแบบ
+- **พบใน:** [[2026-12-01-ai-guardrails-working-layers]]
+
+## Sandbox (สำหรับ agent)
+- **ความหมาย:** สภาพแวดล้อมแยกขาด ใช้แล้วทิ้ง และถูกเฝ้าดู ที่ agent รันโค้ดและเรียกเครื่องมือ
+- **อธิบายแบบง่าย:** ตู้ดูดควันในห้องแล็บ ระเบิดก็พังแค่ในตู้
+- **ความหมายเชิงธุรกิจ:** ให้ agent ทำงานจริงได้โดยจำกัดความเสียหายต่อครั้ง
+- **กับดัก:** ใส่ key หรือเปิดเน็ตเต็มในกล่อง กล่องก็ไม่ช่วย
+- **พบใน:** [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-02-judgement-work-agent-governance-controls]]
+
+## Blast radius
+- **ความหมาย:** ขอบเขตความเสียหายเมื่อสิ่งหนึ่งพลาด
+- **อธิบายแบบง่าย:** ไฟไหม้ห้องเดียวกับไฟไหม้ทั้งตึกเพราะไม่มีประตูกันไฟ
+- **ความหมายเชิงธุรกิจ:** ใช้ตัดสินว่าต้องคุมเข้มแค่ไหน
+- **กับดัก:** วัดแค่โอกาสพลาด ไม่วัดว่าพลาดแล้วเสียเท่าไร
+- **พบใน:** [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-03-agent-policy-decision-point]]
+
+## microVM
+- **ความหมาย:** VM ขนาดเล็กที่เริ่มเร็ว มี kernel ของตัวเอง เช่น Firecracker, Kata
+- **อธิบายแบบง่าย:** ห้องพักที่มีประตูและกุญแจของตัวเอง ไม่ใช่แค่ฉากกั้น
+- **ความหมายเชิงธุรกิจ:** แยกโค้ดที่ไม่น่าไว้ใจได้แข็งแรงกว่า container
+- **กับดัก:** คิดว่า microVM แก้เรื่องเน็ตและสิทธิ์ให้เอง ซึ่งไม่ใช่
+- **พบใน:** [[2026-12-01-agentic-sandbox-pattern]]
+
+## gVisor
+- **ความหมาย:** kernel แบบ user space ที่ดัก system call ของ container ก่อนถึง kernel จริง
+- **อธิบายแบบง่าย:** พนักงานต้อนรับที่รับเรื่องแทน ไม่ให้แขกเดินเข้าห้องผู้บริหารเอง
+- **ความหมายเชิงธุรกิจ:** แยกแข็งแรงขึ้นโดยยังใช้รูปแบบ container
+- **กับดัก:** บางโปรแกรมใช้ syscall ที่ไม่รองรับ (อนุมาน)
+- **พบใน:** [[2026-12-01-agentic-sandbox-pattern]]
+
+## Ephemeral filesystem
+- **ความหมาย:** ระบบไฟล์ที่ถูกทิ้งเมื่อจบงาน
+- **อธิบายแบบง่าย:** กระดาษทดที่ทิ้งหลังสอบ
+- **ความหมายเชิงธุรกิจ:** ไม่มีของค้างให้รั่วหรือเสียถาวร
+- **กับดัก:** ทิ้งผลลัพธ์ที่ต้องเก็บไปด้วย ต้องกำหนดทางส่งออก
+- **พบใน:** [[2026-12-01-agentic-sandbox-pattern]]
+
+## Default-deny egress
+- **ความหมาย:** ปิดการออกเครือข่ายทั้งหมดเป็นค่าตั้งต้น แล้วอนุญาตเป็นรายปลายทาง
+- **อธิบายแบบง่าย:** ห้องสอบที่ห้ามโทรออก ยกเว้นเบอร์กรรมการ
+- **ความหมายเชิงธุรกิจ:** กันข้อมูลถูกส่งออกแม้ agent ถูกหลอก
+- **กับดัก:** allowlist กว้างจนไม่มีความหมาย
+- **พบใน:** [[2026-12-01-agentic-sandbox-pattern]]
+
+## AI pilot debt
+- **ความหมาย:** ทางลัดที่ทำตอน pilot แล้วต้องจ่ายคืนก่อนขึ้น production
+- **อธิบายแบบง่าย:** ผ่อนบัตรเครดิตขั้นต่ำ ดอกเบี้ยทบทุกเดือน
+- **ความหมายเชิงธุรกิจ:** ประเมินต้นทุนจริงของการไปต่อได้
+- **กับดัก:** นับเฉพาะค่าโมเดล ลืมค่าใช้หนี้
+- **พบใน:** [[2026-12-01-nine-ai-pilot-debts-fde]]
+
+## Demo-driven scope
+- **ความหมาย:** ขอบเขตงานที่ออกแบบเพื่อโชว์ผู้บริหาร ไม่ใช่เพื่องานประจำ
+- **อธิบายแบบง่าย:** บ้านตัวอย่างที่ตกแต่งสวยแต่ไม่มีท่อน้ำจริง
+- **ความหมายเชิงธุรกิจ:** ได้งบแต่ไม่ได้ผล
+- **กับดัก:** วัดความสำเร็จจากเสียงปรบมือในห้องประชุม
+- **พบใน:** [[2026-12-01-nine-ai-pilot-debts-fde]]
+
+## User shadowing
+- **ความหมาย:** การตามติดผู้ใช้จริงตลอดวันเพื่อดูว่าทำงานอย่างไร
+- **อธิบายแบบง่าย:** นักข่าวตามติดชีวิตคนหนึ่งวัน
+- **ความหมายเชิงธุรกิจ:** เจอขั้นที่เจ็บจริงแทนการเดา
+- **กับดัก:** ถามแทนการดู ได้คำตอบที่คนคิดว่าควรเป็น
+- **พบใน:** [[2026-12-01-nine-ai-pilot-debts-fde]]
+
+## SSO และ RBAC
+- **ความหมาย:** เข้าระบบครั้งเดียวด้วยบัญชีองค์กร และให้สิทธิ์ตามบทบาท
+- **อธิบายแบบง่าย:** บัตรพนักงานใบเดียวที่เปิดได้เฉพาะห้องของแผนกตัวเอง
+- **ความหมายเชิงธุรกิจ:** security อนุมัติได้ และรู้ว่าใครเห็นอะไร
+- **กับดัก:** ใช้ API key ร่วมกันทั้งทีม
+- **พบใน:** [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## Trace (LLM tracing)
+- **ความหมาย:** บันทึกทุก call ของโมเดล: input, output, เครื่องมือที่เรียก, เวลา, ต้นทุน
+- **อธิบายแบบง่าย:** กล่องดำของเครื่องบิน
+- **ความหมายเชิงธุรกิจ:** หาสาเหตุเวลาตอบผิดได้ และเทียบเวอร์ชันได้
+- **กับดัก:** เก็บ trace ที่มีข้อมูลส่วนบุคคลโดยไม่ปิดบัง
+- **พบใน:** [[2026-12-01-nine-ai-pilot-debts-fde]]
+
+## Runbook
+- **ความหมาย:** คู่มือการดูแลระบบ: ทำอะไรเมื่อเกิดอะไร ใครรับผิดชอบ
+- **อธิบายแบบง่าย:** คู่มือรถที่บอกว่าไฟเตือนนี้ต้องทำอะไร
+- **ความหมายเชิงธุรกิจ:** ส่งมอบได้โดยไม่ต้องพึ่งคนสร้าง
+- **กับดัก:** เขียนครั้งเดียวไม่อัปเดต
+- **พบใน:** [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-03-internal-fde-team-six-layers]]
+
+## ACMM (Architecture Capability Maturity Model)
+- **ความหมาย:** โมเดลประเมินความ maturity ของงาน EA จาก US Department of Commerce มี 6 ระดับ × 9 องค์ประกอบ
+- **อธิบายแบบง่าย:** ใบประเมินผลการเรียนที่ให้เกรดแยกทีละวิชา
+- **ความหมายเชิงธุรกิจ:** เห็นว่าทีม EA อ่อนเรื่องไหน เช่น ผู้บริหารไม่มีส่วนร่วม
+- **กับดัก:** ใช้ชื่อระดับต่างเวอร์ชันปนกัน
+- **พบใน:** [[2026-12-01-five-ways-assess-ea-maturity]]
+
+## EAVF (Enterprise Architecture Value Framework)
+- **ความหมาย:** กรอบจัดประเภทประโยชน์และต้นทุนของ EA ตามมุม Balanced Scorecard และกิจกรรม EA
+- **อธิบายแบบง่าย:** ตารางแยกรายรับรายจ่ายตามหมวด
+- **ความหมายเชิงธุรกิจ:** พูดเรื่องคุณค่าของ EA ในภาษาผู้บริหาร
+- **กับดัก:** คิดว่าให้คะแนนได้เอง ต้องมีตัววัดประกอบ
+- **พบใน:** [[2026-12-01-five-ways-assess-ea-maturity]]
+
+## OMB EAAF
+- **ความหมาย:** กรอบประเมิน EA ของหน่วยงานรัฐบาลกลางสหรัฐ v3.1 (2009) ใน 3 ด้าน Completion · Use · Results
+- **อธิบายแบบง่าย:** สามคำถามตรวจการบ้าน: ทำเสร็จไหม เอาไปใช้ไหม ได้ผลไหม
+- **ความหมายเชิงธุรกิจ:** ใช้เป็นคำถามตั้งต้นทบทวนงาน EA
+- **กับดัก:** เอกสารเก็บเข้าคลังแล้ว ไม่ใช่มาตรฐานปัจจุบัน
+- **พบใน:** [[2026-12-01-five-ways-assess-ea-maturity]]
+
+## EA maturity stages (Ross, Weill, Robertson)
+- **ความหมาย:** สี่ขั้นการโตของสถาปัตยกรรมองค์กร: Business silos → Standardised technology → Optimised core → Business modularity
+- **อธิบายแบบง่าย:** บ้านต่อเติมทีละห้อง → วางระบบไฟน้ำกลาง → ห้องหลักมาตรฐาน → ห้องโมดูลถอดเปลี่ยนได้
+- **ความหมายเชิงธุรกิจ:** บอกว่าองค์กรพร้อมรับความคล่องตัวแค่ไหน
+- **กับดัก:** ข้ามขั้นได้ยาก (ผู้เขียนหนังสือเชื่อว่าข้ามไม่ได้)
+- **พบใน:** [[2026-12-01-five-ways-assess-ea-maturity]]
+
+## Evidence-based assessment
+- **ความหมาย:** การประเมินที่ให้คะแนนจากหลักฐานตามตัวชี้วัดที่ตกลงไว้ก่อน
+- **อธิบายแบบง่าย:** กรรมการให้คะแนนจากผลงานที่ส่ง ไม่ใช่จากคำบอกเล่า
+- **ความหมายเชิงธุรกิจ:** ตัวเลขเชื่อถือได้และเทียบข้ามรอบได้
+- **กับดัก:** เปลี่ยนมาตรฐานหลักฐานกลางทาง
+- **พบใน:** [[2026-12-01-five-ways-assess-ea-maturity]]
+
+## Delivery Core
+- **ความหมาย:** แกนกลางที่กำหนดทิศการส่งมอบรายวัน: Product Owner + Project Manager + Scrum Master
+- **อธิบายแบบง่าย:** กัปตัน ต้นหน และหัวหน้าช่างของเรือ
+- **ความหมายเชิงธุรกิจ:** รู้ว่าใครตัดสินเรื่องอะไรในแต่ละวัน
+- **กับดัก:** PO กับ PM เป็นเจ้าของเรื่องเดียวกัน
+- **พบใน:** [[2026-12-01-enterprise-agile-delivery-model]]
+
+## Scrum accountabilities
+- **ความหมาย:** สามความรับผิดชอบใน Scrum Guide 2020: Product Owner · Scrum Master · Developers ไม่มีทีมย่อยหรือลำดับชั้น
+- **อธิบายแบบง่าย:** ทีมฟุตบอลที่มีโค้ช กัปตัน และผู้เล่น
+- **ความหมายเชิงธุรกิจ:** ไม่ต้องสร้างตำแหน่งใหม่ แต่ต้องมีคนรับผิดชอบสามด้านนี้
+- **กับดัก:** เอาชื่อตำแหน่งมาแทนความรับผิดชอบ
+- **พบใน:** [[2026-12-01-enterprise-agile-delivery-model]]
+
+## Change enablement
+- **ความหมาย:** แนวปฏิบัติ ITIL 4 (แทน change management เดิม) ที่ให้ change authority ตามความเสี่ยง ไม่ต้องผ่าน CAB ทุกเรื่อง
+- **อธิบายแบบง่าย:** เปลี่ยนหลอดไฟไม่ต้องขออนุญาต แต่ต่อเติมบ้านต้องขอ
+- **ความหมายเชิงธุรกิจ:** release เล็กและเสี่ยงต่ำเร็วขึ้น
+- **กับดัก:** เก็บ CAB ไว้กับทุก release
+- **พบใน:** [[2026-12-01-enterprise-agile-delivery-model]]
+
+## Hypercare
+- **ความหมาย:** ช่วงดูแลเข้มหลังขึ้นระบบจริง ทีมสร้างยังอยู่ช่วย operations
+- **อธิบายแบบง่าย:** หมอนัดตรวจถี่หลังผ่าตัด
+- **ความหมายเชิงธุรกิจ:** ลดเหตุขัดข้องช่วงแรก
+- **กับดัก:** ไม่กำหนดวันจบ ทีมสร้างติดอยู่ตลอด
+- **พบใน:** [[2026-12-01-enterprise-agile-delivery-model]]
+
+## PIR (Post-Implementation Review)
+- **ความหมาย:** ทบทวนหลังขึ้นระบบว่าได้ผลตามเป้าไหม เรียนรู้อะไร
+- **อธิบายแบบง่าย:** ประชุมสรุปหลังจัดงาน
+- **ความหมายเชิงธุรกิจ:** ปิดโครงการพร้อมบทเรียนและผลจริง
+- **กับดัก:** ทำเป็นพิธี ไม่มีตัวเลข
+- **พบใน:** [[2026-12-01-enterprise-agile-delivery-model]]
+
+## Key-person dependency
+- **ความหมาย:** ความเสี่ยงที่งานพึ่งคนสำคัญคนเดียว
+- **อธิบายแบบง่าย:** ร้านที่มีพ่อครัวทำสูตรลับได้คนเดียว
+- **ความหมายเชิงธุรกิจ:** หยุดชะงักเมื่อคนนั้นไม่อยู่
+- **กับดัก:** ไม่วัด ไม่มีแผนสำรอง
+- **พบใน:** [[2026-12-01-enterprise-agile-delivery-model]]
+
+## Graph traversal
+- **ความหมาย:** การไล่ตามเส้นความสัมพันธ์ในกราฟหลายทอดเพื่อหาบริบท
+- **อธิบายแบบง่าย:** ไล่ดูสายเครือญาติจากพ่อไปปู่ไปลุง
+- **ความหมายเชิงธุรกิจ:** ตอบคำถามข้ามระบบได้ เช่น ปัญหาผู้ผลิตกระทบลูกค้าคนไหน
+- **กับดัก:** ไล่ไกลเกินจนได้บริบทที่ไม่เกี่ยว
+- **พบใน:** [[2026-12-01-semantic-model-ontology-knowledge-graph]]
+
+## Governed semantic foundation
+- **ความหมาย:** ฐานความหมายที่มีเจ้าของ เวอร์ชัน และการกำกับ รวม semantic model, ontology และ knowledge graph
+- **อธิบายแบบง่าย:** พจนานุกรมราชบัณฑิตที่มีคณะกรรมการดูแล
+- **ความหมายเชิงธุรกิจ:** AI และคนใช้ความหมายเดียวกัน และรู้ว่าใครเปลี่ยนอะไร
+- **กับดัก:** สร้างแล้วไม่มีเจ้าของดูแลต่อ
+- **พบใน:** [[2026-12-01-semantic-model-ontology-knowledge-graph]]
+
+## Trusted metric
+- **ความหมาย:** ตัวชี้วัดที่มีนิยามเดียว เจ้าของเดียว และคำนวณเหมือนกันทุกช่องทาง
+- **อธิบายแบบง่าย:** ตาชั่งกลางของตลาดที่ทุกร้านใช้
+- **ความหมายเชิงธุรกิจ:** ไม่ต้องเถียงว่าตัวเลขไหนถูก
+- **กับดัก:** แต่ละทีมสร้างสูตรเองใน Excel
+- **พบใน:** [[2026-12-01-semantic-model-ontology-knowledge-graph]]
+
+## Exit condition (agent loop)
+- **ความหมาย:** เงื่อนไขที่ให้ agent ออกจากวง: บรรลุเป้า ติดขัดต้องส่งคน หรือถึงเพดานรอบ/เวลา/งบ
+- **อธิบายแบบง่าย:** กติกาว่าการแข่งจบเมื่อไร: ครบเวลา หรือมีคนชนะ
+- **ความหมายเชิงธุรกิจ:** กันวงไม่จบและต้นทุนบาน
+- **กับดัก:** มีแค่ "goal met" แต่ไม่มีเพดาน
+- **พบใน:** [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-02-agentic-harness-case-study]]
+
+## Escalation to human
+- **ความหมาย:** การส่งเรื่องให้คนตัดสินเมื่อ agent ติดสิทธิ์ ข้อมูลมีปัญหา หรือต้องอนุมัติ แล้วกลับมาทำต่อ
+- **อธิบายแบบง่าย:** พนักงานใหม่ไปถามหัวหน้าเมื่อเจอเรื่องเกินอำนาจ
+- **ความหมายเชิงธุรกิจ:** ความเสี่ยงสูงมีคนรับผิดชอบ
+- **กับดัก:** ส่งคนบ่อยจนคนกดผ่านโดยไม่อ่าน
+- **พบใน:** [[2026-12-01-what-is-agentic-ai-loop]]
+
+## Hallucination
+- **ความหมาย:** คำตอบที่โมเดลสร้างขึ้นดูน่าเชื่อแต่ไม่ตรงกับข้อเท็จจริงหรือแหล่งที่ให้
+- **อธิบายแบบง่าย:** คนที่ตอบทุกคำถามอย่างมั่นใจแม้ไม่รู้
+- **ความหมายเชิงธุรกิจ:** agent ลงมือตามคำตอบที่ผิด
+- **กับดัก:** คิดว่าเปลี่ยนโมเดลแล้วจะหายเอง
+- **พบใน:** [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-01-data-engineering-vs-ai-engineering]]
+
+## Abstention (ask or abstain)
+- **ความหมาย:** การให้ agent ถามกลับหรืองดตอบเมื่อความมั่นใจต่ำกว่าเกณฑ์
+- **อธิบายแบบง่าย:** พนักงานใหม่ถามหัวหน้าแทนการเดา
+- **ความหมายเชิงธุรกิจ:** ลดคำตอบผิดอย่างมั่นใจ
+- **กับดัก:** ตั้งเกณฑ์สูงจนถามทุกเรื่อง ผู้ใช้รำคาญ
+- **พบใน:** [[2026-12-01-controlling-hallucinations-agentic-ai]]
+
+## Claim verification
+- **ความหมาย:** การตรวจข้ออ้างแต่ละข้อในคำตอบด้วยเครื่องมือ ฐานข้อมูล หรือ schema
+- **อธิบายแบบง่าย:** ตรวจยอดเงินในระบบก่อนบอกลูกค้า
+- **ความหมายเชิงธุรกิจ:** ตัวเลขที่ตอบถูกต้องตามระบบจริง
+- **กับดัก:** ตรวจแค่รูปแบบ ไม่ตรวจค่า
+- **พบใน:** [[2026-12-01-controlling-hallucinations-agentic-ai]]
+
+## Faithfulness
+- **ความหมาย:** สัดส่วนที่คำตอบตรงกับแหล่งที่ดึงมา ไม่เติมเกิน
+- **อธิบายแบบง่าย:** สรุปรายงานโดยไม่ใส่สิ่งที่รายงานไม่ได้พูด
+- **ความหมายเชิงธุรกิจ:** ตัวชี้วัดคุณภาพ RAG ที่ติดตามรายวันได้
+- **กับดัก:** ตรงกับแหล่ง แต่แหล่งล้าสมัย
+- **พบใน:** [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## Gold set
+- **ความหมาย:** ชุดคำถามพร้อมคำตอบที่ถูก ใช้ทดสอบทุกเวอร์ชันก่อนปล่อย
+- **อธิบายแบบง่าย:** ข้อสอบมาตรฐานที่ทุกรุ่นต้องผ่าน
+- **ความหมายเชิงธุรกิจ:** กันไม่ให้ปล่อยเวอร์ชันที่แย่ลง
+- **กับดัก:** ชุดเล็กหรือเก่าจนไม่สะท้อนผู้ใช้จริง
+- **พบใน:** [[2026-12-01-controlling-hallucinations-agentic-ai]]
+
+## DataOps
+- **ความหมาย:** แนวปฏิบัติดูแล data pipeline ใน production: เฝ้าความสด ปริมาณ แจ้งเตือน และเติมข้อมูลย้อนหลัง
+- **อธิบายแบบง่าย:** ฝ่ายควบคุมคุณภาพของสายพานวัตถุดิบ
+- **ความหมายเชิงธุรกิจ:** รายงานและ AI ได้ข้อมูลตรงเวลาและครบ
+- **กับดัก:** มี alert เยอะจนไม่มีใครดู
+- **พบใน:** [[2026-12-01-data-engineering-vs-ai-engineering]]
+
+## Freshness SLA
+- **ความหมาย:** ข้อตกลงว่าข้อมูลต้องอัปเดตภายในเวลาเท่าไร
+- **อธิบายแบบง่าย:** ขนมปังต้องอบใหม่ทุกเช้า
+- **ความหมายเชิงธุรกิจ:** รู้ว่าตัวเลขที่เห็นเป็นของเมื่อไร
+- **กับดัก:** ตั้ง SLA แต่ไม่วัด
+- **พบใน:** [[2026-12-01-data-engineering-vs-ai-engineering]]
+
+## Backfill
+- **ความหมาย:** การโหลดหรือคำนวณข้อมูลย้อนหลังหลังแก้ปัญหา
+- **อธิบายแบบง่าย:** กรอกบัญชีย้อนหลังวันที่ลืมจด
+- **ความหมายเชิงธุรกิจ:** รายงานย้อนหลังกลับมาถูกต้อง
+- **กับดัก:** backfill แล้วลืม re-index ให้ AI
+- **พบใน:** [[2026-12-01-data-engineering-vs-ai-engineering]]
+
+## Silent failure
+- **ความหมาย:** ความผิดพลาดที่ไม่มี error หรือ alert ทำให้ไม่มีใครรู้
+- **อธิบายแบบง่าย:** นาฬิกาที่เดินช้าลงโดยไม่หยุด
+- **ความหมายเชิงธุรกิจ:** ตัดสินใจบนข้อมูลผิดโดยไม่รู้ตัว
+- **กับดัก:** วัดแค่ว่า job ผ่าน ไม่วัดผลลัพธ์
+- **พบใน:** [[2026-12-01-data-engineering-vs-ai-engineering]]
+
+## Agent loop failure
+- **ความหมาย:** agent วนทำซ้ำไม่จบหรือทำการกระทำผิดซ้ำ
+- **อธิบายแบบง่าย:** คนกดลิฟต์ซ้ำ ๆ ทั้งที่ลิฟต์เสีย
+- **ความหมายเชิงธุรกิจ:** ต้นทุน token และ API บาน หรือกระทำผิดหลายครั้ง
+- **กับดัก:** ไม่มีเพดานรอบหรือเวลา
+- **พบใน:** [[2026-12-01-data-engineering-vs-ai-engineering]]
+
+## Accountability without authority
+- **ความหมาย:** สภาพที่คนถูกวัดผลแต่ไม่มีสิทธิ์ตัดสินใจในเรื่องที่ทำให้เกิดผล
+- **อธิบายแบบง่าย:** ให้กัปตันรับผิดชอบเรือถึงท่า แต่ห้ามแตะพวงมาลัย
+- **ความหมายเชิงธุรกิจ:** ผลไม่เกิด และโทษกันไปมา
+- **กับดัก:** แก้ด้วยการเพิ่ม KPI แทนการเพิ่มอำนาจ
+- **พบใน:** [[2026-12-01-accountability-without-authority-ai-handoff]]
+
+## AI Handoff Date
+- **ความหมาย:** วันที่ผู้บริหารตัดสินว่าความเป็นเจ้าของการดำเนินงานของ AI use case พร้อมย้ายไปฝ่ายธุรกิจหรือยัง
+- **อธิบายแบบง่าย:** วันส่งมอบบ้านที่นัดตรวจรับ
+- **ความหมายเชิงธุรกิจ:** การโอนอำนาจมีกำหนดและมีคนตัดสิน
+- **กับดัก:** ตั้งวันแต่ไม่มีเงื่อนไข หรือเลื่อนไปเรื่อย ๆ
+- **พบใน:** [[2026-12-01-accountability-without-authority-ai-handoff]]
+
+## Handoff conditions
+- **ความหมาย:** เงื่อนไขที่ต้องครบก่อนส่งต่อ: ผลพิสูจน์แล้ว ทีมพร้อม งบอนุมัติ การเฝ้าดูและยกระดับ ผู้อนุมัติและวันทบทวน
+- **อธิบายแบบง่าย:** เช็กลิสต์ตรวจรับบ้าน
+- **ความหมายเชิงธุรกิจ:** ลดความเสี่ยงส่งต่อแล้วระบบถูกทิ้ง
+- **กับดัก:** นับแค่เงื่อนไขทางเทคนิค ลืมทีมและงบ
+- **พบใน:** [[2026-12-01-accountability-without-authority-ai-handoff]]
+
+## Transfer · Defer · Retain · Stop
+- **ความหมาย:** สี่ทางเลือกในวัน handoff: ส่งต่อ · เลื่อน · ส่วนกลางถือต่อ · หยุด
+- **อธิบายแบบง่าย:** ผลสอบ: ผ่าน · สอบซ่อม · เรียนต่อชั้นเดิม · ย้ายสาย
+- **ความหมายเชิงธุรกิจ:** ทุกผลเป็นการตัดสินใจที่ยอมรับได้
+- **กับดัก:** มีแต่ Transfer กับ Defer ไม่มีใครกล้า Stop
+- **พบใน:** [[2026-12-01-accountability-without-authority-ai-handoff]]
+
+## Short-term vs long-term memory (agent)
+- **ความหมาย:** ระยะสั้น = สิ่งที่อยู่ใน context window รอบนี้ ระยะยาว = สิ่งที่เก็บข้าม session แล้วดึงกลับมาเมื่อต้องใช้
+- **อธิบายแบบง่าย:** โต๊ะทำงานกับตู้เอกสาร
+- **ความหมายเชิงธุรกิจ:** แยกต้นทุนการคิด (ต่อรอบ) กับต้นทุนการเก็บ (สะสม)
+- **กับดัก:** คิดว่า context window ใหญ่ขึ้นแล้วไม่ต้องมี memory
+- **พบใน:** [[2026-12-02-agentic-memory-short-long-term]]
+
+## Procedural memory
+- **ความหมาย:** ความจำว่า "งานนี้ทำอย่างไร" เช่น playbook, memory.md, skill
+- **อธิบายแบบง่าย:** คู่มือปฏิบัติงานที่หัวหน้าเขียนไว้ให้คนใหม่
+- **ความหมายเชิงธุรกิจ:** ทำให้ agent ทำงานแบบเดียวกันทุกครั้ง
+- **กับดัก:** ให้ agent เขียนแก้วิธีทำงานเองโดยไม่มีคนตรวจ (CoALA ชี้ว่าเสี่ยงกว่าความจำแบบอื่น)
+- **พบใน:** [[2026-12-02-agentic-memory-short-long-term]]
+
+## Context compaction (auto-compaction)
+- **ความหมาย:** สรุปย่อประวัติใน context เมื่อใกล้เต็ม แล้วทำงานต่อด้วยฉบับย่อ
+- **อธิบายแบบง่าย:** สรุปการประชุมสามชั่วโมงเหลือหนึ่งหน้าแล้วประชุมต่อ
+- **ความหมายเชิงธุรกิจ:** งานยาวไม่ล่มเพราะ context เต็ม และต้นทุนต่อรอบไม่โตไม่จบ
+- **กับดัก:** สรุปทิ้งรายละเอียดที่ต้องใช้ภายหลัง
+- **พบใน:** [[2026-12-02-agentic-memory-short-long-term]]
+
+## Tool result clearing
+- **ความหมาย:** ลบผลของ tool call เก่า ๆ ออกจาก context เก็บไว้เฉพาะไม่กี่ครั้งล่าสุด
+- **อธิบายแบบง่าย:** ทิ้งกระดาษทดหลังได้คำตอบแล้ว
+- **ความหมายเชิงธุรกิจ:** ลด token ที่ส่งซ้ำ
+- **กับดัก:** ลบแล้วแคชส่วนนั้นใช้ไม่ได้ ต้องล้างทีละมากพอให้คุ้ม
+- **พบใน:** [[2026-12-02-agentic-memory-short-long-term]]
+
+## Just-in-time context loading
+- **ความหมาย:** ไม่โหลดทุกอย่างตั้งแต่ต้น ให้ agent ดึงข้อมูลหรือ skill เมื่อถึงขั้นที่ต้องใช้
+- **อธิบายแบบง่าย:** หยิบแฟ้มจากตู้เมื่อจะใช้ ไม่ขนมาทั้งตู้
+- **ความหมายเชิงธุรกิจ:** context เล็ก เร็ว ถูก
+- **กับดัก:** agent ไม่รู้ว่ามีอะไรให้โหลด ต้องมีรายการหรือคำอธิบายสั้นให้
+- **พบใน:** [[2026-12-02-agentic-memory-short-long-term]]
+
+## Memory maintenance
+- **ความหมาย:** การดูแลความจำระยะยาว: ลบซ้ำ อัปเดต หมดอายุ ลบเมื่อถูกขอ
+- **อธิบายแบบง่าย:** ล้างตู้เย็นทุกสัปดาห์
+- **ความหมายเชิงธุรกิจ:** ความจำไม่เน่า และทำตามกฎหมายคุ้มครองข้อมูล
+- **กับดัก:** เก็บไม่หมดอายุ ข้อมูลเก่าขัดกับใหม่
+- **พบใน:** [[2026-12-02-agentic-memory-short-long-term]]
+
+## Agile BPM
+- **ความหมาย:** การบริหารกระบวนการธุรกิจแบบทำเป็นรอบสั้น: backlog, รอบส่งมอบ, วัดผล, ปรับต่อ
+- **อธิบายแบบง่าย:** ซ่อมบ้านทีละห้องแล้วอยู่ไปด้วย แทนรื้อทั้งหลังแล้วรอปีหนึ่ง
+- **ความหมายเชิงธุรกิจ:** เห็นผลเร็ว เสี่ยงน้อยลงต่อรอบ
+- **กับดัก:** เติมคำว่า agile แต่ยังรออนุมัติเอกสารชุดใหญ่เหมือนเดิม
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
+
+## Process backlog
+- **ความหมาย:** รายการงานปรับกระบวนการที่จัดลำดับตามคุณค่า: การเปลี่ยน, quick win, โครงการปรับปรุง, งานกำกับ/ความเสี่ยง
+- **อธิบายแบบง่าย:** สมุดรายการซ่อมบ้านที่เรียงว่าห้องไหนก่อน
+- **ความหมายเชิงธุรกิจ:** งบและคนไปที่งานที่คุ้มที่สุดก่อน
+- **กับดัก:** เป็นรายการยาวไม่มีเจ้าของจัดลำดับ
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
+
+## Process increment
+- **ความหมาย:** ชิ้นการเปลี่ยนกระบวนการที่ปล่อยใช้จริงได้ในหนึ่งรอบ เช่น pilot → rollout → scale
+- **อธิบายแบบง่าย:** ลองเมนูใหม่ที่สาขาเดียวก่อนขึ้นทุกสาขา
+- **ความหมายเชิงธุรกิจ:** ลดความเสี่ยง ได้ข้อมูลจริงก่อนขยาย
+- **กับดัก:** pilot ที่ไม่มีเกณฑ์ว่าเมื่อไรขยายหรือหยุด
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
+
+## Process owner
+- **ความหมาย:** ผู้บริหารคนเดียวที่รับผิดชอบผลของกระบวนการตั้งแต่ต้นจนจบ ข้ามหลายฝ่าย
+- **อธิบายแบบง่าย:** เจ้าของร้านที่ดูทั้งร้าน ไม่ใช่แค่ครัวหรือหน้าร้าน
+- **ความหมายเชิงธุรกิจ:** มีคนตัดสินเมื่อฝ่ายต่าง ๆ เห็นต่าง
+- **กับดัก:** แต่งตั้งในนามแต่ไม่มีอำนาจตัดสินข้ามฝ่าย
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
+
+## VoC / VoP
+- **ความหมาย:** Voice of the Customer = สิ่งที่ลูกค้าต้องการ · Voice of the Process = สิ่งที่ข้อมูลผลงานกระบวนการบอก
+- **อธิบายแบบง่าย:** ฟังทั้งคำบ่นลูกค้าและดูมาตรวัดในครัว
+- **ความหมายเชิงธุรกิจ:** ตัดสินจากทั้งความต้องการและความสามารถจริง
+- **กับดัก:** ฟังแค่เสียงเดียว
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
+
+## Pleonasm
+- **ความหมาย:** การใช้คำฟุ่มเฟือย ใส่คำที่ความหมายมีอยู่แล้วในอีกคำ
+- **อธิบายแบบง่าย:** "วางแผนล่วงหน้า" "เซอร์ไพรส์ที่ไม่คาดคิด"
+- **ความหมายเชิงธุรกิจ:** ชื่อใหม่อาจไม่ได้แปลว่ามีของใหม่
+- **กับดัก:** ถกเรื่องชื่อจนลืมแก้วิธีทำ
+- **พบใน:** [[2026-12-02-agile-bpm-framework]]
+
+## Executor (agent harness)
+- **ความหมาย:** ส่วนของ harness ที่เตรียมคำสั่ง บริบท รูปแบบคำตอบ และกลยุทธ์การลองใหม่ ก่อนเรียกโมเดลแต่ละรอบ
+- **อธิบายแบบง่าย:** หัวหน้าที่สั่งงานพร้อมแบบฟอร์มและกำหนดส่ง
+- **ความหมายเชิงธุรกิจ:** คุมคุณภาพและต้นทุนของการเรียกโมเดลจากจุดเดียว
+- **กับดัก:** ใส่ทุกอย่างในคำสั่งจน context ล้น
+- **พบใน:** [[2026-12-02-agentic-harness-case-study]]
+
+## Response validation
+- **ความหมาย:** การตรวจคำตอบก่อนปล่อย: ถูก ครบ ตรงข้อกำหนด
+- **อธิบายแบบง่าย:** หัวหน้าตรวจงานก่อนส่งลูกค้า
+- **ความหมายเชิงธุรกิจ:** ลดงานผิดที่หลุดไปถึงลูกค้าหรือระบบบัญชี
+- **กับดัก:** ให้โมเดลตรวจตัวเองอย่างเดียว
+- **พบใน:** [[2026-12-02-agentic-harness-case-study]]
+
+## Retry with updated instructions (Pass 1 → Pass 2)
+- **ความหมาย:** เมื่อไม่ผ่าน เรียกโมเดลใหม่พร้อมบอกว่าผิดตรงไหนและบริบทที่อัปเดต
+- **อธิบายแบบง่าย:** ครูตรวจการบ้านแล้ววงจุดผิดให้แก้
+- **ความหมายเชิงธุรกิจ:** เพิ่มอัตราผ่านโดยไม่ต้องให้คนแก้เอง
+- **กับดัก:** ลองซ้ำด้วยคำสั่งเดิม หรือไม่มีเพดานรอบ
+- **พบใน:** [[2026-12-02-agentic-harness-case-study]]
+
+## Intrinsic vs external self-correction
+- **ความหมาย:** แก้ตัวเองจากการคิดซ้ำของโมเดลเอง เทียบกับแก้จากข้อมูลป้อนกลับภายนอก (ผลรันโค้ด เครื่องคิดเลข ระบบต้นทาง)
+- **อธิบายแบบง่าย:** ตรวจข้อสอบตัวเองในหัว กับเทียบเฉลย
+- **ความหมายเชิงธุรกิจ:** ตัวตรวจภายนอกเชื่อถือได้กว่า
+- **กับดัก:** เชื่อว่าโมเดลจะเห็นข้อผิดของตัวเองได้เสมอ
+- **พบใน:** [[2026-12-02-agentic-harness-case-study]]
+
+## Federated computational governance
+- **ความหมาย:** กติกาข้อมูลที่ตัวแทนโดเมนกับทีมกลางตกลงร่วมกัน แล้วเขียนเป็นนโยบายให้แพลตฟอร์มบังคับอัตโนมัติ
+- **อธิบายแบบง่าย:** กฎห้างที่ประตูหนีไฟล็อกเองตามเวลา ไม่ต้องให้ร้านจำ
+- **ความหมายเชิงธุรกิจ:** คุมความปลอดภัยและมาตรฐานโดยไม่ต้องตั้งด่านอนุมัติด้วยคน
+- **กับดัก:** ตั้งชื่อว่า federated แต่ยังอนุมัติด้วยมือทุกเรื่อง
+- **พบใน:** [[2026-12-02-end-to-end-data-mesh-architecture]]
+
+## Cross-domain product reuse
+- **ความหมาย:** โดเมนหนึ่งใช้ data product ของอีกโดเมนเป็นวัตถุดิบ แทนการดึงข้อมูลดิบเอง
+- **อธิบายแบบง่าย:** ร้านกาแฟซื้อขนมจากร้านเบเกอรี่ในห้างมาขายคู่กัน
+- **ความหมายเชิงธุรกิจ:** ลดท่อซ้ำและนิยามขัดกัน
+- **กับดัก:** ไม่ตกลงรหัสกลาง ทำให้เชื่อมข้อมูลไม่ได้
+- **พบใน:** [[2026-12-02-end-to-end-data-mesh-architecture]]
+
+## Data contract versioning
+- **ความหมาย:** การออกเวอร์ชันสเปกของ data product เมื่อเปลี่ยนโครงหรือความหมาย และแจ้งล่วงหน้า
+- **อธิบายแบบง่าย:** เปลี่ยนสูตรสินค้าแล้วออกฉลากรุ่นใหม่ ขายรุ่นเก่าคู่ไปช่วงหนึ่ง
+- **ความหมายเชิงธุรกิจ:** ป้องกันรายงานและโมเดลปลายทางพังกะทันหัน
+- **กับดัก:** เปลี่ยนชื่อคอลัมน์เงียบ ๆ
+- **พบใน:** [[2026-12-02-end-to-end-data-mesh-architecture]]
+
+## Common business identifier
+- **ความหมาย:** รหัสธุรกิจที่ทุกโดเมนใช้ความหมายเดียวกัน เพื่อเชื่อมข้อมูลข้ามโดเมน
+- **อธิบายแบบง่าย:** เลขที่ใบเสร็จที่ทุกแผนกในห้างอ้างถึงได้
+- **ความหมายเชิงธุรกิจ:** ทำให้ data product ต่อกันได้จริง
+- **กับดัก:** แต่ละระบบใช้รหัสลูกค้าคนละชุด
+- **พบใน:** [[2026-12-02-end-to-end-data-mesh-architecture]]
+
+## A/B testing
+- **ความหมาย:** ทดลองแบ่งกลุ่มสุ่มให้เจอสองแบบ แล้วใช้สถิติทดสอบว่าผลต่างเกิดจริงหรือบังเอิญ
+- **อธิบายแบบง่าย:** ชิมขนมสองสูตรกับลูกค้าที่สุ่มมา แล้วนับว่าสูตรไหนขายดีกว่าจริง
+- **ความหมายเชิงธุรกิจ:** ตัดสินใจเปลี่ยนหน้าเว็บหรือโปรโมชันจากหลักฐาน
+- **กับดัก:** แอบดูผลก่อนครบขนาดตัวอย่าง แล้วหยุดเมื่อเห็นผลที่ชอบ
+- **พบใน:** [[2026-12-02-data-analyst-portfolio-retail-data-science]]
+
+## RFM segmentation
+- **ความหมาย:** แบ่งลูกค้าตาม Recency (ซื้อล่าสุดเมื่อไร) Frequency (ซื้อบ่อยแค่ไหน) Monetary (ใช้เงินเท่าไร)
+- **อธิบายแบบง่าย:** แยกลูกค้าประจำ ลูกค้าหาย และลูกค้าใหม่จากใบเสร็จ
+- **ความหมายเชิงธุรกิจ:** เลือกส่งคูปองให้กลุ่มที่คุ้ม
+- **กับดัก:** ใช้กลุ่มเดิมนานเกิน ทั้งที่พฤติกรรมเปลี่ยน
+- **พบใน:** [[2026-12-02-data-analyst-portfolio-retail-data-science]]
+
+## Time-series forecasting
+- **ความหมาย:** คาดค่าในอนาคตจากข้อมูลตามเวลา โดยดูแนวโน้มและฤดูกาล
+- **อธิบายแบบง่าย:** ดูยอดขายข้าวเหนียวมะม่วงทุกปีแล้วเตรียมของก่อนหน้ามะม่วง
+- **ความหมายเชิงธุรกิจ:** วางแผนสั่งของ คน และงบ
+- **กับดัก:** ใช้ปีที่มีเหตุผิดปกติเป็นฐานโดยไม่ปรับ
+- **พบใน:** [[2026-12-02-data-analyst-portfolio-retail-data-science]]
+
+## Price elasticity
+- **ความหมาย:** ยอดขายเปลี่ยนไปกี่ % เมื่อราคาเปลี่ยน 1%
+- **อธิบายแบบง่าย:** ข้าวสารขึ้นราคาคนยังซื้อ ขนมขึ้นราคาคนเปลี่ยนยี่ห้อ
+- **ความหมายเชิงธุรกิจ:** ตั้งส่วนลดที่เพิ่มยอดโดยไม่กิน margin เกิน
+- **กับดัก:** ใช้ค่าเฉลี่ยทั้งร้าน ทั้งที่แต่ละหมวดต่างกันมาก
+- **พบใน:** [[2026-12-02-data-analyst-portfolio-retail-data-science]]
+
+## Uplift modeling
+- **ความหมาย:** ทายว่าลูกค้าคนไหนจะซื้อ "เพิ่มขึ้นเพราะ" ได้โปรโมชัน ไม่ใช่แค่ใครจะซื้อ
+- **อธิบายแบบง่าย:** ไม่แจกคูปองให้คนที่ยังไงก็ซื้ออยู่แล้ว
+- **ความหมายเชิงธุรกิจ:** ลดส่วนลดที่เสียเปล่า
+- **กับดัก:** ต้องมีข้อมูลทดลองที่มีกลุ่มควบคุม
+- **พบใน:** [[2026-12-02-data-analyst-portfolio-retail-data-science]]
+
+## Mixed-integer programming (MIP)
+- **ความหมาย:** การหาคำตอบที่ดีที่สุดภายใต้ข้อจำกัด โดยบางตัวแปรต้องเป็นจำนวนเต็ม
+- **อธิบายแบบง่าย:** จัดของลงรถให้ครบทุกสาขาโดยใช้รถน้อยที่สุด นับรถเป็นคัน
+- **ความหมายเชิงธุรกิจ:** จัดสรรสต็อก เส้นทาง และกะงาน
+- **กับดัก:** ใส่ข้อจำกัดไม่ครบ ได้คำตอบที่ทำจริงไม่ได้
+- **พบใน:** [[2026-12-02-data-analyst-portfolio-retail-data-science]]
+
+## Runtime tool discovery
+- **ความหมาย:** agent ถามระบบตอนทำงานว่ามีเครื่องมืออะไรให้ใช้ แทนการเขียนรายการไว้ล่วงหน้า
+- **อธิบายแบบง่าย:** พนักงานใหม่ดูป้ายเคาน์เตอร์บริการภายในว่าขออะไรได้บ้าง
+- **ความหมายเชิงธุรกิจ:** เพิ่มเครื่องมือใหม่โดยไม่ต้องแก้และปล่อย agent ใหม่
+- **กับดัก:** agent เห็นเครื่องมือมากเกินงาน ต้องกรองตามสิทธิ์
+- **พบใน:** [[2026-12-02-agent-evolution-mcp-api-identity]]
+
+## N + M integration
+- **ความหมาย:** ต่อ agent N ตัวกับเครื่องมือ M ตัวผ่านมาตรฐานกลาง ต้องสร้างตัวต่อ N + M แทน N × M
+- **อธิบายแบบง่าย:** ปลั๊กมาตรฐานเดียว ไม่ต้องทำสายเฉพาะทุกคู่
+- **ความหมายเชิงธุรกิจ:** ต้นทุนต่อระบบโตช้ากว่าเมื่อ agent และระบบเพิ่ม
+- **กับดัก:** ยังต้องดูแลสิทธิ์และคุณภาพของทุก server
+- **พบใน:** [[2026-12-02-agent-evolution-mcp-api-identity]]
+
+## Agent skills
+- **ความหมาย:** ชุดคำสั่ง ขั้นตอน และความรู้ที่ agent โหลดใช้เมื่อเจองานนั้น
+- **อธิบายแบบง่าย:** คู่มือปฏิบัติงานของแต่ละแผนก
+- **ความหมายเชิงธุรกิจ:** ทำให้ agent ทำงานตามวิธีขององค์กร
+- **กับดัก:** มี tool แต่ไม่มี skill agent ใช้ผิดวิธี
+- **พบใน:** [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-03-ai-native-enterprise-h2l-ontology]]
+
+## Persistent agent (heartbeat)
+- **ความหมาย:** agent ที่ตื่นตามรอบ ตรวจสภาพแวดล้อม หางาน ทำ แล้วหลับ โดยไม่ต้องมีคนสั่งทุกรอบ
+- **อธิบายแบบง่าย:** ยามที่เดินตรวจตามเวลาเอง
+- **ความหมายเชิงธุรกิจ:** ทำงานเฝ้าระวังต่อเนื่อง
+- **กับดัก:** ไม่มีเพดานงบและสิทธิ์ ทำงานผิดต่อเนื่องโดยไม่มีใครเห็น
+- **พบใน:** [[2026-12-02-agent-evolution-mcp-api-identity]]
+
+## Non-human identity (NHI)
+- **ความหมาย:** ตัวตนในระบบ IAM ของสิ่งที่ไม่ใช่คน: แอป บัญชีบริการ และ agent
+- **อธิบายแบบง่าย:** บัตรผ่านของผู้รับเหมา แยกจากบัตรพนักงาน
+- **ความหมายเชิงธุรกิจ:** ระบุได้ว่าใครหรืออะไรทำรายการ
+- **กับดัก:** ใช้ API key ร่วมกันหลายระบบ ตามรอยไม่ได้
+- **พบใน:** [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+
+## Time-bound (just-in-time) access
+- **ความหมาย:** สิทธิ์ที่ออกให้เฉพาะงานและหมดอายุเอง
+- **อธิบายแบบง่าย:** บัตรผู้มาติดต่อที่ใช้ได้ถึง 5 โมงเย็น
+- **ความหมายเชิงธุรกิจ:** ลดความเสียหายถ้าตัวตนถูกขโมย
+- **กับดัก:** ต่ออายุอัตโนมัติจนกลายเป็นสิทธิ์ถาวร
+- **พบใน:** [[2026-12-02-agent-evolution-mcp-api-identity]]
+
+## Reference model (EA)
+- **ความหมาย:** แผนภาพมาตรฐานที่บอกว่าองค์กรในอุตสาหกรรมหนึ่งประกอบด้วยชั้นและส่วนอะไร ใช้เป็นจุดตั้งต้น
+- **อธิบายแบบง่าย:** ผังอาคารแบบมาตรฐานที่สถาปนิกเอามาปรับ
+- **ความหมายเชิงธุรกิจ:** ทุกโครงการวางบนผังเดียว เห็นช่องว่างและงานซ้ำ
+- **กับดัก:** ลอกผังมาทั้งชุดโดยไม่ปรับตามธุรกิจ
+- **พบใน:** [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-02-ea-reference-model-cj-express]]
+
+## Digital thread
+- **ความหมาย:** เส้นข้อมูลที่ต่อเนื่องของชิ้นงานหรือสินค้าหนึ่งชิ้น ตั้งแต่ออกแบบ ผลิต ตรวจ จนถึงใช้งาน
+- **อธิบายแบบง่าย:** สมุดประจำตัวรถที่บันทึกทุกครั้งที่เข้าศูนย์
+- **ความหมายเชิงธุรกิจ:** ตามหาสาเหตุของเสียและเคลมได้เร็ว
+- **กับดัก:** ต่อระบบได้แต่รหัสชิ้นงานไม่ตรงกัน เส้นจึงขาด
+- **พบใน:** [[2026-12-02-ea-reference-model-smart-manufacturing]]
+
+## IT–OT convergence
+- **ความหมาย:** การทำให้ระบบสำนักงาน (ERP, MES) กับระบบควบคุมเครื่องจักรแลกข้อมูลกันได้อย่างปลอดภัย
+- **อธิบายแบบง่าย:** ประตูระหว่างสำนักงานกับพื้นที่ผลิตที่มี รปภ. ตรวจ
+- **ความหมายเชิงธุรกิจ:** ข้อมูลเครื่องจักรใช้ตัดสินใจทางธุรกิจได้
+- **กับดัก:** เปิดทางตรงจากระบบไอทีถึงเครื่องจักร
+- **พบใน:** [[2026-12-02-ea-reference-model-smart-manufacturing]]
+
+## OPC UA
+- **ความหมาย:** มาตรฐานเปิดสำหรับแลกข้อมูลอุตสาหกรรมพร้อมความหมายของข้อมูล (IEC 62541)
+- **อธิบายแบบง่าย:** ภาษากลางที่เครื่องจักรต่างยี่ห้อใช้คุยกัน
+- **ความหมายเชิงธุรกิจ:** ลดงานเขียนตัวเชื่อมเฉพาะยี่ห้อ
+- **กับดัก:** คิดว่าใช้ OPC UA แล้วความหมายข้อมูลจะตรงกันเอง
+- **พบใน:** [[2026-12-02-ea-reference-model-smart-manufacturing]]
+
+## IEC 62443
+- **ความหมาย:** ชุดมาตรฐานความปลอดภัยไซเบอร์ของระบบอัตโนมัติและควบคุมในอุตสาหกรรม แบ่งระบบเป็นโซนและช่องทางเชื่อม
+- **อธิบายแบบง่าย:** แบ่งโรงงานเป็นห้อง แต่ละห้องมีประตูและกติกาเข้าออก
+- **ความหมายเชิงธุรกิจ:** ลดความเสี่ยงที่การโจมตีฝั่งไอทีจะลามถึงสายการผลิต
+- **กับดัก:** ใช้เป็นเช็กลิสต์ครั้งเดียว ไม่ทำต่อเนื่องตลอดอายุระบบ
+- **พบใน:** [[2026-12-02-ea-reference-model-smart-manufacturing]]
+
+## On-shelf availability (OSA)
+- **ความหมาย:** สัดส่วนเวลาหรือรายการที่สินค้ามีบนชั้นให้ลูกค้าหยิบได้
+- **อธิบายแบบง่าย:** ลูกค้าเดินมาแล้วเจอของที่ตั้งใจซื้อ
+- **ความหมายเชิงธุรกิจ:** ของขาดชั้นคือยอดขายที่หายไปเงียบ ๆ
+- **กับดัก:** ดูแค่สต็อกในระบบ ของอาจอยู่หลังร้าน
+- **พบใน:** [[2026-12-02-ea-reference-model-cj-express]]
+
+## Auto-replenishment
+- **ความหมาย:** ระบบคำนวณและเสนอคำสั่งเติมสินค้าเองจากยอดขาย สต็อก และพยากรณ์
+- **อธิบายแบบง่าย:** แม่บ้านที่จดว่าของในตู้เย็นเหลือเท่าไรแล้วซื้อเติม
+- **ความหมายเชิงธุรกิจ:** ลดงานสั่งของของสาขา ลดทั้งของขาดและของเหลือ
+- **กับดัก:** ข้อมูลของเสียผิด ระบบจะสั่งผิดซ้ำทุกวัน
+- **พบใน:** [[2026-12-02-ea-reference-model-cj-express]]
+
+## Shrink
+- **ความหมาย:** ของที่หายไประหว่างทาง: หมดอายุ ชำรุด ถูกขโมย หรือบันทึกผิด
+- **อธิบายแบบง่าย:** ของในบ้านที่หายไปโดยไม่รู้ว่าไปไหน
+- **ความหมายเชิงธุรกิจ:** ต้นทุนแฝงที่กินกำไรร้านค้าปลีก
+- **กับดัก:** รวมทุกสาเหตุเป็นตัวเลขเดียว แก้ไม่ถูกจุด
+- **พบใน:** [[2026-12-02-ea-reference-model-cj-express]]
+
+## Store edge
+- **ความหมาย:** อุปกรณ์และระบบที่ทำงานในร้าน เช่น POS ตู้แช่ เซนเซอร์ และเครื่องเล็กที่ประมวลผลในร้าน
+- **อธิบายแบบง่าย:** ร้านมีสมุดบันทึกของตัวเอง ใช้ได้แม้โทรศัพท์หาสำนักงานใหญ่ไม่ติด
+- **ความหมายเชิงธุรกิจ:** ร้านขายต่อได้แม้เน็ตหลุด
+- **กับดัก:** ส่งข้อมูลซ้ำหรือหายตอนต่อใหม่
+- **พบใน:** [[2026-12-02-ea-reference-model-cj-express]]
+
+## PCI DSS
+- **ความหมาย:** มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงินที่ร้านค้าที่รับบัตรต้องทำตาม
+- **อธิบายแบบง่าย:** กติกาเก็บกุญแจตู้เซฟของร้าน
+- **ความหมายเชิงธุรกิจ:** ลดความเสี่ยงข้อมูลบัตรรั่ว
+- **กับดัก:** คิดว่าผู้ให้บริการรับบัตรรับผิดชอบแทนทั้งหมด
+- **พบใน:** [[2026-12-02-ea-reference-model-cj-express]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
+
+## AI assurance
+- **ความหมาย:** การสร้างความมั่นใจที่มีหลักฐานว่า AI หรือการควบคุมรอบมันเป็นไปตามข้อกำหนด ผ่านการวัด ประเมิน และสื่อสารผล
+- **อธิบายแบบง่าย:** บันทึกอุณหภูมิตู้เย็นและผลตรวจเชื้อของครัว
+- **ความหมายเชิงธุรกิจ:** บอกบอร์ด ลูกค้า และผู้กำกับได้ว่าทำไมไว้ใจระบบนี้
+- **กับดัก:** มีเอกสารนโยบายแต่ไม่มีหลักฐานว่าทำจริง
+- **พบใน:** [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
+
+## GRC
+- **ความหมาย:** Governance, Risk and Compliance: การทำสามเรื่องนี้ร่วมกันด้วยข้อมูลและกระบวนการชุดเดียว
+- **อธิบายแบบง่าย:** สมุดเล่มเดียวของครัว ทั้งกติกา ความเสี่ยง และกฎที่ต้องทำตาม
+- **ความหมายเชิงธุรกิจ:** ลดงานซ้ำ ทุกฝ่ายเห็นภาพเดียวกัน
+- **กับดัก:** ซื้อระบบ GRC แต่ไม่มีเจ้าของข้อมูล
+- **พบใน:** [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
+
+## Compliance
+- **ความหมาย:** การทำให้องค์กรเป็นไปตามกฎหมาย ข้อกำกับ สัญญา และนโยบายภายใน
+- **อธิบายแบบง่าย:** ทำตามกฎสาธารณสุขและใบอนุญาตร้าน
+- **ความหมายเชิงธุรกิจ:** เลี่ยงค่าปรับและการถูกสั่งหยุด
+- **กับดัก:** คิดว่าทำตามกฎครบแล้วไม่มีความเสี่ยง
+- **พบใน:** [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
+
+## Operating effectiveness
+- **ความหมาย:** การควบคุมทำงานได้จริงตลอดช่วงเวลา ไม่ใช่แค่ออกแบบไว้ดี
+- **อธิบายแบบง่าย:** มีบันทึกอุณหภูมิทุกวัน ไม่ใช่แค่มีแบบฟอร์ม
+- **ความหมายเชิงธุรกิจ:** แยกระหว่าง "มีนโยบาย" กับ "ทำตามนโยบาย"
+- **กับดัก:** ตรวจแค่เอกสารการออกแบบ
+- **พบใน:** [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
+
+## Independent assurance
+- **ความหมาย:** ความมั่นใจจากผู้ที่ไม่ได้ทำหรือออกแบบงานนั้นเอง เช่น ผู้ตรวจสอบภายในหรือภายนอก
+- **อธิบายแบบง่าย:** เจ้าหน้าที่จากข้างนอกมาตรวจครัว
+- **ความหมายเชิงธุรกิจ:** ความเห็นมีน้ำหนักเพราะไม่มีส่วนได้เสีย
+- **กับดัก:** ให้ทีมที่สร้าง AI ตรวจตัวเอง
+- **พบใน:** [[2026-12-02-ai-governance-risk-assurance-compliance-audit]]
+
+## AEO (Answer Engine Optimization)
+- **ความหมาย:** การเขียนเนื้อหาให้ระบบตอบคำถามด้วย AI หยิบไปอ้างได้
+- **อธิบายแบบง่าย:** เขียนป้ายร้านให้คนบอกทางจำชื่อร้านได้ถูก
+- **ความหมายเชิงธุรกิจ:** คนถาม AI แทนการค้นเว็บ ร้านที่ AI ไม่อ้างถึงก็หายไป
+- **กับดัก:** เขียนให้ AI อย่างเดียวจนคนอ่านไม่รู้เรื่อง
+- **พบใน:** [[2026-12-02-ai-skills-context-engineering-data-architecture]]
+
+## Context moves (Write · Select · Compress · Isolate)
+- **ความหมาย:** สี่วิธีจัดการสิ่งที่ใส่ในหน้าต่างบริบท ตามการจัดกลุ่มของ LangChain
+- **อธิบายแบบง่าย:** จดลงสมุด · หยิบแฟ้มที่ใช้ · สรุปบันทึกประชุม · แบ่งงานให้ผู้ช่วย
+- **ความหมายเชิงธุรกิจ:** คุมต้นทุน token และความแม่นของ agent
+- **กับดัก:** ย่อแล้วทำข้อตกลงสำคัญหาย
+- **พบใน:** [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-04-context-engineering-one-page]]
+
+## ACID transaction
+- **ความหมาย:** การเขียนข้อมูลที่สำเร็จทั้งก้อนหรือไม่เกิดเลย และคนอ่านไม่เห็นข้อมูลครึ่ง ๆ กลาง ๆ
+- **อธิบายแบบง่าย:** โอนเงินที่ไม่มีวันหักแล้วไม่เข้า
+- **ความหมายเชิงธุรกิจ:** ตัวเลขรายงานเชื่อได้แม้มีคนเขียนพร้อมกัน
+- **กับดัก:** คิดว่า data lake ธรรมดามีให้อยู่แล้ว
+- **พบใน:** [[2026-12-02-ai-skills-context-engineering-data-architecture]]
+
+## Lambda architecture
+- **ความหมาย:** การประมวลผลสองทาง: batch ให้ผลแม่นย้อนหลัง และ stream ให้ผลเร็ว แล้วรวมกันตอนอ่าน
+- **อธิบายแบบง่าย:** ร้านนับสต็อกทุกคืน และนับยอดขายสดระหว่างวัน
+- **ความหมายเชิงธุรกิจ:** ได้ทั้งความแม่นและความเร็ว
+- **กับดัก:** ต้องเขียนตรรกะเดียวกันสองที่ ดูแลยาก
+- **พบใน:** [[2026-12-02-ai-skills-context-engineering-data-architecture]]
+
+## Kappa architecture
+- **ความหมาย:** ใช้ stream ทางเดียว ถ้าต้องคำนวณใหม่ให้เล่น event เก่าซ้ำ
+- **อธิบายแบบง่าย:** สมุดบันทึกเหตุการณ์ที่อ่านย้อนจากหน้าแรกได้
+- **ความหมายเชิงธุรกิจ:** ระบบเดียว ดูแลง่ายกว่า Lambda
+- **กับดัก:** ต้องเก็บ event นานพอจะเล่นซ้ำ
+- **พบใน:** [[2026-12-02-ai-skills-context-engineering-data-architecture]]
+
+## Judgement work
+- **ความหมาย:** งานที่ต้องตีความ ชั่งทางเลือก และรับมือข้อยกเว้น ต่างจากงานตามกฎที่ทำตามขั้นตายตัว
+- **อธิบายแบบง่าย:** หัวหน้าห้องครัวตัดสินว่าวัตถุดิบล็อตนี้ยังใช้ได้ไหม
+- **ความหมายเชิงธุรกิจ:** จุดที่ agent สร้างคุณค่าได้มากและเสี่ยงมาก
+- **กับดัก:** คิดว่า agent ควรทำงานตามกฎแทน ERP
+- **พบใน:** [[2026-12-02-judgement-work-agent-governance-controls]]
+
+## Credit hold
+- **ความหมาย:** การที่ระบบหยุดคำสั่งซื้อไว้เพราะลูกค้าเกินวงเงินหรือค้างชำระ รอคนตัดสิน
+- **อธิบายแบบง่าย:** ร้านโชห่วยไม่ให้เชื่อของเพิ่มจนกว่าจะคุยกัน
+- **ความหมายเชิงธุรกิจ:** กันหนี้เสีย แต่ถ้าค้างนานเสียยอดขาย
+- **กับดัก:** ปล่อยตามความเคยชินโดยไม่ดูประวัติ
+- **พบใน:** [[2026-12-02-judgement-work-agent-governance-controls]]
+
+## ITGC (IT General Controls)
+- **ความหมาย:** การควบคุมพื้นฐานของระบบไอทีที่ผู้ตรวจทดสอบ เช่น สิทธิ์เข้าถึง การเปลี่ยนแปลง และการปฏิบัติงาน
+- **อธิบายแบบง่าย:** กุญแจ สมุดเซ็นเข้าออก และใบอนุญาตซ่อมของอาคาร
+- **ความหมายเชิงธุรกิจ:** ถ้า ITGC อ่อน ผู้ตรวจเชื่อตัวเลขจากระบบได้น้อยลง
+- **กับดัก:** มีนโยบายแต่ไม่มีหลักฐานว่าทำ
+- **พบใน:** [[2026-12-02-judgement-work-agent-governance-controls]]
+
+## Segregation of Duties (SoD)
+- **ความหมาย:** แยกหน้าที่ที่ขัดกันไม่ให้คนเดียวหรือ agent ตัวเดียวทำครบทั้งวง
+- **อธิบายแบบง่าย:** คนเบิกเงินไม่ใช่คนเซ็นอนุมัติ
+- **ความหมายเชิงธุรกิจ:** ลดทุจริตและความผิดพลาด
+- **กับดัก:** ลืมนับ service account ของ agent
+- **พบใน:** [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+
+## Audit log
+- **ความหมาย:** บันทึกเหตุการณ์สำคัญว่าใครทำอะไร เมื่อไร เพื่อการตรวจและความรับผิดชอบ
+- **อธิบายแบบง่าย:** สมุดบันทึกเวรที่ลบไม่ได้
+- **ความหมายเชิงธุรกิจ:** เป็นหลักฐานเมื่อมีข้อพิพาทหรือการตรวจ
+- **กับดัก:** log มีแต่ไม่มีใครดู หรือแก้ย้อนได้
+- **พบใน:** [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-04-sdlc-to-adlc-artifact-chain]]
+
+## Risk owner
+- **ความหมาย:** คนที่ชื่ออยู่ในทะเบียนว่ารับผิดชอบดูแลความเสี่ยงข้อหนึ่ง ทั้งวิธีแก้และการทดสอบ
+- **อธิบายแบบง่าย:** คนที่ถือกุญแจห้องเก็บของ
+- **ความหมายเชิงธุรกิจ:** มีคนตอบได้เมื่อเกิดเรื่อง
+- **กับดัก:** เขียนชื่อทีม ไม่ใช่ชื่อคน
+- **พบใน:** [[2026-12-02-eight-ai-risks-cto-owners]]
+
+## Failover drill
+- **ความหมาย:** การซ้อมสลับไปใช้ระบบหรือผู้ให้บริการสำรองก่อนเกิดเหตุจริง
+- **อธิบายแบบง่าย:** ซ้อมหนีไฟ
+- **ความหมายเชิงธุรกิจ:** รู้ว่าสลับได้จริงและใช้เวลาเท่าไร
+- **กับดัก:** มีแผนสำรองแต่ไม่เคยลอง
+- **พบใน:** [[2026-12-02-eight-ai-risks-cto-owners]]
+
+## Retry cap
+- **ความหมาย:** เพดานจำนวนครั้งที่ agent ลองทำซ้ำเมื่อไม่สำเร็จ
+- **อธิบายแบบง่าย:** ลองโทรสามครั้งแล้วเลิก
+- **ความหมายเชิงธุรกิจ:** กันงานเดียววนกินเงินไม่จบ
+- **กับดัก:** ตั้งสูงเกินจนไม่มีผล
+- **พบใน:** [[2026-12-02-eight-ai-risks-cto-owners]]
+
+## Launch review
+- **ความหมาย:** การประชุมทบทวนก่อนเปิดระบบให้ลูกค้าใช้ ว่าความเสี่ยงหลักมีเจ้าของและผ่านการทดสอบ
+- **อธิบายแบบง่าย:** ตรวจรถก่อนออกเดินทางไกล
+- **ความหมายเชิงธุรกิจ:** ตัดสินไปต่อหรือเลื่อนจากหลักฐาน
+- **กับดัก:** กลายเป็นพิธีที่ไม่มีใครถามจริง
+- **พบใน:** [[2026-12-02-eight-ai-risks-cto-owners]]
+
+## SR 11-7
+- **ความหมาย:** แนวกำกับการบริหารความเสี่ยงของโมเดลจาก Federal Reserve และ OCC สหรัฐ ปี 2011 ครอบคลุมการพัฒนา การตรวจสอบอิสระ และทะเบียนโมเดล
+- **อธิบายแบบง่าย:** สมุดทะเบียนเครื่องจักรที่ต้องมีผลตรวจทุกเครื่อง
+- **ความหมายเชิงธุรกิจ:** ธนาคารต้องรู้ว่าใช้โมเดลอะไร ใครตรวจ
+- **กับดัก:** มีรายงานว่าถูกแทนด้วย SR 26-2 ต้องตรวจก่อนอ้าง
+- **พบใน:** [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
+
+## Tokenization (PCI DSS)
+- **ความหมาย:** แทนเลขบัตรจริงด้วยรหัสแทนที่ไม่มีความหมาย เพื่อลดระบบที่อยู่ในขอบเขตการตรวจ PCI DSS
+- **อธิบายแบบง่าย:** ฝากของแล้วได้บัตรคิวแทน
+- **ความหมายเชิงธุรกิจ:** ระบบที่เห็นแค่รหัสแทนไม่ต้องคุมเข้มเท่าระบบที่เห็นเลขจริง
+- **กับดัก:** คิดว่าเหมือนเข้ารหัส ซึ่งถอดกลับได้ด้วยกุญแจ
+- **พบใน:** [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## Thin core (agent–ledger decoupling)
+- **ความหมาย:** แยก agent ออกจากบัญชีแยกประเภทของระบบหลัก ให้ agent อ่านและเสนอ ส่วนการบันทึกบัญชีทำผ่านกติกาของระบบหลัก
+- **อธิบายแบบง่าย:** ผู้ช่วยเตรียมเอกสาร แต่คนเดียวที่ลงสมุดบัญชีคือสมุห์บัญชี
+- **ความหมายเชิงธุรกิจ:** ระบบหลักนิ่ง เปลี่ยน agent ได้โดยไม่เสี่ยงยอดเงิน
+- **กับดัก:** ให้ agent เขียน ledger ตรงเพราะเร็วกว่า
+- **พบใน:** [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
+
+## Quantization (INT8/INT4)
+- **ความหมาย:** ลดความละเอียดของตัวเลขในโมเดลจาก 16/32 บิตเหลือ 8 หรือ 4 บิต เพื่อใช้หน่วยความจำและค่าประมวลผลน้อยลง
+- **อธิบายแบบง่าย:** ย่อรูปถ่ายให้ไฟล์เล็กลง
+- **ความหมายเชิงธุรกิจ:** ลดต้นทุนรันโมเดล โดยเฉพาะโมเดลเล็กในเครื่องของธนาคาร
+- **กับดัก:** ความแม่นอาจตก ต้องทดสอบก่อนใช้
+- **พบใน:** [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
+
+## Confidential computing
+- **ความหมาย:** ประมวลผลข้อมูลในพื้นที่ฮาร์ดแวร์ที่เข้ารหัสระหว่างใช้งาน แม้ผู้ดูแลระบบก็มองไม่เห็น
+- **อธิบายแบบง่าย:** ห้องนิรภัยที่ทำงานข้างในได้
+- **ความหมายเชิงธุรกิจ:** ใช้ cloud กับข้อมูลอ่อนไหวได้มั่นใจขึ้น
+- **กับดัก:** คิดว่าแทนการคุมสิทธิ์ได้
+- **พบใน:** [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
+
+## Root cause analysis (5 Whys · Fishbone)
+- **ความหมาย:** หาสาเหตุรากด้วยการถาม "ทำไม" ซ้ำ หรือวางสาเหตุเป็นก้างปลาตามหมวด (คน วิธี ระบบ ข้อมูล)
+- **อธิบายแบบง่าย:** ไข้ขึ้นแล้วหาว่าติดเชื้ออะไร ไม่ใช่ให้ยาลดไข้อย่างเดียว
+- **ความหมายเชิงธุรกิจ:** แก้ครั้งเดียวไม่กลับมาซ้ำ
+- **กับดัก:** หยุดที่ "คนทำผิด" ซึ่งไม่ใช่สาเหตุราก
+- **พบใน:** [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## MoSCoW
+- **ความหมาย:** จัดลำดับความต้องการเป็น Must · Should · Could · Won't have this time ภายในกรอบเวลาหนึ่ง มาจากวิธี DSDM
+- **อธิบายแบบง่าย:** จัดกระเป๋าเดินทาง: ของต้องมี ของควรมี ของเผื่อ ของไม่เอารอบนี้
+- **ความหมายเชิงธุรกิจ:** ตกลงขอบเขตได้เมื่อเวลาและงบตายตัว
+- **กับดัก:** ทุกข้อกลายเป็น Must
+- **พบใน:** [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## BABOK Guide
+- **ความหมาย:** คู่มือองค์ความรู้การวิเคราะห์ธุรกิจของ IIBA ฉบับ v3 แบ่งหกหมวด เช่น Strategy Analysis และ Requirements Analysis and Design Definition
+- **อธิบายแบบง่าย:** ตำราแพทย์ที่บอกว่าต้องตรวจอะไรบ้าง ไม่ได้บอกลำดับ
+- **ความหมายเชิงธุรกิจ:** ภาษากลางของ BA ทั่วโลก
+- **กับดัก:** อ่านเป็นขั้นตอนตายตัว
+- **พบใน:** [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## Sub-harness
+- **ความหมาย:** การตั้งค่าของ agent แต่ละงาน (prompt · เครื่องมือ · ขอบเขตความจำ · เกณฑ์ประเมิน) ที่เสียบเข้า harness กลาง
+- **อธิบายแบบง่าย:** คลินิกเฉพาะทางในโรงพยาบาลเดียวกัน
+- **ความหมายเชิงธุรกิจ:** เพิ่ม agent ได้เร็วโดยไม่สร้างความปลอดภัยใหม่
+- **กับดัก:** ปล่อยให้ตั้งค่าข้ามกติกากลาง
+- **พบใน:** [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## Authorization-aware retrieval
+- **ความหมาย:** ค้นโดยใส่ตัวกรองสิทธิ์ (entitlement) เข้าไปในการค้น แล้วตรวจสิทธิ์กับระบบต้นทางอีกรอบก่อนส่งให้โมเดล
+- **อธิบายแบบง่าย:** บรรณารักษ์หยิบเฉพาะชั้นที่บัตรคุณเข้าได้
+- **ความหมายเชิงธุรกิจ:** กันข้อมูลข้ามฝ่ายหรือข้ามลูกค้ารั่ว
+- **กับดัก:** กรองหลังได้ top-K ทำให้ผลขาด
+- **พบใน:** [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+
+## Policy-to-practice gap
+- **ความหมาย:** ช่องว่างระหว่างนโยบายที่เขียนไว้กับการควบคุมที่ทำงานจริงทุกวัน
+- **อธิบายแบบง่าย:** ป้ายห้ามสูบบุหรี่ที่ไม่มีใครเดินตรวจ
+- **ความหมายเชิงธุรกิจ:** ผู้ตรวจและหน่วยกำกับขอดูหลักฐาน ไม่ใช่เอกสารนโยบาย
+- **กับดัก:** เขียนนโยบายฉบับใหม่แทนการสร้างการควบคุม
+- **พบใน:** [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+
+## Use-case risk classification
+- **ความหมาย:** จัดระดับความเสี่ยงตามงานที่ AI ทำ (Prohibited · High · Limited · Minimal ตาม EU AI Act) ไม่ใช่ตามเครื่องมือ
+- **อธิบายแบบง่าย:** มีดเล่มเดียวกัน ใช้หั่นผักหรือผ่าตัดก็คุมไม่เท่ากัน
+- **ความหมายเชิงธุรกิจ:** บอกว่าการควบคุมชั้นอื่นต้องเข้มแค่ไหน
+- **กับดัก:** จัดระดับครั้งเดียวที่ตัวเครื่องมือ
+- **พบใน:** [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+
+## Automation bias
+- **ความหมาย:** แนวโน้มที่คนเชื่อหรือพึ่งผลของระบบอัตโนมัติมากเกินไป EU AI Act มาตรา 14(4)(b) เอ่ยชื่อไว้
+- **อธิบายแบบง่าย:** ขับตาม GPS จนลงคูน้ำ
+- **ความหมายเชิงธุรกิจ:** ด่านอนุมัติกลายเป็นตรายาง
+- **กับดัก:** คิดว่ามีคนอนุมัติแล้วคือปลอดภัย
+- **พบใน:** [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+
+## Seeded errors
+- **ความหมาย:** ข้อผิดพลาดที่ตั้งใจใส่ในงานเพื่อทดสอบว่าผู้ตรวจจับได้ไหม
+- **อธิบายแบบง่าย:** ครูแอบใส่คำผิดในข้อสอบตรวจคำ
+- **ความหมายเชิงธุรกิจ:** วัดว่าด่านมนุษย์ทำงานจริง
+- **กับดัก:** ใส่บ่อยจนเจ้าหน้าที่จำแบบได้
+- **พบใน:** [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+
+## Decision evidence lifecycle
+- **ความหมาย:** ดูแลหลักฐานของการตัดสินใจสามช่วง: ก่อน (ข้อมูลพร้อมใช้) · ระหว่าง (เหตุผล ผู้อนุมัติ ที่มาของผลโมเดล) · หลัง (เก็บเป็นความจำองค์กร)
+- **อธิบายแบบง่าย:** ใบสั่งอาหาร บันทึกของหัวหน้าเชฟ และการคุยหลังปิดร้าน
+- **ความหมายเชิงธุรกิจ:** อธิบาย เล่าย้อน แก้ต่าง และเรียนรู้จากการตัดสินใจได้
+- **กับดัก:** เก็บแค่ผลลัพธ์ ไม่เก็บเหตุผล
+- **พบใน:** [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+
+## Reference data
+- **ความหมาย:** รายการค่าที่ตกลงไว้ล่วงหน้าเพื่อจัดกลุ่ม แยกประเภท และตรวจข้อมูล ใช้ร่วมกันทุกระบบ
+- **อธิบายแบบง่าย:** รหัสสนามบิน BKK, CNX ที่ทุกสายการบินใช้เหมือนกัน
+- **ความหมายเชิงธุรกิจ:** รายงานและระบบเชื่อมกันได้
+- **กับดัก:** ให้แต่ละระบบตั้งรหัสเอง
+- **พบใน:** [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
+
+## Golden record
+- **ความหมาย:** ระเบียนหลักหนึ่งเดียวที่เชื่อถือได้ของสิ่งหนึ่ง เช่น ลูกค้าหนึ่งคน ได้จากการรวมระเบียนซ้ำด้วย MDM
+- **อธิบายแบบง่าย:** แฟ้มคนไข้เล่มเดียวที่ทุกแผนกใช้
+- **ความหมายเชิงธุรกิจ:** ไม่ตอบยอดผิดคน ไม่ส่งจดหมายซ้ำ
+- **กับดัก:** รวมผิดคนเพราะชื่อเหมือนกัน
+- **พบใน:** [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
+
+## PDPA
+- **ความหมาย:** พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ของไทย บังคับใช้เต็มที่ตั้งแต่ 1 มิ.ย. 2565
+- **อธิบายแบบง่าย:** กติกาว่าร้านเก็บเบอร์ลูกค้าไปทำอะไรได้บ้าง
+- **ความหมายเชิงธุรกิจ:** ใช้กับข้อมูลลูกค้าที่ AI อ่านด้วย
+- **กับดัก:** คิดว่าเป็นเรื่องของฝ่ายกฎหมายฝ่ายเดียว
+- **พบใน:** [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
+
+## RoPA
+- **ความหมาย:** บันทึกกิจกรรมการประมวลผลข้อมูลส่วนบุคคล (PDPA มาตรา 39): เก็บอะไร เพื่ออะไร นานเท่าไร
+- **อธิบายแบบง่าย:** สมุดทะเบียนว่าของแต่ละชิ้นในโกดังมาจากไหน ใช้ทำอะไร
+- **ความหมายเชิงธุรกิจ:** จุดตั้งต้นของการตรวจ privacy ทุกเรื่อง
+- **กับดัก:** ทำครั้งเดียวแล้วไม่อัปเดตเมื่อมีระบบใหม่
+- **พบใน:** [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
+
+## Pseudonymisation
+- **ความหมาย:** แทนข้อมูลที่ระบุตัวด้วยรหัสแฝง โดยเก็บกุญแจจับคู่แยกไว้ ยังกลับไประบุตัวได้ถ้ามีกุญแจ
+- **อธิบายแบบง่าย:** ใช้เลขคิวแทนชื่อคนไข้บนจอเรียก
+- **ความหมายเชิงธุรกิจ:** ลดความเสี่ยงเมื่อส่งข้อมูลให้ AI หรือทีมวิเคราะห์
+- **กับดัก:** คิดว่าเป็นข้อมูลนิรนาม จึงไม่ต้องคุ้มครอง
+- **พบใน:** [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
+
+## Work Ledger
+- **ความหมาย:** ตารางกลางของงานและเงิน ทุกงานมี Job ID
+- **อธิบายแบบง่าย:** สมุดบิลของครัว
+- **ความหมายเชิงธุรกิจ:** ตามงานและเงินได้จากที่เดียว ย้อนดูได้
+- **กับดัก:** มีหลายตารางที่สถานะไม่ตรงกัน
+- **พบใน:** [[2026-12-03-systematic-ai-backend-solo-work]]
+
+## Second brain
+- **ความหมาย:** โฟลเดอร์ความรู้กลางที่ AI อ่านก่อนทำงาน
+- **อธิบายแบบง่าย:** ชั้นสูตรอาหาร
+- **ความหมายเชิงธุรกิจ:** ความรู้ไม่หายเมื่อเปลี่ยนเครื่องมือหรือคน
+- **กับดัก:** เก็บทุกอย่างจนหาไม่เจอ ต้องมีไฟล์ ROUTING
+- **พบใน:** [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-03-second-brain-para-code-ai-era]]
+
+## WAT model
+- **ความหมาย:** แยกงาน AI เป็น Workflows (คู่มือ) · Agents (ตัดสินใจ) · Tools (สคริปต์ที่ทำซ้ำแน่นอน)
+- **อธิบายแบบง่าย:** คู่มือ คนครัว เครื่องมือ
+- **ความหมายเชิงธุรกิจ:** งานออกมาเป็นขั้นตอนเดิมทุกครั้ง
+- **กับดัก:** เป็นแนวปฏิบัติจากชุมชน ไม่ใช่มาตรฐาน
+- **พบใน:** [[2026-12-03-systematic-ai-backend-solo-work]]
+
+## Doppelgänger agent
+- **ความหมาย:** agent ที่เก็บรสนิยมและการตัดสินใจของเจ้าของไว้ใช้ขัดเกลางาน
+- **อธิบายแบบง่าย:** ร่างแยกที่ชิมแทนเรา
+- **ความหมายเชิงธุรกิจ:** งานออกไปเป็นแบบของเรา ลดรอบแก้
+- **กับดัก:** ต้องสอนและอัปเดต ไม่แม่น 100%
+- **พบใน:** [[2026-12-03-systematic-ai-backend-solo-work]]
+
+## Handoff file
+- **ความหมาย:** บันทึกว่างานถึงไหน ส่งต่อให้รอบหน้า
+- **อธิบายแบบง่าย:** โน้ตส่งเวร
+- **ความหมายเชิงธุรกิจ:** เปิดงานต่อได้โดยไม่เล่าใหม่
+- **กับดัก:** ไม่อัปเดต รอบหน้าทำซ้ำ
+- **พบใน:** [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-03-second-brain-para-code-ai-era]]
+
+## PARA method
+- **ความหมาย:** จัดข้อมูลเป็น Projects · Areas · Resources · Archives ตามการนำไปใช้
+- **อธิบายแบบง่าย:** สี่ชั้นในตู้
+- **ความหมายเชิงธุรกิจ:** หาของเจอเร็ว แยกงานกำลังทำออกจากของอ้างอิง
+- **กับดัก:** Archive ไม่มีวันหมดอายุ AI หยิบของเก่า
+- **พบใน:** [[2026-12-03-second-brain-para-code-ai-era]]
+
+## CODE method
+- **ความหมาย:** Capture · Organize · Distill · Express เปลี่ยนข้อมูลเป็นผลงาน
+- **อธิบายแบบง่าย:** เก็บ จัด กลั่น ใช้
+- **ความหมายเชิงธุรกิจ:** ความรู้กลายเป็นงานที่ส่งได้
+- **กับดัก:** จบที่ Express ไม่จดกลับ
+- **พบใน:** [[2026-12-03-second-brain-para-code-ai-era]]
+
+## ROUTING file
+- **ความหมาย:** แผนที่บอก AI ว่าอะไรอยู่ไหน อ่านอะไรก่อน
+- **อธิบายแบบง่าย:** ป้ายชั้นหนังสือ
+- **ความหมายเชิงธุรกิจ:** AI เริ่มงานถูกที่ ไม่ต้องเล่าใหม่
+- **กับดัก:** ยาวเกินจนไม่มีใครอัปเดต
+- **พบใน:** [[2026-12-03-second-brain-para-code-ai-era]]
+
+## Decision log
+- **ความหมาย:** บันทึกเรื่องที่ตัดสินแล้วพร้อมเหตุผล
+- **อธิบายแบบง่าย:** สมุดมติ
+- **ความหมายเชิงธุรกิจ:** ไม่เสนอสิ่งที่ปฏิเสธไปแล้ว ย้อนดูเหตุผลได้
+- **กับดัก:** จดแต่ผล ไม่จดเหตุผล
+- **พบใน:** [[2026-12-03-second-brain-para-code-ai-era]]
+
+## H2L (human to LLM)
+- **ความหมาย:** การแปลงความรู้ เจตนา และเหตุผลของคนให้เป็นบริบทที่โมเดลใช้ได้
+- **อธิบายแบบง่าย:** ถ่ายความรู้รุ่นพี่ให้พนักงานใหม่ที่เป็น AI
+- **ความหมายเชิงธุรกิจ:** ลดการตัดสินใจพลาดเพราะ AI ไม่รู้ที่มา
+- **กับดัก:** เป็นคำที่ผู้เขียนตั้ง ไม่ใช่มาตรฐาน
+- **พบใน:** [[2026-12-03-ai-native-enterprise-h2l-ontology]]
+
+## Enterprise ontology
+- **ความหมาย:** แผนที่ความหมายร่วมขององค์กร: ชนิดของสิ่ง (capability, ระบบ, API, ทีม) และความสัมพันธ์ระหว่างกัน
+- **อธิบายแบบง่าย:** พจนานุกรม + แผนผังที่ทุกฝ่ายใช้ร่วมกัน
+- **ความหมายเชิงธุรกิจ:** วิเคราะห์ผลกระทบข้ามระบบได้ก่อนลงมือ
+- **กับดัก:** เริ่มทั้งองค์กรพร้อมกันจนไม่เสร็จ
+- **พบใน:** [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-shared-enterprise-ontology-agents]]
+
+## Validate-and-contribute loop
+- **ความหมาย:** วงที่ agent เสนอการเปลี่ยน คนยืนยัน แล้วผลที่ยืนยันกลับเข้ากราฟ
+- **อธิบายแบบง่าย:** ส่งงานให้หัวหน้าเซ็นก่อนเข้าแฟ้มกลาง
+- **ความหมายเชิงธุรกิจ:** กราฟถูกต้องขึ้นเรื่อย ๆ จากงานจริง
+- **กับดัก:** ไม่มีคนยืนยันจริง กราฟรก
+- **พบใน:** [[2026-12-03-ai-native-enterprise-h2l-ontology]]
+
+## Modernization options (Rs)
+- **ความหมาย:** ทางเลือกปรับระบบเก่า: retire · rehost · refactor · re-architect · rebuild · replace (และอื่น ๆ ตามกรอบ)
+- **อธิบายแบบง่าย:** เลิกใช้ ย้ายบ้าน ซ่อม รีโนเวต สร้างใหม่ หรือซื้อใหม่
+- **ความหมายเชิงธุรกิจ:** เลือกทางที่เสี่ยงและแพงน้อยสุดที่ยังได้ผล
+- **กับดัก:** แต่ละกรอบนับไม่เท่ากัน ต้องบอกว่าใช้กรอบไหน
+- **พบใน:** [[2026-12-03-ai-native-enterprise-h2l-ontology]]
+
+## Architecture decision lead time
+- **ความหมาย:** เวลาตั้งแต่รับคำขอจนได้คำตอบทางสถาปัตยกรรม
+- **อธิบายแบบง่าย:** รอกี่วันกว่า EA จะตอบ
+- **ความหมายเชิงธุรกิจ:** ยิ่งนาน ทีมยิ่งเลี่ยง EA แล้วตัดสินเอง
+- **กับดัก:** เร่งจนตอบโดยไม่ดูของเดิม
+- **พบใน:** [[2026-12-03-ea-value-realization-governance]]
+
+## API reuse rate
+- **ความหมาย:** สัดส่วน API ที่ถูกใช้มากกว่าหนึ่งระบบ
+- **อธิบายแบบง่าย:** API ตัวเดียวใช้ได้หลายงานไหม
+- **ความหมายเชิงธุรกิจ:** ใช้ซ้ำมาก ต้นทุนเชื่อมระบบลด
+- **กับดัก:** นับ API ที่ไม่มีคนใช้รวมด้วย
+- **พบใน:** [[2026-12-03-ea-value-realization-governance]]
+
+## Budget variance
+- **ความหมาย:** ส่วนต่างระหว่างงบจริงกับงบที่อนุมัติ
+- **อธิบายแบบง่าย:** ใช้เงินเกินหรือต่ำกว่าแผนกี่ %
+- **ความหมายเชิงธุรกิจ:** บอกว่าโครงการคุมได้ไหม
+- **กับดัก:** ตัดขอบเขตเพื่อให้ตรงงบ แล้วไม่ได้ผล
+- **พบใน:** [[2026-12-03-ea-value-realization-governance]]
+
+## Architecture compliance
+- **ความหมาย:** สัดส่วนโครงการที่ทำตามมาตรฐานสถาปัตยกรรม
+- **อธิบายแบบง่าย:** ถูกแบบกี่ %
+- **ความหมายเชิงธุรกิจ:** บอกวินัย ไม่ได้บอกมูลค่า
+- **กับดัก:** ระบบซ้ำก็ถูกแบบได้
+- **พบใน:** [[2026-12-03-ea-value-realization-governance]]
+
+## EA control tower
+- **ความหมาย:** จุดรวมการกำกับสถาปัตยกรรม: กติกา ARB การลงทุน ความเสี่ยง การเก็บผล
+- **อธิบายแบบง่าย:** ห้องที่เห็นทุกการตัดสินใจไอที
+- **ความหมายเชิงธุรกิจ:** ทำให้การลงทุนผูกกับ capability และผล
+- **กับดัก:** กลายเป็นด่านเอกสารที่ทำให้ช้า
+- **พบใน:** [[2026-12-03-ea-value-realization-governance]]
+
+## Operational ontology
+- **ความหมาย:** ontology ที่ผูกการกระทำ ฟังก์ชัน และสิทธิ์ไว้กับวัตถุธุรกิจ
+- **อธิบายแบบง่าย:** แผนที่ที่บอกด้วยว่าทำอะไรได้ ใครทำได้
+- **ความหมายเชิงธุรกิจ:** ให้ agent ลงมือในระบบได้อย่างมีกติกา
+- **กับดัก:** ทำแค่พจนานุกรมแล้วคิดว่า agent ลงมือได้
+- **พบใน:** [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]]
+
+## Action type
+- **ความหมาย:** นิยามการกระทำที่แก้ข้อมูลในองค์กรได้ พร้อมเงื่อนไขและสิทธิ์
+- **อธิบายแบบง่าย:** ปุ่มที่ทำงานจริง มีกติกากำกับ
+- **ความหมายเชิงธุรกิจ:** แยก "รู้" ออกจาก "ทำ" ให้คุมได้
+- **กับดัก:** ให้ agent เรียก API ตรงโดยไม่ผ่าน action ที่มีกติกา
+- **พบใน:** [[2026-12-03-ontology-connective-tissue-agentic-ai]]
+
+## Genie Ontology
+- **ความหมาย:** ชั้นบริบทธุรกิจของ Databricks สำหรับ AI agent รวมนิยามที่ทีมกำกับเองกับความรู้ที่เรียนจากการใช้งาน
+- **อธิบายแบบง่าย:** สมุดความหมายข้อมูลที่ AI ของ Databricks อ่าน
+- **ความหมายเชิงธุรกิจ:** ให้คำตอบจากข้อมูลตรงกับคำธุรกิจ
+- **กับดัก:** สถานะ GA หรือ preview ยังไม่ตรงกันในแหล่ง ต้องเช็กก่อนอ้าง
+- **พบใน:** [[2026-12-03-ontology-connective-tissue-agentic-ai]]
+
+## Shared meaning
+- **ความหมาย:** ความหมายของคำธุรกิจที่ทุกระบบและทุกทีมใช้ตรงกัน
+- **อธิบายแบบง่าย:** ทุกคนพูดว่า "ลูกค้า" แล้วหมายถึงคนเดียวกัน
+- **ความหมายเชิงธุรกิจ:** ลดคำตอบผิดเพราะเข้าใจคำไม่ตรง
+- **กับดัก:** ตกลงนิยามแล้วไม่มีเจ้าของดูแล
+- **พบใน:** [[2026-12-03-ontology-connective-tissue-agentic-ai]]
+
+## API facade
+- **ความหมาย:** ชั้นที่ครอบระบบเดิม แปลและเรียงคำขอให้ระบบหลัก
+- **อธิบายแบบง่าย:** หน้าร้านใหม่ที่ส่งออเดอร์เข้าครัวเดิม
+- **ความหมายเชิงธุรกิจ:** เปิดบริการให้ช่องทางและพาร์ทเนอร์โดยไม่รื้อ core
+- **กับดัก:** facade ที่ใส่ business logic มากเกินจะกลายเป็น monolith ตัวใหม่
+- **พบใน:** [[2026-12-03-core-banking-to-ai-first-banking]]
+
+## Strangler migration
+- **ความหมาย:** ย้ายงานจากระบบเดิมไปบริการใหม่ทีละส่วนจนระบบเดิมเหลือน้อยลง
+- **อธิบายแบบง่าย:** ย้ายของทีละห้องขณะยังอยู่บ้าน
+- **ความหมายเชิงธุรกิจ:** ลดความเสี่ยง big bang และเห็นผลเป็นช่วง
+- **กับดัก:** ไม่กำหนดว่าจะปิดส่วนเก่าเมื่อไร ทำให้ต้องดูแลสองระบบนาน
+- **พบใน:** [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-04-seven-cloud-native-patterns]]
+
+## Read model
+- **ความหมาย:** สำเนาข้อมูลที่จัดไว้เพื่ออ่านเร็ว สร้างจาก event
+- **อธิบายแบบง่าย:** กระดานสรุปหน้าห้อง ไม่ใช่สมุดบัญชีตัวจริง
+- **ความหมายเชิงธุรกิจ:** Customer 360 และรายงานไม่ไปถ่วง core
+- **กับดัก:** ใช้ read model ตัดสินเรื่องเงินทั้งที่ข้อมูลอาจช้ากว่า ledger
+- **พบใน:** [[2026-12-03-core-banking-to-ai-first-banking]]
+
+## Idempotent consumer
+- **ความหมาย:** ระบบปลายทางที่รับ event ซ้ำแล้วผลไม่เปลี่ยน
+- **อธิบายแบบง่าย:** กดปุ่มลิฟต์สองครั้ง ลิฟต์ก็มาครั้งเดียว
+- **ความหมายเชิงธุรกิจ:** กันการแจ้งเตือนหรือ posting ซ้ำเมื่อ event ส่งซ้ำ
+- **กับดัก:** คิดว่า event bus ส่งครั้งเดียวเสมอ
+- **พบใน:** [[2026-12-03-core-banking-to-ai-first-banking]]
+
+## Policy and approval gate
+- **ความหมาย:** ประตูที่ตรวจกติกาและความเสี่ยงก่อน agent ลงมือ และส่งคนอนุมัติเมื่อจำเป็น
+- **อธิบายแบบง่าย:** ด่านตรวจก่อนเข้าห้องเก็บเงิน
+- **ความหมายเชิงธุรกิจ:** แยกความสามารถของ agent ออกจากอำนาจที่ธุรกิจให้
+- **กับดัก:** เขียนกติกาไว้ใน prompt แทนที่จะอยู่ในระบบ
+- **พบใน:** [[2026-12-03-core-banking-to-ai-first-banking]]
+
+## Core adapter
+- **ความหมาย:** ตัวแปลงที่รับคำสั่งจากบริการใหม่ไปลงบัญชีใน core ledger ด้วยการควบคุมเดิม
+- **อธิบายแบบง่าย:** ล่ามที่พาคำสั่งใหม่ไปคุยกับระบบเก่า
+- **ความหมายเชิงธุรกิจ:** ลงบัญชีถูกต้องโดยใช้ control ที่ผ่าน audit มาแล้ว
+- **กับดัก:** ข้าม adapter ไปเขียนฐานข้อมูล core ตรง
+- **พบใน:** [[2026-12-03-core-banking-to-ai-first-banking]]
+
+## Agent orchestrator
+- **ความหมาย:** ตัวกลางที่ประสานขั้นตอน เรียกเครื่องมือ และบังคับกติกาของ agent
+- **อธิบายแบบง่าย:** หัวหน้างานที่รู้ว่าใครทำอะไรต่อ
+- **ความหมายเชิงธุรกิจ:** จุดเดียวที่บังคับ policy และเก็บ log ได้ครบ
+- **กับดัก:** กลายเป็นจุดล่มจุดเดียว
+- **พบใน:** [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-04-six-agent-design-patterns]]
+
+## Tool registry
+- **ความหมาย:** ทะเบียนเครื่องมือที่ agent ใช้ได้ พร้อมขอบเขตและเจ้าของ
+- **อธิบายแบบง่าย:** รายชื่อกุญแจที่พนักงานเบิกได้
+- **ความหมายเชิงธุรกิจ:** ควบคุมอำนาจของ agent ได้ที่เดียว
+- **กับดัก:** ลงทะเบียนแล้วไม่มีใครทบทวน
+- **พบใน:** [[2026-12-03-enterprise-ready-ai-agent]]
+
+## Action limits
+- **ความหมาย:** เพดานของสิ่งที่ agent ทำเองได้ เช่น ยอดเงิน จำนวนครั้ง
+- **อธิบายแบบง่าย:** วงเงินอนุมัติของพนักงาน
+- **ความหมายเชิงธุรกิจ:** แปลงระดับความเสี่ยงเป็นตัวเลขที่ระบบบังคับ
+- **กับดัก:** ตั้งเพดานใน prompt แทนที่จะอยู่ในระบบ
+- **พบใน:** [[2026-12-03-enterprise-ready-ai-agent]]
+
+## Approval queue
+- **ความหมาย:** คิวงานที่ agent เสนอแล้วรอคนอนุมัติ
+- **อธิบายแบบง่าย:** ถาดเอกสารรอเซ็น
+- **ความหมายเชิงธุรกิจ:** ให้คนตัดสินเฉพาะงานเกินเกณฑ์
+- **กับดัก:** ส่งทุกงานเข้าคิว จนกลายเป็นคอขวด
+- **พบใน:** [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-policy-decision-point]]
+
+## Red-team run
+- **ความหมาย:** การทดสอบโจมตีหรือหลอก agent เป็นระยะ
+- **อธิบายแบบง่าย:** ซ้อมดับเพลิง
+- **ความหมายเชิงธุรกิจ:** หาช่องโหว่ก่อนผู้ไม่หวังดีหาเจอ
+- **กับดัก:** ทำครั้งเดียวตอนเปิดตัว
+- **พบใน:** [[2026-12-03-enterprise-ready-ai-agent]]
+
+## Controlled autonomy
+- **ความหมาย:** ให้ agent ทำเองได้ในขอบเขตที่ตกลงไว้ และมีผู้รับผิดชัดเจน
+- **อธิบายแบบง่าย:** ให้ลูกน้องตัดสินเองในวงเงิน
+- **ความหมายเชิงธุรกิจ:** ได้ความเร็วโดยไม่เสียการควบคุม
+- **กับดัก:** เข้าใจว่าต้องให้คนอนุมัติทุกครั้ง
+- **พบใน:** [[2026-12-03-enterprise-ready-ai-agent]]
+
+## Cost per verified outcome
+- **ความหมาย:** ต้นทุนทั้งหมดหารด้วยจำนวนผลลัพธ์ที่ผ่านตรวจและธุรกิจยอมรับ
+- **อธิบายแบบง่าย:** ค่าทำอาหารต่อจานที่ลูกค้ารับไป ไม่ใช่ต่อจานที่ออกจากครัว
+- **ความหมายเชิงธุรกิจ:** วัดความคุ้มของ AI ได้ตรงกว่าค่า token ต่อ output
+- **กับดัก:** นับแค่ค่า API ของโมเดล
+- **พบใน:** [[2026-12-03-human-ai-organization-capability-not-value]], [[2026-12-04-de-re-organization-six-shifts-2570]]
+
+## Outcome owner
+- **ความหมาย:** คนหนึ่งคนที่รับผิดชอบผลลัพธ์ธุรกิจของงานทั้งเส้น
+- **อธิบายแบบง่าย:** กัปตันทีม
+- **ความหมายเชิงธุรกิจ:** แปลงเวลาที่ AI ประหยัดให้เป็นเงินหรือยอดขาย
+- **กับดัก:** แบ่งเจ้าของตามแผนก จนไม่มีใครดูทั้งเส้น
+- **พบใน:** [[2026-12-03-human-ai-organization-capability-not-value]]
+
+## Human-supervised AI workflow
+- **ความหมาย:** ขั้นตอนที่ AI รับข้อมูล วิเคราะห์ ร่าง แล้วคนตรวจและตัดสินก่อนลงมือ
+- **อธิบายแบบง่าย:** AI ร่าง คนเซ็น
+- **ความหมายเชิงธุรกิจ:** ได้ความเร็วโดยคนยังรับผิด
+- **กับดัก:** ให้คนตรวจทุกงานจนช้ากว่าเดิม
+- **พบใน:** [[2026-12-03-human-ai-organization-capability-not-value]]
+
+## Shared knowledge infrastructure
+- **ความหมาย:** ข้อมูล knowledge graph โมเดล นโยบาย และพื้นที่ทำงานร่วมที่ทุกทีมใช้ร่วมกัน
+- **อธิบายแบบง่าย:** ห้องสมุดกลางของบริษัท
+- **ความหมายเชิงธุรกิจ:** ไม่ต้องสร้างซ้ำทุกทีม และนิยามตรงกัน
+- **กับดัก:** แต่ละทีมซื้อเครื่องมือและฐานความรู้ของตัวเอง
+- **พบใน:** [[2026-12-03-human-ai-organization-capability-not-value]]
+
+## Execution verification
+- **ความหมาย:** การตรวจว่า AI ทำอะไรไป ได้รับอนุญาตไหม อยู่ในขอบเขตไหม และกู้คืนได้ไหม
+- **อธิบายแบบง่าย:** ดูกล้องวงจรปิด ไม่ใช่ดูแค่ของบนชั้น
+- **ความหมายเชิงธุรกิจ:** ผลถูกแต่ทางผิดก็ยังเป็นความเสี่ยง
+- **กับดัก:** ตรวจแค่ผลสุดท้าย
+- **พบใน:** [[2026-12-03-human-ai-organization-capability-not-value]]
+
+## Second-order effects of automation
+- **ความหมาย:** ผลข้างเคียงระยะยาวของการให้ AI ทำงานแทน
+- **อธิบายแบบง่าย:** กล้ามเนื้อลีบเมื่อไม่ได้ใช้
+- **ความหมายเชิงธุรกิจ:** ความรู้องค์กรหาย คนใหม่ไม่ได้ฝึก กู้งานไม่ได้เมื่อระบบล่ม
+- **กับดัก:** มองไม่เห็นจนเกิดเหตุ
+- **พบใน:** [[2026-12-03-human-ai-organization-capability-not-value]]
+
+## Delegation gateway
+- **ความหมาย:** ด่านกลางที่ตรวจตัวตน ประเมิน policy ลดสิทธิ์ และออก token ให้ทุกการส่งงานระหว่าง agent
+- **อธิบายแบบง่าย:** นายทะเบียนที่ประทับตราหนังสือมอบอำนาจ
+- **ความหมายเชิงธุรกิจ:** ทุกการส่งงานตรวจและบันทึกได้ที่จุดเดียว
+- **กับดัก:** agent ส่งงานกันตรงโดยข้ามด่าน
+- **พบใน:** [[2026-12-03-agent-delegation-architecture]]
+
+## Authority attenuation
+- **ความหมาย:** การที่สิทธิ์เท่าเดิมหรือแคบลงในทุกทอดของการส่งงาน
+- **อธิบายแบบง่าย:** ยิ่งมอบต่อ ยิ่งทำได้น้อยลง
+- **ความหมายเชิงธุรกิจ:** จำกัดความเสียหายเมื่อ agent ทอดปลายผิดพลาด
+- **กับดัก:** ทอดหลังขอสิทธิ์เพิ่มแล้วได้
+- **พบใน:** [[2026-12-03-agent-delegation-architecture]]
+
+## Delegation contract
+- **ความหมาย:** ข้อมูลที่ต้องมีในทุกการส่งงาน: ผู้ถูกกระทำแทน ผู้ส่ง งาน action ขอบเขต ผู้รับ อายุ จำนวนทอด trace และสถานะอนุมัติ
+- **อธิบายแบบง่าย:** หนังสือมอบอำนาจ
+- **ความหมายเชิงธุรกิจ:** ตรวจย้อนได้ว่าใครให้ใครทำอะไรในนามใคร
+- **กับดัก:** ไม่มี trace ID จึงต่อสายเหตุการณ์ไม่ได้
+- **พบใน:** [[2026-12-03-agent-delegation-architecture]]
+
+## Token exchange
+- **ความหมาย:** การแลก token เดิมเป็น token ใหม่ที่ขอบเขตแคบลงและระบุผู้กระทำ
+- **อธิบายแบบง่าย:** แลกบัตรผ่านใหญ่เป็นบัตรเข้าห้องเดียว
+- **ความหมายเชิงธุรกิจ:** ไม่ต้องแจก credential หลักให้ agent ทุกตัว
+- **กับดัก:** ส่ง token เดิมต่อทั้งใบ
+- **พบใน:** [[2026-12-03-agent-delegation-architecture]]
+
+## Redelegation limit
+- **ความหมาย:** จำนวนทอดสูงสุดที่ส่งงานต่อได้
+- **อธิบายแบบง่าย:** ห้ามมอบอำนาจช่วง
+- **ความหมายเชิงธุรกิจ:** กันสายส่งงานยาวจนไม่มีใครควบคุม
+- **กับดัก:** ไม่ตั้ง ทำให้เกิดวงวน
+- **พบใน:** [[2026-12-03-agent-delegation-architecture]]
+
+## Execution lineage
+- **ความหมาย:** สายบันทึกตั้งแต่คำขอของผู้ใช้จนถึงการกระทำสุดท้ายผ่านทุก agent
+- **อธิบายแบบง่าย:** ใบส่งต่อเรื่องที่มีลายเซ็นทุกโต๊ะ
+- **ความหมายเชิงธุรกิจ:** ตอบ audit และสืบเหตุได้ครบ
+- **กับดัก:** log แยกระบบ ต่อกันไม่ได้
+- **พบใน:** [[2026-12-03-agent-delegation-architecture]]
+
+## Policy Decision Point (PDP)
+- **ความหมาย:** บริการที่เทียบคำขอกับ policy และบริบท แล้วตอบคำตัดสินพร้อมเงื่อนไข
+- **อธิบายแบบง่าย:** ฝ่ายอาคารที่ตัดสินว่าเปิดประตูได้ไหม
+- **ความหมายเชิงธุรกิจ:** แยกอำนาจตัดสินออกจากตัว agent
+- **กับดัก:** ฝังกฎในโค้ดของ agent แต่ละตัว
+- **พบใน:** [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-data-governance-to-ai-governance]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-03-shared-enterprise-ontology-agents]]
+
+## Policy Enforcement Point (PEP)
+- **ความหมาย:** จุดที่ดักคำขอ ส่งให้ PDP ตัดสิน และบังคับผล
+- **อธิบายแบบง่าย:** รปภ. หน้าประตู
+- **ความหมายเชิงธุรกิจ:** ทำให้คำตัดสินมีผลจริง
+- **กับดัก:** มีทางลัดเรียกเครื่องมือตรง
+- **พบใน:** [[2026-12-03-agent-policy-decision-point]]
+
+## Policy Administration Point (PAP)
+- **ความหมาย:** จุดที่เขียน อนุมัติ จัดเวอร์ชัน และเผยแพร่ policy
+- **อธิบายแบบง่าย:** ฝ่ายร่างระเบียบ
+- **ความหมายเชิงธุรกิจ:** policy เปลี่ยนได้โดยมีการทบทวนและย้อนกลับได้
+- **กับดัก:** แก้ policy ตรงบนระบบจริง
+- **พบใน:** [[2026-12-03-agent-policy-decision-point]]
+
+## Policy Information Point (PIP)
+- **ความหมาย:** แหล่งข้อมูลบริบทที่เชื่อถือได้ให้ PDP
+- **อธิบายแบบง่าย:** ตารางเวรและทะเบียนบัตร
+- **ความหมายเชิงธุรกิจ:** คำตัดสินขึ้นกับสภาพจริง
+- **กับดัก:** ข้อมูลบริบทเก่าหรือไม่ยืนยัน
+- **พบใน:** [[2026-12-03-agent-policy-decision-point]]
+
+## Fail closed
+- **ความหมาย:** เมื่อระบบตัดสินล่ม ให้ปฏิเสธไว้ก่อน
+- **อธิบายแบบง่าย:** ประตูล็อกเองเมื่อไฟดับ
+- **ความหมายเชิงธุรกิจ:** กันความเสียหายช่วงระบบมีปัญหา
+- **กับดัก:** ใช้กับทุกงาน จนงานอ่านก็หยุดหมด
+- **พบใน:** [[2026-12-03-agent-policy-decision-point]]
+
+## Decision evidence
+- **ความหมาย:** บันทึกของทุกคำตัดสิน: decision ID ตัวตน agent action และทรัพยากร policy version เหตุผล trace ID
+- **อธิบายแบบง่าย:** ใบเสร็จของการตัดสิน
+- **ความหมายเชิงธุรกิจ:** ตอบ audit ได้ว่าทำไมอนุญาตหรือปฏิเสธ
+- **กับดัก:** เก็บแค่ผลไม่เก็บเหตุผลและเวอร์ชัน
+- **พบใน:** [[2026-12-03-agent-policy-decision-point]]
+
+## Obligation
+- **ความหมาย:** เงื่อนไขที่ PDP แนบมากับคำตัดสิน ซึ่ง PEP ต้องทำก่อนหรือหลังลงมือ
+- **อธิบายแบบง่าย:** หมายเหตุท้ายใบอนุญาต
+- **ความหมายเชิงธุรกิจ:** ทำให้คำตอบ "ได้ แต่…" บังคับใช้ได้จริง
+- **กับดัก:** ถือว่า Conditional คือผ่านแล้วลงมือเลย
+- **พบใน:** [[2026-12-03-agent-policy-decision-point]]
+
+## Digital twin
+- **ความหมาย:** สำเนาเสมือนของสินทรัพย์หรือระบบจริง ป้อนด้วยข้อมูลจริงเกือบทันที
+- **อธิบายแบบง่าย:** กระจกที่สะท้อนโรงงานตอนนี้
+- **ความหมายเชิงธุรกิจ:** เห็นปัญหาก่อนเครื่องพัง
+- **กับดัก:** เรียกโมเดล 3D ที่ไม่มีข้อมูลสดว่า twin
+- **พบใน:** [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-gcc-tech-opportunities-2027]], [[2026-12-04-ai-enabled-ea-practice]]
+
+## Simulation
+- **ความหมาย:** การลองสถานการณ์ "ถ้า" บนแบบจำลองก่อนทำจริง
+- **อธิบายแบบง่าย:** ซ้อมบนกระดาษก่อนลงสนาม
+- **ความหมายเชิงธุรกิจ:** เลือกแผนโดยรู้ความเสี่ยงและต้นทุน
+- **กับดัก:** ใช้แบบจำลองเก่าที่ไม่ตรงกับเครื่องจริงแล้ว
+- **พบใน:** [[2026-12-03-digital-twin-simulation-agent]]
+
+## What-if scenario
+- **ความหมาย:** สถานการณ์สมมติที่ใช้ทดสอบแผน
+- **อธิบายแบบง่าย:** ถามว่า "ถ้า…จะเป็นอย่างไร"
+- **ความหมายเชิงธุรกิจ:** เตรียมแผนรับเหตุไว้ล่วงหน้า
+- **กับดัก:** ลองแต่กรณีที่สวย ไม่ลองกรณีแย่
+- **พบใน:** [[2026-12-03-digital-twin-simulation-agent]]
+
+## Human in the loop
+- **ความหมาย:** ให้คนอนุมัติก่อนการกระทำที่เสี่ยง
+- **อธิบายแบบง่าย:** หัวหน้ากะเซ็นก่อน
+- **ความหมายเชิงธุรกิจ:** คุมความเสียหายจากการตัดสินผิด
+- **กับดัก:** ให้คนกดอนุมัติทุกอย่างจนไม่อ่าน
+- **พบใน:** [[2026-12-03-digital-twin-simulation-agent]]
+
+## GCC
+- **ความหมาย:** Gulf Cooperation Council กลุ่มหกประเทศอ่าวอาหรับ
+- **อธิบายแบบง่าย:** ซาอุ ยูเออี กาตาร์ คูเวต โอมาน บาห์เรน
+- **ความหมายเชิงธุรกิจ:** ตลาดที่รัฐลงทุนเทคโนโลยีหนัก
+- **กับดัก:** มองหกประเทศเป็นตลาดเดียว กฎแต่ละประเทศต่างกัน
+- **พบใน:** [[2026-12-03-gcc-tech-opportunities-2027]]
+
+## In-country hosting
+- **ความหมาย:** การวางระบบและข้อมูลไว้ในประเทศของลูกค้า
+- **อธิบายแบบง่าย:** ข้อมูลไม่ออกนอกประเทศ
+- **ความหมายเชิงธุรกิจ:** เงื่อนไขเข้าร่วมประมูลงานรัฐและงานที่แตะข้อมูลส่วนบุคคล
+- **กับดัก:** คิดว่าแค่ใช้ CDN ในประเทศก็พอ
+- **พบใน:** [[2026-12-03-gcc-tech-opportunities-2027]]
+
+## Machine-readable government
+- **ความหมาย:** การแปลงกฎหมายและนโยบายให้ระบบ AI อ่านและตรวจได้
+- **อธิบายแบบง่าย:** กฎที่เครื่องอ่านได้
+- **ความหมายเชิงธุรกิจ:** ตรวจคำขอได้ในไม่กี่นาทีแทนหลายวัน
+- **กับดัก:** แปลงกฎแล้วไม่มีเจ้าของคอยอัปเดต
+- **พบใน:** [[2026-12-03-gcc-tech-opportunities-2027]]
+
+## Entry keys
+- **ความหมาย:** เงื่อนไขขั้นต่ำในการเข้าตลาด
+- **อธิบายแบบง่าย:** กุญแจเข้าประตู
+- **ความหมายเชิงธุรกิจ:** ใช้คัดว่าพร้อมไปหรือยัง
+- **กับดัก:** ไปก่อนแล้วค่อยหากุญแจ
+- **พบใน:** [[2026-12-03-gcc-tech-opportunities-2027]]
+
+## Stakeholder
+- **ความหมาย:** บุคคลหรือกลุ่มที่มีอิทธิพล มีส่วนร่วม หรือได้รับคุณค่าจากกระบวนการ
+- **อธิบายแบบง่าย:** คนที่ได้หรือเสียจากงานนี้
+- **ความหมายเชิงธุรกิจ:** ใช้กำหนดว่าปรับกระบวนการเพื่อใคร
+- **กับดัก:** นับแค่คนที่ทำงานในกระบวนการ
+- **พบใน:** [[2026-12-03-who-defines-value-stakeholders]]
+
+## Stakeholder analysis
+- **ความหมาย:** การระบุกลุ่ม ความต้องการ และจุดขัดก่อนออกแบบใหม่
+- **อธิบายแบบง่าย:** ถามทุกฝ่ายก่อนแก้
+- **ความหมายเชิงธุรกิจ:** กันการปรับที่ทำให้ฝ่ายหนึ่งดีอีกฝ่ายแย่
+- **กับดัก:** ทำหลังจากออกแบบเสร็จแล้ว
+- **พบใน:** [[2026-12-03-who-defines-value-stakeholders]]
+
+## Value Stream Management (VSM)
+- **ความหมาย:** การบริหาร value stream ให้ส่งมอบคุณค่าอย่างต่อเนื่องและวัดได้
+- **อธิบายแบบง่าย:** ดูแลสายคุณค่าทั้งเส้น
+- **ความหมายเชิงธุรกิจ:** ผูกการปรับปรุงกับผลที่ stakeholder ได้จริง
+- **กับดัก:** สับสนกับ value stream mapping ที่ดูเวลาและของเสีย
+- **พบใน:** [[2026-12-03-who-defines-value-stakeholders]]
+
+## PO matching
+- **ความหมาย:** การจับคู่ใบสั่งซื้อ ใบรับของ และใบแจ้งหนี้ก่อนจ่าย
+- **อธิบายแบบง่าย:** เช็กว่าสั่งเท่าไร ได้เท่าไร เก็บเงินเท่าไร
+- **ความหมายเชิงธุรกิจ:** กันจ่ายเกินหรือจ่ายซ้ำ
+- **กับดัก:** ปล่อยให้แก้มือทุกใบที่ไม่ตรง
+- **พบใน:** [[2026-12-03-who-defines-value-stakeholders]]
+
+## AI system owner
+- **ความหมาย:** คนที่รับผิดชอบผลลัพธ์ของระบบ AI และมีอำนาจหยุดหรือปลดระบบ
+- **อธิบายแบบง่าย:** เจ้าของที่กดปุ่มหยุดได้
+- **ความหมายเชิงธุรกิจ:** มีคนตอบได้เมื่อ AI ตัดสินผิด
+- **กับดัก:** ตั้งชื่อเจ้าของแต่ไม่มีอำนาจหยุด
+- **พบใน:** [[2026-12-03-data-governance-to-ai-governance]], [[2026-12-03-ai-agent-security-control-map]]
+
+## AI risk tier
+- **ความหมาย:** ระดับความเสี่ยงของ use case AI
+- **อธิบายแบบง่าย:** ป้ายเสี่ยงต่ำถึงห้ามใช้
+- **ความหมายเชิงธุรกิจ:** กำหนดระดับการควบคุมที่ต้องมี
+- **กับดัก:** จัดระดับตามโมเดลแทนตาม use case
+- **พบใน:** [[2026-12-03-data-governance-to-ai-governance]]
+
+## Output tracing
+- **ความหมาย:** การตามรอยการตัดสินใจกลับไปที่รุ่นโมเดลและข้อมูล
+- **อธิบายแบบง่าย:** ใบเสร็จของคำตอบ
+- **ความหมายเชิงธุรกิจ:** อธิบายและแก้ไขเมื่อผิด
+- **กับดัก:** ตามรอยแค่ตอนทดสอบ ไม่ดู drift หลังใช้จริง
+- **พบใน:** [[2026-12-03-data-governance-to-ai-governance]]
+
+## Memory and context poisoning
+- **ความหมาย:** การฝังข้อมูลผิดลงความจำหรือบริบทของ agent
+- **อธิบายแบบง่าย:** ปั่นความจำ
+- **ความหมายเชิงธุรกิจ:** agent ตัดสินผิดซ้ำ ๆ โดยไม่มีใครรู้
+- **กับดัก:** ไม่มีวิธีตรวจหรือล้างความจำ
+- **พบใน:** [[2026-12-03-ai-agent-security-control-map]]
+
+## Untrusted input
+- **ความหมาย:** ข้อมูลจากภายนอกที่ต้องถือว่าอาจมีคำสั่งแฝง
+- **อธิบายแบบง่าย:** ของที่ยังไม่ผ่านการตรวจ
+- **ความหมายเชิงธุรกิจ:** กัน prompt injection
+- **กับดัก:** ให้ agent ทำตามข้อความในเอกสาร
+- **พบใน:** [[2026-12-03-ai-agent-security-control-map]]
+
+## Runtime security
+- **ความหมาย:** การควบคุมขณะ agent ทำงาน รวมถึงหยุดได้ทันที
+- **อธิบายแบบง่าย:** ปุ่มหยุดฉุกเฉิน
+- **ความหมายเชิงธุรกิจ:** จำกัดความเสียหายระหว่างเกิดเหตุ
+- **กับดัก:** มีปุ่มหยุดแต่ไม่มีใครรู้ว่าใครกดได้
+- **พบใน:** [[2026-12-03-ai-agent-security-control-map]]
+
+## Behaviour monitoring
+- **ความหมาย:** การเฝ้าดูกิจกรรมของ agent เพื่อหาความผิดปกติ
+- **อธิบายแบบง่าย:** กล้องวงจรปิดของ agent
+- **ความหมายเชิงธุรกิจ:** เห็นปัญหาก่อนลูกค้าเห็น
+- **กับดัก:** เก็บ log แต่ไม่มีใครดู
+- **พบใน:** [[2026-12-03-ai-agent-security-control-map]]
+
+## Shared enterprise ontology
+- **ความหมาย:** แบบจำลองความหมายร่วมขององค์กร: สิ่ง ความสัมพันธ์ ความสามารถ สิทธิ์ และบริบท
+- **อธิบายแบบง่าย:** พจนานุกรมกลางที่ agent ทุกตัวใช้
+- **ความหมายเชิงธุรกิจ:** งานข้ามฝ่ายไม่ผิดเพราะคำเดียวกันคนละความหมาย
+- **กับดัก:** ทำเป็นเอกสารนิยามที่ไม่มีระบบไหนอ่าน
+- **พบใน:** [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]]
+
+## Capability (agent)
+- **ความหมาย:** งานที่ agent ทำได้ ผูกกับสิ่งที่แตะและนโยบาย
+- **อธิบายแบบง่าย:** ใบรับรองว่าทำงานอะไรได้
+- **ความหมายเชิงธุรกิจ:** เลือก agent จากงาน ไม่ใช่จากชื่อ
+- **กับดัก:** ตั้ง capability กว้างจนครอบทุกอย่าง
+- **พบใน:** [[2026-12-03-shared-enterprise-ontology-agents]]
+
+## Semantic capability discovery
+- **ความหมาย:** การหา agent ที่ทำงานได้จากความหมายของคำขอ
+- **อธิบายแบบง่าย:** ค้นจากสิ่งที่ต้องการ ไม่ใช่ชื่อคน
+- **ความหมายเชิงธุรกิจ:** เพิ่ม agent ใหม่ได้โดยไม่แก้โค้ดผู้เรียก
+- **กับดัก:** ข้ามขั้นตรวจนโยบายหลังหาเจอ
+- **พบใน:** [[2026-12-03-shared-enterprise-ontology-agents]]
+
+## Federated ontology
+- **ความหมาย:** แต่ละโดเมนดูแล ontology ของตัวเองและโยงเข้าแกนกลาง
+- **อธิบายแบบง่าย:** แต่ละฝ่ายดูแลพจนานุกรมของตัวเอง
+- **ความหมายเชิงธุรกิจ:** ความหมายอยู่กับคนที่รู้จริง
+- **กับดัก:** ไม่มีคนตัดสินเมื่อนิยามขัดกัน
+- **พบใน:** [[2026-12-03-shared-enterprise-ontology-agents]]
+
+## Semantic regression testing
+- **ความหมาย:** ทดสอบว่าการแก้นิยามไม่ทำให้ agent หรือรายงานปลายทางพัง
+- **อธิบายแบบง่าย:** test ของความหมาย
+- **ความหมายเชิงธุรกิจ:** แก้ ontology ได้โดยไม่กลัว
+- **กับดัก:** ทดสอบแค่ schema ไม่ทดสอบพฤติกรรม agent
+- **พบใน:** [[2026-12-03-shared-enterprise-ontology-agents]]
+
+## Consumer group
+- **ความหมาย:** กลุ่ม consumer ที่แบ่ง partition ของ topic กันอ่าน
+- **อธิบายแบบง่าย:** ทีมพนักงานที่แบ่งช่องเคาน์เตอร์กัน
+- **ความหมายเชิงธุรกิจ:** ขยายการประมวลผลแนวนอน
+- **กับดัก:** เพิ่ม consumer เกิน partition แล้วคิดว่าเร็วขึ้น
+- **พบใน:** [[2026-12-03-kafka-consumption-patterns]]
+
+## Compacted topic
+- **ความหมาย:** topic ที่เก็บค่าล่าสุดต่อ key (cleanup.policy=compact)
+- **อธิบายแบบง่าย:** สมุดที่เก็บแค่ที่อยู่ล่าสุดของแต่ละคน
+- **ความหมายเชิงธุรกิจ:** กู้ cache และสถานะได้เร็ว
+- **กับดัก:** คิดว่าเก็บประวัติครบทุกเวอร์ชัน
+- **พบใน:** [[2026-12-03-kafka-consumption-patterns]]
+
+## Dead-letter topic (DLT/DLQ)
+- **ความหมาย:** topic เก็บข้อความที่ลองใหม่จนหมดแล้วยังล้ม
+- **อธิบายแบบง่าย:** กองของมีปัญหารอตรวจ
+- **ความหมายเชิงธุรกิจ:** ข้อความเสียไม่ขวางงานอื่น
+- **กับดัก:** ไม่มีใครเฝ้าดูกอง DLT
+- **พบใน:** [[2026-12-03-kafka-consumption-patterns]]
+
+## Exactly-once transaction
+- **ความหมาย:** commit output และ offset พร้อมกันครั้งเดียว
+- **อธิบายแบบง่าย:** บันทึกงานกับที่คั่นหนังสือพร้อมกัน
+- **ความหมายเชิงธุรกิจ:** ไม่มีผลซ้ำในงาน Kafka → Kafka
+- **กับดัก:** คิดว่าครอบถึงระบบภายนอก
+- **พบใน:** [[2026-12-03-kafka-consumption-patterns]]
+
+## ETL
+- **ความหมาย:** Extract → Transform → Load แปลงก่อนโหลดเข้าคลัง
+- **อธิบายแบบง่าย:** หั่นผักนอกร้านแล้วส่งเข้าครัว
+- **ความหมายเชิงธุรกิจ:** คลังได้ข้อมูลที่เตรียมแล้ว
+- **กับดัก:** เปลี่ยนตรรกะทีหลังต้องดึงซ้ำ
+- **พบใน:** [[2026-12-03-etl-elt-dbt-what-changed]]
+
+## ELT
+- **ความหมาย:** Extract → Load → Transform โหลดข้อมูลดิบก่อนแปลงในคลัง
+- **อธิบายแบบง่าย:** รับวัตถุดิบดิบเข้าครัวใหญ่
+- **ความหมายเชิงธุรกิจ:** แปลงใหม่ได้โดยไม่ดึงซ้ำ
+- **กับดัก:** ข้อมูลดิบกองจนไม่มีใครรู้ว่าใช้ตัวไหน
+- **พบใน:** [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-data-stack-one-order-journey]]
+
+## dbt
+- **ความหมาย:** เครื่องมือทำขั้นแปลงในคลังด้วยโมเดล SQL ทดสอบ เอกสาร และ lineage
+- **อธิบายแบบง่าย:** สูตรอาหารมาตรฐานที่ตรวจได้
+- **ความหมายเชิงธุรกิจ:** คนวิเคราะห์เป็นเจ้าของตรรกะได้
+- **กับดัก:** คิดว่า dbt ทำ extract/load ได้
+- **พบใน:** [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-03-five-pillars-modern-data-career]], [[2026-12-04-data-stack-one-order-journey]]
+
+## Analytics engineering
+- **ความหมาย:** บทบาทที่ดูแลการแปลงข้อมูลให้พร้อมวิเคราะห์ด้วยแนวปฏิบัติแบบวิศวกรรมซอฟต์แวร์
+- **อธิบายแบบง่าย:** นักวิเคราะห์ที่เขียนโค้ดแบบวิศวกร
+- **ความหมายเชิงธุรกิจ:** ลดคิวรอทีมวิศวกร
+- **กับดัก:** ให้ทุกคนเขียนโมเดลโดยไม่มีกติการีวิว
+- **พบใน:** [[2026-12-03-etl-elt-dbt-what-changed]]
+
+## Data lineage
+- **ความหมาย:** การตามสายที่มาของข้อมูลจากต้นทางถึงรายงาน
+- **อธิบายแบบง่าย:** แผนที่ว่าตัวเลขมาจากไหน
+- **ความหมายเชิงธุรกิจ:** หาสาเหตุตัวเลขไม่ตรงได้เร็ว
+- **กับดัก:** lineage มีแต่ไม่มีใครเปิดดู
+- **พบใน:** [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-03-five-pillars-modern-data-career]]
+
+## Descriptive analytics
+- **ความหมาย:** สรุปข้อมูลอดีตเป็นตัวชี้วัด แนวโน้ม กลุ่ม
+- **อธิบายแบบง่าย:** ดูกระจกหลัง
+- **ความหมายเชิงธุรกิจ:** รู้ว่าเกิดอะไร
+- **กับดัก:** ทำรายงานเพิ่มแต่ไม่ถามคำถามถัดไป
+- **พบใน:** [[2026-12-03-descriptive-predictive-prescriptive]]
+
+## Predictive analytics
+- **ความหมาย:** ใช้ข้อมูลอดีตทำนายผลในอนาคตพร้อมความน่าจะเป็น
+- **อธิบายแบบง่าย:** พยากรณ์อากาศ
+- **ความหมายเชิงธุรกิจ:** เตรียมตัวก่อนเกิด
+- **กับดัก:** อ่านความน่าจะเป็นเป็นความแน่นอน
+- **พบใน:** [[2026-12-03-descriptive-predictive-prescriptive]]
+
+## Prescriptive analytics
+- **ความหมาย:** แนะนำการกระทำจากผลทำนาย เป้าหมาย และข้อจำกัด
+- **อธิบายแบบง่าย:** หมอสั่งยาตามงบและอาการ
+- **ความหมายเชิงธุรกิจ:** ตัดสินใจคุ้มที่สุด
+- **กับดัก:** ลืมใส่ข้อจำกัดจริง
+- **พบใน:** [[2026-12-03-descriptive-predictive-prescriptive]]
+
+## Optimisation
+- **ความหมาย:** การหาคำตอบที่ดีที่สุดภายใต้ข้อจำกัด
+- **อธิบายแบบง่าย:** จัดของลงกระเป๋าให้คุ้มที่สุด
+- **ความหมายเชิงธุรกิจ:** ใช้งบจำกัดให้ได้ผลสูงสุด
+- **กับดัก:** เป้าหมายตั้งผิดจึงได้คำตอบที่ "ดีที่สุด" ผิดเรื่อง
+- **พบใน:** [[2026-12-03-descriptive-predictive-prescriptive]]
+
+## Feature engineering
+- **ความหมาย:** การสร้างตัวแปรที่ช่วยโมเดลทำนาย
+- **อธิบายแบบง่าย:** เลือกสัญญาณที่บอกอาการ
+- **ความหมายเชิงธุรกิจ:** โมเดลแม่นขึ้น
+- **กับดัก:** ใช้ข้อมูลอนาคตรั่วเข้าตัวแปร
+- **พบใน:** [[2026-12-03-descriptive-predictive-prescriptive]]
+
+## Query router
+- **ความหมาย:** ตัวเลือกว่าคำถามแต่ละข้อควรตอบจากแหล่งไหน
+- **อธิบายแบบง่าย:** บรรณารักษ์ชี้ทาง
+- **ความหมายเชิงธุรกิจ:** คำตอบถูกตามชนิดคำถาม
+- **กับดัก:** ไม่ทดสอบ router แยกจากตัวตอบ
+- **พบใน:** [[2026-12-03-ontology-knowledge-layer-answer-path]]
+
+## Content knowledge base
+- **ความหมาย:** คลังเอกสารที่ตัดเป็นท่อน ฝังเวกเตอร์ และแท็ก
+- **อธิบายแบบง่าย:** ชั้นหนังสือ
+- **ความหมายเชิงธุรกิจ:** ตอบเรื่องข้อความในเอกสาร
+- **กับดัก:** ใช้ตอบยอดรวม
+- **พบใน:** [[2026-12-03-ontology-knowledge-layer-answer-path]]
+
+## Entity tagging
+- **ความหมาย:** การติดป้ายเอกสารด้วยสิ่งใน ontology
+- **อธิบายแบบง่าย:** ป้ายบอกว่าเอกสารพูดถึงใคร
+- **ความหมายเชิงธุรกิจ:** เชื่อมกราฟกับเอกสาร
+- **กับดัก:** แท็กไม่ครบจนเชื่อมไม่ได้
+- **พบใน:** [[2026-12-03-ontology-knowledge-layer-answer-path]]
+
+## Ontology Agent
+- **ความหมาย:** agent ที่ตรวจ สร้าง และทำเวอร์ชันกราฟจาก ontology ที่คนนิยาม
+- **อธิบายแบบง่าย:** ผู้ช่วยสร้างแค็ตตาล็อก
+- **ความหมายเชิงธุรกิจ:** ลดงานมือ
+- **กับดัก:** ให้ agent ตัดสินถูกผิดเอง
+- **พบใน:** [[2026-12-03-ontology-knowledge-layer-answer-path]]
+
+## Ontology template
+- **ความหมาย:** โครง ontology สำเร็จรูปของอุตสาหกรรม
+- **อธิบายแบบง่าย:** แบบฟอร์มตั้งต้น
+- **ความหมายเชิงธุรกิจ:** เริ่มเร็ว ไม่เริ่มจากศูนย์
+- **กับดัก:** ใช้ตามตัวโดยไม่ปรับคำขององค์กร
+- **พบใน:** [[2026-12-03-ontology-knowledge-layer-answer-path]]
+
+## AI Engineer
+- **ความหมาย:** วิศวกรที่สร้างแอปจาก LLM, RAG และ agent
+- **อธิบายแบบง่าย:** ช่างประกอบระบบ AI
+- **ความหมายเชิงธุรกิจ:** นำ AI เข้างานจริง
+- **กับดัก:** จ้าง Data Scientist มาทำงานนี้
+- **พบใน:** [[2026-12-03-data-ai-roles-2027]]
+
+## ML Engineer
+- **ความหมาย:** วิศวกรที่นำโมเดล ML ขึ้นใช้งานจริงและดูแล
+- **อธิบายแบบง่าย:** คนติดตั้งและดูแลเครื่องยนต์
+- **ความหมายเชิงธุรกิจ:** โมเดลทำงานเสถียร
+- **กับดัก:** ให้ scientist deploy เอง
+- **พบใน:** [[2026-12-03-data-ai-roles-2027]]
+
+## Internal FDE team
+- **ความหมาย:** ทีมวิศวกรที่ลงไปทำงานกับฝ่ายต่าง ๆ ในองค์กรเพื่อสร้างเครื่องมือในระบบจริง
+- **อธิบายแบบง่าย:** ช่างประจำบริษัทที่ไปนั่งกับแต่ละแผนก
+- **ความหมายเชิงธุรกิจ:** เปลี่ยนปัญหาธุรกิจเป็นของที่ใช้งานจริง
+- **กับดัก:** กลายเป็นคิวตั๋ว
+- **พบใน:** [[2026-12-03-internal-fde-team-six-layers]]
+
+## Shadowing
+- **ความหมาย:** การนั่งดูผู้ใช้ทำงานจริง
+- **อธิบายแบบง่าย:** ไปยืนข้างโต๊ะ
+- **ความหมายเชิงธุรกิจ:** เห็นกระบวนการจริง ไม่ใช่ตามเอกสาร
+- **กับดัก:** ถามในห้องประชุมแทน
+- **พบใน:** [[2026-12-03-internal-fde-team-six-layers]]
+
+## Adoption
+- **ความหมาย:** การที่ผู้ใช้เปลี่ยนมาใช้เครื่องมือในงานประจำ
+- **อธิบายแบบง่าย:** ย้ายเข้าบ้านจริง
+- **ความหมายเชิงธุรกิจ:** คุณค่าเกิดเมื่อใช้ ไม่ใช่เมื่อเปิด
+- **กับดัก:** นับยอดล็อกอินวันแรก
+- **พบใน:** [[2026-12-03-internal-fde-team-six-layers]]
+
+## Data observability
+- **ความหมาย:** การเฝ้าดูสุขภาพข้อมูล (ความสด ปริมาณ โครงสร้าง)
+- **อธิบายแบบง่าย:** เครื่องวัดชีพจรของข้อมูล
+- **ความหมายเชิงธุรกิจ:** รู้ก่อนผู้ใช้เจอข้อมูลผิด
+- **กับดัก:** เตือนมากจนไม่มีใครดู
+- **พบใน:** [[2026-12-03-five-pillars-modern-data-career]]
+
+## Dimensional modeling
+- **ความหมาย:** การออกแบบตารางแบบ fact และ dimension สำหรับวิเคราะห์
+- **อธิบายแบบง่าย:** จัดข้อมูลเป็นเหตุการณ์กับมุมมอง
+- **ความหมายเชิงธุรกิจ:** รายงานเร็วและเข้าใจง่าย
+- **กับดัก:** ออกแบบตามระบบต้นทาง
+- **พบใน:** [[2026-12-03-five-pillars-modern-data-career]]
+
+## FinOps
+- **ความหมาย:** การบริหารต้นทุน cloud ร่วมกันระหว่างการเงินและวิศวกรรม
+- **อธิบายแบบง่าย:** ดูบิลไฟของ cloud
+- **ความหมายเชิงธุรกิจ:** คุมค่าใช้จ่ายข้อมูลที่โตเร็ว
+- **กับดัก:** ดูบิลปลายเดือนอย่างเดียว
+- **พบใน:** [[2026-12-03-five-pillars-modern-data-career]]
+
+## Outcome-based measurement
+- **ความหมาย:** วัดผลงานจากผลลัพธ์ของลูกค้าใน production
+- **อธิบายแบบง่าย:** จ่ายตามผล ไม่ใช่ตามชั่วโมง
+- **ความหมายเชิงธุรกิจ:** ผู้ให้บริการกับลูกค้าเป้าเดียวกัน
+- **กับดัก:** ตัวชี้วัดที่ผู้ให้บริการคุมไม่ได้
+- **พบใน:** [[2026-12-03-fde-vs-engineer-consultant]]
+
+## Loop back to product
+- **ความหมาย:** การนำปัญหาที่แก้ซ้ำในลูกค้าหลายรายกลับไปสร้างเป็นฟีเจอร์
+- **อธิบายแบบง่าย:** ช่างบอกโรงงานว่าอะไรพังบ่อย
+- **ความหมายเชิงธุรกิจ:** ขยายได้โดยไม่ต้องทำมือทุกครั้ง
+- **กับดัก:** แก้เฉพาะลูกค้าแล้วจบ
+- **พบใน:** [[2026-12-03-fde-vs-engineer-consultant]]
+
+## Release train
+- **ความหมาย:** รอบการปล่อยซอฟต์แวร์ตามตารางคงที่
+- **อธิบายแบบง่าย:** รถไฟที่ออกตามเวลา
+- **ความหมายเชิงธุรกิจ:** ปล่อยของสม่ำเสมอ
+- **กับดัก:** ลูกค้ารอนานเพราะตกขบวน
+- **พบใน:** [[2026-12-03-fde-vs-engineer-consultant]]
+
+## AI-shaped organization
+- **ความหมาย:** องค์กรที่ออกแบบงานรอบคุณค่าที่สร้าง ใช้ทีมเล็กและบทบาทที่ปรับได้ร่วมกับ AI
+- **อธิบายแบบง่าย:** จัดองค์กรตามงานที่สร้างผล ไม่ใช่ตามตำแหน่ง
+- **ความหมายเชิงธุรกิจ:** ปรับตัวเร็วขึ้น ผูกงานกับผลลัพธ์
+- **กับดัก:** ใช้เป็นข้ออ้างลดคน
+- **พบใน:** [[2026-12-04-ai-shaped-organization-roles-merge]]
+
+## Role compression
+- **ความหมาย:** การรวมหลายตำแหน่งเดิมเป็นบทบาทเดียว
+- **อธิบายแบบง่าย:** คนเดียวทำได้หลายขั้นเพราะมี AI ช่วย
+- **ความหมายเชิงธุรกิจ:** ส่งต่องานน้อยลง
+- **กับดัก:** ภาระเกินคน ถ้าไม่ลดขั้นตอน
+- **พบใน:** [[2026-12-04-ai-shaped-organization-roles-merge]], [[2026-12-04-de-re-organization-six-shifts-2570]]
+
+## Product engineer
+- **ความหมาย:** วิศวกรที่ทั้งตัดสินใจเรื่องผลิตภัณฑ์และสร้างเอง
+- **อธิบายแบบง่าย:** คนคิดกับคนทำเป็นคนเดียวกัน
+- **ความหมายเชิงธุรกิจ:** ลดเวลารอสเปก
+- **กับดัก:** ขาดมุมมองลูกค้า
+- **พบใน:** [[2026-12-04-ai-shaped-organization-roles-merge]]
+
+## AI requirements analyst
+- **ความหมาย:** ผู้แปลความต้องการธุรกิจเป็นสิ่งที่ระบบ AI ทำได้และทดสอบได้
+- **อธิบายแบบง่าย:** BA ยุค AI
+- **ความหมายเชิงธุรกิจ:** ความต้องการที่วัดผลได้
+- **กับดัก:** เขียนแต่เอกสาร ไม่ลงเกณฑ์ทดสอบ
+- **พบใน:** [[2026-12-04-ai-shaped-organization-roles-merge]]
+
+## AI agent ops
+- **ความหมาย:** งานดูแล agent ใน production
+- **อธิบายแบบง่าย:** DevOps ของ agent
+- **ความหมายเชิงธุรกิจ:** agent ทำงานได้นานและปลอดภัย
+- **กับดัก:** ไม่มีใครปลดระวาง agent เก่า
+- **พบใน:** [[2026-12-04-ai-shaped-organization-roles-merge]]
+
+## AI platform team
+- **ความหมาย:** ทีมกลางที่ดูแล ปรับปรุง และปลดระวางโซลูชัน AI
+- **อธิบายแบบง่าย:** ทีมดูแลระบบ AI ร่วม
+- **ความหมายเชิงธุรกิจ:** ทีมผลิตภัณฑ์ไม่ต้องดูแลเอง
+- **กับดัก:** กลายเป็นคอขวดอนุมัติ
+- **พบใน:** [[2026-12-04-ai-shaped-organization-roles-merge]]
+
+## Data product owner
+- **ความหมาย:** คนหรือทีมที่ตอบว่า data product สัญญาอะไรไว้
+- **อธิบายแบบง่าย:** เจ้าของสินค้าข้อมูล
+- **ความหมายเชิงธุรกิจ:** มีคนรับผิดชอบเมื่อตัวเลขผิด
+- **กับดัก:** เจ้าของในชื่อ ไม่มีเวลาจริง
+- **พบใน:** [[2026-12-04-anatomy-of-a-data-product]]
+
+## Data consumer
+- **ความหมาย:** ผู้ที่สร้างงานต่อจาก data product ทั้งคนและ agent
+- **อธิบายแบบง่าย:** ลูกค้าของข้อมูล
+- **ความหมายเชิงธุรกิจ:** ความต้องการของคนใช้กำหนดสัญญา
+- **กับดัก:** ลืมนับ agent เป็นคนใช้
+- **พบใน:** [[2026-12-04-anatomy-of-a-data-product]]
+
+## Quality status
+- **ความหมาย:** ผลรวมว่าเช็กไหนผ่านหรือตก บนชุดข้อมูลไหน และรันล่าสุดเมื่อไร
+- **อธิบายแบบง่าย:** ฉลากคุณภาพ
+- **ความหมายเชิงธุรกิจ:** ตัดสินได้ว่าใช้ข้อมูลวันนี้ได้ไหม
+- **กับดัก:** ขึ้นเขียวแต่ไม่บอกว่าตรวจอะไร
+- **พบใน:** [[2026-12-04-anatomy-of-a-data-product]]
+
+## Graph database
+- **ความหมาย:** ฐานข้อมูลที่เก็บ entity และความสัมพันธ์เป็นหลัก
+- **อธิบายแบบง่าย:** แผนผังว่าใครต่อกับใคร
+- **ความหมายเชิงธุรกิจ:** ตอบคำถามความสัมพันธ์หลายชั้นได้เร็ว
+- **กับดัก:** ใช้กับข้อมูลที่ไม่มีความสัมพันธ์ซับซ้อน
+- **พบใน:** [[2026-12-04-genai-databases-nine-types]]
+
+## Time-series database
+- **ความหมาย:** ฐานข้อมูลสำหรับค่าที่เรียงตามเวลา
+- **อธิบายแบบง่าย:** สมุดบันทึกค่าทุกนาที
+- **ความหมายเชิงธุรกิจ:** ดูแนวโน้มและแจ้งเตือน
+- **กับดัก:** เก็บละเอียดเกินจนแพง
+- **พบใน:** [[2026-12-04-genai-databases-nine-types]]
+
+## Document database
+- **ความหมาย:** ฐานข้อมูลเก็บเอกสารกึ่งโครงสร้าง เช่น JSON
+- **อธิบายแบบง่าย:** แฟ้มที่แต่ละใบช่องไม่เท่ากัน
+- **ความหมายเชิงธุรกิจ:** รับข้อมูลที่รูปแบบเปลี่ยนบ่อย
+- **กับดัก:** ไม่มีกติกาโครงสร้างเลย
+- **พบใน:** [[2026-12-04-genai-databases-nine-types]]
+
+## Key-value store
+- **ความหมาย:** ฐานข้อมูลที่หยิบค่าด้วยกุญแจ เร็วมาก
+- **อธิบายแบบง่าย:** ตู้ล็อกเกอร์มีเลข
+- **ความหมายเชิงธุรกิจ:** แคชและ session
+- **กับดัก:** ใช้เก็บข้อมูลที่ต้อง query ซับซ้อน
+- **พบใน:** [[2026-12-04-genai-databases-nine-types]]
+
+## Streaming database
+- **ความหมาย:** ฐานข้อมูลที่ประมวลผลข้อมูลไหลต่อเนื่องและเก็บผลให้ query ได้
+- **อธิบายแบบง่าย:** สายพานที่สรุปผลไปพร้อมกัน
+- **ความหมายเชิงธุรกิจ:** เห็นเหตุการณ์ทันที
+- **กับดัก:** ใช้แทนงาน batch ที่ไม่ต้องเร็ว
+- **พบใน:** [[2026-12-04-genai-databases-nine-types]]
+
+## Capability-based budgeting
+- **ความหมาย:** การจัดงบโดยผูกกลยุทธ์ → capability → ช่องว่าง → โครงการ → ผลลัพธ์
+- **อธิบายแบบง่าย:** จัดเงินตามเรื่องที่องค์กรต้องเก่ง
+- **ความหมายเชิงธุรกิจ:** งบสะท้อนกลยุทธ์ที่อนุมัติ
+- **กับดัก:** กลายเป็นแค่ปันต้นทุนเดิมให้ capability
+- **พบใน:** [[2026-12-04-capability-based-budgeting]]
+
+## Capability gap
+- **ความหมาย:** ระยะห่างระหว่างระดับปัจจุบันกับระดับที่กลยุทธ์ต้องการ
+- **อธิบายแบบง่าย:** ทำได้ตอนนี้กับที่ต้องทำได้ ห่างกันเท่าไร
+- **ความหมายเชิงธุรกิจ:** บอกว่าลงเงินเพื่ออะไร
+- **กับดัก:** ระบุช่องว่างโดยไม่หาสาเหตุ
+- **พบใน:** [[2026-12-04-capability-based-budgeting]]
+
+## Investment rebalancing
+- **ความหมาย:** การย้ายงบระหว่างปีตามผลที่วัดได้
+- **อธิบายแบบง่าย:** ย้ายเงินไปที่ได้ผล
+- **ความหมายเชิงธุรกิจ:** งบไม่ล็อกไว้ทั้งปี
+- **กับดัก:** วัดแค่ตารางเวลาโครงการ
+- **พบใน:** [[2026-12-04-capability-based-budgeting]]
+
+## Investment prioritization matrix
+- **ความหมาย:** ตารางสองแกน ความสำคัญเชิงกลยุทธ์ × ความพร้อม
+- **อธิบายแบบง่าย:** แผนที่สี่ช่องว่าลงเงินตรงไหน
+- **ความหมายเชิงธุรกิจ:** แยกลงทุน รักษา ลดต้นทุน
+- **กับดัก:** ให้คะแนนโดยไม่มีหลักฐาน
+- **พบใน:** [[2026-12-04-capability-based-budgeting]]
+
+## End-to-End Value Test
+- **ความหมาย:** เกณฑ์ว่าทำ workflow อัตโนมัติเฉพาะเมื่อเชื่อมคำขอธุรกิจกับงานปลายทาง
+- **อธิบายแบบง่าย:** ถ้าไม่จบที่การตัดสินใจ อย่าเพิ่งทำ
+- **ความหมายเชิงธุรกิจ:** กัน AI กลายเป็นของเล่นทีละงาน
+- **กับดัก:** วัดแค่เวลาที่ประหยัดในขั้นเดียว
+- **พบใน:** [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-04-manufacturing-ea-ai-agents]]
+
+## Triple-Lens Assessment
+- **ความหมาย:** ประเมิน workflow สามมุม: Process Efficiency · Token-Cost Containment · Long-Term Portfolio Health
+- **อธิบายแบบง่าย:** ดูว่าเร็วขึ้นไหม แพงไหม ระยะยาวดีต่อพอร์ตไหม
+- **ความหมายเชิงธุรกิจ:** คัดงาน AI ที่คุ้มจริง
+- **กับดัก:** ลืมดูค่า token ตอนขยาย
+- **พบใน:** [[2026-12-04-ai-enabled-ea-practice]]
+
+## EA System of Record
+- **ความหมาย:** แพลตฟอร์มที่เป็นแหล่งข้อมูลหลักของ EA (LeanIX, Ardoq ฯลฯ)
+- **อธิบายแบบง่าย:** สมุดทะเบียนกลางของ capability ระบบ และ roadmap
+- **ความหมายเชิงธุรกิจ:** ทุก agent อ้างที่เดียวกัน
+- **กับดัก:** ข้อมูลไม่สด agent ก็ผิดตาม
+- **พบใน:** [[2026-12-04-ai-enabled-ea-practice]]
+
+## Digital Twin Control Tower
+- **ความหมาย:** หน้าควบคุมที่ดูแบบจำลององค์กรแบบเรียลไทม์
+- **อธิบายแบบง่าย:** หอบังคับการของ digital twin
+- **ความหมายเชิงธุรกิจ:** เห็นผลกระทบ ความเสี่ยง KPI ที่เดียว
+- **กับดัก:** กลายเป็นแค่ dashboard สวย
+- **พบใน:** [[2026-12-04-ai-enabled-ea-practice]]
+
+## Build vs. Buy (EA AI)
+- **ความหมาย:** เลือกสร้าง workflow เอง ซื้อ SaaS EA หรือเชื่อม AI ของ platform ที่มี
+- **อธิบายแบบง่าย:** ตัดชุดเอง ซื้อสำเร็จ หรือดัดของเดิม
+- **ความหมายเชิงธุรกิจ:** ตามขนาดและสิ่งที่มีอยู่
+- **กับดัก:** ตัดสินจากโลโก้ ไม่ใช่จาก workflow
+- **พบใน:** [[2026-12-04-ai-enabled-ea-practice]]
+
+## Applications & Fit
+- **ความหมาย:** ประเมินว่าแอปรองรับ capability ได้ดีแค่ไหนตั้งแต่ต้น
+- **อธิบายแบบง่าย:** ดูว่าของที่จะซื้อเข้ากับงานไหม ก่อนจ่าย
+- **ความหมายเชิงธุรกิจ:** ลดการลงทุนซ้ำและช่องว่าง
+- **กับดัก:** ประเมินจากเดโม ไม่ใช่จาก capability
+- **พบใน:** [[2026-12-04-manufacturing-ea-ai-agents]]
+
+## Target Operational Model (TOM)
+- **ความหมาย:** รูปแบบการทำงานเป้าหมาย: คน กระบวนการ องค์กร และระบบ
+- **อธิบายแบบง่าย:** หน้าตาการทำงานวันที่เปลี่ยนเสร็จ
+- **ความหมายเชิงธุรกิจ:** ทำให้สถาปัตยกรรมไอทีไปด้วยกันกับการจัดองค์กร
+- **กับดัก:** วาดแต่ระบบ ลืมคน
+- **พบใน:** [[2026-12-04-manufacturing-ea-ai-agents]]
+
+## Why-What-How (EA)
+- **ความหมาย:** โครงต่อกลยุทธ์ (ทำไม) กับ capability (อะไร) และโครงการ/ระบบ (อย่างไร)
+- **อธิบายแบบง่าย:** ไล่จากเหตุผลลงไปถึงวิธีทำ
+- **ความหมายเชิงธุรกิจ:** ทุกโครงการชี้กลับถึงเป้าหมายได้
+- **กับดัก:** ข้ามขั้น What ไปซื้อระบบเลย
+- **พบใน:** [[2026-12-04-manufacturing-ea-ai-agents]]
+
+## Capability level (L1–L4)
+- **ความหมาย:** ระดับความละเอียดของ capability จากกว้างไปลึก
+- **อธิบายแบบง่าย:** L1 หมวดใหญ่ · L4 งานย่อยที่จับต้องได้
+- **ความหมายเชิงธุรกิจ:** ใช้ L1–L2 คุยผู้บริหาร L3–L4 แมประบบ
+- **กับดัก:** ลงลึกทุกกิ่งตั้งแต่แรก เสียเวลา
+- **พบใน:** [[2026-12-04-manufacturing-ea-ai-agents]]
+
+## Elicitation
+- **ความหมาย:** การดึงความต้องการจากผู้เกี่ยวข้อง
+- **อธิบายแบบง่าย:** ถาม สังเกต และขอดูของจริง
+- **ความหมายเชิงธุรกิจ:** ได้ requirement ที่ตรงงานจริง ไม่ใช่ฉบับสุภาพ
+- **กับดัก:** ฟังแต่คำเล่า ไม่ขอดูของจริง
+- **พบใน:** [[2026-12-04-ba-60-questions-by-stage]]
+
+## UAT
+- **ความหมาย:** การทดสอบโดยผู้ใช้ก่อนเปิดใช้
+- **อธิบายแบบง่าย:** ผู้ใช้ลองใช้จริงแล้วรับรอง
+- **ความหมายเชิงธุรกิจ:** จุดยืนยันว่าสร้างถูกของ
+- **กับดัก:** ใช้ UAT เป็นที่เก็บ requirement ใหม่
+- **พบใน:** [[2026-12-04-ba-60-questions-by-stage]]
+
+## Sign-off
+- **ความหมาย:** การลงนามยอมรับ
+- **อธิบายแบบง่าย:** คนมีสิทธิ์บอกว่าตกลง
+- **ความหมายเชิงธุรกิจ:** กำหนดความรับผิดชอบ
+- **กับดัก:** ไม่รู้ว่าใครมีสิทธิ์ขวาง
+- **พบใน:** [[2026-12-04-ba-60-questions-by-stage]]
+
+## Deterministic workflow
+- **ความหมาย:** ขั้นตอนที่กำหนดในโค้ด ได้ผลเดิมทุกครั้ง
+- **อธิบายแบบง่าย:** ทำตามคู่มือทุกบรรทัด
+- **ความหมายเชิงธุรกิจ:** ตรวจสอบง่าย ต้นทุนคาดได้
+- **กับดัก:** ใช้กับงานที่ทางแยกเยอะเกินจนโค้ดรก
+- **พบใน:** [[2026-12-04-workflow-vs-agent-refund]]
+
+## Think-act-observe loop
+- **ความหมาย:** วงที่ agent คิด ลงมือ แล้วดูผลก่อนเลือกขั้นต่อไป
+- **อธิบายแบบง่าย:** ลองแล้วดูผล แล้วค่อยตัดสินใจต่อ
+- **ความหมายเชิงธุรกิจ:** ทำงานที่ต้องสำรวจได้
+- **กับดัก:** ไม่มีเพดานจำนวนรอบ
+- **พบใน:** [[2026-12-04-workflow-vs-agent-refund]]
+
+## Hybrid (workflow + agent)
+- **ความหมาย:** AI จัดการส่วนไม่แน่นอน โค้ดคุมส่วนสำคัญ
+- **อธิบายแบบง่าย:** AI ช่วยคิด ระบบเดิมลงมือ
+- **ความหมายเชิงธุรกิจ:** ได้ความยืดหยุ่นโดยไม่เสียการควบคุม
+- **กับดัก:** ปล่อยให้ agent เรียกเครื่องมือจ่ายเงินเอง
+- **พบใน:** [[2026-12-04-workflow-vs-agent-refund]]
+
+## switch() test
+- **ความหมาย:** ทดสอบว่าคำสั่งเลือกทางธรรมดาแทนตัววางแผนได้ไหม
+- **อธิบายแบบง่าย:** ถ้าแทนได้ ไม่ต้องใช้ agent
+- **ความหมายเชิงธุรกิจ:** ตัดค่าใช้จ่ายที่ไม่จำเป็น
+- **กับดัก:** ทดสอบกับเคสง่ายอย่างเดียว
+- **พบใน:** [[2026-12-04-workflow-vs-agent-refund]]
+
+## Cloud native
+- **ความหมาย:** ระบบที่ออกแบบให้ใช้ความสามารถของ cloud เช่นขยายเองและแยกส่วน
+- **อธิบายแบบง่าย:** สร้างมาเพื่อ cloud ไม่ใช่แค่ย้ายไป
+- **ความหมายเชิงธุรกิจ:** ขยายและออกของใหม่เร็วขึ้น
+- **กับดัก:** คิดว่าย้ายขึ้น cloud แล้วคือ cloud native
+- **พบใน:** [[2026-12-04-seven-cloud-native-patterns]]
+
+## Lift-and-shift
+- **ความหมาย:** ยกระบบเดิมไปวางบน cloud โดยไม่เปลี่ยนโครง
+- **อธิบายแบบง่าย:** ย้ายบ้านทั้งหลัง
+- **ความหมายเชิงธุรกิจ:** เร็วแต่ไม่ได้ความยืดหยุ่น
+- **กับดัก:** หวังว่าค่าใช้จ่ายจะลดเอง
+- **พบใน:** [[2026-12-04-seven-cloud-native-patterns]]
+
+## Database per service
+- **ความหมาย:** แต่ละบริการมีฐานข้อมูลของตัวเอง เข้าถึงผ่าน API ของบริการเท่านั้น
+- **อธิบายแบบง่าย:** แต่ละครัวมีตู้เย็นเอง
+- **ความหมายเชิงธุรกิจ:** ทีมเปลี่ยนโครงข้อมูลได้เองไม่กระทบคนอื่น
+- **กับดัก:** รายงานรวมและธุรกรรมข้ามบริการยากขึ้น
+- **พบใน:** [[2026-12-04-seven-cloud-native-patterns]]
+
+## Serverless
+- **ความหมาย:** ฟังก์ชันที่ cloud เปิดเมื่อมีงานและคิดเงินตามที่รัน
+- **อธิบายแบบง่าย:** จ้างคนเป็นรายชิ้นงาน
+- **ความหมายเชิงธุรกิจ:** จ่ายตามใช้ ไม่ต้องดูแลเครื่อง
+- **กับดัก:** งานที่วิ่งตลอดอาจแพงกว่า
+- **พบใน:** [[2026-12-04-seven-cloud-native-patterns]]
+
+## Sidecar
+- **ความหมาย:** คอนเทนเนอร์ช่วยที่วิ่งคู่แอปใน pod เดียวกัน
+- **อธิบายแบบง่าย:** รถพ่วงข้างมอเตอร์ไซค์
+- **ความหมายเชิงธุรกิจ:** เพิ่ม log, proxy, security โดยไม่แก้โค้ด
+- **กับดัก:** sidecar เยอะจนกินทรัพยากร
+- **พบใน:** [[2026-12-04-seven-cloud-native-patterns]]
+
+## Strangler fig
+- **ความหมาย:** ด่านหน้าส่งคำขอบางส่วนไประบบใหม่ ที่เหลือไประบบเดิม จนเลิกระบบเดิมได้
+- **อธิบายแบบง่าย:** ต้นไทรที่ค่อย ๆ ห่อต้นเดิม
+- **ความหมายเชิงธุรกิจ:** ย้ายระบบเก่าแบบลดความเสี่ยง
+- **กับดัก:** ด่านหน้ากลายเป็นระบบถาวรที่ไม่มีใครย้ายต่อ
+- **พบใน:** [[2026-12-04-seven-cloud-native-patterns]]
+
+## Outcome-centric
+- **ความหมาย:** ออกแบบงาน IT จากผลลัพธ์ที่ต้องการ แทนการเริ่มจากแอปหรือหน้าจอ
+- **อธิบายแบบง่าย:** ส่งคำตอบ ไม่ใช่ส่งเครื่องมือให้ไปหาคำตอบเอง
+- **ความหมายเชิงธุรกิจ:** ลดแอปที่สร้างแล้วไม่มีคนใช้ วัดคุณค่าที่ปัญหาถูกแก้
+- **กับดัก:** คิดว่า UI หายหมด ทั้งที่งานบางแบบยังต้องมีหน้าจอ
+- **พบใน:** [[2026-12-04-de-re-organization-six-shifts-2570]]
+
+## Tiny Teams
+- **ความหมาย:** ทีมพัฒนาราว 2–5 คนที่ทำงานกับ AI agent และรับผิดชอบผลลัพธ์ทั้งเส้น
+- **อธิบายแบบง่าย:** ทีมเล็ก มือเยอะเพราะมี AI
+- **ความหมายเชิงธุรกิจ:** เร็วขึ้น ส่งต่องานน้อยลง ถ้าให้อำนาจตัดสินใจด้วย
+- **กับดัก:** ลดคนแต่ไม่ลดขั้นตอน = Tiny Teams, Big Workload
+- **พบใน:** [[2026-12-04-de-re-organization-six-shifts-2570]]
+
+## Role Expansion
+- **ความหมาย:** คนหนึ่งคนทำงานได้กว้างกว่าบทบาทเดิมเพราะมี AI ช่วย
+- **อธิบายแบบง่าย:** นักวิเคราะห์ทำ prototype เองได้
+- **ความหมายเชิงธุรกิจ:** ลดการรอข้ามฝ่าย
+- **กับดัก:** ขยายงานโดยไม่ขยายอำนาจหรือผลตอบแทน
+- **พบใน:** [[2026-12-04-de-re-organization-six-shifts-2570]]
+
+## Work Intensification
+- **ความหมาย:** AI ทำให้คนทำงานเร็วขึ้น รับงานกว้างขึ้น และทำนานขึ้นเอง
+- **อธิบายแบบง่าย:** ทำได้ เลยทำเพิ่มจนเหนื่อย
+- **ความหมายเชิงธุรกิจ:** burnout และการตัดสินใจแย่ลง แม้ productivity รายคนดูดี
+- **กับดัก:** ตีความว่าพนักงานขยัน ทั้งที่เป็นสัญญาณภาระเกิน
+- **พบใน:** [[2026-12-04-de-re-organization-six-shifts-2570]]
+
+## Meaning gap
+- **ความหมาย:** agent ไม่รู้ว่าคำธุรกิจคำนวณจากอะไร
+- **อธิบายแบบง่าย:** รู้คำแต่ไม่รู้สูตร
+- **ความหมายเชิงธุรกิจ:** ตัวเลขไม่ตรงรายงานทางการ
+- **กับดัก:** แก้ด้วย prompt ทีละ agent
+- **พบใน:** [[2026-12-04-agent-wrong-answers-three-context-gaps]]
+
+## Trust gap
+- **ความหมาย:** ระบบหรือฝ่ายต่าง ๆ นิยามคำเดียวกันไม่ตรงกัน
+- **อธิบายแบบง่าย:** แต่ละฝ่ายพูดภาษาต่างกัน
+- **ความหมายเชิงธุรกิจ:** ตัวเลขเถียงกันข้ามฝ่าย
+- **กับดัก:** ให้ AI ตัดสินนิยามเองโดยไม่มีคนอนุมัติ
+- **พบใน:** [[2026-12-04-agent-wrong-answers-three-context-gaps]]
+
+## Procedure gap
+- **ความหมาย:** agent ไม่รู้ลำดับขั้นตอนที่ถูก
+- **อธิบายแบบง่าย:** เก่งแต่ทำผิดลำดับ
+- **ความหมายเชิงธุรกิจ:** งานหลายขั้นหลุดทาง
+- **กับดัก:** ใช้กฎตายตัวทุกขั้นจนยืดหยุ่นไม่ได้
+- **พบใน:** [[2026-12-04-agent-wrong-answers-three-context-gaps]]
+
+## Certified metric
+- **ความหมาย:** สูตรตัวชี้วัดที่คนตรวจและรับรองแล้ว
+- **อธิบายแบบง่าย:** สูตรทางการที่ทุกคนใช้
+- **ความหมายเชิงธุรกิจ:** ตัวเลขเดียวทั้งองค์กร
+- **กับดัก:** รับรองแล้วไม่มีเจ้าของดูแลต่อ
+- **พบใน:** [[2026-12-04-agent-wrong-answers-three-context-gaps]]
+
+## Procedural graph
+- **ความหมาย:** กราฟที่เก็บขั้นตอนและความสัมพันธ์ของขั้นตอน
+- **อธิบายแบบง่าย:** แผนผังลำดับงานที่ปรับตัวได้
+- **ความหมายเชิงธุรกิจ:** ลดการหลุดทางในงานหลายขั้น
+- **กับดัก:** ยังเป็นงานวิจัย
+- **พบใน:** [[2026-12-04-agent-wrong-answers-three-context-gaps]]
+
+## Guidance model
+- **ความหมาย:** โมเดลที่อ่านกราฟรอบ ๆ แล้วแนะนำขั้นถัดไป
+- **อธิบายแบบง่าย:** คนสะกิดข้างหลัง
+- **ความหมายเชิงธุรกิจ:** ช่วยโดยไม่แย่งการตัดสินใจ
+- **กับดัก:** ทำให้คำแนะนำกลายเป็นคำสั่ง
+- **พบใน:** [[2026-12-04-agent-wrong-answers-three-context-gaps]]
+
+## Batch ingestion
+- **ความหมาย:** ย้ายข้อมูลเป็นรอบตามเวลา
+- **อธิบายแบบง่าย:** ส่งของเป็นเที่ยว
+- **ความหมายเชิงธุรกิจ:** ถูก ง่าย แต่ไม่สด
+- **กับดัก:** ใช้กับงานที่ต้องตัดสินทันที
+- **พบใน:** [[2026-12-04-data-stack-one-order-journey]]
+
+## Streaming ingestion
+- **ความหมาย:** ส่งต่อทุก event ทันทีที่เกิด
+- **อธิบายแบบง่าย:** ส่งด่วนทีละชิ้น
+- **ความหมายเชิงธุรกิจ:** เห็นเหตุการณ์แทบทันที
+- **กับดัก:** ทำทุกตารางเป็น stream จนดูแลไม่ไหว
+- **พบใน:** [[2026-12-04-data-stack-one-order-journey]]
+
+## Data orchestration
+- **ความหมาย:** จัดลำดับ ตั้งเวลา ลองใหม่ และติดตามงานใน pipeline
+- **อธิบายแบบง่าย:** หัวหน้าครัวคุมคิว
+- **ความหมายเชิงธุรกิจ:** ตัวเลขมาทันเวลาและรู้เมื่อพัง
+- **กับดัก:** คิดว่าเป็นขั้นสุดท้าย ทั้งที่ครอบทุกขั้น
+- **พบใน:** [[2026-12-04-data-stack-one-order-journey]]
+
+## Fact table
+- **ความหมาย:** ตารางเก็บเหตุการณ์ที่นับได้
+- **อธิบายแบบง่าย:** สมุดบัญชียอด
+- **ความหมายเชิงธุรกิจ:** แหล่งตัวเลข KPI
+- **กับดัก:** รวมหลายระดับรายละเอียดในตารางเดียว
+- **พบใน:** [[2026-12-04-data-stack-one-order-journey]]
+
+## Data test (dbt)
+- **ความหมาย:** กฎตรวจข้อมูลที่รันทุกครั้งที่สร้างตาราง
+- **อธิบายแบบง่าย:** ตรวจรับของก่อนเข้าครัว
+- **ความหมายเชิงธุรกิจ:** กันตัวเลขผิดก่อนถึงผู้บริหาร
+- **กับดัก:** มีเทสต์แต่ไม่มีใครดูผล
+- **พบใน:** [[2026-12-04-data-stack-one-order-journey]]
+
+## Prompt chaining
+- **ความหมาย:** ต่อการเรียก LLM เป็นลำดับตายตัว ผลขั้นก่อนเป็นข้อมูลขั้นถัดไป
+- **อธิบายแบบง่าย:** คู่มือทำทีละข้อ
+- **ความหมายเชิงธุรกิจ:** คุมง่าย ตรวจระหว่างขั้นได้
+- **กับดัก:** ใช้กับงานที่ขั้นเปลี่ยนบ่อย
+- **พบใน:** [[2026-12-04-six-agent-design-patterns]]
+
+## Routing (workflow)
+- **ความหมาย:** คัดประเภทข้อมูลเข้าแล้วส่งไปทางเฉพาะ
+- **อธิบายแบบง่าย:** พนักงานคัดแยกหน้าเคาน์เตอร์
+- **ความหมายเชิงธุรกิจ:** prompt แต่ละทางเฉพาะทางขึ้น
+- **กับดัก:** ประเภทไม่ชัดจนคัดผิดบ่อย
+- **พบใน:** [[2026-12-04-six-agent-design-patterns]]
+
+## Parallelisation
+- **ความหมาย:** แยกงานย่อยอิสระให้รันพร้อมกันแล้วรวมผล
+- **อธิบายแบบง่าย:** หลายคนตรวจคนละเรื่องพร้อมกัน
+- **ความหมายเชิงธุรกิจ:** เร็วขึ้น หรือได้หลายมุม
+- **กับดัก:** งานย่อยที่จริง ๆ พึ่งกัน
+- **พบใน:** [[2026-12-04-six-agent-design-patterns]]
+
+## Orchestrator-workers
+- **ความหมาย:** LLM หลักแตกงานย่อยระหว่างทำ ส่งให้ worker แล้วรวม
+- **อธิบายแบบง่าย:** หัวหน้าแจกงานตามเรื่อง
+- **ความหมายเชิงธุรกิจ:** รับเรื่องที่ต่างกันมากได้
+- **กับดัก:** ใช้เมื่องานย่อยรู้ล่วงหน้าอยู่แล้ว
+- **พบใน:** [[2026-12-04-six-agent-design-patterns]]
+
+## Evaluator-optimizer
+- **ความหมาย:** ตัวหนึ่งร่าง อีกตัวตรวจและวิจารณ์ วนจนผ่าน
+- **อธิบายแบบง่าย:** คนเขียนกับบรรณาธิการ
+- **ความหมายเชิงธุรกิจ:** คุณภาพสม่ำเสมอตามเกณฑ์
+- **กับดัก:** ไม่มีเกณฑ์ชัดจนวนไม่จบ
+- **พบใน:** [[2026-12-04-six-agent-design-patterns]]
+
+## Stop rule
+- **ความหมาย:** เงื่อนไขให้ agent หยุดวน
+- **อธิบายแบบง่าย:** เส้นตายของงาน
+- **ความหมายเชิงธุรกิจ:** คุมต้นทุนและความเสี่ยง
+- **กับดัก:** ไม่มีกฎหยุดเลย
+- **พบใน:** [[2026-12-04-six-agent-design-patterns]]
+
+## ADLC (Agentic Development Lifecycle)
+- **ความหมาย:** วงจรพัฒนาซอฟต์แวร์ที่ agent ทำงานทุกขั้น ส่งต่อกันด้วย artifact
+- **อธิบายแบบง่าย:** สายพานที่ทุกสถานีแปะใบงาน
+- **ความหมายเชิงธุรกิจ:** ลดเวลารอส่งต่อ ได้หลักฐานในตัว
+- **กับดัก:** คิดว่าไม่ต้องมีคนอนุมัติ
+- **พบใน:** [[2026-12-04-sdlc-to-adlc-artifact-chain]]
+
+## Artifact chain
+- **ความหมาย:** ลำดับไฟล์ที่แต่ละขั้นสร้างและ commit ให้ขั้นถัดไปอ่าน
+- **อธิบายแบบง่าย:** ใบงานต่อกันเป็นสาย
+- **ความหมายเชิงธุรกิจ:** ย้อนตรวจได้ทุกการเปลี่ยนแปลง
+- **กับดัก:** ไฟล์มีแต่ไม่มีใครอ่าน
+- **พบใน:** [[2026-12-04-sdlc-to-adlc-artifact-chain]]
+
+## intent.md
+- **ความหมาย:** ไฟล์ที่ผู้เริ่มงานเขียนด้วยคำของตัวเองว่าต้องการอะไร
+- **อธิบายแบบง่าย:** ใบสั่งงานที่คนและ agent อ่านได้
+- **ความหมายเชิงธุรกิจ:** จุดเริ่มของการตรวจสอบย้อนกลับ
+- **กับดัก:** เขียนกว้างจน agent ตีความเอง
+- **พบใน:** [[2026-12-04-sdlc-to-adlc-artifact-chain]]
+
+## Executable guardrail (hook)
+- **ความหมาย:** กติกาที่รันอัตโนมัติเมื่อ agent ทำบางอย่าง
+- **อธิบายแบบง่าย:** ประตูที่ล็อกเอง
+- **ความหมายเชิงธุรกิจ:** บังคับนโยบายได้จริง
+- **กับดัก:** ตั้งกติกามากจนทำงานไม่ได้
+- **พบใน:** [[2026-12-04-sdlc-to-adlc-artifact-chain]]
+
+## Continuous evals
+- **ความหมาย:** ชุดตรวจคุณภาพที่รันทุกรอบการทำงาน
+- **อธิบายแบบง่าย:** ตรวจรับทุกชิ้น ไม่รอปลายสาย
+- **ความหมายเชิงธุรกิจ:** เจอปัญหาเร็ว ไม่สะสม
+- **กับดัก:** ชุดตรวจไม่ครอบเรื่องสำคัญ
+- **พบใน:** [[2026-12-04-sdlc-to-adlc-artifact-chain]]
+
+## Production signal loop
+- **ความหมาย:** ให้เหตุการณ์จาก production เปิดรอบงานใหม่
+- **อธิบายแบบง่าย:** สัญญาณเตือนเขียนใบสั่งงานเอง
+- **ความหมายเชิงธุรกิจ:** แก้ปัญหาเร็วขึ้น
+- **กับดัก:** สัญญาณรบกวนเปิดงานล้น
+- **พบใน:** [[2026-12-04-sdlc-to-adlc-artifact-chain]]
+
+## System prompt
+- **ความหมาย:** คำสั่งตั้งต้นที่กำหนดบทบาทและกฎของ agent
+- **อธิบายแบบง่าย:** ใบมอบหมายงาน
+- **ความหมายเชิงธุรกิจ:** คุมพฤติกรรมทุกรอบ
+- **กับดัก:** ยัดกฎทุกข้อจนยาวเกิน
+- **พบใน:** [[2026-12-04-context-engineering-one-page]]
+
+## Tool result
+- **ความหมาย:** ข้อมูลที่เครื่องมือส่งกลับเข้าหน้าต่าง
+- **อธิบายแบบง่าย:** ผลค้นจากระบบจริง
+- **ความหมายเชิงธุรกิจ:** ให้ agent ตัดสินจากข้อมูลจริง
+- **กับดัก:** ส่งผลดิบทั้งก้อนเข้าไป
+- **พบใน:** [[2026-12-04-context-engineering-one-page]]
+
+## Conversation summary
+- **ความหมาย:** สรุปบทสนทนาก่อนหน้าแทนข้อความเต็ม
+- **อธิบายแบบง่าย:** บันทึกประชุมย่อ
+- **ความหมายเชิงธุรกิจ:** ประหยัด token โดยยังจำข้อตกลง
+- **กับดัก:** สรุปแล้วข้อตกลงหาย
+- **พบใน:** [[2026-12-04-context-engineering-one-page]]
+
+## Token budget
+- **ความหมาย:** เพดาน token ที่แบ่งให้แต่ละช่อง
+- **อธิบายแบบง่าย:** งบประมาณหน้ากระดาษ
+- **ความหมายเชิงธุรกิจ:** คุมต้นทุนและความเร็ว
+- **กับดัก:** ตั้งงบรวมแต่ไม่แบ่งช่อง
+- **พบใน:** [[2026-12-04-context-engineering-one-page]]
+
+## Sub-agent isolation
+- **ความหมาย:** แยกงานย่อยให้ agent ที่มีหน้าต่างของตัวเอง
+- **อธิบายแบบง่าย:** ส่งงานให้ผู้ช่วยทำในห้องอื่น
+- **ความหมายเชิงธุรกิจ:** หน้าต่างหลักไม่รก
+- **กับดัก:** แยกแล้วส่งผลกลับยาวเท่าเดิม
+- **พบใน:** [[2026-12-04-context-engineering-one-page]]

@@ -5,7 +5,7 @@ source_date: 2026
 captured: 2026-11-20
 type: infographic
 tags: [#capability-based-planning, #enterprise-architecture, #capability-heatmap, #roadmap, #EA-AI-agents]
-related: [[2026-11-13-strategy-to-capability-map]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-11-retail-business-capability-architecture-pl]], [[hub-aieaf-esms-series]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-20-making-ea-happen-political-architecture]]
+related: [[2026-11-13-strategy-to-capability-map]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-11-retail-business-capability-architecture-pl]], [[hub-aieaf-esms-series]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-12-04-capability-based-budgeting]]
 ---
 
 # Capability-based initiative roadmap — 3 ขั้นจากกลยุทธ์ถึงแผนลงทุน และรายการสิ่งที่ต้องส่งมอบ
@@ -150,6 +150,7 @@ related: [[2026-11-13-strategy-to-capability-map]], [[2026-11-19-capability-cent
 - [[hub-aieaf-esms-series]] — ซีรีส์ที่พูดเรื่อง capability-centric จากอีกผู้เขียน
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — วิธีทำ roadmap จาก capability ใช้ตอบ "use case ไหนให้มูลค่ามากสุด"
 - [[2026-11-20-making-ea-happen-political-architecture]] — ห่วงโซ่ strategy → capability → roadmap ลงทุน
+- [[2026-12-04-capability-based-budgeting]] — roadmap ลงทุนจาก capability (โน้ตนี้ต่อไปถึงงบและการปรับงบ)
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kafka Patterns Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (image 107, 800x1000 portrait, light page with faint gear pattern):
+ title "Top 6" black + "Kafka Consumption Patterns" orange-brown; subtitle; author chip top-right (icon, no photo).
+ 2x3 grid of panels; each: pill header (colour), diagram area, dashed "Use Cases" box with 3 bullets.
+ colours: Consumer Groups magenta · Key-based Ordering tan · Compacted Topics blue · Retry Topics + DLQ green · Multi-Group Fan-out salmon · Exactly-Once magenta. */
+:root{--ink:#1d1d1f}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: light; } }
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d1d1f;font-family:"Google Sans",Prompt,sans-serif}.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}.th{font-family:Prompt;font-weight:400}
+body{background:#faf7f4}
+.pg{max-width:980px;margin:0 auto;padding:14px 14px 22px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+h1{margin:0;font-size:clamp(26px,4.4vw,44px);font-weight:900;line-height:1.05}
+h1 em{font-style:normal;color:#b25c12}
+h1 .th{display:block;font-size:.42em;font-weight:500;color:#555;margin-top:4px}
+.sub{margin:4px 0 0;font-size:17px;font-weight:600}.sub .th{display:block;font-size:13px;font-weight:400;color:#555}
+.au{border:1px solid #ccc;border-radius:8px;padding:5px 10px;font-size:12px;display:flex;gap:6px;align-items:center;background:#fff}
+.au .ms{font-size:22px;color:#b25c12}.au b{display:block;color:#b25c12;font-size:14px}
+.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pn{border:1.5px solid var(--k);border-radius:14px;background:linear-gradient(180deg,var(--t),#fff 70%);padding:0 10px 10px;display:grid;grid-template-rows:auto 1fr auto}
+.pill{margin:-1px auto 8px;background:var(--p);color:var(--h);font-weight:800;font-size:19px;border-radius:0 0 14px 14px;padding:6px 18px;text-align:center;width:92%}
+.pill .th{display:block;font-size:12px;font-weight:500;opacity:.85}
+.mag{--k:#d86ad0;--t:#fde8fb;--p:#f6b3ee;--h:#6b1667}.tan{--k:#d2a35a;--t:#fbf0dd;--p:#ecc98d;--h:#5a3b0b}
+.blu{--k:#6b9be0;--t:#e6effc;--p:#9ec0f3;--h:#163f7a}.grn{--k:#6fc36a;--t:#e6f8e3;--p:#9be596;--h:#1d5b1a}
+.sal{--k:#e88a7d;--t:#fde6e2;--p:#f4a99f;--h:#6d1f14}
+.dg{font-size:13px;min-width:0}
+.uc{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;border:1.5px dashed var(--k);border-radius:10px;padding:6px 8px;margin-top:8px;background:#fff}
+.uc>b{background:var(--p);color:var(--h);border-radius:8px;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.1}
+.uc>b .th{display:block;font-size:10px}
+.uc ul{margin:0;padding-left:14px;font-size:12px;line-height:1.35}
+.uc li .th{display:block;color:#666;font-size:11px}
+.row{display:flex;align-items:center;gap:6px}
+.cell{display:inline-block;width:18px;height:16px;border-radius:3px;background:var(--t);border:1px solid var(--k)}
+.box{border:1.5px solid #555;border-radius:8px;padding:4px 6px;background:#fff}
+.chip{display:inline-block;border-radius:6px;padding:2px 6px;background:var(--t);border:1px solid var(--k);font-size:12px}
+.chip.o{background:#fbe3c3;border-color:#d2a35a}
+.cs{background:var(--t);border-radius:999px;padding:3px 10px;display:flex;gap:6px;align-items:center;margin:3px 0}
+.cs.idle{background:#fff;border:1px solid var(--k)}
+.cs .ms{font-size:16px;color:#4b78c2}
+.dash{flex:1;border-top:2px dashed var(--k);min-width:14px}
+.note{font-style:italic;color:#555;font-size:12px}
+.red{color:#c0392b}
+.g2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:center}
+.g3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.2fr);gap:8px;align-items:center}
+.ctr{text-align:center}
+.big{font-size:30px;color:#4b78c2}
+.hash{width:84px;height:84px;border-radius:50%;background:#f8dca8;display:grid;place-items:center;text-align:center;font-weight:700;font-size:13px;margin:auto}
+.hash small{display:block;font-weight:400;font-size:11px}
+.rt{border:1.5px solid var(--k);border-radius:999px;padding:4px 10px;background:#fff;margin:4px 0;display:flex;gap:6px;align-items:center}
+.rt.d{border-color:#e06666;background:#fde4e4}
+.rt .ms{font-size:16px}
+.svc{border:1.5px solid #555;border-radius:8px;padding:5px 8px;background:#fff;display:flex;gap:8px;align-items:center;margin:4px 0}
+.svc .ms{font-size:26px;color:#4b78c2}.svc b{display:block}
+.svc small{color:#666}
+.credit{margin-top:12px;text-align:center;font-family:Prompt;font-size:11.5px;color:#666}
+@media (max-width:760px){.gd{grid-template-columns:1fr}.hd{grid-template-columns:1fr}}
+.gd>*,.g2>*,.g3>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<div class="pg"><div class="hd"><div><h1>Top 6 <em>Kafka Consumption Patterns</em><span class="th">6 วิธีอ่านข้อมูลจาก Kafka</span></h1>
+<p class="sub">How apps read, scale, recover and commit on Apache Kafka<span class="th">แอปอ่าน ขยาย กู้คืน และ commit บน Apache Kafka อย่างไร</span></p></div>
+<div class="au"><span class="ms" aria-hidden="true">person</span><span><b>Sumit Gupta</b>@sumonigupta</span></div></div>
+<div class="gd">
+<div class="pn mag"><div class="pill">Consumer Groups<span class="th">กลุ่มผู้อ่าน</span></div><div class="dg"><div class="g2"><div><b>orders topic</b>
+<div class="row"><span class="box">P0 <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span><span class="dash"></span></div>
+<div class="row" style="margin-top:4px"><span class="box">P1 <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span><span class="dash"></span></div>
+<div class="row" style="margin-top:4px"><span class="box">P2 <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></span><span class="dash"></span></div>
+<p class="note">3 partitions = max 3 active<br><span class="th">3 partition = ทำงานพร้อมกันได้สูงสุด 3 ตัว</span></p></div>
+<div class="box"><b style="color:#8a2a86">Consumer Group</b>
+<div class="cs"><span class="ms" aria-hidden="true">settings</span>Consumer 1</div><div class="cs"><span class="ms" aria-hidden="true">settings</span>Consumer 2</div><div class="cs"><span class="ms" aria-hidden="true">settings</span>Consumer 3</div><div class="cs idle"><span class="ms" aria-hidden="true">settings</span>Consumer 4 <span class="th" style="font-size:11px;color:#777">ว่าง</span></div></div></div></div><div class="uc"><b>Use Cases<span class="th">ใช้เมื่อ</span></b><ul><li>Scale processing horizontally<span class="th">ขยายการประมวลผลแนวนอน</span></li><li>Each partition → one consumer per group<span class="th">หนึ่ง partition ต่อหนึ่ง consumer ในกลุ่ม</span></li><li>Extra consumers stay idle as standby<span class="th">consumer ที่เกินรอเป็นตัวสำรอง</span></li></ul></div></div>
+<div class="pn tan"><div class="pill">Key-based Ordering<span class="th">เรียงลำดับตาม key</span></div><div class="dg"><div class="g3"><div class="ctr"><span class="ms big" aria-hidden="true">dns</span><br><b>Producer</b><br><span class="note">keyed msgs ✉ ✉</span></div>
+<div class="hash">hash(key)<small>% partitions</small></div>
+<div><div class="box"><b>P0</b> <span class="chip o">A1</span> <span class="chip o">A2</span> <span class="chip o">A3</span></div><p class="note" style="margin:2px 0 8px">all key A, in order<br><span class="th">key A ทั้งหมด เรียงลำดับ</span></p>
+<div class="box"><b>P1</b> <span class="chip o">B1</span> <span class="chip o">B2</span></div><p class="note red" style="margin:2px 0 0">all key B, in order<br><span class="th">key B ทั้งหมด เรียงลำดับ</span></p></div></div></div><div class="uc"><b>Use Cases<span class="th">ใช้เมื่อ</span></b><ul><li>Per-customer / per-account event order<span class="th">ลำดับ event ต่อลูกค้าหรือต่อบัญชี</span></li><li>CDC changes for the same primary key<span class="th">การเปลี่ยนแปลง CDC ของ primary key เดียวกัน</span></li><li>Order holds only within one partition<span class="th">ลำดับมีแค่ภายใน partition เดียว</span></li></ul></div></div>
+<div class="pn blu"><div class="pill">Compacted Topics<span class="th">topic แบบบีบอัด</span></div><div class="dg"><div class="g2"><div><p class="note" style="margin:0"><b>Before</b> <span class="th">ก่อน</span></p>
+<div class="box"><span class="chip">A:1</span> <span class="chip">B:1</span> <span class="chip">A:2</span> <span class="chip">C:1</span> <span class="chip">B:2</span> <span class="chip">A:3</span></div>
+<p class="ctr" style="margin:6px 0"><span class="ms" aria-hidden="true" style="color:#d2a35a;font-size:24px">filter_alt</span> <b>Log Cleaner</b> <span class="th">ตัวบีบอัด log</span></p>
+<p class="note" style="margin:0"><b>After</b> <span class="th">หลัง</span></p>
+<div class="box"><span class="chip">C:1</span> <span class="chip">B:2</span> <span class="chip">A:3</span></div>
+<p style="margin:6px 0 0"><span class="chip" style="background:#fff">cleanup.policy=compact</span></p></div>
+<div class="ctr"><p class="note">keeps latest value per key<br><span class="th">เก็บค่าล่าสุดของแต่ละ key</span></p><span class="ms big" aria-hidden="true">database</span><br><b>State Store</b><br><span class="note">rebuilt on restart</span><span class="th" style="display:block;font-size:11px;color:#666">สร้างใหม่ตอนเริ่มระบบ</span></div></div></div><div class="uc"><b>Use Cases<span class="th">ใช้เมื่อ</span></b><ul><li>Latest state per key (users, configs)<span class="th">สถานะล่าสุดต่อ key (ผู้ใช้ การตั้งค่า)</span></li><li>Restore KTables, caches, state stores<span class="th">กู้ KTable, cache, state store</span></li><li>Null value (tombstone) deletes a key<span class="th">ค่า null (tombstone) ลบ key</span></li></ul></div></div>
+<div class="pn grn"><div class="pill">Retry Topics + DLQ<span class="th">topic ลองใหม่ + คิวรอตรวจ</span></div><div class="dg"><div class="g3"><div><div class="box">main <span class="cell"></span><span class="cell"></span></div><p style="margin:8px 0 0"><span class="chip" style="background:#fff">@RetryableTopic</span></p></div>
+<div class="ctr"><span class="ms big" aria-hidden="true" style="color:#4b78c2">settings</span><br><b>Consumer</b><br><span class="note red">× fail</span></div>
+<div><div class="rt"><span class="ms" aria-hidden="true">timer</span>retry-1s</div><p class="note" style="margin:0 0 4px">back-off, then re-read <span class="th">รอ แล้วอ่านใหม่</span></p>
+<div class="rt"><span class="ms" aria-hidden="true">timer</span>retry-2s</div><p class="note" style="margin:0 0 4px">back-off, then re-read</p>
+<p class="note red" style="margin:0">retries exhausted <span class="th">ลองครบแล้ว</span></p><div class="rt d"><span class="ms" aria-hidden="true">warning</span>DLT</div></div></div></div><div class="uc"><b>Use Cases<span class="th">ใช้เมื่อ</span></b><ul><li>Retry transient errors without blocking<span class="th">ลองใหม่เมื่อผิดพลาดชั่วคราวโดยไม่ขวางแถว</span></li><li>Park poison-pill messages for review<span class="th">พักข้อความเสียไว้ให้ตรวจ</span></li><li>Trade-off: per-key ordering is lost<span class="th">ข้อแลก: ลำดับต่อ key หายไป</span></li></ul></div></div>
+<div class="pn sal"><div class="pill">Multi-Group Fan-out<span class="th">หลายกลุ่มอ่านพร้อมกัน</span></div><div class="dg"><div class="g3"><div class="ctr"><span class="ms big" aria-hidden="true">dns</span><br><b>Producer</b></div>
+<div class="ctr"><b>payments</b><div class="box" style="background:#fde6e2"><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span></div><p class="note">every group gets a full copy<br><span class="th">ทุกกลุ่มได้สำเนาเต็ม</span></p></div>
+<div><div class="svc"><span class="ms" aria-hidden="true">settings</span><span><b>Billing</b><small>offset 1042</small></span></div><div class="svc"><span class="ms" aria-hidden="true">settings</span><span><b>Analytics</b><small>offset 877</small></span></div><div class="svc"><span class="ms" aria-hidden="true">settings</span><span><b>Search</b><small>offset 1039</small></span></div></div></div></div><div class="uc"><b>Use Cases<span class="th">ใช้เมื่อ</span></b><ul><li>One event feeds many services<span class="th">event เดียวป้อนหลายบริการ</span></li><li>Each group tracks its own offsets<span class="th">แต่ละกลุ่มนับ offset ของตัวเอง</span></li><li>Teams replay data independently<span class="th">แต่ละทีมอ่านย้อนได้อิสระ</span></li></ul></div></div>
+<div class="pn mag"><div class="pill">Exactly-Once Transactions<span class="th">transaction แบบครั้งเดียวพอดี</span></div><div class="dg"><div class="g3"><div><b>input</b><div class="box" style="background:#fde8fb"><span class="cell"></span><span class="cell"></span><span class="cell"></span></div></div>
+<div class="ctr box"><span class="ms big" aria-hidden="true">settings</span><br><b>Transactional App</b></div>
+<div class="box"><b>one atomic commit</b><span class="th" style="display:block;font-size:11px;color:#666">commit ครั้งเดียวพร้อมกัน</span>
+<div class="box" style="margin-top:4px">output <span class="cell"></span><span class="cell"></span><span class="cell"></span></div><div class="box" style="margin-top:4px">offsets <span class="cell"></span><span class="cell"></span><span class="cell"></span></div></div></div>
+<p style="margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:#fff">transactional.id</span><span class="chip" style="background:#fff"><span class="ms" aria-hidden="true" style="font-size:13px">settings</span> read_committed</span></p></div><div class="uc"><b>Use Cases<span class="th">ใช้เมื่อ</span></b><ul><li>Read-process-write with no duplicates<span class="th">อ่าน-ประมวลผล-เขียน โดยไม่ซ้ำ</span></li><li>Kafka Streams: exactly_once_v2<span class="th">Kafka Streams ตั้งค่า exactly_once_v2</span></li><li>Guarantee holds Kafka → Kafka only<span class="th">รับประกันเฉพาะ Kafka → Kafka</span></li></ul></div></div>
+</div>
+<p class="credit">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของ "Top 6 Kafka Consumption Patterns" โดย Sumit Gupta (@sumonigupta) · รูปผู้เขียนและไอคอนเฉพาะปรับเป็น Material Symbols ไม่มีภาพบุคคล</p></div>
+
+</body>
+</html>

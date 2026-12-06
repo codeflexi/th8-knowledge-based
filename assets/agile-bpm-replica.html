@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agile BPM Framework Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout spec (source 1280x780, white canvas):
+   Title "Agile BPM Framework" bold, centred top (source logo top-left not reproduced).
+   Row 1 grid: col A "Drivers & Inputs" (5 tiles, pale blue) → arrow → col B big rounded panel "Agile BPM Lifecycle (Iterative & Incremental)":
+     inside B: [Process Backlog box, 4 checkbox rows] → [7-segment colour wheel, centre "Agile BPM" + gears] → [Process Increments (Sprints) box, 3 cube rows + …];
+     bottom of B: navy pill "Operational Feedback (Data, KPIs, CX, Incidents)" with curved arrows from Increments back to Backlog.
+   → arrow → col C: "Process Views" (As-Is blue › To-Be green), "Agile BPM Governance (Lightweight)" 5 green-tick rows, "Enablers" (pale purple) 4 rows.
+   Row 2 (under A+B): "Process Architecture & Traceability" — 6 coloured chips joined by ↔.
+   Row 3 full width: Outcomes band — navy pill left + 5 items with icons separated by thin rules.
+   Wheel colours clockwise from top: Discover blue, Model teal, Plan green, Implement yellow (no number in source), Validate orange, Measure purple, Improve magenta. */
+:root{--bg:#ffffff;--paper:#ffffff;--ink:#14233a;--muted:#4f5d73;--rule:#c9d8ea;--pale:#eef5fc;--pale2:#f4f0fb;--navy:#0f3d6e;--navy2:#1b5596;
+ --w1:#1e88e5;--w2:#11a1a6;--w3:#43a047;--w4:#f2c21b;--w5:#f57c00;--w6:#6a3fb5;--w7:#c2185b;--tick:#2e9d4f;
+ --a:var(--w1);--a-soft:var(--pale);--b:var(--w3);--b-soft:#e6f4e7;--c:var(--w5);--c-soft:#fdeedd;--alert:#b3261e;--alert-soft:#f9e3e1}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f141b;--paper:#172030;--ink:#e6edf6;--muted:#a3b0c2;--rule:#2c3a50;--pale:#16243a;--pale2:#211b33;--navy:#0b2a4d;--navy2:#2c6cb5;--tick:#62c983;
+ --a-soft:#16243a;--b-soft:#163222;--c-soft:#3a2810;--alert:#f19a90;--alert-soft:#3d2020; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f141b;--paper:#172030;--ink:#e6edf6;--muted:#a3b0c2;--rule:#2c3a50;--pale:#16243a;--pale2:#211b33;--navy:#0b2a4d;--navy2:#2c6cb5;--tick:#62c983;
+ --a-soft:#16243a;--b-soft:#163222;--c-soft:#3a2810;--alert:#f19a90;--alert-soft:#3d2020; color-scheme: dark; }
+.rp{max-width:1280px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 30px max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.en{display:block;font-size:.8em;color:var(--muted);font-weight:400}
+.ttl{text-align:center}
+.ttl h1{margin:0;font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-.01em;line-height:1.05}
+.ttl p{margin:4px 0 0;font-size:16px;color:var(--muted)}
+.top{display:grid;grid-template-columns:minmax(0,190px) 22px minmax(0,1fr) 22px minmax(0,250px);gap:10px;align-items:stretch}
+.arr{display:grid;place-items:center;color:var(--navy2)}
+.arr .ms{font-size:30px}
+.box{border:1.5px solid var(--rule);border-radius:14px;background:var(--pale);padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
+.box h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;line-height:1.2}
+.box h3 .ms{color:var(--navy2)}
+.drv .it{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:9px 10px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;font-size:14px;line-height:1.25}
+.drv .it .ms{font-size:28px;color:var(--navy2)}
+.drv .it b{font-weight:600}
+.life{border:1.5px solid var(--rule);border-radius:18px;padding:12px 12px 14px;display:grid;gap:10px;min-width:0;background:var(--paper)}
+.life>h2{margin:0;text-align:center;font-size:19px}
+.lrow{display:grid;grid-template-columns:minmax(0,170px) 16px minmax(0,1fr) 16px minmax(0,170px);gap:6px;align-items:center}
+.small{border:1.5px solid var(--rule);border-radius:12px;background:var(--pale);padding:10px;display:grid;gap:6px}
+.small h4{margin:0;font-size:15.5px;display:flex;gap:6px;align-items:center;line-height:1.2}
+.small h4 .ms{color:var(--navy2)}
+.chk{background:var(--paper);border:1px solid var(--rule);border-radius:7px;padding:6px 8px;font-size:13px;display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;align-items:center}
+.chk .ms{font-size:18px}
+.cube{background:var(--paper);border:1px solid var(--rule);border-radius:7px;padding:6px 8px;font-size:13px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:center}
+.cube i{width:18px;height:18px;background:#f5b31b;border-radius:3px;transform:rotate(45deg) scale(.8);box-shadow:inset -4px -4px 0 #d98e00}
+.cube small{display:block;color:var(--muted);font-size:11.5px}
+.dots{text-align:center;font-weight:800;letter-spacing:.2em}
+.wheel{position:relative;width:100%;max-width:400px;aspect-ratio:1;margin:0 auto;border-radius:50%;
+ background:conic-gradient(var(--w1) 0 51.43deg,var(--w2) 0 102.86deg,var(--w3) 0 154.29deg,var(--w4) 0 205.71deg,var(--w5) 0 257.14deg,var(--w6) 0 308.57deg,var(--w7) 0 360deg)}
+.wheel::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--paper) 0 1.2deg,transparent 0 51.43deg)}
+.hub{position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:var(--paper);border:3px solid var(--rule);display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(15px,2vw,22px);color:var(--navy);line-height:1.05;z-index:2}
+.hub .ms{display:block;font-size:30px;color:var(--navy2)}
+.seg{position:absolute;width:25%;transform:translate(-50%,-50%);text-align:center;color:#fff;font-size:11px;line-height:1.2;z-index:1}
+.seg b{display:block;font-size:13.5px}
+.seg .n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--ink);font-size:11px;font-weight:800;margin-bottom:2px}
+.seg.dk{color:#1f1a00}
+.fb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);align-items:center;gap:6px}
+.fb .pill{background:var(--navy);color:#fff;border-radius:999px;padding:7px 14px;text-align:center;font-size:14px;font-weight:600}
+.fb .pill small{display:block;font-weight:400;font-size:12px;color:#c9dbf2}
+.fb .cv{height:24px;border:3px solid var(--navy2);border-top:none}
+.fb .l{border-right:none;border-radius:0 0 0 18px;position:relative}
+.fb .l::after{content:"";position:absolute;left:-9px;top:-6px;border:7px solid transparent;border-bottom:9px solid var(--navy2)}
+.fb .r{border-left:none;border-radius:0 0 18px 0}
+.right{display:grid;gap:10px;align-content:start;min-width:0}
+.views{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.vw{border-radius:9px;padding:6px;text-align:center;font-size:13.5px;font-weight:700}
+.vw small{display:block;font-weight:400;font-size:11.5px}
+.vw i{display:block;height:10px;margin:5px 8px 0;border-top:2px solid currentColor;border-radius:2px}
+.asis{background:#dcebfb;color:#1565c0;border:1.5px solid #8dbbef}
+.tobe{background:#dff3df;color:#2e7d32;border:1.5px solid #9ed39f}
+.gv .chk .ms{color:var(--tick)}
+.enb{background:var(--pale2)}
+.enb .chk .ms{color:#5b3fa8}
+.trace{border:1.5px solid var(--rule);border-radius:14px;background:var(--pale);padding:10px 12px;display:grid;gap:8px}
+.trace h3{margin:0;text-align:center;font-size:17px;display:flex;gap:8px;justify-content:center;align-items:center}
+.chips{display:grid;grid-template-columns:repeat(11,auto);gap:4px;align-items:center;justify-content:space-between}
+.chip{border-radius:9px;padding:6px 10px;font-size:13.5px;font-weight:700;text-align:center;display:flex;gap:6px;align-items:center;border:1.5px solid transparent}
+.chip small{display:block;font-weight:400;font-size:11.5px}
+.chip .ms{font-size:22px}
+.c1{background:#1f6fd1;color:#fff}.c1 small{color:#dce9fb}
+.c2{background:#e1f0fb;color:#145da0;border-color:#8dbbef}
+.c3{background:#e2f4e3;color:#2e7d32;border-color:#9ed39f}
+.c4{background:#fdf4d6;color:#8a6200;border-color:#efd37a}
+.c5{background:#fbe3ef;color:#a0185a;border-color:#eea2c6}
+.c6{background:#ece5fa;color:#5b3fa8;border-color:#bfaeea}
+.lr{color:var(--muted);font-weight:700}
+.out{display:grid;grid-template-columns:minmax(0,230px) repeat(5,minmax(0,1fr));border:1.5px solid var(--rule);border-radius:999px;overflow:hidden;align-items:center;background:var(--paper)}
+.out .hd{background:var(--navy);color:#fff;padding:12px 18px;display:flex;gap:10px;align-items:center;font-size:17px;font-weight:700;height:100%}
+.out .hd small{display:block;font-weight:400;font-size:13px;color:#c9dbf2}
+.out .o{display:flex;gap:8px;align-items:center;padding:8px 12px;border-left:1px solid var(--rule);font-size:14px;font-weight:600;line-height:1.2;min-width:0}
+.out .o:nth-child(2){border-left:none}
+.out .o .ms{font-size:28px;color:var(--navy2)}
+.out .o small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.cr{font-size:12.5px;color:var(--muted);text-align:center}
+.list7{display:none}
+.box h3,.small h4,.trace h3{flex-wrap:wrap;row-gap:0}
+.box h3>.en,.small h4>.en,.trace h3>.en{flex-basis:100%;display:block!important;font-size:12px!important;padding-left:32px}
+.trace h3>.en{padding-left:0;text-align:center}
+.arr{overflow:hidden}
+@media (max-width:1000px){
+ .top{grid-template-columns:1fr}.arr{display:none}
+ .lrow{grid-template-columns:1fr}.lrow>.arr{display:none}
+ .fb{grid-template-columns:1fr}.fb .cv{display:none}
+ .chips{grid-template-columns:1fr 1fr}.lr{display:none}
+ .out{grid-template-columns:1fr 1fr;border-radius:14px}.out .hd{grid-column:1/-1}.out .o{border-left:none;border-top:1px solid var(--rule)}
+}
+@media (max-width:560px){
+ .wheel{display:none}
+ .list7{display:grid;gap:6px}
+ .list7 div{border-left:6px solid var(--c);background:var(--pale);border-radius:6px;padding:7px 10px;font-size:13.5px}
+ .list7 b{display:block}
+ .chips{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="rp">
+  <div class="ttl"><h1>Agile BPM Framework</h1><p>กรอบการบริหารกระบวนการธุรกิจแบบคล่องตัว</p></div>
+
+  <div class="top">
+    <div class="box drv">
+      <h3><span class="ms" aria-hidden="true">hub</span>Drivers &amp; Inputs<span class="en" style="display:inline;font-size:12px">ที่มาของงาน</span></h3>
+      <div class="it"><span class="ms" aria-hidden="true">groups</span><span><b>Stakeholders &amp; Customers (VoC)</b><span class="en">ผู้เกี่ยวข้องและลูกค้า</span></span></div>
+      <div class="it"><span class="ms" aria-hidden="true">flag</span><span><b>Business Goals &amp; Value</b><span class="en">เป้าธุรกิจและคุณค่า</span></span></div>
+      <div class="it"><span class="ms" aria-hidden="true">trending_up</span><span><b>Performance &amp; Operational Data (VoP)</b><span class="en">ข้อมูลผลงานและการดำเนินงาน</span></span></div>
+      <div class="it"><span class="ms" aria-hidden="true">warning</span><span><b>Issues, Risks &amp; Bottlenecks</b><span class="en">ปัญหา ความเสี่ยง คอขวด</span></span></div>
+      <div class="it"><span class="ms" aria-hidden="true">lightbulb</span><span><b>Improvement Ideas &amp; Change Requests</b><span class="en">ไอเดียปรับปรุงและคำขอเปลี่ยน</span></span></div>
+    </div>
+    <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+    <div class="life">
+      <h2>Agile BPM Lifecycle (Iterative &amp; Incremental)<span class="en">วงจรชีวิต Agile BPM แบบวนซ้ำและเพิ่มทีละส่วน</span></h2>
+      <div class="lrow">
+        <div class="small">
+          <h4><span class="ms" aria-hidden="true">checklist</span>Process Backlog<span class="en" style="display:inline;font-size:11px">คิวงาน</span></h4>
+          <div class="chk"><span class="ms" aria-hidden="true">task_alt</span><span>Process changes · การเปลี่ยนกระบวนการ</span></div>
+          <div class="chk"><span class="ms" aria-hidden="true">task_alt</span><span>Quick wins · ผลเร็ว</span></div>
+          <div class="chk"><span class="ms" aria-hidden="true">task_alt</span><span>Improvement initiatives · โครงการปรับปรุง</span></div>
+          <div class="chk"><span class="ms" aria-hidden="true">task_alt</span><span>Compliance / risk items · งานกำกับ/ความเสี่ยง</span></div>
+        </div>
+        <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div>
+          <div class="wheel" role="img" aria-label="วงล้อ 7 ขั้น: Discover, Model, Plan, Implement, Validate, Measure, Improve">
+            <div class="seg" style="left:64.7%;top:19.5%"><span class="n">1</span><b>Discover</b>ค้นหาคุณค่า ปัญหา โอกาส</div>
+            <div class="seg" style="left:83%;top:42.5%"><span class="n">2</span><b>Model</b>(As-Is / To-Be) วิเคราะห์ จัดลำดับ</div>
+            <div class="seg" style="left:76.5%;top:71%"><span class="n">3</span><b>Plan</b>backlog เลือกรอบ (MVP) เป้า sprint</div>
+            <div class="seg dk" style="left:50%;top:84%"><span class="ms" aria-hidden="true" style="font-size:18px">construction</span><b>Implement</b>ออกแบบ ตั้งค่า ปล่อยทีละส่วน</div>
+            <div class="seg" style="left:23.5%;top:71%"><span class="n">5</span><b>Validate</b>ทดสอบของจริง pilot</div>
+            <div class="seg" style="left:17%;top:42.5%"><span class="n">6</span><b>Measure</b>KPI · CX · ผลธุรกิจ</div>
+            <div class="seg" style="left:35.3%;top:19.5%"><span class="n">7</span><b>Improve</b>เรียนรู้ ปรับ backlog ขยาย</div>
+            <div class="hub"><span><span class="ms" aria-hidden="true">settings</span>Agile<br>BPM</span></div>
+          </div>
+          <div class="list7">
+            <div style="--c:var(--w1)"><b>1 Discover · ค้นหา</b>Identify value, problems &amp; opportunities</div>
+            <div style="--c:var(--w2)"><b>2 Model (As-Is / To-Be) · วาดแบบ</b>Model, analyse and prioritise process changes</div>
+            <div style="--c:var(--w3)"><b>3 Plan · วางแผน</b>Build backlog, select increments (MVP), set sprint goals</div>
+            <div style="--c:var(--w4)"><b>Implement · ลงมือ</b>Design, configure and deploy changes incrementally</div>
+            <div style="--c:var(--w5)"><b>5 Validate · ทดสอบ</b>Test in real conditions, pilot, ensure business fit</div>
+            <div style="--c:var(--w6)"><b>6 Measure · วัดผล</b>Monitor KPIs, CX and business outcomes</div>
+            <div style="--c:var(--w7)"><b>7 Improve · ปรับปรุง</b>Learn from results, update backlog and scale</div>
+          </div>
+        </div>
+        <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+        <div class="small">
+          <h4><span class="ms" aria-hidden="true">flag</span>Process Increments (Sprints)<span class="en" style="display:inline;font-size:11px">รอบส่งมอบ</span></h4>
+          <div class="cube"><i></i><span>Increment 1<small>(e.g., pilot) · ทดลอง</small></span></div>
+          <div class="cube"><i></i><span>Increment 2<small>(e.g., rollout) · ขยาย</small></span></div>
+          <div class="cube"><i></i><span>Increment 3<small>(e.g., scale) · ทั้งองค์กร</small></span></div>
+          <div class="dots">…</div>
+        </div>
+      </div>
+      <div class="fb">
+        <span class="cv l" aria-hidden="true"></span>
+        <span class="pill">Operational Feedback (Data, KPIs, CX, Incidents)<small>ผลจากการใช้งานจริง วนกลับเข้า backlog</small></span>
+        <span class="cv r" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+    <div class="right">
+      <div class="box">
+        <h3 style="justify-content:center">Process Views<span class="en" style="display:inline;font-size:12px">มุมมองกระบวนการ</span></h3>
+        <div class="views">
+          <div class="vw asis">As-Is<small>(Current) · ปัจจุบัน</small><i></i></div>
+          <span class="ms" aria-hidden="true" style="color:var(--navy2)">chevron_right</span>
+          <div class="vw tobe">To-Be<small>(Target) · เป้าหมาย</small><i></i></div>
+        </div>
+      </div>
+      <div class="box gv" style="background:var(--paper)">
+        <h3><span class="ms" aria-hidden="true">account_balance</span><span>Agile BPM Governance<span class="en">(Lightweight) · การกำกับแบบเบา</span></span></h3>
+        <div class="chk"><span class="ms" aria-hidden="true">check_circle</span><span>Process Owner (Accountable)<span class="en">เจ้าของกระบวนการ รับผิดชอบผล</span></span></div>
+        <div class="chk"><span class="ms" aria-hidden="true">check_circle</span><span>Cross-Functional BPM Team<span class="en">ทีม BPM ข้ามฝ่าย</span></span></div>
+        <div class="chk"><span class="ms" aria-hidden="true">check_circle</span><span>Prioritization &amp; Value Realization<span class="en">จัดลำดับและทำให้เกิดคุณค่าจริง</span></span></div>
+        <div class="chk"><span class="ms" aria-hidden="true">check_circle</span><span>Change &amp; Release Management<span class="en">บริหารการเปลี่ยนและการปล่อย</span></span></div>
+        <div class="chk"><span class="ms" aria-hidden="true">check_circle</span><span>Conformance &amp; Risk Control<span class="en">ตรวจกติกาและคุมความเสี่ยง</span></span></div>
+      </div>
+      <div class="box enb">
+        <h3><span class="ms" aria-hidden="true">settings</span>Enablers<span class="en" style="display:inline;font-size:12px">เครื่องมือช่วย</span></h3>
+        <div class="chk"><span class="ms" aria-hidden="true">computer</span><span>BPM Platform / Workflow</span></div>
+        <div class="chk"><span class="ms" aria-hidden="true">database</span><span>Data &amp; Process Mining</span></div>
+        <div class="chk"><span class="ms" aria-hidden="true">bar_chart</span><span>KPI &amp; Process Analytics</span></div>
+        <div class="chk"><span class="ms" aria-hidden="true">psychology</span><span>AI &amp; Automation (Selective)<span class="en">ใช้แบบเลือกจุด</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trace">
+    <h3><span class="ms" aria-hidden="true">account_tree</span>Process Architecture &amp; Traceability<span class="en" style="display:inline;font-size:12px">สถาปัตยกรรมกระบวนการและการโยงถึงกัน</span></h3>
+    <div class="chips">
+      <span class="chip c1"><span class="ms" aria-hidden="true">flag</span><span>Business Goals<small>(Why) · ทำไม</small></span></span><span class="lr">↔</span>
+      <span class="chip c2"><span class="ms" aria-hidden="true">double_arrow</span><span>Value Streams<small>(What) · อะไร</small></span></span><span class="lr">↔</span>
+      <span class="chip c3"><span class="ms" aria-hidden="true">account_tree</span><span>Processes<small>(How) · อย่างไร</small></span></span><span class="lr">↔</span>
+      <span class="chip c4"><span class="ms" aria-hidden="true">layers</span><span>Capabilities<small>(With What) · ด้วยอะไร</small></span></span><span class="lr">↔</span>
+      <span class="chip c5"><span class="ms" aria-hidden="true">computer</span><span>Applications<small>(Support) · ระบบรองรับ</small></span></span><span class="lr">↔</span>
+      <span class="chip c6"><span class="ms" aria-hidden="true">memory</span><span>Technology<small>(Platform) · แพลตฟอร์ม</small></span></span>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="hd"><span class="ms" aria-hidden="true">bar_chart</span><span>Outcomes<small>(Business Value) · ผลลัพธ์</small></span></div>
+    <div class="o"><span class="ms" aria-hidden="true">rocket_launch</span><span>Faster Change<small>เปลี่ยนได้เร็วขึ้น</small></span></div>
+    <div class="o"><span class="ms" aria-hidden="true">settings</span><span>Higher Process Performance<small>กระบวนการทำงานดีขึ้น</small></span></div>
+    <div class="o"><span class="ms" aria-hidden="true">groups</span><span>Better Customer Experience<small>ประสบการณ์ลูกค้าดีขึ้น</small></span></div>
+    <div class="o"><span class="ms" aria-hidden="true">verified_user</span><span>Lower Operational Risk<small>ความเสี่ยงต่ำลง</small></span></div>
+    <div class="o"><span class="ms" aria-hidden="true">savings</span><span>Measurable Business Value<small>คุณค่าที่วัดได้</small></span></div>
+  </div>
+
+  <p class="cr">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "Agile BPM Framework" (ผู้เขียนไม่ระบุ · ภาพต้นฉบับมีลายน้ำ TEST OVER TEXT) · ไม่ได้ทำซ้ำโลโก้ · ในต้นฉบับขั้น Implement ไม่มีเลขกำกับ</p>
+</div>
+
+</body>
+</html>

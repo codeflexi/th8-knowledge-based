@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H2L Enterprise Ontology</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one impact question run through three retrieval lenses — each lens reveals more of the real dependency map */
+:root { --bg:#f4f8fd; --paper:#ffffff; --ink:#0b2a5b; --muted:#506079; --rule:#d6e1ef;
+  --a:#2563d9; --a-soft:#e3ecfc; --b:#0f9488; --b-soft:#dcf3f0; --c:#7c4dde; --c-soft:#eee7fc; --alert:#c2362b; --alert-soft:#fbe5e2 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0b1322; --paper:#121d31; --ink:#e4ecfa; --muted:#9aabc6; --rule:#24344f;
+  --a:#7aa6ff; --a-soft:#18294a; --b:#4fd1c2; --b-soft:#123532; --c:#b69cff; --c-soft:#2a2045; --alert:#ff8a7e; --alert-soft:#3d1b19; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0b1322; --paper:#121d31; --ink:#e4ecfa; --muted:#9aabc6; --rule:#24344f;
+  --a:#7aa6ff; --a-soft:#18294a; --b:#4fd1c2; --b-soft:#123532; --c:#b69cff; --c-soft:#2a2045; --alert:#ff8a7e; --alert-soft:#3d1b19; color-scheme: dark; }
+.en{display:block;font-family:"Google Sans",Inter,sans-serif;color:var(--muted);font-weight:400;font-size:.6em;margin-top:4px;line-height:1.3;letter-spacing:0}
+h1 .en{font-size:.48em}
+.lead .en{font-size:.8em}
+.q{display:flex;gap:12px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-size:18px;font-weight:600}
+.q .ms{color:#9cc2ff}
+.q small{display:block;font-weight:400;color:#b9c8e3;font-size:13px}
+.lanes{display:grid;gap:12px}
+.lane{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.lane .who b{display:block;font-size:17px}
+.lane .who span{font-size:13px;color:var(--muted)}
+.lane .who .ms{font-size:22px}
+.l1 .who .ms,.l1 .who b{color:var(--a)}.l2 .who .ms,.l2 .who b{color:var(--b)}.l3 .who .ms,.l3 .who b{color:var(--c)}
+.docs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.docs i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:6px;background:var(--a-soft);color:var(--a)}
+.docs .miss{background:transparent;border:1px dashed var(--alert);color:var(--alert)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nd{border:1.5px solid var(--b);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--b-soft);white-space:nowrap}
+.ar{color:var(--muted);font-size:13px;white-space:nowrap}
+.onto{display:grid;gap:6px}
+.tr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.ty{font-size:11px;font-weight:600;color:var(--c);text-transform:none;border:1px solid var(--c);border-radius:4px;padding:0 5px;margin-right:4px}
+.rel{font-style:italic;color:var(--c);font-weight:600}
+.dec{background:var(--alert-soft);border:1.5px solid var(--alert);border-radius:8px;padding:4px 10px}
+.dec b{color:var(--alert)}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:14px}
+.verdict div{border-top:3px solid;padding-top:6px}
+.verdict div:nth-child(1){border-color:var(--a)}.verdict div:nth-child(2){border-color:var(--b)}.verdict div:nth-child(3){border-color:var(--c)}
+.pt{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--rule)}
+.pt:last-child{border-bottom:1px solid var(--rule)}
+.pt .n{font-size:36px;font-weight:700;line-height:1;color:var(--a)}
+.pt h3{margin:0}.pt p{margin:6px 0 0}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.role{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start}
+.role .ms{font-size:26px;color:var(--a)}
+.role b{font-size:18px}
+.role .add{font-size:14px;background:var(--bg);border-radius:8px;padding:8px 10px}
+.route{grid-template-columns:repeat(4,minmax(0,1fr))}
+.orch{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);gap:14px;align-items:center}
+.pipe{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:14px;display:grid;gap:8px}
+.pipe b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--paper)}
+.chips span small{color:var(--muted);margin-left:4px}
+@media(max-width:760px){.lane{grid-template-columns:minmax(0,1fr)}.verdict,.roles{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.orch{grid-template-columns:minmax(0,1fr)}.orch>.ms{transform:rotate(90deg);justify-self:center}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">H2L · Human to LLM · Enterprise ontology</p>
+  <h1>AI อ่านได้ทั้งองค์กร แต่ยังไม่รู้ว่า "ทำไม"<span class="en">AI can read everything. It still can't infer why.</span></h1>
+  <p class="lead">โจทย์ยุคนี้คือแปลงความรู้ของคนเป็นบริบทที่เครื่องใช้ได้ แล้วกำกับสิ่งที่ตามมา สะพานคือ enterprise ontology<span class="en">Translate human knowledge into machine-usable context, then govern what happens next. The bridge is an enterprise ontology.</span></p>
+</section>
+
+<section>
+  <div class="q"><span class="ms" aria-hidden="true">help</span><div>"ถ้าเปลี่ยนรูปแบบเลขกรมธรรม์ ระบบเคลมกระทบอะไรบ้าง"<small>บริษัทประกันกำลังปรับระบบเคลมอายุ 20 ปี · ตัวอย่างสมมติ</small></div></div>
+  <div class="lanes">
+    <div class="lane l1"><div class="who"><span class="ms" aria-hidden="true">travel_explore</span><b>Vector search</b><span>หาหลักฐาน · retrieves evidence</span></div>
+      <div class="docs"><i>claim_svc.cbl</i><i>policy_spec.docx</i><i>renewal_batch.sql</i><i>FAQ เคลม</i><i>+ เอกสารอีกเป็นร้อย</i><i class="miss">ไม่เห็น API ที่ตัวแทนใช้</i><i class="miss">ไม่เห็นมติห้ามเปลี่ยน</i></div></div>
+    <div class="lane l2"><div class="who"><span class="ms" aria-hidden="true">account_tree</span><b>GraphRAG</b><span>หาความสัมพันธ์ · surfaces relationships</span></div>
+      <div class="path"><span class="nd">เลขกรมธรรม์</span><span class="ar">→</span><span class="nd">Renewal API</span><span class="ar">→</span><span class="nd">แอปตัวแทน</span><span class="ar">→</span><span class="nd">รายงานส่งหน่วยงานกำกับ</span></div></div>
+    <div class="lane l3"><div class="who"><span class="ms" aria-hidden="true">hub</span><b>Ontology</b><span>ให้ความหมายร่วม · shared meaning</span></div>
+      <div class="onto">
+        <div class="tr"><span><span class="ty">API</span>Renewal API</span><span class="rel">เป็นของ</span><span><span class="ty">Capability</span>ต่ออายุกรมธรรม์</span></div>
+        <div class="tr"><span><span class="ty">Capability</span>ต่ออายุกรมธรรม์</span><span class="rel">ใช้โดย</span><span><span class="ty">Product</span>ช่องทางตัวแทน</span></div>
+        <div class="tr"><span class="dec"><span class="ty">Decision</span><b>ADR: ห้ามเปลี่ยนเลขกรมธรรม์</b> เพราะเป็นกุญแจรายงานกำกับ</span></div>
+      </div></div>
+  </div>
+  <div class="verdict">
+    <div><b>เจอเอกสาร</b><br>รู้ว่ามีอะไรพูดถึง</div>
+    <div><b>เจอเส้นทาง</b><br>รู้ว่าอะไรต่อกับอะไร</div>
+    <div><b>เจอความหมายและมติ</b><br>รู้ว่าทำไมห้ามแตะ</div>
+  </div>
+</section>
+
+<section>
+  <h2>3 เรื่องที่ต้องจำ<span class="en">Three things to remember</span></h2>
+  <div>
+    <div class="pt"><span class="n num">1</span><div><h3>AI อ่านได้ แต่ไม่รู้ "ทำไม"<span class="en">Models process; they can't infer intent</span></h3><p>เหตุผลของมติสถาปัตยกรรม เจตนาของผลิตภัณฑ์ และผลกระทบข้ามระบบ อยู่ในหัวคน ต้องจดออกมาเป็นของที่เครื่องอ่านได้</p></div></div>
+    <div class="pt"><span class="n num" style="color:var(--b)">2</span><div><h3>หา · โยง · ให้ความหมาย<span class="en">Retrieve, relate, give meaning</span></h3><p>ผู้เขียนเริ่มจาก vector แล้วต้องขยับไป GraphRAG เมื่อคำถามข้ามขอบเขตระบบ ontology ทำให้คนและ AI เรียกของสิ่งเดียวกันด้วยชื่อเดียวกัน</p></div></div>
+    <div class="pt"><span class="n num" style="color:var(--c)">3</span><div><h3>ทุกทีมเติม คนยืนยัน<span class="en">Everyone contributes, humans validate</span></h3><p>สถาปัตยกรรม product และ engineering เติมคนละส่วน agent เสนอการเปลี่ยน คนยืนยัน ผลที่ผ่านแล้วกลับเข้ากราฟ</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>ใครเติมอะไรลงแผนที่<span class="en">Who adds what to the map</span></h2>
+  <div class="roles">
+    <div class="role"><span class="ms" aria-hidden="true">layers</span><b>Architecture</b><span class="cap">กำกับความฉลาดขององค์กร · governs intelligence</span><span class="add">capability และหลักการที่ใช้ซ้ำได้ · มติ ADR พร้อมเหตุผล</span></div>
+    <div class="role"><span class="ms" aria-hidden="true">storefront</span><b>Product</b><span class="cap">เชื่อมเจตนาธุรกิจ · connects intent</span><span class="add">ความต้องการลูกค้า → capability ของผลิตภัณฑ์</span></div>
+    <div class="role"><span class="ms" aria-hidden="true">code</span><b>Engineering</b><span class="cap">เปลี่ยนความรู้เป็นงานจริง · turns knowledge into execution</span><span class="add">โค้ด API repository และงานที่ส่ง ผูกกับ capability</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>วงตรวจและเติม<span class="en">Validate &amp; contribute</span></h2>
+  <p class="sub">ทุกการเปลี่ยนที่ผ่านคนแล้ว ทำให้แผนที่ถูกต้องขึ้น</p>
+  <div class="route">
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">database</span></span><b>ดึงบริบทจากกราฟ</b><span class="d">Context from graph</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">smart_toy</span></span><b>Agent เสนอการเปลี่ยน</b><span class="d">Agent proposes change</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">verified_user</span></span><b>คนยืนยัน</b><span class="d">Human validates</span></div>
+    <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">sync_alt</span></span><b>ผลที่ยืนยันกลับเข้ากราฟ</b><span class="d">Verified result back to graph</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>ส่งบริบทเข้างานตัดสินใจ<span class="en">Governed context into modernization decisions</span></h2>
+  <div class="orch">
+    <div class="pipe"><b>MCP servers + Reusable skills</b><span class="cap">ท่อส่งบริบทที่กำกับแล้วเข้า workflow ของ AI · MCP เชื่อมระบบ Skills บอกวิธีทำ</span></div>
+    <span class="ms" aria-hidden="true">arrow_forward</span>
+    <div class="pipe"><b>ทีมเลือกทางปรับระบบ · Choose the path</b>
+      <div class="chips"><span>Retire<small>เลิกใช้</small></span><span>Rehost<small>ย้าย</small></span><span>Refactor<small>ปรับโค้ด</small></span><span>Re-architect<small>ออกแบบใหม่</small></span><span>Rebuild<small>สร้างใหม่</small></span><span>Replace<small>แทนที่</small></span></div>
+      <span class="cap">ลำดับตามโพสต์ ซึ่งผสมหลายกรอบ <span class="tag">ดูตรวจข้อเท็จจริงในโน้ต</span></span></div>
+  </div>
+</section>
+
+<section>
+  <h2>ระวัง<span class="en">Watch out</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">public</span>เริ่มกว้างเกิน</span><p>ontology ทั้งองค์กรสร้างนานและดูแลแพง เริ่มจากคำถามของระบบเดียวที่กำลังจะปรับ</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lock</span>MCP ไม่ใช่การกำกับ</span><p>เป็นท่อเชื่อม สิทธิ์ว่าใครเห็นอะไร และ agent แก้กราฟได้แค่ไหน ต้องออกแบบแยก</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">insights</span>ยังไม่มีตัวเลข</span><p>เป็นประสบการณ์ของผู้เขียน H2L เป็นคำที่ผู้เขียนตั้ง ควรวัดผลเองใน pilot</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้ · Start tomorrow</h3>
+    <div class="fields">
+      <div class="fd"><span>เลือก</span>ระบบเก่าหนึ่งระบบที่กำลังจะปรับ</div>
+      <div class="fd"><span>เขียน</span>คำถามผลกระทบ 3 ข้อที่ทีมถามบ่อย</div>
+      <div class="fd"><span>จด</span>ของที่คำตอบต้องโยง: capability · ระบบ · API · มติ · ทีม</div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q2" style="font-size:20px;font-weight:600;margin:0">มติสถาปัตยกรรมข้อไหนในองค์กรคุณ ที่ AI ยังไม่รู้ว่ามีอยู่<span class="en">Which architecture decision in your organization does your AI not know about yet?</span></p>
+  <p class="src">ที่มา: โพสต์ LinkedIn เรื่อง H2L และภาพ "The AI-Native Enterprise" (ผู้เขียนไม่ระบุ) · ฉากบริษัทประกันเป็นตัวอย่างสมมติ · GraphRAG: Microsoft Research (arXiv 2404.16130) · โน้ต 2026-12-03-ai-native-enterprise-h2l-ontology</p>
+</section>
+</main>
+
+</body>
+</html>

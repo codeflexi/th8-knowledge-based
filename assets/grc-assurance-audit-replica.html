@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GRC Audit Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Three posters, fixed palettes (printed objects, same in light and dark):
+   A Yvonne Olunwa — cream, maroon serif title, gold rules; 3 equal cards (maroon circle icon, title, gold dash, text, pink question box); gold-bordered example box; maroon pill.
+   B Compliance vs Risk — cream/green wash (no photo), dark-green serif title + green pill; left card | centre scale | right card; three cards below; green footer bar (no contacts).
+   C 20 Audit Types — same wash; numbered 4×5 card grid; Key Takeaways strip + closing box; green footer bar. */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e9e4dc;color:#2a1a1e;font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif;padding:24px max(3vw,12px) 40px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+.en{display:block;font-size:.8em;opacity:.78;font-weight:400}
+.serif{font-family:Georgia,'Times New Roman','Prompt',serif}
+.poster{max-width:860px;margin:0 auto 36px;border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.lab{max-width:860px;margin:0 auto 8px;font-size:13px;color:#5a4a4e}
+/* A */
+.pa{background:#fbf4ee;padding:26px 30px 18px;color:#2a1a1e}
+.pa .eb{border-left:3px solid #c8962e;padding-left:10px;font-size:13px;letter-spacing:.18em;color:#7a1c2e}
+.pa .eb .en{letter-spacing:.05em}
+.pa h1{color:#7a1c2e;font-size:clamp(26px,4.2vw,42px);line-height:1.12;margin:12px 0 8px}
+.pa h1 .en{font-size:.48em;line-height:1.3;margin-top:6px;color:#7a1c2e}
+.pa .bar{width:110px;height:4px;background:#c8962e;margin:8px 0 12px}
+.pa .lead{font-size:16px;margin:0 0 16px}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cA{background:#f5e6df;border-radius:14px;padding:16px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ic{width:58px;height:58px;border-radius:50%;background:#7a1c2e;color:#fff;display:grid;place-items:center}
+.ic .ms{font-size:32px;width:auto}
+.cA h2{margin:0;color:#7a1c2e;font-size:22px;line-height:1.15}
+.cA h2 .en{font-size:.6em;color:#7a1c2e}
+.dash{width:40px;height:3px;background:#c8962e}
+.cA p{margin:0;text-align:left;font-size:14px}
+.cA .qq{margin-top:auto;background:#ecd3cf;border-radius:10px;padding:8px 10px;color:#7a1c2e;font-style:italic;font-size:15px;width:100%}
+.ex{margin-top:16px;border:1.5px solid #c8962e;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:90px 2px minmax(0,1fr);gap:14px;align-items:center}
+.ex>.ms{font-size:64px;color:#7a1c2e;width:auto;text-align:center}
+.ex .vl{background:#c8962e;height:100%;min-height:80px}
+.ex h3{margin:0 0 6px;color:#7a1c2e;font-size:19px}
+.ex h3 i{font-weight:600}
+.ex ul{margin:0;padding:0;list-style:none}
+.ex li{position:relative;padding-left:18px;margin:4px 0;font-size:14px}
+.ex li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:#c8962e}
+.pill{margin-top:16px;background:#7a1c2e;color:#fff;border-radius:999px;padding:12px 22px;display:flex;gap:16px;align-items:center}
+.pill .ms{font-size:34px;color:#e3b766;width:auto}
+.pill p{margin:0;font-style:italic;font-size:clamp(17px,2.4vw,24px)}
+.byA{text-align:right;margin-top:10px;font-weight:700;color:#7a1c2e;font-size:14px}
+/* B + C shared */
+.pg{background:linear-gradient(170deg,#f4f1dc 0%,#e8efd2 45%,#f3eedd 100%);padding:22px 24px 0;color:#1f2a1f}
+.tagr{text-align:right;font-family:Georgia,serif;font-style:italic;font-size:17px;color:#1f3a24;margin-bottom:4px}
+.pg h1{text-align:center;color:#17301d;font-size:clamp(26px,4.4vw,42px);margin:0;line-height:1.1}
+.pg h1 .en{font-size:.45em;color:#17301d}
+.gp{display:block;width:fit-content;max-width:100%;margin:10px auto 14px;background:#1f3a24;color:#fff;border-radius:999px;padding:6px 18px;font-size:15px;text-align:center}
+.gp .en{color:#e8efd2;opacity:.9}
+.b3{display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1fr);gap:12px;align-items:stretch}
+.cB{background:rgba(255,252,240,.92);border:1px solid #d9d2b5;border-radius:12px;overflow:hidden}
+.cB .hd{background:#1f3a24;color:#fff;display:flex;gap:10px;align-items:center;padding:8px 12px;font-weight:700;font-size:18px}
+.cB .hd .ms{font-size:28px;width:auto;color:#fff}
+.cB .hd .en{display:inline;font-size:.72em;margin-left:4px;color:#d7e3c9}
+.cB .bd{padding:10px 12px}
+.cB .st{font-style:italic;font-weight:700;margin:0 0 4px;text-align:center}
+.cB p{margin:0 0 8px;font-size:14px}
+.kf{background:#1f3a24;color:#fff;border-radius:999px;padding:3px 12px;width:fit-content;margin:6px auto;font-size:13px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:5px 0}
+.chk li .ms{font-size:18px;color:#2f6b3a;width:auto;flex:none}
+.scale{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.scale .beam{display:flex;gap:10px;align-items:flex-end}
+.box{background:#d9b98a;border:2px solid #a88552;border-radius:6px;width:88px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;text-align:center;color:#2a1f12}
+.box .ms{font-size:32px;width:auto}
+.scale>.ms{font-size:90px;color:#b8862a;width:auto}
+.yb{background:#f2d466;border-radius:8px;padding:8px;font-weight:700;text-align:center;font-size:14px;margin-top:6px}
+.b3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.gf{margin:16px -24px 0;background:#17301d;color:#fff;padding:12px 24px;display:flex;justify-content:flex-end;gap:16px;align-items:center;font-family:Georgia,serif;font-style:italic;font-size:19px}
+.gf .en{display:inline;font-style:normal;font-family:'Google Sans',sans-serif;font-size:13px;margin-left:8px}
+/* C */
+.lead2{text-align:center;font-size:14.5px;margin:0 0 12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cC{background:rgba(255,252,240,.94);border:1px solid #d9d2b5;border-radius:10px;padding:9px 10px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px 8px;position:relative}
+.cC .no{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#17301d;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.cC>.ms{font-size:30px;color:#1f3a24;width:auto;margin-top:22px}
+.cC b{display:block;font-size:13.5px;line-height:1.25}
+.cC b .en{font-size:11.5px;opacity:.85;font-weight:600}
+.cC p{margin:2px 0 0;font-size:12px;line-height:1.35}
+.cC p .en{font-size:10.5px}
+.kt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.ktl{background:rgba(255,252,240,.94);border:1px solid #d9d2b5;border-radius:10px;overflow:hidden}
+.ktl h3{margin:0;background:#17301d;color:#fff;font-size:17px;padding:6px 12px;width:fit-content;border-bottom-right-radius:10px}
+.ktr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 6px}
+.ktr div{text-align:center;font-size:12.5px;font-weight:600;border-right:1px solid #cfc8aa;padding:0 4px}
+.ktr div:last-child{border-right:0}
+.ktr .ms{font-size:26px;color:#1f3a24;width:auto;display:block;margin:0 auto 4px}
+.ktr .en{font-weight:400;font-size:11px}
+.cl{background:rgba(255,252,240,.94);border:1px solid #d9d2b5;border-radius:10px;padding:12px;font-family:Georgia,serif;font-style:italic;font-size:16px;color:#17301d;display:flex;gap:8px;align-items:center}
+.cl .ms{font-size:34px;color:#4f8a3c;width:auto}
+.cl .en{font-family:'Google Sans',sans-serif;font-style:normal;font-size:12px}
+.credit{max-width:860px;margin:0 auto;font-size:12.5px;color:#4a3d40;line-height:1.5}
+@media(max-width:760px){
+ .c3,.b3,.b3b,.kt{grid-template-columns:minmax(0,1fr)}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ktr{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+ .ex{grid-template-columns:minmax(0,1fr)}.ex>.ms,.ex .vl{display:none}
+ .scale{flex-direction:row;flex-wrap:wrap}.scale>.ms{font-size:60px}
+ .gf{justify-content:center;text-align:center}
+}
+@media(max-width:440px){.g4{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<p class="lab">ภาพ 1 / 3 · Image 1 of 3</p>
+<article class="poster pa">
+ <div class="eb">ธรรมาภิบาล AI อธิบายง่าย<span class="en">AI GOVERNANCE EXPLAINED</span></div>
+ <h1 class="serif">ความต่างระหว่าง ธรรมาภิบาล AI การบริหารความเสี่ยง AI และ AI Assurance<span class="en">Understanding the Difference Between AI Governance, AI Risk Management and AI Assurance</span></h1>
+ <div class="bar"></div>
+ <p class="lead">สามเรื่องนี้เชื่อมกันใกล้ชิด แต่ทำหน้าที่ต่างกันในการใช้ AI อย่างรับผิดชอบ<span class="en">These three disciplines are closely connected, but they serve different purposes in an organisation's approach to responsible AI.</span></p>
+ <div class="c3">
+  <div class="cA"><span class="ic"><span class="ms" aria-hidden="true">account_balance</span></span><h2 class="serif">ธรรมาภิบาล AI<span class="en">AI Governance</span></h2><span class="dash"></span><p>กำหนดทิศทาง ความรับผิดชอบ และการตัดสินใจว่าจะใช้ AI อย่างไร<span class="en">Sets the direction, responsibilities and decision-making for how AI is used.</span></p><div class="qq serif">ใครอนุมัติ และใครรับผิดชอบ?<span class="en">Who approves AI use and who is accountable?</span></div></div>
+  <div class="cA"><span class="ic"><span class="ms" aria-hidden="true">warning</span></span><h2 class="serif">บริหารความเสี่ยง AI<span class="en">AI Risk Management</span></h2><span class="dash"></span><p>ระบุ ประเมิน และจัดการความเสี่ยงของ AI เช่น อคติ ความเป็นส่วนตัว ความปลอดภัย และผลต่อการดำเนินงาน<span class="en">Identifies, assesses and treats the risks associated with AI, such as bias, privacy, security and operational impact.</span></p><div class="qq serif">อะไรผิดพลาดได้ และจะจัดการอย่างไร?<span class="en">What could go wrong and how will we manage it?</span></div></div>
+  <div class="cA"><span class="ic"><span class="ms" aria-hidden="true">fact_check</span></span><h2 class="serif">AI Assurance<span class="en">AI Assurance</span></h2><span class="dash"></span><p>ประเมินหลักฐานว่าการควบคุมได้ผล และระบบ AI เหมาะกับงานที่ตั้งใจใช้<span class="en">Evaluates evidence that controls are working and that the AI system is suitable for its intended use.</span></p><div class="qq serif">รู้ได้อย่างไรว่ามาตรการได้ผล?<span class="en">How do we know safeguards are effective?</span></div></div>
+ </div>
+ <div class="ex"><span class="ms" aria-hidden="true">person_search</span><span class="vl"></span><div>
+  <h3 class="serif">ตัวอย่างจริง: <i>ใช้ AI ช่วยรับสมัครงาน</i><span class="en">Practical example: AI-assisted recruitment</span></h3>
+  <ul>
+   <li><b>Governance</b> – วางกติกาการอนุมัติและการกำกับดูแลการใช้เครื่องมือ AI รับสมัครงาน<span class="en">sets the approval and oversight rules for using the AI recruitment tool.</span></li>
+   <li><b>Risk Management</b> – ประเมินความเสี่ยงด้านอคติและความเป็นส่วนตัว แล้ววางมาตรการลด<span class="en">assesses potential bias and privacy risks, and puts in place measures to reduce them.</span></li>
+   <li><b>Assurance</b> – ทบทวนผลทดสอบและหลักฐานการกำกับโดยคน เพื่อยืนยันว่าระบบทำงานตามตั้งใจ<span class="en">reviews testing results and evidence of human oversight to confirm the system is working as intended.</span></li>
+  </ul></div></div>
+ <div class="pill"><span class="ms" aria-hidden="true">layers</span><p class="serif">ทั้งสามร่วมกันทำให้ใช้ AI อย่างรับผิดชอบ<span class="en">Together, they support responsible AI adoption.</span></p></div>
+ <div class="byA">Yvonne Olunwa</div>
+</article>
+
+<p class="lab">ภาพ 2 / 3 · Image 2 of 3</p>
+<article class="poster pg">
+ <div class="tagr">สร้างความไว้ใจ ขับเคลื่อนการทำตามกฎ<span class="en">Build Trust. Drive Compliance.</span></div>
+ <h1 class="serif">Compliance กับ การบริหารความเสี่ยง<span class="en">Compliance vs. Risk Management</span></h1>
+ <span class="gp">สองหน้าที่สำคัญ องค์กรที่แข็งแรงและปลอดภัยกว่า<span class="en">Two Essential Functions. A Stronger, Safer Organization.</span></span>
+ <div class="b3">
+  <div class="cB"><div class="hd"><span class="ms" aria-hidden="true">verified_user</span>Compliance</div><div class="bd">
+   <p class="st">ทำตามกฎ<span class="en">Follows the Rules</span></p>
+   <p>ทำให้องค์กรเป็นไปตามข้อกำหนดของกฎหมาย ผู้กำกับ และนโยบายภายใน<span class="en">Compliance ensures your organization meets legal, regulatory, and internal requirements.</span></p>
+   <div class="kf">เรื่องหลัก · Key Focus Areas</div>
+   <ul class="chk"><li><span class="ms" aria-hidden="true">check_circle</span><span>กฎหมายและข้อกำกับ<span class="en">Legal &amp; regulatory requirements</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>นโยบายและขั้นตอน<span class="en">Policies &amp; procedures</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>การยึดถือและความรับผิดชอบ<span class="en">Adherence &amp; accountability</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>ป้องกันการทำผิดกฎ<span class="en">Preventing non-compliance</span></span></li></ul>
+  </div></div>
+  <div class="scale" aria-hidden="true"><span class="ms">balance</span><div class="beam"><div class="box"><span class="ms">verified_user</span>COMPLIANCE</div><div class="box"><span class="ms">warning</span>RISK<br>MANAGEMENT</div></div></div>
+  <div class="cB"><div class="hd"><span class="ms" aria-hidden="true">warning</span>Risk Management</div><div class="bd">
+   <p class="st">จัดการความไม่แน่นอน<span class="en">Manages the Uncertainty</span></p>
+   <p>ระบุ ประเมิน และลดความเสี่ยงที่อาจกระทบเป้าหมายธุรกิจ<span class="en">Risk Management identifies, assesses, and mitigates risks that could impact your business objectives.</span></p>
+   <div class="kf">เรื่องหลัก · Key Focus Areas</div>
+   <ul class="chk"><li><span class="ms" aria-hidden="true">check_circle</span><span>ระบุและประเมินความเสี่ยง<span class="en">Identifying &amp; assessing risks</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>จัดการความไม่แน่นอน<span class="en">Managing uncertainties</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>ปกป้องเป้าหมาย<span class="en">Protecting objectives</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>สร้างความยืดหยุ่น<span class="en">Building resilience</span></span></li></ul>
+  </div></div>
+ </div>
+ <div class="b3b">
+  <div class="cB"><div class="hd"><span class="ms" aria-hidden="true">lightbulb</span>ทำไมต้องมีทั้งคู่<span class="en">Why Both Matter?</span></div><div class="bd"><p><b>ร่วมกันช่วยให้ · Together, they help you:</b></p>
+   <ul class="chk"><li><span class="ms" aria-hidden="true">check_circle</span><span>ทำตามกฎและลดความเสี่ยงทางกฎหมาย<span class="en">Stay compliant and reduce legal risks</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>ตัดสินใจบนข้อมูล<span class="en">Make informed decisions</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>สร้างความไว้ใจ<span class="en">Build stakeholder trust</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>สำเร็จระยะยาว<span class="en">Achieve long-term business success</span></span></li></ul></div></div>
+  <div class="cB"><div class="hd"><span class="ms" aria-hidden="true">star</span>ข้อสรุป<span class="en">Key Takeaway</span></div><div class="bd"><p style="text-align:center">Compliance ทำให้อยู่ในกรอบ <b><i>Risk Management</i></b> ทำให้พร้อมรับมือ<span class="en">Compliance keeps you in line. Risk Management keeps you prepared.</span></p><div class="yb">ร่วมกันสร้างอนาคตที่ปลอดภัย ทำตามกฎ และฟื้นตัวได้<span class="en">Together, they drive a secure, compliant and resilient future.</span></div></div></div>
+  <div class="cB"><div class="hd"><span class="ms" aria-hidden="true">trending_up</span>ประโยชน์<span class="en">The Benefits</span></div><div class="bd">
+   <ul class="chk"><li><span class="ms" aria-hidden="true">check_circle</span><span>ลดความเสี่ยงที่เปิดรับ<span class="en">Reduced risk exposure</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>ทำตามกฎครบ<span class="en">Regulatory compliance</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>ทำงานมีประสิทธิภาพ<span class="en">Operational efficiency</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>ชื่อเสียงดีขึ้น<span class="en">Enhanced reputation</span></span></li><li><span class="ms" aria-hidden="true">check_circle</span><span>ธุรกิจต่อเนื่อง<span class="en">Business continuity</span></span></li></ul></div></div>
+ </div>
+ <div class="gf">ทำตามกฎ · จัดการ · เติบโต<span class="en">Comply. Manage. Grow.</span></div>
+</article>
+
+<p class="lab">ภาพ 3 / 3 · Image 3 of 3</p>
+<article class="poster pg">
+ <div class="tagr">สร้างความไว้ใจ ขับเคลื่อนการทำตามกฎ<span class="en">Build Trust. Drive Compliance.</span></div>
+ <h1 class="serif">รู้จักการตรวจสอบ 20 แบบ<span class="en">Know the 20 Audit Types</span></h1>
+ <span class="gp">คู่มือการตรวจสอบหลักและจุดประสงค์ของแต่ละแบบ<span class="en">A Complete Guide to the Key Audit Types and Their Purpose</span></span>
+ <p class="lead2">การตรวจสอบช่วยสร้างความโปร่งใส จัดการความเสี่ยง และปรับปรุงต่อเนื่องทั่วองค์กร<span class="en">Audits are essential for ensuring transparency, managing risks, and driving continuous improvement across your organization.</span></p>
+ <div class="g4">
+  <div class="cC"><span class="no">1</span><span class="ms" aria-hidden="true">account_balance</span><div><b>ตรวจด้านธนาคาร<span class="en">Bank Audit</span></b><p>ตรวจกิจกรรมธนาคาร การควบคุมการเงิน บันทึก และข้อกำหนดผู้กำกับ<span class="en">Reviews banking activities, financial controls, records, and regulatory requirements.</span></p></div></div>
+  <div class="cC"><span class="no">2</span><span class="ms" aria-hidden="true">checklist</span><div><b>ตรวจการทำตามกฎ<span class="en">Compliance Audit</span></b><p>ตรวจว่าทำตามกฎหมาย ข้อกำกับ สัญญา และข้อกำหนดภายใน<span class="en">Determines adherence to legal, regulatory, contractual, and internal requirements.</span></p></div></div>
+  <div class="cC"><span class="no">3</span><span class="ms" aria-hidden="true">shield_lock</span><div><b>ตรวจความปลอดภัยไซเบอร์<span class="en">Cybersecurity Audit</span></b><p>ตรวจการควบคุม ช่องโหว่ ความเสี่ยงไซเบอร์ การเข้าถึง และการปกป้องข้อมูล<span class="en">Examines security controls, vulnerabilities, cyber risks, access controls, and data protection.</span></p></div></div>
+  <div class="cC"><span class="no">4</span><span class="ms" aria-hidden="true">groups</span><div><b>ตรวจโดยบุคคลภายนอก<span class="en">External Audit</span></b><p>ผู้ตรวจอิสระประเมินเรื่องที่ตรวจอย่างเป็นกลาง<span class="en">Performed by an independent party to provide an objective assessment.</span></p></div></div>
+  <div class="cC"><span class="no">5</span><span class="ms" aria-hidden="true">trending_up</span><div><b>ตรวจงบการเงิน<span class="en">Financial Audit</span></b><p>ตรวจว่าบันทึกและงบการเงินถูกต้องตามมาตรฐานบัญชี<span class="en">Checks whether financial records and statements are accurate and follow accounting requirements.</span></p></div></div>
+  <div class="cC"><span class="no">6</span><span class="ms" aria-hidden="true">computer</span><div><b>ตรวจระบบสารสนเทศ<span class="en">Information Systems Audit</span></b><p>ดูว่าระบบสารสนเทศถูกควบคุม ป้องกัน และบริหารอย่างไร<span class="en">Looks at how information systems are controlled, protected, and managed.</span></p></div></div>
+  <div class="cC"><span class="no">7</span><span class="ms" aria-hidden="true">settings</span><div><b>ตรวจไอที<span class="en">IT Audit</span></b><p>ประเมินโครงสร้างไอที กระบวนการ นโยบาย การควบคุม และความเสี่ยงเทคโนโลยี<span class="en">Assesses technology infrastructure, IT processes, policies, controls, and technology risks.</span></p></div></div>
+  <div class="cC"><span class="no">8</span><span class="ms" aria-hidden="true">hub</span><div><b>ตรวจแบบบูรณาการ<span class="en">Integrated Audit</span></b><p>รวมหลายด้าน เช่น การเงิน ไอที compliance และการดำเนินงาน<span class="en">Brings multiple areas together: financial, IT, compliance and operational.</span></p></div></div>
+  <div class="cC"><span class="no">9</span><span class="ms" aria-hidden="true">description</span><div><b>ตรวจสอบภายใน<span class="en">Internal Audit</span></b><p>ทบทวนการควบคุม governance ความเสี่ยง และกระบวนการจากภายใน<span class="en">Provides an internal review of controls, governance, risk management, and business processes.</span></p></div></div>
+  <div class="cC"><span class="no">10</span><span class="ms" aria-hidden="true">travel_explore</span><div><b>ตรวจสืบสวน<span class="en">Investigative Audit</span></b><p>ใช้เมื่อสงสัยทุจริต ประพฤติมิชอบ หรือความผิดปกติทางการเงิน<span class="en">Used when there are concerns about fraud, misconduct, or financial irregularities.</span></p></div></div>
+  <div class="cC"><span class="no">11</span><span class="ms" aria-hidden="true">sync_alt</span><div><b>ตรวจการดำเนินงาน<span class="en">Operational Audit</span></b><p>ดูว่ากระบวนการมีประสิทธิภาพและได้ผลตามตั้งใจ<span class="en">Examines whether business processes are efficient and achieving intended results.</span></p></div></div>
+  <div class="cC"><span class="no">12</span><span class="ms" aria-hidden="true">payments</span><div><b>ตรวจเงินเดือน<span class="en">Payroll Audit</span></b><p>ตรวจการคำนวณเงินเดือน ประวัติพนักงาน การหัก และสวัสดิการ<span class="en">Reviews payroll calculations, employee records, deductions, and benefits.</span></p></div></div>
+  <div class="cC"><span class="no">13</span><span class="ms" aria-hidden="true">bar_chart</span><div><b>ตรวจผลการดำเนินงาน<span class="en">Performance Audit</span></b><p>วัดว่าโครงการ กระบวนการ หรือฝ่าย ให้ผลอย่างมีประสิทธิภาพและประสิทธิผล<span class="en">Measures whether a program, process, or department delivers efficiently and effectively.</span></p></div></div>
+  <div class="cC"><span class="no">14</span><span class="ms" aria-hidden="true">query_stats</span><div><b>ตรวจพิเศษ<span class="en">Special Audit</span></b><p>ตรวจเฉพาะเรื่องหรือข้อกำหนดเดียว<span class="en">A focused examination of a specific issue or requirement.</span></p></div></div>
+  <div class="cC"><span class="no">15</span><span class="ms" aria-hidden="true">gavel</span><div><b>ตรวจตามกฎหมายบังคับ<span class="en">Statutory Audit</span></b><p>ตรวจที่กฎหมายกำหนด เพื่อประเมินรายงานการเงินหรือภาระทางกฎหมาย<span class="en">An audit required by law to evaluate financial reporting or legal obligations.</span></p></div></div>
+  <div class="cC"><span class="no">16</span><span class="ms" aria-hidden="true">inventory_2</span><div><b>ตรวจนับสต็อก<span class="en">Stock Audit</span></b><p>เทียบสินค้าจริงกับบันทึก หาส่วนต่างหรือปัญหาการควบคุม<span class="en">Compares physical inventory with records to find discrepancies.</span></p></div></div>
+  <div class="cC"><span class="no">17</span><span class="ms" aria-hidden="true">receipt_long</span><div><b>ตรวจภาษี<span class="en">Tax Audit</span></b><p>ตรวจบันทึกการเงินและภาษีว่าตรงตามกฎหมายภาษี<span class="en">Reviews financial and tax records for compliance with tax requirements.</span></p></div></div>
+  <div class="cC"><span class="no">18</span><span class="ms" aria-hidden="true">handshake</span><div><b>ตรวจความเสี่ยงผู้ขาย<span class="en">Third-Party / Vendor Risk Audit</span></b><p>ประเมินความปลอดภัย การจัดการข้อมูล และการทำตามกฎของผู้ขายและผู้ให้บริการ cloud<span class="en">Assesses security, data handling and compliance of vendors, suppliers and cloud providers.</span></p></div></div>
+  <div class="cC"><span class="no">19</span><span class="ms" aria-hidden="true">settings_backup_restore</span><div><b>ตรวจความต่อเนื่องและการกู้คืน<span class="en">BCDR Audit</span></b><p>ประเมินความพร้อมรับมือและฟื้นตัวจากเหตุขัดข้อง<span class="en">Evaluates readiness to respond to and recover from disruptions.</span></p></div></div>
+  <div class="cC"><span class="no">20</span><span class="ms" aria-hidden="true">person</span><div><b>ตรวจความเป็นส่วนตัว<span class="en">Privacy Audit</span></b><p>ประเมินการเก็บ ใช้ ประมวลผล และลบข้อมูลส่วนบุคคล (PII)<span class="en">Evaluates how PII is collected, stored, processed, and deleted.</span></p></div></div>
+ </div>
+ <div class="kt">
+  <div class="ktl"><h3>ข้อสรุป · Key Takeaways</h3><div class="ktr">
+   <div><span class="ms" aria-hidden="true">verified_user</span>เสริม governance<span class="en">Strengthen Governance</span></div>
+   <div><span class="ms" aria-hidden="true">warning</span>จัดการความเสี่ยง<span class="en">Manage Risks</span></div>
+   <div><span class="ms" aria-hidden="true">task_alt</span>ทำตามกฎ<span class="en">Ensure Compliance</span></div>
+   <div><span class="ms" aria-hidden="true">handshake</span>สร้างความไว้ใจ<span class="en">Build Trust</span></div>
+   <div><span class="ms" aria-hidden="true">trending_up</span>ปรับปรุงต่อเนื่อง<span class="en">Drive Improvement</span></div>
+  </div></div>
+  <div class="cl"><span class="ms" aria-hidden="true">eco</span><div>เลือกการตรวจให้ถูก เพื่ออนาคตที่โปร่งใส ปลอดภัย และทำตามกฎ<span class="en">Choose the Right Audit, for a More Transparent, Secure and Compliant Future.</span></div></div>
+ </div>
+ <div class="gf">ตรวจวันนี้ สร้างพรุ่งนี้ที่แข็งแรงกว่า<span class="en">Audit Today. Build a Stronger Tomorrow.</span></div>
+</article>
+
+<p class="credit">ฉบับไทย-อังกฤษ ทำตามเลย์เอาต์และสีของ "Understanding the Difference Between AI Governance, AI Risk Management and AI Assurance" โดย Yvonne Olunwa และ "Compliance vs. Risk Management" กับ "Know the 20 Audit Types" โดย Control Assurances · ไม่ได้ทำซ้ำโลโก้ ภาพถ่ายพื้นหลัง อีเมล และเบอร์โทรในต้นฉบับ</p>
+
+</body>
+</html>

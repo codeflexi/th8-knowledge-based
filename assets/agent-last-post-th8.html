@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>Agent Last Post</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--red:#d7262e;--red2:#b81d24;--red-s:#fdeced;--redline:#f3b9bc;--ink:#121212;--ink2:#2b2d31;--muted:#5d6066;--rule:#e2e2df;--band:#f6f6f4;--paper:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--paper);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+body{background:linear-gradient(160deg,#fff 0 62%,#fdf1f1 100%)}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:44px 60px 34px;height:1350px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.eb{font-size:20px;font-weight:600;color:var(--red);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:62px;line-height:1.1;font-weight:600}
+h1 em{font-style:normal;color:var(--red)}
+h1 .en{display:block;font-size:28px;margin-top:8px;font-weight:500}
+.case{background:var(--band);border-radius:20px;padding:20px 24px;display:grid;gap:14px}
+.case .t{font-size:19px;font-weight:500;color:var(--ink2)}.case .t .en{font-size:15px;margin-left:6px}
+.nums{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px}
+.nums div{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:12px 16px}
+.nums b{display:block;font-family:Inter;font-size:36px;font-weight:600;font-variant-numeric:tabular-nums}
+.nums span{font-size:16px;color:var(--muted)}
+.nums .hl{background:var(--red);border-color:var(--red);color:#fff}.nums .hl span{color:#ffe1e3}
+.cmp{display:grid;gap:8px}
+.cmp div{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;font-size:19px;line-height:1.35}
+.cmp .ms{font-size:28px;color:var(--muted)}
+.cmp .ok .ms{color:var(--red)} .cmp .ok{font-weight:600}
+.cmp .en{display:block;font-size:15px;font-weight:400}
+.sh{margin:0 0 12px;font-size:30px;font-weight:600}.sh .en{font-size:18px;margin-left:10px}
+.steps{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:62px 1fr auto;gap:16px;align-items:center;border:1px solid var(--rule);border-radius:14px;padding:12px 18px;background:#fff}
+.st .n{font-family:Inter;font-size:34px;font-weight:600;color:var(--muted);text-align:center}
+.st b{font-size:23px;font-weight:600}.st .en{display:block;font-size:15.5px}
+.st small{font-size:16px;color:var(--muted);text-align:right}
+.st.last{background:var(--ink);border-color:var(--ink);color:#fff}
+.st.last .n{color:var(--red)}.st.last .en,.st.last small{color:#c9cbcf}
+.st.last small b{font-size:16px;color:#fff;background:var(--red);border-radius:999px;padding:3px 12px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:3px solid var(--red);padding-top:18px}
+.q{font-size:24px;font-weight:600;line-height:1.3;max-width:740px}.q .en{display:block;font-size:17px;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">AI AGENT · เริ่มจากตรงไหน</div>
+    <h1>agent ควรมา<br><em>เป็นอย่างสุดท้าย</em><span class="en">Put the agent in last.</span></h1>
+  </div>
+
+  <div class="case">
+    <div class="t">ใบหักจากคู่ค้า modern trade<span class="en">A partner deduction</span></div>
+    <div class="nums">
+      <div><b>260,000</b><span>คู่ค้าหักมา · Deducted</span></div>
+      <div><b>240,000</b><span>ตามข้อตกลง · Agreed</span></div>
+      <div class="hl"><b>฿20,000</b><span>หักเกิน · Over-deducted</span></div>
+    </div>
+    <div class="cmp">
+      <div><span class="ms">visibility_off</span><span>ระบบเดิม: เห็นแค่ยอดรวม ใบนี้อาจผ่านไปเลย<span class="en">Old way: only the total is seen</span></span></div>
+      <div><span class="ms">smart_toy</span><span>ใส่ agent เลย: อ่านเร็ว แต่ข้อตกลงอยู่ในอีเมล มันไม่รู้กติกา<span class="en">Agent first: fast, but the agreement sits in email</span></span></div>
+      <div class="ok"><span class="ms">task_alt</span><span>วางเป็นชั้น: กติกาเจอส่วนเกิน ส่งให้คนตัดสินพร้อมหลักฐาน<span class="en">Layered: rules find it, a person decides with evidence</span></span></div>
+    </div>
+  </div>
+
+  <div>
+    <h2 class="sh">ลำดับที่ควรทำ<span class="en">The order that works</span></h2>
+    <div class="steps">
+      <div class="st"><span class="n">1</span><span><b>วัด baseline งานหนึ่งเรื่อง</b><span class="en">Measure one job today</span></span><small>รายได้ · กำไร · เงินสด</small></div>
+      <div class="st"><span class="n">2</span><span><b>รวบรวมกติกา ให้มีเจ้าของ</b><span class="en">Collect the rules, name an owner</span></span><small>อยู่ที่เดียว</small></div>
+      <div class="st"><span class="n">3</span><span><b>ใส่บริบทเท่าที่งานต้องใช้</b><span class="en">Add only the context this job needs</span></span><small>ไม่ทำทั้งองค์กร</small></div>
+      <div class="st"><span class="n">4</span><span><b>วางจุดคนตัดสินและ log</b><span class="en">Set the decision point and the log</span></span><small>ใครตัดสิน กี่วัน</small></div>
+      <div class="st last"><span class="n">5</span><span><b>แล้วค่อยใส่ agent</b><span class="en">Then add the agent</span></span><small><b>ท้ายสุด</b></small></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="q">งานไหนในองค์กรคุณ ที่กติกาอยู่ในหัวคนมากที่สุด<span class="en">Which job still runs on rules in people's heads?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ตัวอย่างสมมติ</small></span></div>
+  </div>
+</div>
+</body></html>

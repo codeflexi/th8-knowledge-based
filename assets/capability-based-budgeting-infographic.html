@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capability-Based Budgeting</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: hero = five competing budget requests re-sorted under the capabilities they fix; then traceability chain; 2x2 matrix with scene capabilities; five dimensions; three questions; cautions; form */
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#0f2238;--muted:#55657a;--rule:#d6dde7;--alert:#b3261e;--alert-soft:#f9e3e1;--a:#1b4f9c;--a-soft:#e3ecf8;--b:#c88a00;--b-soft:#fbf1d6;--c:#3f7d5a;--c-soft:#e2f1e8}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e141c;--paper:#172030;--ink:#e6edf6;--muted:#a1afc2;--rule:#2b3648;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#9dbdf0;--a-soft:#1a2844;--b:#f0c35a;--b-soft:#3a3018;--c:#8fd2ab;--c-soft:#16301f; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e141c;--paper:#172030;--ink:#e6edf6;--muted:#a1afc2;--rule:#2b3648;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#9dbdf0;--a-soft:#1a2844;--b:#f0c35a;--b-soft:#3a3018;--c:#8fd2ab;--c-soft:#16301f; color-scheme: dark; }
+.en{display:block;font-family:"Google Sans",sans-serif;font-weight:400;color:var(--muted);font-size:.78em;line-height:1.35;margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em} .lead .en{font-size:.85em}
+.sort{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:16px}
+.reqs,.caps{display:flex;flex-direction:column;gap:6px}
+.reqs span{border:1px dashed var(--muted);border-radius:8px;padding:7px 10px;font-size:14.5px;background:var(--paper)}
+.caps div{border-left:4px solid var(--a);background:var(--a-soft);border-radius:0 8px 8px 0;padding:8px 10px;font-size:15px}
+.caps b{display:block}.caps small{color:var(--muted);font-size:13px}
+.sort>.ms{font-size:30px;color:var(--b)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14.5px}
+.chain span.s{border:1.5px solid var(--a);border-radius:999px;padding:5px 11px;background:var(--paper)}
+.chain .ms{color:var(--muted);font-size:18px}
+.chain .s.loop{border-color:var(--b);background:var(--b-soft)}
+.mx{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 24px;gap:6px}
+.mx .yl{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:13px;color:var(--muted)}
+.mx .xl{grid-column:2/4;text-align:center;font-size:13px;color:var(--muted)}
+.cell{border:1px solid var(--rule);border-radius:8px;padding:12px;background:var(--paper);font-size:14.5px}
+.cell h3{margin:0 0 4px;font-size:16px}
+.cell.hot{background:var(--a);color:#fff;border-color:var(--a)}.cell.hot .en,.cell.hot small{color:#fff;opacity:.85}
+.cell small{display:block;color:var(--muted);margin-top:6px}
+.dims{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.dims div{padding:10px;border-right:1px solid var(--rule);font-size:15px;text-align:center}
+.dims div:last-child{border-right:0}
+.qs{counter-reset:q;list-style:none;padding:0;margin:0}
+.qs li{counter-increment:q;padding:10px 0 10px 36px;border-bottom:1px solid var(--rule);position:relative;font-size:16px}
+.qs li::before{content:counter(q);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--b);color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:24px}
+@media (max-width:760px){.sort{grid-template-columns:1fr}.sort>.ms{transform:rotate(90deg);justify-self:center}.dims{grid-template-columns:1fr 1fr}.dims div{border-bottom:1px solid var(--rule)}}
+@media (max-width:480px){.mx{grid-template-columns:1fr}.mx .yl,.mx .xl{display:none}}
+.sort>*,.mx>*,.dims>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero"><span class="eyebrow">Capability-based budgeting</span>
+<h1>งบประมาณควรสะท้อนกลยุทธ์ที่อนุมัติ<span class="en">From strategy to capability-based budget</span></h1>
+<p class="lead">บริษัทประกันตั้งเป้าลดกรมธรรม์ขาดอายุ ช่วงทำงบมีคำขอห้าก้อนจากห้าฝ่าย ทุกก้อนดูดี แต่เทียบกันไม่ได้ จนกว่าจะจัดใหม่ตาม capability ที่ต้องแข็งขึ้น <span class="tag">ตัวอย่างสมมติ</span><span class="en">Five good requests compete — until you sort them by the capabilities the strategy needs.</span></p>
+<div class="sort">
+<div class="reqs"><span>เปลี่ยน CRM · Replace CRM</span><span>ทำ customer analytics</span><span>อัปเกรดคอลเซ็นเตอร์ · contact center</span><span>automation งานบริการ</span><span>อบรมพนักงาน · training</span></div>
+<span class="ms" aria-hidden="true">arrow_forward</span>
+<div class="caps"><div><b>Customer Relationship Management</b><small>CRM · อบรมพนักงาน</small></div><div><b>Customer Analytics</b><small>analytics · ข้อมูลลูกค้า</small></div><div><b>Customer Service Management</b><small>คอลเซ็นเตอร์ · automation</small></div></div>
+</div></section>
+
+<section><h2>เส้นทางจากกลยุทธ์ถึงผลที่วัดได้<span class="en">End-to-end traceability</span></h2>
+<div class="chain"><span class="s">Strategy</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Business Outcomes</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Capabilities</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Capability Gaps</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Investment Priorities</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Initiatives</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Budget</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="s">Measurable Outcomes</span><span class="ms" aria-hidden="true">replay</span><span class="s loop">วัดแล้วปรับงบ · rebalance</span></div>
+<p class="cap">capability เปลี่ยนช้ากว่าผังองค์กร โครงการ และระบบ จึงเป็นตัวกลางที่มั่นคง · Business capabilities are comparatively stable.</p></section>
+
+<section><h2>ลงเงินตรงที่สำคัญสูงแต่ทำได้ต่ำ<span class="en">Invest where strategic importance is high and performance is low</span></h2>
+<div class="mx"><div class="yl">ความสำคัญเชิงกลยุทธ์ ↑</div>
+<div class="cell hot"><h3>Transform</h3>ลงทุนก่อนที่สุด<span class="en">highest investment priority</span><small>ในฉาก: Customer Analytics ระดับ 2 เป้า 4</small></div>
+<div class="cell"><h3>Maintain / selectively invest</h3>ลงเฉพาะจุดเพื่อรักษาจุดแข็ง<small>ในภาพ: Customer Management · Product Management</small></div>
+<div class="cell"><h3>Lower cost / standardize</h3>ลดต้นทุน ทำให้เป็นมาตรฐาน หาเงินคืน<small>ในภาพ: Legacy Administrative Processing</small></div>
+<div class="cell"><h3>Maintain efficiently</h3>ทำงานต่อให้เสถียรและคุ้มค่า<small>ในภาพ: Facilities Management · Human Resources</small></div>
+<div class="xl">ความพร้อมปัจจุบัน · capability performance / maturity →</div></div>
+<p class="cap">ระดับ 2 → 4 เป็นตัวอย่างในบทความ <span class="tag">ตัวอย่าง</span></p></section>
+
+<section><h2>ช่องว่างหนึ่งช่อง อาจต้องแก้ห้ามิติ<span class="en">A gap is rarely just a system</span></h2>
+<div class="dims"><div>คน<span class="en">People</span></div><div>กระบวนการ<span class="en">Processes</span></div><div>ข้อมูล<span class="en">Information</span></div><div>แอป<span class="en">Applications</span></div><div>เทคโนโลยี<span class="en">Technology</span></div></div>
+<p class="cap">ในฉาก: ถ้าข้อมูลลูกค้ากระจายสามระบบ เปลี่ยน CRM อย่างเดียวไม่ปิดช่องว่าง</p></section>
+
+<section><h2>ทุกโครงการต้องตอบสามข้อ<span class="en">Three questions for every initiative</span></h2>
+<ol class="qs"><li>ปิดช่องว่างของ capability ไหน<span class="en">Which capability gap does it address?</span></li><li>capability นั้นช่วยเป้าหมายข้อไหน<span class="en">Which strategic objective does it support?</span></li><li>ผลลัพธ์ธุรกิจอะไรต้องดีขึ้น<span class="en">Which measurable outcome should improve?</span></li></ol></section>
+
+<section><h2>ระวัง<span class="en">Watch out</span></h2><div class="cautions">
+<div class="caution"><span class="h"><span class="ms" aria-hidden="true">account_balance</span>ไม่ได้แทนงบเดิม</span><p>cost center และการบริหารโครงการยังอยู่ นี่คือมุมมองที่เพิ่ม<span class="en">An extra lens, not a replacement.</span></p></div>
+<div class="caution"><span class="h"><span class="ms" aria-hidden="true">how_to_vote</span>คะแนนตามเสียงดัง</span><p>maturity ที่ไม่มีหลักฐาน ทำให้ heat map เอียง <span class="tag">ความเห็น</span><span class="en">Scores need evidence.</span></p></div>
+<div class="caution"><span class="h"><span class="ms" aria-hidden="true">architecture</span>สถาปนิกไม่ใช่เจ้าของงบ</span><p>บทบาทคือให้ traceability และข้อมูลประกอบการตัดสินใจ<span class="en">Architects inform; executives decide.</span></p></div></div></section>
+
+<section><div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ · คำของบสามก้อนใหญ่สุด<span class="en">Start tomorrow · your three largest requests</span></h3><div class="fields"><div class="fd"><span>capability gap</span>ที่แต่ละก้อนปิด</div><div class="fd"><span>เป้าหมาย</span>ที่ capability นั้นผูก</div><div class="fd"><span>ผลลัพธ์ที่วัด</span>baseline ตอนนี้ (ต้องวัดก่อน)</div><div class="fd"><span>ก้อนที่ตอบไม่ได้</span>ถามเพิ่มก่อนอนุมัติ</div></div></div></section>
+
+<section class="close"><p class="q">วิธีที่องค์กรคุณใช้เงินปีนี้ สะท้อนกลยุทธ์ที่อนุมัติไว้หรือเปล่า<span class="en">Does the way you spend your money reflect the strategy you approved?</span></p><p class="src">ที่มา: บทความ capability-based budgeting และ Figure 1–3 โดย Daniel Lambert, Business Architecture Info (2026) · ฉากบริษัทประกันเป็นตัวอย่างสมมติ · TH8 · วัดก่อน ค่อยขยาย</p></section>
+</main>
+
+</body>
+</html>

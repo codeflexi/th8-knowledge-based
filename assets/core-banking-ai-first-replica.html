@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-First Banking Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec: canvas ~1280 landscape, white, black ink only.
+   Title row → subtitle row → 5 columns (01–05) separated by hollow arrows (modernization direction).
+   Each column: number + title + subtitle, stacked boxes joined by solid (sync) or dashed (async) down-arrows, a grey summary box pinned to the bottom.
+   01: Channels → monolith (5 inner boxes) ↔ Legacy systems (side, "Point-to-point") → Shared database.
+   02: Channels and partners → API gateway → API facade → Existing core → Core database.
+   03: Channels → API gateway → Domain API routing → branch [Lending→Owned DB | Payments→Owned DB → Core adapter→Core ledger].
+   04: note box → Domain service → Business update+Outbox ⇣ Outbox relay ⇣ Event bus (+event names) ⇣ fan-out 3 boxes.
+   05: Customer/Banker → AI copilot ↔ [LLM gateway | RAG] → Policy gate → Tool access/MCP → Domain APIs → Core adapter; right bracket "Scoped, audited actions".
+   Bottom: Cross-cutting controls bar (label + 4 cells), legend bar, closing line + caption. */
+:root{--bg:#fff;--paper:#fff;--ink:#111;--muted:#555;--rule:#bdbdbd;--soft:#f3f3f3}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121212;--paper:#1b1b1b;--ink:#eee;--muted:#a8a8a8;--rule:#555;--soft:#242424; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121212;--paper:#1b1b1b;--ink:#eee;--muted:#a8a8a8;--rule:#555;--soft:#242424; color-scheme: dark; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans",Prompt,sans-serif}
+.pg{max-width:1500px;margin:0 auto;padding:22px 18px 28px}
+h1{margin:0;text-align:center;font-size:clamp(26px,3.4vw,46px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+h1 small{display:block;font-family:Prompt,sans-serif;font-size:.52em;font-weight:600;margin-top:4px}
+.subt{text-align:center;font-size:clamp(14px,1.4vw,19px);margin:8px 0 14px}
+.subt .th{display:block;font-family:Prompt;font-size:.85em;color:var(--muted)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:stretch}
+.harr{display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-size:34px;line-height:1;color:var(--ink)}
+.col{border:2px solid var(--ink);padding:10px 10px 10px;display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin-bottom:10px}
+.ch .n{font-size:28px;font-weight:800;line-height:1}
+.ch b{display:block;font-size:17px;font-weight:800;line-height:1.1}
+.ch span{display:block;font-size:12.5px;line-height:1.3}
+.ch .th{font-family:Prompt;color:var(--muted);font-size:12px}
+.bx{border:1.5px solid var(--ink);background:var(--paper);padding:7px 8px;text-align:center;font-size:12px;line-height:1.3}
+.bx b{display:block;font-size:13.5px;font-weight:700}
+.bx .th{display:block;font-family:Prompt;font-size:11.5px;color:var(--muted)}
+.bx .s{display:block;font-size:11px}
+.inner{display:grid;gap:5px;margin-top:6px}
+.inner .bx{padding:4px;font-size:12px}
+.v{height:22px;width:2px;background:var(--ink);margin:0 auto;position:relative;flex:none}
+.v::after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top:8px solid var(--ink);border-bottom:0}
+.v.d{background:repeating-linear-gradient(var(--ink) 0 4px,transparent 4px 7px)}
+.v.both::before{content:"";position:absolute;top:-1px;left:-5px;border:6px solid transparent;border-bottom:8px solid var(--ink);border-top:0}
+.row{display:grid;gap:6px;align-items:start}
+.row.r2{grid-template-columns:1fr 1fr}
+.row.r3{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.row>*{min-width:0}
+.bx{overflow-wrap:anywhere}
+.r3 .bx{padding:5px 3px;font-size:10.5px}.r3 .bx b{font-size:11.5px}.r3 .bx .s{font-size:10px}.r3 .bx .th{font-size:10.5px}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 16px 78px;align-items:center}
+.side .h{height:2px;background:var(--ink);position:relative}
+.side .h::before,.side .h::after{content:"";position:absolute;top:-5px;border:6px solid transparent}
+.side .h::before{left:-2px;border-right:7px solid var(--ink);border-left:0}
+.side .h::after{right:-2px;border-left:7px solid var(--ink);border-right:0}
+.side .lg{font-size:11px;text-align:center}
+.side .lg .th{font-family:Prompt;color:var(--muted);display:block}
+.sum{margin-top:auto;border:1.5px solid var(--rule);padding:8px;text-align:center;font-size:12.5px;line-height:1.35}
+.sum .th{display:block;font-family:Prompt;color:var(--muted);font-size:11.5px}
+.gap{flex:1 1 10px;min-height:10px}
+.ev{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink)}
+.ev .bx{border:0}
+.ev .bx+.bx{border-left:1px solid var(--ink);text-align:left;font-size:11px}
+.brk{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:0}
+.brk .stack{display:flex;flex-direction:column}
+.brk .bar{border:1.5px solid var(--ink);border-left:0;margin:18px 0 18px 4px;display:flex;align-items:center;justify-content:flex-end;padding-right:2px;position:relative}
+.brk .bar span{font-size:10.5px;text-align:right;line-height:1.25;background:var(--bg);padding:2px 0 2px 3px;max-width:58px;overflow-wrap:anywhere;font-size:10px}
+.brk .bar .th{display:block;font-family:Prompt;color:var(--muted)}
+.ctl{margin-top:16px;border:2px solid var(--ink);display:grid;grid-template-columns:190px repeat(4,minmax(0,1fr));align-items:center}
+.ctl>div{padding:10px 12px;text-align:center;font-size:12.5px;border-left:1px solid var(--ink)}
+.ctl>div:first-child{border-left:0;text-align:left;font-weight:800;font-size:15px}
+.ctl b{display:block;font-size:14.5px}
+.ctl .th{display:block;font-family:Prompt;color:var(--muted);font-size:12px}
+.leg{margin:12px auto 0;max-width:1100px;border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:9px 14px;font-size:12px;align-items:center}
+.leg>div{display:flex;gap:8px;align-items:center}
+.leg i{flex:none;width:54px;height:2px;background:var(--ink);position:relative}
+.leg i.d{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px)}
+.leg i::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:8px solid var(--ink);border-right:0}
+.leg .ha{font-size:26px;line-height:1}
+.leg .th{display:block;font-family:Prompt;color:var(--muted)}
+.close{text-align:center;margin-top:14px}
+.close b{display:block;font-size:clamp(17px,1.7vw,23px);font-weight:800}
+.close .th{display:block;font-family:Prompt;font-size:15px;font-weight:600;margin-top:2px}
+.close small{display:block;font-size:12.5px;margin-top:4px}
+.credit{margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center;font-family:Prompt}
+@media (max-width:1000px){
+ .cols{grid-template-columns:minmax(0,1fr);gap:0}
+ .harr{padding:4px 0;height:40px;align-items:center;font-size:0}
+ .harr::before{content:"⇩";font-size:32px}
+ .ctl{grid-template-columns:1fr 1fr}.ctl>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--ink)}
+ .ctl>div{border-left:0;border-top:1px solid var(--ink)}
+ .leg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){.row.r3{grid-template-columns:1fr}.leg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="pg">
+<h1>FROM CORE BANKING TO AI-FIRST BANKING<small>จาก Core Banking สู่ธนาคารที่ AI มาก่อน</small></h1>
+<p class="subt">Incremental modernization | APIs and events coexist | Core ledger remains authoritative.<span class="th">ปรับทีละขั้น · API กับ event อยู่ร่วมกัน · บัญชีหลักยังเป็นตัวจริง</span></p>
+
+<div class="cols">
+<!-- 01 -->
+<div class="col">
+ <div class="ch"><span class="n">01</span><span><b>MONOLITHIC CORE</b><span>All-in-one, tightly coupled</span><span class="th">ทุกอย่างในก้อนเดียว ผูกกันแน่น</span></span></div>
+ <div class="bx"><b>Channels</b><span class="th">ช่องทาง</span><span class="s">Web | Mobile | Branch</span></div>
+ <div class="v"></div>
+ <div class="side">
+  <div class="bx"><b>Core banking monolith</b><span class="th">core ก้อนเดียว</span>
+   <div class="inner"><div class="bx">Customer<span class="th">ลูกค้า</span></div><div class="bx">Accounts<span class="th">บัญชี</span></div><div class="bx">Lending<span class="th">สินเชื่อ</span></div><div class="bx">Payments<span class="th">ชำระเงิน</span></div><div class="bx">General ledger<span class="th">บัญชีแยกประเภท</span></div></div></div>
+  <div class="h" aria-hidden="true"></div>
+  <div class="lg"><div class="bx"><b>Legacy systems</b><span class="th">ระบบเก่า</span></div>Point-to-point<span class="th">ต่อตรงทีละคู่</span></div>
+ </div>
+ <div class="v"></div>
+ <div class="bx"><b>Shared database</b><span class="th">ฐานข้อมูลร่วม</span><span class="s">(All core data)</span></div>
+ <div class="gap"></div>
+ <div class="sum">Shared logic and data / Coupled releases.<span class="th">ใช้ logic และข้อมูลร่วมกัน ต้องปล่อยของพร้อมกัน</span></div>
+</div>
+<div class="harr" aria-hidden="true">⇨</div>
+<!-- 02 -->
+<div class="col">
+ <div class="ch"><span class="n">02</span><span><b>API-FIRST</b><span>Expose capabilities securely</span><span class="th">เปิดความสามารถอย่างปลอดภัย</span></span></div>
+ <div class="bx"><b>Channels and partners</b><span class="th">ช่องทางและพาร์ทเนอร์</span><span class="s">Web | Mobile | Branch | Fintechs | B2B</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>API gateway</b><span class="th">ประตู API · ตรวจ token จำกัดโควตา</span><span class="s">Token validation | Quotas</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>API facade / Core adapters</b><span class="th">ชั้นครอบ แปลและเรียงคำขอ</span><span class="s">Translate and orchestrate</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>Existing core banking</b><span class="th">core เดิม</span><span class="s">(Monolithic core)</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>Core database</b><span class="th">ฐานข้อมูล core</span><span class="s">(All core data)</span></div>
+ <div class="gap"></div>
+ <div class="sum">Expose capabilities / Retain existing core.<span class="th">เปิดความสามารถ เก็บ core เดิมไว้</span></div>
+</div>
+<div class="harr" aria-hidden="true">⇨</div>
+<!-- 03 -->
+<div class="col">
+ <div class="ch"><span class="n">03</span><span><b>MICROSERVICES</b><span>Decompose by domain</span><span class="th">แยกตามโดเมน</span></span></div>
+ <div class="bx"><b>Channels</b><span class="th">ช่องทาง</span><span class="s">Web | Mobile | Branch | Call center</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>API gateway</b><span class="th">ตรวจ token จำกัดโควตา</span><span class="s">Token validation | Quotas</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>Domain API routing</b><span class="th">ส่งคำขอไปบริการตามโดเมน</span><span class="s">Route to domain services</span></div>
+ <div class="v"></div>
+ <div class="row r3">
+  <div style="display:flex;flex-direction:column"><div class="bx"><b>Lending service</b><span class="th">บริการสินเชื่อ</span></div><div class="v"></div><div class="bx"><b>Owned database</b><span class="th">ฐานข้อมูลของตัวเอง</span><span class="s">(Lending data)</span></div></div>
+  <div style="display:flex;flex-direction:column"><div class="bx"><b>Payments service</b><span class="th">บริการชำระเงิน</span></div><div class="v"></div><div class="bx"><b>Owned database</b><span class="th">ฐานข้อมูลของตัวเอง</span><span class="s">(Payments data)</span></div></div>
+  <div style="display:flex;flex-direction:column"><div class="bx"><b>Core adapter</b><span class="th">แปลงแล้วลงบัญชี</span><span class="s">Transform and post</span></div><div class="v"></div><div class="bx"><b>Core ledger</b><span class="th">บัญชีหลัก</span><span class="s">(Authoritative postings)</span></div></div>
+ </div>
+ <div class="gap"></div>
+ <div class="sum">Strangler migration / Service-owned data.<span class="th">ย้ายทีละส่วน ข้อมูลเป็นของแต่ละบริการ</span></div>
+</div>
+<div class="harr" aria-hidden="true">⇨</div>
+<!-- 04 -->
+<div class="col">
+ <div class="ch"><span class="n">04</span><span><b>EVENT-DRIVEN</b><span>Real-time, decoupled, scalable</span><span class="th">ทันที แยกขาด ขยายได้</span></span></div>
+ <div class="bx"><b>APIs + events coexist</b><span class="s">Synchronous requests for real-time needs; asynchronous events for scale and integration.</span><span class="th">งานทันทีใช้ API · งานขยายและเชื่อมระบบใช้ event</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>Domain service</b><span class="th">บริการโดเมน</span><span class="s">(e.g., Payments)</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>Business update + Outbox</b><span class="s">One database transaction</span><span class="th">transaction เดียว: อัปเดตข้อมูล + เขียน event ลง outbox</span><span class="s">Update business data | Write event to outbox</span></div>
+ <div class="v d"></div>
+ <div class="bx"><b>Outbox relay</b><span class="th">อ่าน outbox แล้วประกาศ event</span><span class="s">Read from outbox and publish events</span></div>
+ <div class="v d"></div>
+ <div class="ev"><div class="bx"><b>Event bus</b><span class="s">(e.g., Kafka)</span><span class="th">ช่องประกาศ event</span></div><div class="bx">PaymentPosted | LoanApproved<br>(and others)</div></div>
+ <div class="v d"></div>
+ <div class="row r3">
+  <div class="bx"><b>Notifications</b><span class="th">แจ้งเตือน</span><span class="s">Email | SMS | In-app</span></div>
+  <div class="bx"><b>Read models</b><span class="th">สำเนาเพื่ออ่าน</span><span class="s">Customer 360 | Analytics | Reporting</span></div>
+  <div class="bx"><b>Data platform</b><span class="th">แพลตฟอร์มข้อมูล</span><span class="s">Data lake | Warehouse | Streaming | ETL</span></div>
+ </div>
+ <div class="gap"></div>
+ <div class="sum">Idempotent consumers / Replay and schema contracts.<span class="th">ผู้รับรับซ้ำได้ เล่นซ้ำได้ มีสัญญา schema</span></div>
+</div>
+<div class="harr" aria-hidden="true">⇨</div>
+<!-- 05 -->
+<div class="col">
+ <div class="ch"><span class="n">05</span><span><b>AI-FIRST BANK</b><span>Augment people, empower customers</span><span class="th">เสริมคน ให้ลูกค้าทำเองได้มากขึ้น</span></span></div>
+ <div class="bx"><b>Customer / Banker</b><span class="th">ลูกค้าพิมพ์ภาษาคน · พนักงานมีผู้ช่วย</span><span class="s">Customer (natural language) | Banker (assisted)</span></div>
+ <div class="v"></div>
+ <div class="bx"><b>AI copilot / Agent</b><span class="th">เข้าใจ · คิด · วางแผน · ลงมือ</span><span class="s">Understand | Reason | Plan | Act</span></div>
+ <div class="row r2"><div class="v both"></div><div class="v both"></div></div>
+ <div class="row r2">
+  <div class="bx"><b>LLM gateway / Models</b><span class="th">หลายโมเดล มี guardrail</span><span class="s">Multiple models · Safety guardrails</span></div>
+  <div class="bx"><b>RAG / Governed knowledge</b><span class="th">ความรู้ที่มีเจ้าของ</span><span class="s">Policies | Products | Procedures | Context</span></div>
+ </div>
+ <div class="v"></div>
+ <div class="brk">
+  <div class="stack">
+   <div class="bx"><b>Policy and approval gate</b><span class="th">กติกา · ตรวจความเสี่ยง · คนอนุมัติ</span><span class="s">Rules | Risk checks | Human-in-the-loop</span></div>
+   <div class="v"></div>
+   <div class="bx"><b>Tool access / Optional MCP</b><span class="th">ต่อระบบองค์กร · MCP เป็นช่องต่อ ไม่ใช่ความปลอดภัย</span><span class="s">(MCP is an interface, not a security guarantee)</span></div>
+   <div class="v"></div>
+   <div class="bx"><b>Domain APIs</b><span class="th">เรียกบริการธนาคารผ่าน API</span><span class="s">Execute banking services (via APIs)</span></div>
+   <div class="v"></div>
+   <div class="bx"><b>Core adapter / Core ledger</b><span class="th">ลงบัญชีด้วย control เดิม</span><span class="s">Transform and post (with existing controls)</span></div>
+  </div>
+  <div class="bar"><span>Scoped, audited actions<span class="th">มีขอบเขต ตรวจย้อนได้</span></span></div>
+ </div>
+ <div class="gap"></div>
+ <div class="sum">AI assists; banking services execute.<span class="th">AI ช่วย บริการธนาคารเป็นคนทำ</span></div>
+</div>
+</div>
+
+<div class="ctl">
+ <div>CROSS-CUTTING CONTROLS<span class="th" style="font-weight:600">การควบคุมที่คุมทุกขั้น</span></div>
+ <div><b>Identity and policy</b><span class="th">ตัวตนและสิทธิ์</span>OAuth2/OIDC | RBAC/ABAC</div>
+ <div><b>Data governance</b><span class="th">กำกับข้อมูล</span>Privacy | Quality | Lineage</div>
+ <div><b>Reliability</b><span class="th">ความน่าเชื่อถือ · กระทบยอด · กู้คืน</span>Idempotency | Reconciliation | Recovery</div>
+ <div><b>Observability and AI assurance</b><span class="th">มองเห็นและรับรอง AI</span>Logs | Metrics | Traces | Evaluation</div>
+</div>
+
+<div class="leg">
+ <div><i></i><span>Synchronous API or database call<span class="th">เรียกแบบรอผล</span></span></div>
+ <div><i class="d"></i><span>Asynchronous event or data flow<span class="th">event/ข้อมูลแบบไม่รอ</span></span></div>
+ <div><span class="ha" aria-hidden="true">⇨</span><span>Modernization direction (next stage)<span class="th">ทิศทางการปรับ</span></span></div>
+ <div><span>Responses omitted for clarity.<span class="th">ไม่วาดเส้นตอบกลับ</span></span></div>
+</div>
+
+<div class="close"><b>Modernize incrementally. Preserve ledger integrity. Govern every AI action.</b><span class="th">ปรับทีละขั้น รักษาความถูกต้องของบัญชี กำกับทุกการกระทำของ AI</span><small>Illustrative evolution, not a mandatory sequence. · เส้นทางตัวอย่าง ไม่ใช่ลำดับบังคับ</small></div>
+<p class="credit">ฉบับไทย–อังกฤษ ทำตามเลย์เอาต์และโทนสีของ "From Core Banking to AI-First Banking" โดย ผู้เขียนไม่ระบุ · ไม่มีโลโก้หรือภาพจากต้นฉบับ</p>
+</div>
+
+</body>
+</html>

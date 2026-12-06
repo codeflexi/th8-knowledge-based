@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#value-stream, #enterprise-architecture, #business-architecture, #capability, #banking]
-related: [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-adding-ai-vs-redesigning-workflow]]
+related: [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-12-03-who-defines-value-stakeholders]]
 ---
 
 # Value stream ใน EA — จากความต้องการของลูกค้าถึงมูลค่าทางธุรกิจ
@@ -167,6 +167,7 @@ related: [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11
 - [[2026-11-20-capability-based-initiative-roadmap]] — ขั้นถัดไปหลัง roadmap: ส่งมอบผ่าน value stream
 - [[2026-11-20-making-ea-happen-political-architecture]] — ชั้น value stream ในห่วงโซ่ business architecture
 - [[2026-11-23-adding-ai-vs-redesigning-workflow]] — เครื่องมือดูงานทั้งสายก่อนตัดสินใจว่าจะใส่ AI ตรงไหน
+- [[2026-12-03-who-defines-value-stakeholders]] — value stream เชิง EA เริ่มจาก stakeholder ที่รับคุณค่า แนวคิดเดียวกัน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

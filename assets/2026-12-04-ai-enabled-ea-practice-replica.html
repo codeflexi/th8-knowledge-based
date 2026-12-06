@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="th" >
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI EA Replica (TH/EN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* REPLICATE MODE. Layout spec from the two source images:
+   IMG1 canvas ~1000x560 white, navy title centred. 3 columns:
+     left  = "Identifying high-value AI workflows": clipboard card (End-to-End Value Test + 3 checkbox lines),
+             Triple-Lens list (3 round icons: blue clock, green coin, orange brain), gauge "1-5" + Score Before You Build
+     centre= heading + intro; 3x3 grid: Repository (blue, TL) · Business Arch (green, TR) · globe core (centre)
+             · Technology Portfolios (orange, BL) · Governance (purple, BR); arms = coloured thick lines to the globe; caption under globe
+     right = "Guidance for build vs buy" + Reclaiming strategic capacity; then build-vs-buy 3 columns orange / green / purple,
+             each: icon head, name, strategy recommendation, primary benefit
+   IMG2 canvas ~1000x620 white. Title + subtitle. Main stack of 7 bands (top=7) with an MCP band between 4 and 3;
+     each band: numbered coloured label block | tools row with green/teal caption | check-list; double arrow to right
+     side panel "Digital Twin Control Tower" (6 items) + "Continuous Feedback Loop" box; bottom row Enterprise Systems
+     with up arrows; dark navy banner with slogan. Logos are not reproduced: product names as text chips. */
+:root{color-scheme:light;--navy:#16285c;--ink:#1b2333;--muted:#55607a;--rule:#d9dee8;--bg:#fff;
+ --blue:#2a6fc9;--green:#2f9a52;--orange:#e9792a;--purple:#7c4bb8;--teal:#1b8088;--red:#b8343a;
+ --l7:#5a3f9c;--l6:#b5343b;--l5:#1d7f87;--l4:#3c8a3a;--l3:#2563ad;--l2:#4a983a;--l1:#cf4f28;
+ --font:'Google Sans','Prompt',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#eef1f6;color:var(--ink);font:15px/1.45 var(--font);
+ padding:20px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left))}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block;-webkit-font-smoothing:antialiased}
+.bi{display:inline-flex;flex-direction:column;vertical-align:top;gap:1px}
+.bi .en{font-size:.82em;opacity:.72;font-weight:inherit;line-height:1.25}
+h1 .bi{display:flex;align-items:center;gap:2px}h1 .bi .en{font-size:.6em;opacity:.8}
+.ch .bi .en,.lab .bi .en,.nm .bi .en,.tools .cap .bi .en,.ent h3 .bi .en,.tower h3 .bi .en,.loop h3 .bi .en{text-transform:none}
+.chk li{display:flex;gap:4px}.chk li::before{flex:none}
+.top{max-width:1180px;margin:0 auto 14px;color:var(--muted);font-size:14px}
+.sheet{max-width:1180px;margin:0 auto 28px;background:var(--bg);border-radius:14px;padding:22px 24px 16px;box-shadow:0 1px 3px rgba(20,30,60,.12)}
+h1{margin:0 0 14px;text-align:center;color:var(--navy);font-size:clamp(22px,3.2vw,34px);line-height:1.15;font-weight:700;text-wrap:balance}
+.credit{margin:12px 0 0;font-size:12px;color:var(--muted)}
+/* ---------- IMG 1 ---------- */
+.i1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.ch{margin:0 0 10px;text-align:center;font-size:17px;font-weight:700;text-transform:uppercase;color:var(--ink);line-height:1.2}
+.clip{border:2px solid var(--navy);border-radius:10px;padding:26px 14px 12px;position:relative;background:#fbfcff}
+.clip::before{content:"";position:absolute;left:50%;top:-10px;width:70px;height:18px;margin-left:-35px;border-radius:6px;background:#a9b4c8;border:2px solid var(--navy)}
+.clip b{display:block;font-size:20px;line-height:1.2;color:var(--navy)}
+.clip p{margin:8px 0}
+.clip .bx{display:flex;gap:8px;align-items:center;margin-top:6px}.clip .bx i{width:16px;height:16px;border:2px solid var(--muted);border-radius:3px}.clip .bx s{flex:1;border-top:2px solid var(--rule)}
+.lensh{font-weight:700;margin:14px 0 6px;font-size:16px}
+.lens{display:grid;gap:8px}
+.lens div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;background:var(--s);border-radius:999px;padding:4px 14px 4px 4px}
+.lens .ms{width:42px;height:42px;border-radius:50%;border:3px solid var(--k);display:grid;place-items:center;color:var(--k);background:#fff}
+.gauge{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-top:16px}
+.dial{width:96px;height:96px;border-radius:50%;background:conic-gradient(from 225deg,#d33 0 54deg,#f39a1e 54deg 108deg,#e8c51c 108deg 162deg,#6db33f 162deg 216deg,#1d9a62 216deg 270deg,transparent 270deg);display:grid;place-items:center;position:relative}
+.dial::after{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+.dial b{position:relative;z-index:1;font-size:26px;color:var(--navy)}
+.gauge h3{margin:0;font-size:18px}.gauge p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);grid-template-rows:auto auto auto;gap:0}
+.hub .intro{grid-column:1/4;text-align:center;font-size:13.5px;color:var(--muted);margin:0 auto 6px;max-width:330px}
+.ag{text-align:center;padding:4px}
+.ag .ic{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;border:5px solid var(--k);display:grid;place-items:center;color:var(--k);background:#fff}
+.ag .ic .ms{font-size:30px}
+.ag b{display:block;font-size:14px;line-height:1.2;text-transform:uppercase}
+.arm{position:relative;color:var(--k);align-self:stretch}.arm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.globe{grid-column:2;grid-row:3;align-self:center;justify-self:center;width:140px;height:140px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,#dfe9f6 55%,#b9c9de);border:3px solid #9fb3cf;display:grid;place-items:center;color:var(--navy)}
+.globe .ms{font-size:64px}
+.hubgrid{grid-column:1/4;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);grid-template-rows:auto 60px 150px 60px auto;align-items:center}
+.core{grid-column:1/4;text-align:center;margin-top:6px}
+.core b{display:block;text-transform:uppercase;font-size:15px}.core span{font-size:13.5px;color:var(--muted)}
+.right h3.ch{margin-top:0}
+.reclaim{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;margin-bottom:16px}
+.reclaim .ms{font-size:52px;color:var(--navy)}
+.reclaim b{display:block;text-transform:uppercase;font-size:15px}.reclaim p{margin:2px 0 0;font-size:13.5px}
+.bvb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.col{border-radius:10px;background:var(--s);overflow:hidden;display:grid;grid-template-rows:auto auto 1fr 1fr;font-size:12.5px;text-align:center}
+.col .hd{background:var(--k);color:#fff;padding:8px 4px 6px}.col .hd .ms{font-size:30px}
+.col .nm{background:var(--k);color:#fff;font-weight:700;text-transform:uppercase;padding:0 4px 8px;font-size:13px;line-height:1.15}
+.col .st,.col .be{padding:8px 6px;border-top:1px solid rgba(0,0,0,.08)}
+.col em{font-style:normal;font-weight:700;display:block}
+/* ---------- IMG 2 ---------- */
+.sub2{text-align:center;margin:-8px 0 14px;font-size:16px;color:var(--ink)}
+.i2{display:grid;grid-template-columns:minmax(0,1fr) 36px 190px;gap:8px 6px;align-items:stretch}
+.band{grid-column:1;display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,250px);border:2px solid var(--k);border-radius:8px;overflow:hidden;background:#fff}
+.lab{background:var(--k);color:#fff;padding:8px 10px;display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center}
+.lab .n{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--k);display:grid;place-items:center;font-weight:700;font-size:18px}
+.lab b{display:block;font-size:14px;line-height:1.15;text-transform:uppercase}.lab small{display:block;font-size:12px;opacity:.92;line-height:1.25}
+.tools{padding:8px 10px;display:grid;align-content:center;gap:6px}
+.tools .cap{font-size:12.5px;font-weight:700;color:var(--k);text-transform:uppercase;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border:1px solid var(--rule);border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:600;background:#f8fafc;white-space:nowrap}
+.sm{font-size:11.5px;color:var(--muted);text-align:center}
+.chk{list-style:none;margin:0;padding:8px 10px;font-size:12.5px;display:grid;align-content:center;gap:2px;border-left:1px solid var(--rule)}
+.chk li::before{content:"✓ ";color:var(--k);font-weight:700}
+.band.mcp{border-style:solid;border-color:var(--navy);grid-template-columns:190px minmax(0,1fr)}
+.band.mcp .lab{background:#fff;color:var(--navy);border-right:1px solid var(--rule)}.band.mcp .lab .n{background:var(--navy);color:#fff;font-size:11px}
+.mcpitems{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;align-items:center;font-size:12.5px}
+.mcpitems span{display:inline-flex;gap:4px;align-items:center}.mcpitems .ms{font-size:18px;color:var(--navy)}
+.dbl{grid-column:2;display:grid;place-items:center;color:var(--navy)}
+.dbl.dash{color:var(--muted)}
+.tower{grid-column:3;border:2px solid var(--navy);border-radius:10px;padding:10px;display:grid;gap:6px;align-content:start}
+.tower h3{margin:0;text-align:center;font-size:14px;text-transform:uppercase;color:var(--navy);line-height:1.2}
+.tower .big{justify-self:center;color:var(--navy)}.tower .big .ms{font-size:46px}
+.tower div.it{display:grid;grid-template-columns:28px 1fr;gap:6px;align-items:center;font-size:12.5px;border-top:1px solid var(--rule);padding-top:6px}
+.tower .it .ms{color:var(--navy);font-size:20px}
+.loop{grid-column:3;border:2px solid var(--navy);border-radius:10px;padding:10px;font-size:12.5px;text-align:center}
+.loop h3{margin:0 0 6px;font-size:14px;text-transform:uppercase;color:var(--navy)}
+.loop .fl{font-weight:700;margin:6px 0}
+.ups{grid-column:1;display:flex;justify-content:space-around;color:var(--muted)}
+.ent{grid-column:1/4;border:2px solid #8a97b3;border-radius:8px;padding:8px 10px;background:#f6f8fc}
+.ent h3{margin:0 0 6px;text-align:center;font-size:13.5px;text-transform:uppercase}
+.ent .chips .chip{display:inline-flex;gap:4px;align-items:center}.ent .chip .ms{font-size:18px;color:var(--navy)}
+.slogan{grid-column:1/3;background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;text-align:center;display:grid;gap:2px}
+.slogan b{font-size:17px;letter-spacing:.02em}.slogan span{color:#8fb7ff;font-size:14px;font-weight:600}
+.credit2{grid-column:3;font-size:11.5px;color:var(--muted);align-self:center}
+.mob{display:none}
+@media (max-width:980px){
+ .i1{grid-template-columns:minmax(0,1fr)}
+ .i2{grid-template-columns:minmax(0,1fr)}
+ .dbl,.ups{display:none}
+ .i2 > *{grid-row:auto !important}
+ .tower,.loop,.slogan,.credit2,.ent{grid-column:1}
+ .band{grid-template-columns:minmax(0,1fr)}.band.mcp{grid-template-columns:minmax(0,1fr)}
+ .chk{border-left:0;border-top:1px solid var(--rule)}
+ .mob{display:block;text-align:center;color:var(--muted);font-size:13px}
+}
+@media (max-width:560px){
+ .hubgrid{grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);grid-template-rows:auto 40px 110px 40px auto}
+ .globe{width:104px;height:104px}.globe .ms{font-size:46px}
+ .bvb{grid-template-columns:minmax(0,1fr)}
+ .sheet{padding:16px 12px}
+}
+</style></head>
+<body>
+<p class="top">ฉบับจำลองภาพต้นฉบับ 2 ภาพ ไทยคู่อังกฤษ · Replica of the 2 source images, Thai with English</p>
+
+<section class="sheet" aria-labelledby="t1">
+<h1 id="t1"><span class="bi"><span class="th">สร้าง Workflow สถาปัตยกรรมองค์กร (EA) ที่ใช้ AI แบบปรับเองได้</span><span class="en">Building Custom AI-Enabled Enterprise Architecture Workflows</span></span></h1>
+<div class="i1">
+ <div>
+  <h3 class="ch"><span class="bi"><span class="th">ค้นหา workflow AI ที่คุ้มค่าสูง</span><span class="en">Identifying High-Value AI Workflows</span></span></h3>
+  <div class="clip"><b><span class="bi"><span class="th">บททดสอบคุณค่า "ครบเส้นทาง"</span><span class="en">The "End-to-End" Value Test.</span></span></b>
+   <p><span class="bi"><span class="th">ทำอัตโนมัติเฉพาะ workflow ที่เชื่อมช่องว่างระหว่างคำขอธุรกิจกับงานปลายทาง</span><span class="en">Only automate workflows that bridge the gap between a business request and a downstream action.</span></span></p>
+   <div class="bx"><i></i><s></s></div><div class="bx"><i></i><s></s></div><div class="bx"><i></i><s></s></div></div>
+  <p class="lensh"><span class="bi"><span class="th">การประเมินสามมุม (Triple-Lens)</span><span class="en">The Triple-Lens Assessment</span></span></p>
+  <div class="lens">
+   <div style="--k:var(--blue);--s:#e6effb"><span class="ms" aria-hidden="true">schedule</span><span class="bi"><span class="th">ประสิทธิภาพกระบวนการ</span><span class="en">Process Efficiency</span></span></div>
+   <div style="--k:var(--green);--s:#e5f4ea"><span class="ms" aria-hidden="true">payments</span><span class="bi"><span class="th">คุมต้นทุน token</span><span class="en">Token-Cost Containment</span></span></div>
+   <div style="--k:var(--orange);--s:#fdeedf"><span class="ms" aria-hidden="true">psychology</span><span class="bi"><span class="th">สุขภาพพอร์ตระยะยาว</span><span class="en">Long-Term Portfolio Health</span></span></div>
+  </div>
+  <div class="gauge"><div class="dial"><b>1-5</b></div>
+   <div><h3><span class="bi"><span class="th">ให้คะแนนก่อนสร้าง</span><span class="en">Score Before You Build.</span></span></h3>
+   <p><span class="bi"><span class="th">ใช้เกณฑ์ถ่วงน้ำหนัก (1-5) จัดลำดับ workflow ที่ได้ประสิทธิภาพสูงสุดและข้อมูลพร้อม</span><span class="en">Use a weighted rubric (1-5) to prioritize workflows with the highest efficiency gains and data readiness.</span></span></p></div></div>
+ </div>
+
+ <div class="hub">
+  <h3 class="ch" style="grid-column:1/4"><span class="bi"><span class="th">โมเดลสถาปัตยกรรมที่ใช้ AI</span><span class="en">The AI-Enabled Architecture Model</span></span></h3>
+  <p class="intro"><span class="bi"><span class="th">วาง agent แยกหน้าที่: เนื้อหาใน repository, Business Architecture, พอร์ตเทคโนโลยี และ governance</span><span class="en">Deploy distinct agents for Repository Content, Business Architecture, Technology Portfolios, and Governance.</span></span></p>
+  <div class="hubgrid">
+   <div style="grid-column:1;grid-row:1"><div class="ag" style="--k:var(--blue);"><div class=ic><span class="ms" aria-hidden="true">inventory_2</span></div><b><span class="bi"><span class="th">Agent เนื้อหา repository</span><span class="en">Repository Content Agent</span></span></b></div></div>
+   <div style="grid-column:3;grid-row:1"><div class="ag" style="--k:var(--green);"><div class=ic><span class="ms" aria-hidden="true">account_tree</span></div><b><span class="bi"><span class="th">Agent Business Architecture</span><span class="en">Business Architecture Agent</span></span></b></div></div>
+   <div class="arm a-tl" style="--k:var(--blue);grid-column:1;grid-row:2/4"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V52 Q50 64 62 64 H100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+   <div class="arm a-tr" style="--k:var(--green);grid-column:3;grid-row:2/4"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V52 Q50 64 38 64 H0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+   <div class="globe" aria-hidden="true"><span class="ms" aria-hidden="true">public</span></div>
+   <div class="arm a-bl" style="--k:var(--orange);grid-column:1;grid-row:3/5"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 100 V48 Q50 36 62 36 H100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+   <div class="arm a-br" style="--k:var(--purple);grid-column:3;grid-row:3/5"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 100 V48 Q50 36 38 36 H0" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>
+   <div style="grid-column:1;grid-row:5"><div class="ag" style="--k:var(--orange);"><div class=ic><span class="ms" aria-hidden="true">cloud</span></div><b><span class="bi"><span class="th">Agent พอร์ตเทคโนโลยี</span><span class="en">Technology Portfolios Agent</span></span></b></div></div>
+   <div style="grid-column:3;grid-row:5"><div class="ag" style="--k:var(--purple);"><div class=ic><span class="ms" aria-hidden="true">gavel</span></div><b><span class="bi"><span class="th">Agent Governance</span><span class="en">Governance Agent</span></span></b></div></div>
+  </div>
+  <div class="core"><b><span class="bi"><span class="th">มีแกนความรู้ร่วมเป็นศูนย์กลาง</span><span class="en">Centered on a Shared Intelligence Core</span></span></b>
+   <span><span class="bi"><span class="th">agent ทุกตัวต้องอ่านและเขียนลง Enterprise Knowledge Graph ที่มีการกำกับดูแล</span><span class="en">All agents must read from and write to a governed Enterprise Knowledge Graph.</span></span></span></div>
+ </div>
+
+ <div class="right">
+  <h3 class="ch"><span class="bi"><span class="th">แนวทางตัดสินใจ "สร้างเอง vs ซื้อ"</span><span class="en">Guidance for the "Build vs. Buy" Decision</span></span></h3>
+  <div class="reclaim"><span class="ms" aria-hidden="true">person</span><div><b><span class="bi"><span class="th">ดึงศักยภาพเชิงกลยุทธ์กลับมา</span><span class="en">Reclaiming Strategic Capacity</span></span></b>
+   <p><span class="bi"><span class="th">ย้ายคนเก่งระดับอาวุโสจากงานเอกสารมือ ไปทำกลยุทธ์ที่มีคุณค่าสูงและสร้างความเห็นพ้องกับผู้มีส่วนได้เสีย</span><span class="en">Move senior talent from manual documentation to high-value strategy and stakeholder alignment.</span></span></p></div></div>
+  <h3 class="ch"><span class="bi"><span class="th">แนวทางตัดสินใจ "สร้างเอง vs ซื้อ"</span><span class="en">Guidance for the "Build vs. Buy" Decision</span></span></h3>
+  <div class="bvb">
+   <div class="col" style="--k:var(--orange);--s:#fdeedf"><div class="hd"><span class="ms" aria-hidden="true">storefront</span></div><div class="nm"><span class="bi"><span class="th">องค์กรขนาดกลาง</span><span class="en">Mid-Market</span></span></div>
+    <div class="st"><em><span class="bi"><span class="th">กลยุทธ์ที่แนะนำ</span><span class="en">Strategy Recommendation:</span></span></em><span class="bi"><span class="th">สร้าง workflow ที่ใช้ AI เอง</span><span class="en">Build AI-Enabled Workflows</span></span></div>
+    <div class="be"><em><span class="bi"><span class="th">ประโยชน์หลัก</span><span class="en">Primary Benefit:</span></span></em><span class="bi"><span class="th">เห็นผลเร็ว (หลักสัปดาห์) ต้นทุนเริ่มต่ำกว่ามาก</span><span class="en">Fast time-to-value (weeks) and significantly lower entry costs.</span></span></div></div>
+   <div class="col" style="--k:var(--green);--s:#e5f4ea"><div class="hd"><span class="ms" aria-hidden="true">apartment</span></div><div class="nm"><span class="bi"><span class="th">องค์กรขนาดใหญ่</span><span class="en">Large Enterprise</span></span></div>
+    <div class="st"><em><span class="bi"><span class="th">กลยุทธ์ที่แนะนำ</span><span class="en">Strategy Recommendation:</span></span></em><span class="bi"><span class="th">ซื้อแพลตฟอร์ม EA SaaS ชั้นนำ</span><span class="en">Buy Leading EA SaaS Platform</span></span></div>
+    <div class="be"><em><span class="bi"><span class="th">ประโยชน์หลัก</span><span class="en">Primary Benefit:</span></span></em><span class="bi"><span class="th">โมเดลแข็งแรง รองรับระบบนิเวศซับซ้อนขนาดใหญ่</span><span class="en">Robust models and support for complex, massive-scale ecosystems.</span></span> <span class="sm">[<span class="bi"><span class="th">อ่านไม่ชัดบางคำ</span><span class="en">partly illegible</span></span>]</span></div></div>
+   <div class="col" style="--k:var(--purple);--s:#efe7fb"><div class="hd"><span class="ms" aria-hidden="true">lan</span></div><div class="nm"><span class="bi"><span class="th">ผู้ที่มี SaaS อยู่แล้ว</span><span class="en">Existing SaaS Owners</span></span></div>
+    <div class="st"><em><span class="bi"><span class="th">กลยุทธ์ที่แนะนำ</span><span class="en">Strategy Recommendation:</span></span></em><span class="bi"><span class="th">เชื่อม AI ของแพลตฟอร์มเข้ากับ workflow</span><span class="en">Link Platform AI to Workflows</span></span></div>
+    <div class="be"><em><span class="bi"><span class="th">ประโยชน์หลัก</span><span class="en">Primary Benefit:</span></span></em><span class="bi"><span class="th">ใช้เงินลงทุนให้คุ้มสุด ด้วยการเชื่อม AI เฉพาะงานเข้ากับการตัดสินใจครบเส้นทาง</span><span class="en">Maximize investment by connecting work-specific AI to end-to-end decisions.</span></span></div></div>
+  </div>
+ </div>
+</div>
+<p class="credit"><span class="bi"><span class="th">ฉบับไทย/อังกฤษ อ้างอิงโครงและสีจากภาพ "Building Custom AI-Enabled Enterprise Architecture Workflows" โดย Business Architecture Info และ Venturesoft (2026, สงวนลิขสิทธิ์) · ไม่ได้เพิ่มเนื้อหา · ไม่ได้ทำซ้ำภาพประกอบหรือโลโก้</span><span class="en">Re-drawn following the layout and colours of "Building Custom AI-Enabled Enterprise Architecture Workflows" by Business Architecture Info and Venturesoft (2026, All Rights Reserved) · no content added · illustrations and logos not reproduced</span></span></p>
+</section>
+
+
+<section class="sheet" aria-labelledby="t2">
+<h1 id="t2"><span class="bi"><span class="th">ระบบนิเวศสถาปัตยกรรมองค์กร (EA) ที่ขับเคลื่อนด้วย AI แบบครบวงจร</span><span class="en">Complete AI-Powered Enterprise Architecture Ecosystem</span></span></h1>
+<p class="sub2"><span class="bi"><span class="th">Digital Twin ของสถาปัตยกรรมองค์กรที่มีชีวิต ฉลาด และสั่งให้ทำงานได้</span><span class="en">A living, intelligent and executable Digital Twin for Enterprise Architecture</span></span></p>
+<div class="i2">
+<div style="grid-column:1;grid-row:1;display:grid"><div class="band" style="--k:var(--l7)"><div class="lab"><span class="n">7</span><div><b><span class="bi"><span class="th">ชั้นประสบการณ์</span><span class="en">Experience Layer</span></span></b><small><span class="bi"><span class="th">ให้ธุรกิจเข้าถึงและใช้งาน</span><span class="en">Business enablement and access</span></span></small></div></div>
+<div class="tools"><div class="cap"><span class="bi"><span class="th">ช่องทางผู้ใช้</span><span class="en">User channels</span></span></div><div class="chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Copilots</span><span class="chip">EA Agent Assistants</span><span class="chip">Teams / Slack</span></div><div class="sm">Dashboards · Self-Service Analytics · Conversational AI · Alerts &amp; Recommendations</div></div><ul class="chk"></ul></div></div><span class="dbl" style="grid-row:1" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span><div style="grid-column:1;grid-row:2;display:grid"><div class="band" style="--k:var(--l6)"><div class="lab"><span class="n">6</span><div><b><span class="bi"><span class="th">อัตโนมัติและการประสานงาน (IPA)</span><span class="en">Automation &amp; Orchestration (IPA)</span></span></b><small></small></div></div>
+<div class="tools"><div class="cap"><span class="bi"><span class="th">ความสามารถ</span><span class="en">Capabilities</span></span></div><div class="chips"><span class="chip">Accelance</span><span class="chip">VentureSoft</span><span class="chip">Agent Orchestration</span><span class="chip">Workflow Automation</span><span class="chip">Decision Engine</span><span class="chip">Human-in-the-Loop</span><span class="chip">Event &amp; API Management</span></div><div class="sm">ServiceNow · Jira · Camunda · Power Automate · UiPath</div></div><ul class="chk"></ul></div></div><span class="dbl" style="grid-row:2" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span><div style="grid-column:1;grid-row:3;display:grid"><div class="band" style="--k:var(--l5)"><div class="lab"><span class="n">5</span><div><b><span class="bi"><span class="th">AI / ความฉลาด</span><span class="en">AI / Intelligence</span></span></b><small><span class="bi"><span class="th">สมองของ NLP การพยากรณ์ simulation และโมเดล generative</span><span class="en">The brains for NLP, predictive, simulation &amp; generative models</span></span></small></div></div>
+<div class="tools"><div class="cap"><span class="bi"><span class="th">Multi-LLM Orchestration + SLM (ความรู้องค์กร)</span><span class="en">Multi-LLM Orchestration + SLM (Enterprise Knowledge)</span></span></div><div class="chips"><span class="chip">Azure OpenAI</span><span class="chip">Vertex AI</span><span class="chip">Databricks</span><span class="chip">SageMaker</span><span class="chip">CrestaASoft</span></div></div><ul class="chk"><li><span class="bi"><span class="th">เรียกหลาย LLM และเปรียบเทียบ</span><span class="en">Multi-LLM Calls &amp; Comparison</span></span></li><li><span class="bi"><span class="th">รวมบริบทและจัดอันดับคำตอบ</span><span class="en">Context Fusion &amp; Response Ranking</span></span></li><li><span class="bi"><span class="th">ค้นหาเชิงความหมาย (SLM)</span><span class="en">Semantic Search (SLM)</span></span></li><li><span class="bi"><span class="th">ข้อมูลเชิงลึกจาก simulation และการพยากรณ์</span><span class="en">Simulation &amp; Prediction Insights</span></span></li></ul></div></div><span class="dbl" style="grid-row:3" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span><div style="grid-column:1;grid-row:4;display:grid"><div class="band" style="--k:var(--l4)"><div class="lab"><span class="n">4</span><div><b>Knowledge Graph</b><small><span class="bi"><span class="th">ฐาน AI/DT สำหรับความสัมพันธ์ซับซ้อนและการวิเคราะห์รูปแบบ</span><span class="en">AI/DT Foundation of advanced relationships &amp; pattern analysis</span></span></small></div></div>
+<div class="tools"><div class="cap"><span class="bi"><span class="th">Knowledge Graph (ฐานของ Digital Twin)</span><span class="en">Knowledge Graph (Digital Twin Foundation)</span></span></div><div class="chips"><span class="chip">Neo4j</span><span class="chip">Amazon Neptune</span><span class="chip">Cosmos DB</span><span class="chip">TigerGraph</span><span class="chip">CrestaASoft</span></div></div><ul class="chk"><li><span class="bi"><span class="th">มุมมองเชื่อมกันของ capability แอป กระบวนการ ข้อมูล ระบบ และความเสี่ยง</span><span class="en">Connected view of Capabilities, Apps, Processes, Data, Systems &amp; Risks</span></span></li><li><span class="bi"><span class="th">แมปความสัมพันธ์และวิเคราะห์ผลกระทบ</span><span class="en">Relationship Mapping &amp; Impact Analysis</span></span></li><li><span class="bi"><span class="th">ตรวจจับรูปแบบและจำลอง what-if</span><span class="en">Pattern Detection &amp; What-if Simulation</span></span></li></ul></div></div><span class="dbl" style="grid-row:4" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span><div style="grid-column:1;grid-row:5;display:grid"><div class="band mcp"><div class="lab"><span class="n">MCP</span><div><b>MCP Connectivity Fabric</b><small><span class="bi"><span class="th">(Model Context Protocol) มาตรฐานสื่อสาร AI กับระบบ และ agent กับเครื่องมือ</span><span class="en">(Model Context Protocol) Standardized AI-to-System &amp; Agent-to-Tool Communication</span></span></small></div></div>
+<div class="mcpitems"><span><span class="ms" aria-hidden="true">dns</span>Context Servers</span><span><span class="ms" aria-hidden="true">construction</span><span class="bi"><span class="th">เข้าถึงเครื่องมือ</span><span class="en">Tool Access</span></span></span><span><span class="ms" aria-hidden="true">code</span><span class="bi"><span class="th">มาตรฐาน API</span><span class="en">API Standardization</span></span></span><span><span class="ms" aria-hidden="true">forum</span><span class="bi"><span class="th">สื่อสารระหว่าง agent</span><span class="en">Agent Communication</span></span></span><span><span class="ms" aria-hidden="true">lock</span><span class="bi"><span class="th">เชื่อมต่อปลอดภัย</span><span class="en">Secure Connection</span></span></span><span><span class="ms" aria-hidden="true">shield</span><span class="bi"><span class="th">คุมสิทธิ์เข้าถึงองค์กร</span><span class="en">Enterprise Access Control</span></span></span></div></div></div><span class="dbl dash" style="grid-row:5" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span><div style="grid-column:1;grid-row:6;display:grid"><div class="band" style="--k:var(--l3)"><div class="lab"><span class="n">3</span><div><b><span class="bi"><span class="th">แพลตฟอร์มสถาปนิก</span><span class="en">Architect Platform</span></span></b><small><span class="bi"><span class="th">ระบบบันทึกหลักของ EA</span><span class="en">EA System of Record</span></span></small></div></div>
+<div class="tools"><div class="cap"><span class="bi"><span class="th">ระบบบันทึกหลักของ EA</span><span class="en">EA System of Record</span></span></div><div class="chips"><span class="chip">LeanIX</span><span class="chip">Ardoq</span><span class="chip">Pezzyview</span><span class="chip">Software Mapper</span><span class="chip">Lucid / Value</span></div></div><ul class="chk"><li><span class="bi"><span class="th">Capability และ value stream</span><span class="en">Capabilities &amp; Value Streams</span></span></li><li><span class="bi"><span class="th">ภาพรวมแอปและเทคโนโลยี</span><span class="en">Application &amp; Technology Landscape</span></span></li><li><span class="bi"><span class="th">Roadmap มาตรฐาน และ governance</span><span class="en">Roadmaps, Standards &amp; Governance</span></span></li></ul></div></div><span class="dbl" style="grid-row:6" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span><div style="grid-column:1;grid-row:7;display:grid"><div class="band" style="--k:var(--l2)"><div class="lab"><span class="n">2</span><div><b><span class="bi"><span class="th">เชื่อมโยงข้อมูล / Fabric</span><span class="en">Data Integration / Fabric</span></span></b><small><span class="bi"><span class="th">ปรับให้เป็นมาตรฐาน เชื่อม และใส่บริบทให้ข้อมูล</span><span class="en">Normalize, connect and contextualize data</span></span></small></div></div>
+<div class="tools"><div class="cap"><span class="bi"><span class="th">Data Fabric และชั้นเชื่อมต่อ</span><span class="en">Data Fabric &amp; Integration Layer</span></span></div><div class="chips"><span class="chip">Snowflake</span><span class="chip">Databricks</span><span class="chip">MuleSoft</span><span class="chip">Boomi</span><span class="chip">Collibra</span><span class="chip">Alation</span></div></div><ul class="chk"><li><span class="bi"><span class="th">ปรับมาตรฐานและคุณภาพข้อมูล</span><span class="en">Data Normalization &amp; Quality</span></span></li><li><span class="bi"><span class="th">Semantic layer และข้อมูลหลัก</span><span class="en">Semantic Layer &amp; Master Data</span></span></li><li><span class="bi"><span class="th">API และบริการข้อมูล</span><span class="en">APIs &amp; Data Services</span></span></li></ul></div></div><span class="dbl" style="grid-row:7" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span><div style="grid-column:1;grid-row:8;display:grid"><div class="band" style="--k:var(--l1)"><div class="lab"><span class="n">1</span><div><b><span class="bi"><span class="th">นำเข้าข้อมูล</span><span class="en">Data Ingestion</span></span></b><small><span class="bi"><span class="th">ป้อนสัญญาณจริงเข้าสู่โมเดล EA ต่อเนื่อง</span><span class="en">Continuously feed the EA model with real-world signals</span></span></small></div></div>
+<div class="tools"><div class="cap"><span class="bi"><span class="th">สัญญาณจริงและการนำเข้าข้อมูล</span><span class="en">Real-World Signals &amp; Data Ingestion</span></span></div><div class="chips"><span class="chip">APIs</span><span class="chip">Snowflake (Snowpipe)</span><span class="chip">Kafka</span><span class="chip">Cloud</span><span class="chip">Redis (RPG)</span><span class="chip">aptio</span></div></div><ul class="chk"><li><span class="bi"><span class="th">นำเข้าแบบ streaming และ batch</span><span class="en">Streaming &amp; Batch Ingestion</span></span></li><li><span class="bi"><span class="th">จับการเปลี่ยนแปลงข้อมูล (CDC)</span><span class="en">Change Data Capture</span></span></li><li><span class="bi"><span class="th">เก็บ event และ log</span><span class="en">Event &amp; Log Collection</span></span></li></ul></div></div><span class="dbl" style="grid-row:8" aria-hidden="true"><span class="ms" aria-hidden="true">sync_alt</span></span>
+<div class="tower" style="grid-row:1/6"><h3><span class="bi"><span class="th">หอควบคุม Digital Twin</span><span class="en">Digital Twin Control Tower</span></span></h3><span class="big"><span class="ms" aria-hidden="true">dashboard</span></span>
+<div class="it"><span class="ms" aria-hidden="true">monitoring</span><span><span class="bi"><span class="th">การมองเห็นและ dashboard แบบเรียลไทม์</span><span class="en">Real-time Visibility &amp; Dashboards</span></span></span></div><div class="it"><span class="ms" aria-hidden="true">hub</span><span><span class="bi"><span class="th">วิเคราะห์ผลกระทบและจำลองสถานการณ์</span><span class="en">Impact Analysis &amp; Scenario Simulation</span></span></span></div><div class="it"><span class="ms" aria-hidden="true">verified_user</span><span><span class="bi"><span class="th">Governance ความเสี่ยง และ compliance</span><span class="en">Governance, Risk &amp; Compliance</span></span></span></div><div class="it"><span class="ms" aria-hidden="true">notification_important</span><span><span class="bi"><span class="th">การแจ้งเตือนและคำแนะนำ</span><span class="en">Alerts &amp; Recommendations</span></span></span></div><div class="it"><span class="ms" aria-hidden="true">trending_up</span><span><span class="bi"><span class="th">ติดตาม KPI และการเกิดคุณค่า</span><span class="en">KPI Tracking &amp; Value Realization</span></span></span></div><div class="it"><span class="ms" aria-hidden="true">autorenew</span><span><span class="bi"><span class="th">ปรับปรุงต่อเนื่อง</span><span class="en">Continuous Optimization</span></span></span></div></div>
+<div class="loop" style="grid-row:6/9"><h3><span class="bi"><span class="th">วงจร feedback ต่อเนื่อง</span><span class="en">Continuous Feedback Loop</span></span></h3><span class="ms" style="font-size:36px;color:var(--navy)" aria-hidden="true">autorenew</span>
+<p class="fl">Monitor → Learn → Improve → Optimize</p><p style="margin:0"><span class="bi"><span class="th">ส่งข้อมูลเชิงลึกกลับไปยัง AI, agent และโมเดลต่อเนื่อง ให้ Digital Twin ทันสมัยและฉลาดอยู่เสมอ</span><span class="en">Continuously feeds insights back to AI, agents and models to keep the Digital Twin current and intelligent.</span></span></p></div>
+<div class="ups" style="grid-row:9" aria-hidden="true"><span class="ms" aria-hidden="true">north</span><span class="ms" aria-hidden="true">north</span><span class="ms" aria-hidden="true">north</span><span class="ms" aria-hidden="true">north</span><span class="ms" aria-hidden="true">north</span><span class="ms" aria-hidden="true">north</span></div>
+<div class="ent" style="grid-row:10"><h3><span class="bi"><span class="th">ระบบและแอปพลิเคชันขององค์กร</span><span class="en">Enterprise Systems &amp; Applications</span></span></h3><div class="chips"><span class="chip"><span class="ms" aria-hidden="true">account_balance</span>Core Banking Systems</span><span class="chip"><span class="ms" aria-hidden="true">payments</span>Payment Systems</span><span class="chip"><span class="ms" aria-hidden="true">gavel</span>Regulatory Platforms</span><span class="chip"><span class="ms" aria-hidden="true">settings</span>ServiceNow</span><span class="chip"><span class="ms" aria-hidden="true">task_alt</span>Jira</span><span class="chip"><span class="ms" aria-hidden="true">database</span>SAP</span><span class="chip"><span class="ms" aria-hidden="true">grid_view</span>Other Enterprise Applications</span><span class="chip"><span class="ms" aria-hidden="true">storage</span>Data Platforms &amp; Warehouses</span></div></div>
+<p class="mob" style="grid-row:auto"><span class="bi"><span class="th">ทุกชั้นเชื่อมสองทางกับหอควบคุม · ระบบองค์กรป้อนข้อมูลขึ้นสู่ชั้นที่ 1</span><span class="en">Every layer links both ways to the control tower · enterprise systems feed layer 1</span></span></p>
+<div class="slogan" style="grid-row:11"><b><span class="bi"><span class="th">ออกแบบอย่างฉลาด · ทำงานอัตโนมัติ · ปรับปรุงต่อเนื่อง</span><span class="en">DESIGN INTELLIGENTLY. EXECUTE AUTOMATICALLY. OPTIMIZE CONTINUOUSLY.</span></span></b><span><span class="bi"><span class="th">Digital Twin ที่มีชีวิต เติบโตไปพร้อมองค์กรของคุณ</span><span class="en">A LIVING DIGITAL TWIN THAT EVOLVES WITH YOUR ENTERPRISE.</span></span></span></div>
+<p class="credit2" style="grid-row:11"><span class="bi"><span class="th">ต้นฉบับ: Business Architecture Info และ Accelance (2026, สงวนลิขสิทธิ์)</span><span class="en">Content made by Business Architecture Info and Accelance – 2026 – All Rights Reserved</span></span></p>
+</div>
+<p class="credit"><span class="bi"><span class="th">ฉบับไทย/อังกฤษ อ้างอิงโครงและสีจากภาพ "Complete AI-Powered Enterprise Architecture Ecosystem" · ชื่อผลิตภัณฑ์เขียนเป็นข้อความแทนโลโก้ · ชื่อที่สะกดตามภาพ (เช่น CrestaASoft, Pezzyview, Redis (RPG)) ยังไม่ได้ตรวจ</span><span class="en">Re-drawn following the layout and colours of "Complete AI-Powered Enterprise Architecture Ecosystem" · product names shown as text instead of logos · names spelled as in the source (e.g. CrestaASoft, Pezzyview, Redis (RPG)) not verified</span></span></p>
+</section>
+
+
+</body></html>

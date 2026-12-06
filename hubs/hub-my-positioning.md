@@ -13,9 +13,23 @@ tags: [#hub, #career, #positioning, #consulting]
 
 **หน้าบริการ TH8:** [th8-services.html](../assets/th8-services.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
+**TH8 AI Ownership Check (one-page offer, ร่าง):** [th8-ai-ownership-check-offer.html](../assets/th8-ai-ownership-check-offer.html) (เปิดในเบราว์เซอร์) · ใบทบทวน AI Handoff ต่อ use case · อ้างอิง [[2026-12-01-accountability-without-authority-ai-handoff]]
+
 **TH8 Rule Check (sale page):** [th8-rule-check-sale-page.html](../assets/th8-rule-check-sale-page.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
+**TH8 SME Core Map (step-map, ไล่ Order ผ่าน 5 ชั้น):** [th8-sme-core-map.html](../assets/th8-sme-core-map.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9X8phg9PJUMTzkhqyi3LAk) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · แนวคิดยืมหลัก Thought Machine สำหรับ ERP ของ SME · อ้างอิง [[2026-12-06-sme-vibe-coding-erp]]
+**TH8 SME Core — Reference Architecture (เอกสารฉบับเต็ม):** [[2026-12-06-th8-sme-core-reference-architecture]] · [เวอร์ชันออนไลน์ มี diagram](https://claude.ai/artifact/YVREeHGdGgd29xCQeEV9sv) (ส่วนตัว) · 5 ชั้น, Contract Layer, Agent Control, RACI, บันได 4 ขั้น
+
 **TH8 Business Model Canvas:** [th8-business-model-canvas.html](../assets/th8-business-model-canvas.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**TH8 Engine Map (interactive):** [th8-engine-architecture-map.html](../assets/th8-engine-architecture-map.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SUrx8ZW5gBJ3tR2g7YNv5Y) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · 2026-12-03 เพิ่มส่วน "Context คือ ontology ขององค์กร" เชื่อม [[2026-12-03-ontology-connective-tissue-agentic-ai]] และ [[2026-12-03-ea-value-realization-governance]]
+**EA × Ontology × Engine (สามชั้น หนึ่งวง):** [Infographic](../assets/ea-ontology-engine-infographic.html) · [Poster](../assets/ea-ontology-engine-poster.html) · [Post image](../assets/ea-ontology-engine-post.png) · artifact: [Infographic](https://claude.ai/artifact/MykFAwNk61mGTmR6pruQdo) · [Poster](https://claude.ai/artifact/KYR6HejfhaJj1z76fzGBMk) · 2026-12-03 เชื่อม [[2026-12-03-ea-value-realization-governance]] และ [[2026-12-03-ontology-connective-tissue-agentic-ai]] กับ TH8 Engine Map
+
+**TH8 Engine Map v2 (interactive):** [th8-engine-architecture-map-v2.html](../assets/th8-engine-architecture-map-v2.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LFRZPcsbUG6DfGLk8eJuMW) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · เพิ่มแถบเป้าหมาย คนตัดสิน การทดสอบใน Control วงเหตุผลย้อนไปแก้ Rules คู่ค้าและลูกค้า ต้นทุน AI ต่อเคส · ยุบระบบเหลือ 5 ชั้น · ไล่ใบหัก ฿260,000 (ตัวอย่างสมมติ)
+
+**Trade Promotion Map (interactive):** [th8-trade-promotion-map.html](../assets/th8-trade-promotion-map.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Gi65RNQSwCxvWR1q8poyXe) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · โปรหนึ่งแคมเปญผ่าน 6 ขั้น ใบหัก ฿260,000 เทียบข้อตกลง ฿240,000 (ตัวอย่างสมมติ) · config: `assets/th8-trade-promotion-map.json`
+
+**TH8 Enterprise Architecture:** [th8-enterprise-architecture.html](../assets/th8-enterprise-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5xpD8eBXqKBQuUsuY1jU91) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 **TH8 แผนทดสอบ 90 วัน (doc):** เปิดเอกสาร (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · เกณฑ์ไปต่อ ปรับ หยุด ที่วันที่ 30, 60, 90
 

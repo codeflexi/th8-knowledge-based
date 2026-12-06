@@ -5,7 +5,7 @@ source_date: 2026-10-29 (last updated)
 captured: 2026-11-12
 type: article
 tags: [#data-architecture, #medallion, #databricks, #data-quality, #lakehouse]
-related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]]
+related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-data-stack-one-order-journey]]
 ---
 
 # Medallion architecture ตามคู่มือ Databricks — แต่ละชั้นทำอะไร ห้ามทำอะไร
@@ -179,6 +179,8 @@ related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-
 - [[2026-11-17-medallion-architecture-three-infographics]] — คู่มือต้นทางของ Databricks ที่ลงรายละเอียดกว่า (string ใน Bronze, quarantine, ความสดคือต้นทุน)
 - [[2026-11-17-gcp-lakehouse-reference-architecture]] — medallion ฝั่ง Databricks เทียบกับฝั่ง Google Cloud: Delta vs Iceberg, Unity Catalog vs Dataplex
 - [[2026-11-23-data-modelling-architecture-wheel]] — ลงลึกซี่ Medallion: แต่ละชั้นทำอะไร ห้ามทำอะไร
+- [[2026-12-03-etl-elt-dbt-what-changed]] — ชั้น Bronze/Silver/Gold คือ ELT ที่จัดเป็นชั้น
+- [[2026-12-04-data-stack-one-order-journey]] — กติกาแต่ละชั้นแบบละเอียด เช่นห้ามดึงจาก Bronze ตรง
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

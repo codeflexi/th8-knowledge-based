@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#ai-adoption, #ai-agents, #vendor-selection, #mcp, #evals]
-related: [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+related: [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agent-evolution-mcp-api-identity]]
 ---
 
 # 9 คำที่ต้องรู้ก่อนซื้อหรือใช้ AI — ทุกคำคือการตัดสินใจ
@@ -116,6 +116,8 @@ related: [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-17-ai-a
 - [[2026-11-23-zero-trust-ai-agents-reference]] — MCP, Guardrails, Logs ใน 9 คำ คือส่วนหนึ่งของ 6 control
 - [[2026-11-23-adding-ai-vs-redesigning-workflow]] — คำถาม "ควรซื้อโมเดลไหน" คือ bolt-on thinking ใน 9 คำ
 - [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]] — 9 คำกระจายอยู่ใน 7 ชั้นและ cross-cutting
+- [[2026-12-02-agentic-harness-case-study]] — harness เป็นหนึ่งในคำที่ต้องเข้าใจก่อนซื้อ
+- [[2026-12-02-agent-evolution-mcp-api-identity]] — MCP, harness, agent loop คือคำที่ต้องรู้ก่อนซื้อ
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

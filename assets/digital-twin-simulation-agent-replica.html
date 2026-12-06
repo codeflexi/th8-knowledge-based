@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twin Sim Agent Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec (image 103, ~800x1100 portrait, white page):
+ header: skyline photos left/right (icon skylines here), six flags (country chips), title "DIGITAL TWIN vs / SIMULATION vs AI AGENT" with maroon "vs", author pill.
+ three stacked panels (green / navy / maroon), each: rounded tinted frame; left column = dark tab with name + white card (icon circle, name, definition, coloured question);
+ right = flow box: 4 inputs → central object → output box (agent adds a log cylinder); small annotations; return loop note at bottom ("No real asset is touched." / "A human approves a high-risk action.").
+ strip under each panel: "Where it's used" + 2 chips + example tools (text only). Maroon banner "Not three technologies. Three layers of one system." + question bottom-right. */
+:root{--ink:#1d1d1f}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#1d1d1f; color-scheme: dark; } }
+:root[data-theme="dark"] { --ink:#1d1d1f; color-scheme: dark; }
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d1d1f;font-family:"Google Sans",Prompt,sans-serif}.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";overflow:hidden;display:inline-block}.th{font-family:Prompt;font-weight:400}
+.pg{max-width:980px;margin:0 auto;padding:14px 14px 22px;background:#fff}
+.hd{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;align-items:end;gap:10px}
+.sky{display:flex;gap:2px;justify-content:center;color:#c9b8c0}.sky .ms{font-size:44px}.sky .ms.b{font-size:64px}
+.mid{text-align:center}
+.cc{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.cc span{font-size:11px;font-weight:800;border:1.5px solid #8a1c3b;color:#8a1c3b;border-radius:4px;padding:2px 6px}
+h1{margin:0;font-size:clamp(24px,4vw,40px);font-weight:900;line-height:1.08;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#8a1c3b;font-size:.8em}
+h1 .th{display:block;font-size:.4em;font-weight:600;color:#555;margin-top:4px}
+.au{display:inline-block;margin-top:8px;border:1px solid #ccc;border-radius:8px;padding:4px 12px;font-size:13px;box-shadow:0 1px 3px #0002}
+.au b{display:block;font-size:15px;text-decoration:underline}
+.pn{margin-top:14px;border:2px solid var(--k);border-radius:14px;background:var(--t);padding:12px}
+.g{--k:#1e6b3c;--t:#f1f8f2;--l:#dcefe0}.n{--k:#173f6b;--t:#eef3f9;--l:#dbe6f3}.m{--k:#8a1c3b;--t:#fbeff2;--l:#f5dbe2}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px}
+.lc{display:grid;gap:8px;align-content:start}
+.tab{background:var(--k);color:#fff;border-radius:10px;padding:12px;text-align:center;font-weight:900;font-size:22px}
+.tab .th{display:block;font-size:13px;color:#ffffffcc}
+.def{background:#fff;border:1px solid var(--l);border-radius:10px;padding:12px;text-align:center;font-size:13px}
+.def .ci{width:70px;height:70px;border-radius:50%;background:var(--l);display:grid;place-items:center;margin:0 auto 6px;color:var(--k)}
+.def .ci .ms{font-size:40px}
+.def b{display:block;font-size:17px}
+.def .q{display:block;margin-top:8px;font-size:16px;color:var(--k);font-weight:600}
+.def .th{display:block;font-size:12px;color:#666}
+.fl{background:#fff;border:1px solid var(--l);border-radius:10px;padding:10px;display:grid;grid-template-columns:minmax(0,1.1fr) 26px minmax(0,1fr) 26px minmax(0,1fr);gap:6px;align-items:center;position:relative}
+.fl.ag{grid-template-columns:minmax(0,1.1fr) 26px minmax(0,.8fr) 26px minmax(0,1fr) 26px minmax(0,.8fr)}
+.note{grid-column:1/-1;font-size:11px;color:#555;text-align:center}
+.note .th{display:block}
+.inb{border:1.5px solid var(--k);border-radius:8px;overflow:hidden}
+.inb h4,.outb h4{margin:0;background:var(--k);color:#fff;text-align:center;font-size:15px;padding:6px}
+.inb h4 .th,.outb h4 .th{display:block;font-size:11px;color:#ffffffcc}
+.it{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:center;margin:5px 6px;border:1px solid #ddd;border-radius:6px;padding:5px 6px;font-size:12px;background:#fff}
+.it .ms{font-size:18px;color:var(--k)}
+.it .th{display:block;font-size:10.5px;color:#666}
+.ar{text-align:center;color:var(--k);font-size:20px}
+.core{text-align:center;font-size:12.5px;font-weight:700}
+.core .ms{font-size:64px;color:var(--k)}
+.core .th{display:block;font-weight:400;font-size:11px;color:#666}
+.outb{border:1.5px solid var(--k);border-radius:8px;overflow:hidden}
+.loop{grid-column:1/-1;text-align:center;border-top:2px solid var(--k);margin-top:4px;padding-top:4px;font-size:14px;font-weight:600;color:var(--k)}
+.loop .th{display:block;font-size:12px;color:#666}
+.db{text-align:center;font-size:12px;font-weight:600}.db .ms{font-size:56px;color:var(--k)}.db .th{display:block;font-size:11px;font-weight:400;color:#666}
+.strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:12px}
+.strip .wu{background:var(--l);border-radius:6px;padding:6px 10px;font-weight:700}
+.strip .wu .th{display:block;font-weight:400}
+.strip .ch{background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 9px;display:flex;gap:6px;align-items:center}
+.strip .ch .ms{font-size:20px;color:var(--k)}
+.strip .ch b{display:block;font-size:12.5px}
+.strip .ch .th{display:block;font-size:10.5px;color:#666}
+.strip .tools{margin-left:auto;text-align:right;font-weight:800;font-size:13px}
+.strip .tools small{display:block;font-weight:600;font-size:11px}
+.ban{margin-top:14px;background:#8a1c3b;color:#fff;border-radius:999px;padding:12px;text-align:center;font-weight:900;font-size:clamp(17px,2.6vw,26px)}
+.ban em{font-style:normal;color:#f6bfd0}
+.ban .th{display:block;font-size:.55em;color:#f6dbe3}
+.qq{text-align:right;font-weight:800;font-size:15px;margin:10px 0 0}
+.qq em{font-style:normal;color:#8a1c3b}
+.qq .th{display:block;font-weight:400;font-size:13px}
+.credit{margin-top:10px;text-align:center;font-family:Prompt;font-size:11.5px;color:#666}
+@media (max-width:820px){.hd{grid-template-columns:1fr}.sky{display:none}.row{grid-template-columns:1fr}.fl,.fl.ag{grid-template-columns:1fr}.fl .ar{font-size:0;line-height:1;padding:2px 0}.fl .ar::before{content:"↓";font-size:20px;display:block}.strip .tools{margin-left:0;text-align:left}}
+</style>
+</head>
+<body>
+
+<div class="pg"><div class="hd"><div class="sky" aria-hidden="true"><span class="ms" aria-hidden="true">apartment</span><span class="ms" aria-hidden="true" style="font-size:64px">location_city</span></div><div class="mid"><div class="cc" aria-label="ประเทศ GCC"><span>AE</span><span>OM</span><span>SA</span><span>QA</span><span>BH</span><span>KW</span></div><h1>DIGITAL TWIN <em>vs</em><br>SIMULATION <em>vs</em> AI AGENT<span class="th">ดิจิทัลทวิน · การจำลอง · AI agent ต่างกันอย่างไร</span></h1><span class="au"><b>Mourad ELMAALAOUI</b>https://www.linkedin.com/in/mourade</span></div><div class="sky" aria-hidden="true"><span class="ms" aria-hidden="true" style="font-size:64px">location_city</span><span class="ms" aria-hidden="true">domain</span></div></div><section class="pn g"><div class="row"><div class="lc"><div class="tab">DIGITAL TWIN<span class="th">ดิจิทัลทวิน</span></div><div class="def"><div class="ci"><span class="ms" aria-hidden="true">hub</span></div><b>Digital Twin</b>A live virtual copy of a plant, fed by real data in near real time.<span class="th">สำเนาเสมือนของโรงงาน ป้อนด้วยข้อมูลจริงเกือบทันที</span><span class="q">What IS happening</span><span class="th">กำลังเกิดอะไร</span></div></div><div class="fl"><div class="inb"><h4>Real plant data<span class="th">ข้อมูลจริงจากโรงงาน</span></h4><div class="it"><span class="ms" aria-hidden="true">sensors</span><span>Sensors &amp; IoT<span class="th">เซนเซอร์</span></span></div><div class="it"><span class="ms" aria-hidden="true">build</span><span>Maintenance logs<span class="th">ประวัติซ่อม</span></span></div><div class="it"><span class="ms" aria-hidden="true">home</span><span>Drawings &amp; BIM<span class="th">แบบแปลน</span></span></div><div class="it"><span class="ms" aria-hidden="true">description</span><span>ERP &amp; work orders<span class="th">ใบสั่งงาน</span></span></div></div><div class="ar" aria-hidden="true">→</div><div class="core"><span class="ms" aria-hidden="true">deployed_code</span><br>Live virtual plant<span class="th">โรงงานเสมือนที่สดอยู่เสมอ</span></div><div class="ar" aria-hidden="true">→</div><div class="outb"><h4>You see<span class="th">สิ่งที่เห็น</span></h4><div class="it"><span class="ms" aria-hidden="true">bar_chart</span><span>Dashboards<span class="th">แดชบอร์ด</span></span></div><div class="it"><span class="ms" aria-hidden="true">notifications</span><span>Live alerts<span class="th">แจ้งเตือนทันที</span></span></div><div class="it"><span class="ms" aria-hidden="true">favorite</span><span>Asset health<span class="th">สุขภาพเครื่องจักร</span></span></div></div><div class="note">Four data feeds from the plant · real plant → virtual copy · Synced in near real time. · Mirrors the real world.<span class="th">ข้อมูลสี่สาย · โรงงานจริง → สำเนาเสมือน · ซิงก์เกือบทันที · สะท้อนโลกจริง</span></div></div></div><div class="strip"><span class="wu">Where it's used : top industries and use cases<span class="th">ใช้ที่ไหน: อุตสาหกรรมและกรณีหลัก</span></span><span class="ch"><span class="ms" aria-hidden="true">water_drop</span><span><b>Oil and gas</b>Refinery &amp; pipeline health<span class="th">สุขภาพโรงกลั่นและท่อส่ง</span></span></span><span class="ch"><span class="ms" aria-hidden="true">apartment</span><span><b>Smart cities</b>BIM twins of giga-projects<span class="th">BIM twin ของโครงการยักษ์</span></span></span><span class="tools"><small>Example tools: · ตัวอย่างเครื่องมือ</small>NVIDIA Omniverse · Unity Industry</span></div></section><section class="pn n"><div class="row"><div class="lc"><div class="tab">SIMULATION<span class="th">การจำลอง</span></div><div class="def"><div class="ci"><span class="ms" aria-hidden="true">show_chart</span></div><b>Simulation</b>Runs "what-if" scenarios on the model before anything changes for real.<span class="th">ลองสถานการณ์ "ถ้า" บนแบบจำลอง ก่อนเปลี่ยนของจริง</span><span class="q">What COULD happen</span><span class="th">อะไรอาจเกิดขึ้น</span></div></div><div class="fl"><div class="inb"><h4>Scenarios<span class="th">สถานการณ์</span></h4><div class="it"><span class="ms" aria-hidden="true">sunny</span><span>Heatwave +5°C<span class="th">ร้อนขึ้น 5 องศา</span></span></div><div class="it"><span class="ms" aria-hidden="true">trending_up</span><span>Demand spike<span class="th">ความต้องการพุ่ง</span></span></div><div class="it"><span class="ms" aria-hidden="true">cancel</span><span>Pump failure<span class="th">ปั๊มเสีย</span></span></div><div class="it"><span class="ms" aria-hidden="true">add_box</span><span>New production line<span class="th">ไลน์ผลิตใหม่</span></span></div></div><div class="ar" aria-hidden="true">→</div><div class="core"><span class="ms" aria-hidden="true">database</span><br>What-if engine<span class="th">เครื่องจำลอง "ถ้า"</span><br><span class="ms" aria-hidden="true" style="font-size:36px">show_chart</span><br>Scenario results<span class="th">ผลของแต่ละสถานการณ์</span></div><div class="ar" aria-hidden="true">→</div><div class="outb"><h4>Best plan<span class="th">แผนที่ดีที่สุด</span></h4><div class="it"><span class="ms" aria-hidden="true">bar_chart</span><span>Output<span class="th">ผลผลิต</span></span></div><div class="it"><span class="ms" aria-hidden="true">notifications</span><span>Risk<span class="th">ความเสี่ยง</span></span></div><div class="it"><span class="ms" aria-hidden="true">payments</span><span>Cost<span class="th">ต้นทุน</span></span></div></div><div class="note">Each scenario is run on the model. · Simulates outcome · Picks the best.<span class="th">ทุกสถานการณ์รันบนแบบจำลอง · จำลองผล · เลือกแผนที่ดีที่สุด</span></div><div class="loop">No real asset is touched.<span class="th">ไม่แตะเครื่องจักรจริงเลย</span></div></div></div><div class="strip"><span class="wu">Where it's used : top industries and use cases<span class="th">ใช้ที่ไหน: อุตสาหกรรมและกรณีหลัก</span></span><span class="ch"><span class="ms" aria-hidden="true">bolt</span><span><b>Energy and grid</b>Heatwave peak-load plans<span class="th">แผนรับโหลดช่วงคลื่นความร้อน</span></span></span><span class="ch"><span class="ms" aria-hidden="true">campaign</span><span><b>Mega events and Hajj</b>Crowd and traffic flow<span class="th">การไหลของฝูงชนและจราจร</span></span></span><span class="tools"><small>Example tools: · ตัวอย่างเครื่องมือ</small>Ansys · Simio · AnyLogic</span></div></section><section class="pn m"><div class="row"><div class="lc"><div class="tab">AI AGENT<span class="th">AI agent</span></div><div class="def"><div class="ci"><span class="ms" aria-hidden="true">smart_toy</span></div><b>AI Agent</b>Perceives the twin, reasons, follows procedures and acts toward a goal.<span class="th">รับรู้จาก twin คิด ทำตามขั้นตอน และลงมือไปสู่เป้าหมาย</span><span class="q">What to DO about it</span><span class="th">จะทำอะไรกับมัน</span></div></div><div class="fl ag"><div class="inb"><h4>Inputs<span class="th">ข้อมูลเข้า</span></h4><div class="it"><span class="ms" aria-hidden="true">visibility</span><span>Simulation results<span class="th">ผลการจำลอง</span></span></div><div class="it"><span class="ms" aria-hidden="true">lightbulb</span><span>Live twin data<span class="th">ข้อมูลสดจาก twin</span></span></div><div class="it"><span class="ms" aria-hidden="true">rule</span><span>Procedure and safety rules<span class="th">ขั้นตอนและกฎความปลอดภัย</span></span></div><div class="it"><span class="ms" aria-hidden="true">target</span><span>Goal/KPI<span class="th">เป้าหมาย</span></span></div></div><div class="ar" aria-hidden="true">→</div><div class="core"><span class="ms" aria-hidden="true">smart_toy</span><br>AI agent<span class="th">Plans, Acts and Learns · วางแผน ลงมือ เรียนรู้</span></div><div class="ar" aria-hidden="true">→</div><div class="outb"><h4>Actions<span class="th">การกระทำ</span></h4><div class="it"><span class="ms" aria-hidden="true">description</span><span>Work orders<span class="th">ใบสั่งงาน</span></span></div><div class="it"><span class="ms" aria-hidden="true">speed</span><span>Set points<span class="th">ค่าตั้ง</span></span></div><div class="it"><span class="ms" aria-hidden="true">person_alert</span><span>Alert engineers<span class="th">เรียกวิศวกร</span></span></div></div><div class="ar" aria-hidden="true">→</div><div class="db"><span class="ms" aria-hidden="true">database</span><br>Logs every action &amp; learns.<span class="th">บันทึกทุกการกระทำ · Keeps the record</span></div><div class="loop">A human approves a high-risk action.<span class="th">งานเสี่ยงสูง คนอนุมัติ</span></div></div></div><div class="strip"><span class="wu">Where it's used : top industries and use cases<span class="th">ใช้ที่ไหน: อุตสาหกรรมและกรณีหลัก</span></span><span class="ch"><span class="ms" aria-hidden="true">settings</span><span><b>Utilities</b>Leak detection &amp; crew dispatch<span class="th">ตรวจท่อรั่วและส่งทีมซ่อม</span></span></span><span class="ch"><span class="ms" aria-hidden="true">local_shipping</span><span><b>Logistics</b>Auto re-route shipments.<span class="th">เปลี่ยนเส้นทางขนส่งอัตโนมัติ</span></span></span><span class="tools"><small>Example tools: · ตัวอย่างเครื่องมือ</small>LangGraph · CrewAI</span></div></section><div class="ban">Not three technologies. <em>Three layers of one system.</em><span class="th">ไม่ใช่สามเทคโนโลยี แต่เป็นสามชั้นของระบบเดียว</span></div><p class="qq">Which layer is your organisation on: <em>TWIN, SIM, or AGENT?</em><span class="th">วันนี้องค์กรของคุณอยู่ชั้นไหน: twin, simulation หรือ agent</span></p><p class="credit">ฉบับไทย–อังกฤษตามเลย์เอาต์และสีของ "Digital Twin vs Simulation vs AI Agent" โดย Mourad ELMAALAOUI · ภาพถ่าย ธง และโลโก้เครื่องมือในต้นฉบับแทนด้วยไอคอนและข้อความ</p></div>
+
+</body>
+</html>

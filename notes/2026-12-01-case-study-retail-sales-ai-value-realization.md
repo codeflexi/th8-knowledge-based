@@ -4,7 +4,7 @@ type: case-study
 source: กรณีสาธิตที่สร้างในคลัง Knowledge จาก examples/sales-e2e/ (ข้อมูลสมมติ ไม่ใช่ผลจากลูกค้าจริง)
 captured: 2026-12-01
 tags: [#case-study, #retail, #AI-adoption, #data-architecture, #business-architecture, #value-realization]
-related: [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-13-finops-financial-value-realization]], [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-12-01-business-model-canvas-to-processes]], [[hub-ai-adoption]], [[hub-data-platform]]
+related: [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-13-finops-financial-value-realization]], [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-12-01-business-model-canvas-to-processes]], [[hub-ai-adoption]], [[hub-data-platform]], [[2026-12-02-data-analyst-portfolio-retail-data-science]]
 ---
 
 # กรณีศึกษา end-to-end — ทำรายงานยอดขายให้ AI และผู้บริหารใช้ตัวเลขเดียวกัน
@@ -110,3 +110,5 @@ related: [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-13-finops-financi
 2. ใครควรเป็นผู้รับรอง `net_sales` และ AOV ในองค์กรจริง?
 3. ถ้า readiness ผ่าน 99/99 แต่ยอดยังไม่ตรงกับบัญชี ควรตรวจอะไรต่อ?
 4. จะออกแบบ baseline และกลุ่มเปรียบเทียบอย่างไรเพื่อแยกผลของระบบออกจากโปรโมชันและฤดูกาล?
+- [[2026-12-02-data-analyst-portfolio-retail-data-science]] — ตัวอย่างการวัดผลธุรกิจจากงาน AI ในค้าปลีก ต่อจาก "จบที่ข้อแนะนำ"
+

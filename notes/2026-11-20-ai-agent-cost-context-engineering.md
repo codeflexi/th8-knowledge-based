@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-20
 type: infographic + post
 tags: [#context-engineering, #agentic-AI, #AI-cost, #FinOps, #LLMOps, #AI-architecture]
-related: [[2026-11-17-enterprise-context-fabric]], [[2026-11-12-ai-agent-context-types]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+related: [[2026-11-17-enterprise-context-fabric]], [[2026-11-12-ai-agent-context-types]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-04-context-engineering-one-page]]
 ---
 
 # ต้นทุน AI agent เป็นปัญหาบริบท ไม่ใช่แค่ราคาโมเดล — context engineering 6 ตัวลด token
@@ -178,6 +178,9 @@ User request → Plan → Retrieve → Reason → Tool call → Re-plan → Vali
 - [[2026-11-20-enterprise-agentops-security-observability-governance]] — trace ทั้งเส้นที่ใช้หาจุดสูญเปล่าของ token
 - [[2026-11-23-nine-ai-concepts-before-buying]] — ต้นทุน token และการจัด context
 - [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]] — cost & performance cross-cutting แบบละเอียด
+- [[2026-12-02-agentic-memory-short-long-term]] — ต้นทุนบริบทที่ส่งซ้ำ ภาพนี้ให้ตัวเลขทบต้นและแยกชั้นความจำชัดขึ้น
+- [[2026-12-02-eight-ai-risks-cto-owners]] — ข้อ 06 ต้นทุน agent
+- [[2026-12-04-context-engineering-one-page]] — เรื่องต้นทุน token ที่ภาพนี้แตะผ่านงบ 6.2K/128K
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#AI-governance, #GenAI, #guardrails, #audit-trail, #compliance]
-related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-replayability]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-red-teaming-quick-guide]]
+related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-ai-replayability]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
 ---
 
 # AI governance map 6 ชั้น — PDF นโยบายไม่ใช่ governance ต้องมี control ที่ทำงานทุกวัน
@@ -148,6 +148,7 @@ related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operatin
 5. log แบบไหนถึงเป็นหลักฐาน → แก้ไม่ได้ (tamper-proof)
 
 ## เชื่อมโยง
+- [[2026-12-01-ai-guardrails-working-layers]] — guardrail 6 ด่านแบบสายพาน: เข้า · นโยบาย · การกระทำ · ออก · ส่ง · เรียนรู้
 - [[2026-11-18-six-layers-ai-governance]] — 6 ชั้นอีกชุดในระดับองค์กร (เทียบในเฟรมเวิร์ก)
 - [[2026-11-18-ai-agent-operating-foundation]] — agent identity, ความสามารถ ≠ อำนาจ
 - [[2026-11-17-enterprise-ai-data-leak-points]] — จุดที่ข้อมูลรั่วใน GenAI
@@ -157,6 +158,8 @@ related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operatin
 - [[2026-11-20-enterprise-ai-gateway-architecture]] — control 6 ชั้นที่ gateway เป็นจุดบังคับใช้
 - [[2026-11-20-enterprise-agentops-security-observability-governance]] — governance ระดับองค์กร โน้ตนี้คือ governance ระดับ runtime ของ agent แต่ละตัว
 - [[2026-11-23-ai-red-teaming-quick-guide]] — red teaming ในฐานะ control ประจำวัน
+- [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — ชั้น assess/watch/attack คือส่วนของ assurance
+- [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — governance เป็นชั้น และ assurance คือการพิสูจน์
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

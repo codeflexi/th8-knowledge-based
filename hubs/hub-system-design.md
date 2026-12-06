@@ -1,7 +1,7 @@
 ---
 title: Hub — System Design
 type: hub
-updated: 2026-11-23
+updated: 2026-12-04
 tags: [#hub, #system-design]
 ---
 
@@ -31,6 +31,7 @@ tags: [#hub, #system-design]
 - [[2026-11-20-ai-agent-cost-context-engineering]] — ต้นทุน agent มาจากบริบทที่ส่งซ้ำทุกรอบ ลดด้วย context engineering 6 ตัว แล้ววัดต่องานที่สำเร็จ
 - [[2026-11-23-kafka-llm-event-driven-backbone]] — - [[2026-11-23-kafka-llm-event-driven-backbone]] — Kafka เป็นแกน event-driven ของ AI: partition, consumer group, replay, DLQ, fan-out, event sourcing และเมื่อไรไม่ควรใช้
 - [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]] — - [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]] — สถาปัตยกรรม AI agent 7 ชั้น ตัวอย่าง agent จัดซื้อ และสถานะเครื่องมือที่ตรวจแล้ว
+- [[2026-12-04-seven-cloud-native-patterns]] — 7 รูปแบบ cloud native และวิธีเลือกเริ่มจากปัญหาใหญ่สุด
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Idempotency]] · [[glossary#Dead-letter queue (DLQ)]] · [[glossary#Saga / Compensating transaction]] · [[glossary#Correlation ID]] · [[glossary#TTL (Time to live)]] · [[glossary#Distributed lock / Fencing token]] · [[glossary#Redis Streams / Consumer group]]

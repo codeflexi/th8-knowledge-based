@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomy of a Data Product</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: hero = side-by-side "dashboard says green" vs "quality status label" for the closing-day scene; then the seven-term ladder with scene notes; contracts table; three cautions; form */
+:root{--bg:#f6f7f5;--paper:#fff;--ink:#16191c;--muted:#5b6168;--rule:#d9ddd8;--alert:#b3261e;--alert-soft:#f9e3e1;--a:#0f8a5f;--a-soft:#e0f3ea;--b:#2b4c7e;--b-soft:#e5ecf6;--c:#8a6a12;--c-soft:#f6eed8}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121413;--paper:#1b1e1c;--ink:#e9ece9;--muted:#a3aaa5;--rule:#323733;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#6fd1a6;--a-soft:#163226;--b:#a7bde6;--b-soft:#1c2840;--c:#e2c56d;--c-soft:#3a3018; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#121413;--paper:#1b1e1c;--ink:#e9ece9;--muted:#a3aaa5;--rule:#323733;--alert:#f08a80;--alert-soft:#3a1d1b;--a:#6fd1a6;--a-soft:#163226;--b:#a7bde6;--b-soft:#1c2840;--c:#e2c56d;--c-soft:#3a3018; color-scheme: dark; }
+.en{display:block;font-family:"Google Sans",sans-serif;font-weight:400;color:var(--muted);font-size:.78em;line-height:1.35;margin-top:2px}
+h1 .en{font-size:.5em;margin-top:8px} h2 .en{font-size:.6em} .lead .en{font-size:.85em}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.panel h3{margin:0 0 8px;font-size:15px;color:var(--muted);font-weight:500}
+.green{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;color:var(--a)}
+.st{width:100%;border-collapse:collapse;font-size:14px}
+.st td{padding:6px 4px;border-top:1px solid var(--rule)}
+.st .ok{color:var(--a);font-weight:600}.st .bad{color:var(--alert);font-weight:600}
+.panel .foot{font-size:12.5px;color:var(--muted);margin-top:8px}
+.ladder{list-style:none;margin:0;padding:0;border-left:3px solid var(--a);margin-left:8px}
+.ladder li{position:relative;padding:10px 0 12px 22px}
+.ladder li::before{content:"";position:absolute;left:-8px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--a)}
+.ladder .verb{display:block;font-family:ui-monospace,Menlo,monospace;color:var(--a);font-size:13px}
+.ladder b{font-size:17px}
+.ladder .sc{display:block;font-size:14.5px;color:var(--muted)}
+@media (max-width:700px){.vs{grid-template-columns:1fr}}
+.vs>*{min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero"><span class="eyebrow">Data product · data contract</span>
+<h1>ข้อมูลที่ทุกคนใช้ ควรมีฉลากเหมือนสินค้า<span class="en">Anatomy of a data product</span></h1>
+<p class="lead">เช้าวันปิดงบ ข้อมูลการชำระเงินจากธนาคารมาช้าหนึ่งวัน ตารางรายได้ยังโหลดสำเร็จ แดชบอร์ดยังเขียว แต่ agent ร่างคำอธิบายว่ายอดขายตก <span class="tag">ตัวอย่างสมมติ</span><span class="en">On closing day, payments arrive a day late. The dashboard stays green; the agent writes that sales fell.</span></p>
+<div class="vs">
+<div class="panel"><h3>แดชบอร์ดบอก · What the dashboard says</h3><div class="green"><span class="ms" aria-hidden="true">check_circle</span>Pipeline succeeded</div><p class="foot">โหลดสำเร็จ ไม่ได้แปลว่าข้อมูลถูก<span class="en">Loaded is not the same as correct.</span></p></div>
+<div class="panel"><h3>สถานะคุณภาพบอก · What the quality status says</h3>
+<table class="st"><tr><td><code>orders</code></td><td>order_id unique</td><td class="ok">ผ่าน</td></tr><tr><td><code>payments</code></td><td>fresh within 24h</td><td class="bad">ไม่ผ่าน</td></tr><tr><td><code>revenue_by_month</code></td><td>amount ≥ 0</td><td class="ok">ผ่าน</td></tr></table>
+<p class="foot">Inputs 1/2 passed · last evaluated 2h ago → agent ควรหยุด และแจ้งว่ายังไม่ควรใช้<span class="en">The agent should stop and say the number isn't ready.</span></p></div>
+</div></section>
+
+<section><h2>เจ็ดคำที่ต้องตกลงกันก่อน<span class="en">Seven terms to agree on before your first data product ships</span></h2>
+<ol class="ladder">
+<li><b>Data product · <code>monthly-revenue</code></b><span class="sc">ข้อมูลที่ออกแบบ มีเจ้าของ และดูแลเพื่อตอบความต้องการของคนใช้ที่ชัดเจน</span></li>
+<li><span class="verb">owned by</span><b>Owner · หัวหน้าข้อมูลฝ่ายการเงิน</b><span class="sc">คนหรือทีมที่ตอบว่าข้อมูลนี้สัญญาอะไรไว้</span></li>
+<li><span class="verb">answers to</span><b>Consumer · นักวิเคราะห์ และ agent ของเขา</b><span class="sc">ใครก็ตามที่สร้างงานต่อ ทั้งคนและ agent เจ้าของต้องตอบพวกเขา</span></li>
+<li><span class="verb">rely on</span><b>Outputs · <code>revenue_by_month</code></b><span class="sc">ชุดข้อมูลและแดชบอร์ดที่ส่งให้คนใช้</span></li>
+<li><span class="verb">built from</span><b>Inputs · <code>orders</code> · <code>payments</code></b><span class="sc">ชุดข้อมูลที่อ่านเข้ามาสร้าง outputs</span></li>
+<li><span class="verb">every dataset checked by</span><b>Data contracts</b><span class="sc">ข้อตกลงความคาดหวังของแต่ละชุด พร้อมเช็กที่ตรวจได้ ทั้งฝั่งเข้าและฝั่งออก</span></li>
+<li><span class="verb">rolls up to</span><b>Quality status</b><span class="sc">เช็กไหนผ่านหรือตก บนชุดไหน และรันล่าสุดเมื่อไร</span></li>
+</ol></section>
+
+<section><h2>มองเลยปุ่มเขียวไปดูเทสต์ข้างหลัง<span class="en">Look beyond a green build to the tests behind it</span></h2>
+<table class="t"><thead><tr><th>คำถามของคนใช้</th><th>ส่วนที่ตอบ</th></tr></thead><tbody>
+<tr><td>ถ้าตัวเลขผิด ถามใคร</td><td>Owner</td></tr>
+<tr><td>ตัวเลขนี้สร้างจากอะไร</td><td>Inputs</td></tr>
+<tr><td>ตรวจอะไรไว้บ้าง</td><td>Data contracts</td></tr>
+<tr><td>วันนี้ใช้ได้ไหม ตรวจล่าสุดเมื่อไร</td><td>Quality status</td></tr></tbody></table></section>
+
+<section><h2>ระวัง<span class="en">Watch out</span></h2><div class="cautions">
+<div class="caution"><span class="h"><span class="ms" aria-hidden="true">rule</span>ผ่านเฉพาะเช็กที่กำหนด</span><p>ถ้าเช็กไม่ครอบเรื่องสำคัญ สถานะเขียวก็ยังหลอกได้<span class="en">"Passed" means passed on defined checks only.</span></p></div>
+<div class="caution"><span class="h"><span class="ms" aria-hidden="true">smart_toy</span>ลืมนับ agent เป็นคนใช้</span><p>agent ควรอ่านสถานะก่อนใช้ข้อมูล เหมือนนักวิเคราะห์<span class="en">Agents are consumers too.</span></p></div>
+<div class="caution"><span class="h"><span class="ms" aria-hidden="true">person_off</span>เจ้าของในชื่อ</span><p>เจ้าของที่ไม่มีเวลาจริง ทำให้สัญญาไม่มีใครตอบ<span class="en">An owner in name only answers to no one.</span></p></div></div></section>
+
+<section><div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>เริ่มพรุ่งนี้ · ตารางที่ผู้บริหารดูบ่อยที่สุด<span class="en">Start tomorrow · your most-viewed table</span></h3><div class="fields"><div class="fd"><span>เจ้าของ</span>ชื่อคนหรือทีม</div><div class="fd"><span>คนใช้</span>ทั้งคนและ agent</div><div class="fd"><span>inputs</span>ชุดข้อมูลที่อ่านเข้า</div><div class="fd"><span>เช็กหนึ่งข้อต่อชุด</span>ความสด · ห้ามซ้ำ · ช่วงค่า</div></div></div></section>
+
+<section class="close"><p class="q">ตารางที่ผู้บริหารของคุณดูทุกวัน วันนี้ผ่านการตรวจอะไรบ้าง และใครตอบได้<span class="en">Which checks did your most-used table pass today, and who can answer for it?</span></p><p class="src">ที่มา: "Anatomy of a data product" โดย Soda (ภาพ + โพสต์ LinkedIn) · ฉากปิดงบเป็นตัวอย่างสมมติ · TH8 · วัดก่อน ค่อยขยาย</p></section>
+</main>
+
+</body>
+</html>

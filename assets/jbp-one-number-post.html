@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>One Number Meeting</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f3f5f4;--paper:#fff;--ink:#172126;--muted:#56646b;--rule:#d5dcda;--led:#1d6b52;--led-s:#dcefe7;--wht:#a86a12;--wht-s:#f7ead3;--red:#b3261e;--red-s:#f9e3e1;--agt:#2b5cad;--agt-s:#e1eafa;--dark:#232a2e}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:44px 56px 32px;height:1350px;display:flex;flex-direction:column;gap:24px}
+.eb{font-size:18px;font-weight:600;color:var(--led);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:52px;line-height:1.12;font-weight:600}
+h1 .en{display:block;font-size:26px;margin-top:6px;font-weight:500}
+.lead{margin:10px 0 0;font-size:19px;line-height:1.5;color:var(--muted)}
+.lead .en{display:block;font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:1px 9px;color:var(--muted);background:var(--paper)}
+
+
+.pg{gap:18px}
+.bar{display:flex;flex-direction:column;gap:8px}
+.bar .cap{display:flex;justify-content:space-between;font-size:17px;font-weight:600}
+.bar .cap .en{font-size:13.5px;font-weight:400;margin-left:8px}
+.bar .tot{font-family:Inter;font-weight:700;font-size:22px}
+.track{display:flex;height:64px;border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+.seg{display:flex;align-items:center;gap:12px;padding:0 18px;font-size:16px;font-weight:600}
+.seg b{font-family:Inter;font-size:26px}
+.seg .en{font-size:12.5px;display:block;font-weight:400}
+.s1{width:75%;background:var(--led-s);color:var(--led)}
+.s2{width:25%;background:var(--wht-s);color:var(--wht);border-left:2px dashed var(--wht)}
+.s2 .ms{font-size:34px}
+
+
+.pg{gap:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pnl{position:relative;height:540px;background:var(--paper);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.pnl svg{position:absolute;inset:0}
+.pt{position:absolute;left:20px;top:16px;font-size:21px;font-weight:600;display:flex;align-items:center;gap:8px}
+.pt .en{font-size:14px;font-weight:500}.pt .dot{width:11px;height:11px;border-radius:50%}
+.nd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cir{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink)}
+.cir .ms{font-size:40px;color:var(--ink)}
+.cir .bd{position:absolute;top:-6px;right:-8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 16px Inter;color:#fff}
+.lb{font-size:15px;font-weight:600;white-space:nowrap;text-align:center;line-height:1.2}.lb .en{display:block;font-size:12px;font-weight:400}
+.tbl{position:absolute;left:50%;top:300px;transform:translate(-50%,-50%);width:360px;height:150px;border-radius:75px;background:#e9edec;border:1px solid var(--rule)}
+.cd{position:absolute;transform:translate(-50%,-50%);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 15px Inter,Prompt}
+.cd .ms{font-size:34px}
+.cd.a{width:86px;height:80px;background:var(--wht-s);border:2px solid var(--wht);color:var(--wht)}
+.cd.one{width:230px;height:104px;background:var(--led-s);border:2px solid var(--led);color:var(--led);flex-direction:row;gap:12px;font-size:17px;line-height:1.2}
+.cd.one .ms{font-size:48px}.cd.one .en{display:block;font-size:12.5px;color:var(--led)}
+.doc{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--led);color:var(--led);border-radius:999px;padding:6px 14px 6px 10px;font:600 14px Inter,Prompt;white-space:nowrap}
+.doc .ms{font-size:22px}
+.res{position:absolute;left:16px;right:16px;bottom:16px;border-radius:12px;padding:12px 14px;font-size:17px;font-weight:600;line-height:1.3;text-align:center}
+.res .en{display:block;font-size:13px;font-weight:400;margin-top:2px}
+.band{background:var(--dark);border-radius:18px;padding:20px 22px 24px;color:#fff}
+.band .h{font-size:24px;font-weight:600;margin:0 4px 16px;line-height:1.25}.band .h .en{display:block;color:#aeb9bd;font-size:14px;font-weight:400}
+.band .g{display:grid;grid-template-columns:repeat(4,1fr)}
+.band .g div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:17px;font-weight:500;line-height:1.25;border-left:1px solid #3c464b;padding:0 6px}
+.band .g div:first-child{border-left:0}
+.band .g .ms{font-size:42px;color:#9fd3bf}.band .g b{font-family:Inter;font-size:19px;font-weight:600}.band .g .en{display:block;font-size:12.5px;color:#aeb9bd;font-weight:400}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.q{font-size:23px;font-weight:600;line-height:1.3;max-width:760px}.q .en{display:block;font-size:16px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.pg{gap:38px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">TRADE SPEND · ยุค AI</div>
+    <h1 style="font-size:54px">ประชุมแผนปีหน้ากับคู่ค้า<br>เข้าห้องด้วยตัวเลขชุดเดียว<span class="en" style="font-size:25px">Walk into the Joint Business Plan with one set of numbers.</span></h1>
+  </div>
+  <div class="two"><div class="pnl"><svg width="474" height="560"><path d="M100 425 L147 330" stroke="#a86a12" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M237 425 L237 330" stroke="#a86a12" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M374 425 L327 330" stroke="#a86a12" stroke-width="2" stroke-dasharray="5 5" fill="none"/><path d="M237 175 L237 225" stroke="#8a979c" stroke-width="2" stroke-dasharray="5 5"/></svg>
+<div class="pt"><span class="dot" style="background:var(--wht)"></span>แบบเดิม<span class="en">Before</span></div>
+<div class="nd" style="left:237px;top:118px"><div class="cir"><span class="ms">storefront</span><span class="bd" style="background:var(--wht)">?</span></div><div class="lb">buyer คู่ค้า<span class="en">Retail buyer</span></div></div>
+<div class="tbl"></div>
+<div class="cd a" style="left:142px;top:300px"><span class="ms">bar_chart</span>ชุด A</div>
+<div class="cd a" style="left:237px;top:300px"><span class="ms">pie_chart</span>ชุด B</div>
+<div class="cd a" style="left:332px;top:300px"><span class="ms">table_chart</span>ชุด C</div>
+<div class="nd" style="left:100px;top:470px"><div class="cir"><span class="ms">handshake</span></div><div class="lb">ฝ่ายขาย<span class="en">Sales</span></div></div><div class="nd" style="left:237px;top:470px"><div class="cir"><span class="ms">campaign</span></div><div class="lb">การตลาด<span class="en">Marketing</span></div></div><div class="nd" style="left:374px;top:470px"><div class="cir"><span class="ms">account_balance</span></div><div class="lb">การเงิน<span class="en">Finance</span></div></div>
+</div><div class="pnl"><svg width="474" height="560"><path d="M100 425 L150 355" stroke="#1d6b52" stroke-width="2" fill="none"/><path d="M237 425 L237 355" stroke="#1d6b52" stroke-width="2" fill="none"/><path d="M374 425 L324 355" stroke="#1d6b52" stroke-width="2" fill="none"/></svg>
+<div class="pt"><span class="dot" style="background:var(--led)"></span>ตอนนี้<span class="en">Now</span></div>
+<div class="nd" style="left:237px;top:118px"><div class="cir"><span class="ms">storefront</span><span class="bd" style="background:var(--led)">✓</span></div><div class="lb">buyer คู่ค้า<span class="en">Retail buyer</span></div></div>
+<div class="tbl"></div>
+<div class="cd one" style="left:237px;top:300px"><span class="ms">insights</span><span>ตัวเลขชุดเดียว<span class="en">One shared view of<br>promotion ROI</span></span></div>
+<div class="doc" style="left:237px;top:212px"><span class="ms">description</span>แผนปีหน้า · next-year plan</div>
+<div class="nd" style="left:100px;top:470px"><div class="cir"><span class="ms">handshake</span></div><div class="lb">ฝ่ายขาย<span class="en">Sales</span></div></div><div class="nd" style="left:237px;top:470px"><div class="cir"><span class="ms">campaign</span></div><div class="lb">การตลาด<span class="en">Marketing</span></div></div><div class="nd" style="left:374px;top:470px"><div class="cir"><span class="ms">account_balance</span></div><div class="lb">การเงิน<span class="en">Finance</span></div></div>
+</div></div>
+  <div class="two" style="margin-top:-14px">
+    <div class="res" style="position:static;background:var(--wht-s);color:var(--wht)">คุยกันว่าตัวเลขของใครถูก<span class="en">Debating whose numbers are right</span></div>
+    <div class="res" style="position:static;background:var(--led-s);color:var(--led)">คุยกันว่าปีหน้าจะโตไปด้วยกันอย่างไร<span class="en">Planning how to grow together</span></div>
+  </div>
+  <div class="band">
+    <div class="h">งานของ IT ยุคนี้ วัดด้วยผลทางธุรกิจ<span class="en">IT in the AI era is measured by business outcomes</span></div>
+    <div class="g">
+      <div><span class="ms">trending_up</span><b>Net revenue</b>รายได้สุทธิโต<span class="en">grows</span></div>
+      <div><span class="ms">percent</span><b>Margin</b>กำไรดีขึ้น<span class="en">improves</span></div>
+      <div><span class="ms">payments</span><b>Cash</b>เงินกลับเร็วขึ้น<span class="en">comes back faster</span></div>
+      <div><span class="ms">handshake</span><b>Partner</b>คู่ค้าอยากทำงานด้วย<span class="en">wants to work with us</span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="q">ถ้าพรุ่งนี้ buyer ขอขยายโปรโมชัน<br>ทีมของคุณใช้ข้อมูลอะไรตัดสินใจ<span class="en">If a buyer asks to extend a promotion tomorrow, what data does your team decide with?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ตัวอย่างสมมติ</small></span></div>
+  </div>
+</div>
+</body></html>

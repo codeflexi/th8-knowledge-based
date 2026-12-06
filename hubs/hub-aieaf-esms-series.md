@@ -1,7 +1,7 @@
 ---
 title: Hub — ซีรีส์ AIEAF / ESMS (Gaitsewe Lenepa)
 type: hub
-updated: 2026-11-19
+updated: 2026-12-02
 tags: [#hub, #enterprise-architecture, #strategy-management, #decision-architecture]
 ---
 
@@ -35,6 +35,7 @@ tags: [#hub, #enterprise-architecture, #strategy-management, #decision-architect
 6. [[2026-11-18-ai-governance-architecture-discipline]] — AIEAF Part 06: AI governance เป็นงานสถาปัตยกรรม · 6 คำถามต่อทุกการตัดสินใจ
 
 **ลำดับที่ผู้เขียนโพสต์ (ถ้าอยากตามต้นฉบับ):** AIEAF Part 05 → 06 → 07 (Part 08 คือ operating model ยังไม่ได้ถอด) · ESMS Post 10 → 11 (จากทั้งหมด 20) · Government intelligence value chain (โพสต์เดี่ยว)
+- [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — Enterprise Decision Architecture (โพสต์เดี่ยว): แปดองค์ประกอบ · วงจรหลักฐานก่อน-ระหว่าง-หลังตัดสิน · ห่วงโซ่ ETA Canon · ห้าระดับความพร้อม (ถอดคู่กับ AI governance หกชั้น)
 
 ## ห่วงโซ่เดียวกันในสามตอน
 ผู้เขียนใช้ห่วงโซ่คล้ายกันซ้ำ ต่างกันที่จุดเริ่มและจุดจบ

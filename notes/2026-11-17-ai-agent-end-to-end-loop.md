@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#AI-agent, #AI-architecture, #LLMOps, #agentic-AI]
-related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-nine-ai-concepts-before-buying]]
+related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-12-01-what-is-agentic-ai-loop]]
 ---
 
 # AI agent ทำงานอย่างไรตั้งแต่ต้นจนจบ — โมเดลแค่ขอ แอปเป็นคนทำ และวงต้องมีจุดหยุด
@@ -110,6 +110,7 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-agent-c
 - [[2026-11-18-ai-agent-operating-foundation]] — วงจรทำงานของ agent อีกแบบ เทียบกับ Understand → Observe
 - [[2026-11-20-ai-agent-cost-context-engineering]] — วงรอบ agent ที่ทำให้เรียกโมเดลหลายครั้ง
 - [[2026-11-23-nine-ai-concepts-before-buying]] — agent loop แบบละเอียด
+- [[2026-12-01-what-is-agentic-ai-loop]] — วง agent ฉบับละเอียดที่มีอยู่ในคลัง ภาพนี้เป็นฉบับย่อพร้อมตัวอย่าง
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

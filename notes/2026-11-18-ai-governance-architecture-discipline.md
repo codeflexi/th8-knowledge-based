@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#AI-governance, #enterprise-architecture, #decision-architecture, #decision-rights, #human-oversight]
-related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-ai-governance-target-operating-model]]
+related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-03-agent-policy-decision-point]]
 ---
 
 # AI governance เป็นงานสถาปัตยกรรม ไม่ใช่งานเอกสาร — ออกแบบความไว้ใจเข้าไปในองค์กร
@@ -164,6 +164,7 @@ related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operatin
 - [[2026-11-19-ai-governance-map-6-layers]] — governance เป็นงานสถาปัตยกรรม
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — governance เป็นงานสถาปัตยกรรม ตรงกับ governance by design และ EA enablers
 - [[2026-11-23-ai-governance-target-operating-model]] — AI governance เป็นงานออกแบบ ไม่ใช่งานเอกสาร
+- [[2026-12-03-agent-policy-decision-point]] — governance ต้องฝังในสถาปัตยกรรม PDP คือรูปธรรมหนึ่ง
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

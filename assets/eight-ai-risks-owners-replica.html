@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eight AI Risks Thai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* Layout spec — canvas ~820px, white with grey dot grid, 4px red bar on top.
+   Title centred: "8 AI risks every CTO should own", "AI risks" in red; grey subtitle.
+   Grid 2 cols × 4 rows of rounded cards (grey border): red number badge + bold title left, "owner · X" small grey right;
+   middle = line drawing in mono boxes (black solid = normal path, red dashed = failure path); bottom "Fix: …" bold.
+   Closing bold line centred, "Illustrative scenes." mono small, black footer band (author name only; no photo, logo, follow button). Source colours fixed. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e8e8e8;color:#111;font:15px/1.45 'Google Sans','Prompt',system-ui,sans-serif}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';overflow:hidden;display:inline-block;width:1em}
+.en{display:block;font-size:.8em;opacity:.72;font-weight:400}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,3vw) 40px}
+.intro{font-size:14px;color:#4b5563;margin:0 0 16px}
+.poster{border-top:5px solid #e11d2a;background:#fff;background-image:radial-gradient(#d9d9d9 1px,transparent 1px);background-size:18px 18px;padding:22px 20px 0;border-radius:4px;overflow:hidden;border-left:1px solid #ccc;border-right:1px solid #ccc}
+h1{margin:0;text-align:center;font:800 clamp(26px,5vw,42px)/1.1 'Prompt',system-ui;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#e11d2a}
+h1 .en{font-size:.55em;margin-top:4px;opacity:.85}
+.sub{text-align:center;color:#555;font-weight:600;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cd{background:#fff;border:1.5px solid #cfcfcf;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.hd{display:flex;gap:8px;align-items:flex-start}
+.nb{background:#e11d2a;color:#fff;font:700 13px ui-monospace,monospace;border-radius:6px;padding:3px 7px;flex:none}
+.hd b{font-size:17px;line-height:1.2}
+.hd b .en{font-size:.72em}
+.ow{margin-left:auto;font-size:12px;color:#555;white-space:nowrap;text-align:right}
+.ow .en{font-size:.95em}
+.dg{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-height:86px;font:12.5px ui-monospace,monospace}
+.bx{border:1.8px solid #111;border-radius:8px;padding:6px 8px;text-align:center;background:#fff}
+.bx .ms{font-size:22px;display:block;margin:0 auto 2px}
+.red{color:#e11d2a}
+.bx.r{border-color:#e11d2a;color:#e11d2a;border-style:dashed}
+.ar{font-size:18px}
+.ar.r{color:#e11d2a}
+.cap{display:block;font-size:11.5px;color:#444;margin-top:3px}
+.cap.r{color:#e11d2a}
+.fix{font-weight:700;font-size:14.5px;border-top:1px solid #eee;padding-top:8px}
+.fix .en{font-weight:600}
+.chart{position:relative;width:100%;max-width:300px;height:80px;border-left:1.8px solid #111;border-bottom:1.8px solid #111}
+.chart .l1{position:absolute;left:4%;top:26px;width:50%;height:2px;background:#111}
+.chart .dv{position:absolute;left:54%;top:0;bottom:0;border-left:2px dashed #e11d2a}
+.chart .l2{position:absolute;left:54%;top:26px;width:8%;height:2px;background:#e11d2a;transform-origin:left;transform:rotate(55deg)}
+.chart .l3{position:absolute;left:59%;top:58px;right:2%;height:2px;background:#e11d2a}
+.chart .t{position:absolute;font-size:11px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:80px;border-bottom:2px dashed #111;position:relative;padding:0 6px}
+.bars i{display:block;width:34px;border:1.8px solid #111;background:#fff}
+.bars i.r{border:1.8px dashed #e11d2a;background:#fde2e2}
+.close{text-align:center;font-weight:800;font-size:clamp(18px,3vw,23px);margin:18px 0 4px}
+.close .en{font-size:.7em}
+.ill{text-align:center;font:12px ui-monospace,monospace;color:#555;margin:0 0 14px}
+.ft{background:#111;color:#fff;margin:0 -20px;padding:12px 20px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ft span{color:#e11d2a}
+.credit{font-size:12.5px;color:#4b5563;padding:10px 4px}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.ow{white-space:normal}}
+</style>
+</head>
+<body>
+
+<main class="page">
+<p class="intro">ฉบับไทย–อังกฤษของภาพต้นฉบับ วางตามโครงและสีเดิม ไม่ใส่รูปบุคคล โลโก้ หรือลิงก์โฆษณา · Thai–English rebuild, same layout and colours, without photo, logo or ad link.</p>
+<section class="poster">
+ <h1>8 <em>ความเสี่ยง AI</em> ที่ CTO ต้องเป็นเจ้าของ<span class="en">8 <em>AI risks</em> every CTO should own</span></h1>
+ <p class="sub">อะไรพัง วิธีแก้ และใครเป็นเจ้าของ<span class="en">What goes wrong, the fix, and who owns it</span></p>
+ <div class="grid">
+  <div class="cd"><div class="hd"><span class="nb">01</span><b>คำสั่งแอบแฝง<span class="en">Prompt injection</span></b><span class="ow">owner · Security<span class="en">ฝ่ายความปลอดภัย</span></span></div>
+   <div class="dg"><span class="bx"><span class="ms" aria-hidden="true">picture_as_pdf</span>PDF<span class="cap r">คำสั่งซ่อน · hidden order</span></span><span class="ar">→</span><span class="bx"><span class="ms" aria-hidden="true">filter_alt</span><span class="cap">ตัวกรอง · filter</span></span><span class="ar">→</span><span class="bx">agent</span><span class="ar">→</span><span class="bx"><span class="ms" aria-hidden="true">lock</span>&gt;_<span class="cap">อ่านอย่างเดียว · read-only</span></span></div>
+   <p class="fix">Fix: กรองขาเข้า ให้เครื่องมืออ่านอย่างเดียว<span class="en">filter input, read-only tools</span></p></div>
+  <div class="cd"><div class="hd"><span class="nb">02</span><b>ข้อมูลลูกค้ารั่ว<span class="en">Client data leak</span></b><span class="ow">owner · Platform<span class="en">ทีมแพลตฟอร์ม</span></span></div>
+   <div class="dg"><span><span class="bx" style="display:block;margin-bottom:6px"><span class="ms" aria-hidden="true">database</span>A</span><span class="bx" style="display:block"><span class="ms" aria-hidden="true">database</span>B</span><span class="cap">client</span></span><span><span class="ar r" style="display:block">- - เอกสาร A · A's doc - -▶</span><span class="ar" style="display:block">────────────▶</span></span><span class="bx">≡<span class="cap">คำตอบของ B · B's answer</span></span></div>
+   <p class="fix">Fix: หนึ่ง index ต่อลูกค้า<span class="en">one index per client</span></p></div>
+  <div class="cd"><div class="hd"><span class="nb">03</span><b>คำตอบผิด<span class="en">Wrong answer</span></b><span class="ow">owner · Delivery<span class="en">ทีมส่งมอบ</span></span></div>
+   <div class="dg"><span class="bx">AI</span><span class="ar">→</span><span class="bx r">policy 4471 <span class="red">?</span><span class="cap r">แต่งขึ้น · made up</span></span><span class="ar">→</span><span class="bx"><span class="ms" aria-hidden="true">person</span>[1]<span class="cap">ตรวจ · check</span></span><span class="ar">→</span><span class="bx"><span class="ms" aria-hidden="true">person</span><span class="cap">ลูกค้า · customer</span></span></div>
+   <p class="fix">Fix: อ้างอิงแหล่ง + คนตรวจ<span class="en">citations + human check</span></p></div>
+  <div class="cd"><div class="hd"><span class="nb">04</span><b>โมเดลถูกเปลี่ยนเงียบ<span class="en">Silent model swap</span></b><span class="ow">owner · Platform<span class="en">ทีมแพลตฟอร์ม</span></span></div>
+   <div class="dg"><div class="chart"><span class="t" style="left:6%;top:6px">● pin v1</span><span class="l1"></span><span class="dv"></span><span class="t red" style="left:57%;top:4px;border:1.5px solid #e11d2a;padding:0 4px">v1 → v2</span><span class="l2"></span><span class="l3"></span><span class="t" style="right:6%;top:34px;border:1.5px solid #111;padding:0 6px;background:#fff">evals</span><span class="t" style="left:2%;bottom:-16px">คุณภาพ · quality</span><span class="t" style="right:0;bottom:-16px">เวลา · time</span></div></div>
+   <p class="fix">Fix: ล็อกเวอร์ชัน รัน eval<span class="en">pin versions, run evals</span></p></div>
+  <div class="cd"><div class="hd"><span class="nb">05</span><b>ผู้ให้บริการล่ม<span class="en">Vendor outage</span></b><span class="ow">owner · CTO</span></div>
+   <div class="dg"><span class="bx">app</span><span class="ar">→</span><span class="bx">◇<span class="cap">gateway</span></span><span><span class="ar r" style="display:block">- - -▶ <span class="bx r" style="display:inline-block"><span class="ms" aria-hidden="true">cloud</span>A</span></span><span class="ar" style="display:block">────▶ <span class="bx" style="display:inline-block"><span class="ms" aria-hidden="true">cloud</span>B</span></span><span class="cap">ผู้ให้บริการรายที่สอง · 2nd provider</span></span></div>
+   <p class="fix">Fix: gateway + ผู้ให้บริการรายที่สอง<span class="en">gateway + 2nd provider</span></p></div>
+  <div class="cd"><div class="hd"><span class="nb">06</span><b>ค่าใช้จ่ายบานปลาย<span class="en">Runaway cost</span></b><span class="ow">owner · Finance<span class="en">ฝ่ายการเงิน</span></span></div>
+   <div class="dg"><span class="bx" style="border-radius:50%;padding:14px 10px;outline:2px dashed #e11d2a;outline-offset:5px">agent</span><span class="ar">→</span><div><span class="cap" style="margin-bottom:2px">งบ · budget <span class="red" style="margin-left:20px">×20</span></span><div class="bars"><i style="height:16px"></i><i class="r" style="height:78px"></i><span class="ms" aria-hidden="true" style="margin-left:6px">notifications</span></div><span class="cap">แผน · plan &nbsp;&nbsp; <span class="red">บิล · bill</span></span></div></div>
+   <p class="fix">Fix: งบและแจ้งเตือนต่อลูกค้า<span class="en">budgets and alerts per client</span></p></div>
+  <div class="cd"><div class="hd"><span class="nb">07</span><b>ทรัพย์สินทางปัญญาและใบอนุญาต<span class="en">IP &amp; licence</span></b><span class="ow">owner · Legal<span class="en">ฝ่ายกฎหมาย</span></span></div>
+   <div class="dg"><span class="bx">LIC<span class="cap">ใบอนุญาต · licence</span></span><span class="ar">→</span><span class="bx">≡ <span class="red">?</span><span class="cap">สัญญา · contract</span></span><span class="ar">→</span><span class="bx">§ IP<span class="cap">ข้อ IP · IP clause</span></span><span class="ar">→</span><span class="bx"><span class="ms" aria-hidden="true">person</span><span class="cap">ลูกค้า · client</span></span></div>
+   <p class="fix">Fix: ตรวจใบอนุญาต ใส่ข้อ IP ในสัญญา<span class="en">licence review, IP clause in contracts</span></p></div>
+  <div class="cd"><div class="hd"><span class="nb">08</span><b>Shadow AI<span class="en">การแอบใช้ AI นอกระบบ</span></b><span class="ow">owner · CISO</span></div>
+   <div class="dg"><span class="bx"><span class="ms" aria-hidden="true">person</span><span class="ms" aria-hidden="true">laptop</span><span class="cap">พนักงาน · staff</span></span><span><span class="ar r" style="display:block">- ข้อมูลลูกค้า · client data -▶ <b style="color:#111">▮</b><span class="cap">นโยบาย · policy</span></span><span class="ar" style="display:block">───── อนุมัติ · approved ─▶</span></span><span><span class="bx r" style="display:block;margin-bottom:6px"><span class="ms" aria-hidden="true">cloud</span>public bot</span><span class="bx" style="display:block"><span class="ms" aria-hidden="true">verified_user</span></span></span></div>
+   <p class="fix">Fix: เครื่องมือที่อนุมัติ + นโยบาย<span class="en">approved tools + policy</span></p></div>
+ </div>
+ <p class="close">ทุกความเสี่ยงต้องมีวิธีแก้และชื่อเจ้าของ<span class="en">Every risk gets a fix and a name.</span></p>
+ <p class="ill">ฉากในภาพเป็นตัวอย่าง · Illustrative scenes.</p>
+ <div class="ft">Md Nasir Ali<span>Zprox AI</span></div>
+</section>
+<p class="credit">ฉบับไทยตามโครงและสีของ "8 AI risks every CTO should own" โดย Md Nasir Ali / Zprox AI · ตัดรูปบุคคล โลโก้ และลิงก์โฆษณาออก · โครงภาพเป็นงานออกแบบของผู้ทำต้นฉบับ หากเผยแพร่ต่อควรคงเครดิตไว้</p>
+</main>
+
+</body>
+</html>

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#agentic-AI, #agentic-SDLC, #AI-architecture, #AI-governance]
-related: [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-20-supply-chain-ai-three-tiers]]
+related: [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-04-sdlc-to-adlc-artifact-chain]]
 ---
 
 # Traditional software vs agentic AI development — สิบมิติที่เปลี่ยน และสิ่งที่ไม่เปลี่ยน
@@ -117,6 +117,7 @@ related: [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-16-ai-agent-refer
 - [[2026-11-20-enterprise-agentops-security-observability-governance]] — ที่มาของคำ AgentOps ในคลัง โน้ตนี้ขยายเป็น 3 เสาที่จับต้องได้
 - [[2026-11-20-supply-chain-ai-three-tiers]] — การแยก traditional กับ agentic ในฝั่งพัฒนาซอฟต์แวร์
 - [[2026-11-23-ai-quality-engineering-lifecycle]] — ลงลึกมิติ QA: ใช้ AI ทั้งวงจรทดสอบ โดยให้ assertion ตัดสินและคนปล่อยงาน
+- [[2026-12-04-sdlc-to-adlc-artifact-chain]] — เทียบสองแบบเป็นสิบมิติ ภาพนี้เพิ่มสาย artifact เป็นแกน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

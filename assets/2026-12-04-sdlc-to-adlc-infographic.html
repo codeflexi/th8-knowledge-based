@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จาก SDLC สู่ ADLC · Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* split */
+.split { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.split .zone { font-size: 13px; font-weight: 600; letter-spacing: .05em; }
+.split .items { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.split .it { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 0 10px; padding: 6px 12px 6px 0; }
+.split .it + .it { padding-left: 12px; border-left: 1px solid var(--rule); }
+.split .it .ms { grid-row: 1 / 3; font-size: 32px; color: var(--zc); }
+.split .it b { color: var(--zc); }
+.split .it span { font-size: 14px; color: var(--muted); }
+.split .line { position: relative; border-top: 2px dashed var(--alert); margin-block: 14px 8px; }
+.split .line > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); background: var(--paper); padding: 0 12px; color: var(--alert); font-weight: 600; font-size: 14px; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) {
+  .split .items { grid-template-columns: minmax(0,1fr); }
+  .split .it, .split .it + .it { padding: 8px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .split .line > span { white-space: normal; text-align: center; width: max-content; max-width: 92%; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: handoffs by people vs a chain of committed files; the file chain is drawn as a loop that returns from production to intent */
+:root { --bg:#f6f8fc; --paper:#ffffff; --ink:#101a33; --muted:#59647a; --rule:#d7deea;
+  --a:#2357c9; --a-soft:#e4ebfb; --b:#14a0b4; --b-soft:#e0f4f7; --c:#5a6b8c; --c-soft:#eceff5; --alert:#c43d2f; --alert-soft:#fbe4e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0e1320; --paper:#161d2c; --ink:#e6ebf6; --muted:#9ba5ba; --rule:#2a3347;
+  --a:#7c9ef0; --a-soft:#1a2b55; --b:#5ccde0; --b-soft:#123a42; --c:#a8b5cf; --c-soft:#232c3d; --alert:#f08479; --alert-soft:#3d1c19; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0e1320; --paper:#161d2c; --ink:#e6ebf6; --muted:#9ba5ba; --rule:#2a3347;
+  --a:#7c9ef0; --a-soft:#1a2b55; --b:#5ccde0; --b-soft:#123a42; --c:#a8b5cf; --c-soft:#232c3d; --alert:#f08479; --alert-soft:#3d1c19; color-scheme: dark; }
+.en { display:block; font-size:.86em; color:var(--muted); font-weight:400 }
+.hero h1 .en { font-size:.5em; margin-top:6px }
+.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:14px }
+.side { border:1px solid var(--rule); border-radius:14px; padding:14px; background:var(--paper); display:grid; gap:10px; align-content:start }
+.side.ad { border:2px dashed var(--a) }
+.side h3 { margin:0; display:flex; gap:8px; align-items:center }
+.hand { display:grid; gap:6px; font-size:14px }
+.hand span { display:flex; gap:6px; align-items:center }
+.hand .w { color:var(--alert); font-size:12.5px; padding-left:28px }
+.chain { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
+.file { border:1px solid var(--b); border-radius:10px; padding:8px 10px; background:var(--b-soft); font-size:13.5px }
+.file code { font-weight:700; color:var(--a); font-size:14px; display:block; overflow-wrap:anywhere }
+.back { font-size:13px; color:var(--a); display:flex; gap:6px; align-items:center }
+@media (max-width:820px) { .two { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:460px) { .chain { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">Agentic SDLC · ถอดบทเรียน</p>
+ <h1>ADLC ส่งงานต่อกันด้วยไฟล์ ไม่ใช่ด้วยการประชุม<span class="en">From SDLC to ADLC: the chain of commits becomes the audit trail.</span></h1>
+ <p class="lead">ฉาก: แอปธนาคารโอนเงินช้าลง แบบเดิมรอส่งต่อกันหลายฝ่าย แบบใหม่สัญญาณเปิดงานเอง แล้วทุกขั้นทิ้งไฟล์ไว้<span class="en">Scene: a banking app's transfers slow down.</span> <span class="tag">ตัวอย่างสมมติ</span></p>
+ <div class="two">
+  <div class="side"><h3><span class="ms" aria-hidden="true">groups</span>SDLC · คนส่งต่อ</h3><p class="cap">เป็นเส้นตรง ส่งต่อผ่านคน ช้าเพราะออกแบบมาแบบนั้น<span class="en">Linear. Human hand-offs. Slow by design.</span></p>
+   <div class="hand"><span><span class="ms" aria-hidden="true">person</span>ความต้องการและวางแผน · Requirements</span><span class="w">รอประชุม</span><span><span class="ms" aria-hidden="true">person</span>สถาปัตย์และออกแบบ · Design</span><span class="w">รอส่งต่อ</span><span><span class="ms" aria-hidden="true">person</span>พัฒนา · Implementation</span><span class="w">รอ QA</span><span><span class="ms" aria-hidden="true">person</span>ทดสอบ · ปล่อย · ดูแล</span></div></div>
+  <div class="side ad"><h3><span class="ms" aria-hidden="true">smart_toy</span>ADLC · ไฟล์ส่งต่อ</h3><p class="cap">ต่อเนื่อง ขับด้วย artifact ทำมาเพื่อ agent<span class="en">Continuous. Artifact-driven. Built for agents.</span></p>
+   <div class="chain">
+    <div class="file"><code>intent.md</code>จะสร้างอะไร<span class="en">what to build</span></div>
+    <div class="file"><code>spec.md</code>ออกแบบ<span class="en">design & approach</span></div>
+    <div class="file"><code>plan.md</code>แผนลงมือ<span class="en">implementation plan</span></div>
+    <div class="file"><code>production signal</code>p95 สูง<span class="en">incident / metrics</span></div>
+    <div class="file"><code>review record</code>อนุมัติ + deploy<span class="en">approval & deploy</span></div>
+    <div class="file"><code>code + tests</code>ส่วนที่แก้<span class="en">the diff</span></div>
+   </div>
+   <span class="back"><span class="ms" aria-hidden="true">undo</span>สัญญาณจาก production เขียน intent.md ใหม่ วนกลับเข้าสาย<span class="en">A production alert writes a new intent.md.</span></span></div>
+ </div>
+</section>
+
+<section>
+ <h2>หกขั้นเปลี่ยนอย่างไร<span class="en">What changes at each stage</span></h2>
+ <div class="ledger">
+  <div class="r"><span class="dim">01 Plan</span><span class="from">คณะกรรมการ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ผู้เริ่มงานเขียน intent.md เอง<span class="en">originator writes intent.md</span></span></div>
+  <div class="r"><span class="dim">02 Design</span><span class="from">แยกความต้องการกับออกแบบ</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">รวมในเซสชันเดียว ตามนโยบายใน skills<span class="en">one session, policy as skills</span></span></div>
+  <div class="r"><span class="dim">03 Build</span><span class="from">ความรู้อยู่ในหัวคน</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">CLAUDE.md + guardrail เป็น hooks<span class="en">hooks, not habits</span></span></div>
+  <div class="r"><span class="dim">04 Test</span><span class="from">QA ปลายทาง</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">eval ต่อเนื่อง ทุกเซสชันตรวจงานตัวเอง<span class="en">continuous evals</span></span></div>
+  <div class="r"><span class="dim">05 Deploy</span><span class="from">อนุมัติตามขั้น</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">agent ตรวจ + คนตัดสินโค้ดสำคัญ<span class="en">human judgment for critical code</span></span></div>
+  <div class="r"><span class="dim">06 Maintain</span><span class="from">คนเปิดตั๋ว</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">alert เปิดรอบใหม่เอง<span class="en">no human starts it</span></span></div>
+ </div>
+</section>
+
+<section>
+ <h2>agent ทำ คนตัดสิน<span class="en">Agents do the work, people own the judgment</span></h2>
+ <div class="split">
+  <div class="zone" style="color:var(--a)">agent ทำ · Agent</div>
+  <div class="items" style="--zc:var(--a)">
+   <div class="it"><span class="ms" aria-hidden="true">description</span><b>ร่าง spec และแผน</b><span>Drafts spec and plan</span></div>
+   <div class="it"><span class="ms" aria-hidden="true">code</span><b>เขียนโค้ดและเทสต์</b><span>Builds code and tests</span></div>
+   <div class="it"><span class="ms" aria-hidden="true">fact_check</span><b>รัน eval ทุกรอบ</b><span>Runs evals every session</span></div>
+  </div>
+  <div class="line"><span><span class="ms" aria-hidden="true">gavel</span>เส้นอนุมัติ · Approval line</span></div>
+  <div class="zone">คนตัดสิน · People</div>
+  <div class="items" style="--zc:var(--ink)">
+   <div class="it"><span class="ms" aria-hidden="true">lightbulb</span><b>เขียนเจตนา</b><span>Writes the intent</span></div>
+   <div class="it"><span class="ms" aria-hidden="true">rule</span><b>ตั้งกติกาเป็นโค้ด</b><span>Encodes the guardrails</span></div>
+   <div class="it"><span class="ms" aria-hidden="true">verified_user</span><b>อนุมัติโค้ดสำคัญ</b><span>Approves critical code</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>ระวัง<span class="en">Watch out</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">help</span>ADLC ยังไม่ใช่มาตรฐาน</span><p>พบแต่โพสต์ LinkedIn ยังไม่มีเอกสารทางการ <span class="tag">ยังไม่ยืนยัน</span><span class="en">No official definition found.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">notification_important</span>alert เปิดงานล้นได้</span><p>ต้องมีเกณฑ์ว่าสัญญาณไหนควรเปิดรอบ <span class="tag">ความเห็น</span><span class="en">Filter which signals open a cycle.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>เทียบกับ waterfall ที่แย่สุด</span><p>ทีม agile หลายทีมไม่ได้ช้าแบบในภาพ<span class="en">The SDLC side is a worst case.</span></p></div>
+ </div>
+</section>
+
+<section>
+ <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ลองกับงานแก้หนึ่งชิ้น · Try it on one change</h3>
+  <div class="fields"><div class="fd"><span>intent.md (1 ย่อหน้า)</span>________</div><div class="fd"><span>เทสต์ที่รันอัตโนมัติ · Auto tests</span>________</div><div class="fd"><span>ใครอนุมัติ · Approver</span>________</div></div></div>
+</section>
+
+<section class="close">
+ <p class="q">การแก้ระบบครั้งล่าสุดของทีมคุณ ย้อนไปหาเหตุผลตั้งต้นได้ในกี่คลิก<span class="en">How many clicks from your last change back to why it started?</span></p>
+ <p class="src">ที่มา: AI Coach John (ProITBridge), "From SDLC to ADLC" (โพสต์ LinkedIn) · ฉากแอปธนาคารเป็นตัวอย่างสมมติ · ADLC ยังไม่พบนิยามทางการ</p>
+</section>
+</main>
+
+</body>
+</html>

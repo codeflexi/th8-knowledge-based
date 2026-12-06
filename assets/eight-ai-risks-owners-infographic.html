@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Risk Owners</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* Layout: the launch-review sheet itself — eight rows, each with risk, fix, owner and an empty "last tested" box.
+   Above it, the leak trace that opens the story (client A's contract → shared index → client B's answer) and its fix.
+   Below: inside the system vs around it, the test that proves each fix, cautions, close. Ink + signal red + steel blue. */
+:root{--bg:#f5f5f3;--paper:#ffffff;--ink:#17191c;--muted:#5d6166;--rule:#dcdcd8;
+ --a:#d0312d;--a-soft:#fbe5e3;--b:#2f5b8a;--b-soft:#e2ebf5;--c:#2f7a4f;--c-soft:#e1f1e7;--alert:#d0312d;--alert-soft:#fbe5e3}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#131416;--paper:#1c1e21;--ink:#eceef0;--muted:#a3a8ae;--rule:#33363a;
+ --a:#f0736c;--a-soft:#3d1f1d;--b:#8fb2dd;--b-soft:#1c2838;--c:#86c9a0;--c-soft:#18301f;--alert:#f0736c;--alert-soft:#3d1f1d; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#131416;--paper:#1c1e21;--ink:#eceef0;--muted:#a3a8ae;--rule:#33363a;
+ --a:#f0736c;--a-soft:#3d1f1d;--b:#8fb2dd;--b-soft:#1c2838;--c:#86c9a0;--c-soft:#18301f;--alert:#f0736c;--alert-soft:#3d1f1d; color-scheme: dark; }
+.en{display:block;font-size:.8em;color:var(--muted);font-weight:400;font-family:'Google Sans',system-ui,sans-serif}
+h1 .en{font-size:.5em;margin-top:8px;line-height:1.3}
+h2 .en{font-size:.6em;margin-top:2px}
+.trace{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);gap:6px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.nd{border:2px solid var(--ink);border-radius:10px;padding:10px;font-size:14px;text-align:center;background:var(--paper)}
+.nd .ms{font-size:28px;display:block;margin:0 auto 4px}
+.nd.bad{border-color:var(--a);background:var(--a-soft)}
+.ar{text-align:center;color:var(--a);font-weight:700}
+.ar .ms{font-size:28px}
+.fixrow{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--rule);padding-top:10px;margin-top:4px;font-size:14.5px}
+.fixrow b{color:var(--c)}
+.sheet{width:100%;border-collapse:collapse;background:var(--paper);font-size:14.5px}
+.sheet th{text-align:left;font-size:13px;color:var(--muted);padding:8px;border-bottom:2px solid var(--ink)}
+.sheet td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.sheet .n{font-weight:700;color:var(--a);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet td b{display:block}
+.sheet .own{display:inline-block;border:1.5px solid var(--b);color:var(--b);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.sheet .grp td{background:var(--bg);font-size:13px;font-weight:700;color:var(--muted);padding:6px 8px}
+.sheet .tst{font-size:13.5px;color:var(--muted)}
+.box{display:inline-block;width:92px;height:24px;border:1.5px dashed var(--muted);border-radius:6px;vertical-align:middle}
+.scroll{overflow-x:auto}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side{border-top:4px solid var(--sc);background:var(--paper);border-radius:0 0 12px 12px;padding:14px 16px;border-left:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.side h3{margin:0 0 6px;font-size:17px}
+.side p{margin:0 0 8px;font-size:14.5px}
+.side ul{margin:0;padding-left:18px;font-size:14px}
+.warns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.warn{border:1px solid var(--alert);background:var(--alert-soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.warn b{display:block;color:var(--alert);margin-bottom:4px}
+.close{border-top:2px solid var(--ink);padding-top:14px;font-size:17px}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:12px}
+@media(max-width:760px){.trace{grid-template-columns:minmax(0,1fr)}.ar .ms{transform:rotate(90deg)}.split,.warns{grid-template-columns:minmax(0,1fr)}
+ .sheet thead{display:none}.sheet tr{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--rule)}.sheet td{border:0;padding:2px 0}.sheet td:first-child{grid-row:span 4}.sheet .grp{display:block}.sheet .grp td{display:block}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">AI risk · Ownership · Launch review</p>
+ <h1>แปดความเสี่ยง AI ทุกข้อต้องมีวิธีแก้และชื่อเจ้าของ<span class="en">Eight AI risks: every one gets a fix and a name</span></h1>
+ <p class="lead">บริษัทซอฟต์แวร์ไทยขาย AI ผู้ช่วยตอบคำถามสัญญาให้ลูกค้าหลายราย วันหนึ่งคำตอบถูก แต่ในอ้างอิงมีสัญญาของลูกค้าอีกรายติดมา <span class="tag">ตัวอย่างสมมติ</span><span class="en">The answer was accurate. The data leak was real. Who owns the fix?</span></p>
+ <div class="trace">
+  <div class="nd bad"><span class="ms" aria-hidden="true">description</span>สัญญาของลูกค้า ก<span class="en">Client A's contract</span></div>
+  <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+  <div class="nd"><span class="ms" aria-hidden="true">database</span>index ค้นหาเดียว รวมทุกลูกค้า<span class="en">One shared search index</span></div>
+  <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+  <div class="nd bad"><span class="ms" aria-hidden="true">chat</span>คำตอบให้ลูกค้า ข อ้างสัญญา ก<span class="en">Client B's answer cites A</span></div>
+  <div class="fixrow"><span class="ms" aria-hidden="true" style="color:var(--c)">build</span><b>วิธีแก้ · Fix</b>หนึ่ง index ต่อลูกค้า และเช็กสิทธิ์ก่อนดึงเอกสาร<span class="own" style="border:1.5px solid var(--b);color:var(--b);border-radius:999px;padding:2px 10px;font-size:13px">owner · Platform</span></div>
+ </div>
+ <p class="cap">คำช่วยจำ: แปดเสี่ยง แปดเจ้าของ · ในระบบสี่ รอบระบบสี่ · ทดสอบล่าสุดเมื่อไร · Eight risks, eight owners, one question</p>
+</section>
+
+<section>
+ <h2>ใบทบทวนก่อนเปิดตัว<span class="en">The launch-review sheet</span></h2>
+ <p>ทุกแถวต้องมีชื่อเจ้าของและวันที่ทดสอบล่าสุด ช่องวันที่เว้นไว้ให้กรอก<span class="en">Every row needs an owner and the date it was last tested. The date boxes are left for you to fill.</span></p>
+ <div class="scroll"><table class="sheet">
+  <thead><tr><th>#</th><th>ความเสี่ยง · Risk</th><th>วิธีแก้ · Fix</th><th>เจ้าของ</th><th>ทดสอบด้วย · Test</th><th>ล่าสุด</th></tr></thead>
+  <tbody>
+  <tr class="grp"><td colspan="6">ในตัวระบบ · Inside the system</td></tr>
+  <tr><td class="n">01</td><td><b>คำสั่งแอบแฝง</b>Prompt injection</td><td>กรองขาเข้า ถือเอกสารอัปโหลดว่าไม่น่าไว้ใจ ให้เครื่องมืออ่านอย่างเดียว</td><td><span class="own">Security</span></td><td class="tst">เอกสารที่ซ่อนคำสั่ง</td><td><span class="box"></span></td></tr>
+  <tr><td class="n">02</td><td><b>ข้อมูลรั่วข้ามลูกค้า</b>Client data leak</td><td>หนึ่ง index ต่อลูกค้า เช็กสิทธิ์ก่อนดึง</td><td><span class="own">Platform</span></td><td class="tst">ค้นข้ามลูกค้า ต้องได้ศูนย์</td><td><span class="box"></span></td></tr>
+  <tr><td class="n">03</td><td><b>คำตอบที่แต่งขึ้น</b>Wrong answer</td><td>บังคับอ้างอิง คนตรวจคำตอบสำคัญก่อนถึงลูกค้า</td><td><span class="own">Delivery</span></td><td class="tst">สุ่มตรวจอ้างอิง</td><td><span class="box"></span></td></tr>
+  <tr><td class="n">04</td><td><b>โมเดลเปลี่ยนเงียบ</b>Silent model swap</td><td>ล็อกเวอร์ชัน ทดสอบด้วยคำถามจริงก่อนเปลี่ยน</td><td><span class="own">Platform</span></td><td class="tst">eval ก่อนอัปเกรด</td><td><span class="box"></span></td></tr>
+  <tr class="grp"><td colspan="6">รอบระบบ · Around the system</td></tr>
+  <tr><td class="n">05</td><td><b>ผู้ให้บริการล่ม</b>Vendor outage</td><td>gateway และผู้ให้บริการรายที่สอง</td><td><span class="own">CTO</span></td><td class="tst">ซ้อมสลับ (failover drill)</td><td><span class="box"></span></td></tr>
+  <tr><td class="n">06</td><td><b>ค่าใช้จ่ายบานปลาย</b>Runaway cost</td><td>งบและแจ้งเตือนต่อลูกค้า เพดานลองซ้ำของ agent</td><td><span class="own">Finance</span></td><td class="tst">แจ้งเตือนงบดังจริง</td><td><span class="box"></span></td></tr>
+  <tr><td class="n">07</td><td><b>ลิขสิทธิ์และใบอนุญาต</b>IP &amp; licence</td><td>ตรวจใบอนุญาตโมเดลและข้อมูล เขียนสิทธิ์ในผลงานลงสัญญา</td><td><span class="own">Legal</span></td><td class="tst">ทบทวนสัญญาลูกค้า</td><td><span class="box"></span></td></tr>
+  <tr><td class="n">08</td><td><b>Shadow AI</b>พนักงานใช้ AI สาธารณะ</td><td>ให้เครื่องมือที่อนุมัติ และกติกาว่าข้อมูลลูกค้าใส่ได้แค่ไหน</td><td><span class="own">CISO</span></td><td class="tst">สำรวจการใช้เครื่องมือ</td><td><span class="box"></span></td></tr>
+  </tbody></table></div>
+ <p class="cap">วิธีทดสอบบางข้อเป็นตัวอย่างที่เราเติมจากโพสต์ · Some test examples are ours, drawn from the post.</p>
+</section>
+
+<section>
+ <h2>ครึ่งหนึ่งไม่ใช่งานของทีมไอที<span class="en">Half of the owners sit outside engineering</span></h2>
+ <div class="split">
+  <div class="side" style="--sc:var(--a)"><h3>ในตัวระบบ · Inside</h3><p>สิ่งที่โมเดลอ่าน ค้น และตอบ<span class="en">What the model reads, retrieves and answers.</span></p><ul><li>เจ้าของ: Security · Platform · Delivery</li><li>ในฉากของเรา: แยก index และล็อกเวอร์ชันโมเดลก่อนเปิดลูกค้ารายใหม่</li></ul></div>
+  <div class="side" style="--sc:var(--b)"><h3>รอบระบบ · Around</h3><p>ผู้ให้บริการ เงิน สัญญา และพฤติกรรมพนักงาน<span class="en">Vendors, money, contracts and staff behaviour.</span></p><ul><li>เจ้าของ: CTO · Finance · Legal · CISO</li><li>ในฉากของเรา: agent วนลองซ้ำทั้งคืน บิลลูกค้ารายเดียวเกินงบ</li></ul></div>
+ </div>
+</section>
+
+<section>
+ <h2>ระวังก่อนเอาไปใช้<span class="en">Before you use it</span></h2>
+ <div class="warns">
+  <div class="warn"><b>ฉากและ ×20 เป็นตัวอย่าง</b>ภาพมาจากบริษัทที่ขายบริการ AI และระบุเองว่าเป็นฉากสมมติ<span class="en">Illustrative scenes from a vendor; ×20 is not a statistic.</span></div>
+  <div class="warn"><b>ภาพไม่มีความเสี่ยงจากการกระทำของ agent</b>เช่น ส่งอีเมลหรือแก้ข้อมูลเกินสิทธิ์ ควรเพิ่มเป็นข้อที่เก้า (ความเห็น)<span class="en">Agent actions beyond their rights are missing; add a ninth row.</span></div>
+ </div>
+</section>
+
+<section>
+ <p class="close">ก่อนเปิดตัว ถามเจ้าของแต่ละข้อหนึ่งคำถาม: "ทดสอบครั้งล่าสุดเมื่อไร"<span class="en">At the launch review, ask each owner one question: "When did we last test this?"</span></p>
+</section>
+
+<p class="foot">ที่มา: "8 AI risks every CTO should own" (Md Nasir Ali / Zprox AI) · เทียบกับ OWASP Top 10 for LLM Applications 2025 (LLM01, LLM02, LLM08, LLM09, LLM10) · ฉากบริษัทซอฟต์แวร์เป็นตัวอย่างสมมติ · บันทึก 2 ธ.ค. 2026</p>
+</main>
+
+</body>
+</html>

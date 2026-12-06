@@ -1,0 +1,865 @@
+{
+ "organisation": "ธนาคารพาณิชย์ไทยแบบครบวงจร (ตัวอย่าง)",
+ "as_of": "2026-12-03",
+ "scale_note": "maturity 1-5 (Initial..Optimising), importance 1-5 against this period's goals; all scores ตัวอย่าง",
+ "goals": [
+  {
+   "id": "O1",
+   "name": "โตสินเชื่อ SME ผ่านช่องทางดิจิทัล",
+   "measure": "ยอดสินเชื่อ SME ใหม่ที่อนุมัติผ่านดิจิทัล (ต้องกำหนดเป้า)",
+   "source": "ตัวอย่าง"
+  },
+  {
+   "id": "O2",
+   "name": "ลดความเสียหายจากบัญชีม้าและการหลอกโอนเงิน",
+   "measure": "มูลค่าความเสียหายจากการฉ้อโกงต่อเดือน (ต้องวัด baseline)",
+   "source": "ตัวอย่าง"
+  },
+  {
+   "id": "O3",
+   "name": "คุมคุณภาพหนี้",
+   "measure": "NPL ratio และสินเชื่อที่ค้างชำระ 30+ วัน (ต้องกำหนดเป้า)",
+   "source": "ตัวอย่าง"
+  },
+  {
+   "id": "O4",
+   "name": "ลดต้นทุนการดำเนินงาน",
+   "measure": "cost-to-income ratio (ต้องกำหนดเป้า)",
+   "source": "ตัวอย่าง"
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "A1",
+   "l1": "Strategy",
+   "name": "Strategy & Business Planning",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CEO office",
+   "foundation": false
+  },
+  {
+   "id": "A2",
+   "l1": "Strategy",
+   "name": "Product & Proposition Management",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O1"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าผลิตภัณฑ์",
+   "foundation": false
+  },
+  {
+   "id": "A3",
+   "l1": "Strategy",
+   "name": "Customer & Market Insight",
+   "importance": 4,
+   "current": 2,
+   "target": 4,
+   "goals": [
+    "O1"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าการตลาด",
+   "foundation": false
+  },
+  {
+   "id": "A4",
+   "l1": "Strategy",
+   "name": "Brand & Marketing",
+   "importance": 2,
+   "current": 3,
+   "target": 3,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าการตลาด",
+   "foundation": false
+  },
+  {
+   "id": "B1",
+   "l1": "Customer & Channel",
+   "name": "Customer Onboarding & KYC",
+   "importance": 5,
+   "current": 3,
+   "target": 5,
+   "goals": [
+    "O1",
+    "O2"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าปฏิบัติการ",
+   "foundation": false
+  },
+  {
+   "id": "B2",
+   "l1": "Customer & Channel",
+   "name": "Customer Relationship Management",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O1"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจ SME",
+   "foundation": false
+  },
+  {
+   "id": "B3",
+   "l1": "Customer & Channel",
+   "name": "Channel Management",
+   "importance": 4,
+   "current": 4,
+   "target": 5,
+   "goals": [
+    "O1",
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าช่องทาง",
+   "foundation": false
+  },
+  {
+   "id": "B4",
+   "l1": "Customer & Channel",
+   "name": "Customer Service & Complaints",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O2"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าบริการลูกค้า",
+   "foundation": false
+  },
+  {
+   "id": "B5",
+   "l1": "Customer & Channel",
+   "name": "Sales Management",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O1"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจ SME",
+   "foundation": false
+  },
+  {
+   "id": "C1",
+   "l1": "Deposits & Cards",
+   "name": "Deposit Account Management",
+   "importance": 4,
+   "current": 4,
+   "target": 4,
+   "goals": [
+    "O2"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าปฏิบัติการ",
+   "foundation": false
+  },
+  {
+   "id": "C2",
+   "l1": "Deposits & Cards",
+   "name": "Corporate Cash Management",
+   "importance": 2,
+   "current": 3,
+   "target": 3,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจองค์กร",
+   "foundation": false
+  },
+  {
+   "id": "C3",
+   "l1": "Deposits & Cards",
+   "name": "Card Management",
+   "importance": 2,
+   "current": 4,
+   "target": 4,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจบัตร",
+   "foundation": false
+  },
+  {
+   "id": "D1",
+   "l1": "Lending",
+   "name": "Loan Origination",
+   "importance": 5,
+   "current": 2,
+   "target": 5,
+   "goals": [
+    "O1",
+    "O3"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าสินเชื่อ SME",
+   "foundation": false
+  },
+  {
+   "id": "D2",
+   "l1": "Lending",
+   "name": "Collateral Management",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O1"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าสินเชื่อ SME",
+   "foundation": false
+  },
+  {
+   "id": "D3",
+   "l1": "Lending",
+   "name": "Loan Servicing",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าปฏิบัติการ",
+   "foundation": false
+  },
+  {
+   "id": "D4",
+   "l1": "Lending",
+   "name": "Collections & Recovery",
+   "importance": 5,
+   "current": 2,
+   "target": 4,
+   "goals": [
+    "O3"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าติดตามหนี้",
+   "foundation": false
+  },
+  {
+   "id": "D5",
+   "l1": "Lending",
+   "name": "Credit Portfolio Management",
+   "importance": 5,
+   "current": 3,
+   "target": 5,
+   "goals": [
+    "O3"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CRO",
+   "foundation": false
+  },
+  {
+   "id": "D6",
+   "l1": "Lending",
+   "name": "Trade Finance",
+   "importance": 2,
+   "current": 3,
+   "target": 3,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจองค์กร",
+   "foundation": false
+  },
+  {
+   "id": "E1",
+   "l1": "Payments",
+   "name": "Domestic Payment Processing",
+   "importance": 4,
+   "current": 4,
+   "target": 5,
+   "goals": [
+    "O2",
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจชำระเงิน",
+   "foundation": false
+  },
+  {
+   "id": "E2",
+   "l1": "Payments",
+   "name": "Clearing & Settlement",
+   "importance": 2,
+   "current": 4,
+   "target": 4,
+   "goals": [
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าปฏิบัติการ",
+   "foundation": false
+  },
+  {
+   "id": "E3",
+   "l1": "Payments",
+   "name": "Cross-border Payments",
+   "importance": 2,
+   "current": 3,
+   "target": 3,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจชำระเงิน",
+   "foundation": false
+  },
+  {
+   "id": "E4",
+   "l1": "Payments",
+   "name": "Merchant Acquiring",
+   "importance": 2,
+   "current": 3,
+   "target": 3,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจชำระเงิน",
+   "foundation": false
+  },
+  {
+   "id": "F1",
+   "l1": "Treasury & Wealth",
+   "name": "Treasury & Balance Sheet Management",
+   "importance": 2,
+   "current": 4,
+   "target": 4,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CFO",
+   "foundation": false
+  },
+  {
+   "id": "F2",
+   "l1": "Treasury & Wealth",
+   "name": "Trading & Markets",
+   "importance": 1,
+   "current": 4,
+   "target": 4,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าตลาดเงิน",
+   "foundation": false
+  },
+  {
+   "id": "F3",
+   "l1": "Treasury & Wealth",
+   "name": "Wealth & Investment Services",
+   "importance": 2,
+   "current": 3,
+   "target": 3,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าธุรกิจ wealth",
+   "foundation": false
+  },
+  {
+   "id": "G1",
+   "l1": "Risk & Compliance",
+   "name": "Enterprise Risk Management",
+   "importance": 4,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O3"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CRO",
+   "foundation": false
+  },
+  {
+   "id": "G2",
+   "l1": "Risk & Compliance",
+   "name": "Financial Crime Management",
+   "importance": 5,
+   "current": 2,
+   "target": 5,
+   "goals": [
+    "O2"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าป้องกันทุจริต",
+   "foundation": false
+  },
+  {
+   "id": "G3",
+   "l1": "Risk & Compliance",
+   "name": "Regulatory Compliance",
+   "importance": 4,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O2"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CCO",
+   "foundation": false
+  },
+  {
+   "id": "G4",
+   "l1": "Risk & Compliance",
+   "name": "Regulatory & Risk Reporting",
+   "importance": 3,
+   "current": 4,
+   "target": 4,
+   "goals": [
+    "O3"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CRO",
+   "foundation": false
+  },
+  {
+   "id": "G5",
+   "l1": "Risk & Compliance",
+   "name": "Internal Audit & Assurance",
+   "importance": 2,
+   "current": 3,
+   "target": 3,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "หัวหน้าตรวจสอบภายใน",
+   "foundation": false
+  },
+  {
+   "id": "H1",
+   "l1": "Enterprise Support",
+   "name": "Finance & Accounting",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CFO",
+   "foundation": false
+  },
+  {
+   "id": "H2",
+   "l1": "Enterprise Support",
+   "name": "Procurement & Third-party Management",
+   "importance": 3,
+   "current": 2,
+   "target": 3,
+   "goals": [
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CFO",
+   "foundation": false
+  },
+  {
+   "id": "H3",
+   "l1": "Enterprise Support",
+   "name": "Workforce Management",
+   "importance": 3,
+   "current": 2,
+   "target": 4,
+   "goals": [
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CHRO",
+   "foundation": false
+  },
+  {
+   "id": "I1",
+   "l1": "Data & Technology",
+   "name": "Data Management & Governance",
+   "importance": 5,
+   "current": 2,
+   "target": 4,
+   "goals": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CDO",
+   "foundation": true
+  },
+  {
+   "id": "I2",
+   "l1": "Data & Technology",
+   "name": "Analytics & AI Management",
+   "importance": 4,
+   "current": 2,
+   "target": 4,
+   "goals": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CDO",
+   "foundation": false
+  },
+  {
+   "id": "I3",
+   "l1": "Data & Technology",
+   "name": "Technology Service Management",
+   "importance": 4,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O4"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CIO",
+   "foundation": false
+  },
+  {
+   "id": "I4",
+   "l1": "Data & Technology",
+   "name": "Cyber & Information Security",
+   "importance": 4,
+   "current": 3,
+   "target": 4,
+   "goals": [
+    "O2"
+   ],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CISO",
+   "foundation": false
+  },
+  {
+   "id": "I5",
+   "l1": "Data & Technology",
+   "name": "Business Continuity & Resilience",
+   "importance": 3,
+   "current": 3,
+   "target": 4,
+   "goals": [],
+   "label": "ตัวอย่าง",
+   "confirm_by": "CRO",
+   "foundation": false
+  }
+ ],
+ "value_streams": [
+  {
+   "id": "VS1",
+   "name": "เปิดบัญชี",
+   "goals": [
+    "O1",
+    "O2"
+   ],
+   "stages": [
+    {
+     "id": "S1",
+     "name": "สมัคร",
+     "capabilities": [
+      "B3"
+     ]
+    },
+    {
+     "id": "S2",
+     "name": "ยืนยันตัวตนและคัดกรอง",
+     "capabilities": [
+      "B1",
+      "G2",
+      "I1"
+     ]
+    },
+    {
+     "id": "S3",
+     "name": "บัญชีพร้อมใช้",
+     "capabilities": [
+      "C1"
+     ]
+    },
+    {
+     "id": "S4",
+     "name": "ใช้งาน 90 วันแรก",
+     "capabilities": [
+      "G2",
+      "I2",
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VS2",
+   "name": "ขอสินเชื่อถึงรับเงิน (SME)",
+   "goals": [
+    "O1",
+    "O3"
+   ],
+   "stages": [
+    {
+     "id": "S1",
+     "name": "ยื่นคำขอ",
+     "capabilities": [
+      "B3",
+      "B5"
+     ]
+    },
+    {
+     "id": "S2",
+     "name": "พิจารณาสินเชื่อ",
+     "capabilities": [
+      "D1",
+      "I1",
+      "I2",
+      "A3"
+     ]
+    },
+    {
+     "id": "S3",
+     "name": "วางหลักประกัน",
+     "capabilities": [
+      "D2"
+     ]
+    },
+    {
+     "id": "S4",
+     "name": "รับเงิน",
+     "capabilities": [
+      "D3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VS3",
+   "name": "ชำระเงิน",
+   "goals": [
+    "O2",
+    "O4"
+   ],
+   "stages": [
+    {
+     "id": "S1",
+     "name": "สั่งโอน",
+     "capabilities": [
+      "B3",
+      "E1"
+     ]
+    },
+    {
+     "id": "S2",
+     "name": "คัดกรองธุรกรรม",
+     "capabilities": [
+      "G2",
+      "I2"
+     ]
+    },
+    {
+     "id": "S3",
+     "name": "ชำระดุล",
+     "capabilities": [
+      "E2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VS4",
+   "name": "ติดตามหนี้",
+   "goals": [
+    "O3"
+   ],
+   "stages": [
+    {
+     "id": "S1",
+     "name": "เตือนล่วงหน้า",
+     "capabilities": [
+      "D5",
+      "I2"
+     ]
+    },
+    {
+     "id": "S2",
+     "name": "ติดตามและปรับโครงสร้าง",
+     "capabilities": [
+      "D4"
+     ]
+    },
+    {
+     "id": "S3",
+     "name": "ตั้งสำรองและรายงาน",
+     "capabilities": [
+      "D5",
+      "G4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VS5",
+   "name": "ร้องเรียนถึงปิดเรื่อง",
+   "goals": [
+    "O2"
+   ],
+   "stages": [
+    {
+     "id": "S1",
+     "name": "แจ้งเรื่อง",
+     "capabilities": [
+      "B4",
+      "B3"
+     ]
+    },
+    {
+     "id": "S2",
+     "name": "สอบสวน",
+     "capabilities": [
+      "G2",
+      "B4"
+     ]
+    },
+    {
+     "id": "S3",
+     "name": "ปิดเรื่องและรายงาน",
+     "capabilities": [
+      "G3"
+     ]
+    }
+   ]
+  }
+ ],
+ "solutions": [
+  {
+   "id": "SOL1",
+   "name": "คะแนนความเสี่ยงบัญชีม้าตอนเปิดบัญชี",
+   "capabilities": [
+    "B1",
+    "G2",
+    "I1"
+   ],
+   "level": "rules",
+   "effort": "กลาง",
+   "risk": "ลูกค้าดีถูกส่งตรวจเพิ่มจนเลิกสมัคร",
+   "performed_by": "ระบบ+คน"
+  },
+  {
+   "id": "SOL2",
+   "name": "เฝ้าดูพฤติกรรมบัญชีใหม่ 90 วันแรก",
+   "capabilities": [
+    "G2",
+    "I2"
+   ],
+   "level": "rules",
+   "effort": "กลาง",
+   "risk": "alert มากเกินกว่าทีมสอบสวนรับได้",
+   "performed_by": "ระบบ+คน"
+  },
+  {
+   "id": "SOL3",
+   "name": "ผู้ช่วยสรุปเคสให้เจ้าหน้าที่สอบสวน",
+   "capabilities": [
+    "G2",
+    "I2"
+   ],
+   "level": "copilot",
+   "effort": "เล็ก",
+   "risk": "สรุปผิดแล้วคนเชื่อตาม",
+   "performed_by": "คน+agent"
+  },
+  {
+   "id": "SOL4",
+   "name": "รหัสลูกค้าเดียวและข้อมูลอุปกรณ์ที่ใช้ร่วมกัน (ส่วนของ VS1)",
+   "capabilities": [
+    "I1"
+   ],
+   "level": "data",
+   "effort": "กลาง",
+   "risk": "ข้อมูลส่วนบุคคล ต้องมีฐาน PDPA",
+   "performed_by": "ระบบ"
+  }
+ ],
+ "pilots": [
+  {
+   "id": "P1",
+   "name": "คัดกรองบัญชีม้าตอนเปิดบัญชี",
+   "goals": [
+    "O2",
+    "O1"
+   ],
+   "capabilities": [
+    "B1",
+    "G2"
+   ],
+   "solution": "SOL1",
+   "value_stream": "VS1",
+   "stages": [
+    "S2"
+   ],
+   "scope": "เปิดบัญชีผ่าน mobile app ช่องทางเดียว · 4 สัปดาห์แรก shadow mode (ให้คะแนนแต่ไม่บล็อก) แล้วจึงใช้จริง",
+   "kpis": [
+    {
+     "name": "% บัญชีม้าที่ยืนยันแล้วซึ่งถูกจับได้ตอนเปิด",
+     "baseline": "ต้องวัดก่อน",
+     "target": "สูงกว่า baseline อย่างมีนัย (ตัวอย่าง)",
+     "label": "ตัวอย่าง"
+    },
+    {
+     "name": "% ลูกค้าดีที่ถูกส่งตรวจเพิ่ม (guardrail)",
+     "baseline": "ต้องวัดก่อน",
+     "target": "ไม่เกินเพดานที่ตกลงก่อนเริ่ม (ตัวอย่าง)",
+     "label": "ตัวอย่าง"
+    },
+    {
+     "name": "% สมัครเสร็จของลูกค้าดี (guardrail)",
+     "baseline": "ต้องวัดก่อน",
+     "target": "ไม่ลดลงจาก baseline (ตัวอย่าง)",
+     "label": "ตัวอย่าง"
+    }
+   ],
+   "if_pass": "ขยายไปทุกช่องทางเปิดบัญชี",
+   "weeks": 10
+  },
+  {
+   "id": "P2",
+   "name": "เฝ้าดูบัญชีใหม่ 90 วันแรกพร้อมผู้ช่วยสรุปเคส",
+   "goals": [
+    "O2"
+   ],
+   "capabilities": [
+    "G2",
+    "I2"
+   ],
+   "solution": "SOL2",
+   "value_stream": "VS1",
+   "stages": [
+    "S4"
+   ],
+   "scope": "บัญชีที่เปิดใหม่ในช่วง pilot ทั้งหมด · ทีมสอบสวน 1 ทีม · ระงับบัญชีเป็นการตัดสินของคนเท่านั้น",
+   "kpis": [
+    {
+     "name": "เวลาจากสัญญาณแรกถึงระงับบัญชี",
+     "baseline": "ต้องวัดก่อน",
+     "target": "สั้นลงจาก baseline (ตัวอย่าง)",
+     "label": "ตัวอย่าง"
+    },
+    {
+     "name": "% alert ที่เป็นเคสจริง",
+     "baseline": "ต้องวัดก่อน",
+     "target": "ตกลงก่อนเริ่ม (ตัวอย่าง)",
+     "label": "ตัวอย่าง"
+    },
+    {
+     "name": "% บัญชีที่ระงับแล้วถูกปลดเพราะระงับผิด (guardrail)",
+     "baseline": "ต้องวัดก่อน",
+     "target": "ไม่เกินเพดานที่ตกลง (ตัวอย่าง)",
+     "label": "ตัวอย่าง"
+    }
+   ],
+   "if_pass": "ขยายช่วงเฝ้าดูและเชื่อมกับ VS3 ชำระเงิน",
+   "weeks": 12
+  }
+ ]
+}

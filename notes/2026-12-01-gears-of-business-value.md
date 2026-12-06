@@ -156,6 +156,9 @@ tags: [#business-architecture, #BPM, #strategy, #value-realization, #capability-
 - [[hub-enterprise-architecture]]
 
 ---
+- [[2026-12-02-agile-bpm-framework]] — เส้นโยงเป้าธุรกิจ → value stream → กระบวนการ → capability ตรงกับเฟืองในโน้ตนั้น
+- [[2026-12-03-human-ai-organization-capability-not-value]] — เฟืองไหนหลวมก็ส่งคุณค่าไม่ได้ ตรงกับข้อ 2 เร่งงานย่อยไม่ช่วยทั้งเส้น
+- [[2026-12-03-who-defines-value-stakeholders]] — value proposition ต้องโยงกับ strategic objectives ก่อนลงไปที่ value stream
 
 ## ภาคผนวก
 

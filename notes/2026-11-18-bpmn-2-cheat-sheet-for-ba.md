@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#BPMN, #business-analysis, #process-modeling, #requirements, #banking]
-related: [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-23-gartner-boat-orchestration]]
+related: [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-02-agile-bpm-framework]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
 ---
 
 # BPMN 2.0 สำหรับ BA — ภาษาภาพกลางที่ธุรกิจกับ IT อ่านกระบวนการเดียวกันได้
@@ -145,6 +145,8 @@ related: [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-13-bu
 - [[2026-11-13-strategy-to-capability-map]] — ลำดับจากกลยุทธ์ลงไปถึงกระบวนการ
 - [[2026-11-19-value-stream-in-enterprise-architecture]] — ลงรายละเอียด process ใต้แต่ละ stage
 - [[2026-11-23-gartner-boat-orchestration]] — สัญลักษณ์ BPMN ที่ใช้วาด BOAT Core และจุดผิดที่พบบ่อย
+- [[2026-12-02-agile-bpm-framework]] — ขั้น Model ใช้ BPMN วาดเท่าที่รอบนี้ต้องใช้
+- [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — วาด AS-IS/TO-BE และวงปรับปรุงที่ไม่เป็นน้ำตก
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

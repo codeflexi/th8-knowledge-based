@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#AI-agent, #model-routing, #LLM, #AI-governance, #cost]
-related: [[2026-11-17-enterprise-context-fabric]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-20-supply-chain-ai-three-tiers]]
+related: [[2026-11-17-enterprise-context-fabric]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-01-what-is-agentic-ai-loop]]
 ---
 
 # Decision model + LLM — ตัดสินเร็วก่อน ใช้เหตุผลลึกเฉพาะที่คุ้ม
@@ -93,6 +93,7 @@ User request → Context + business state → Decision layer (Intent · Risk · 
 - [[2026-11-18-ai-governance-architecture-discipline]] — แยกกติกา (decision model) ออกจาก LLM เพื่อให้อธิบายได้
 - [[2026-11-19-decision-architecture-strategic-capability]] — Decision Models ในรูปกติกา + LLM
 - [[2026-11-20-supply-chain-ai-three-tiers]] — หลักเดียวกับข้อ "Traditional AI ดีที่สุดเมื่อคู่กับ audited skills": ให้โมเดลตัดสินใจ/คำนวณ แล้ว LLM อธิบาย
+- [[2026-12-01-what-is-agentic-ai-loop]] — ขั้นประเมินใช้กติกาตัดสินร่วมกับ LLM ได้
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

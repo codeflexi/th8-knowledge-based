@@ -175,6 +175,10 @@ tags: [#agentic-AI, #AI-governance, #automation, #human-in-the-loop]
 - [[2026-11-23-zero-trust-ai-agents-reference]] — งานที่ต้องให้คนอนุมัติเสมอ
 
 ---
+- [[2026-12-02-agent-evolution-mcp-api-identity]] — persistent agent ในภาพ 2 คือ loop แบบ scheduled และ event-driven
+- [[2026-12-03-enterprise-ready-ai-agent]] — ยิ่ง loop อัตโนมัติมาก วง Monitoring และ Human Oversight ยิ่งต้องแน่น
+- [[2026-12-03-agent-delegation-architecture]] — loop แบบ event-driven ต้องมีการส่งงานต่อที่คุมสิทธิ์
+- [[2026-12-04-six-agent-design-patterns]] — รูปแบบที่ 5 และ 6 คือวงรอบตรวจ-แก้ และวงรอบวางแผน-ทำ-ดูผล
 
 ## ภาคผนวก
 

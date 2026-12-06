@@ -5,7 +5,7 @@ source_date: unknown (ยังอ้าง GPT-4.1 และ Semantic Kernel)
 captured: 2026-11-23
 type: infographic
 tags: [#ai-architecture, #ai-agents, #system-design, #mcp, #orchestration]
-related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-gartner-boat-orchestration]], [[2026-11-20-ai-agent-cost-context-engineering]]
+related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-gartner-boat-orchestration]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-04-ai-enabled-ea-practice]]
 ---
 
 # สถาปัตยกรรม AI Agent ระดับองค์กร 7 ชั้น — LLM ให้ความฉลาด สถาปัตยกรรมรอบมันให้ความน่าเชื่อถือ
@@ -115,6 +115,7 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-23-nine-ai-co
 - [[2026-11-23-kafka-llm-event-driven-backbone]] — Kafka ในชั้น infrastructure สำหรับงานปริมาณมาก
 - [[2026-11-23-gartner-boat-orchestration]] — BOAT ขยายชั้น orchestration ด้วย BPMN และ DMN
 - [[2026-11-20-ai-agent-cost-context-engineering]] — cost & performance cross-cutting แบบละเอียด
+- [[2026-12-04-ai-enabled-ea-practice]] — สถาปัตยกรรมเจ็ดชั้นเหมือนกัน แต่โน้ตนั้นมองจาก agent ส่วนภาพ 2 มองจาก EA
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

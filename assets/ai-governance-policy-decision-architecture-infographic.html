@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>นโยบายสู่หลักฐาน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* cbars */
+.cbars { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px; display: grid; gap: 8px; }
+.cbars .row { display: grid; grid-template-columns: 76px minmax(0,1fr) 54px; gap: 10px; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cbars .t { height: 16px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+.cbars .t i { display: block; height: 100%; background: var(--a); }
+.cbars .row.end .t i { background: var(--alert); }
+.cbars .row.end b { color: var(--alert); }
+@media (max-width: 640px) {
+  .cbars .row { grid-template-columns: 62px minmax(0,1fr) 48px; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: one car-insurance claim traced through six governance layers (control + evidence each), then classify-by-use-case ledger, override-rate bars, eight EDA blocks, decision evidence lifecycle, maturity route */
+:root{--bg:#f5f5f8;--paper:#fff;--ink:#15172a;--muted:#585c70;--rule:#d9dbe5;
+ --a:#5b3fc4;--a-soft:#ece8fb;--b:#1b7a5a;--b-soft:#e1f2ea;--c:#b0640f;--c-soft:#fbeedd;--alert:#b3261e;--alert-soft:#fbe7e5}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111220;--paper:#1a1c2c;--ink:#e9eaf3;--muted:#a0a4b8;--rule:#2e3145;
+ --a:#a996ef;--a-soft:#251f40;--b:#6cc8a3;--b-soft:#142f26;--c:#e8a95a;--c-soft:#35260f;--alert:#f08a80;--alert-soft:#3a1d1b; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#111220;--paper:#1a1c2c;--ink:#e9eaf3;--muted:#a0a4b8;--rule:#2e3145;
+ --a:#a996ef;--a-soft:#251f40;--b:#6cc8a3;--b-soft:#142f26;--c:#e8a95a;--c-soft:#35260f;--alert:#f08a80;--alert-soft:#3a1d1b; color-scheme: dark; }
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400}
+h1 .en{font-size:.5em;margin-top:6px}h2 .en{font-size:.6em}
+.trace{border:1px solid var(--rule);border-radius:14px;background:var(--paper);overflow:hidden}
+.trace .ask{padding:14px 18px;background:var(--a-soft);display:flex;gap:10px;align-items:center;font-weight:600;flex-wrap:wrap}
+.trace .ask .ms{color:var(--a)}
+.ly{display:grid;grid-template-columns:44px 150px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:12px 18px;border-top:1px solid var(--rule);align-items:start}
+.ly .n{font:700 22px/1 "Google Sans",sans-serif;color:var(--z)}
+.ly .k{font-weight:700;color:var(--z)}
+.ly .k .en{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.ly p{margin:0;font-size:15px}
+.ly .ev{color:var(--b)}
+.ly .ev::before{content:"หลักฐาน · ";font-weight:600}
+.ly.lead{background:var(--c-soft)}
+.thead{display:grid;grid-template-columns:44px 150px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:8px 18px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.out{padding:14px 18px;border-top:2px solid var(--ink);display:flex;gap:10px;align-items:center}
+.out .ms{color:var(--b)}
+.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.blocks>div{padding:14px 14px 10px;border-bottom:1px solid var(--rule)}
+.blocks>div:not(:nth-child(4n+1)){border-left:1px solid var(--rule)}
+.blocks b{display:block;font-size:17px}
+.blocks .v{font-size:13px;color:var(--muted);display:block}
+.blocks .q{font-size:14px;margin-top:6px}
+.blocks .ms{color:var(--a);font-size:20px}
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.life>div{padding:14px 16px 6px}
+.life>div+div{border-left:1px solid var(--rule)}
+.life h3{margin:0 0 2px;font-size:18px}
+.life .v{font-size:13px;color:var(--muted)}
+.life ul{margin:8px 0 0;padding-left:18px}
+.life li{margin-bottom:4px}
+.life .claim{font-size:14px;color:var(--a);margin-top:6px}
+.route{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cbars .row{grid-template-columns:130px minmax(0,1fr) 110px}
+@media(max-width:860px){.ly,.thead{grid-template-columns:34px minmax(0,1fr)}.ly p{grid-column:2}.thead span:nth-child(n+3){display:none}.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}.blocks>div:not(:nth-child(4n+1)){border-left:0}.blocks>div:nth-child(2n){border-left:1px solid var(--rule)}.route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.life{grid-template-columns:minmax(0,1fr)}.life>div+div{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:520px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.blocks{grid-template-columns:minmax(0,1fr)}.blocks>div:nth-child(2n){border-left:0}.cbars .row span:first-child{min-width:0}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">AI GOVERNANCE · AI ASSURANCE · DECISION ARCHITECTURE</p>
+ <h1>นโยบายไม่ใช่การควบคุม ทุกชั้นต้องมีหลักฐาน<span class="en">A policy is not a control: every layer needs one control and one piece of evidence</span></h1>
+ <p class="lead">สองภาพต่อกันเป็นเรื่องเดียว ภาพแรกเปลี่ยนนโยบาย AI ให้เป็นการควบคุมหกชั้น ภาพที่สองบอกว่าต้องออกแบบ "วิธีตัดสินใจ" ทั้งระบบ ให้อธิบาย เล่าย้อน แก้ต่าง และเรียนรู้ได้<span class="en">Image 1 turns AI policy into six controlled layers. Image 2 asks leaders to design how decisions are made, so each one can be explained, reconstructed, defended and learned from.</span></p>
+ <div class="trace" role="group" aria-label="เคลมหนึ่งรายผ่านหกชั้น">
+  <div class="ask"><span class="ms" aria-hidden="true">directions_car</span><span>agent เสนอยอดจ่ายเคลมรถ 48,000 บาท แล้วรอสั่งโอน<span class="en">An agent proposes a 48,000-baht car-claim payout and waits to transfer it.</span></span> <span class="tag">ตัวอย่างสมมติ</span></div>
+  <div class="thead"><span></span><span>ชั้น · Layer</span><span>การควบคุม · Control</span><span>หลักฐาน · Evidence</span></div>
+  <div class="ly" style="--z:var(--a)"><span class="n">1</span><span class="k">เห็น<span class="en">See</span></span><p>agent ตัวนี้อยู่ในทะเบียน AI มีเจ้าของ รุ่นโมเดล และ connector</p><p class="ev">ทะเบียน + log การเทียบกับ SSO และ API key</p></div>
+  <div class="ly lead" style="--z:var(--c)"><span class="n">2</span><span class="k">จัดระดับ<span class="en">Classify · เริ่มที่นี่</span></span><p>งานสั่งจ่ายเงินลูกค้า = ความเสี่ยงสูง ต่างจาก copilot สรุปเอกสาร</p><p class="ev">แบบฟอร์มจัดระดับที่ compliance เซ็นรับ</p></div>
+  <div class="ly" style="--z:var(--a)"><span class="n">3</span><span class="k">ปลอดภัย<span class="en">Secure</span></span><p>agent มีตัวตนของตัวเอง อ่านได้ แต่สั่งโอนต้องมีเหตุผลและอนุมัติ</p><p class="ev">รายการสิทธิ์ต่อ agent · ทบทวนสิทธิ์ · SoD</p></div>
+  <div class="ly" style="--z:var(--a)"><span class="n">4</span><span class="k">ตามรอย<span class="en">Trace</span></span><p>เก็บ prompt เอกสารที่อ่าน รุ่นโมเดล และการเรียกเครื่องมือ</p><p class="ev">change ticket · คลัง prompt · log ทั้งสาย</p></div>
+  <div class="ly" style="--z:var(--c)"><span class="n">5</span><span class="k">หยุด<span class="en">Stop</span></span><p>ระบบไม่ยอมโอนจนกว่าเจ้าหน้าที่จะเห็นแหล่งข้อมูลแล้วกดอนุมัติ</p><p class="ev">สถิติอนุมัติ · override rate · ผล seeded errors</p></div>
+  <div class="ly" style="--z:var(--b)"><span class="n">6</span><span class="k">พิสูจน์<span class="en">Prove</span></span><p>มีเกณฑ์ว่า "ถูกต้อง" คืออะไร ทดสอบ eval และ red teaming แล้วให้คนนอกตรวจ</p><p class="ev">แฟ้มหลักฐานของ use case นี้ · รายงานตรวจ</p></div>
+  <div class="out"><span class="ms" aria-hidden="true">task_alt</span><span>ผู้ตรวจถามว่า "ใครอนุมัติ ตัดสินจากอะไร" ก็เปิดแฟ้มตอบได้<span class="en">When the auditor asks who approved it and on what basis, the file answers.</span></span></div>
+ </div>
+</section>
+
+<section>
+ <h2>จัดระดับตามงาน ไม่ใช่ตามเครื่องมือ<span class="en">Rate the use case, not the tool</span></h2>
+ <p class="sub">LLM ตัวเดียวกันอาจเสี่ยงต่ำหรือสูง ขึ้นกับว่าเอาไปทำอะไร ระดับนี้จึงบอกว่าชั้นอื่นต้องเข้มแค่ไหน<span class="en">The same model can be minimal or high risk depending on the job.</span></p>
+ <div class="ledger">
+  <div class="r"><span class="dim">สรุปอีเมล</span><span class="from">ความเสี่ยงต่ำ · Minimal</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ทะเบียน + log พื้นฐาน</span></div>
+  <div class="r"><span class="dim">copilot สรุปเคลม</span><span class="from">จำกัด · Limited</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">บอกผู้ใช้ว่าเป็น AI · ตรวจสุ่ม</span></div>
+  <div class="r"><span class="dim">agent สั่งจ่ายเคลม</span><span class="from">สูง · High <span class="tag">ความเห็น</span></span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ครบหกชั้น + ด่านอนุมัติ</span></div>
+  <div class="r"><span class="dim">คัดใบสมัครงาน</span><span class="from">มักเป็น High ตาม Annex III</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">หน้าที่ตามมาตรา 12, 14, 15, 26 ถ้าใช้ใน EU</span></div>
+ </div>
+ <p class="cap">การจัดระดับเคลมรถในตารางเป็นความเห็นสำหรับฉากตัวอย่าง ไม่ใช่การตีความกฎหมาย</p>
+</section>
+
+<section>
+ <h2>ด่านอนุมัติที่ไม่ค้านเลย คือด่านที่ไม่ได้ดู<span class="en">An override rate near 0% is a warning sign of automation bias</span></h2>
+ <p class="sub">วัดสองอย่างคู่กัน: คนแก้ข้อเสนอของ AI บ่อยแค่ไหน และจับข้อผิดที่เราแอบใส่ได้กี่ราย<span class="en">Track the override rate and how many seeded errors reviewers catch.</span> <span class="tag">ตัวเลขตัวอย่าง</span></p>
+ <div class="cbars">
+  <div class="row"><span>ทีม ก · ค้าน 0%</span><span class="t"><i style="width:10%"></i></span><span>จับได้ 1 ใน 10</span></div>
+  <div class="row"><span>ทีม ข · ค้าน 7%</span><span class="t"><i style="width:90%"></i></span><span>จับได้ 9 ใน 10</span></div>
+ </div>
+ <p class="cap">ทีม ก ดูเหมือนเห็นด้วยกับ AI ทุกเคส แต่จับข้อผิดที่แอบใส่ไม่ได้ นี่คือ automation bias ที่ EU AI Act มาตรา 14(4)(b) เอ่ยชื่อไว้</p>
+</section>
+
+<section>
+ <h2>แปดองค์ประกอบของสถาปัตยกรรมการตัดสินใจ<span class="en">Eight building blocks of Enterprise Decision Architecture</span></h2>
+ <p class="sub">intelligence อย่างเดียวไม่สร้างมูลค่า ต้องแปลงเป็นการตัดสินใจที่เชื่อถือได้ การลงมือ และการเรียนรู้</p>
+ <div class="blocks">
+  <div><span class="ms" aria-hidden="true">database</span><b>ข้อมูลที่คัดสรร</b><span class="v">Data &amp; Digital Curation</span><p class="q">หลักฐานเชื่อได้ ตรงบริบท ใช้ได้จริงไหม</p></div>
+  <div><span class="ms" aria-hidden="true">insights</span><b>Intelligence</b><span class="v">Intelligence</span><p class="q">ต้องรู้อะไรจึงจะตัดสินได้</p></div>
+  <div><span class="ms" aria-hidden="true">gavel</span><b>อำนาจตัดสิน</b><span class="v">Authority</span><p class="q">ใครหรืออะไรมีสิทธิ์ตัดสิน</p></div>
+  <div><span class="ms" aria-hidden="true">account_tree</span><b>การประสาน</b><span class="v">Orchestration</span><p class="q">การตัดสินที่พึ่งกันประสานอย่างไร</p></div>
+  <div><span class="ms" aria-hidden="true">handshake</span><b>คนกับ AI</b><span class="v">Human–AI Collaboration</span><p class="q">คนนำ · AI ช่วย · หรือ AI ทำเอง</p></div>
+  <div><span class="ms" aria-hidden="true">verified_user</span><b>Governance</b><span class="v">Governance</span><p class="q">การควบคุม ขอบเขตจริยธรรม ใครรับผิด</p></div>
+  <div><span class="ms" aria-hidden="true">settings</span><b>การลงมือ</b><span class="v">Execution</span><p class="q">แปลงการตัดสินเป็นการกระทำอย่างไร</p></div>
+  <div><span class="ms" aria-hidden="true">autorenew</span><b>การเรียนรู้</b><span class="v">Learning</span><p class="q">ผลลัพธ์ปรับการตัดสินครั้งหน้าอย่างไร</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>หลักฐานสามช่วงของการตัดสินใจ<span class="en">The decision evidence lifecycle</span></h2>
+ <p class="sub">ข้อมูลที่คัดสรรต้องตามการตัดสินใจตั้งแต่ก่อนจนหลัง ในฉากของเรา คือแฟ้มเคลมหนึ่งราย</p>
+ <div class="life">
+  <div><h3>ก่อนตัดสิน</h3><span class="v">Pre-decision · Evidence readiness</span><ul><li>คุณภาพข้อมูล · ที่มาและอำนาจของแหล่ง</li><li>metadata และบริบท · เหมาะกับการตัดสินไหม</li></ul><p class="claim">ใบเคลม รูปความเสียหาย กรมธรรม์ฉบับปัจจุบัน</p></div>
+  <div><h3>ระหว่างตัดสิน</h3><span class="v">During · Decision integrity</span><ul><li>หลักฐานและสมมติฐานที่ใช้ · ที่มาของผลโมเดล</li><li>เหตุผล · การแทรกแซงของคน · ผู้อนุมัติ</li></ul><p class="claim">ข้อเสนอของ agent เหตุผล และชื่อผู้กดอนุมัติ</p></div>
+  <div><h3>หลังตัดสิน</h3><span class="v">Post · Institutional memory</span><ul><li>เก็บบันทึก · ผลลัพธ์ · ตรวจย้อนได้</li><li>บทเรียน · นำความรู้กลับมาใช้</li></ul><p class="claim">ลูกค้าโต้แย้งไหม และเคลมคล้ายกันครั้งหน้าใช้บทเรียนนี้</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>ห้าระดับความพร้อม<span class="en">Decision architecture maturity</span></h2>
+ <div class="route">
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">grid_view</span></span><b>แยกส่วน</b><span class="d">Fragmented · ตัดสินในแต่ละฝ่าย</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">rule</span></span><b>กำลังพัฒนา</b><span class="d">Developing · มีมาตรฐานและข้อมูลช่วย</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">hub</span></span><b>เชื่อมกัน</b><span class="d">Integrated · ข้ามฝ่าย</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">psychology</span></span><b>อัจฉริยะ</b><span class="d">Intelligent · รู้บริบท ใช้ intelligence</span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">all_inclusive</span></span><b>ปรับตัวได้</b><span class="d">Adaptive · เรียนรู้ต่อเนื่องในขอบเขต governance</span></div>
+ </div>
+</section>
+
+<section>
+ <h2>ข้อควรระวัง<span class="en">Cautions</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">event</span>มาตราในภาพใช้กับ high-risk ใน EU</span><p>มาตรา 12, 14, 15, 26 เริ่มใช้ 2 ธ.ค. 2027 ตาม AI Omnibus (Reg. 2026/1744) บริษัทไทยต้องทำเมื่อใช้หรือให้บริการในตลาด EU</p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync_problem</span>SaaS copilot มักตรึงรุ่นโมเดลไม่ได้</span><p>ผู้เขียนภาพแรกยอมรับเอง ชดเชยด้วย eval ที่รันซ้ำเมื่อผู้ให้บริการเปลี่ยนรุ่น</p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">info</span>EDA เป็นกรอบของผู้เขียน</span><p>แปดองค์ประกอบและ ETA Canon ยังไม่มีมาตรฐานรับรอง ใช้เป็นรายการตรวจ อย่าอ้างเป็นมาตรฐาน</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้</h3><div class="fields">
+  <div class="fd"><span>AI หนึ่งตัวที่ใช้อยู่</span>เช่น copilot สรุปเคลม</div>
+  <div class="fd"><span>งานนี้เสี่ยงระดับ</span>Minimal · Limited · High</div>
+  <div class="fd"><span>ถ้าต้องพิสูจน์ว่าทำถูก หลักฐานคือ</span>……</div>
+ </div></div>
+</section>
+
+<section class="close">
+ <p class="q">AI ตัวไหนในองค์กรของคุณที่แตะเงิน และวันนี้มีหลักฐานครบทั้งหกชั้น<span class="en">Which of your AI systems touches money, and which already has evidence at all six layers?</span></p>
+ <p class="src">ที่มา: ภาพ "From policy to implementation" โดย Nina Sagareishvili (As of November 2026) · ภาพ "Your Decision Architecture May Be the Missing Link in Your AI Transformation" โดย Gaitsewe Lenepa · ตรวจกับ AI Act Service Desk, NIST AI 100-1, ISO, เอกสารกฎหมายเรื่อง AI Omnibus · ฉากบริษัทประกันและตัวเลขเป็นตัวอย่างสมมติ</p>
+</section>
+</main>
+
+</body>
+</html>
