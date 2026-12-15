@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TH8 Business Model Canvas</title>
+<title>TH8 Business Model Canvas v2</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,72 +114,132 @@ body{background:var(--bg);color:var(--ink)}
 .gate div{border-top:3px solid var(--rule);padding-top:10px}
 .gate b{display:block;font-size:17px;margin:4px 0}
 .gate p{margin:0;font-size:14.5px;color:var(--muted)}
-.gate .g1{border-color:var(--go)}.gate .g2{border-color:var(--c)}.gate .g3{border-color:var(--a)}
+.gate .gt1{border-color:var(--go)}.gate .gt2{border-color:var(--c)}.gate .gt3{border-color:var(--a)}
 @media (max-width:680px){.gate{grid-template-columns:1fr}}
+
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fit div{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:var(--paper);display:grid;gap:2px}
+.fit div.on{border:2px solid var(--a)}
+.fit small{font-size:12px;color:var(--muted)}.fit div.on small{color:var(--a);font-weight:600}
+.fit b{font-size:16px}.fit span{font-size:13.5px;color:var(--muted)}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.seg{display:grid;gap:4px;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:var(--paper);text-decoration:none}
+.seg.hot{border:2px solid var(--a)}
+.seg small{font-size:12.5px;color:var(--muted)}.seg.hot small{color:var(--a);font-weight:600}
+.seg b{font-size:18px}.seg span{font-size:14px;color:var(--muted)}
+.vpc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:12px;background:var(--paper);overflow:hidden}
+.vpc>div{padding:12px 14px;display:grid;gap:6px;align-content:start;border-left:1px solid var(--rule);min-width:0}
+.vpc>div:first-child{border-left:0}
+.vpc h3{margin:0;font-size:14px;display:flex;gap:6px;align-items:center;font-weight:600}
+.vpc h3 .ms{font-size:19px;color:var(--a)}
+.vpc ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px}
+.vpc em{font-style:normal;font-size:11.5px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:0 5px;margin-right:4px}
+.note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.alt b{display:inline-flex;gap:6px;align-items:center;font-weight:600;margin-right:4px}
+.alt b .ms{font-size:19px}
+.alt span{border:1px solid var(--rule);border-radius:999px;padding:3px 10px;background:var(--paper)}
+.port{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.port div{border-top:3px solid var(--rule);padding-top:10px;display:grid;gap:3px}
+.port small{font-size:12.5px;color:var(--muted)}.port b{font-size:17px}.port p{margin:0;font-size:14px;color:var(--muted)}
+.port .p1{border-color:var(--go)}.port .p2{border-color:var(--c)}.port .p3{border-color:var(--a)}
+section[id]{scroll-margin-top:16px}
+@media (max-width:760px){.fit,.segs,.vpc,.port{grid-template-columns:minmax(0,1fr)}.vpc>div{border-left:0;border-top:1px solid var(--rule)}.vpc>div:first-child{border-top:0}}
 </style>
 </head>
 <body>
 
 <main class="wrap">
 <section class="hero">
-  <p class="eyebrow">TH8 · แผนธุรกิจหน้าเดียว · ร่าง 30 พ.ย. 2026</p>
-  <h1>TH8 ขายการตัดสินใจและการวัดผล ไม่ใช่ขายโค้ด</h1>
-  <p class="lead">เมื่อใครก็ให้ AI สร้างระบบได้ ส่วนที่ยังขาดคือคนช่วยเลือกว่าจะสร้างอะไร ตรวจกติกาให้ถูกก่อนลงบัญชี และพิสูจน์ผลเป็นเงินบาท canvas นี้วางโมเดลธุรกิจรอบช่องว่างนั้น</p>
+  <p class="eyebrow">TH8 · แผนธุรกิจ · v2 · 9 ธ.ค. 2026 · แยกตามกลุ่มลูกค้า</p>
+  <h1>TH8 ขายการตัดสินใจและการวัดผล ให้ผู้บริหารที่ต้องตอบบอร์ดว่า AI คุ้มไหม</h1>
+  <p class="lead">v2 แยกเป็นสองแคนวาส หนึ่งกลุ่มลูกค้าต่อหนึ่งแผ่น และเขียนจากงานของผู้ซื้อก่อนบริการของเรา ทุกบล็อกยังเป็นสมมติฐาน TH8 ยังอยู่ก่อนด่านแรก คือยังไม่ได้ยืนยันกับผู้ซื้อจริงว่าปัญหาเจ็บพอให้จ่าย</p>
+  <div class="fit">
+    <div class="on"><small>ด่าน 1 · ตอนนี้อยู่ก่อนด่านนี้</small><b>Problem-Solution Fit</b><span>ผู้ซื้อยืนยันว่าปัญหาเจ็บจริง และทางแก้ตรงจุด</span></div>
+    <div><small>ด่าน 2</small><b>Product-Market Fit</b><span>ลูกค้าจ่าย ซื้อซ้ำ และแนะนำต่อ</span></div>
+    <div><small>ด่าน 3</small><b>Business Model Fit</b><span>รายได้ต่อ pilot ครอบคลุมเวลา และขยายได้</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>สองกลุ่ม สองแคนวาส</h2>
+  <div class="segs">
+    <a class="seg hot" href="#a"><small>แคนวาส A · ทดสอบก่อน</small><b>CFO บริษัทจัดจำหน่ายและผลิตขนาดกลาง</b><span>บริการ: Workflow Check → Diagnostic → Pilot Sprint (Rule/Contract Check) → Adoption Coach</span></a>
+    <a class="seg" href="#b"><small>แคนวาส B · ทดสอบรอง</small><b>ผู้บริหารองค์กรใหญ่ที่มีทีม AI กลางแล้ว</b><span>บริการ: AI Ownership Check (ข้อเสนอใหม่ 2 ธ.ค.)</span></a>
+  </div>
+</section>
+
+<section id="a">
+  <h2>แคนวาส A · CFO บริษัทจัดจำหน่ายและผลิตขนาดกลาง</h2>
+  <div class="vpc">
+    <div><h3><span class="ms" aria-hidden="true">task_alt</span>งานที่ผู้ซื้อต้องทำให้จบ · Job</h3><ul>
+      <li><em>ใช้งาน</em> ปิดงบให้ทัน ตัวเลขตรง</li>
+      <li><em>ใช้งาน</em> ตอบบอร์ดได้ว่าเงินที่ลงกับ AI คุ้มไหม</li>
+      <li><em>ความรู้สึก</em> ไม่อยากถูกผู้สอบบัญชีตั้งข้อสังเกต</li>
+      <li><em>หน้าตา</em> เป็นคนนำ AI ที่วัดผลได้ในสายตาบอร์ด</li>
+    </ul></div>
+    <div><h3><span class="ms" aria-hidden="true">sentiment_stressed</span>ความเจ็บ · Pain</h3><ul>
+      <li>ราคาเกินสัญญา rebate และเครดิต หลุดไปจนปิดงบถึงเห็น</li>
+      <li>ทีมกระทบยอดด้วย Excel ทุกเดือน</li>
+      <li>vendor เสนอระบบใหม่ราคาสูง</li>
+      <li>กลัวลงเงินกับ AI แล้วบอกผลไม่ได้</li>
+    </ul></div>
+    <div><h3><span class="ms" aria-hidden="true">trending_up</span>สิ่งที่อยากได้ · Gain</h3><ul>
+      <li>เห็นส่วนต่างเป็นบาทก่อนลงบัญชี</li>
+      <li>ปิดงบเร็วขึ้น โดยใช้ ERP เดิม</li>
+      <li>มีหลักฐานให้บอร์ดและผู้สอบ</li>
+    </ul></div>
+  </div>
+  <p class="note">Job · Pain · Gain ทั้งหมดเป็นสมมติฐานจากคู่มือ Customer-Fit ต้องยืนยันด้วยการคุยแบบ OIC (สังเกต · ลงไปคลุก · คุยแบบเปิด) <span class="tag">สมมติฐาน</span></p>
   <div class="canvas-wrap">
   <div class="bmc">
     <div class="blk kp"><h3><span class="ms" aria-hidden="true">handshake</span>Key Partners</h3><ul>
-      <li>สำนักงานบัญชีและผู้สอบบัญชี: รับรองกติกาภาษีและ TFRS 18 <span class="t ts">สมมติฐาน</span></li>
-      <li>ผู้ให้บริการ e-Tax Invoice ที่ได้รับรอง <span class="t ts">สมมติฐาน</span></li>
-      <li>พาร์ตเนอร์ ERP ในไทย (SAP, D365, Prosoft) สำหรับงานเชื่อมระบบ <span class="t ts">สมมติฐาน</span></li>
-      <li>สมาคมธุรกิจและกลุ่ม CFO สำหรับเวทีบรรยาย <span class="t ts">สมมติฐาน</span></li>
+      <li>สำนักงานบัญชีและผู้สอบบัญชี <span class="t ts">สมมติฐาน</span></li>
+      <li>พาร์ตเนอร์ ERP ในไทย (SAP, D365, Prosoft) <span class="t ts">สมมติฐาน</span></li>
+      <li>ผู้ให้บริการ e-Tax Invoice <span class="t ts">สมมติฐาน</span></li>
       <li>ไม่รับค่าแนะนำจากผู้ขายเครื่องมือ <span class="t tf">จากหน้าบริการ</span></li>
     </ul></div>
     <div class="blk ka"><h3><span class="ms" aria-hidden="true">construction</span>Key Activities</h3><ul>
+      <li>Workflow Check แบบ OIC: ขอดู Excel และ inbox จริง ถามเรื่อง 12 เดือนที่ผ่านมา</li>
       <li>Diagnostic และ Rule Inventory</li>
       <li>Pilot Sprint 4 สัปดาห์ วัดก่อนและหลัง</li>
-      <li>ทำ decision memo และ stage-gate ให้ผู้บริหาร</li>
-      <li>สร้างเนื้อหาความรู้: โน้ต infographic และโพสต์</li>
+      <li>decision memo และ stage-gate</li>
     </ul></div>
     <div class="blk kr"><h3><span class="ms" aria-hidden="true">inventory_2</span>Key Resources</h3><ul>
-      <li>ความรู้ EA, value stream, DTE/ECA ของผู้ก่อตั้ง</li>
-      <li>คลังความรู้และ infographic ที่สร้างไว้แล้ว</li>
-      <li>แม่แบบ: 5+2 คำถามบอร์ด ระดับความเสี่ยง ทะเบียนกติกา</li>
-      <li>TH8 SENSE และ PLANSPHERE <span class="t tx">ความพร้อมยังไม่ยืนยัน</span></li>
-      <li>AI ช่วยให้ทำ pilot ได้เร็วขึ้น</li>
+      <li>ความรู้ EA, value stream และกติกาบัญชีของผู้ก่อตั้ง</li>
+      <li>แม่แบบ: Rule Inventory, 5+2 คำถามบอร์ด</li>
+      <li>demo Rule Check (ตัวอย่างสมมติ)</li>
+      <li>TH8 SENSE ใช้เมื่อ pilot ต้องใช้ <span class="t tx">ความพร้อมยังไม่ยืนยัน</span></li>
     </ul></div>
     <div class="blk vp"><h3><span class="ms" aria-hidden="true">diamond</span>Value Propositions</h3>
-      <p class="big">หาจุดที่ AI และกติกาช่วยเงินไม่รั่ว ทดลองกับงานจริง แล้ววัดเป็นเงินบาทก่อนขยาย</p><ul>
-      <li>ใช้ ERP เดิม ไม่ต้องซื้อระบบใหม่</li>
-      <li>กติกาธุรกิจมีเจ้าของ มีเวอร์ชัน ตรวจได้ก่อนลงบัญชี</li>
-      <li>ผลมีสามแบบ ขยาย ปรับ หรือหยุด และทุกแบบมีประโยชน์</li>
+      <p class="big">ช่วย CFO เห็นเงินที่รั่วจากกติกาเป็นบาทก่อนลงบัญชี บน ERP เดิม พร้อมหลักฐานตอบบอร์ดและผู้สอบ</p><ul>
+      <li>pilot 4 สัปดาห์ กับงานจริงจุดเดียว</li>
+      <li>ไม่ต้องซื้อระบบใหม่</li>
+      <li>ผลมีสามแบบ ขยาย ปรับ หรือหยุด</li>
       <li>เป็นกลาง ไม่ผูกกับผู้ขาย</li>
-      <li>ตอบบอร์ดและผู้ตรวจได้ว่า agent ทำอะไร ใครอนุมัติ</li>
     </ul></div>
     <div class="blk cr"><h3><span class="ms" aria-hidden="true">favorite</span>Customer Relationships</h3><ul>
-      <li>ทำงานร่วมกับทีมลูกค้า 2–5 คน <span class="t tf">จากหน้า Pilot</span></li>
-      <li>ตั้งเกณฑ์ไปต่อหรือหยุดร่วมกันตั้งแต่สัปดาห์แรก</li>
-      <li>โค้ชรายเดือนหลัง pilot</li>
-      <li>ส่งมอบแม่แบบให้ทีมทำต่อเอง</li>
+      <li>ทำงานกับทีมลูกค้า 2–5 คน <span class="t tf">จากหน้า Pilot</span></li>
+      <li>ตั้งเกณฑ์ไปต่อหรือหยุดร่วมกันสัปดาห์แรก</li>
+      <li>โค้ชรายเดือน แล้วส่งแม่แบบให้ทำต่อเอง</li>
     </ul></div>
     <div class="blk ch"><h3><span class="ms" aria-hidden="true">campaign</span>Channels</h3><ul>
-      <li>โพสต์ความรู้ใน LinkedIn และ Facebook (เสียงผู้ก่อตั้ง)</li>
-      <li>infographic ที่คนส่งต่อได้</li>
+      <li>โพสต์ความรู้ที่เปิดด้วยปัญหาปิดงบ (เสียงผู้ก่อตั้ง)</li>
       <li>Workflow Check ฟรี 45 นาที</li>
-      <li>เวทีบรรยายและการแนะนำจากพาร์ตเนอร์บัญชี <span class="t ts">สมมติฐาน</span></li>
-      <li>th8.ai · facebook.com/th8ai.th</li>
+      <li>การแนะนำจากสำนักงานบัญชี <span class="t ts">สมมติฐาน</span></li>
+      <li>กลุ่มและสมาคม CFO <span class="t ts">สมมติฐาน</span></li>
     </ul></div>
     <div class="blk cs"><h3><span class="ms" aria-hidden="true">groups</span>Customer Segments</h3><ul>
-      <li>บริษัทไทยขนาดกลางที่มี ERP และหลายแผนกเริ่มสร้างแอปเอง</li>
-      <li>ค้าส่ง จัดจำหน่าย ผลิต ค้าปลีกหลายสาขา: มีสัญญาราคา rebate เครดิตเยอะ</li>
-      <li>เครือหลายบริษัท หลาย ERP ปิดงบช้า</li>
-      <li>ผู้ซื้อ: CFO, COO, CIO หรือหัวหน้า transformation</li>
-      <li>ผู้มีอิทธิพล: บอร์ด คณะกรรมการ AI ผู้สอบบัญชี</li>
+      <li><b>ผู้ซื้อ:</b> CFO หรือผู้จัดการบัญชีและการเงิน</li>
+      <li>บริษัทจัดจำหน่าย ค้าส่ง ผลิต ขนาดกลาง มี ERP แล้ว</li>
+      <li>มีสัญญาราคา rebate และเครดิตเยอะ</li>
+      <li><b>ผู้มีอิทธิพล:</b> ผู้สอบบัญชี บอร์ด</li>
+      <li>เครือหลาย ERP: พักไว้ ทดสอบภายหลัง</li>
     </ul></div>
     <div class="blk cost"><h3><span class="ms" aria-hidden="true">account_balance_wallet</span>Cost Structure</h3><ul>
-      <li>เวลาของผู้ก่อตั้ง (ต้นทุนหลัก และเป็นคอขวดของการขยาย)</li>
-      <li>ค่าเครื่องมือ AI และ cloud สำหรับ pilot</li>
-      <li>เวลาทำเนื้อหาและงานขาย</li>
-      <li>ค่าพาร์ตเนอร์บัญชีหรือ ERP ต่อโครงการ <span class="t ts">สมมติฐาน</span></li>
+      <li>เวลาผู้ก่อตั้ง (ต้นทุนหลัก และคอขวด)</li>
+      <li>ค่าเครื่องมือ AI และ cloud ต่อ pilot</li>
+      <li>ค่าพาร์ตเนอร์ต่อโครงการ <span class="t ts">สมมติฐาน</span></li>
       <li>ประกันความรับผิดทางวิชาชีพ <span class="t ts">ควรพิจารณา</span></li>
     </ul></div>
     <div class="blk rev"><h3><span class="ms" aria-hidden="true">payments</span>Revenue Streams</h3><ul>
@@ -187,11 +247,97 @@ body{background:var(--bg);color:var(--ink)}
       <li>Diagnostic ฿25,000 หักคืนเมื่อเริ่ม Pilot ใน 30 วัน <span class="t tf">จากหน้า Pilot</span></li>
       <li>Pilot Sprint เริ่ม ฿80,000 (เปิดตัว ฿45,000 สำหรับ 3 รายแรก) <span class="t tf">จากหน้า Pilot</span></li>
       <li>Adoption Coach เริ่ม ฿35,000/เดือน ขั้นต่ำ 3 เดือน <span class="t tf">จากหน้า Pilot</span></li>
-      <li>workshop สำหรับผู้บริหารและบอร์ด <span class="t ts">สมมติฐาน</span></li>
+      <li>ชั่วโมงต่อ pilot เทียบ ฿45,000 <span class="t tx">ยังไม่ได้คำนวณ</span></li>
     </ul></div>
   </div>
   </div>
-  <div class="legend"><span><i class="tf">จากหน้าบริการ/Pilot</i> มีในหน้าของ TH8 แล้ว</span><span><i class="ts">สมมติฐาน</i> ต้องทดสอบกับตลาด</span><span><i class="tx">ยังไม่ยืนยัน</i> ต้องตรวจก่อนใช้</span></div>
+  <div class="alt"><b><span class="ms" aria-hidden="true">swap_horiz</span>ทางเลือกที่ CFO ใช้แทน TH8</b><span>ทีมบัญชีกระทบยอดด้วย Excel</span><span>AI ที่มากับ ERP</span><span>สำนักงานบัญชีหรือผู้สอบ</span><span>Big 4 และ SI</span><span>ไม่ทำอะไร ยอมรับส่วนต่าง</span></div>
+</section>
+
+<section id="b">
+  <h2>แคนวาส B · ผู้บริหารองค์กรใหญ่ที่มีทีม AI กลางแล้ว</h2>
+  <div class="vpc">
+    <div><h3><span class="ms" aria-hidden="true">task_alt</span>งานที่ผู้ซื้อต้องทำให้จบ · Job</h3><ul>
+      <li><em>ใช้งาน</em> ทำให้ use case AI ที่ใช้งานแล้วสร้างผลตามเป้า</li>
+      <li><em>ความรู้สึก</em> ไม่อยากรับเป้าที่ตัวเองไม่มีอำนาจทำให้เกิด</li>
+      <li><em>หน้าตา</em> ตอบบอร์ดได้ว่า AI แต่ละตัวมีใครเป็นเจ้าของ</li>
+    </ul></div>
+    <div><h3><span class="ms" aria-hidden="true">sentiment_stressed</span>ความเจ็บ · Pain</h3><ul>
+      <li>ฝ่ายธุรกิจต้องรอทีม AI กลางทุกเรื่อง</li>
+      <li>ทีม AI กลางรับงานเกินกำลัง</li>
+      <li>ถามว่าใครเป็นเจ้าของผล แล้วได้หลายชื่อหรือไม่มีเลย</li>
+      <li>use case ไม่คุ้มแล้ว แต่ไม่มีใครสั่งหยุด</li>
+    </ul></div>
+    <div><h3><span class="ms" aria-hidden="true">trending_up</span>สิ่งที่อยากได้ · Gain</h3><ul>
+      <li>แต่ละ use case มีเจ้าของหนึ่งคน มี baseline และตัววัด</li>
+      <li>รู้ว่าอะไรส่งให้ธุรกิจ อะไรคงไว้ส่วนกลาง</li>
+      <li>มีวันตัดสินในปฏิทินผู้บริหาร</li>
+    </ul></div>
+  </div>
+  <p class="note">ความเจ็บสี่ข้อมาจากหน้า AI Ownership Check ซึ่งยังไม่ได้ยืนยันกับผู้ซื้อ <span class="tag">สมมติฐาน</span></p>
+  <div class="canvas-wrap">
+  <div class="bmc">
+    <div class="blk kp"><h3><span class="ms" aria-hidden="true">handshake</span>Key Partners</h3><ul>
+      <li>ยังไม่มีพาร์ตเนอร์ที่ชัด <span class="t ts">ทดสอบหลังกลุ่ม A</span></li>
+      <li>ไม่รับค่าแนะนำจากผู้ขายเครื่องมือ <span class="t tf">จากหน้าบริการ</span></li>
+    </ul></div>
+    <div class="blk ka"><h3><span class="ms" aria-hidden="true">construction</span>Key Activities</h3><ul>
+      <li>ทบทวน use case 3–5 ตัว: ผลลัพธ์ เจ้าของ baseline</li>
+      <li>แยกสิ่งที่ส่งให้ธุรกิจ กับสิ่งที่คงไว้ส่วนกลาง</li>
+      <li>ตั้งวันตัดสินและเกณฑ์หยุด</li>
+    </ul></div>
+    <div class="blk kr"><h3><span class="ms" aria-hidden="true">inventory_2</span>Key Resources</h3><ul>
+      <li>ใบทบทวน AI Handoff ต่อ use case</li>
+      <li>ความรู้ AI governance และ RACI ของผู้ก่อตั้ง</li>
+    </ul></div>
+    <div class="blk vp"><h3><span class="ms" aria-hidden="true">diamond</span>Value Propositions</h3>
+      <p class="big">ทำให้ทุก use case AI มีเจ้าของผลหนึ่งคนที่มีอำนาจพอทำให้เกิด และกล้าสั่งหยุดเรื่องที่ไม่คุ้ม</p><ul>
+      <li>ประมาณ 2–3 สัปดาห์ <span class="t tf">จากหน้า Ownership Check</span></li>
+      <li>ผลคือวันตัดสินในปฏิทินผู้บริหาร</li>
+      <li>เป็นกลาง ไม่ผูกกับผู้ขาย</li>
+    </ul></div>
+    <div class="blk cr"><h3><span class="ms" aria-hidden="true">favorite</span>Customer Relationships</h3><ul>
+      <li>workshop กับผู้บริหารธุรกิจและหัวหน้าทีม AI กลาง <span class="t ts">สมมติฐาน</span></li>
+      <li>ทบทวนซ้ำรายไตรมาส <span class="t ts">สมมติฐาน</span></li>
+    </ul></div>
+    <div class="blk ch"><h3><span class="ms" aria-hidden="true">campaign</span>Channels</h3><ul>
+      <li>โพสต์เรื่องสิทธิ์ตัดสินใจและเจ้าของผล AI</li>
+      <li>การแนะนำจากเครือข่ายผู้บริหาร <span class="t ts">สมมติฐาน</span></li>
+    </ul></div>
+    <div class="blk cs"><h3><span class="ms" aria-hidden="true">groups</span>Customer Segments</h3><ul>
+      <li>องค์กรใหญ่ที่มีทีม AI กลาง และ use case ใช้งานจริงแล้ว</li>
+      <li><b>ผู้ซื้อ:</b> CIO, CDO หรือหัวหน้า transformation</li>
+      <li><b>ผู้ใช้ผล:</b> ผู้บริหารฝ่ายธุรกิจ</li>
+      <li><b>ผู้มีอิทธิพล:</b> คณะกรรมการ AI บอร์ด</li>
+    </ul></div>
+    <div class="blk cost"><h3><span class="ms" aria-hidden="true">account_balance_wallet</span>Cost Structure</h3><ul>
+      <li>เวลาผู้ก่อตั้ง</li>
+      <li>รอบขายยาวกว่ากลุ่ม A <span class="t ts">สมมติฐาน</span></li>
+    </ul></div>
+    <div class="blk rev"><h3><span class="ms" aria-hidden="true">payments</span>Revenue Streams</h3><ul>
+      <li>AI Ownership Check <span class="t tx">ยังไม่กำหนดราคา</span></li>
+      <li>ต่อยอดเป็น Adoption Coach <span class="t ts">สมมติฐาน</span></li>
+    </ul></div>
+  </div>
+  </div>
+  <div class="alt"><b><span class="ms" aria-hidden="true">swap_horiz</span>ทางเลือกที่ผู้บริหารใช้แทน TH8</b><span>Big 4 และที่ปรึกษากลยุทธ์</span><span>PMO หรือ AI CoE ภายในทำเอง</span><span>ไม่ทำอะไร ปล่อยให้ทีมกลางรับต่อ</span></div>
+</section>
+
+<section>
+  <h2>พอร์ตบริการและสามขา</h2>
+  <div class="port">
+    <div class="p1"><small>ควรเป็นเครื่องทำเงิน</small><b>Pilot Sprint (A)</b><p>ยังไม่มีรายได้จริง ต้องพิสูจน์ก่อน</p></div>
+    <div class="p2"><small>ดาวรุ่ง</small><b>AI Ownership Check (B)</b><p>ทดสอบรอง หลังกลุ่ม A ยืนยันปัญหาได้</p></div>
+    <div class="p3"><small>กับดักที่ต้องระวัง</small><b>Check ฟรี · SENSE · PLANSPHERE</b><p>Check ฟรีที่ไม่แปลงเป็นรายได้ และเครื่องมือที่ลงเวลาเพิ่มก่อนมี pilot ต้องใช้</p></div>
+  </div>
+  <table class="t legs">
+    <thead><tr><th>ขา</th><th>สถานะ</th><th>หลักฐานที่ต้องได้</th></tr></thead>
+    <tbody>
+      <tr><td><b>Demand</b> ความต้องการ</td><td>ยังไม่มีหลักฐาน · ต้องพิสูจน์ก่อน</td><td>Diagnostic ที่จ่ายจริง</td></tr>
+      <tr><td><b>Production</b> กำลังทำงาน</td><td>ติดเวลาผู้ก่อตั้ง</td><td>ชั่วโมงต่อ pilot และส่วนที่ทีมลูกค้าทำต่อเองได้</td></tr>
+      <tr><td><b>Money</b> กำไร</td><td>ราคาเปิดตัวยังไม่ได้ตรวจ</td><td>รายได้ต่อ pilot หักเวลาและค่าเครื่องมือ</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section>
@@ -199,11 +345,11 @@ body{background:var(--bg);color:var(--ink)}
   <table class="risk">
     <thead><tr><th>สมมติฐาน</th><th>ถ้าผิด จะเกิดอะไร</th><th>ทดสอบอย่างไร</th></tr></thead>
     <tbody>
-      <tr><td>บริษัทขนาดกลางยอมจ่ายค่า Diagnostic</td><td>Workflow Check ฟรีไม่แปลงเป็นรายได้</td><td>นับอัตราจาก Check ไป Diagnostic ที่จ่ายจริง</td></tr>
-      <tr><td>CFO เห็นว่ากติการั่วเงินเป็นปัญหาเร่งด่วน</td><td>ต้องเปลี่ยนเรื่องที่ขาย หรือเปลี่ยนผู้ซื้อ</td><td>ถามใน Check ว่ามีกรณีเงินรั่วจากกติกาใน 12 เดือนที่ผ่านมาไหม</td></tr>
-      <tr><td>pilot วัดผลเป็นเงินได้ใน 4 สัปดาห์</td><td>ลูกค้ามองว่าเป็นงานที่ปรึกษาที่ไม่มีตัวเลข</td><td>pilot แรกเลือกกติกาที่มีข้อมูลย้อนหลังให้คำนวณส่วนต่างได้</td></tr>
-      <tr><td>พาร์ตเนอร์บัญชีอยากส่งลูกค้าให้</td><td>ช่องทางหาลูกค้าเหลือแค่โพสต์</td><td>คุยกับสำนักงานบัญชี 2–3 แห่ง และเสนอแบ่งงานกันชัดเจน</td></tr>
-      <tr><td>ผู้ก่อตั้งคนเดียวรับงานได้พอ</td><td>รายได้ชนเพดานเวลา</td><td>ทำแม่แบบให้ทีมลูกค้าทำต่อเอง และวัดชั่วโมงต่อ pilot</td></tr>
+      <tr><td>A · CFO เห็นว่ากติการั่วเงินเป็นปัญหาเร่งด่วน</td><td>บล็อก Value, Segments และ Revenue ของ A ต้องเปลี่ยนทั้งหมด</td><td>ถามเรื่องอดีต: 12 เดือนที่ผ่านมามีเงินออกผิดหรือเก็บขาดครั้งไหน แก้ยังไง จ่ายเท่าไร ห้ามถามว่า "จะซื้อไหม"</td></tr>
+      <tr><td>A · บริษัทขนาดกลางยอมจ่ายค่า Diagnostic</td><td>Check ฟรีกลายเป็นกับดัก</td><td>นับอัตรา Check → Diagnostic ที่จ่ายจริง (ตอนนี้ 0 ราย)</td></tr>
+      <tr><td>A · pilot วัดผลเป็นเงินได้ใน 4 สัปดาห์</td><td>ลูกค้ามองว่าเป็นงานที่ปรึกษาที่ไม่มีตัวเลข</td><td>เลือกกติกาที่มีข้อมูลย้อนหลังให้คำนวณส่วนต่าง</td></tr>
+      <tr><td>A · ราคา ฿45,000 ครอบคลุมเวลา</td><td>ยิ่งขายยิ่งขาดทุนเวลา</td><td>จดชั่วโมงจริงของ pilot แรก</td></tr>
+      <tr><td>B · ผู้บริหารยอมจ่ายเพื่อแก้เรื่องเจ้าของผล AI</td><td>Ownership Check เป็นแค่เนื้อหาโพสต์</td><td>คุยกับผู้บริหารที่มีทีม AI กลาง 3–5 คน ขอดูรายการ use case จริง</td></tr>
     </tbody>
   </table>
 </section>
@@ -212,24 +358,24 @@ body{background:var(--bg);color:var(--ink)}
   <h2>Stage-gate 90 วันของ TH8 เอง</h2>
   <p>ใช้หลักเดียวกับที่ TH8 แนะนำลูกค้า เกณฑ์ด้านล่างเป็นตัวอย่าง ผู้ก่อตั้งต้องตั้งตัวเลขจริงเอง <span class="tag">ตัวอย่าง</span></p>
   <div class="gate">
-    <div class="g1"><b>ไปต่อ</b><p>มี Diagnostic ที่จ่ายจริง 2 ราย และอย่างน้อย 1 รายไปต่อ Pilot Sprint</p></div>
-    <div class="g2"><b>ปรับ</b><p>ลูกค้าเห็นปัญหา แต่ไม่ยอมจ่าย: เปลี่ยนแพ็กเกจ ราคา หรือกลุ่มลูกค้า</p></div>
-    <div class="g3"><b>หยุดหรือเปลี่ยนทิศ</b><p>คุยครบตามเป้าแล้วไม่มีใครเห็นว่ากติการั่วเงินเป็นปัญหา</p></div>
+    <div class="gt1"><b>ไปต่อ</b><p>กลุ่ม A มี Diagnostic ที่จ่ายจริง 2 ราย และอย่างน้อย 1 รายไปต่อ Pilot Sprint</p></div>
+    <div class="gt2"><b>ปรับ</b><p>ผู้ซื้อยืนยันปัญหาแต่ไม่จ่าย: เปลี่ยนแพ็กเกจหรือราคา หรือเริ่มทดสอบกลุ่ม B</p></div>
+    <div class="gt3"><b>หยุดหรือเปลี่ยนทิศ</b><p>คุยแบบ OIC ครบตามเป้าแล้ว ไม่มีผู้ซื้อกลุ่มไหนยืนยันว่าปัญหาเจ็บพอให้จ่าย</p></div>
   </div>
 </section>
 
 <section>
   <h2>อ่านอย่างระวัง</h2>
   <div class="cautions">
-    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">edit_note</span>เป็นร่างความเห็น</span><p>ยังไม่มีข้อมูลตลาดไทยว่าความต้องการจริงมีขนาดเท่าไร ทุกบล็อกต้องทดสอบกับลูกค้าจริง</p></div>
-    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sell</span>ราคามาจากหน้า Pilot</span><p>ยังเป็นราคาเปิดตัว ควรทบทวนหลังมีลูกค้า 3 รายแรก</p></div>
-    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>คู่แข่งมีจริง</span><p>Big 4 และ SI รายใหญ่ขาย AI governance อยู่แล้ว TH8 ต้องชนะด้วยงานเล็ก เร็ว และวัดผลได้</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">edit_note</span>เป็นร่างความเห็น</span><p>ยังไม่มีข้อมูลตลาดไทยว่าความต้องการจริงมีขนาดเท่าไร ทุกบล็อกต้องทดสอบกับผู้ซื้อจริง</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sell</span>ราคามาจากหน้า Pilot</span><p>ยังเป็นราคาเปิดตัว ควรทบทวนหลังลูกค้า 3 รายแรก Ownership Check ยังไม่มีราคา</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">balance</span>คู่แข่งกว้างกว่าที่คิด</span><p>นอกจาก Big 4 และ SI ยังมี AI ที่มากับ ERP ทีมในที่ใช้ ChatGPT กับ Excel และการไม่ทำอะไรเลย</p></div>
   </div>
 </section>
 
 <section class="close">
-  <p class="q">ถ้าต้องเลือกสมมติฐานเดียวไปทดสอบสัปดาห์หน้า จะเลือกข้อไหน</p>
-  <p class="src">ที่มา: หน้าบริการ TH8 และ TH8 AI Workflow Pilot ฉบับลูกค้า (ราคาและขั้นบริการ) · โน้ต 2026-11-30-ledger-core-erp-thought-machine ส่วนที่ 5 · deep research "ERP แบบ ledger core ในตลาด" · ส่วนอื่นเป็นความเห็น</p>
+  <p class="q">ถ้าต้องเลือกบทสนทนาเดียวสัปดาห์หน้า จะคุยกับ CFO คนไหน และจะขอดูอะไรของจริง</p>
+  <p class="src">v2 (9 ธ.ค. 2026) ปรับจาก v1 (30 พ.ย.) ตามคู่มือ TH8 Customer-Fit: แยกแคนวาสตามกลุ่มลูกค้า เพิ่ม Job · Pain · Gain เพิ่ม AI Ownership Check เพิ่มทางเลือกที่ลูกค้าใช้แทน พอร์ตบริการ และสามขา · ที่มา: หน้าบริการ TH8, TH8 AI Workflow Pilot ฉบับลูกค้า, TH8 Rule Check, TH8 AI Ownership Check (ราคาและขั้นบริการ) · โน้ต 2026-12-09-th8-customer-fit-guide-50-lessons · ส่วนอื่นเป็นความเห็น</p>
   <div class="brand"><svg class="owl" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span>วัดก่อน ค่อยขยาย · th8.ai</span></div></div>
 </section>
 </main>

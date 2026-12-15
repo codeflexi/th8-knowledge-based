@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise AI cheat sheet — หกกรอบคิด</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: canvas cream, title + subtitle on top; 2×3 grid of panels (row1: 1 2 3, row2: 4 5 6).
+   Each panel: coloured header (step no + title) with source badge top-right, one diagram, one-line footer.
+   P1 2×2 quadrant + axes · P2 three chevrons darkening · P3 four-step chain + governance bar (panel highlighted)
+   P4 honeycomb of six around "Six" · P5 three circles sized to share · P6 hub + three linked boxes. Footer credit. */
+:root{
+  --bg:#ffffff; --card:#fafafa; --ink:#121212; --mut:#5b5b5b; --line:#e2e2e2;
+  --h1:#121212; --h2:#3a3d42; --h3:#d7262e; --h3f:#fdeced; --h4:#55595f; --h5:#7a7f86; --h6:#4a4d52;
+  --qt:#121212; --qtf:#f4f4f5; --cv1:#e4e4e6; --cv2:#55595f; --cv3:#121212;
+  --hx:#f4f4f5; --c20:#dcdcde; --stop:#d7262e;
+}
+body{background:var(--bg);margin:0;color:var(--ink);font-family:"Google Sans","Prompt",sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:34px 28px 40px;display:flex;flex-direction:column;gap:20px}
+.en{display:block;font-size:.78em;color:var(--mut);font-weight:400;line-height:1.3}
+.ec-top h1{font-size:44px;margin:0;line-height:1.15;font-weight:700}
+.ec-top h1 .en{font-size:22px;margin-top:4px}
+.ec-top p{margin:8px 0 0;font-size:18px;color:var(--ink)}
+.ec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ec-p{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ec-p.ec-hi{border:3px solid var(--h3)}
+.ec-hd{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;color:#ffffff}
+.ec-hd b{font-size:26px;line-height:1}
+.ec-hd h2{margin:0;font-size:19px;line-height:1.25;flex:1}
+.ec-hd h2 .en{color:rgba(255,255,255,.78)}
+.ec-bd{font-size:11.5px;line-height:1.25;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 9px;white-space:nowrap;align-self:flex-start}
+.ec-body{padding:16px 16px 10px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.ec-ft{border-top:1px solid var(--line);padding:10px 16px 12px;font-size:14px;font-weight:600}
+.ec-ft .en{font-weight:400}
+.ec-p1 .ec-hd{background:var(--h1)} .ec-p2 .ec-hd{background:var(--h2)} .ec-p3 .ec-hd{background:var(--h3)}
+.ec-p4 .ec-hd{background:var(--h4)} .ec-p5 .ec-hd{background:var(--h5)} .ec-p6 .ec-hd{background:var(--h6)}
+/* P1 quadrant */
+.ec-q{display:grid;grid-template-columns:22px 1fr 1fr;grid-template-rows:1fr 1fr 22px;gap:6px}
+.ec-q div.c{border:1px solid var(--line);border-radius:8px;padding:12px 8px;text-align:center;font-weight:600;font-size:14px;min-height:72px;display:flex;flex-direction:column;justify-content:center}
+.ec-q div.t{background:var(--qtf);border-color:var(--qt);color:var(--qt)}
+.ec-q .ax{font-size:11px;color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center}
+.ec-q .ay{writing-mode:vertical-rl;transform:rotate(180deg)}
+/* P2 chevrons */
+.ec-ch{display:flex;flex-direction:column;gap:8px}
+.ec-cv{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,6% 50%);padding:12px 26px 12px 30px;font-size:13px}
+.ec-cv b{font-size:16px;display:block}
+.ec-cv.v1{background:var(--cv1);color:var(--ink);margin-right:24%}
+.ec-cv.v2{background:var(--cv2);color:#ffffff;margin:0 12%}
+.ec-cv.v3{background:var(--cv3);color:#ffffff;margin-left:24%}
+.ec-cv.v2 .en,.ec-cv.v3 .en{color:rgba(255,255,255,.8)}
+/* P3 chain */
+.ec-st{display:flex;flex-direction:column;gap:0}
+.ec-s{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;border:1px solid var(--h3);background:var(--h3f);border-radius:8px;padding:8px 10px;font-size:13px}
+.ec-s b{color:var(--h3);font-size:15px}
+.ec-ar{text-align:center;color:var(--h3);font-size:14px;line-height:16px}
+.ec-stop{color:var(--stop);font-weight:700}
+.ec-gov{margin-top:10px;background:var(--h3);color:#ffffff;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600}
+.ec-gov .en{color:rgba(255,255,255,.8)}
+/* P4 honeycomb */
+.ec-hc{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 0}
+.ec-hx{grid-column:span 2;aspect-ratio:1.12;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:var(--h4);display:flex;align-items:center;justify-content:center;padding:2px}
+.ec-hx i{font-style:normal;clip-path:inherit;background:var(--hx);width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12.5px;font-weight:600;line-height:1.2}
+.ec-hx.c i{background:var(--h4);color:#ffffff;font-size:18px}
+.ec-hx.c .en{color:rgba(255,255,255,.8)}
+/* P5 circles to scale (area ∝ share) */
+.ec-ci{display:flex;align-items:flex-end;justify-content:center;gap:16px}
+.ec-cc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;font-weight:600}
+.ec-cc span.o{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.ec-cc .k1{width:46px;height:46px;background:var(--ink);color:#ffffff;font-size:13px}
+.ec-cc .k2{width:65px;height:65px;background:var(--c20);color:var(--ink)}
+.ec-cc .k3{width:122px;height:122px;background:var(--h5);color:#ffffff;font-size:26px}
+/* P6 hub */
+.ec-hub{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;position:relative}
+.ec-hb{grid-column:1/-1;justify-self:center;border:2px solid var(--h6);border-radius:999px;padding:10px 22px;text-align:center;font-weight:700;font-size:15px;color:var(--h6)}
+.ec-ln{grid-column:1/-1;height:16px;border-left:2px solid var(--h6);border-right:2px solid var(--h6);border-top:2px solid var(--h6);margin:0 16.6%;position:relative}
+.ec-ln::before{content:"";position:absolute;left:50%;top:-14px;height:12px;border-left:2px solid var(--h6)}
+.ec-ln::after{content:"";position:absolute;left:50%;top:0;height:16px;border-left:2px solid var(--h6)}
+.ec-nb{border:1px solid var(--h6);border-radius:8px;padding:10px 8px;text-align:center;font-size:13px;font-weight:600;background:#ffffff}
+.credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:1000px){
+  .ec-grid{grid-template-columns:1fr}
+  .ec-top h1{font-size:32px}
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="ec-top">
+  <h1>สรุปย่อ AI ระดับองค์กร<span class="en">The enterprise AI cheat sheet</span></h1>
+  <p>ห้ากรอบสำหรับ "ทำอะไร" และ "ทำอย่างไร" หนึ่งกรอบสำหรับ "อะไรก่อน"<span class="en">Five models for the what and the how. One for what goes first.</span></p>
+</header>
+
+<section class="ec-grid">
+  <article class="ec-p ec-p1">
+    <div class="ec-hd"><b>1</b><h2>ตั้งเป้าหมาย<span class="en">Set the ambition</span></h2><span class="ec-bd">Gartner · AI Opportunity Radar</span></div>
+    <div class="ec-body">
+      <div class="ec-q">
+        <div class="ax ay">ลูกค้า · Customer-facing</div>
+        <div class="c">หน้าบ้าน<span class="en">Front office</span></div>
+        <div class="c t">สินค้าและบริการใหม่<span class="en">New products and services</span></div>
+        <div class="ax ay">ภายใน · Internal operations</div>
+        <div class="c">หลังบ้าน<span class="en">Back office</span></div>
+        <div class="c t">ความสามารถหลัก<span class="en">Core capabilities</span></div>
+        <div></div>
+        <div class="ax">งานประจำ · Everyday</div>
+        <div class="ax">เปลี่ยนเกม · Game-changing</div>
+      </div>
+    </div>
+    <div class="ec-ft">ภายในหรือหน้าลูกค้า? งานประจำหรือเปลี่ยนเกม?<span class="en">Internal or customer-facing? Everyday or game-changing?</span></div>
+  </article>
+
+  <article class="ec-p ec-p2">
+    <div class="ec-hd"><b>2</b><h2>หาคุณค่า<span class="en">Find the value</span></h2><span class="ec-bd">BCG · Deploy, Reshape, Invent</span></div>
+    <div class="ec-body">
+      <div class="ec-ch">
+        <div class="ec-cv v1"><b>Deploy · ใช้</b>AI ในเครื่องมือประจำวัน<span class="en">AI in everyday tools</span></div>
+        <div class="ec-cv v2"><b>Reshape · ปรับ</b>ออกแบบงานและ workflow ใหม่<span class="en">Redesign functions and workflows</span></div>
+        <div class="ec-cv v3"><b>Invent · สร้าง</b>ข้อเสนอและรายได้ใหม่<span class="en">New offerings and revenue</span></div>
+      </div>
+    </div>
+    <div class="ec-ft">สามแบบสร้างคุณค่า Deploy อย่างเดียวแทบไม่สร้างคุณค่าที่วัดได้<span class="en">Three value plays. Deploy alone rarely creates measurable value.</span></div>
+  </article>
+
+  <article class="ec-p ec-p3 ec-hi">
+    <div class="ec-hd"><b>3</b><h2>ตัดสินว่าอะไรก่อน<span class="en">Decide what goes first</span></h2><span class="ec-bd">Natalya Permyakova</span></div>
+    <div class="ec-body">
+      <div class="ec-st">
+        <div class="ec-s"><b>Intent<span class="en">เจตนา</span></b><div>ธุรกิจกำลังแก้ปัญหาอะไรจริง ๆ?<span class="en">What is the business actually solving for?</span></div></div>
+        <div class="ec-ar">▼</div>
+        <div class="ec-s"><b>Value<span class="en">คุณค่า</span></b><div>คุ้มที่จะแก้ไหม?<span class="en">Is it worth solving at all?</span></div></div>
+        <div class="ec-ar">▼</div>
+        <div class="ec-s"><b>Readiness<span class="en">ความพร้อม</span></b><div>ข้อมูล กระบวนการ คน รับไหวตอนนี้ไหม?<span class="en">Can data, process and people absorb it now?</span></div></div>
+        <div class="ec-ar">▼</div>
+        <div class="ec-s"><b>Sequence<span class="en">ลำดับ</span></b><div>อะไรก่อน อะไรรอ <span class="ec-stop">อะไรหยุด</span>?<span class="en">What goes first, what waits, <span class="ec-stop">what stops</span>?</span></div></div>
+      </div>
+      <div class="ec-gov">กำกับดูแลตั้งแต่วันแรก: ใครเป็นเจ้าของ และใครสั่งหยุดได้<span class="en">Governance from day one: who owns it, and who can say stop</span></div>
+    </div>
+    <div class="ec-ft">ไม่ใช่จะสร้างอะไร แต่จะสร้างอะไรก่อน<span class="en">Not what to build. What to build first.</span></div>
+  </article>
+
+  <article class="ec-p ec-p4">
+    <div class="ec-hd"><b>4</b><h2>เช็กว่าต้องมีอะไร<span class="en">Check what we need</span></h2><span class="ec-bd">McKinsey · Rewired</span></div>
+    <div class="ec-body">
+      <div class="ec-hc">
+        <div class="ec-hx" style="grid-column:2/4"><i>Roadmap<span class="en">แผนทาง</span></i></div>
+        <div class="ec-hx" style="grid-column:4/6"><i>Talent<span class="en">คนเก่ง</span></i></div>
+        <div class="ec-hx" style="grid-column:1/3"><i>Adoption + scaling<span class="en">ใช้จริง + ขยาย</span></i></div>
+        <div class="ec-hx c" style="grid-column:3/5"><i>หก<span class="en">Six</span></i></div>
+        <div class="ec-hx" style="grid-column:5/7"><i>Operating model<span class="en">วิธีดำเนินงาน</span></i></div>
+        <div class="ec-hx" style="grid-column:2/4"><i>Data<span class="en">ข้อมูล</span></i></div>
+        <div class="ec-hx" style="grid-column:4/6"><i>Tech<span class="en">เทคโนโลยี</span></i></div>
+      </div>
+    </div>
+    <div class="ec-ft">วางพื้นฐานให้ครบทั้งหก เพราะต้องทำงานด้วยกัน<span class="en">Build a baseline in all six: they only work together.</span></div>
+  </article>
+
+  <article class="ec-p ec-p5">
+    <div class="ec-hd"><b>5</b><h2>จัดสรรทรัพยากร<span class="en">Allocate resources</span></h2><span class="ec-bd">BCG · 10-20-70</span></div>
+    <div class="ec-body">
+      <div class="ec-ci">
+        <div class="ec-cc"><span class="o k1">10%</span>อัลกอริทึม<span class="en">Algorithms</span></div>
+        <div class="ec-cc"><span class="o k2">20%</span>เทคโนโลยี + ข้อมูล<span class="en">Tech + data</span></div>
+        <div class="ec-cc"><span class="o k3">70%</span>คน + กระบวนการ<span class="en">People + processes</span></div>
+      </div>
+    </div>
+    <div class="ec-ft">เงินลงทุน 70% ไปที่คนและกระบวนการ<span class="en">70% of the investment goes to people and processes.</span></div>
+  </article>
+
+  <article class="ec-p ec-p6">
+    <div class="ec-hd"><b>6</b><h2>ตั้งความรับผิดชอบใหม่<span class="en">Reset accountability</span></h2><span class="ec-bd">Bain · Operating model for AI</span></div>
+    <div class="ec-body">
+      <div class="ec-hub">
+        <div class="ec-hb">ใครเป็นเจ้าของผลลัพธ์<span class="en">Who owns outcomes</span></div>
+        <div class="ec-ln"></div>
+        <div class="ec-nb">โครงสร้าง ทีม และความรับผิดชอบ<span class="en">Structure, teams and accountabilities</span></div>
+        <div class="ec-nb">ระบบพัฒนาคนและบทบาท<span class="en">Talent engine and roles</span></div>
+        <div class="ec-nb">ผู้นำและวัฒนธรรม<span class="en">Leadership and culture</span></div>
+      </div>
+    </div>
+    <div class="ec-ft">ถ้า AI ทำงาน ใครเป็นเจ้าของผลลัพธ์?<span class="en">If AI does the work, who owns the outcome?</span></div>
+  </article>
+</section>
+
+ <div class="th8cta"><div><b>รายการ AI ขององค์กรคุณ มีกี่เรื่องที่ถูกตัดสินว่า "หยุด" แล้ว?</b><small>เริ่มด้วยกัน: จัดลำดับ ทำก่อน · รอ · หยุด ให้ทุกเรื่อง AI · Sequence every AI idea: first, wait, stop</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">รวบรวมโดย Natalya Permyakova · แหล่งที่มา: BCG · Gartner · Bain &amp; Company · McKinsey, Rewired<br>ฉบับภาษาไทยตามโครงและเนื้อหาของ "The enterprise AI cheat sheet" โดย Natalya Permyakova · ลำดับหกขั้นเป็นของผู้รวบรวม ไม่ใช่ของเจ้าของกรอบเดิม · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Natalya Permyakova</p>
+</main>
+
+</body>
+</html>

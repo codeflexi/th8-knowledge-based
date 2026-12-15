@@ -5,7 +5,7 @@ captured: 2026-12-01
 source: ภาพ "What is Agentic AI?" และโพสต์ประกอบ โดย ByteByteGo
 type: framework
 tags: [#agentic-AI, #agent-loop, #guardrails, #human-in-the-loop, #system-design]
-related: [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-assess-before-building-ai-agent]], [[2026-11-17-decision-models-plus-llms]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-agentic-harness-case-study]]
+related: [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-assess-before-building-ai-agent]], [[2026-11-17-decision-models-plus-llms]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-08-agentic-loop-architecture-nine-parts]]
 ---
 
 # What Is Agentic AI? — จากเป้าหมายสู่ผลลัพธ์ ผ่านวงคิดและลงมือ 7 ขั้น
@@ -182,6 +182,7 @@ Agentic AI ต่างจาก Generative AI อย่างไร และ�
 - [[2026-12-01-controlling-hallucinations-agentic-ai]] — ขั้น Evaluate ในวง agent คือที่ที่ชั้น reasoning และ verification ทำงาน
 - [[2026-12-02-agentic-memory-short-long-term]] — memory ข้างวง agent ภาพนี้ขยายว่า memory ข้างในคืออะไร
 - [[2026-12-02-agentic-harness-case-study]] — ขั้น Evaluate และ Update plan ในวง agent คือวงตรวจและลองใหม่ของภาพนี้
+- [[2026-12-08-agentic-loop-architecture-nine-parts]] — วง agent แบบง่าย ภาพนี้เพิ่ม gateway evals และ observability
 
 ## ภาคผนวก
 

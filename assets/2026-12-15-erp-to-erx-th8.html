@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From ERP to ERX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: landscape, light blue-white background. Header: title "From ERP to ERX" navy + gold subtitle (vendor logo and city photo omitted). Row 1: left text block "The Next Enterprise Inflection Point"; centre infinity: navy circle ERP (4 items) — connector "Data + AI + Agents + Automation" — gold circle ERX (4 items); right panel Key Business Outcomes 2x3. Row 2: Transformation Journey, 5 chevrons 1–5 navy→gold. Row 3: left "house" ERX Transformation Architecture (roof = Business Model Reinvention, 5 pillars; base = ERX Execution Platform, 4 blocks); right Industry Impact 4x2 grid. Footer navy bar: The Sirrexa Advantage, 5 items. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#fafafa; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px 14px 30px; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:22px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:14px; max-width:1300px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.t1 { text-align:center; font-size:42px; font-weight:900; } .t1 .en { font-size:.4em; font-weight:600; color:#5b5b5b; opacity:1; }
+.t2 { text-align:center; font-size:17px; font-weight:700; color:#5b5b5b; } .t2 .en { color:#121212; }
+.r1 { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.1fr); gap:16px; align-items:center; }
+.pan { background:#ffffff; border:1px solid #e2e2e2; border-radius:12px; padding:12px 14px; display:grid; gap:8px; }
+.pan h2 { font-size:17px; font-weight:900; } .pan h2 .en { font-size:12px; font-weight:600; }
+.intro h2 { font-size:20px; } .intro p { font-size:14px; } .intro p .en { font-size:12px; }
+.inf { display:grid; grid-template-columns: minmax(0,1fr) 120px minmax(0,1fr); align-items:center; }
+.cir { aspect-ratio:1; border-radius:50%; display:grid; place-content:center; text-align:center; gap:3px; padding:22px; color:#ffffff; }
+.cir.erp { background:#121212; } .cir.erx { background:#d7262e; color:#ffffff; }
+.cir b { font-size:30px; font-weight:900; } .cir small { font-size:12px; font-weight:700; } .cir small .en { font-size:10.5px; }
+.cir p { font-size:12px; } .cir p .en { font-size:10px; }
+.mid { text-align:center; font-size:12px; font-weight:800; display:grid; gap:4px; } .mid .ms { font-size:34px; color:#d7262e; margin:0 auto; } .mid .en { font-size:10.5px; }
+.out { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.out p { display:grid; grid-template-columns:24px minmax(0,1fr); gap:4px 6px; font-size:13px; font-weight:800; } .out p .ms { color:#d7262e; grid-row:span 3; }
+.out p small { font-weight:500; font-size:11.5px; } .out p small .en { font-size:10.5px; }
+.jr { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.jr div { padding:10px 18px 10px 14px; clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 10px 50%); color:#ffffff; display:grid; gap:2px; }
+.jr div:nth-child(1){background:#121212}.jr div:nth-child(2){background:#3a3a3a}.jr div:nth-child(3){background:#5b5b5b}.jr div:nth-child(4){background:#5b5b5b}.jr div:nth-child(5){background:#d7262e;color:#ffffff}
+.jr b { font-size:15px; } .jr b .en { font-size:11px; } .jr p { font-size:12px; } .jr p .en { font-size:10.5px; }
+.r3 { display:grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap:16px; }
+.roof { background:#121212; color:#ffffff; text-align:center; padding:10px; clip-path:polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%); padding-top:30px; font-weight:900; font-size:15px; } .roof .en { font-size:11px; }
+.pil { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.pil p { background:#f4f4f5; border:1px solid #e2e2e2; border-radius:6px; padding:8px 6px; text-align:center; font-size:12.5px; font-weight:700; } .pil p .en { font-size:10.5px; font-weight:500; }
+.base { background:#121212; color:#ffffff; border-radius:8px; padding:8px; display:grid; gap:6px; } .base > b { text-align:center; font-size:14px; } .base > b .en { font-size:11px; }
+.base div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+.base p { background:#ffffff; color:#121212; border-radius:6px; padding:6px; text-align:center; font-size:12.5px; font-weight:800; } .base p .en { font-size:10.5px; font-weight:500; }
+.ind { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.ind p { background:#ffffff; border:1px solid #e2e2e2; border-radius:8px; padding:8px; font-size:13px; font-weight:800; display:grid; gap:3px; } .ind p .ms { color:#121212; } .ind p small { font-weight:500; font-size:11.5px; } .ind p small .en { font-size:10.5px; }
+.adv { background:#121212; color:#ffffff; border-radius:12px; padding:12px 14px; display:grid; grid-template-columns: 180px repeat(5,minmax(0,1fr)); gap:10px; align-items:center; }
+.adv h2 { font-size:17px; color:#d7262e; } .adv h2 .en { color:rgba(255,255,255,.8); font-size:11px; }
+.adv p { font-size:12.5px; font-weight:700; display:grid; grid-template-columns:24px minmax(0,1fr); gap:4px; } .adv p .ms { color:#d7262e; grid-row:span 2; } .adv p .en { font-size:10.5px; font-weight:500; }
+@media (max-width:1000px) { .r1, .r3, .inf, .jr, .pil, .base div, .ind, .adv, .out { grid-template-columns:minmax(0,1fr); } .jr div { clip-path:none; border-radius:8px; } .t1 { font-size:30px; } .mid .ms { transform:rotate(90deg); } .cir { max-width:280px; margin:0 auto; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="t1">จาก ERP สู่ ERX<span class="en">From ERP to ERX</span></h1>
+<p class="t2">คิดองค์กรใหม่ เพื่ออนาคตที่ขับด้วย AI และประสบการณ์<span class="en">Reimagining the Enterprise for an AI-Powered, Experience-Led Future</span></p>
+
+<div class="r1">
+  <section class="pan intro"><h2>จุดเปลี่ยนครั้งถัดไปขององค์กร<span class="en">The Next Enterprise Inflection Point</span></h2><p>จากการบันทึกธุรกิจ สู่การบริหารธุรกิจด้วยความฉลาด คิดใหม่ทั้งโมเดลธุรกิจ การปฏิบัติงาน และประสบการณ์ ด้วย ERX ที่เชื่อถือได้ มีการกำกับ และขยายได้<span class="en">Move from recording the business to running it with intelligence — reinventing business models, operations and experiences with a trusted, governed and scalable ERX.</span></p></section>
+  <div class="inf">
+    <div class="cir erp"><b>ERP</b><small>ระบบที่บันทึก<span class="en">System of Record</span></small><p>ธุรกรรม · กระบวนการ<span class="en">Transactions · Processes</span></p><p>Compliance · รายงาน<span class="en">Compliance · Reporting</span></p></div>
+    <p class="mid"><span class="ms" aria-hidden="true">all_inclusive</span>ข้อมูล + AI + Agent + อัตโนมัติ<span class="en">Data + AI + Agents + Automation</span></p>
+    <div class="cir erx"><b>ERX</b><small>ระบบที่ลงมือ<span class="en">System of Execution</span></small><p>ลงมือทันที · ปฏิบัติการอัตโนมัติ<span class="en">Real-time Action · Autonomous Operations</span></p><p>ประสบการณ์ที่ดีกว่า · โมเดลธุรกิจใหม่<span class="en">Superior Experiences · New Business Models</span></p></div>
+  </div>
+  <section class="pan"><h2>ผลลัพธ์ทางธุรกิจหลัก<span class="en">Key Business Outcomes</span></h2><div class="out">
+    <p><span class="ms" aria-hidden="true">trending_up</span>เติบโต<span class="en">Growth</span><small>รายได้ใหม่ และโมเดลแบบแพลตฟอร์ม<span class="en">New revenue streams &amp; platform business models</span></small></p>
+    <p><span class="ms" aria-hidden="true">speed</span>ประสิทธิภาพ<span class="en">Efficiency</span><small>ต้นทุนต่ำลง ผลิตภาพสูงขึ้น<span class="en">Lower cost &amp; higher productivity</span></small></p>
+    <p><span class="ms" aria-hidden="true">sentiment_satisfied</span>ประสบการณ์<span class="en">Experience</span><small>เส้นทางลูกค้าและพนักงานที่ราบรื่น<span class="en">Personalized, seamless customer &amp; employee journeys</span></small></p>
+    <p><span class="ms" aria-hidden="true">lightbulb</span>นวัตกรรม<span class="en">Innovation</span><small>ออกสู่ตลาดเร็ว ข้อเสนอที่นำด้วย AI<span class="en">Faster time-to-market &amp; AI-led offerings</span></small></p>
+    <p><span class="ms" aria-hidden="true">shield</span>ความยืดหยุ่น<span class="en">Resilience</span><small>คล่องตัว สอดคล้องกฎ พร้อมอนาคต<span class="en">Agile, compliant &amp; future-ready operations</span></small></p>
+    <p><span class="ms" aria-hidden="true">eco</span>ยั่งยืน<span class="en">Sustainability</span><small>ใช้ทรัพยากรคุ้ม เติบโตตาม ESG<span class="en">Resource efficiency &amp; ESG-aligned growth</span></small></p>
+  </div></section>
+</div>
+
+<section class="pan"><h2>เส้นทางการเปลี่ยนแปลง<span class="en">The Transformation Journey</span></h2><div class="jr">
+  <div><b>1. ค้นหา<span class="en">Discover</span></b><p>ประเมิน จัดคุณค่า กำหนดวิสัยทัศน์ ERX<span class="en">Assess, align value and define ERX vision</span></p></div>
+  <div><b>2. กำหนด<span class="en">Define</span></b><p>ออกแบบพิมพ์เขียวธุรกิจ ข้อมูล AI<span class="en">Design the business, data and AI blueprint</span></p></div>
+  <div><b>3. ออกแบบ<span class="en">Design</span></b><p>สร้างโซลูชัน agent และ flow ประสบการณ์<span class="en">Build solution, agents and experience flows</span></p></div>
+  <div><b>4. ใช้งาน<span class="en">Deploy</span></b><p>เปิดใช้ เชื่อมระบบ ผลักดันการใช้<span class="en">Roll out, integrate and drive adoption</span></p></div>
+  <div><b>5. ขยาย<span class="en">Scale</span></b><p>ขยาย ปรับ และทำให้เป็นมาตรฐาน<span class="en">Expand, optimize and institutionalize</span></p></div>
+</div></section>
+
+<div class="r3">
+  <section class="pan"><h2>สถาปัตยกรรมการเปลี่ยนสู่ ERX<span class="en">ERX Transformation Architecture</span></h2>
+    <p class="roof">คิดโมเดลธุรกิจใหม่<span class="en">Business Model Reinvention</span></p>
+    <div class="pil"><p>ปฏิบัติการอัจฉริยะ<span class="en">Intelligent Operations</span></p><p>ประสบการณ์ที่เชื่อมกัน<span class="en">Connected Experiences</span></p><p>ผลิตภัณฑ์และบริการดิจิทัล<span class="en">Digital Products &amp; Services</span></p><p>โมเดลตามผลลัพธ์<span class="en">Outcome-based Business Models</span></p><p>องค์กรยั่งยืน<span class="en">Sustainable Enterprise</span></p></div>
+    <div class="base"><b>แพลตฟอร์มการลงมือ ERX<span class="en">ERX Execution Platform</span></b><div><p>SAP S/4HANA<span class="en">Digital Core</span></p><p>ข้อมูลและ Analytics<span class="en">Data &amp; Analytics (BTP, SAC, AI/ML)</span></p><p>AI และ Agent<span class="en">AI &amp; Agents (Copilots, Agents, Automation)</span></p><p>เชื่อมต่อและขยาย<span class="en">Integration &amp; Extension (BTP, APIs, Ecosystem)</span></p></div></div>
+  </section>
+  <section class="pan"><h2>ผลต่ออุตสาหกรรม: ERX ในการใช้งาน<span class="en">Industry Impact: ERX in Action</span></h2><div class="ind">
+    <p><span class="ms" aria-hidden="true">factory</span>การผลิต<span class="en">Manufacturing</span><small>โรงงานอัตโนมัติที่เชื่อมกัน<span class="en">Autonomous, connected factories</span></small></p>
+    <p><span class="ms" aria-hidden="true">shopping_cart</span>ค้าปลีกและสินค้าอุปโภค<span class="en">Retail &amp; CPG</span><small>การค้าอัจฉริยะ เฉพาะบุคคล<span class="en">Intelligent commerce &amp; personalization</span></small></p>
+    <p><span class="ms" aria-hidden="true">science</span>วิทยาศาสตร์ชีวภาพ<span class="en">Life Sciences</span><small>นวัตกรรมนำด้วย AI คล่องตัวตามกฎ<span class="en">AI-led innovation &amp; regulatory agility</span></small></p>
+    <p><span class="ms" aria-hidden="true">account_balance</span>การเงินและประกัน<span class="en">BFSI</span><small>บริการการเงินอัจฉริยะ ปลอดภัย<span class="en">Intelligent and secure financial services</span></small></p>
+    <p><span class="ms" aria-hidden="true">bolt</span>ทรัพยากร<span class="en">Resources</span><small>ปฏิบัติการคาดการณ์ได้ ยั่งยืน<span class="en">Predictive and sustainable operations</span></small></p>
+    <p><span class="ms" aria-hidden="true">apartment</span>อสังหาริมทรัพย์<span class="en">Real Estate</span><small>สินทรัพย์เชื่อมกัน ประสบการณ์อัจฉริยะ<span class="en">Connected assets &amp; intelligent experiences</span></small></p>
+    <p><span class="ms" aria-hidden="true">memory</span>ไฮเทค<span class="en">High Tech</span><small>จากสินค้าสู่บริการ และโมเดลระบบนิเวศ<span class="en">Product-to-service &amp; ecosystem models</span></small></p>
+  </div></section>
+</div>
+
+<section class="adv"><h2>จุดแข็งของ Sirrexa<span class="en">The Sirrexa Advantage</span></h2>
+  <p><span class="ms" aria-hidden="true">domain</span>กลยุทธ์ ERX ตามอุตสาหกรรม<span class="en">Industry-led ERX strategy</span></p>
+  <p><span class="ms" aria-hidden="true">workspace_premium</span>ความเชี่ยวชาญ SAP และองค์กร<span class="en">Deep SAP &amp; enterprise expertise (S/4HANA, BTP, Business AI)</span></p>
+  <p><span class="ms" aria-hidden="true">psychology</span>Agentic AI และข้อมูล เพื่อผลธุรกิจจริง<span class="en">Agentic AI &amp; data intelligence for real business outcomes</span></p>
+  <p><span class="ms" aria-hidden="true">rocket_launch</span>ลงมือเร็ว ขับด้วยคุณค่า<span class="en">Accelerated, value-driven execution</span></p>
+  <p><span class="ms" aria-hidden="true">autorenew</span>เปลี่ยนแปลงอย่างยั่งยืน ขยายได้<span class="en">Sustainable and scalable transformation</span></p>
+</section>
+ <div class="th8cta"><div><b>เหตุการณ์ไหนใน ERP ของคุณ ที่คนรู้ช้าเกินไป?</b><small>เริ่มด้วยกัน: เลือกหนึ่งเหตุการณ์ วัดเวลาจากรู้ถึงลงมือ · Pick one event, time it from signal to action</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “From ERP to ERX” โดย Sirrexa AI (สื่อของบริษัทที่ปรึกษา) · ไม่ใช้โลโก้และภาพถ่าย<span class="en">Thai version following the layout of “From ERP to ERX” by Sirrexa AI (vendor material) · logo and photo omitted</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Sirrexa AI</p>
+</main>
+
+</body>
+</html>

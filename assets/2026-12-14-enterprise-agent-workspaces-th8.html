@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise Agent Workspaces</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: portrait 800x1200 white; navy title + subtitle; seven numbered sections, each with a navy-number heading bar on light blue: 01 three bullets | full-mesh ring (100 agents) + 4,950 + formula | arrow | hub (shared communication layer) + 100; 02 left label column (light blue) + rows: 4 domain pills, control plane box with 6 pills, two workspaces (A teal, B purple, dashed boundary) with 4 agent cards each (harness: skills, tools, memory), shared communication layer with A2A / MCP / Event bus; 03 six services row; 04 six chevrons + four checks; 05 eight steps with arrows + red retry box; 06 eight stack items + "illustrative" tag; 07 six record fields | five KPIs; navy closing band; footer credit line. Logos replaced by generic icons */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background:#ffffff; color:#121212; font-family: 'Google Sans', 'Prompt', system-ui, sans-serif; font-size: 15px; line-height: 1.45;
+  padding: 26px max(14px, env(safe-area-inset-right, 0px)) 36px max(14px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 14px; max-width: 1200px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .8; line-height: 1.3; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+
+.tt { text-align:center; font-size:44px; font-weight:900; line-height:1.1; color:#121212; } .tt .en { font-size:.42em; font-weight:700; letter-spacing:.04em; }
+.sub { text-align:center; font-size:18px; font-weight:600; } .sub .en { font-size:14px; }
+.sx { border:2px solid #e2e2e2; border-radius:14px; padding:10px 12px 12px; display:grid; gap:10px; }
+.sh { display:flex; gap:10px; align-items:center; background:#f4f4f5; border-radius:10px; padding:6px 10px; margin:-4px -6px 0; }
+.sh .n { background:#121212; color:#ffffff; font-weight:900; border-radius:8px; padding:3px 9px; font-size:16px; }
+.sh h2 { font-size:18px; font-weight:900; } .sh h2 .en { font-size:12px; font-weight:600; }
+/* 01 */
+.s1 { display:grid; grid-template-columns: 1.1fr 1fr .6fr 40px 1fr .6fr; gap:12px; align-items:center; }
+.bl { display:grid; gap:8px; } .bl p { display:grid; grid-template-columns: 24px 1fr; gap:6px; font-size:14px; } .bl p .ms { font-size:20px; color:#121212; } .bl p.ok .ms { color:#121212; } .bl p.ok { font-weight:700; } .bl .en { font-size:12px; }
+.dg { text-align:center; display:grid; gap:6px; justify-items:center; } .dg small { font-size:12.5px; font-weight:700; } .dg small .en { font-size:11px; }
+.mesh { width:130px; height:130px; border-radius:50%; border:3px dotted #55595f; display:grid; place-content:center; background:#efefef; color:#55595f; font-weight:900; font-size:22px; line-height:1.1; } .mesh .en { font-size:12px; }
+.hub { display:grid; grid-template-columns: 24px 120px 24px; grid-template-rows: 24px 60px 24px; gap:4px; }
+.hub i { width:14px; height:14px; border-radius:50%; background:#d7262e; place-self:center; }
+.hub b { grid-area: 2 / 2; width:120px; height:60px; place-self:center; background:#fdeced; border:2px solid #d7262e; border-radius:12px; font-size:11.5px; display:grid; place-content:center; text-align:center; line-height:1.15; color:#121212; } .hub b .en { font-size:9.5px; }
+.big { font-size:34px; font-weight:900; color:#121212; line-height:1; } .num p { font-size:13px; } .num p .en { font-size:11px; } .num code { font-size:12px; display:block; margin-top:4px; color:#121212; }
+.arr { font-size:34px; color:#d7262e; text-align:center; }
+/* 02 */
+.s2 { display:grid; grid-template-columns: 170px 1fr; gap:8px 12px; }
+.lb { background:#f4f4f5; border-radius:10px; padding:10px; font-weight:800; font-size:14.5px; display:grid; align-content:center; } .lb .en { font-size:11.5px; font-weight:600; }
+.lb small { display:block; font-size:12px; font-weight:500; } .lb small .en { font-size:10.5px; }
+.dom { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; }
+.pill { border:2px solid #121212; border-radius:12px; background:#f4f4f5; padding:8px; text-align:center; font-weight:800; font-size:16px; } .pill .ms { color:#121212; margin-right:4px; } .pill .en { font-size:11px; font-weight:600; }
+.cp { border:2px solid #55595f; border-radius:12px; background:#fafafa; padding:8px; display:grid; gap:8px; } .cp h3 { text-align:center; color:#55595f; font-size:17px; } .cp h3 .en { font-size:11.5px; }
+.cps { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:6px; } .cps p { background:#ffffff; border:1px solid #e2e2e2; border-radius:10px; padding:6px; font-size:12.5px; font-weight:700; text-align:center; } .cps .ms { display:block; font-size:22px; margin:0 auto 2px; color:#121212; } .cps .en { font-size:10.5px; font-weight:500; }
+.vv { text-align:center; color:#55595f; font-size:18px; line-height:1; }
+.wss { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.ws { border:2px dashed #d7262e; border-radius:12px; padding:8px; display:grid; gap:8px; background:#fffafa; }
+.ws.b { border-color:#55595f; background:#fafafa; }
+.wh { background:#d7262e; color:#ffffff; border-radius:8px; padding:6px; text-align:center; font-weight:800; font-size:14.5px; } .ws.b .wh { background:#55595f; } .wh .en { font-size:11px; font-weight:600; }
+.ags { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:6px; }
+.ag { border:1.5px solid #d7262e; border-radius:10px; background:#ffffff; padding:6px; text-align:center; font-size:12.5px; font-weight:800; } .ws.b .ag { border-color:#55595f; }
+.ag .ms { display:block; margin:0 auto 2px; font-size:22px; } .ag .en { font-size:10px; font-weight:600; }
+.hn { margin-top:5px; background:#fdeced; border-radius:6px; padding:4px; font-size:11px; font-weight:500; text-align:left; } .ws.b .hn { background:#efefef; } .hn b { display:block; text-align:center; font-size:11.5px; }
+.wb { text-align:center; font-size:12px; font-weight:700; color:#d7262e; } .ws.b .wb { color:#55595f; } .wb .en { font-size:10.5px; }
+.cl { border:2px solid #121212; border-radius:12px; background:#f4f4f5; padding:8px; display:grid; gap:8px; } .cl h3 { text-align:center; font-size:17px; } .cl h3 .en { font-size:11.5px; }
+.cls { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; } .cls p { background:#ffffff; border-radius:10px; padding:8px; display:grid; grid-template-columns: 30px 1fr; gap:6px; font-size:12.5px; } .cls b { font-size:14px; display:block; } .cls .ms { color:#121212; font-size:24px; } .cls .en { font-size:10.5px; }
+/* 03 */
+.s3 { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:10px; }
+.sv { display:grid; grid-template-columns: 30px 1fr; gap:6px; font-size:12.5px; border-right:1px solid #e2e2e2; padding-right:6px; } .sv:last-child { border-right:0; } .sv .ms { font-size:28px; color:#121212; } .sv b { font-size:14.5px; display:block; } .sv b .en { font-size:10.5px; } .sv .en { font-size:10.5px; }
+/* 04 */
+.ch { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:6px; }
+.cv { background:#f4f4f5; border:1.5px solid #121212; border-radius:10px; padding:8px; text-align:center; font-weight:800; font-size:14.5px; position:relative; } .cv .ms { color:#121212; margin-right:4px; } .cv .en { font-size:11px; font-weight:600; }
+.cv:nth-child(even) { background:#efefef; border-color:#55595f; } .cv:nth-child(even) .ms { color:#55595f; }
+.ck { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; } .ck p { font-size:12.5px; display:grid; grid-template-columns: 20px 1fr; gap:4px; } .ck .ms { color:#121212; font-size:18px; } .ck b { font-weight:800; } .ck .en { font-size:10.5px; }
+/* 05 */
+.fl { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap:6px; }
+.st { display:grid; gap:4px; align-content:start; font-size:12px; }
+.st b { background:#f4f4f5; border:1.5px solid #121212; border-radius:10px; padding:6px; display:grid; grid-template-columns: 26px 1fr; gap:4px; align-items:center; font-size:13px; } .st b .ms { color:#121212; } .st b .en { font-size:10px; font-weight:600; }
+.st .en { font-size:10.5px; }
+.rt { display:grid; grid-template-columns: auto 1fr; gap:12px; align-items:center; margin-left:22%; } .rt b { border:2px solid #b26a00; background:#fbf1e1; color:#b26a00; border-radius:10px; padding:6px 12px; font-size:14px; } .rt b .en { font-size:11px; } .rt p { font-size:12.5px; } .rt p .en { font-size:11px; }
+/* 06 */
+.stk { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap:8px; } .stk p { font-size:12px; border-right:1px solid #e2e2e2; padding-right:6px; } .stk p:last-child { border-right:0; } .stk b { display:block; font-size:14px; } .stk b .ms { color:#121212; font-size:20px; margin-right:3px; } .stk .en { font-size:10.5px; }
+.il { justify-self:end; border:1.5px solid #55595f; color:#55595f; background:#efefef; border-radius:999px; padding:2px 12px; font-size:12px; font-weight:700; margin-left:auto; } .il .en { display:inline; margin-left:6px; }
+/* 07 */
+.s7 { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+.bx { border:1.5px solid #e2e2e2; border-radius:12px; padding:8px; display:grid; gap:8px; } .bx h3 { background:#f4f4f5; border-radius:8px; padding:5px 8px; font-size:14.5px; } .bx h3 .ms { color:#121212; } .bx h3 .en { font-size:11px; display:inline; margin-left:6px; }
+.fs { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:6px; } .fs.k { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.fs p { text-align:center; font-size:11.5px; border-right:1px solid #e2e2e2; padding:0 3px; } .fs p:last-child { border-right:0; } .fs b { display:block; font-size:13.5px; } .fs .en { font-size:10px; }
+.band { background:#121212; color:#ffffff; border-radius:12px; padding:14px; text-align:center; font-size:26px; font-weight:900; letter-spacing:.02em; } .band .en { font-size:13px; font-weight:600; }
+.ft { text-align:center; font-size:13px; font-style:italic; } .ft .en { font-size:12px; }
+@media (max-width: 1000px) {
+  .s1 { grid-template-columns: 1fr 1fr; } .bl { grid-column: 1 / -1; } .arr { display:none; }
+  .s2 { grid-template-columns: minmax(0,1fr); } .lb { margin-top:6px; }
+  .cps { grid-template-columns: repeat(3, minmax(0,1fr)); } .wss { grid-template-columns: minmax(0,1fr); }
+  .s3 { grid-template-columns: repeat(2, minmax(0,1fr)); } .sv { border-right:0; }
+  .ch { grid-template-columns: repeat(3, minmax(0,1fr)); } .ck { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .fl { grid-template-columns: repeat(2, minmax(0,1fr)); } .rt { margin-left:0; grid-template-columns: minmax(0,1fr); }
+  .stk { grid-template-columns: repeat(2, minmax(0,1fr)); } .stk p { border-right:0; } .sh { flex-wrap:wrap; } .il { margin-left:0; }
+  .s7 { grid-template-columns: minmax(0,1fr); } .fs, .fs.k { grid-template-columns: repeat(3, minmax(0,1fr)); } .fs p { border-right:0; }
+  .tt { font-size:30px; } .band { font-size:20px; }
+}
+@media (max-width: 560px) {
+  .s1 { grid-template-columns: minmax(0,1fr); } .dom { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cps { grid-template-columns: repeat(2, minmax(0,1fr)); } .ags { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cls { grid-template-columns: minmax(0,1fr); } .s3 { grid-template-columns: minmax(0,1fr); }
+  .ch { grid-template-columns: repeat(2, minmax(0,1fr)); } .ck { grid-template-columns: minmax(0,1fr); }
+  .fs, .fs.k { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="tt">พื้นที่ทำงานของ agent ในองค์กร<span class="en">ENTERPRISE AGENT WORKSPACES</span></h1>
+<p class="sub">ทำงานร่วมกันอย่างปลอดภัย ใช้บริบทร่วม และลงมือภายใต้การกำกับ ในระดับองค์กร<span class="en">Secure collaboration, shared context and governed execution at scale</span></p>
+
+<section class="sx"><div class="sh"><span class="n">01</span><h2>ปัญหาเมื่อขยาย<span class="en">SCALING CHALLENGE</span></h2></div>
+<div class="s1">
+<div class="bl"><p><span class="ms" aria-hidden="true">bar_chart</span><span>เมื่อ agent มากขึ้น การต่อตรงทีละคู่ขยายไม่ไหว<span class="en">As agent count grows, point-to-point connections don’t scale.</span></span></p><p><span class="ms" aria-hidden="true">bar_chart</span><span>full-mesh สร้างเส้นเชื่อม O(n²) เพิ่มความซับซ้อน ต้นทุน และความเสี่ยง<span class="en">A full-mesh creates O(n²) links, adding complexity, cost and risk.</span></span></p><p class="ok"><span class="ms" aria-hidden="true">check</span><span>ใช้ agent workspace กับชั้นสื่อสารกลาง เพื่อขยายอย่างปลอดภัยและมีการกำกับ<span class="en">Use agent workspaces with a shared communication layer to scale securely and with governance.</span></span></p></div>
+<div class="dg"><small>Full-mesh (ขยายจริงไม่ได้)<span class="en">Full-mesh (not practical at scale)</span></small><div class="mesh">100<span class="en">agents</span></div></div>
+<div class="num"><p class="big">4,950</p><p>เส้นเชื่อม full-mesh ที่เป็นไปได้<span class="en">potential full-mesh links</span></p><code>n × (n − 1) / 2 = 100 × 99 / 2 = 4,950</code></div>
+<p class="arr" aria-hidden="true">➜</p>
+<div class="dg"><small>แบบ workspace (ชั้นกลาง)<span class="en">Workspace (shared-layer) model</span></small><div class="hub"><i></i><i></i><i></i><i></i><b>ชั้นสื่อสารกลาง<span class="en">Shared Communication Layer</span></b><i></i><i></i><i></i><i></i></div></div>
+<div class="num"><p class="big">100</p><p>จุดเชื่อมชั้นกลาง (ตัวอย่าง)<span class="en">illustrative shared-layer attachments</span></p></div>
+</div></section>
+
+<section class="sx"><div class="sh"><span class="n">02</span><h2>สถาปัตยกรรมอ้างอิงแบบชั้น<span class="en">LAYERED REFERENCE ARCHITECTURE</span></h2></div>
+<div class="s2">
+<div class="lb">โดเมนธุรกิจ<span class="en">Business Domains</span><small>(use case)<span class="en">(use cases)</span></small></div>
+<div class="dom"><p class="pill"><span class="ms" aria-hidden="true">cloud</span>CloudOps<span class="en">CloudOps</span></p><p class="pill"><span class="ms" aria-hidden="true">settings</span>ITSM<span class="en">ITSM</span></p><p class="pill"><span class="ms" aria-hidden="true">database</span>FinOps<span class="en">FinOps</span></p><p class="pill"><span class="ms" aria-hidden="true">shield</span>Security<span class="en">Security</span></p></div>
+<div class="lb">ชั้นควบคุมระบบนิเวศ<span class="en">Ecosystem Control Plane</span><small>(กำกับและประสาน)<span class="en">(governance &amp; coordination)</span></small></div>
+<div class="cp"><h3>ชั้นควบคุมระบบนิเวศ<span class="en">Ecosystem Control Plane</span></h3><div class="cps">
+<p><span class="ms" aria-hidden="true">stacks</span>วงจรชีวิต workspace<span class="en">Workspace Lifecycle</span></p><p><span class="ms" aria-hidden="true">search</span>ค้นหา agent<span class="en">Agent Discovery</span></p><p><span class="ms" aria-hidden="true">alt_route</span>ส่งงาน<span class="en">Task Routing</span></p><p><span class="ms" aria-hidden="true">verified_user</span>บังคับนโยบาย<span class="en">Policy Enforcement</span></p><p><span class="ms" aria-hidden="true">savings</span>คุมงบ<span class="en">Budget Controls</span></p><p><span class="ms" aria-hidden="true">block</span>ถอนสิทธิ์<span class="en">Revocation</span></p></div></div>
+<div class="lb">พื้นที่ทำงาน agent<span class="en">Agent Workspaces</span><small>(แยกกัน ทำงานเฉพาะเรื่อง)<span class="en">(isolated, task-focused execution)</span></small></div>
+<div class="wss">
+<div class="ws"><p class="wh">Workspace A: สืบสวน incident<span class="en">Workspace A: Incident Investigation</span></p><div class="ags">
+<div class="ag"><span class="ms" aria-hidden="true">build</span>SRE<span class="en">SRE Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+<div class="ag"><span class="ms" aria-hidden="true">lan</span>Network<span class="en">Network Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+<div class="ag"><span class="ms" aria-hidden="true">code</span>App<span class="en">App Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+<div class="ag"><span class="ms" aria-hidden="true">shield</span>Security<span class="en">Security Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+</div><p class="wb">ขอบเขต workspace (แยกกัน)<span class="en">Workspace boundary (isolated)</span></p></div>
+<div class="ws b"><p class="wh">Workspace B: จัดการการเปลี่ยนแปลง<span class="en">Workspace B: Change Management</span></p><div class="ags">
+<div class="ag"><span class="ms" aria-hidden="true">build</span>SRE<span class="en">SRE Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+<div class="ag"><span class="ms" aria-hidden="true">lan</span>Network<span class="en">Network Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+<div class="ag"><span class="ms" aria-hidden="true">code</span>App<span class="en">App Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+<div class="ag"><span class="ms" aria-hidden="true">shield</span>Security<span class="en">Security Agent</span><div class="hn"><b>Harness</b>skills · tools · memory</div></div>
+</div><p class="wb">ขอบเขต workspace (แยกกัน)<span class="en">Workspace boundary (isolated)</span></p></div>
+</div>
+<div class="lb">ชั้นสื่อสารกลาง<span class="en">Shared Communication Layer</span><small>(ทำงานข้ามระบบและเชื่อมต่อ)<span class="en">(interoperability &amp; integration)</span></small></div>
+<div class="cl"><h3>ชั้นสื่อสารกลาง<span class="en">Shared Communication Layer</span></h3><div class="cls">
+<p><span class="ms" aria-hidden="true">sync_alt</span><span><b>A2A</b>agent คุยกับ agent อย่างปลอดภัย (งาน บริบท ผล)<span class="en">Secure agent-to-agent exchange (tasks, context, results)</span></span></p>
+<p><span class="ms" aria-hidden="true">power</span><span><b>MCP</b>เข้าถึงเครื่องมือ ข้อมูล และบริการองค์กรแบบมาตรฐาน<span class="en">Standardized access to tools, data and enterprise services</span></span></p>
+<p><span class="ms" aria-hidden="true">sensors</span><span><b>Event Bus</b>event แบบ asynchronous เพื่อประสาน สถานะ และอัปเดต<span class="en">Asynchronous events for coordination, state and updates</span></span></p>
+</div></div>
+</div></section>
+
+<section class="sx"><div class="sh"><span class="n">03</span><h2>บริการพื้นฐานหกตัว<span class="en">SIX FOUNDATIONAL SERVICES (ENTERPRISE-GRADE BUILDING BLOCKS)</span></h2></div>
+<div class="s3">
+<p class="sv"><span class="ms" aria-hidden="true">database</span><span><b>Registry<span class="en">Registry</span></b>ทะเบียน agent และเครื่องมือ: ความสามารถ เจ้าของ เวอร์ชัน<span class="en">Agent and tool catalog: capabilities, owner, version.</span></span></p>
+<p class="sv"><span class="ms" aria-hidden="true">person</span><span><b>Identity<span class="en">Identity</span></b>ตัวตน workload ถาวรที่ตรวจสอบได้ (เช่น SPIFFE ID)<span class="en">Persistent, verifiable workload identity (e.g., SPIFFE ID).</span></span></p>
+<p class="sv"><span class="ms" aria-hidden="true">verified_user</span><span><b>Trust Authority<span class="en">Trust Authority</span></b>ออกสิทธิ์เฉพาะงาน (ทำอะไร ที่ไหน นานเท่าไร)<span class="en">Issues task-scoped grants (what, where, for how long).</span></span></p>
+<p class="sv"><span class="ms" aria-hidden="true">forum</span><span><b>Messaging<span class="en">Messaging</span></b>สื่อสารที่เชื่อถือได้และผูกกัน (trace ID การส่ง ลองซ้ำ)<span class="en">Reliable, correlated communication (e.g., trace IDs, delivery and retries).</span></span></p>
+<p class="sv"><span class="ms" aria-hidden="true">description</span><span><b>Records<span class="en">Records</span></b>หลักฐานการกระทำ การตัดสินใจ และผลที่แก้ไม่ได้ (เพื่อ audit)<span class="en">Durable, tamper-evident evidence of actions, decisions and outputs (for audit and compliance).</span></span></p>
+<p class="sv"><span class="ms" aria-hidden="true">account_tree</span><span><b>Knowledge Fabric<span class="en">Knowledge Fabric</span></b>ชั้นความรู้องค์กร: ontology นโยบาย ขั้นตอน บริบทการทำงาน<span class="en">Enterprise knowledge layer: ontology, policies, procedures and operational context.</span></span></p>
+</div></section>
+
+<section class="sx"><div class="sh"><span class="n">04</span><h2>วงจรความไว้ใจของ agent<span class="en">AGENT TRUST LIFECYCLE (GOVERNED, LEAST-PRIVILEGE EXECUTION)</span></h2></div>
+<div class="ch">
+<p class="cv"><span class="ms" aria-hidden="true">shield</span>ยืนยันตัวตน<span class="en">Authenticate</span></p><p class="cv"><span class="ms" aria-hidden="true">search</span>ค้นหา<span class="en">Discover</span></p><p class="cv"><span class="ms" aria-hidden="true">group</span>มอบงาน<span class="en">Delegate</span></p><p class="cv"><span class="ms" aria-hidden="true">key</span>ให้สิทธิ์<span class="en">Authorize</span></p><p class="cv"><span class="ms" aria-hidden="true">play_arrow</span>ลงมือ<span class="en">Execute</span></p><p class="cv"><span class="ms" aria-hidden="true">power_settings_new</span>ถอนสิทธิ์<span class="en">Revoke</span></p>
+</div>
+<div class="ck"><p><span class="ms" aria-hidden="true">check</span><span><b>credential อายุสั้น</b> (ผูกกับเวลาและงาน)<span class="en">Short-lived credentials (time- and task-scoped)</span></span></p><p><span class="ms" aria-hidden="true">check</span><span><b>สิทธิ์น้อยที่สุด</b> (เท่าที่จำเป็น)<span class="en">Least privilege (only what’s needed)</span></span></p><p><span class="ms" aria-hidden="true">check</span><span><b>คนอนุมัติ</b> (งานที่อ่อนไหว)<span class="en">Human approval (for sensitive actions)</span></span></p><p><span class="ms" aria-hidden="true">check</span><span><b>ตรวจนโยบาย</b> (ก่อนและระหว่างทำ)<span class="en">Policy checks (before and during execution)</span></span></p></div>
+</section>
+
+<section class="sx"><div class="sh"><span class="n">05</span><h2>ฉาก incident ของ CloudOps<span class="en">CLOUDOPS INCIDENT SCENARIO (END-TO-END WORKFLOW)</span></h2></div>
+<div class="fl">
+<div class="st"><b><span class="ms" aria-hidden="true">notifications</span><span>แจ้งเตือน<span class="en">Alert</span></span></b>พบ incident (เช่น SLO หลุด บริการเสื่อม)<span class="en">Incident detected (e.g., SLO breach, service degradation)</span></div>
+<div class="st"><b><span class="ms" aria-hidden="true">stacks</span><span>สร้าง workspace<span class="en">Create Workspace</span></span></b>เปิดพื้นที่แยก พร้อม agent และบริบทที่ใช่<span class="en">Spin up an isolated workspace with the right agents and context</span></div>
+<div class="st"><b><span class="ms" aria-hidden="true">account_tree</span><span>วินิจฉัยขนาน<span class="en">Parallel Diagnosis</span></span></b>agent SRE, network, app, security ตรวจพร้อมกัน<span class="en">SRE, Network, App and Security agents investigate in parallel</span></div>
+<div class="st"><b><span class="ms" aria-hidden="true">search</span><span>รวมหลักฐาน<span class="en">Correlate Evidence</span></span></b>รวมสัญญาณ log และ telemetry หาต้นเหตุ<span class="en">Combine signals, logs and telemetry to identify root cause</span></div>
+<div class="st"><b><span class="ms" aria-hidden="true">person</span><span>อนุมัติการเปลี่ยน<span class="en">Approve Change</span></span></b>คนอนุมัติ พร้อมบริบท ผลกระทบ ความเสี่ยง<span class="en">Human approval (with context, impact and risk)</span></div>
+<div class="st"><b><span class="ms" aria-hidden="true">settings</span><span>รัน runbook<span class="en">Execute Runbook</span></span></b>แก้ตามที่อนุมัติ (config scale rollback)<span class="en">Run the approved remediation (e.g., config, scale, rollback)</span></div>
+<div class="st"><b><span class="ms" aria-hidden="true">bar_chart</span><span>ตรวจ SLO<span class="en">Validate SLO</span></span></b>ยืนยันว่าบริการกลับมาตามเป้า SLO/SLA<span class="en">Confirm service recovery and SLO/SLA within targets</span></div>
+<div class="st"><b><span class="ms" aria-hidden="true">task_alt</span><span>ปิด ticket ITSM<span class="en">Close ITSM Ticket</span></span></b>บันทึกผล หลักฐาน และอัปเดต ITSM<span class="en">Capture outcome, evidence and update the ITSM record</span></div>
+</div>
+<div class="rt"><b><span class="ms" aria-hidden="true">warning</span> ลองใหม่ / ส่งต่อ / ย้อนกลับ<span class="en">Retry / escalate / compensate</span></b><p>ถ้าวินิจฉัยไม่ชัด แก้ไม่สำเร็จ หรือความเสี่ยงสูงขึ้น ให้ลองใหม่ (ด้วยข้อมูลใหม่) ส่งต่อคน หรือย้อนกลับ (เช่น rollback)<span class="en">If diagnosis is inconclusive, remediation fails, or risk increases, retry (with new data), escalate to a human operator, or compensate (e.g., rollback).</span></p></div>
+</section>
+
+<section class="sx"><div class="sh"><span class="n">06</span><h2>stack ที่เสนอ (ตัวอย่าง)<span class="en">PROPOSED IMPLEMENTATION STACK (ILLUSTRATIVE)</span></h2><p class="il">ตัวอย่าง ไม่ใช่ข้อบังคับ<span class="en">Illustrative (not prescriptive)</span></p></div>
+<div class="stk">
+<p><b><span class="ms" aria-hidden="true">deployed_code</span>Kubernetes</b>runtime แยกส่วนและขยาย<span class="en">Runtime, isolation and scale (workspaces, agents, services).</span></p>
+<p><b><span class="ms" aria-hidden="true">code</span>Google ADK</b>ชุดพัฒนา agent<span class="en">Agent development kit to build, compose and deploy agents.</span></p>
+<p><b><span class="ms" aria-hidden="true">schedule</span>Temporal</b>workflow ทนทาน ลองซ้ำ งานยาว<span class="en">Durable workflows (orchestration, retries, state and long-running tasks).</span></p>
+<p><b><span class="ms" aria-hidden="true">hub</span>Kafka</b>สตรีม event<span class="en">Event streaming (agent events, tasks, state changes).</span></p>
+<p><b><span class="ms" aria-hidden="true">badge</span>SPIFFE</b>ตัวตน workload แบบ zero-trust<span class="en">Workload identity (SPIFFE IDs) for zero-trust access.</span></p>
+<p><b><span class="ms" aria-hidden="true">shield</span>OPA</b>สิทธิ์แบบ policy-as-code<span class="en">Policy-as-code authorization (who can do what, under which conditions).</span></p>
+<p><b><span class="ms" aria-hidden="true">monitoring</span>OpenTelemetry</b>trace metric log ครบทาง<span class="en">Traces, metrics and logs with end-to-end observability (e.g., trace ID).</span></p>
+<p><b><span class="ms" aria-hidden="true">confirmation_number</span>ServiceNow</b>เชื่อม ITSM<span class="en">ITSM integration (incidents, changes, approvals and audit).</span></p>
+</div></section>
+
+<section class="sx"><div class="sh"><span class="n">07</span><h2>ความมั่นใจในการปฏิบัติงาน<span class="en">OPERATIONAL ASSURANCE (VISIBILITY, GOVERNANCE AND OUTCOMES)</span></h2></div>
+<div class="s7">
+<div class="bx"><h3><span class="ms" aria-hidden="true">description</span> บันทึกหลักต่อการรัน<span class="en">Key operational records (per execution)</span></h3><div class="fs">
+<p><b>Trace ID</b>ครบทาง<span class="en">(end-to-end)</span></p><p><b>Workspace ID</b>งานและบริบท<span class="en">(task &amp; context)</span></p><p><b>Agent ID</b>ผู้ลงมือ<span class="en">(actor)</span></p><p><b>Grant ID</b>สิทธิ์<span class="en">(permission)</span></p><p><b>Policy Version</b>กติกาที่ใช้<span class="en">(controls applied)</span></p><p><b>Outcome Evidence</b>ผลและหลักฐาน<span class="en">(artifacts, logs, results)</span></p>
+</div></div>
+<div class="bx"><h3><span class="ms" aria-hidden="true">bar_chart</span> KPI การปฏิบัติงาน<span class="en">Operational KPIs (measure ecosystem effectiveness)</span></h3><div class="fs k">
+<p><b>MTTR</b>↓ เวลากู้คืน<span class="en">↓ time to restore</span></p><p><b>Task Success</b>% งานที่สำเร็จ<span class="en">% of tasks completed</span></p><p><b>Cost per Outcome</b>บาทต่อเรื่องที่แก้<span class="en">$ per resolved incident/task</span></p><p><b>Policy Violations</b>จำนวน (ควรลดสู่ศูนย์)<span class="en"># (should trend to zero)</span></p><p><b>Audit Completeness</b>% ที่มีหลักฐานครบ<span class="en">% with full, verifiable evidence</span></p>
+</div></div>
+</div></section>
+
+<p class="band">กำกับทั้งระบบนิเวศ ไม่ใช่แค่ agent<span class="en">GOVERN THE ECOSYSTEM, NOT JUST THE AGENT.</span></p>
+<p class="ft">ดัดแปลงเชิงแนวคิด ได้แรงบันดาลใจจากงานเรื่อง Agent Workspace ของ Eric Broda<span class="en">Conceptual adaptation inspired by Eric Broda’s Agent Workspace publications.</span></p>
+ <div class="th8cta"><div><b>agent ที่แตะระบบจริงขององค์กรคุณ ถือสิทธิ์ที่ไม่มีวันหมดอายุอยู่กี่ตัว?</b><small>เริ่มด้วยกัน: แยกตัวตนกับสิทธิ์ของ agent หนึ่งตัว · Start by separating one agent’s identity from its permissions</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “Enterprise Agent Workspaces” ผู้เขียนไม่ระบุ · ไม่ได้นำโลโก้ผลิตภัณฑ์มาใช้<span class="en">Thai version following the layout of “Enterprise Agent Workspaces” (author not stated) · product logos not reproduced</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

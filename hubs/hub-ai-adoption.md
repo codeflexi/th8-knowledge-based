@@ -1,7 +1,7 @@
 ---
 title: Hub — AI ในองค์กร
 type: hub
-updated: 2026-12-04
+updated: 2026-12-15
 tags: [#hub, #AI-adoption]
 ---
 
@@ -98,6 +98,25 @@ tags: [#hub, #AI-adoption]
 - [[2026-12-03-fde-vs-engineer-consultant]] — FDE ต่างจากวิศวกรและที่ปรึกษา: สี่ขั้นเดียวกัน ทำต่างกัน
 - [[2026-12-04-ai-shaped-organization-roles-merge]] — The AI-Shaped Organization (Gartner) — บทบาทรวมกัน ทีมใหม่เกิด หัวหน้าเป็นโค้ช
 - [[2026-12-04-de-re-organization-six-shifts-2570]] — De-Re-Organization — 6 การเปลี่ยนแปลงของโลกการทำงานจากปี 2570 (outcome-centric, tiny teams, workslop, work intensification)
+- [[2026-12-08-agile-or-a-jail-ai]] — Agile หรือ A-Jail — เปลี่ยนพิธีกรรมแต่ไม่เปลี่ยนการบริหาร, AI เป็นตัวขยาย (DORA 2025)
+- [[2026-12-08-ai-transformation-vs-digital-transformation]] — AI vs Digital Transformation — Adoption ไม่เท่ากับ Transformation, 10-20-70, Capacity to Absorb
+- [[2026-12-08-technical-cognitive-org-debt]] — หนี้ 3 ชั้น — Org Debt ทำให้เร็วขึ้น 10 เท่าแต่ทั้งเส้นเร็วขึ้นแค่ 45%, Refactor องค์กร 5 ด้าน
+- [[2026-12-08-ten-ai-product-decision-frameworks]] — 10 กรอบคิด AI product: ถามก่อนว่าควรสร้างไหม
+- [[2026-12-08-pre-bill-readiness-six-dimensions]] — ตรวจก่อนวางบิล: ครบไม่เท่าผ่าน (ตัวอย่างงานที่ AI ช่วยตรวจกติกา)
+- [[2026-12-08-ai-ethics-responsible-ai-governance]] — AI Ethics vs Responsible AI vs Governance: สามคำถามที่ต่อกัน ทิศทาง · ลงมือ · พิสูจน์
+- [[2026-12-08-enterprise-ai-cheat-sheet-six-frameworks]] — Enterprise AI cheat sheet — หกขั้น ตั้งเป้า→คุณค่า→ลำดับ→ฐาน→เงิน→เจ้าของผล (Natalya Permyakova)
+- [[2026-12-13-hidden-costs-of-ai-eight-layers]] — **ต้นทุนซ่อนของ AI แปดชั้น:** งบต้องคิดต่องานที่สำเร็จ ไม่ใช่ต่อ token
+- [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]] — **Data governance วิวัฒน์เป็น AI governance (LuMay):** ข้อมูลถูกต้อง ไม่ได้แปลว่า agent ทำถูก
+- [[2026-12-13-right-ai-for-the-right-problem]] — AI ให้ถูกกับโจทย์ — ห้าประเภท เริ่มจากกฎก่อน
+- [[2026-12-13-ai-governance-four-layers]] — AI governance สี่ชั้น — กฎ คน วงจรชีวิต เครื่องมือ
+- [[2026-12-13-product-prioritization-techniques]] — เทคนิคจัดลำดับงาน product สิบแบบ — ใช้ตอนเลือก pilot และ backlog
+- [[2026-12-13-it-grc-governance-risk-compliance]] — IT GRC — สามคำถามบนข้อมูลชุดเดียว (Excellog.Biz)
+- [[2026-12-13-evaluate-ai-tool-eight-gates]] — ประเมินเครื่องมือ AI 8 ด่าน + scorecard GO/NO-GO
+- [[2026-12-13-eight-key-roles-ai-transformation]] — 8 บทบาทผู้บริหารใน AI transformation
+- [[2026-12-14-rip-saas-agentic-as-a-service]] — RIP SaaS? — จากจ่ายต่อที่นั่งเป็นต่อผลลัพธ์ คนในทีมยังต้องเป็นเจ้าของนิยามของคำว่าเสร็จ
+- [[2026-12-14-agile-vs-ai-dlc]] — Agile vs AI-DLC: ห้าการเปลี่ยน sprint→bolt, mob, บริบทต่อเนื่อง
+- [[2026-12-14-total-cost-of-ai-ownership]] — TCO ของ AI: ภูเขาน้ำแข็ง 4 รายการที่อนุมัติ vs 8 รายการที่จ่ายจริง
+- [[2026-12-15-fde-launch-sequence]] — FDE launch sequence — แปดขั้น ASK/TRADE/SHIP จากปัญหาถึง production
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Deployment gap / Value-realization gap]] · [[glossary#High performer (McKinsey)]] · [[glossary#Shadow AI]] · [[glossary#Workflow redesign]] · [[glossary#10-20-70]] · [[glossary#Productivity J-curve]] · [[glossary#Baseline]] · [[glossary#Stage-gate]] · [[glossary#Agent washing / Error compounding]] · [[glossary#Decision intelligence]]

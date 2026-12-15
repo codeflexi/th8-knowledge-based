@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<title>อธิบาย IT ให้เข้าใจ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="ห้าวงซ้อนของ IT ไทย–อังกฤษ: Digital Workplace, Infrastructure & Cloud, Applications & Data, Service Operations, Security & Resilience พร้อมคำถามธุรกิจที่แต่ละวงตอบ">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "How to Explain IT", Excellog.Biz):
+   canvas white, portrait. Huge blue title, subtitle, "by" line top-left.
+   five nested ellipses sharing the left edge: S1 inner blue, S2 green, S3 orange, S4 light blue, S5 purple outer; pale fills.
+   horizontal arrow axis through the middle with dots; coloured pills Scope 1–5 above it; domain title + italic tagline below, in scope colour.
+   bullet items scattered inside each ring (upper and lower arcs).
+   dotted drop lines from each ring's lower edge to five "What it answers" boxes (pill header + bordered question box).
+   italic footnote; full-width blue footer bar. Phone: canvas hidden, stacked list. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --title:#121212; --s1:#121212; --s2:#55595f; --s3:#b26a00; --s4:#5b5b5b; --s5:#d7262e; --bar:#121212; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1120px; gap: 14px; }
+.hero h1 { color: var(--title); font-size: clamp(34px, 6.6vw, 76px); font-weight: 800; line-height: 1.02; letter-spacing: -.02em; text-align:center; }
+.hero h1 .en { font-size: .4em; letter-spacing: 0; color: var(--ink); opacity:.65; margin-top: 4px; }
+.hero .sub { text-align:center; font-weight:700; font-size: clamp(16px,2vw,22px); margin-top:6px; }
+.hero .sub .en { font-size: .68em; font-weight: 400; }
+.hero .by { font-weight:700; font-size:14px; margin-top: 6px; }
+.cv { position: relative; width: 100%; aspect-ratio: 800 / 870; }
+.cv .ring { position:absolute; border-radius:50%; border:2.5px solid var(--c); background: var(--f); }
+.cv svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.it { position:absolute; font-size: clamp(9px,1.12vw,13px); line-height:1.15; font-weight:700; max-width: 16%; padding-left: 10px; }
+.it::before { content:""; position:absolute; left:0; top:.35em; width:6px; height:6px; border-radius:50%; background: var(--ink); }
+.it .en { font-size: .82em; font-weight: 500; }
+.pill { position:absolute; transform: translate(-50%,-50%); background: var(--c); color:#ffffff; font-weight:700; border-radius: 8px; padding: 3px 12px; font-size: clamp(10px,1.4vw,16px); white-space:nowrap; }
+.dt { position:absolute; transform: translateX(-50%); text-align:center; color: var(--c); width: 15%; }
+.dt h3 { font-size: clamp(11px,1.45vw,17px); font-weight:800; line-height:1.12; }
+.dt h3 .en { font-size:.72em; font-weight:700; opacity:.9; }
+.dt p { color: var(--ink); font-style: italic; font-size: clamp(9px,1.08vw,12.5px); line-height:1.2; margin-top:4px; }
+.dt p .en { font-size:.9em; }
+.ans { position:absolute; transform: translateX(-50%); width: 18.6%; display:grid; gap:4px; }
+.ans .hd { background: var(--c); color:#ffffff; border-radius:7px; text-align:center; font-weight:600; font-size: clamp(9px,1.15vw,14px); padding: 3px 4px; line-height:1.2; }
+.ans .hd .en-i { opacity:.85; }
+.ans .q { border: 2px solid var(--c); border-radius:7px; background:#ffffff; text-align:center; font-weight:700; font-size: clamp(10px,1.3vw,15px); padding: 6px 6px; line-height:1.2; }
+.ans .q .en { font-size:.8em; font-weight:500; }
+.k1{--c:var(--s1)} .k2{--c:var(--s2)} .k3{--c:var(--s3)} .k4{--c:var(--s4)} .k5{--c:var(--s5)}
+.foot { text-align:center; font-style: italic; font-size: 13.5px; }
+.bar { background: var(--bar); color:#ffffff; display:grid; grid-template-columns: 1fr auto 1fr; gap: 12px; padding: 10px 20px; font-weight:700; font-size: 18px; text-align:center; align-items:center; }
+.bar .en { color:#ffffff; }
+.list { display:none; gap: 18px; }
+.list section { border-left: 4px solid var(--c); padding-left: 12px; }
+.list .tp { display:inline-block; background: var(--c); color:#ffffff; border-radius:7px; font-weight:700; padding:1px 10px; font-size:13px; }
+.list h3 { color: var(--c); font-size: 19px; margin-top:4px; }
+.list h3 .en { font-size: 13px; }
+.list .tg { font-style: italic; font-size: 13.5px; }
+.list ul.b { font-size: 14px; columns: 2; column-gap: 16px; }
+.list ul.b .en-i { font-size: 12px; }
+.list .qq { margin-top:6px; border:2px solid var(--c); border-radius:7px; padding:6px 10px; font-weight:700; font-size:14.5px; }
+.list .qq .en { font-size:12.5px; font-weight:500; }
+@media (max-width: 900px) { .cv { display:none; } .list { display:grid; } .bar { grid-template-columns: 1fr; font-size: 15px; } .bar .sep { display:none; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hero">
+  <h1>อธิบาย IT ให้เข้าใจ<span class="en">How to Explain IT</span></h1>
+  <p class="sub">ห้าด้านที่เชื่อมกัน ทำให้งานดิจิทัลปลอดภัยและเชื่อถือได้<span class="en">Five connected domains enabling secure, reliable digital work</span></p>
+  <p class="by">by Excellog.Biz</p>
+</header>
+<div class="cv" aria-hidden="false">
+  <i class="ring" style="left:1.25%;top:0.00%;width:98.75%;height:85.06%;--c:#d7262e;--f:#fdeced"></i>
+  <i class="ring" style="left:1.25%;top:5.75%;width:85.00%;height:72.41%;--c:#5b5b5b;--f:#fafafa"></i>
+  <i class="ring" style="left:1.25%;top:11.49%;width:73.75%;height:62.07%;--c:#b26a00;--f:#fbf1e1"></i>
+  <i class="ring" style="left:1.25%;top:17.24%;width:58.75%;height:52.87%;--c:#55595f;--f:#f4f4f5"></i>
+  <i class="ring" style="left:1.25%;top:24.14%;width:45.62%;height:40.23%;--c:#121212;--f:#ffffff"></i>
+  <svg viewBox="0 0 800 870" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M170 380 L786 380" style="stroke:#121212;stroke-width:3;fill:none" vector-effect="non-scaling-stroke"/>
+    <path d="M776 374 L790 380 L776 386 Z" style="fill:#121212"/>
+    <circle cx="172" cy="380" r="5" style="fill:#121212"/>
+    <circle cx="266" cy="380" r="5" style="fill:#121212"/>
+    <circle cx="435" cy="380" r="5" style="fill:#121212"/>
+    <circle cx="546" cy="380" r="5" style="fill:#121212"/>
+    <circle cx="745" cy="380" r="5" style="fill:#121212"/>
+    <path d="M90 518 L90 748" style="stroke:#121212;stroke-width:2.5;fill:none" vector-effect="non-scaling-stroke"/>
+    <circle cx="90" cy="518" r="4" style="fill:#121212"/>
+    <circle cx="90" cy="633" r="4" style="fill:#121212"/>
+    <path d="M247 600 L247 748" style="stroke:#55595f;stroke-width:2.5;fill:none" vector-effect="non-scaling-stroke"/>
+    <circle cx="247" cy="600" r="4" style="fill:#55595f"/>
+    <circle cx="247" cy="674" r="4" style="fill:#55595f"/>
+    <path d="M398 640 L398 748" style="stroke:#b26a00;stroke-width:2.5;fill:none" vector-effect="non-scaling-stroke"/>
+    <circle cx="398" cy="640" r="4" style="fill:#b26a00"/>
+    <circle cx="398" cy="694" r="4" style="fill:#b26a00"/>
+    <path d="M552 652 L552 748" style="stroke:#5b5b5b;stroke-width:2.5;fill:none" vector-effect="non-scaling-stroke"/>
+    <circle cx="552" cy="652" r="4" style="fill:#5b5b5b"/>
+    <circle cx="552" cy="700" r="4" style="fill:#5b5b5b"/>
+    <path d="M714 616 L714 748" style="stroke:#d7262e;stroke-width:2.5;fill:none" vector-effect="non-scaling-stroke"/>
+    <circle cx="714" cy="616" r="4" style="fill:#d7262e"/>
+    <circle cx="714" cy="682" r="4" style="fill:#d7262e"/>
+  </svg>
+  <p class="it" style="left:13.50%;top:27.82%">โน้ตบุ๊กและพีซี<span class="en">Laptops &amp; PCs</span></p>
+  <p class="it" style="left:8.75%;top:32.18%">มือถือ<span class="en">Mobile Devices</span></p>
+  <p class="it" style="left:5.75%;top:36.55%">เครื่องมือทำงานร่วมกัน<span class="en">Collaboration Tools</span></p>
+  <p class="it" style="left:4.25%;top:40.92%">รับพนักงานใหม่<span class="en">User Onboarding</span></p>
+  <p class="it" style="left:4.75%;top:45.29%">ลงทะเบียนเครื่อง<span class="en">Device Enrollment</span></p>
+  <p class="it" style="left:6.25%;top:49.66%">ซัพพอร์ตทางไกล<span class="en">Remote Support</span></p>
+  <p class="it" style="left:12.00%;top:53.79%">การเข้าถึงสำหรับทุกคน<span class="en">Accessibility</span></p>
+  <p class="it" style="left:14.75%;top:57.93%">วัดประสบการณ์ใช้งาน<span class="en">Experience Metrics</span></p>
+  <p class="it" style="left:17.50%;top:20.23%">เครือข่ายสาย<span class="en">Wired Networks</span></p>
+  <p class="it" style="left:34.75%;top:21.61%">เครือข่ายไร้สาย<span class="en">Wireless Access</span></p>
+  <p class="it" style="left:40.00%;top:27.13%">Routing และ DNS<span class="en">Routing &amp; DNS</span></p>
+  <p class="it" style="left:44.00%;top:32.41%">เซิร์ฟเวอร์เสมือน<span class="en">Virtual Servers</span></p>
+  <p class="it" style="left:32.75%;top:60.00%">คลาวด์คอมพิวต์<span class="en">Cloud Compute</span></p>
+  <p class="it" style="left:27.00%;top:64.60%">ระบบจัดเก็บข้อมูล<span class="en">Storage Systems</span></p>
+  <p class="it" style="left:25.50%;top:13.10%">แอปองค์กร<span class="en">Enterprise Apps</span></p>
+  <p class="it" style="left:42.25%;top:15.63%">แพลตฟอร์ม SaaS<span class="en">SaaS Platforms</span></p>
+  <p class="it" style="left:52.50%;top:22.30%">ฐานข้อมูล<span class="en">Databases</span></p>
+  <p class="it" style="left:57.75%;top:28.05%">เชื่อม API<span class="en">API Integration</span></p>
+  <p class="it" style="left:55.00%;top:58.16%">ท่อข้อมูล<span class="en">Data Pipelines</span></p>
+  <p class="it" style="left:47.50%;top:63.45%">ปล่อยซอฟต์แวร์<span class="en">Software Releases</span></p>
+  <p class="it" style="left:39.50%;top:68.28%">งานอัตโนมัติ<span class="en">Workflow Automation</span></p>
+  <p class="it" style="left:55.75%;top:72.87%">งาน AI<span class="en">AI Workloads</span></p>
+  <p class="it" style="left:33.50%;top:6.67%">แคตตาล็อกบริการ<span class="en">Service Catalogue</span></p>
+  <p class="it" style="left:51.00%;top:9.20%">ทำตามคำขอ<span class="en">Request Fulfilment</span></p>
+  <p class="it" style="left:63.25%;top:15.86%">แก้เหตุขัดข้อง<span class="en">Incident Resolution</span></p>
+  <p class="it" style="left:69.00%;top:23.45%">จัดการต้นเหตุปัญหา<span class="en">Problem Management</span></p>
+  <p class="it" style="left:73.50%;top:30.57%">Change Enablement<span class="en">Change Enablement</span></p>
+  <p class="it" style="left:70.75%;top:58.62%">ระดับบริการ<span class="en">Service Levels</span></p>
+  <p class="it" style="left:67.00%;top:63.45%">เฝ้าดูเหตุการณ์<span class="en">Event Monitoring</span></p>
+  <p class="it" style="left:62.00%;top:68.05%">วางแผนความจุ<span class="en">Capacity Planning</span></p>
+  <p class="it" style="left:43.75%;top:0.23%">ตัวตนและสิทธิ์<span class="en">Identity &amp; Access</span></p>
+  <p class="it" style="left:63.25%;top:3.91%">Zero Trust<span class="en">Zero Trust</span></p>
+  <p class="it" style="left:75.00%;top:11.49%">ป้องกันเครื่องปลายทาง<span class="en">Endpoint Protection</span></p>
+  <p class="it" style="left:80.00%;top:19.54%">แพตช์ช่องโหว่<span class="en">Vulnerability Patching</span></p>
+  <p class="it" style="left:86.25%;top:26.90%">ตรวจจับภัย<span class="en">Threat Detection</span></p>
+  <p class="it" style="left:85.75%;top:58.85%">สำรองข้อมูลปลอดภัย<span class="en">Secure Backups</span></p>
+  <p class="it" style="left:81.75%;top:64.14%">กู้คืนหลังภัยพิบัติ<span class="en">Disaster Recovery</span></p>
+  <p class="it" style="left:77.50%;top:68.97%">ด่านป้องกัน AI<span class="en">AI Safeguards</span></p>
+  <span class="pill k1" style="left:29.50%;top:40.57%">Scope 1</span>
+  <div class="dt k1" style="left:29.50%;top:45.75%"><h3>พื้นที่ทำงานดิจิทัล<span class="en">Digital Workplace</span></h3><p>ให้คนทำงานดิจิทัลได้เต็มที่<span class="en">Enable productive digital work.</span></p></div>
+  <div class="ans k1" style="left:11.25%;top:85.98%"><p class="hd">คำถามที่ตอบ · <span class="en-i">What it answers</span></p><p class="q">คนทำงานกับ IT อย่างไร?<span class="en">How do people work with IT?</span></p></div>
+  <span class="pill k2" style="left:50.62%;top:40.57%">Scope 2</span>
+  <div class="dt k2" style="left:50.62%;top:45.75%"><h3>โครงสร้าง &amp; คลาวด์<span class="en">Infrastructure &amp; Cloud</span></h3><p>เชื่อมและรันระบบดิจิทัล<span class="en">Connect and run digital systems.</span></p></div>
+  <div class="ans k2" style="left:30.88%;top:85.98%"><p class="hd">คำถามที่ตอบ · <span class="en-i">What it answers</span></p><p class="q">อะไรขับเคลื่อนบริการดิจิทัล?<span class="en">What powers digital services?</span></p></div>
+  <span class="pill k3" style="left:66.25%;top:40.57%">Scope 3</span>
+  <div class="dt k3" style="left:66.25%;top:45.75%"><h3>แอปและข้อมูล<span class="en">Applications & Data</span></h3><p>เปลี่ยนข้อมูลเป็นเครื่องมือที่ใช้ได้<span class="en">Turn information into useful tools.</span></p></div>
+  <div class="ans k3" style="left:49.75%;top:85.98%"><p class="hd">คำถามที่ตอบ · <span class="en-i">What it answers</span></p><p class="q">แอปและข้อมูลสร้างคุณค่าไหม?<span class="en">How do apps and data deliver value?</span></p></div>
+  <span class="pill k4" style="left:80.00%;top:40.57%">Scope 4</span>
+  <div class="dt k4" style="left:80.00%;top:45.75%"><h3>ปฏิบัติการบริการ<span class="en">Service Operations</span></h3><p>ให้บริการดิจิทัลพึ่งพาได้<span class="en">Keep digital services dependable.</span></p></div>
+  <div class="ans k4" style="left:69.00%;top:85.98%"><p class="hd">คำถามที่ตอบ · <span class="en-i">What it answers</span></p><p class="q">ดูแลให้บริการเดินต่อได้อย่างไร?<span class="en">How are services kept running?</span></p></div>
+  <span class="pill k5" style="left:93.50%;top:40.57%">Scope 5</span>
+  <div class="dt k5" style="left:93.50%;top:45.75%"><h3>ปลอดภัย &amp; กู้คืน<span class="en">Security &amp; Resilience</span></h3><p>ปกป้องระบบและกู้บริการ<span class="en">Protect systems and restore service.</span></p></div>
+  <div class="ans k5" style="left:89.25%;top:85.98%"><p class="hd">คำถามที่ตอบ · <span class="en-i">What it answers</span></p><p class="q">เราป้องกันและกู้คืนอย่างไร?<span class="en">How do we protect and recover?</span></p></div>
+</div>
+<div class="list">
+  <section class="k1"><span class="tp">Scope 1</span><h3>พื้นที่ทำงานดิจิทัล<span class="en">Digital Workplace</span></h3><p class="tg">ให้คนทำงานดิจิทัลได้เต็มที่ · Enable productive digital work.</p><ul class="b"><li>โน้ตบุ๊กและพีซี <span class="en-i">· Laptops &amp; PCs</span></li><li>มือถือ <span class="en-i">· Mobile Devices</span></li><li>เครื่องมือทำงานร่วมกัน <span class="en-i">· Collaboration Tools</span></li><li>รับพนักงานใหม่ <span class="en-i">· User Onboarding</span></li><li>ลงทะเบียนเครื่อง <span class="en-i">· Device Enrollment</span></li><li>ซัพพอร์ตทางไกล <span class="en-i">· Remote Support</span></li><li>การเข้าถึงสำหรับทุกคน <span class="en-i">· Accessibility</span></li><li>วัดประสบการณ์ใช้งาน <span class="en-i">· Experience Metrics</span></li></ul><p class="qq">คนทำงานกับ IT อย่างไร?<span class="en">How do people work with IT?</span></p></section>
+  <section class="k2"><span class="tp">Scope 2</span><h3>โครงสร้าง &amp; คลาวด์<span class="en">Infrastructure &amp; Cloud</span></h3><p class="tg">เชื่อมและรันระบบดิจิทัล · Connect and run digital systems.</p><ul class="b"><li>เครือข่ายสาย <span class="en-i">· Wired Networks</span></li><li>เครือข่ายไร้สาย <span class="en-i">· Wireless Access</span></li><li>Routing และ DNS <span class="en-i">· Routing &amp; DNS</span></li><li>เซิร์ฟเวอร์เสมือน <span class="en-i">· Virtual Servers</span></li><li>คลาวด์คอมพิวต์ <span class="en-i">· Cloud Compute</span></li><li>ระบบจัดเก็บข้อมูล <span class="en-i">· Storage Systems</span></li></ul><p class="qq">อะไรขับเคลื่อนบริการดิจิทัล?<span class="en">What powers digital services?</span></p></section>
+  <section class="k3"><span class="tp">Scope 3</span><h3>แอปและข้อมูล<span class="en">Applications & Data</span></h3><p class="tg">เปลี่ยนข้อมูลเป็นเครื่องมือที่ใช้ได้ · Turn information into useful tools.</p><ul class="b"><li>แอปองค์กร <span class="en-i">· Enterprise Apps</span></li><li>แพลตฟอร์ม SaaS <span class="en-i">· SaaS Platforms</span></li><li>ฐานข้อมูล <span class="en-i">· Databases</span></li><li>เชื่อม API <span class="en-i">· API Integration</span></li><li>ท่อข้อมูล <span class="en-i">· Data Pipelines</span></li><li>ปล่อยซอฟต์แวร์ <span class="en-i">· Software Releases</span></li><li>งานอัตโนมัติ <span class="en-i">· Workflow Automation</span></li><li>งาน AI <span class="en-i">· AI Workloads</span></li></ul><p class="qq">แอปและข้อมูลสร้างคุณค่าไหม?<span class="en">How do apps and data deliver value?</span></p></section>
+  <section class="k4"><span class="tp">Scope 4</span><h3>ปฏิบัติการบริการ<span class="en">Service Operations</span></h3><p class="tg">ให้บริการดิจิทัลพึ่งพาได้ · Keep digital services dependable.</p><ul class="b"><li>แคตตาล็อกบริการ <span class="en-i">· Service Catalogue</span></li><li>ทำตามคำขอ <span class="en-i">· Request Fulfilment</span></li><li>แก้เหตุขัดข้อง <span class="en-i">· Incident Resolution</span></li><li>จัดการต้นเหตุปัญหา <span class="en-i">· Problem Management</span></li><li>Change Enablement</li><li>ระดับบริการ <span class="en-i">· Service Levels</span></li><li>เฝ้าดูเหตุการณ์ <span class="en-i">· Event Monitoring</span></li><li>วางแผนความจุ <span class="en-i">· Capacity Planning</span></li></ul><p class="qq">ดูแลให้บริการเดินต่อได้อย่างไร?<span class="en">How are services kept running?</span></p></section>
+  <section class="k5"><span class="tp">Scope 5</span><h3>ปลอดภัย &amp; กู้คืน<span class="en">Security &amp; Resilience</span></h3><p class="tg">ปกป้องระบบและกู้บริการ · Protect systems and restore service.</p><ul class="b"><li>ตัวตนและสิทธิ์ <span class="en-i">· Identity &amp; Access</span></li><li>Zero Trust</li><li>ป้องกันเครื่องปลายทาง <span class="en-i">· Endpoint Protection</span></li><li>แพตช์ช่องโหว่ <span class="en-i">· Vulnerability Patching</span></li><li>ตรวจจับภัย <span class="en-i">· Threat Detection</span></li><li>สำรองข้อมูลปลอดภัย <span class="en-i">· Secure Backups</span></li><li>กู้คืนหลังภัยพิบัติ <span class="en-i">· Disaster Recovery</span></li><li>ด่านป้องกัน AI <span class="en-i">· AI Safeguards</span></li></ul><p class="qq">เราป้องกันและกู้คืนอย่างไร?<span class="en">How do we protect and recover?</span></p></section>
+</div>
+<p class="foot">ภาพ IT เพื่ออธิบาย: ทั้งห้าด้านทำงานร่วมกัน · <span class="en-i">Illustrative IT: all five domains work together.</span></p>
+<div class="bar"><span>แปลงานเทคนิคเป็นผลธุรกิจ</span><span class="sep">|</span><span class="en">Translate technical work into business outcomes</span></div>
+ <div class="th8cta"><div><b>คำขอเงิน IT ปีหน้าของคุณ ตอบคำถามธุรกิจข้อไหนในห้าข้อนี้?</b><small>เริ่มด้วยกัน: เขียนคำขอเงินหนึ่งเรื่องใหม่ ให้บอกว่าถ้าไม่ทำ ธุรกิจเสียอะไร · Rewrite one IT request as a business outcome</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "How to Explain IT" โดย Excellog.Biz · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Excellog.Biz</p>
+</main>

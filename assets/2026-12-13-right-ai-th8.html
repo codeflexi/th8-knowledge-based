@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI ให้ถูกกับโจทย์</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "The Right AI for the Right Problem" by Anurag Karuparti): white canvas 800x1000; heavy black title, "RIGHT PROBLEM" blue-green; left root box "Types of AI" with brain icon;
+   a vertical spine fans out to 5 category boxes (outline colours green, purple, orange, green, purple) with italic description; each category fans to 5 rounded item chips with icons under header "Where they fit";
+   footer follow line + newsletter, purple author band (photo not reproduced). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --mut:#5b5b5b; --g:#121212; --p:#55595f; --o:#d7262e; --line:#e2e2e2; --hl:#d7262e; --band:#55595f; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1180px; gap: 18px; }
+.hd h1 { font-size: clamp(28px,4.4vw,52px); font-weight: 900; text-align: center; line-height: 1.1; } .hd h1 em { font-style: normal; color: var(--hl); } .hd h1 .en { font-size: .42em; }
+.tr { display: grid; grid-template-columns: 200px 28px minmax(0,1fr) 28px minmax(0,1.25fr); gap: 10px 0; align-items: center; }
+.wf { grid-column: 5; grid-row: 1; text-align: center; font-weight: 800; font-size: 15px; } .wf .en { font-size: 12px; }
+.root { grid-column: 1; grid-row: 2 / 7; border: 2px solid #7d8796; border-radius: 10px; padding: 18px 12px; text-align: center; }
+.root .ms { font-size: 54px; color: #d7262e; } .root b { display: block; font-size: 24px; font-weight: 900; } .root p { font-style: italic; color: var(--mut); }
+.sp { grid-column: 2; grid-row: 2 / 7; align-self: stretch; border-left: 2px solid var(--ink); margin-left: 12px; position: relative; }
+.sp::before { content: ""; position: absolute; left: -14px; right: 0; top: 50%; border-top: 2px solid var(--ink); }
+.cat { grid-column: 3; border: 2px solid; border-radius: 8px; padding: 10px 12px; position: relative; background: #ffffff; }
+.cat::before { content: ""; position: absolute; left: -30px; width: 28px; top: 50%; border-top: 2px solid var(--ink); }
+.cat::after { content: ""; position: absolute; right: -30px; width: 28px; top: 50%; border-top: 2px solid var(--ink); }
+.cat b { font-size: 17px; font-weight: 800; } .cat > .en { font-size: 11px; }
+.cat p { font-style: italic; color: var(--mut); font-size: 13.5px; margin-top: 4px; } .cat p .en { font-style: italic; font-size: 11px; }
+.its { grid-column: 5; list-style: none; margin: 0; padding: 0 0 0 14px; display: grid; gap: 5px; border-left: 2px solid var(--ink); }
+.its li { display: flex; gap: 8px; align-items: center; border: 1.5px solid; border-radius: 6px; padding: 4px 8px; font-size: 13.5px; position: relative; background: #ffffff; }
+.its li::before { content: ""; position: absolute; left: -16px; width: 14px; top: 50%; border-top: 2px solid var(--ink); }
+.its li .en { font-size: 11px; } .its .ms { font-size: 20px; }
+.cg, .cg li { border-color: var(--g); } .cp, .cp li { border-color: var(--p); } .co, .co li { border-color: var(--o); }
+.cg .ms { color: var(--g); } .cp .ms { color: var(--p); } .co .ms { color: var(--o); }
+.ft { text-align: center; font-size: 14px; } .ft b { color: var(--g); }
+.band { background: #121212; color: #ffffff; border-radius: 8px; padding: 10px 18px; font-weight: 800; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.credit { color: var(--mut); }
+@media (max-width: 900px) {
+  .tr { grid-template-columns: minmax(0,1fr); }
+  .tr > * { grid-column: 1 !important; grid-row: auto !important; }
+  .sp, .wf { display: none; } .cat::before, .cat::after { display: none; } .cat { margin-top: 10px; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>AI ให้ถูกกับ <em>โจทย์</em><span class="en">The Right AI for the <em>Right Problem</em></span></h1></header>
+<div class="tr">
+<p class="wf">เหมาะกับงานไหน<span class="en">Where they fit</span></p>
+<div class="root"><span class="ms" aria-hidden="true">psychology</span><b>ประเภทของ AI<span class="en">Types of AI</span></b><p>แบบไหนแก้โจทย์ของเราได้จริง?<span class="en">Which one actually solves your problem?</span></p></div>
+<span class="sp"></span>
+<div class="cat cg" style="grid-row:2"><b>AI agent และ Agentic AI</b><span class="en">AI Agents &amp; Agentic AI</span><p>เข้าใจเป้าหมาย ตัดสินใจ และลงมือ<span class="en">Understand goals, make decisions, and take action</span></p></div><ul class="its cg" style="grid-row:2"><li><span class="ms" aria-hidden="true">account_tree</span><span>process อัตโนมัติทั้งสาย<span class="en">End-to-end process automation</span></span></li><li><span class="ms" aria-hidden="true">support_agent</span><span>แก้ปัญหาบริการได้เอง<span class="en">Autonomous service resolution</span></span></li><li><span class="ms" aria-hidden="true">travel_explore</span><span>ค้นคว้าและรวบรวมข้อมูล<span class="en">Research &amp; information gathering</span></span></li><li><span class="ms" aria-hidden="true">event</span><span>จัดตารางและจองหลายขั้น<span class="en">Multi-step scheduling &amp; bookings</span></span></li><li><span class="ms" aria-hidden="true">alt_route</span><span>ส่งงานข้ามระบบอย่างฉลาด<span class="en">Intelligent routing across systems</span></span></li></ul><div class="cat cp" style="grid-row:3"><b>Generative AI</b><span class="en">Generative AI</span><p>สร้าง แปลง และสรุปเนื้อหา<span class="en">Creates, transforms, and summarises content</span></p></div><ul class="its cp" style="grid-row:3"><li><span class="ms" aria-hidden="true">edit</span><span>สร้างเนื้อหาและโค้ด<span class="en">Content and code generation</span></span></li><li><span class="ms" aria-hidden="true">summarize</span><span>สรุปเอกสารยาว<span class="en">Long-document summarisation</span></span></li><li><span class="ms" aria-hidden="true">forum</span><span>ตอบลูกค้าแบบสนทนา<span class="en">Conversational customer support</span></span></li><li><span class="ms" aria-hidden="true">description</span><span>รายงาน ข้อเสนอ และร่าง<span class="en">Reports, proposals, and drafts</span></span></li><li><span class="ms" aria-hidden="true">auto_awesome</span><span>เนื้อหาการตลาดและภาพ<span class="en">Marketing content &amp; visual creation</span></span></li></ul><div class="cat co" style="grid-row:4"><b>Deep Learning</b><span class="en">Deep Learning</span><p>จับรูปแบบซับซ้อนจากข้อมูลจำนวนมาก<span class="en">Recognises complex patterns from large datasets</span></p></div><ul class="its co" style="grid-row:4"><li><span class="ms" aria-hidden="true">visibility</span><span>เข้าใจภาพและวิดีโอ<span class="en">Image and video understanding</span></span></li><li><span class="ms" aria-hidden="true">mic</span><span>รู้จำเสียงพูด<span class="en">Speech and voice recognition</span></span></li><li><span class="ms" aria-hidden="true">precision_manufacturing</span><span>ตรวจของเสียในการผลิต<span class="en">Manufacturing defect detection</span></span></li><li><span class="ms" aria-hidden="true">document_scanner</span><span>OCR และลายมือ<span class="en">OCR and handwriting recognition</span></span></li><li><span class="ms" aria-hidden="true">recommend</span><span>แนะนำเฉพาะบุคคล<span class="en">Personalised recommendations</span></span></li></ul><div class="cat cg" style="grid-row:5"><b>Classical ML / Predictive AI</b><span class="en">Classical ML / Predictive AI</span><p>ใช้ข้อมูลอดีตทำนายผลในอนาคต<span class="en">Uses historical data to predict future outcomes</span></p></div><ul class="its cg" style="grid-row:5"><li><span class="ms" aria-hidden="true">pie_chart</span><span>พยากรณ์ความต้องการและยอดขาย<span class="en">Demand and sales forecasting</span></span></li><li><span class="ms" aria-hidden="true">person_remove</span><span>ทำนายลูกค้าเลิกใช้<span class="en">Customer churn prediction</span></span></li><li><span class="ms" aria-hidden="true">credit_score</span><span>ประเมินเครดิตและความเสี่ยง<span class="en">Credit and risk assessment</span></span></li><li><span class="ms" aria-hidden="true">build</span><span>ซ่อมบำรุงเชิงพยากรณ์<span class="en">Predictive maintenance</span></span></li><li><span class="ms" aria-hidden="true">sell</span><span>ตั้งราคาแบบยืดหยุ่น<span class="en">Dynamic pricing and optimisation</span></span></li></ul><div class="cat cp" style="grid-row:6"><b>กฎและตรรกะ</b><span class="en">Rules &amp; Logic</span><p>ใช้กฎที่กำหนดไว้กับเงื่อนไขเฉพาะ<span class="en">Applies predefined rules to specific conditions</span></p></div><ul class="its cp" style="grid-row:6"><li><span class="ms" aria-hidden="true">rule</span><span>ตรวจ compliance และนโยบาย<span class="en">Compliance and policy validation</span></span></li><li><span class="ms" aria-hidden="true">task_alt</span><span>ตรวจคุณสมบัติ<span class="en">Eligibility checks</span></span></li><li><span class="ms" aria-hidden="true">approval</span><span>workflow อนุมัติ<span class="en">Approval workflows</span></span></li><li><span class="ms" aria-hidden="true">calculate</span><span>คำนวณราคาและภาษี<span class="en">Pricing and tax calculations</span></span></li><li><span class="ms" aria-hidden="true">gpp_maybe</span><span>ตรวจ fraud ตามกฎ<span class="en">Rule-based fraud detection</span></span></li></ul>
+</div>
+<p class="ft">ติดตามผู้เขียนบน LinkedIn และจดหมายข่าว · <b>newsletter.karuparti.com</b><span class="en">Follow on LinkedIn &amp; join the newsletter for agentic AI strategies</span></p>
+<div class="band"><span>Anurag (Anu) Karuparti</span><span>Helping leaders architect AI agents at scale</span></div>
+ <div class="th8cta"><div><b>โครงการ AI ที่เรากำลังทำ มีกี่ขั้นที่แค่กฎธรรมดาก็พอ?</b><small>เริ่มด้วยกัน: ติดป้ายทุกขั้นด้วยหนึ่งในห้าประเภท · Label every step with one of the five types</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "The Right AI for the Right Problem" โดย Anurag (Anu) Karuparti · ไม่ได้ทำซ้ำรูปถ่าย · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Anurag (Anu) Karuparti</p>
+</main>
+
+</body>
+</html>

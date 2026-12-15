@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Governance stack ของ AI agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "The Governance Stack Behind Reliable AI Agents" by LuMay AI):
+   canvas white ~800x850. header: logo + tagline (not reproduced, text only), big black title "The Governance Stack" over thin-ruled subtitle "Behind Reliable AI Agents", url right.
+   row 1 (3 cols): left panel blue border "Data Governance" (navy pill header) — box "Controls the inputs", 4 icon items | 5 staged boxes Raw→Certified, bottom shield line; centre cylinder gold top "Shared Controls" + purple body "Data Privacy & Third-Party Risk" with dashed connectors to both panels; right panel purple "AI Governance" — box "Controls the output", 4 icon items | 5 output boxes, shield line.
+   row 2: navy pill "The Governance Stack Architecture"; left orange card "Input Side" 6 bullets → centre 5 stacked layer bars (blue policy, orange runtime, purple AI gov, teal data gov, teal-blue infra) → right teal card "Output Side" 7 bullets.
+   row 3: navy pill "The 5 Governance Controls Every AI Agents Needs"; 5 tinted cards blue/orange/purple/teal/orange with big icon, title, text. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --navy:#121212; --dg:#55595f; --dgt:#efefef; --ag:#121212; --agt:#efefef; --gold:#b26a00; --or:#d7262e; --ort:#fdeced; --tl:#7d8796; --tlt:#eef0f3; --line:#e2e2e2; --muted:#5b5b5b; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1280px; gap: 14px; }
+.hd { display: grid; grid-template-columns: 200px minmax(0,1fr) 160px; gap: 14px; align-items: center; }
+.hd .lg { font-weight: 800; font-size: 18px; border-right: 1px solid var(--line); padding-right: 12px; }
+.hd .lg small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+.hd h1 { text-align: center; font-size: clamp(26px,3.6vw,44px); font-weight: 900; line-height: 1.1; }
+.hd h1 .en { font-size: .45em; font-weight: 700; }
+.hd .sub { display: grid; grid-template-columns: minmax(20px,1fr) auto minmax(20px,1fr); gap: 10px; align-items: center; font-size: 18px; font-weight: 500; text-align: center; }
+.hd .sub::before, .hd .sub::after { content: ""; height: 2px; background: var(--gold); }
+.hd .sub .en { font-size: 13px; }
+.hd .url { text-align: right; font-weight: 700; }
+.top { display: grid; grid-template-columns: minmax(0,1fr) 170px minmax(0,1fr); gap: 14px; align-items: stretch; }
+.pn { border: 2px solid var(--dg); border-radius: 12px; background: var(--dgt); padding: 12px; display: grid; gap: 10px; align-content: start; }
+.pn.ai { border-color: var(--ag); background: var(--agt); }
+.pn > h2 { justify-self: center; background: var(--navy); color: #ffffff; border-radius: 999px; padding: 6px 18px; font-size: 19px; font-weight: 800; display: inline-flex; gap: 8px; align-items: center; margin-top: -26px; }
+.pn.ai > h2 { background: var(--ag); }
+.pn > h2 .en { font-size: 12px; color: rgba(255,255,255,.85); opacity: 1; }
+.ctl { background: #ffffff; border: 1px solid var(--line); border-radius: 8px; text-align: center; padding: 8px; }
+.ctl b { font-size: 16px; display: block; }
+.ctl b .en { font-size: 12px; }
+.ctl p { font-size: 12.5px; color: var(--muted); }
+.two { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 10px; }
+.ic { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ic li { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 8px; align-items: center; font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+.ic .ms { font-size: 28px; color: var(--dg); }
+.ai .ic .ms { color: var(--ag); }
+.ic small, .stg small, .bul small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+.stg { list-style: none; margin: 0; padding: 0 0 0 14px; display: grid; gap: 6px; border-left: 2px dashed var(--line); }
+.stg li { background: #ffffff; border: 1px solid var(--dg); border-radius: 6px; padding: 4px 8px; font-size: 13px; font-weight: 600; text-align: center; position: relative; }
+.ai .stg li { border-color: var(--ag); }
+.stg li::before { content: "→"; position: absolute; left: -16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 12px; }
+.prt { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 8px; align-items: center; background: #ffffff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 12.5px; }
+.prt .ms { font-size: 28px; color: var(--navy); }
+.cyl { display: grid; align-content: center; gap: 0; }
+.cyl > div { text-align: center; color: #ffffff; padding: 18px 10px; font-weight: 800; font-size: 16px; line-height: 1.2; display: grid; justify-items: center; gap: 4px; }
+.cyl .ms { font-size: 34px; }
+.cyl small { font-size: 11px; font-weight: 500; opacity: .9; }
+.cyl .c-top { background: var(--gold); border-radius: 50% 50% 8px 8px / 26px 26px 8px 8px; }
+.cyl .c-bot { background: var(--ag); border-radius: 8px 8px 50% 50% / 8px 8px 26px 26px; }
+.sh { justify-self: center; background: var(--navy); color: #ffffff; border-radius: 999px; padding: 7px 22px; font-size: 19px; font-weight: 800; text-align: center; }
+.sh .en { font-size: 12px; color: rgba(255,255,255,.85); opacity: 1; }
+.arch { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.6fr) minmax(0,.8fr); gap: 14px; align-items: center; }
+.side { border: 2px solid var(--or); border-radius: 12px; overflow: hidden; background: #ffffff; }
+.side.out { border-color: var(--tl); }
+.side h3 { background: var(--or); color: #ffffff; padding: 8px 12px; font-size: 18px; font-weight: 800; display: flex; gap: 8px; align-items: center; line-height: 1.15; }
+.side.out h3 { background: var(--tl); }
+.side h3 .ms { font-size: 28px; }
+.side h3 small { display: block; font-size: 12px; font-weight: 500; opacity: .95; }
+.bul { margin: 0; padding: 10px 12px 10px 28px; display: grid; gap: 5px; font-size: 13.5px; font-weight: 600; }
+.bul li::marker { color: var(--or); }
+.out .bul li::marker { color: var(--tl); }
+.lys { display: grid; gap: 8px; }
+.ly { display: grid; grid-template-columns: 40px minmax(0,1fr); gap: 8px; align-items: center; border: 2px solid var(--dg); background: var(--dgt); border-radius: 8px; padding: 7px 12px; }
+.ly .ms { font-size: 28px; color: var(--dg); }
+.ly b { font-size: 15px; font-weight: 800; display: block; line-height: 1.2; }
+.ly b .en { font-size: 11.5px; }
+.ly p { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+.ly.l2 { border-color: var(--or); background: var(--ort); } .ly.l2 .ms { color: var(--or); }
+.ly.l3 { border-color: var(--ag); background: var(--agt); } .ly.l3 .ms { color: var(--ag); }
+.ly.l4 { border-color: var(--tl); background: var(--tlt); } .ly.l4 .ms { color: var(--tl); }
+.ly.l5 { border-color: var(--tl); background: var(--tlt); } .ly.l5 .ms { color: var(--navy); }
+.c5 { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; }
+.cd { border: 2px solid var(--dg); background: var(--dgt); border-radius: 10px; padding: 10px; text-align: center; display: grid; justify-items: center; gap: 4px; align-content: start; }
+.cd .ms { font-size: 42px; color: var(--dg); }
+.cd b { font-size: 15px; font-weight: 800; line-height: 1.2; }
+.cd b .en { font-size: 11.5px; }
+.cd p { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.cd.q2, .cd.q5 { border-color: var(--or); background: var(--ort); } .cd.q2 .ms, .cd.q5 .ms { color: var(--or); }
+.cd.q3 { border-color: var(--ag); background: var(--agt); } .cd.q3 .ms { color: var(--ag); }
+.cd.q4 { border-color: var(--tl); background: var(--tlt); } .cd.q4 .ms { color: var(--tl); }
+.credit { color: var(--muted); }
+@media (max-width: 1000px) {
+  .top, .arch { grid-template-columns: minmax(0,1fr); }
+  .cyl { grid-template-columns: 1fr 1fr; }
+  .c5 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hd { grid-template-columns: minmax(0,1fr); } .hd .lg { border: 0; } .hd .url { text-align: left; }
+}
+@media (max-width: 560px) {
+  .two { grid-template-columns: minmax(0,1fr); }
+  .c5 { grid-template-columns: minmax(0,1fr); }
+  .pn > h2 { margin-top: 0; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><p class="lg">LuMay AI<small>Everything AI. One Platform.</small></p>
+ <div><h1>Governance stack<span class="en">The Governance Stack</span></h1><p class="sub"><span>เบื้องหลัง AI agent ที่เชื่อถือได้<span class="en">Behind Reliable AI Agents</span></span></p></div>
+ <p class="url">www.lumay.ai</p></header>
+<section class="top">
+ <div class="pn"><h2><span class="ms" aria-hidden="true">database</span>Data governance<span class="en">คุมขาเข้า</span></h2>
+  <div class="ctl"><b>คุมขาเข้า<span class="en">Controls the inputs</span></b><p>ข้อมูลขาเข้าแม่นยำ ปลอดภัย ตามรอยได้ และกำกับอย่างเหมาะสม</p></div>
+  <div class="two"><ul class="ic"><li><span class="ms" aria-hidden="true">target</span><span>ข้อมูลแม่นยำและมีคุณภาพ<small>Data accuracy and quality</small></span></li><li><span class="ms" aria-hidden="true">lock</span><span>เข้าถึงและใช้อย่างปลอดภัย<small>Secure access and usage</small></span></li><li><span class="ms" aria-hidden="true">hub</span><span>lineage และตามรอยได้<small>Data lineage and traceability</small></span></li><li><span class="ms" aria-hidden="true">verified_user</span><span>ตรงนโยบายและมาตรฐาน<small>Policy & standards compliance</small></span></li></ul><ol class="stg"><li>ข้อมูลดิบ<small>Raw Data</small></li><li>ตรวจแล้ว<small>Validated Data</small></li><li>เชื่อถือได้<small>Trusted Data</small></li><li>เข้าถึงได้<small>Accessible Data</small></li><li>รับรองแล้ว<small>Certified Data</small></li></ol></div>
+  <p class="prt"><span class="ms" aria-hidden="true">verified_user</span>ปกป้ององค์กรจากข้อมูลคุณภาพต่ำหรือไม่ได้รับอนุญาตที่เข้าระบบ · Protects from poor-quality or unauthorized data entering the system</p></div>
+ <div class="cyl"><div class="c-top"><span class="ms" aria-hidden="true">share</span>control ร่วม<small>Shared Controls</small></div><div class="c-bot"><span class="ms" aria-hidden="true">verified_user</span>ความเป็นส่วนตัว และความเสี่ยงบุคคลที่สาม<small>Data Privacy & Third-Party Risk</small></div></div>
+ <div class="pn ai"><h2><span class="ms" aria-hidden="true">memory</span>AI governance<span class="en">คุมขาออก</span></h2>
+  <div class="ctl"><b>คุมขาออก<span class="en">Controls the output</span></b><p>ผลลัพธ์อธิบายได้ ตรวจสอบได้ ตรงกฎ และมีคนรับผิดชอบ</p></div>
+  <div class="two"><ul class="ic"><li><span class="ms" aria-hidden="true">search</span><span>อธิบายได้และโปร่งใส<small>Explainability and transparency</small></span></li><li><span class="ms" aria-hidden="true">balance</span><span>เป็นธรรม bias และความปลอดภัย<small>Fairness, bias and safety</small></span></li><li><span class="ms" aria-hidden="true">assignment</span><span>รับผิดชอบและตรวจสอบได้<small>Accountability and audibility</small></span></li><li><span class="ms" aria-hidden="true">policy</span><span>ตรงนโยบายและ compliance<small>Compliance and policy alignment</small></span></li></ul><ol class="stg"><li>audit log<small>Audit Log</small></li><li>ตรวจนโยบาย<small>Policy Check</small></li><li>คะแนนความมั่นใจ<small>Confidence Score</small></li><li>คำอธิบาย<small>Explanation</small></li><li>ทำ หรือ ปฏิเสธ / ย้อนกลับ<small>Execute or Reject / Rollback</small></li></ol></div>
+  <p class="prt"><span class="ms" aria-hidden="true">verified_user</span>ปกป้ององค์กรจากการตัดสินใจที่มองไม่เห็น bias และระบบอัตโนมัติที่คุมไม่ได้ · Protects from opaque decisions, bias, uncontrolled automation</p></div>
+</section>
+<h2 class="sh">สถาปัตยกรรม governance stack<span class="en">The Governance Stack Architecture</span></h2>
+<section class="arch">
+ <div class="side"><h3><span class="ms" aria-hidden="true">database</span><span>ฝั่งขาเข้า<small>Input Side · Data Governance</small></span></h3><ul class="bul"><li>แหล่งข้อมูล<small>Data Sources</small></li><li>นำเข้าและเชื่อมต่อ<small>Ingestion & Integration</small></li><li>ตรวจคุณภาพข้อมูล<small>Data Quality Checks</small></li><li>metadata และ lineage<small>Metadata & Lineage</small></li><li>สิทธิ์เข้าถึง<small>Access & Permissions</small></li><li>นโยบายและมาตรฐาน<small>Policies & Standards</small></li></ul></div>
+ <div class="lys"><div class="ly l1"><span class="ms" aria-hidden="true">star</span><div><b>ชั้นนโยบายและมาตรฐาน<span class="en">Policy & Standard Layer</span></b><p>นโยบายองค์กร มาตรฐานกำกับ ระดับความเสี่ยงที่รับได้ · Enterprise policies, regulatory standards, risk appetite</p></div></div><div class="ly l2"><span class="ms" aria-hidden="true">sync</span><div><b>ชั้นกำกับตอนทำงาน<span class="en">Runtime Governance Layer</span></b><p>บังคับใช้ทันที ส่งต่อคน audit และคุมการกระทำ · Real-time enforcement, escalation, audit and action control</p></div></div><div class="ly l3"><span class="ms" aria-hidden="true">psychology</span><div><b>ชั้น AI governance<span class="en">AI Governance Layer</span></b><p>guardrail ของโมเดล ความเป็นธรรม อธิบายได้ ความปลอดภัย · Model guardrails, fairness, explainability, safety</p></div></div><div class="ly l4"><span class="ms" aria-hidden="true">database</span><div><b>ชั้น data governance<span class="en">Data Governance Layer</span></b><p>คุณภาพ lineage การจัดระดับ สิทธิ์ · Data quality, lineage, classification, access control</p></div></div><div class="ly l5"><span class="ms" aria-hidden="true">lock</span><div><b>ชั้นโครงสร้างและความปลอดภัย<span class="en">Infrastructure & Security Layer</span></b><p>identity network เข้ารหัส secrets compliance · Identity, network, encryption, secrets, compliance</p></div></div></div>
+ <div class="side out"><h3><span class="ms" aria-hidden="true">bar_chart</span><span>ฝั่งขาออก<small>Output Side · AI Governance</small></span></h3><ul class="bul"><li>ผลลัพธ์ของโมเดล<small>Model Output</small></li><li>คำอธิบายและเหตุผล<small>Explanation & Rationale</small></li><li>ความมั่นใจและคะแนน<small>Confidence & Scores</small></li><li>ตรวจนโยบายและความปลอดภัย<small>Policy & Safety Check</small></li><li>ปฏิเสธ / ย้อนกลับ<small>Rejection / Rollback</small></li><li>audit log และรายงาน<small>Audit Logs & Reports</small></li><li>feedback และปรับปรุง<small>Feedback & Improvement</small></li></ul></div>
+</section>
+<h2 class="sh">5 control ที่ AI agent ทุกตัวต้องมี<span class="en">The 5 Governance Controls Every AI Agent Needs</span></h2>
+<section class="c5"><div class="cd q1"><span class="ms" aria-hidden="true">database</span><b>ท่อข้อมูลที่เชื่อถือได้<span class="en">Trusted Data Pipelines</span></b><p>lineage เจ้าของ และวงจรชีวิตชัด จากต้นทางถึงการใช้ · Clear lineage, ownership, lifecycle from source to use</p></div><div class="cd q2"><span class="ms" aria-hidden="true">lock</span><b>ควบคุมสิทธิ์<span class="en">Access Controls</span></b><p>สิทธิ์น้อยที่สุด ตามนโยบายธุรกิจและกฎกำกับ · Least privilege aligned to policy and regulation</p></div><div class="cd q3"><span class="ms" aria-hidden="true">settings</span><b>guardrail ของโมเดล<span class="en">Model Guardrails</span></b><p>โปร่งใส ลด bias กรองบริบท กำกับการตัดสินใจทุกขั้น · Transparency, bias mitigation, context filters, oversight</p></div><div class="cd q4"><span class="ms" aria-hidden="true">groups</span><b>ส่งให้คนตัดสิน<span class="en">Human Escalation</span></b><p>คนร่วมตัดสินงานผลกระทบสูง อ่อนไหว หรือเป็นข้อยกเว้น · Human-in-the-loop for high-impact or exception actions</p></div><div class="cd q5"><span class="ms" aria-hidden="true">show_chart</span><b>เฝ้าดูต่อเนื่อง<span class="en">Continuous Monitoring</span></b><p>เฝ้าพฤติกรรมขาเข้าและผลลัพธ์แบบเรียลไทม์ · Monitor input behaviour and output performance in real time</p></div></section>
+ <div class="th8cta"><div><b>agent ของเราตอบถูก แต่เราพิสูจน์ได้ไหมว่ามันใช้ข้อมูลที่มีสิทธิ์?</b><small>เริ่มด้วยกัน: ตอบสามข้อของ agent หนึ่งตัว ขาเข้า ขาออก และเบรกตอนรัน · Check one agent's inputs, outputs and runtime brakes</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "The Governance Stack Behind Reliable AI Agents" โดย LuMay AI · ไม่ได้ทำซ้ำโลโก้ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ LuMay AI</p>
+</main>
+
+</body>
+</html>

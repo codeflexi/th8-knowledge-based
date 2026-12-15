@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TH8 Pilot Reference Architecture: AI เสนอ กติกาตัดสิน วัดก่อนขยาย</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* th8kit */
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 500; color: var(--muted); line-height: 1.35; }
+.k-hero { display: grid; gap: 10px; }
+.k-hero .k-eye { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--red); text-transform: uppercase; }
+.k-hero h1 { font-size: clamp(30px,4.6vw,54px); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; }
+.k-hero h1 b { color: var(--red); }
+.k-hero h1 .en { font-size: .36em; font-weight: 600; letter-spacing: 0; margin-top: 6px; }
+.k-hero .lead { font-size: 18px; color: var(--muted); max-width: 70ch; } .k-hero .lead .en { font-size: 14px; }
+.k-sec { border: 1.5px solid var(--rule); border-radius: 14px; padding: 18px; display: grid; gap: 14px; min-width: 0; background: var(--paper); }
+.k-sec.k-strong { border: 2px solid var(--ink); }
+.k-h { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px; align-items: start; }
+.k-h > .ms { font-size: 34px; color: var(--red); grid-row: span 2; margin-top: 2px; }
+.k-h h2 { font-size: clamp(22px,2.8vw,32px); font-weight: 800; line-height: 1.15; }
+.k-h h2 b { color: var(--red); } .k-h h2 .en { font-size: .46em; font-weight: 600; margin-top: 3px; }
+.k-h .tag { margin-left: 8px; font-size: 11.5px; vertical-align: middle; }
+.k-h p { color: var(--muted); font-size: 15px; max-width: 980px; } .k-h p .en { font-size: 12.5px; }
+.k-k { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+/* numbered step cards */
+.k-steps { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); gap: 8px; }
+.k-st { display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 10px; font-size: 13px; line-height: 1.4; background: var(--paper); }
+.k-st .k-n { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+.k-st > b { display: block; font-size: 15px; line-height: 1.2; margin-bottom: 3px; } .k-st > b .en { font-size: 11px; font-weight: 600; }
+.k-st .k-ex { display: block; background: var(--soft); border-radius: 6px; padding: 5px 7px; font-size: 12px; margin-top: 6px; }
+.k-st.k-on { border: 2px solid var(--red); } .k-st.k-on .k-n { background: var(--red); }
+/* flow columns with arrows */
+.k-flow { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); gap: 14px 30px; }
+.k-col { position: relative; display: grid; gap: 8px; align-content: start; }
+.k-col:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--ink); font-weight: 700; }
+.k-ch { display: flex; gap: 8px; align-items: center; font-weight: 800; font-size: 16px; line-height: 1.15; }
+.k-ch .en { font-size: 11.5px; font-weight: 600; }
+.k-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+.k-num .ms { font-size: 18px; color: #fff; }
+.k-card { display: block; border: 1.5px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--paper); font-size: 13px; line-height: 1.4; }
+.k-card > .k-ct { display: flex; gap: 8px; align-items: center; padding: 7px 10px; font-weight: 800; font-size: 14.5px; background: var(--soft); }
+.k-card > .k-ct .ms { font-size: 21px; color: var(--ink); } .k-card > .k-ct .en { font-size: 11px; }
+.k-card > p:not(.k-ct) { padding: 0 10px; margin: 6px 0; }
+.k-card.k-hot { border: 2px solid var(--red); } .k-card.k-hot > .k-ct { background: var(--red); color: #fff; } .k-card.k-hot > .k-ct .ms, .k-card.k-hot > .k-ct .en { color: #fff; }
+.k-v { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--red); }
+.k-big { font-size: 24px; font-weight: 800; }
+/* trace chain */
+.k-chain { display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: stretch; }
+.k-nd { position: relative; display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 8px 10px; background: var(--paper); font-size: 12.5px; line-height: 1.35; min-width: 120px; flex: 1; text-align: center; }
+.k-nd b { display: block; font-size: 14px; }
+.k-nd:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 700; color: var(--red); }
+.k-nd.k-hot { border: 2px solid var(--red); background: var(--red-f); }
+/* spanning bar with pins over columns */
+.k-span { display: grid; grid-template-columns: repeat(var(--n,5), minmax(0,1fr)); gap: 0 10px; }
+.k-bar { grid-column: var(--from,1) / -1; grid-row: 1; border: 2px dashed var(--red); background: var(--red-f); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 17px; line-height: 1.2; }
+.k-bar .ms { font-size: 30px; color: var(--red); } .k-bar .en { font-size: 12.5px; font-weight: 600; }
+.k-span > .k-card { grid-row: 2; margin-top: 30px; position: relative; overflow: visible; }
+.k-span > .k-card.k-pin::before { content: ""; position: absolute; left: 50%; top: -30px; width: 2px; height: 24px; background: var(--red); }
+.k-span > .k-card.k-pin::after { content: ""; position: absolute; left: calc(50% - 5px); top: -10px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.k-span > .k-card.k-off { border-style: dashed; } .k-span > .k-card.k-off > .k-ct { background: transparent; }
+/* node graph: rows of node · edge · node */
+.k-graph { border: 1.5px solid var(--rule); border-radius: 12px; padding: 14px; display: grid; gap: 12px; background: var(--paper); }
+.k-row { display: grid; grid-template-columns: repeat(var(--n,3), minmax(0,1fr)); column-gap: 74px; row-gap: 10px; }
+.k-node { position: relative; display: block; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; background: var(--paper); font-size: 12.5px; line-height: 1.35; }
+.k-node > b { display: flex; gap: 6px; align-items: center; font-size: 15px; } .k-node > b .ms { font-size: 20px; }
+.k-node .k-up { display: block; font-size: 12px; font-weight: 700; color: var(--red); }
+.k-node[data-e]::after { content: attr(data-e) "\A⟶"; white-space: pre; position: absolute; right: -72px; width: 68px; top: 50%; transform: translateY(-50%); text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--muted); }
+.k-node.k-gap { visibility: hidden; }
+/* metadata layer above tiers */
+.k-layers { display: grid; grid-template-columns: repeat(var(--n,5), minmax(0,1fr)); gap: 8px 10px; }
+.k-meta { grid-column: 1 / -1; border: 2px dashed var(--red); background: var(--red-f); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; }
+.k-meta > b { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; font-size: 15px; } .k-meta > b .ms { font-size: 24px; color: var(--red); }
+.k-meta > b .en { display: inline; margin-left: 4px; }
+.k-box { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; }
+.k-box > b { display: block; font-size: 14px; margin-bottom: 3px; }
+.k-link { display: grid; justify-items: center; text-align: center; font-size: 11.5px; line-height: 1.25; font-weight: 700; color: var(--red); }
+.k-link::before { content: "↓"; font-size: 20px; line-height: 1; } .k-link:empty { visibility: hidden; }
+.k-tier { display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; line-height: 1.35; background: var(--paper); }
+.k-tier > b { display: block; font-size: 14px; margin-bottom: 2px; }
+.k-tier.t1 { border-color: var(--s1); background: var(--s1-f); } .k-tier.t2 { border-color: var(--s2); background: var(--s2-f); } .k-tier.t3 { border-color: var(--s3); background: var(--s3-f); }
+.k-tier.k-gate { border: 2px solid var(--red); } .k-tier.k-use { border: 2px solid var(--ink); }
+/* callouts */
+.k-rule { display: block; border-left: 4px solid var(--red); background: var(--red-f); border-radius: 0 10px 10px 0; padding: 9px 12px; font-size: 13.5px; line-height: 1.45; }
+.k-rule > b { display: block; font-size: 14.5px; }
+.k-metric { display: block; background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+.k-metric .en { color: rgba(255,255,255,.75); }
+.k-metric code { display: block; font-size: 13px; line-height: 1.5; background: rgba(255,255,255,.12); border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
+.k-metric .k-big { display: block; color: #fff; }
+.k-ask { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 10px; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; }
+.k-ask > .ms { font-size: 30px; grid-row: span 3; }
+.k-ask .k-q { font-weight: 700; } .k-ask .k-a { color: var(--muted); }
+/* comparison table */
+.k-tbl { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.k-tbl th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 700; padding: 6px 8px; border-bottom: 2px solid var(--ink); }
+.k-tbl td { padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.k-tbl td:first-child { font-weight: 800; }
+.k-tbl tr.k-me td { background: var(--red-f); } .k-tbl tr.k-me td:first-child { color: var(--red); }
+/* warnings, phases, band */
+.k-warn { display: grid; grid-template-columns: repeat(var(--n,3), minmax(0,1fr)); gap: 8px; }
+.k-warn p { border-left: 3px solid var(--red); padding: 4px 10px; font-size: 13px; line-height: 1.4; } .k-warn b { display: block; font-size: 14px; }
+.k-phase { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); }
+.k-phase > div { padding: 10px 20px 10px 24px; background: var(--soft); font-size: 13px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+.k-phase > div:first-child { background: var(--red-f); padding-left: 12px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+.k-phase b { display: block; font-size: 14px; }
+.k-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.k-chips > span { border: 1.5px solid var(--rule); border-radius: 999px; padding: 3px 10px; background: var(--paper); }
+.k-chips > span .ms { font-size: 18px; vertical-align: -4px; }
+.k-band { background: var(--red-f); border-radius: 12px; padding: 16px; text-align: center; display: grid; gap: 4px; }
+.k-band h2 { font-size: clamp(22px,3vw,34px); font-weight: 800; line-height: 1.2; } .k-band h2 b { color: var(--red); } .k-band h2 .en { font-size: .45em; font-weight: 600; margin-top: 4px; }
+.k-band p { color: var(--muted); }
+.k-note { font-size: 13.5px; color: var(--muted); line-height: 1.45; } .k-note b { color: var(--ink); }
+@media (max-width: 1000px) {
+  .k-steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .k-flow, .k-span, .k-layers, .k-warn, .k-phase { grid-template-columns: minmax(0,1fr); }
+  .k-col:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -22px; transform: none; }
+  .k-flow { row-gap: 30px; }
+  .k-bar, .k-span > .k-card, .k-meta { grid-column: 1 !important; grid-row: auto !important; }
+  .k-span { row-gap: 8px; } .k-span > .k-card { margin-top: 0; } .k-span > .k-card.k-pin { border-left: 4px solid var(--red); }
+  .k-span > .k-card.k-pin::before, .k-span > .k-card.k-pin::after { display: none; }
+  .k-chain { flex-direction: column; gap: 26px; } .k-nd:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -24px; transform: none; }
+  .k-row { grid-template-columns: minmax(0,1fr); row-gap: 34px; }
+  .k-node[data-e]::after { content: "↓ " attr(data-e); right: auto; left: 14px; top: auto; bottom: -26px; width: auto; transform: none; white-space: nowrap; }
+  .k-node.k-gap { display: none; }
+  .k-link { display: none; }
+  .k-phase > div, .k-phase > div:first-child { clip-path: none; padding-left: 12px; border-left: 4px solid var(--red); margin-bottom: 4px; }
+  .k-tbl thead { display: none; } .k-tbl tr { display: grid; border-bottom: 1px solid var(--rule); padding: 6px 0; } .k-tbl td { border: 0; padding: 2px 6px; }
+}
+@media (max-width: 640px) { .k-steps { grid-template-columns: minmax(0,1fr); } }
+:root { color-scheme: light; }
+
+/* Layout: TH8's own reference architecture for a Pilot Sprint, adapted from Atlas AI FDE. Running example: hypothetical Thai distributor, AP invoice matching pilot. Signature diagram (channels → gate → six-step core with red rules step → data + HITL → measure band), Atlas vs TH8 table, one invoice walked through, action labels, pilot-minimum vs later, service ladder, cautions */
+:root { --bg:#ffffff; --paper:#ffffff; --soft:#f1f1f2; --ink:#121212; --muted:#5b5b5b; --rule:#e2e2e2;
+  --red:#d7262e; --red-f:#fdeced; --amber:#b26a00; --amber-f:#fbf1e1;
+  --s1:#2f6b4f; --s1-f:#e6f0ea; --s2:#7d8796; --s2-f:#f1f2f4; --s3:#b26a00; --s3-f:#fbf1e1;
+  --a:var(--red); --a-soft:var(--red-f); --b:var(--ink); --b-soft:var(--soft); --c:var(--amber); --c-soft:var(--amber-f); --alert:var(--red); --alert-soft:var(--red-f); }
+.wrap { max-width: 1240px; gap: 18px; }
+.pa { display:grid; gap:8px; }
+.pa-row { border:1.5px solid var(--rule); border-radius:12px; padding:10px 12px; display:grid; grid-template-columns: 190px minmax(0,1fr); gap:12px; align-items:center; background:#fafafa; }
+.pa-lb { font-weight:800; font-size:15px; display:grid; grid-template-columns:26px 1fr; gap:6px; align-items:center; } .pa-lb .ms { color:var(--ink); } .pa-lb .en { font-size:12px; color:var(--muted); font-weight:500; }
+.pa-ch { display:flex; flex-wrap:wrap; gap:6px; }
+.pa-c { border:1px solid var(--rule); background:#ffffff; border-radius:8px; padding:5px 10px; font-size:13.5px; font-weight:700; } .pa-c .en { font-size:11px; color:var(--muted); font-weight:500; }
+.pa-c.new { border-color:var(--amber); background:var(--amber-f); }
+.pa-dn { text-align:center; color:var(--muted); font-size:18px; line-height:1; }
+.pa-core { border:2px dashed var(--ink); border-radius:14px; padding:12px; background:#ffffff; }
+.pa-core > .pa-lb { margin-bottom:10px; }
+.pa-steps { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:16px; }
+.pa-s { border:1.5px solid var(--rule); border-radius:10px; padding:8px; background:#fafafa; font-size:13px; position:relative; }
+.pa-s:not(:last-child)::after { content:"→"; position:absolute; right:-14px; top:38%; font-weight:900; color:var(--ink); }
+.pa-s b { display:block; font-size:14.5px; } .pa-s b .en { font-size:11.5px; color:var(--muted); font-weight:500; }
+.pa-s .ms { font-size:24px; display:block; margin-bottom:4px; }
+.pa-s .en { font-size:11px; color:var(--muted); }
+.pa-s.hot { border-color:var(--red); background:var(--red-f); } .pa-s.hot .ms, .pa-s.hot b { color:var(--red); }
+.pa-s.new { border-color:var(--amber); background:var(--amber-f); }
+.pa-two { display:grid; grid-template-columns: 1.4fr 1fr; gap:8px; }
+.pa-box { border:1.5px solid var(--rule); border-radius:12px; padding:10px 12px; background:#fafafa; display:grid; gap:8px; }
+.pa-box.r { border-color:var(--red); background:#ffffff; }
+.pa-ln { display:flex; flex-wrap:wrap; gap:6px; align-items:center; } .pa-ln > span.ar { color:var(--muted); font-weight:900; }
+.pa-ms { background:var(--ink); color:#ffffff; border-radius:12px; padding:10px 12px; display:grid; gap:8px; }
+.pa-ms .pa-lb .ms, .pa-ms .pa-lb .en { color:#ffffff; } .pa-ms .pa-lb .en { opacity:.75; }
+.pa-ms .pa-c { background:#1f1f1f; border-color:#3a3a3a; color:#ffffff; } .pa-ms .pa-c .en { color:#c9c9c9; }
+.pa-ms .pa-c.new { background:#3a2a10; border-color:#b26a00; }
+.pa-key { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); }
+.pa-key span { display:inline-flex; gap:6px; align-items:center; } .pa-key i { width:14px; height:14px; border-radius:4px; display:inline-block; border:1.5px solid var(--rule); }
+.pa-key i.n { background:var(--amber-f); border-color:var(--amber); } .pa-key i.h { background:var(--red-f); border-color:var(--red); }
+.pa-pill { display:inline-block; border-radius:999px; padding:2px 10px; font-size:13px; font-weight:700; border:1px solid var(--rule); background:#ffffff; white-space:nowrap; }
+.pa-pill.r { color:var(--red); border-color:var(--red); background:var(--red-f); } .pa-pill.a { color:var(--amber); border-color:var(--amber); background:var(--amber-f); }
+@media (max-width: 1000px) {
+  .pa-row { grid-template-columns: minmax(0,1fr); }
+  .pa-steps { grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px; } .pa-s::after { display:none; }
+  .pa-two { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 560px) { .pa-steps { grid-template-columns: minmax(0,1fr); } .pa-ln > span.ar { display:none; } }
+/* Replica-format diagram: same numbered-frame layout as the Atlas replica, TH8 content */
+.rx { display:grid; gap:10px; }
+.rx h3, .rx p, .rx ul { margin:0; }
+.rx-ttl { background:var(--ink); color:#ffffff; border-radius:12px; padding:10px 16px; text-align:center; justify-self:center; width:min(100%,900px); }
+.rx-ttl h3 { font-size:26px; font-weight:900; } .rx-ttl h3 .en { font-size:.5em; font-weight:700; opacity:.85; }
+.rx-ttl .en, .rx-band .en, .rx-op .en { color:#e6e6e6 !important; }
+.rx-sec, .rx-core { display:block; align-content:start; }
+.rx-ttl p { font-size:14px; margin-top:4px; } .rx-ttl p .en { font-size:12px; opacity:.8; }
+.rx-sec { border:1.5px solid var(--rule); border-radius:12px; background:#fafafa; padding:10px; }
+.rx-sec.r { border-color:var(--red); background:var(--red-f); } .rx-sec.a { border-color:#e8cfa6; background:var(--amber-f); }
+.rx-hd { display:grid; grid-template-columns:32px 1fr; gap:8px; align-items:start; margin-bottom:8px; }
+.rx-no { width:30px; height:30px; border-radius:50%; background:var(--ink); color:#ffffff; display:grid; place-items:center; font-weight:900; font-size:15px; }
+.r .rx-no, .rx-no.r { background:var(--red); } .a .rx-no { background:var(--amber); }
+.rx-hd h3 { font-size:16px; font-weight:800; } .rx-hd h3 .en { font-size:12px; font-weight:600; color:var(--muted); }
+.rx-users { display:grid; grid-template-columns: 1.3fr repeat(5, minmax(0,1fr)); gap:10px; }
+.rx-uw { display:grid; gap:6px; align-content:start; font-size:13.5px; } .rx-uw .en { font-size:11.5px; color:var(--muted); }
+.rx-tags { display:flex; flex-wrap:wrap; gap:4px; } .rx-tag { border:1px solid var(--rule); background:#ffffff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; } .rx-tag .en { display:inline; margin-left:4px; font-weight:500; }
+.rx-tag.new { border-color:var(--amber); background:var(--amber-f); }
+.rx-ac { background:#ffffff; border:1.5px dashed var(--rule); border-radius:10px; padding:10px 6px; text-align:center; font-size:13.5px; font-weight:700; }
+.rx-ac .ic { width:46px; height:46px; border-radius:50%; margin:0 auto 6px; display:grid; place-items:center; color:#ffffff; background:var(--ink); } .rx-ac .ic .ms { font-size:24px; }
+.rx-ac.r .ic { background:var(--red); } .rx-ac.a .ic { background:var(--amber); }
+.rx-ac .en { font-size:11px; font-weight:500; color:var(--muted); }
+.rx-lk { display:flex; justify-content:space-around; font-size:12px; color:var(--muted); } .rx-lk > span { display:grid; grid-template-columns:auto auto; gap:6px; align-items:center; }
+.rx-mid { display:grid; grid-template-columns: 1fr 4fr; gap:10px; }
+.rx-eps { background:#ffffff; border:1px solid var(--rule); border-radius:8px; padding:8px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; display:grid; gap:4px; }
+.rx-core { border:2px dashed var(--ink); border-radius:12px; padding:10px; background:#ffffff; }
+.rx-pipe { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:16px; }
+.rx-st { border:1.5px solid var(--rule); background:#fafafa; border-radius:10px; padding:8px; position:relative; font-size:12.5px; }
+.rx-st:not(:last-child)::after { content:"→"; position:absolute; right:-14px; top:40%; font-weight:900; }
+.rx-st.r { border-color:var(--red); background:var(--red-f); } .rx-st.a { border-color:var(--amber); background:var(--amber-f); }
+.rx-st h4 { margin:0 0 6px; font-size:13.5px; font-weight:800; display:grid; grid-template-columns:24px 1fr; gap:4px; align-items:center; } .rx-st h4 .en { font-size:10.5px; font-weight:600; color:var(--muted); }
+.rx-st.r h4 { color:var(--red); }
+.rx ul { padding-left:15px; display:grid; gap:3px; font-size:12.5px; } .rx li .en { font-size:10.5px; color:var(--muted); }
+.rx-links { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:10px; font-size:11.5px; }
+.rx-links p { display:grid; grid-template-columns:auto 1fr; gap:4px; align-items:center; color:var(--muted); } .rx-links .en { font-size:10.5px; }
+.rx-bot { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:10px; }
+.rx-logo { text-align:center; font-weight:900; font-size:16px; margin-bottom:8px; } .rx-logo .ms { font-size:34px; display:block; margin:0 auto 2px; }
+.r .rx-logo .ms { color:var(--red); } .a .rx-logo .ms { color:var(--amber); }
+.rx-logo .en { font-size:11px; font-weight:600; color:var(--muted); }
+.rx-tbl { background:#ffffff; border:1px solid var(--rule); border-radius:8px; padding:6px; display:grid; gap:3px; font-size:12px; }
+.rx-tbl > span { display:grid; grid-template-columns:18px 1fr; gap:4px; align-items:center; } .rx-tbl .ms { font-size:15px; } .rx-tbl .en { font-size:10.5px; color:var(--muted); }
+.rx-tbl > span.new { background:var(--amber-f); border-radius:4px; }
+.rx-hitl { display:grid; grid-template-columns: 1.3fr repeat(4, minmax(0,1fr)); gap:22px; align-items:center; }
+.rx-who { display:grid; grid-template-columns:40px 1fr; gap:6px; align-items:center; font-size:13px; font-weight:700; } .rx-who .ms { font-size:34px; color:var(--red); } .rx-who .en { font-size:11px; font-weight:500; color:var(--muted); }
+.rx-hs { border:1.5px solid var(--rule); background:#ffffff; border-radius:8px; padding:8px; text-align:center; font-size:13px; font-weight:700; position:relative; } .rx-hs .en { font-size:11px; font-weight:500; color:var(--muted); }
+.rx-hs:not(:last-child)::after { content:"→"; position:absolute; right:-19px; top:35%; color:var(--red); font-weight:900; font-size:18px; }
+.rx-hs.r { border-color:var(--red); }
+.rx-band { background:var(--ink); color:#ffffff; border-radius:12px; overflow:hidden; }
+.rx-band h3 { text-align:center; font-size:16px; padding:8px; border-bottom:1px solid #333; } .rx-band h3 .en { font-size:11.5px; font-weight:600; opacity:.75; }
+.rx-ops { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:8px; padding:10px; }
+.rx-op { border:1px solid #3a3a3a; background:#1f1f1f; border-radius:10px; padding:6px 8px; display:grid; grid-template-columns:26px 1fr; gap:6px; align-items:center; font-size:12.5px; font-weight:700; } .rx-op .ms { font-size:22px; } .rx-op .en { font-size:10.5px; font-weight:500; color:#c9c9c9; }
+.rx-op.new { border-color:var(--amber); background:#3a2a10; }
+@media (max-width: 1000px) {
+  .rx-users { grid-template-columns: repeat(3, minmax(0,1fr)); } .rx-uw { grid-column:1 / -1; }
+  .rx-mid { grid-template-columns: minmax(0,1fr); }
+  .rx-pipe { grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px; } .rx-st::after { display:none; }
+  .rx-links, .rx-bot, .rx-ops { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rx-hitl { grid-template-columns: minmax(0,1fr); gap:8px; } .rx-hs::after { display:none; }
+  .rx-ttl h3 { font-size:22px; }
+}
+@media (max-width: 560px) { .rx-users, .rx-pipe, .rx-links, .rx-bot, .rx-ops { grid-template-columns: minmax(0,1fr); } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="k-hero"><p class="k-eye">แบบอ้างอิงของ TH8 · TH8 reference · ความเห็น · Opinion</p><h1>TH8 Pilot Reference Architecture: <b>AI เสนอ กติกาตัดสิน วัดก่อนขยาย</b><span class="en">AI proposes, rules decide, measure before scaling</span></h1><p class="lead">ปรับจากสถาปัตยกรรม Atlas AI FDE ให้เข้ากับวิธีทำงานของ TH8: ย้ายการตัดสินออกจาก LLM ไปไว้ในชั้นกติกา เพิ่มชุดเฉลยและการวัดมูลค่า แล้วตัดส่วนที่ยังไม่จำเป็นใน Pilot Sprint ออก<span class="en">Adapted from the Atlas AI FDE architecture for how TH8 works: decisions move from the LLM to a rules layer, a golden set and value measurement are added, and parts a Pilot Sprint doesn’t need are cut.</span></p></header>
+
+<section class="k-sec"><div class="k-h"><span class="ms" aria-hidden="true">account_tree</span><h2>ภาพรวมทั้งระบบ<span class="en">The whole system</span></h2></div>
+<div class="pa">
+<div class="pa-row"><p class="pa-lb"><span class="ms" aria-hidden="true">devices</span><span>ช่องทาง<span class="en">Channels</span></span></p><div class="pa-ch"><span class="pa-c">เว็บ<span class="en">Web</span></span><span class="pa-c new">LINE<span class="en">LINE</span></span><span class="pa-c">Teams<span class="en">Teams</span></span><span class="pa-c">อีเมล<span class="en">Email</span></span><span class="pa-c">หน้าอนุมัติ<span class="en">Approval screen</span></span></div></div>
+<p class="pa-dn" aria-hidden="true">↓</p>
+<div class="pa-row"><p class="pa-lb"><span class="ms" aria-hidden="true">lock</span><span>ตัวตนและทางเข้า<span class="en">Identity &amp; gateway</span></span></p><div class="pa-ch"><span class="pa-c">SSO<span class="en">SSO</span></span><span class="pa-c">RBAC / ABAC<span class="en">RBAC / ABAC</span></span><span class="pa-c new">tenant ID ทุกคำขอ<span class="en">Tenant ID on every request</span></span><span class="pa-c">จำกัดอัตรา<span class="en">Rate limits</span></span></div></div>
+<p class="pa-dn" aria-hidden="true">↓</p>
+<div class="pa-core"><p class="pa-lb"><span class="ms" aria-hidden="true">hub</span><span>แกนหกขั้น<span class="en">Six-step core</span></span></p>
+<div class="pa-steps">
+<div class="pa-s"><span class="ms" aria-hidden="true">login</span><b>ด่านขาเข้า<span class="en">Input guardrails</span></b>injection · PII<span class="en">Injection · PII</span></div>
+<div class="pa-s"><span class="ms" aria-hidden="true">smart_toy</span><b>Agent เสนอ<span class="en">Agent proposes</span></b>RAG · ร่างการกระทำ<span class="en">RAG · drafts an action</span></div>
+<div class="pa-s hot"><span class="ms" aria-hidden="true">gavel</span><b>กติกาตัดสิน<span class="en">Rules decide</span></b>ทำเอง · อนุมัติ · ห้าม<span class="en">Auto · approve · block</span></div>
+<div class="pa-s new"><span class="ms" aria-hidden="true">input</span><b>ประตูการกระทำ<span class="en">Action gateway</span></b>idempotency · log<span class="en">Idempotency · log</span></div>
+<div class="pa-s"><span class="ms" aria-hidden="true">logout</span><b>ด่านขาออก<span class="en">Output guardrails</span></b>กติกาต่อ tenant<span class="en">Tenant rules</span></div>
+<div class="pa-s"><span class="ms" aria-hidden="true">article</span><b>คำตอบ<span class="en">Response</span></b>อ้างอิงแหล่ง<span class="en">With citations</span></div>
+</div></div>
+<p class="pa-dn" aria-hidden="true">↓</p>
+<div class="pa-two">
+<div class="pa-box"><p class="pa-lb"><span class="ms" aria-hidden="true">database</span><span>ข้อมูล<span class="en">Data</span></span></p><div class="pa-ln"><span class="pa-c">เอกสาร + เจ้าของ<span class="en">Docs + owner</span></span><span class="ar" aria-hidden="true">→</span><span class="pa-c new">OCR ไทย<span class="en">Thai OCR</span></span><span class="ar" aria-hidden="true">→</span><span class="pa-c">ตัดชิ้น · embed<span class="en">Chunk · embed</span></span><span class="ar" aria-hidden="true">→</span><span class="pa-c new">PostgreSQL + pgvector + RLS<span class="en">PostgreSQL + pgvector + RLS</span></span></div></div>
+<div class="pa-box r"><p class="pa-lb"><span class="ms" aria-hidden="true">how_to_reg</span><span>คนอนุมัติ<span class="en">Human approval</span></span></p><div class="pa-ln"><span class="pa-c">รออนุมัติ<span class="en">Pending</span></span><span class="ar" aria-hidden="true">→</span><span class="pa-c">อนุมัติ / ปฏิเสธ<span class="en">Approve / reject</span></span><span class="ar" aria-hidden="true">→</span><span class="pa-c">audit<span class="en">Audit</span></span></div></div>
+</div>
+<div class="pa-ms"><p class="pa-lb"><span class="ms" aria-hidden="true">monitoring</span><span>วัดก่อน ค่อยขยาย<span class="en">Measure before scaling</span></span></p><div class="pa-ch"><span class="pa-c new">ชุดเฉลยต่อ use case<span class="en">Golden set per use case</span></span><span class="pa-c new">baseline และมูลค่า<span class="en">Baseline &amp; value</span></span><span class="pa-c new">ต้นทุนต่องานที่สำเร็จ<span class="en">Cost per completed task</span></span><span class="pa-c">OpenTelemetry trace<span class="en">OpenTelemetry traces</span></span><span class="pa-c">audit log<span class="en">Audit log</span></span><span class="pa-c new">จุดเช็ก PDPA<span class="en">PDPA checkpoints</span></span></div></div>
+<p class="pa-key"><span><i class="h"></i>ที่ตัดสิน<span class="en">Where decisions happen</span></span><span><i class="n"></i>เพิ่มจาก Atlas<span class="en">Added vs Atlas</span></span></p>
+</div></section>
+
+<section class="k-sec"><div class="k-h"><span class="ms" aria-hidden="true">compare_arrows</span><h2>จาก Atlas สู่ TH8: คง เปลี่ยน เพิ่ม ตัด<span class="en">From Atlas to TH8: keep, change, add, cut</span></h2></div>
+<table class="k-tbl"><thead><tr><th>ส่วน · Part</th><th>ทำอย่างไร · Move</th><th>เหตุผล · Why</th></tr></thead><tbody>
+<tr><td>ด่านขาเข้า/ขาออก · วง HITL · ตาราง audit<span class="en">Two guardrails · HITL loop · audit tables</span></td><td><span class="pa-pill">คง · Keep</span></td><td>ตรงกับหลักของ TH8 อยู่แล้ว<span class="en">Already matches TH8’s principles</span></td></tr>
+<tr class="k-me"><td>ตัดสิน HITL ใน LangGraph agent<span class="en">HITL decision inside the agent</span></td><td><span class="pa-pill r">ย้าย · Move</span></td><td>ไปไว้ในชั้นกติกาที่มีเวอร์ชันและทดสอบได้<span class="en">Into a versioned, testable rules layer</span></td></tr>
+<tr><td>ชุดเฉลย · baseline · ต้นทุนต่องาน<span class="en">Golden set · baseline · cost per task</span></td><td><span class="pa-pill a">เพิ่ม · Add</span></td><td>ขาดสิ่งนี้ วัดก่อนไม่ได้<span class="en">Without these there is nothing to measure</span></td></tr>
+<tr><td>ประตูการกระทำ (idempotency)<span class="en">Action gateway (idempotency)</span></td><td><span class="pa-pill a">เพิ่ม · Add</span></td><td>กันส่งซ้ำเมื่อ agent เขียนลงระบบหลัก<span class="en">Stops duplicates when the agent writes to core systems</span></td></tr>
+<tr><td>LINE · OCR ไทย · เจ้าของเอกสาร · PDPA<span class="en">LINE · Thai OCR · doc owner · PDPA</span></td><td><span class="pa-pill a">เพิ่ม · Add</span></td><td>บริบทองค์กรไทย<span class="en">Thai organisational context</span></td></tr>
+<tr><td>Pinecone<span class="en">Pinecone</span></td><td><span class="pa-pill">เปลี่ยน · Swap</span></td><td>pgvector ในฐานเดียวกัน แยก tenant ด้วย RLS ที่เดียว<span class="en">pgvector in the same database; tenant isolation in one place</span></td></tr>
+<tr><td>GlassFlow Rius (alpha)<span class="en">GlassFlow Rius (alpha)</span></td><td><span class="pa-pill">เปลี่ยน · Swap</span></td><td>OpenTelemetry + เครื่องมือที่โตแล้ว<span class="en">OpenTelemetry plus a mature tool</span></td></tr>
+<tr><td>ฟีเจอร์ผู้ใช้หกอย่าง · โมเดลเสริม · router<span class="en">Six user features · extra models · router</span></td><td><span class="pa-pill">เลื่อน · Later</span></td><td>pilot ทำ workflow เดียวก่อน<span class="en">A pilot does one workflow first</span></td></tr>
+</tbody></table></section>
+
+<section class="k-sec"><div class="k-h"><span class="ms" aria-hidden="true">receipt_long</span><h2>ตัวอย่าง: ใบแจ้งหนี้หนึ่งใบ<span class="en">Example: one supplier invoice</span></h2></div>
+<p class="k-rule"><b>ตัวอย่างสมมติ<span class="en">Hypothetical</span></b>บริษัทจัดจำหน่ายแห่งหนึ่งทำ pilot จับคู่ใบแจ้งหนี้กับใบสั่งซื้อ ใบนี้ราคาสูงกว่าสัญญา 4%<span class="en">A distributor pilots invoice-to-PO matching; this invoice is 4% above the contract price</span></p>
+<div class="k-flow" style="--n:5">
+<div class="k-col"><p class="k-ch"><span class="k-num">1</span><span>รับ<span class="en">Receive</span></span></p><div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">mail</span>อีเมล + OCR ไทย<span class="en">Email + Thai OCR</span></p><p>อ่านเลขที่ ยอด และผู้ขาย<span class="en">Reads number, amount, supplier</span></p></div></div>
+<div class="k-col"><p class="k-ch"><span class="k-num">2</span><span>เสนอ<span class="en">Propose</span></span></p><div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">smart_toy</span>Agent<span class="en">Agent</span></p><p>จับคู่กับใบสั่งซื้อ เสนอให้ตั้งเจ้าหนี้<span class="en">Matches the PO, proposes posting</span></p></div></div>
+<div class="k-col"><p class="k-ch"><span class="k-num">3</span><span>ตัดสิน<span class="en">Decide</span></span></p><div class="k-card k-hot"><p class="k-ct"><span class="ms" aria-hidden="true">gavel</span>กติกา<span class="en">Rules</span></p><p>ต่างเกิน 2% ตามกติกา → ส่งให้คนอนุมัติ<span class="en">Over the 2% rule → needs approval</span></p></div></div>
+<div class="k-col"><p class="k-ch"><span class="k-num">4</span><span>อนุมัติ<span class="en">Approve</span></span></p><div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">how_to_reg</span>หัวหน้าบัญชี<span class="en">AP lead</span></p><p>ดูเหตุผลและสัญญา แล้วกดอนุมัติ<span class="en">Reviews reason and contract, approves</span></p></div></div>
+<div class="k-col"><p class="k-ch"><span class="k-num">5</span><span>ลงระบบ<span class="en">Post</span></span></p><div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">input</span>ประตูการกระทำ<span class="en">Action gateway</span></p><p>ลง ERP ครั้งเดียว แม้กดซ้ำ<span class="en">Posts to ERP once, even if resent</span></p></div></div>
+</div>
+<p class="k-rule"><b>ความเห็น<span class="en">Opinion</span></b>เกณฑ์ 2% เป็นตัวอย่าง ค่าจริงตกลงกับเจ้าของกระบวนการก่อนเริ่ม<span class="en">The 2% is an example; the real threshold is agreed with the process owner first</span></p></section>
+
+<section class="k-sec"><div class="k-h"><span class="ms" aria-hidden="true">rule</span><h2>ป้ายของแต่ละการกระทำ อยู่ในชั้นกติกา<span class="en">Each action’s label lives in the rules layer</span></h2></div>
+<table class="k-tbl"><thead><tr><th>การกระทำ · Action</th><th>ป้าย · Label</th><th>เงื่อนไข · Condition</th></tr></thead><tbody>
+<tr><td>จับคู่ใบแจ้งหนี้กับใบสั่งซื้อ<span class="en">Match invoice to PO</span></td><td><span class="pa-pill">ทำเองได้ · Auto</span></td><td>ราคาและจำนวนตรงในเกณฑ์<span class="en">Price and quantity within tolerance</span></td></tr>
+<tr class="k-me"><td>ตั้งเจ้าหนี้เมื่อราคาต่างจากสัญญา<span class="en">Post when price differs from contract</span></td><td><span class="pa-pill r">ต้องอนุมัติ · Approve</span></td><td>ต่างเกินเกณฑ์<span class="en">Above the threshold</span></td></tr>
+<tr><td>แจ้งผู้ขายให้ออกใบลดหนี้<span class="en">Ask supplier for a credit note</span></td><td><span class="pa-pill r">ต้องอนุมัติ · Approve</span></td><td>ออกนอกองค์กร<span class="en">Leaves the company</span></td></tr>
+<tr><td>จ่ายเงิน<span class="en">Pay</span></td><td><span class="pa-pill a">ห้ามทำ · Block</span></td><td>อยู่นอกขอบเขต pilot<span class="en">Outside pilot scope</span></td></tr>
+</tbody></table></section>
+
+<section class="k-sec"><div class="k-h"><span class="ms" aria-hidden="true">stairs</span><h2>สร้างอะไร ในขั้นบริการไหน<span class="en">What gets built at each service step</span></h2></div>
+<div class="k-steps" style="--n:3">
+<div class="k-st"><span class="k-n">1</span><b>Diagnostic<span class="en">Diagnostic</span></b>ยังไม่สร้างระบบ<span class="en">No system yet</span><span class="k-ex">รายการการกระทำ + baseline · action list + baseline</span></div>
+<div class="k-st k-on"><span class="k-n">2</span><b>Pilot Sprint 90 วัน<span class="en">90-day Pilot Sprint</span></b>workflow เดียว ครบแกนหกขั้น<span class="en">One workflow, full six-step core</span><span class="k-ex">ชุดเฉลย · HITL · audit · golden set · HITL · audit</span></div>
+<div class="k-st"><span class="k-n">3</span><b>Adoption Coach<span class="en">Adoption Coach</span></b>ขยายเมื่อผ่านเกณฑ์<span class="en">Scale once gates pass</span><span class="k-ex">หลาย tenant · SLA · ต้นทุน · multi-tenant · SLA · cost</span></div>
+</div></section>
+
+<section class="k-sec"><div class="k-h"><span class="ms" aria-hidden="true">warning</span><h2>อ่านอย่างระวัง<span class="en">Read with care</span></h2></div>
+<div class="k-warn" style="--n:3"><p><b>เป็นแบบอ้างอิง<span class="en">A reference, not a product</span></b>เลือกเครื่องมือตาม cloud และระบบที่ลูกค้ามีอยู่<span class="en">Pick tools to fit the client’s cloud and systems</span></p><p><b>PDPA เป็นจุดเช็ก<span class="en">PDPA is a checkpoint</span></b>ต้องตรวจกับที่ปรึกษากฎหมายของลูกค้า<span class="en">Confirm with the client’s counsel</span></p><p><b>ตัวเลขเป็นตัวอย่าง<span class="en">Numbers are examples</span></b>baseline และเกณฑ์จริงต้องวัดก่อน<span class="en">Real baselines and thresholds must be measured</span></p></div></section>
+
+<section class="k-sec"><div class="k-h"><span class="ms" aria-hidden="true">schema</span><h2>ฉบับเต็มในรูปแบบเดียวกับ Atlas<span class="en">The full version in the Atlas format</span></h2></div>
+<div class="rx">
+<header class="rx-ttl"><h3>TH8 Pilot – สถาปัตยกรรมฉบับเต็ม<span class="en">TH8 Pilot – Complete Architecture Diagram</span></h3><p>RAG + agent เสนอ + กติกาตัดสิน + guardrail + HITL + PostgreSQL/pgvector + OpenTelemetry + ชุดเฉลย<span class="en">RAG + Agent proposes + Rules decide + Guardrails + HITL + PostgreSQL/pgvector + OpenTelemetry + Golden set</span></p></header>
+
+<section class="rx-sec"><div class="rx-hd"><span class="rx-no">1</span><h3>ผู้ใช้และช่องทาง<span class="en">Users &amp; Channels</span></h3></div>
+<div class="rx-users">
+<div class="rx-uw"><p>พนักงาน / ลูกค้า (แยกตาม tenant)<span class="en">Employees / Clients (Per Tenant)</span></p><div class="rx-tags"><span class="rx-tag">เว็บ<span class="en">Web</span></span><span class="rx-tag new">LINE<span class="en">LINE</span></span><span class="rx-tag">Teams<span class="en">Teams</span></span><span class="rx-tag">อีเมล<span class="en">Email</span></span></div></div>
+<p class="rx-ac"><span class="ic"><span class="ms" aria-hidden="true">chat</span></span>ถามจากเอกสาร<span class="en">Ask from documents (RAG)</span></p>
+<p class="rx-ac"><span class="ic"><span class="ms" aria-hidden="true">cloud_upload</span></span>ส่งเอกสาร<span class="en">Send documents (PDF, scans, email)</span></p>
+<p class="rx-ac"><span class="ic"><span class="ms" aria-hidden="true">pending_actions</span></span>ดูสถานะงาน<span class="en">Track task status</span></p>
+<p class="rx-ac r"><span class="ic"><span class="ms" aria-hidden="true">how_to_reg</span></span>อนุมัติ / ปฏิเสธ<span class="en">Approve / Reject (HITL)</span></p>
+<p class="rx-ac a"><span class="ic"><span class="ms" aria-hidden="true">query_stats</span></span>ดูผลวัดและมูลค่า<span class="en">Value &amp; KPI dashboard</span></p>
+</div></section>
+<div class="rx-lk"><span><span class="ms" aria-hidden="true">swap_vert</span><span>HTTPS + SSO<span class="en">HTTPS + SSO</span></span></span><span><span class="ms" aria-hidden="true">swap_vert</span><span>tenant ID ทุกคำขอ<span class="en">Tenant ID on every request</span></span></span></div>
+
+<div class="rx-mid">
+<section class="rx-sec"><div class="rx-hd"><span class="rx-no">2</span><h3>Backend API<span class="en">Backend API</span></h3></div>
+<p class="rx-eps"><span>/api/chat</span><span>/api/upload-url</span><span>/api/ingest</span><span>/api/actions</span><span>/api/approvals</span><span>/api/metrics</span></p>
+<ul style="margin-top:8px"><li>SSO · RBAC/ABAC<span class="en">SSO · RBAC/ABAC</span></li><li>จำกัดอัตรา<span class="en">Rate limits</span></li></ul></section>
+<section class="rx-core"><div class="rx-hd"><span class="rx-no">3</span><h3>แกนหกขั้น (AI เสนอ กติกาตัดสิน)<span class="en">Six-Step Core (AI proposes, rules decide)</span></h3></div>
+<div class="rx-pipe">
+<div class="rx-st"><h4><span class="ms" aria-hidden="true">login</span><span>ด่านขาเข้า<span class="en">Input Guardrails</span></span></h4><ul><li>prompt injection<span class="en">Prompt injection</span></li><li>คำถามอ่อนไหว<span class="en">Sensitive queries</span></li><li>ตรวจ PII<span class="en">PII detection</span></li></ul></div>
+<div class="rx-st"><h4><span class="ms" aria-hidden="true">smart_toy</span><span>Agent เสนอ<span class="en">Agent Proposes</span></span></h4><ul><li>เข้าใจคำขอ<span class="en">Understand request</span></li><li>RAG ค้นเอกสาร<span class="en">RAG retrieval</span></li><li>ร่างการกระทำ + เหตุผล<span class="en">Draft action + reason</span></li><li>ไม่ตัดสินเอง<span class="en">Never decides alone</span></li></ul></div>
+<div class="rx-st r"><h4><span class="ms" aria-hidden="true">gavel</span><span>กติกาตัดสิน<span class="en">Rules Decide</span></span></h4><ul><li>ทำเองได้<span class="en">Auto</span></li><li>ต้องอนุมัติ<span class="en">Needs approval</span></li><li>ห้ามทำ<span class="en">Blocked</span></li><li>กติกามีเวอร์ชัน<span class="en">Versioned rules</span></li></ul></div>
+<div class="rx-st a"><h4><span class="ms" aria-hidden="true">input</span><span>ประตูการกระทำ<span class="en">Action Gateway</span></span></h4><ul><li>idempotency key<span class="en">Idempotency key</span></li><li>สิทธิ์ต่อระบบหลัก<span class="en">Per-system permissions</span></li><li>บันทึกทุกคำขอ<span class="en">Logs every request</span></li></ul></div>
+<div class="rx-st"><h4><span class="ms" aria-hidden="true">logout</span><span>ด่านขาออก<span class="en">Output Guardrails</span></span></h4><ul><li>กรองข้อมูลอ่อนไหว<span class="en">Sensitive info filter</span></li><li>คุม hallucination<span class="en">Hallucination control</span></li><li>กติกาต่อ tenant<span class="en">Tenant-specific rules</span></li></ul></div>
+<div class="rx-st"><h4><span class="ms" aria-hidden="true">article</span><span>คำตอบ<span class="en">Response</span></span></h4><ul><li>อ้างอิงแหล่ง<span class="en">Citations</span></li><li>บอกว่าใครตัดสิน<span class="en">States who decided</span></li></ul></div>
+</div></section>
+</div>
+
+<div class="rx-links">
+<p><span class="ms" aria-hidden="true">south</span><span>อัปโหลด (presigned URL)<span class="en">Upload (Presigned URL)</span></span></p>
+<p><span class="ms" aria-hidden="true">swap_vert</span><span>นำเข้าเบื้องหลัง<span class="en">Background ingestion</span></span></p>
+<p><span class="ms" aria-hidden="true">swap_vert</span><span>เก็บ/ค้น vector และข้อมูลแอป<span class="en">Vectors &amp; app data</span></span></p>
+<p><span class="ms" aria-hidden="true">swap_vert</span><span>อ่านกติกาเวอร์ชันล่าสุด<span class="en">Read current rule version</span></span></p>
+<p><span class="ms" aria-hidden="true">swap_vert</span><span>เรียก LLM · embedding<span class="en">LLM inference · Embeddings</span></span></p>
+<p><span class="ms" aria-hidden="true">swap_vert</span><span>เขียนผ่านประตูเดียว<span class="en">Writes via one gateway</span></span></p>
+</div>
+
+<div class="rx-bot">
+<section class="rx-sec"><div class="rx-hd"><span class="rx-no">4</span><h3>คลังไฟล์<span class="en">File Storage</span></h3></div><p class="rx-logo"><span class="ms" aria-hidden="true">inventory_2</span>Object storage<span class="en">S3 / Blob / GCS</span></p>
+<ul><li>เก็บต้นฉบับ<span class="en">Original documents</span></li><li>อัปโหลดตรง (presigned URL)<span class="en">Direct upload</span></li><li>แยก prefix ต่อ tenant<span class="en">Prefix per tenant</span></li></ul></section>
+<section class="rx-sec"><div class="rx-hd"><span class="rx-no">5</span><h3>Ingestion worker<span class="en">Ingestion Worker</span></h3></div><p class="rx-logo"><span class="ms" aria-hidden="true">settings</span>worker<span class="en">worker</span></p>
+<ul><li>OCR ภาษาไทย<span class="en">Thai OCR</span></li><li>ตัดชิ้น · embedding<span class="en">Chunk · embed</span></li><li>ผูกเจ้าของเอกสาร<span class="en">Link document owner</span></li><li>อัปเดตสถานะ<span class="en">Update status</span></li></ul></section>
+<section class="rx-sec"><div class="rx-hd"><span class="rx-no">6</span><h3>PostgreSQL + pgvector<span class="en">PostgreSQL + pgvector</span></h3></div>
+<p class="rx-tbl"><span><span class="ms" aria-hidden="true">table</span><span>documents<span class="en">metadata + owner</span></span></span><span><span class="ms" aria-hidden="true">table</span><span>chunks (vector)<span class="en">embeddings · RLS</span></span></span><span><span class="ms" aria-hidden="true">table</span><span>approvals<span class="en">HITL requests</span></span></span><span class="new"><span class="ms" aria-hidden="true">table</span><span>actions<span class="en">idempotency keys</span></span></span><span><span class="ms" aria-hidden="true">table</span><span>audit_events<span class="en">audit logs</span></span></span><span><span class="ms" aria-hidden="true">table</span><span>guardrail_logs<span class="en">blocked events</span></span></span><span class="new"><span class="ms" aria-hidden="true">table</span><span>eval_results<span class="en">golden-set runs</span></span></span></p></section>
+<section class="rx-sec r"><div class="rx-hd"><span class="rx-no">7</span><h3>ชั้นกติกา<span class="en">Rules Layer</span></h3></div><p class="rx-logo"><span class="ms" aria-hidden="true">gavel</span>Rules engine<span class="en">Rules engine</span></p>
+<ul><li>เกณฑ์และระดับสิทธิ์ต่อการกระทำ<span class="en">Thresholds and autonomy per action</span></li><li>มีเวอร์ชัน มีเจ้าของ<span class="en">Versioned, owned</span></li><li>ผ่านชุดเฉลยก่อนใช้<span class="en">Passes the golden set first</span></li></ul></section>
+<section class="rx-sec"><div class="rx-hd"><span class="rx-no">8</span><h3>LLM และ embedding<span class="en">LLMs &amp; Embeddings</span></h3></div><p class="rx-logo"><span class="ms" aria-hidden="true">psychology</span>ตามที่ลูกค้าใช้<span class="en">Client’s choice</span></p>
+<ul><li>Claude ผ่าน API หรือ cloud ของลูกค้า<span class="en">Claude via API or the client’s cloud</span></li><li>embedding ที่รองรับภาษาไทย<span class="en">Thai-capable embeddings</span></li><li>router รอได้<span class="en">Router can wait</span></li></ul></section>
+<section class="rx-sec"><div class="rx-hd"><span class="rx-no">9</span><h3>ระบบหลัก<span class="en">Core Systems</span></h3></div><p class="rx-logo"><span class="ms" aria-hidden="true">apartment</span>ERP · HR · CRM<span class="en">ERP · HR · CRM</span></p>
+<ul><li>เขียนผ่านประตูการกระทำเท่านั้น<span class="en">Writes only via the action gateway</span></li><li>สิทธิ์น้อยที่สุด<span class="en">Least privilege</span></li><li>ลงรายการครั้งเดียว<span class="en">Posts exactly once</span></li></ul></section>
+</div>
+
+<section class="rx-sec r"><div class="rx-hd"><span class="rx-no">10</span><h3>คนอยู่ในวง (HITL)<span class="en">Human-in-the-Loop (HITL)</span></h3></div>
+<div class="rx-hitl">
+<p class="rx-who"><span class="ms" aria-hidden="true">groups</span><span>เจ้าของกระบวนการ / ผู้อนุมัติ<span class="en">Process owners / Approvers</span></span></p>
+<p class="rx-hs r">กติกาส่งเรื่อง<span class="en">Rule flags the action</span></p>
+<p class="rx-hs">สร้างคำขอ (pending)<span class="en">Create request (pending)</span></p>
+<p class="rx-hs">อนุมัติ / ปฏิเสธ พร้อมเหตุผล<span class="en">Approve / Reject with reason</span></p>
+<p class="rx-hs">ลงระบบครั้งเดียว + audit<span class="en">Post once + audit</span></p>
+</div></section>
+
+<section class="rx-band"><h3><span class="rx-no r" style="display:inline-grid;vertical-align:middle;margin-right:6px">11</span>วัดก่อน ค่อยขยาย<span class="en">Measure Before Scaling (Operations, Evaluation &amp; Governance)</span></h3><div class="rx-ops">
+<p class="rx-op new"><span class="ms" aria-hidden="true">fact_check</span><span>ชุดเฉลยต่อ use case<span class="en">Golden set per use case</span></span></p>
+<p class="rx-op new"><span class="ms" aria-hidden="true">timeline</span><span>baseline และมูลค่า<span class="en">Baseline &amp; value</span></span></p>
+<p class="rx-op new"><span class="ms" aria-hidden="true">savings</span><span>ต้นทุนต่องานที่สำเร็จ<span class="en">Cost per completed task</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">bar_chart</span><span>OpenTelemetry trace<span class="en">OpenTelemetry traces</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">gavel</span><span>audit log<span class="en">Audit log</span></span></p>
+<p class="rx-op new"><span class="ms" aria-hidden="true">policy</span><span>จุดเช็ก PDPA<span class="en">PDPA checkpoints</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">notifications</span><span>เฝ้าดู / แจ้งเตือน<span class="en">Monitoring / alerts</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">shield</span><span>ตรวจความปลอดภัย<span class="en">Security review</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">all_inclusive</span><span>CI/CD + gate ชุดเฉลย<span class="en">CI/CD + golden-set gate</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">lock</span><span>ความเป็นส่วนตัว<span class="en">Data privacy</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">person_check</span><span>เจ้าของต่อ use case<span class="en">Owner per use case</span></span></p>
+<p class="rx-op"><span class="ms" aria-hidden="true">schedule</span><span>SLA (ขั้น Coach)<span class="en">SLA (Coach stage)</span></span></p>
+</div></section>
+<p class="pa-key"><span><i class="h"></i>ที่ตัดสิน<span class="en">Where decisions happen</span></span><span><i class="n"></i>เพิ่มจาก Atlas<span class="en">Added vs Atlas</span></span></p>
+</div></section>
+
+<section class="k-band"><h2>Atlas แสดงว่าสร้างได้ <b>TH8 ทำให้วัดผลได้ ตรวจย้อนได้ และมีกติกาตัดสิน</b><span class="en">Atlas shows it can be built; TH8 makes it measurable, auditable and rule-governed.</span></h2></section>
+ <div class="th8cta"><div><b>workflow ไหนในองค์กรคุณ ที่ AI ควรเสนอ แต่กติกาควรตัดสิน?</b><small>เริ่มด้วยกัน: Workflow Check ฟรี เลือก workflow เดียว แล้ววัด baseline ก่อนสร้าง</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">แบบอ้างอิงของ TH8 (ความเห็น) ปรับจาก “Atlas AI FDE – Complete Architecture Diagram” ผู้เขียนไม่ระบุ · ตัวอย่างบริษัทและตัวเลขเป็นตัวอย่างสมมติ<span class="en">TH8 reference design (opinion), adapted from “Atlas AI FDE – Complete Architecture Diagram” (author not stated) · company and numbers are hypothetical</span></p>
+</main>
+
+</body>
+</html>

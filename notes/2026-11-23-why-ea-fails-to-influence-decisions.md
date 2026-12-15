@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#enterprise-architecture, #EA-operating-model, #technology-economics]
-related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-23-board-questions-architecture-spectrum]]
+related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-08-ea-capability-orbit]]
 ---
 
 # ทำไม EA ไม่มีอิทธิพลต่อการตัดสินใจทางธุรกิจ — 6 จุดที่สายโซ่ขาด และวิธีต่อกลับ
@@ -218,6 +218,7 @@ related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-11-ea-stop
 - [[2026-11-13-finops-financial-value-realization]]: ฝั่ง FinOps/TBM ที่ภาพบอกให้ผูก
 - [[2026-11-13-application-portfolio-assessment-7r]]: use case ลดแอปซ้ำซ้อน
 - [[2026-11-23-board-questions-architecture-spectrum]] — ภาพนั้นบอกว่าทำไม EA ไม่มีอิทธิพล ส่วนโพสต์นี้ให้บททดสอบว่ามีหรือไม่ คือตอบคำถามบอร์ดได้ทันไหม
+- [[2026-12-08-ea-capability-orbit]] — เหตุที่ EA ไม่มีอิทธิพล ซึ่งภาพนี้ไม่ได้พูด
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

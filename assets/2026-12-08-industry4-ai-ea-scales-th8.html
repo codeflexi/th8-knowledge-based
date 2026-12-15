@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Won't Fix a Fragmented Industry 4.0 Architecture · TH8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* TH8 theme version of the Industry 4.0 replica: same layout as Transform Partner's original (4 bands + leadership panel),
+   recoloured to TH8 brand: white ground, ink #121212, red #d7262e (outcomes + accents), amber #b26a00 (the AI loop band),
+   ink (EA band = the bridge), grey (foundation). Label blocks solid, rows light tints, ink text. Owl brand bar top, CTA bottom. */
+:root { --ink:#121212; --muted:#5b5b5b; --red:#d7262e; --redt:#fdeced; --amb:#b26a00; --ambt:#fbf1e1; --gry:#55595f; --gryt:#f4f4f5; --eat:#efefef; --rule:#e6e6e6 }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; background:#fff; color:var(--ink); font:13px/1.3 'Google Sans','Prompt',system-ui,sans-serif }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:32px; line-height:1; display:inline-block; white-space:nowrap; font-feature-settings:'liga'; flex:none }
+.th { display:block; font-size:.86em; font-weight:400; color:var(--muted); letter-spacing:0; text-transform:none }
+.page { max-width:1280px; margin:0 auto; padding:14px 18px 8px; display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:12px 18px }
+.brand { grid-column:1/-1; display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; border-bottom:1px solid var(--rule); padding-bottom:10px }
+.brand svg { width:34px; height:34px } .brand span { color:var(--muted); font-weight:500 }
+.ttl h1 { margin:0; font-weight:800; font-size:clamp(28px,4.4vw,50px); line-height:1.04; color:var(--ink); letter-spacing:-.01em }
+.ttl h1 em { font-style:normal; color:var(--red) }
+.ttl h1 .th { font-size:.4em; font-weight:500; margin-top:6px }
+.ttl p { margin:8px 0 0; font-size:clamp(14px,1.7vw,19px); font-weight:500 }
+.ttl p .th { font-size:.8em }
+.qt { background:var(--gryt); border-left:4px solid var(--red); border-radius:0 10px 10px 0; padding:14px 18px; font-size:17px; align-self:start }
+.qt p { margin:0 } .qt .th { font-size:.78em }
+.cr { text-align:right; font-size:13px; color:var(--muted); margin-top:6px }
+.bands { display:grid; gap:0; grid-column:1; grid-row:3 }
+.band { display:grid; grid-template-columns:225px minmax(0,1fr); border-radius:12px; overflow:hidden; min-height:100px; border:1px solid var(--rule) }
+.band .lb { background:var(--k2); color:#fff; padding:14px 16px; display:grid; align-content:center; gap:6px }
+.band .lb b { font-size:20px; font-weight:800; line-height:1.05; text-transform:uppercase; letter-spacing:.01em }
+.band .lb .th { color:rgba(255,255,255,.85) }
+.band .lb b .th { font-size:.6em; font-weight:600 }
+.band .lb span { font-size:14px; line-height:1.25 } .band .lb span .th { font-size:.86em }
+.band .row { background:var(--k); display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center; padding:8px 6px }
+.band .row.r7 { grid-template-columns:repeat(7,minmax(0,1fr)) }
+.ic { display:grid; justify-items:center; text-align:center; gap:4px; font-weight:700; font-size:14.5px; padding:4px 6px; border-left:1px solid rgba(0,0,0,.1) }
+.ic:first-child { border-left:0 } .ic .ms { color:var(--k2) }
+.ic .th { font-size:.82em; font-weight:500 }
+.band.y .row { grid-template-columns:repeat(9,auto); justify-content:space-between; padding:8px 14px }
+.circ { display:grid; justify-items:center; text-align:center; gap:4px }
+.circ i { width:60px; height:60px; border-radius:50%; background:#fff; border:2px solid var(--amb); display:grid; place-items:center; font-style:normal; color:var(--amb) }
+.circ b { font-size:15px } .circ small { font-size:12.5px; line-height:1.2; color:var(--muted) } .circ .th { font-size:.82em }
+.arrow { color:var(--amb); font-size:26px; align-self:center; font-weight:700 }
+.band.b .row { grid-template-rows:auto auto; padding:8px 10px 10px; gap:6px 0 }
+.eac { display:grid; gap:4px; padding:0 8px; border-left:1px solid rgba(0,0,0,.1); text-align:center }
+.eac:first-child { border-left:0 }
+.eac .h { display:flex; gap:8px; align-items:center; justify-content:center; font-size:13.5px; font-weight:700; text-align:left; line-height:1.15 }
+.eac .h .ms { font-size:30px; color:var(--ink) }
+.eac p { margin:0; font-size:13px; line-height:1.25 } .eac .th { font-size:.86em }
+.gov { grid-column:1/-1; background:var(--red); color:#fff; border-radius:8px; display:flex; flex-wrap:wrap; gap:4px 0; align-items:center; padding:6px 10px; font-size:13px }
+.gov b { font-size:14px; padding-right:12px; display:flex; gap:6px; align-items:center } .gov b .ms { font-size:20px; color:#fff }
+.gov span { border-left:1px solid rgba(255,255,255,.6); padding:0 12px }
+.gov .th { display:inline; font-size:.86em; margin-left:4px; color:rgba(255,255,255,.85) }
+.cn { display:grid; justify-items:center; color:var(--ink); font-size:13.5px; font-weight:500; padding:4px 0 }
+.cn::before { content:""; width:0; height:0; border:12px solid transparent; border-bottom:14px solid var(--red); border-top:0; margin-bottom:2px }
+.cn .th { font-size:.86em }
+.side { display:grid; gap:12px; align-content:start; grid-column:2; grid-row:3 }
+.why { border:1px solid var(--rule); border-radius:12px; padding:14px 14px 10px }
+.why h2 { margin:0 0 10px; font-size:20px; font-weight:800; line-height:1.05 } .why h2 .th { font-size:.62em; font-weight:500 }
+.wq { display:grid; grid-template-columns:40px minmax(0,1fr); gap:10px; align-items:center; padding:7px 0; border-top:1px solid var(--rule) }
+.wq i { width:36px; height:36px; border-radius:50%; background:var(--k); color:#fff; font-style:normal; font-size:18px; font-weight:800; display:grid; place-items:center }
+.wq span { font-size:13.5px; line-height:1.25 } .wq .th { font-size:.86em }
+.bulb { background:var(--ink); color:#fff; border-radius:12px; padding:14px; display:grid; grid-template-columns:40px minmax(0,1fr); gap:10px; font-size:14px; line-height:1.3 }
+.bulb .ms { color:var(--red); font-size:38px } .bulb em { font-style:normal; color:#ff9a9f; font-weight:700 } .bulb .th { font-size:.86em; color:rgba(255,255,255,.75) }
+.foot { grid-column:1/-1; display:grid; grid-template-columns:minmax(20px,1fr) auto minmax(20px,1fr); gap:16px; align-items:center; font-size:13px; letter-spacing:.14em; font-weight:600; text-align:center; margin-top:6px }
+.foot::before, .foot::after { content:""; height:1.5px; background:var(--red) }
+.foot .th { letter-spacing:0; font-weight:400 }
+.cta { grid-column:1/-1; background:var(--ink); color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center }
+.cta b { font-size:clamp(17px,2vw,21px) } .cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.cta a { background:var(--red); color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.cta a .ms { font-size:20px }
+.sign { grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:var(--red); font-size:14px }
+.sign svg { width:22px; height:22px }
+.credit { grid-column:1/-1; font-size:11.5px; color:var(--muted); text-align:center; margin:0 0 12px }
+@media (max-width:980px) { .page { grid-template-columns:minmax(0,1fr) } .bands, .side { grid-column:1; grid-row:auto } }
+@media (max-width:680px) { .band { grid-template-columns:minmax(0,1fr) } .band .row, .band .row.r7, .band.b .row { grid-template-columns:repeat(2,minmax(0,1fr)) } .band.y .row { grid-template-columns:repeat(2,minmax(0,1fr)); justify-content:stretch } .arrow { display:none } .ic, .eac { border-left:0 } .cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="page">
+ <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+ <div class="ttl"><h1>AI Won't Fix a Fragmented<br><em>Industry 4.0</em> Architecture<span class="th">AI แก้สถาปัตยกรรม Industry 4.0 ที่แตกเป็นชิ้นไม่ได้</span></h1>
+  <p>AI can make a machine smarter.<br>Enterprise Architecture determines whether the entire operation can become smarter.<span class="th">AI ทำให้เครื่องหนึ่งฉลาดขึ้นได้ · Enterprise Architecture เป็นตัวตัดสินว่าทั้งองค์กรจะฉลาดขึ้นได้ไหม</span></p></div>
+ <div><div class="qt"><p>It's not just about adopting AI. It's about connecting data, intelligence and decisions at scale.<span class="th">ไม่ใช่แค่นำ AI มาใช้ แต่คือการเชื่อมข้อมูล ความฉลาด และการตัดสินใจในระดับทั้งองค์กร</span></p></div><div class="cr">© Transform Partner</div></div>
+
+ <div class="bands">
+  <div class="band" style="--k:var(--redt);--k2:var(--red)"><div class="lb"><b>Business Outcomes<span class="th">ผลลัพธ์ทางธุรกิจ</span></b><span>A smarter, safer and more resilient enterprise<span class="th">องค์กรที่ฉลาด ปลอดภัย และทนทานขึ้น</span></span></div>
+   <div class="row"><div class="ic"><span class="ms" aria-hidden="true">bar_chart</span>Higher Efficiency<span class="th">ประสิทธิภาพสูงขึ้น</span></div><div class="ic"><span class="ms" aria-hidden="true">eco</span>Sustainability<span class="th">ความยั่งยืน</span></div><div class="ic"><span class="ms" aria-hidden="true">verified_user</span>Resilience<span class="th">ความทนทาน</span></div><div class="ic"><span class="ms" aria-hidden="true">groups</span>Better Customer Value<span class="th">คุณค่าต่อลูกค้า</span></div><div class="ic"><span class="ms" aria-hidden="true">ads_click</span>Growth<span class="th">การเติบโต</span></div></div></div>
+  <div class="cn">Enables measurable business value<span class="th">ทำให้เกิดคุณค่าทางธุรกิจที่วัดได้</span></div>
+  <div class="band y" style="--k:var(--ambt);--k2:var(--amb)"><div class="lb"><b>AI-Enabled Operations<span class="th">งานที่ AI ช่วย</span></b><span>From data to intelligent and autonomous decisions<span class="th">จากข้อมูลสู่การตัดสินใจอัจฉริยะและอัตโนมัติ</span></span></div>
+   <div class="row"><div class="circ"><i><span class="ms" aria-hidden="true">wifi</span></i><b>Sense<span class="th">รับรู้</span></b><small>Real-time data from assets</small></div><span class="arrow">→</span><div class="circ"><i><span class="ms" aria-hidden="true">psychology</span></i><b>Understand<span class="th">เข้าใจ</span></b><small>Analytics and AI/ML for insight</small></div><span class="arrow">→</span><div class="circ"><i><span class="ms" aria-hidden="true">description</span></i><b>Decide<span class="th">ตัดสิน</span></b><small>Recommendations and autonomous actions</small></div><span class="arrow">→</span><div class="circ"><i><span class="ms" aria-hidden="true">settings</span></i><b>Act<span class="th">ลงมือ</span></b><small>People, machines and workflows</small></div><span class="arrow">→</span><div class="circ"><i><span class="ms" aria-hidden="true">sync</span></i><b>Learn<span class="th">เรียนรู้</span></b><small>Continuous improvement</small></div></div></div>
+  <div class="cn">Delivers trusted, integrated and governed AI capabilities<span class="th">ส่งมอบความสามารถ AI ที่เชื่อถือได้ เชื่อมกัน และมีการกำกับ</span></div>
+  <div class="band b" style="--k:var(--eat);--k2:var(--ink)"><div class="lb"><b>Enterprise Architecture<span class="th">สถาปัตยกรรมองค์กร</span></b><span>The bridge between strategy and operations<span class="th">สะพานระหว่างกลยุทธ์กับปฏิบัติการ</span></span></div>
+   <div class="row">
+    <div class="eac"><span class="h"><span class="ms" aria-hidden="true">ads_click</span>Business Architecture</span><p>Align strategy with capabilities<span class="th">โยงกลยุทธ์กับความสามารถ</span></p></div>
+    <div class="eac"><span class="h"><span class="ms" aria-hidden="true">account_tree</span>Process Architecture</span><p>Design integrated and efficient operations<span class="th">ออกแบบงานที่เชื่อมกันและมีประสิทธิภาพ</span></p></div>
+    <div class="eac"><span class="h"><span class="ms" aria-hidden="true">database</span>Data Architecture</span><p>Provide trusted, connected data<span class="th">ข้อมูลที่เชื่อได้และเชื่อมกัน</span></p></div>
+    <div class="eac"><span class="h"><span class="ms" aria-hidden="true">deployed_code</span>Application Architecture</span><p>Integrate OT, IT and AI solutions<span class="th">เชื่อม OT IT และ AI</span></p></div>
+    <div class="eac"><span class="h"><span class="ms" aria-hidden="true">cloud</span>Technology Architecture</span><p>Enable cloud, edge and scalable platforms<span class="th">cloud edge และแพลตฟอร์มที่ขยายได้</span></p></div>
+    <div class="gov"><b><span class="ms" aria-hidden="true">lock</span>Governance, Security, Risk and Compliance</b><span>Policies<span class="th">นโยบาย</span></span><span>Standards<span class="th">มาตรฐาน</span></span><span>Data &amp; AI Governance</span><span>Responsible AI</span></div>
+   </div></div>
+  <div class="cn">Integrates and standardizes the technology foundation<span class="th">เชื่อมและทำให้ฐานเทคโนโลยีเป็นมาตรฐานเดียว</span></div>
+  <div class="band" style="--k:var(--gryt);--k2:var(--gry)"><div class="lb"><b>Industry 4.0 Foundation<span class="th">ฐาน Industry 4.0</span></b><span>Connected assets, people and systems<span class="th">สินทรัพย์ คน และระบบที่เชื่อมกัน</span></span></div>
+   <div class="row r7"><div class="ic"><span class="ms" aria-hidden="true">precision_manufacturing</span>Machines &amp; Equipment<span class="th">เครื่องจักร</span></div><div class="ic"><span class="ms" aria-hidden="true">sensors</span>IoT Sensors &amp; Devices<span class="th">เซ็นเซอร์</span></div><div class="ic"><span class="ms" aria-hidden="true">dns</span>OT Systems (PLC/SCADA)<span class="th">ระบบคุมเครื่อง</span></div><div class="ic"><span class="ms" aria-hidden="true">computer</span>MES Production<span class="th">คุมการผลิต</span></div><div class="ic"><span class="ms" aria-hidden="true">database</span>ERP Enterprise<span class="th">ระบบองค์กร</span></div><div class="ic"><span class="ms" aria-hidden="true">cloud</span>Edge On-site Processing<span class="th">ประมวลผลหน้างาน</span></div><div class="ic"><span class="ms" aria-hidden="true">share</span>Cloud Scale &amp; Innovation<span class="th">ขยายและนวัตกรรม</span></div></div></div>
+ </div>
+
+ <aside class="side">
+  <div class="why"><h2>Why Leadership Should Care<span class="th">ทำไมผู้บริหารต้องสนใจ</span></h2>
+   <div class="wq" style="--k:var(--ink)"><i>1</i><span>Which business capability or operational decision are we trying to improve?<span class="th">จะปรับความสามารถหรือการตัดสินใจไหน</span></span></div>
+   <div class="wq" style="--k:var(--ink)"><i>2</i><span>Do we have the data and architecture required to support it?<span class="th">มีข้อมูลและสถาปัตยกรรมรองรับไหม</span></span></div>
+   <div class="wq" style="--k:var(--ink)"><i>3</i><span>Where should intelligence reside — machine, edge, plant, cloud or enterprise?<span class="th">ความฉลาดควรอยู่ที่ไหน</span></span></div>
+   <div class="wq" style="--k:var(--red)"><i>4</i><span>Who owns the data, AI model, decision and operational outcome?<span class="th">ใครเป็นเจ้าของข้อมูล โมเดล การตัดสินใจ และผลลัพธ์</span></span></div>
+   <div class="wq" style="--k:var(--ink)"><i>5</i><span>Can we reuse this architecture across other plants, processes and business units?<span class="th">ใช้ซ้ำกับโรงงานและหน่วยอื่นได้ไหม</span></span></div>
+  </div>
+  <div class="bulb"><span class="ms" aria-hidden="true">lightbulb</span><span>Industry 4.0 connects the physical and digital worlds. AI adds intelligence. <em>Enterprise Architecture determines whether that intelligence can scale.</em><span class="th">Industry 4.0 เชื่อมโลกจริงกับดิจิทัล AI เพิ่มความฉลาด EA ตัดสินว่าความฉลาดนั้นขยายได้ไหม</span></span></div>
+ </aside>
+ <div class="foot"><span>FROM FRAGMENTED INITIATIVES TO A SCALABLE, INTELLIGENT AND SUSTAINABLE ENTERPRISE<span class="th">จากโครงการแยกชิ้น สู่องค์กรที่ขยายได้ ฉลาด และยั่งยืน</span></span></div>
+ <div class="cta"><div><b>AI pilot ไหนในโรงงานของคุณ พร้อมขยายไปไลน์ที่สองจริง ๆ?</b><small>เล่า pilot ที่มีอยู่ให้ฟัง แล้วตอบห้าคำถามด้วยกัน · Which pilot is ready for a second line?</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="sign"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย–อังกฤษ ตามโครงและสีของภาพ "AI Won't Fix a Fragmented Industry 4.0 Architecture" โดย Transform Partner · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Transform Partner</p>
+</main>
+
+</body>
+</html>

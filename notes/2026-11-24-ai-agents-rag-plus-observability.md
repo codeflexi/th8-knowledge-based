@@ -207,6 +207,7 @@ tags: [#agentic-AI, #observability, #RAG, #SRE, #banking, #hybrid-cloud]
 - [[2026-11-11-how-a-bank-works-interview]] — บริบทระบบธนาคาร
 
 ---
+- [[2026-12-08-debug-ai-agent-ten-logs]] — observability ของระบบที่ agent ใช้ทำงาน ส่วนโน้ตนี้คือ observability ของตัว agent เอง
 
 ## ภาคผนวก
 

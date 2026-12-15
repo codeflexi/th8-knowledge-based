@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FDE launch sequence</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: portrait, background gradient light blue (top) → peach (bottom). Header: orange eyebrow FORWARD DEPLOYED ENGINEERING, author name right; title navy + orange part; subtitle. Body: 3-col grid (left | 64px rail with numbered circles | right), 8 rows from stage 8 (top) to 1 (bottom). Stage title block and ASK/TRADE/SHIP card alternate sides. GO/NO-GO pills at stages 3 and 4; solution chips at 5; ORBIT badge at 8; stage 1 card orange border. Footer line with orange words. Tool logos replaced by text chips. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:linear-gradient(#ffffff, #ffffff 55%, #fafafa); color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px 14px 30px; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:12px; max-width:1100px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.hd { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-weight:800; letter-spacing:.08em; font-size:13px; } .hd .o { color:#d7262e; } .hd .en { letter-spacing:0; }
+.t1 { font-size:34px; font-weight:900; line-height:1.15; } .t1 em { font-style:normal; color:#d7262e; } .t1 .en { font-size:.45em; font-weight:700; }
+.t2 { font-size:15px; color:#5b5b5b; } .t2 .en { font-size:.85em; }
+.lad { display:grid; grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr); gap:0 14px; position:relative; }
+.rail { grid-column:2; display:grid; place-items:center; background:linear-gradient(#cfcfcf,#cfcfcf) center/2px 100% no-repeat; }
+.rail span { width:46px; height:46px; border-radius:50%; background:#ffffff; border:2.5px solid #121212; display:grid; place-items:center; font-weight:900; font-size:18px; }
+.st { padding:10px 4px; align-self:center; } .st h2 { font-size:21px; font-weight:900; } .st h2 .en { font-size:12.5px; font-weight:600; } .st p { font-size:13.5px; } .st p .en { font-size:11.5px; }
+.st.l { text-align:right; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; } .st.l .chips { justify-content:flex-end; }
+.chips > span { background:#ffffff; border:1px solid #e2e2e2; border-radius:8px; padding:3px 8px; font-size:12px; font-weight:700; }
+.chips .en { font-size:10.5px; font-weight:500; }
+.gate { display:inline-flex; gap:6px; align-items:center; background:#ffffff; border:1px solid #e2e2e2; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:800; margin-top:6px; } .gate b { color:#d7262e; } .gate .en { font-size:10.5px; font-weight:500; display:inline; }
+.orbit { display:inline-block; background:#ffffff; border:1px solid #e2e2e2; border-radius:6px; padding:2px 8px; font-size:11px; font-weight:800; letter-spacing:.06em; margin-bottom:4px; }
+.cd { background:#ffffff; border:1px solid #e2e2e2; border-radius:12px; padding:10px 12px; display:grid; gap:6px; align-self:center; box-shadow:0 2px 6px #efefef; }
+.cd.hot { border:2px solid #d7262e; }
+.cd p { display:grid; grid-template-columns:22px 54px minmax(0,1fr); gap:6px; align-items:start; font-size:13.5px; font-weight:700; }
+.cd p .ms { color:#d7262e; } .cd p small { font-size:11px; font-weight:800; letter-spacing:.06em; color:#5b5b5b; padding-top:3px; }
+.cd p .en { grid-column:3; font-size:11px; font-weight:500; }
+.cd p > span:last-child { grid-column:3; }
+.foot { text-align:center; font-size:19px; font-weight:900; } .foot em { font-style:normal; color:#d7262e; } .foot .en { font-size:.65em; font-weight:600; }
+@media (max-width:860px) { .lad { grid-template-columns:minmax(0,1fr); gap:6px; } .lad > * { grid-row:auto !important; grid-column:1 !important; } .rail { background:none; justify-items:start; margin-top:10px; } .rail span { width:38px; height:38px; font-size:15px; } .lad > :nth-child(2){order:0} .lad > :nth-child(1){order:1} .lad > :nth-child(3){order:2} .lad > :nth-child(5){order:3} .lad > :nth-child(6){order:4} .lad > :nth-child(4){order:5} .lad > :nth-child(8){order:6} .lad > :nth-child(7){order:7} .lad > :nth-child(9){order:8} .lad > :nth-child(11){order:9} .lad > :nth-child(12){order:10} .lad > :nth-child(10){order:11} .lad > :nth-child(14){order:12} .lad > :nth-child(13){order:13} .lad > :nth-child(15){order:14} .lad > :nth-child(17){order:15} .lad > :nth-child(18){order:16} .lad > :nth-child(16){order:17} .lad > :nth-child(20){order:18} .lad > :nth-child(19){order:19} .lad > :nth-child(21){order:20} .lad > :nth-child(23){order:21} .lad > :nth-child(24){order:22} .lad > :nth-child(22){order:23} .st.l { text-align:left; } .st.l .chips { justify-content:flex-start; } .t1 { font-size:26px; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<div class="hd"><span class="o">วิศวกรที่ทำงานฝังกับลูกค้า<span class="en">FORWARD DEPLOYED ENGINEERING</span></span><span>SELVANAYAKI GURUSAMY</span></div>
+<h1 class="t1">ลำดับปล่อยงาน FDE: <em>จากปัญหาถึง production</em><span class="en">FDE launch sequence: problem to production</span></h1>
+<p class="t2">FDE ทำงานอยู่ในทีมลูกค้าและส่งมอบ AI ที่ใช้งานจริง ทุกโครงการไต่ 8 ขั้น แต่ละขั้น: ถาม ชั่งข้อแลกเปลี่ยน แล้วส่งของ<span class="en">A Forward Deployed Engineer works inside the customer's team and ships real AI. Every project climbs 8 stages. At each one: ask, weigh the trade-off, ship.</span></p>
+<div class="lad">
+  <div class="st l" style="grid-row:1"><p class="orbit">ORBIT · LIVE IN PRODUCTION</p><h2>จาก pilot สู่ production<span class="en">Pilot to production</span></h2><p>MVP, ทยอยเปิดใช้, เฝ้าดู, ส่งมอบ<span class="en">MVP, rollout, monitoring, handover.</span></p><div class="chips"><span>Terraform · CI/CD · Kubernetes · Docker</span></div></div>
+  <div class="rail" style="grid-row:1"><span>8</span></div>
+  <div class="cd" style="grid-row:1"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>หลังเราไปแล้ว ใครดูแล?<span class="en">Who owns it after we leave?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>ส่งไว vs ความเสถียร<span class="en">Ship fast vs stay stable</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>Runbook + ส่งมอบ<span class="en">Runbook + handover</span></span></p></div>
+
+  <div class="cd" style="grid-row:2"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>ไว้ใจให้ผู้ใช้จริงใช้ไหม?<span class="en">Would we trust it with real users?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>นวัตกรรม vs compliance<span class="en">Innovation vs compliance</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>รายงาน eval + red-team<span class="en">Eval + red-team report</span></span></p></div>
+  <div class="rail" style="grid-row:2"><span>7</span></div>
+  <div class="st" style="grid-row:2"><h2>ด่านตรวจสอบ<span class="en">Validation gates</span></h2><p>คุณภาพ ความปลอดภัย ความเร็ว ความมั่นคง compliance<span class="en">Quality, safety, speed, security, compliance.</span></p><div class="chips"><span>เครื่องมือ eval · red-team<span class="en">eval and red-team tools</span></span></div></div>
+
+  <div class="st l" style="grid-row:3"><h2>สถาปัตยกรรม<span class="en">Architecture</span></h2><p>โมเดล, RAG หรือ fine-tuning, orchestration<span class="en">Model, RAG or fine-tuning, orchestration.</span></p><div class="chips"><span>ผู้ให้บริการโมเดลหลายราย<span class="en">model providers</span></span></div></div>
+  <div class="rail" style="grid-row:3"><span>6</span></div>
+  <div class="cd" style="grid-row:3"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>ทางไหนปลอดภัยที่สุด?<span class="en">What is the safest solution?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>ความอิสระ vs การควบคุม<span class="en">Autonomy vs control</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>Repo สถาปัตยกรรม<span class="en">Architecture repo</span></span></p></div>
+
+  <div class="cd" style="grid-row:4"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>ทางที่ง่ายที่สุดที่ใช้ได้คืออะไร?<span class="en">What is the simplest option that works?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>ทำเอง vs ใช้ซ้ำ<span class="en">Custom vs reusable</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>บันทึกทางเลือก<span class="en">Solution memo</span></span></p></div>
+  <div class="rail" style="grid-row:4"><span>5</span></div>
+  <div class="st" style="grid-row:4"><h2>เลือกเส้นทางแก้ปัญหา<span class="en">Pick the solution path</span></h2><p>เลือกทางที่เบาที่สุดที่ใช้ได้<span class="en">Choose the lightest option that works.</span></p><div class="chips"><span>Workflow<span class="en">Workflow</span></span><span>Copilot<span class="en">Copilot</span></span><span>แอป AI<span class="en">AI app</span></span><span>Agent<span class="en">Agent</span></span></div></div>
+
+  <div class="st l" style="grid-row:5"><h2>ข้อมูลและระบบพร้อมไหม?<span class="en">Data + systems ready?</span></h2><p>คุณภาพข้อมูล, API, สิทธิ์, โครงสร้างพื้นฐาน<span class="en">Data quality, APIs, permissions, infra.</span></p><p class="gate"><b>GO / NO-GO:</b> พร้อมไหม? ถ้าไม่ แก้ข้อมูลก่อน<span class="en">Ready? If not, fix data first</span></p><div class="chips"><span>API · ฐานข้อมูล · data platform<span class="en">APIs · databases · data platforms</span></span></div></div>
+  <div class="rail" style="grid-row:5"><span>4</span></div>
+  <div class="cd" style="grid-row:5"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>มีข้อมูลอะไรบ้าง?<span class="en">What data is available?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>สร้างเอง vs เชื่อมของที่มี<span class="en">Build vs integrate</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>รายงานความพร้อมข้อมูล<span class="en">Data readiness report</span></span></p></div>
+
+  <div class="cd" style="grid-row:6"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>อะไรพลาดไม่ได้?<span class="en">What must not fail?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>ความเร็ว vs ความแข็งแรง<span class="en">Speed vs robustness</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>รายการความเสี่ยง + สิทธิ์<span class="en">Risk + access list</span></span></p></div>
+  <div class="rail" style="grid-row:6"><span>3</span></div>
+  <div class="st" style="grid-row:6"><h2>บริบทและข้อจำกัด<span class="en">Context + constraints</span></h2><p>งบ เวลา ความปลอดภัย compliance<span class="en">Budget, timeline, security, compliance.</span></p><div class="chips"><span>Cloud · ระบบงานลูกค้า<span class="en">cloud · customer tools</span></span></div><p class="gate"><b>GO / NO-GO:</b> ทำได้ไหม? ถ้าไม่ ปรับขอบเขต<span class="en">Feasible? If not, reframe scope</span></p></div>
+
+  <div class="st l" style="grid-row:7"><h2>เกณฑ์ความสำเร็จ<span class="en">Success criteria</span></h2><p>ตกลง ROI และตัวชี้วัดก่อนสร้าง<span class="en">Agree on ROI and metrics before building.</span></p><div class="chips"><span>เครื่องมือ dashboard<span class="en">dashboard tools</span></span></div></div>
+  <div class="rail" style="grid-row:7"><span>2</span></div>
+  <div class="cd" style="grid-row:7"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>อะไรพิสูจน์คุณค่าได้เร็ว?<span class="en">What proves value quickly?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>ความแม่น vs ต้นทุน<span class="en">Accuracy vs cost</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>KPI dashboard<span class="en">KPI dashboard</span></span></p></div>
+
+  <div class="cd hot" style="grid-row:8"><p><span class="ms" aria-hidden="true">help</span><small>ASK</small><span>ปัญหาไหนสำคัญที่สุด?<span class="en">What problem matters most?</span></span></p><p><span class="ms" aria-hidden="true">balance</span><small>TRADE</small><span>วิสัยทัศน์ใหญ่ vs ชนะเร็ว<span class="en">Big vision vs quick win</span></span></p><p><span class="ms" aria-hidden="true">package_2</span><small>SHIP</small><span>สรุปปัญหา<span class="en">Problem brief</span></span></p></div>
+  <div class="rail" style="grid-row:8"><span>1</span></div>
+  <div class="st" style="grid-row:8"><h2>ปัญหาธุรกิจ<span class="en">Business problem</span></h2><p>ความเจ็บปวดจริงของลูกค้าคืออะไร?<span class="en">What is the customer's real pain?</span></p><div class="chips"><span>CRM · งานติดตาม · แชท<span class="en">CRM · tickets · chat</span></span></div></div>
+</div>
+<p class="foot">ทุกขั้น: <em>ถาม</em>คำถามที่ถูก <em>ชั่ง</em>ข้อแลกเปลี่ยน <em>ส่ง</em>ของจริง<span class="en">Every stage: ask the right question, weigh the trade-off, ship something real.</span></p>
+ <div class="th8cta"><div><b>โครงการ AI ที่ค้างอยู่ ติดอยู่ขั้นไหนในแปดขั้น?</b><small>เริ่มด้วยกัน: วางโครงการหนึ่งตัวบนบันไดแปดขั้น · Place one project on the eight-stage ladder</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “FDE launch sequence: problem to production” โดย Selvanayaki Gurusamy · โลโก้เครื่องมือเปลี่ยนเป็นข้อความ<span class="en">Thai version following the layout of “FDE launch sequence: problem to production” by Selvanayaki Gurusamy · tool logos replaced with text</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Selvanayaki Gurusamy</p>
+</main>
+
+</body>
+</html>

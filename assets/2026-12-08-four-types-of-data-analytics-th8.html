@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<title>การวิเคราะห์ข้อมูล 4 แบบ</title>
+<meta name="claude:search" content="การวิเคราะห์ข้อมูล 4 แบบ ไทย–อังกฤษ descriptive diagnostic predictive prescriptive สิบขั้น">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "4 Types of Data Analytics", Sonia Sangwan):
+   canvas light blue, portrait ~800x1130. top: blue title band (big white uppercase title left, author chip right after a thin divider); thin blue rule below.
+   2x2 grid: each = blue title bar (white text) + white rounded box with blue border: question pill (light blue), one-line description,
+   "10 - Step Workflow" pill, then a snake flow of 10 steps (3 columns): row1 1→2→3, down at right, row2 6←5←4, down at left, row3 7→8→9, down at right, step 10 alone bottom-right.
+   each step: illustration above label. Illustrations replaced by line icons (no artwork reproduced). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --blue:#121212; --blue-d:#121212; --pill:#fdeced; --paper:#ffffff; --ink:#121212; --muted:#5b5b5b; --arrow:#121212; --ic:#121212; --ic2:#b26a00; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1100px; gap: 16px; }
+.top { background: var(--blue); color:#ffffff; padding: 22px 26px; display:grid; grid-template-columns: 1fr auto; gap: 20px; align-items:center; }
+.top h1 { font-size: clamp(34px,6vw,66px); font-weight:800; line-height:1.02; text-transform: uppercase; letter-spacing:.01em; }
+.top h1 .en { font-size:.34em; opacity:.9; letter-spacing:.02em; margin-top:6px; }
+.top .au { border-left: 2px solid rgba(255,255,255,.7); padding-left: 16px; }
+.top .au p { background:#2a2a2a; color:#ffffff; border-radius: 10px; padding: 6px 14px; font-weight:700; font-size: 15px; display:flex; gap:8px; align-items:center; border: 2px solid #ffffff; }
+.top .au .ms { font-size: 28px; }
+.top .au small { display:block; font-weight:500; font-size: 13px; }
+.rule { height: 3px; background: var(--blue); }
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+.ty { display:grid; gap: 10px; align-content:start; }
+.ty h2 { background: var(--blue); color:#ffffff; font-size: 26px; font-weight:800; text-align:center; padding: 8px; line-height:1.15; }
+.ty h2 .en { font-size: 14px; font-weight:600; opacity:.9; }
+.box { background: var(--paper); border: 2px solid var(--blue); border-radius: 14px; padding: 12px 14px 16px; display:grid; gap: 8px; }
+.q, .wf { justify-self:start; background: var(--pill); border-radius: 6px; padding: 2px 10px; font-weight:700; font-size: 14px; }
+.d { font-size: 14.5px; line-height:1.35; } .d .en { font-size: 12.5px; }
+.snake { display:grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr); grid-template-rows: auto 26px auto 26px auto 26px auto; align-items:center; margin-top: 4px; }
+.st { display:grid; justify-items:center; text-align:center; gap: 4px; }
+.st .ms { font-size: 36px; color: var(--ic); }
+.st p { font-size: 13.5px; font-weight:600; line-height:1.2; } .st p .en { font-size: 11.5px; font-weight:500; }
+.a { position:relative; display:block; }
+.a.r, .a.l { height:0; border-top: 2px solid var(--arrow); margin: 0 3px; align-self: start; margin-top: 20px; }
+.a.r::after { content:""; position:absolute; right:-2px; top:-6px; border:5px solid transparent; border-left:8px solid var(--arrow); border-right:0; }
+.a.l::after { content:""; position:absolute; left:-2px; top:-6px; border:5px solid transparent; border-right:8px solid var(--arrow); border-left:0; }
+.a.d { width:0; height:100%; border-left: 2px solid var(--arrow); justify-self:center; }
+.a.d::after { content:""; position:absolute; left:-6px; bottom:-2px; border:5px solid transparent; border-top:8px solid var(--arrow); border-bottom:0; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .top { grid-template-columns: 1fr; }
+  .top .au { border-left:0; padding-left:0; justify-self:start; }
+}
+@media (max-width: 460px) { .st .ms { font-size: 30px; } .st p { font-size: 12.5px; } .snake { grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.ty h2 { border-bottom: 4px solid #d7262e } .box { background:#fafafa }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="top">
+  <h1>การวิเคราะห์ข้อมูล 4 แบบ<span class="en">4 Types of Data Analytics</span></h1>
+  <div class="au"><p><span class="ms" aria-hidden="true">account_circle</span><span>Sonia Sangwan<small>@-sonia-sangwan</small></span></p></div>
+</header>
+<div class="rule"></div>
+<div class="grid">
+  <section class="ty">
+    <h2>การวิเคราะห์เชิงพรรณนา<span class="en">Descriptive Analytics</span></h2>
+    <div class="box">
+      <p class="q">เกิดอะไรขึ้น? <span class="en-i">· What happened?</span></p>
+      <p class="d">สรุปข้อมูลในอดีต เพื่อหารูปแบบและแนวโน้ม<span class="en">Summarizes historical data to identify patterns and trends.</span></p>
+      <p class="wf">ขั้นทำงาน 10 ขั้น <span class="en-i">· 10 - Step Workflow</span></p>
+      <div class="snake">
+      <div class="st" style="grid-row:1;grid-column:1"><span class="ms" aria-hidden="true">move_to_inbox</span><p>เก็บข้อมูล<span class="en">Collect Data</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:3"><span class="ms" aria-hidden="true">cleaning_services</span><p>ล้างข้อมูล<span class="en">Clean Data</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:5"><span class="ms" aria-hidden="true">hub</span><p>รวมตัวชี้วัด<span class="en">Aggregate Metrics</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:5"><span class="ms" aria-hidden="true">filter_alt</span><p>กรองสิ่งรบกวน<span class="en">Filter Noise</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:3"><span class="ms" aria-hidden="true">donut_large</span><p>แบ่งกลุ่มข้อมูล<span class="en">Segment Data</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:1"><span class="ms" aria-hidden="true">trending_up</span><p>แสดงแนวโน้ม<span class="en">Visualize Trends</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:1"><span class="ms" aria-hidden="true">compare_arrows</span><p>เทียบช่วงเวลา<span class="en">Compare Periods</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:3"><span class="ms" aria-hidden="true">description</span><p>ทำรายงาน<span class="en">Generate Reports</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:5"><span class="ms" aria-hidden="true">pattern</span><p>หารูปแบบ<span class="en">Identify Patterns</span></p></div>
+      <div class="st" style="grid-row:7;grid-column:5"><span class="ms" aria-hidden="true">lightbulb</span><p>แบ่งปันข้อค้นพบ<span class="en">Share Insights</span></p></div>
+      <span class="a r" style="grid-row:1;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:1;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:2;grid-column:5" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:4" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:2" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:4;grid-column:1" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:6;grid-column:5" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+  <section class="ty">
+    <h2>การวิเคราะห์เชิงวินิจฉัย<span class="en">Diagnostic Analytics</span></h2>
+    <div class="box">
+      <p class="q">ทำไมถึงเกิด? <span class="en-i">· Why did it happen?</span></p>
+      <p class="d">ตรวจข้อมูลเพื่อหาสาเหตุที่แท้จริงของปัญหา<span class="en">Examines data to discover the root cause of issues.</span></p>
+      <p class="wf">ขั้นทำงาน 10 ขั้น <span class="en-i">· 10 - Step Workflow</span></p>
+      <div class="snake">
+      <div class="st" style="grid-row:1;grid-column:1"><span class="ms" aria-hidden="true">report</span><p>หาจุดผิดปกติ<span class="en">Identify Anomaly</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:3"><span class="ms" aria-hidden="true">receipt_long</span><p>เก็บ log<span class="en">Gather logs</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:5"><span class="ms" aria-hidden="true">donut_large</span><p>แบ่งกลุ่มข้อมูล<span class="en">Segment Data</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:5"><span class="ms" aria-hidden="true">query_stats</span><p>วิเคราะห์ตัวชี้วัด<span class="en">Analyze Metrics</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:3"><span class="ms" aria-hidden="true">scatter_plot</span><p>หาความสัมพันธ์ของเหตุการณ์<span class="en">Correlate Events</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:1"><span class="ms" aria-hidden="true">zoom_in</span><p>เจาะลึก<span class="en">Drill Down</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:1"><span class="ms" aria-hidden="true">compare_arrows</span><p>เทียบกลุ่ม<span class="en">Compare Segments</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:3"><span class="ms" aria-hidden="true">science</span><p>ทดสอบสมมติฐาน<span class="en">Test Hypotheses</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:5"><span class="ms" aria-hidden="true">fact_check</span><p>ยืนยันสาเหตุ<span class="en">Validate Causes</span></p></div>
+      <div class="st" style="grid-row:7;grid-column:5"><span class="ms" aria-hidden="true">edit_note</span><p>บันทึกข้อค้นพบ<span class="en">Document Findings</span></p></div>
+      <span class="a r" style="grid-row:1;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:1;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:2;grid-column:5" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:4" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:2" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:4;grid-column:1" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:6;grid-column:5" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+  <section class="ty">
+    <h2>การวิเคราะห์เชิงพยากรณ์<span class="en">Predictive Analytics</span></h2>
+    <div class="box">
+      <p class="q">จะเกิดอะไรขึ้น? <span class="en-i">· What will happen?</span></p>
+      <p class="d">ใช้ข้อมูลในอดีตพยากรณ์ผลในอนาคต<span class="en">Uses historical data to forecast future outcomes.</span></p>
+      <p class="wf">ขั้นทำงาน 10 ขั้น <span class="en-i">· 10 - Step Workflow</span></p>
+      <div class="snake">
+      <div class="st" style="grid-row:1;grid-column:1"><span class="ms" aria-hidden="true">help</span><p>ตั้งโจทย์<span class="en">Define Problem</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:3"><span class="ms" aria-hidden="true">move_to_inbox</span><p>เก็บข้อมูล<span class="en">Collect Data</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:5"><span class="ms" aria-hidden="true">cleaning_services</span><p>ล้างข้อมูล<span class="en">Clean Data</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:5"><span class="ms" aria-hidden="true">checklist</span><p>เลือก feature<span class="en">Select Features</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:3"><span class="ms" aria-hidden="true">rule</span><p>เลือกโมเดล<span class="en">Choose Model</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:1"><span class="ms" aria-hidden="true">model_training</span><p>ฝึกโมเดล<span class="en">Train Model</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:1"><span class="ms" aria-hidden="true">target</span><p>ทดสอบความแม่น<span class="en">Test Accuracy</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:3"><span class="ms" aria-hidden="true">tune</span><p>ปรับพารามิเตอร์<span class="en">Tune Parameters</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:5"><span class="ms" aria-hidden="true">partly_cloudy_day</span><p>พยากรณ์<span class="en">Make Forecasts</span></p></div>
+      <div class="st" style="grid-row:7;grid-column:5"><span class="ms" aria-hidden="true">monitor_heart</span><p>เฝ้าดูโมเดล<span class="en">Monitor Model</span></p></div>
+      <span class="a r" style="grid-row:1;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:1;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:2;grid-column:5" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:4" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:2" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:4;grid-column:1" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:6;grid-column:5" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+  <section class="ty">
+    <h2>การวิเคราะห์เชิงแนะนำ<span class="en">Prescriptive Analytics</span></h2>
+    <div class="box">
+      <p class="q">ควรทำอะไร? <span class="en-i">· What should we do?</span></p>
+      <p class="d">แนะนำการกระทำ จากข้อมูลและการจำลอง<span class="en">Recommends actions using data-driven insights and simulations.</span></p>
+      <p class="wf">ขั้นทำงาน 10 ขั้น <span class="en-i">· 10 - Step Workflow</span></p>
+      <div class="snake">
+      <div class="st" style="grid-row:1;grid-column:1"><span class="ms" aria-hidden="true">flag</span><p>ตั้งเป้าหมาย<span class="en">Define Goal</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:3"><span class="ms" aria-hidden="true">move_to_inbox</span><p>เก็บข้อมูล<span class="en">Collect Data</span></p></div>
+      <div class="st" style="grid-row:1;grid-column:5"><span class="ms" aria-hidden="true">account_tree</span><p>สร้างโมเดล<span class="en">Build Models</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:5"><span class="ms" aria-hidden="true">lock</span><p>ใส่ข้อจำกัด<span class="en">Add Constraints</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:3"><span class="ms" aria-hidden="true">autorenew</span><p>จำลองสถานการณ์<span class="en">Run Simulations</span></p></div>
+      <div class="st" style="grid-row:3;grid-column:1"><span class="ms" aria-hidden="true">analytics</span><p>วิเคราะห์ฉากทัศน์<span class="en">Analyze Scenarios</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:1"><span class="ms" aria-hidden="true">speed</span><p>หาผลลัพธ์ที่ดีที่สุด<span class="en">Optimize Output</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:3"><span class="ms" aria-hidden="true">recommend</span><p>แนะนำการกระทำ<span class="en">Recommend Actions</span></p></div>
+      <div class="st" style="grid-row:5;grid-column:5"><span class="ms" aria-hidden="true">verified</span><p>ยืนยันกลยุทธ์<span class="en">Validate Strategy</span></p></div>
+      <div class="st" style="grid-row:7;grid-column:5"><span class="ms" aria-hidden="true">rocket_launch</span><p>ลงมือตามแผน<span class="en">Implement Plan</span></p></div>
+      <span class="a r" style="grid-row:1;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:1;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:2;grid-column:5" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:4" aria-hidden="true"></span>
+      <span class="a l" style="grid-row:3;grid-column:2" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:4;grid-column:1" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:2" aria-hidden="true"></span>
+      <span class="a r" style="grid-row:5;grid-column:4" aria-hidden="true"></span>
+      <span class="a d" style="grid-row:6;grid-column:5" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+</div>
+ <div class="th8cta"><div><b>คำถามล่าสุดที่ผู้บริหารถามคุณ เป็นแบบไหนในสี่แบบนี้ และรายงานที่ส่งไปตอบตรงแบบหรือไม่?</b><small>เริ่มด้วยกัน: ติดป้ายคำขอห้าเรื่องล่าสุดว่าเป็นแบบไหน · Label your last five requests by type</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "4 Types of Data Analytics" โดย Sonia Sangwan · ภาพประกอบแต่ละขั้นเปลี่ยนเป็นไอคอนเส้น · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Sonia Sangwan</p>
+</main>

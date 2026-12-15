@@ -1,0 +1,75 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Mali:wght@500;600&display=block">
+<link rel="stylesheet" href="base.css"><style>
+.pg{padding:84px 92px 64px;position:relative}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.top{position:relative}
+h1{position:relative;font-size:62px;font-weight:700;line-height:1.2;margin-top:22px;letter-spacing:-.5px}
+h1 .u{position:relative;display:inline-block}
+.stage{position:relative;flex:1;display:flex;align-items:center;justify-content:flex-start;padding-left:10px}
+svg text{font-family:Prompt,sans-serif}
+svg .hw text{font-family:Mali,cursive;font-weight:500}
+.cap{position:relative;font-size:27px;line-height:1.5;color:#3d3832;margin-bottom:28px;max-width:860px}
+.cap b{color:#1b1b1b;font-weight:600}
+.ask{display:inline-block;margin-top:18px;font-size:36px;font-weight:700;color:#b8262c}
+.foot{position:relative}
+</style></head><body><div class="pg">
+<svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .09 0"/></filter><rect width="1080" height="1350" filter="url(#n)"/></svg>
+
+<div class="top">เรื่องจริง · 19 กรกฎาคม 2024</div>
+<h1>ระบบเช็กอินล่ม<br>เครื่องบินยังขึ้นได้<br><span class="red">เพราะปากกาด้ามเดียว</span></h1>
+
+<div class="stage">
+<svg width="900" height="520" viewBox="0 40 900 520">
+ <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+ <g transform="translate(14 90) scale(1.07) rotate(-3.5)">
+  <!-- ticket body -->
+  <path d="M0 0 H560 a18 18 0 0 0 0 0 V0 H800 V400 H560 H0 Z" fill="#fffdf6" stroke="#1b1b1b" stroke-width="2.5"/>
+  <line x1="560" y1="10" x2="560" y2="390" stroke="#1b1b1b" stroke-width="2" stroke-dasharray="7 8"/>
+  <!-- printed header band -->
+  <rect x="0" y="0" width="800" height="58" fill="#1b1b1b"/>
+  <text x="28" y="39" font-size="26" font-weight="600" fill="#f3eee5" letter-spacing="1">บัตรผ่านขึ้นเครื่อง</text>
+  <text x="586" y="39" font-size="20" font-weight="500" fill="#f3eee5">ส่วนของผู้โดยสาร</text>
+
+  <!-- printed labels -->
+  <g font-size="17" font-weight="500" fill="#7a7368">
+   <text x="28" y="90">ชื่อผู้โดยสาร</text>
+   <text x="28" y="184">เที่ยวบิน</text><text x="210" y="184">ประตู</text><text x="350" y="184">ที่นั่ง</text>
+   <text x="28" y="270">เวลาขึ้นเครื่อง</text><text x="250" y="270">วันที่</text>
+   <text x="586" y="98">เที่ยวบิน</text><text x="586" y="184">ที่นั่ง</text>
+  </g>
+  <g stroke="#cfc6b6" stroke-width="1.5">
+   <line x1="28" y1="146" x2="520" y2="146"/><line x1="28" y1="232" x2="520" y2="232"/><line x1="28" y1="318" x2="520" y2="318"/>
+   <line x1="586" y1="146" x2="770" y2="146"/><line x1="586" y1="232" x2="770" y2="232"/>
+  </g>
+
+  <!-- empty barcode box with note -->
+  <rect x="586" y="262" width="184" height="104" fill="none" stroke="#cfc6b6" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <text x="600" y="286" font-size="14" fill="#a39b8d">พิมพ์บาร์โค้ด</text>
+
+  <!-- handwriting -->
+  <g class="hw" fill="#22252b" filter="url(#rough)">
+   <text x="34" y="138" font-size="33" transform="rotate(-1 34 138)">ผู้โดยสาร แถว 23</text>
+   <text x="34" y="222" font-size="40" transform="rotate(1.2 34 222)">214</text>
+   <text x="214" y="222" font-size="40" transform="rotate(-1.5 214 222)">12</text>
+   <text x="354" y="222" font-size="40" transform="rotate(.8 354 222)">23C</text>
+   <text x="34" y="308" font-size="40" transform="rotate(-.6 34 308)">10:45</text>
+   <text x="254" y="308" font-size="38" transform="rotate(1 254 308)">19/7</text>
+   <text x="592" y="136" font-size="36" transform="rotate(-1.2 592 136)">214</text>
+   <text x="592" y="222" font-size="36" transform="rotate(1 592 222)">23C</text>
+   <text x="598" y="330" font-size="24" transform="rotate(-4 598 330)">ระบบล่ม</text>
+   <text x="616" y="358" font-size="24" transform="rotate(-4 616 358)">เขียนมือ</text>
+  </g>
+  <!-- signature scribble -->
+  <path d="M40 352 c18 -26 26 -24 30 -4 c3 16 12 -20 26 -10 c9 7 4 16 18 3 c10 -9 20 -6 38 -1 c14 4 24 -8 40 -6" fill="none" stroke="#22252b" stroke-width="2.6" stroke-linecap="round" filter="url(#rough)"/>
+  <line x1="36" y1="364" x2="250" y2="364" stroke="#cfc6b6" stroke-width="1.5"/>
+  <text x="36" y="384" font-size="14" fill="#a39b8d">เจ้าหน้าที่</text>
+  <!-- red circle on seat -->
+  <ellipse cx="392" cy="210" rx="62" ry="30" fill="none" stroke="#b8262c" stroke-width="3.2" transform="rotate(-6 392 210)" filter="url(#rough)"/>
+ </g>
+</svg>
+</div>
+
+<div class="cap">ระบบเช็กอินของสายการบินล่ม พนักงานที่สนามบินในอินเดียหยิบปากกาเขียนบัตรผ่านขึ้นเครื่องให้ผู้โดยสารทีละใบ บางสนามบินใช้เวลาคนละ 30–40 นาที <b>ช้ามาก แต่เครื่องยังบินได้</b><br><span class="ask">ถ้าพรุ่งนี้ AI ล่ม ปากกาของคุณคืออะไร?</span></div>
+<div class="foot"><span>ภาพวาดประกอบ · ข้อมูลจาก IATA และสื่ออินเดีย ก.ค. 2024</span><b>TH8 · th8.ai</b></div>
+</div></body></html>

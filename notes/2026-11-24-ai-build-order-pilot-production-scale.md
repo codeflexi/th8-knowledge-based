@@ -192,6 +192,12 @@ tags: [#ai-adoption, #AI-platform, #semantic-layer, #evals, #AI-cost]
 ---
 - [[2026-12-01-nine-ai-pilot-debts-fde]] — ลำดับสร้างจาก pilot ถึง scale ตรงกับหนี้กลุ่ม Integration
 - [[2026-12-03-internal-fde-team-six-layers]] — จาก pilot ถึง production
+- [[2026-12-07-ai-first-architecture-five-layers]] — ตอบสิ่งที่ภาพนี้ไม่บอก: สร้างชั้นไหนก่อนตาม pilot → production → scale
+- [[2026-12-08-ten-ai-product-decision-frameworks]] — หลังตัดสินว่าจะสร้าง ลำดับจาก pilot ไป production
+- [[2026-12-13-hidden-costs-of-ai-eight-layers]] — ต้นทุนซ่อนคือเวลาคนใน domain
+- [[2026-12-13-eight-key-roles-ai-transformation]] — ลำดับการสร้าง AI
+- [[2026-12-14-rip-saas-agentic-as-a-service]] — ลำดับจาก pilot ถึง scale
+- [[2026-12-14-ai-pilot-vs-actual-implementation]] — ลำดับการสร้างจาก pilot สู่ production และ scale (ตอบช่องว่างเรื่องลำดับของภาพนี้)
 
 ## ภาคผนวก
 

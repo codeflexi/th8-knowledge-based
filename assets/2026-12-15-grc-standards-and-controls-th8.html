@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>มาตรฐานและการควบคุม GRC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+:root { color-scheme: light; }
+
+/* Layout spec (replica of "GRC Standards & Controls" by Excellog.Biz): notebook page, ring binding on left (dotted rail);
+   blue title frame with gold edge; navy section bars.
+   row1: "How this GRC view is grounded" (full). row2: foundations (4 tiles) | regulatory status (EU AI Act).
+   row3: COSO five coloured bars (orange, green, blue, red, dark red) beside a wheel label. row4: 4 standard cards (green, orange, blue, green headers).
+   row5: current status table | NIST CSF 2.0 six segments. footer: primary reference set. */
+*{box-sizing:border-box;min-width:0}
+.cb b{display:block}
+:root{--navy:#121212;--blue:#121212;--gold:#d7262e;--o:#b26a00;--g:#55595f;--b:#121212;--r:#d7262e;--dr:#5b5b5b;--ink:#121212;--muted:#5b5b5b;--line:#e2e2e2;--paper:#ffffff}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 18px 18px 40px;background:var(--paper);font-family:'Google Sans',Prompt,sans-serif;color:var(--ink);font-size:14px;border-left:10px dotted var(--line)}
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400}
+.title{border:3px solid var(--blue);outline:3px solid var(--gold);outline-offset:3px;padding:14px;text-align:center;margin:6px 6px 16px}
+.title h1{margin:0;font-size:32px;color:var(--navy)}
+.bar{background:var(--navy);color:#fff;padding:7px 10px;font-weight:700;margin:14px 0 8px}
+.bar .en{color:rgba(255,255,255,.8)}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.t{background:#fff;border:1px solid var(--line);padding:10px}
+.t b{display:block;color:var(--navy)}
+.coso{display:grid;grid-template-columns:1fr 200px;gap:12px;align-items:center}
+.cb{display:flex;flex-direction:column;gap:6px}
+.cb div{color:#fff;padding:8px 10px}
+.cb .en{color:rgba(255,255,255,.85)}
+.wheel{width:180px;height:180px;border-radius:50%;border:16px solid var(--b);display:grid;place-items:center;text-align:center;font-weight:700;color:var(--navy);margin:auto}
+.card{background:#fff;border:1px solid var(--line)}
+.card h4{margin:0;color:#fff;padding:8px 10px;font-size:14px}
+.card h4 .en{color:rgba(255,255,255,.85)}
+.card p{margin:0;padding:8px 10px}
+table{width:100%;border-collapse:collapse;background:#fff}
+td{border:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.nist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nist div{color:#fff;padding:12px 6px;text-align:center;font-weight:700}
+.nist .en{color:rgba(255,255,255,.85)}
+.ref{display:flex;flex-wrap:wrap;gap:6px}
+.ref>span{border:1px solid var(--navy);padding:3px 8px;background:#fff}
+.credit{font-size:12px;color:var(--muted);margin-top:14px}
+@media(max-width:900px){.g2,.g4,.coso,.nist{grid-template-columns:1fr!important}.wrap{padding:12px;border-left-width:4px}.t b{overflow-wrap:anywhere}}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<div class="title"><h1>มาตรฐานและการควบคุม GRC<span class="en">GRC Standards &amp; Controls</span></h1>โดย Excellog.Biz<span class="en">by Excellog.Biz</span></div>
+
+<div class="bar">มุมมอง GRC นี้อ้างอิงอะไร<span class="en">How this GRC view is grounded</span></div>
+<p class="t">รวมมาตรฐานที่เผยแพร่แล้วด้านการกำกับดูแล ความเสี่ยง การปฏิบัติตาม การควบคุมภายใน การตรวจสอบภายใน และความเสี่ยงไซเบอร์ ไม่ได้เสนอโมเดล GRC เฉพาะของใคร<span class="en">This reference combines published standards for governance, risk, compliance, internal control, internal audit and cybersecurity risk management. It does not present a proprietary GRC model.</span></p>
+
+<div class="g2">
+ <div><div class="bar">รากฐาน GRC ที่เป็นทางการ<span class="en">Authoritative GRC foundations</span></div>
+  <div class="g4"><div class="t"><b>การกำกับดูแล<span class="en">Governance</span></b>ISO 37000:2021</div><div class="t"><b>การบริหารความเสี่ยง<span class="en">Risk Management</span></b>ISO 31000:2018</div><div class="t"><b>การปฏิบัติตาม<span class="en">Compliance</span></b>ISO 37301:2021</div><div class="t"><b>การตรวจสอบภายใน<span class="en">Internal Audit</span></b>IIA Global Standards</div></div></div>
+ <div><div class="bar">สถานะด้านกฎระเบียบ<span class="en">Regulatory status</span></div>
+  <div class="t"><b>EU AI Act</b>ใช้บังคับโดยมีข้อยกเว้นที่ระบุไว้ ข้อผูกพันความโปร่งใสตาม Article 50 ใช้บังคับ<span class="en">Applicable with specified exceptions. Article 50 transparency obligations apply.</span></div></div>
+</div>
+
+<div class="bar">องค์ประกอบการควบคุมภายในของ COSO<span class="en">COSO internal control components</span></div>
+<div class="coso"><div class="cb">
+ <div style="background:#b26a00"><b>สภาพแวดล้อมการควบคุม</b>ความซื่อตรง การกำกับ อำนาจ ความรับผิดชอบ<span class="en">Control environment — Integrity, oversight, authority, accountability</span></div>
+ <div style="background:#55595f"><b>การประเมินความเสี่ยง</b>วัตถุประสงค์ ความเสี่ยง การทุจริต การเปลี่ยนแปลงสำคัญ<span class="en">Risk assessment — Objectives, risks, fraud, significant change</span></div>
+ <div style="background:#121212"><b>กิจกรรมควบคุม</b>นโยบายและขั้นตอนที่รับมือความเสี่ยง<span class="en">Control activities — Policies and procedures addressing risks</span></div>
+ <div style="background:#d7262e"><b>สารสนเทศและการสื่อสาร</b>สื่อสารข้อมูลที่เกี่ยวข้องอย่างเหมาะสม<span class="en">Information &amp; communication — Relevant information communicated appropriately</span></div>
+ <div style="background:#5b5b5b"><b>กิจกรรมติดตามผล</b>ประเมินผลและแจ้งข้อบกพร่องของการควบคุม<span class="en">Monitoring activities — Evaluations and control deficiency communication</span></div></div>
+ <div class="wheel">COSO ICIF<span class="en">5 components</span></div></div>
+
+<div class="g2" style="grid-template-columns:1fr 1fr">
+ <div><div class="bar">การกำกับดูแลและความเสี่ยง<span class="en">Governance &amp; risk</span></div>
+  <div class="g4" style="grid-template-columns:1fr 1fr">
+   <div class="card"><h4 style="background:#55595f">ISO 37000:2021<span class="en">Governance of Organizations Guidance</span></h4><p>เป้าหมาย การกำกับ ความรับผิดชอบ<span class="en">Purpose, oversight, accountability</span></p></div>
+   <div class="card"><h4 style="background:#b26a00">ISO 31000:2018<span class="en">Risk Management Guidelines</span></h4><p>ระบุ วิเคราะห์ ประเมิน จัดการความเสี่ยง<span class="en">Identify, analyze, evaluate, treat risk</span></p></div></div></div>
+ <div><div class="bar">การปฏิบัติตามและการให้ความเชื่อมั่น<span class="en">Compliance &amp; assurance</span></div>
+  <div class="g4" style="grid-template-columns:1fr 1fr">
+   <div class="card"><h4 style="background:#121212">ISO 37301:2021<span class="en">Compliance Management Systems Requirements with guidance</span></h4><p>จัดตั้ง ปฏิบัติ ประเมิน ปรับปรุง<span class="en">Establish, implement, evaluate, improve</span></p></div>
+   <div class="card"><h4 style="background:#55595f">IIA Global Internal Audit Standards<span class="en">Effective 9 January 2025</span></h4><p>ข้อกำหนดวิชาชีพตรวจสอบภายใน มีผล 9 ม.ค. 2025<span class="en">Professional internal audit requirements</span></p></div></div></div>
+</div>
+
+<div class="g2">
+ <div><div class="bar">สถานะมาตรฐานปัจจุบัน<span class="en">Current standards status</span></div>
+  <table><tbody>
+   <tr><td>ISO 37301:2021</td><td>ยืนยันว่ายังเป็นฉบับปัจจุบันในปี 2026<span class="en">Confirmed current in 2026</span></td></tr>
+   <tr><td>ISO 37302:2025</td><td>แนวทางประเมินประสิทธิผลระบบ CMS<span class="en">CMS effectiveness evaluation guidance</span></td></tr>
+   <tr><td>ISO 31000:2018</td><td>ฉบับปัจจุบัน กำลังปรับปรุง<span class="en">Current published edition, Revision underway</span></td></tr>
+   <tr><td>EU AI Act</td><td>ใช้บังคับ 2 ส.ค. 2026 โดยมีข้อยกเว้น (หมายเหตุ TH8: Digital Omnibus 2026 เลื่อนข้อกำหนด high-risk เป็น 2 ธ.ค. 2027 / 2 ส.ค. 2028)<span class="en">Applicable from 2 August 2026 with exceptions (TH8 note: the 2026 Digital Omnibus moved high-risk dates)</span></td></tr></tbody></table></div>
+ <div><div class="bar">NIST CSF 2.0</div>
+  <div class="nist"><div style="background:#121212">กำกับดูแล<span class="en">Govern</span></div><div style="background:#121212">ระบุ<span class="en">Identify</span></div><div style="background:#5b5b5b">ป้องกัน<span class="en">Protect</span></div><div style="background:#b26a00">ตรวจจับ<span class="en">Detect</span></div><div style="background:#d7262e">ตอบสนอง<span class="en">Respond</span></div><div style="background:#55595f">กู้คืน<span class="en">Recover</span></div></div></div>
+</div>
+
+<div class="bar">ชุดอ้างอิงหลัก<span class="en">Primary reference set</span></div>
+<div class="ref"><span>ISO 37000</span><span>ISO 31000</span><span>ISO 37301</span><span>ISO 37302</span><span>COSO ICIF</span><span>IIA Global Standards</span><span>NIST CSF 2.0</span><span>EU AI Act</span></div>
+ <div class="th8cta"><div><b>ถ้าบอร์ดถามว่า AI ตัวแรกขององค์กรคุณ คุมด้วยมาตรฐานไหน คุณตอบได้ในหนึ่งนาทีไหม?</b><small>เริ่มด้วยกัน: ผูกหกมาตรฐานกับ use case เดียว · One use case, six standards</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทยตามโครงและสีของ "GRC Standards &amp; Controls" โดย Excellog.Biz · หมายเหตุ EU AI Act เพิ่มโดย TH8<span class="en">Thai version following the layout of Excellog.Biz's original. © Excellog.Biz. EU AI Act note added by TH8.</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Excellog.Biz</p>
+</main>
+
+</body>
+</html>

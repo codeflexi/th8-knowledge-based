@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Production-Ready Agentic AI Architecture · Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 800×1225 portrait, white)
+   centred column: 5 grey rounded boxes (bold title + grey subtitle) joined by short grey arrows
+   purple-tinted rounded frame "Agent orchestration" (purple title) with 3 boxes in a row + full-width strip below
+   3 green-bordered boxes in a row, thin grey connectors from the strip above, middle one connects down
+   grey box Output Guardrails → green box Final response
+   bottom: wide blue-bordered box (blue title) "LangSmith / Datadog / OpenTelemetry" */
+:root { --ink:#1c1f27; --muted:#4e5566; --gb:#8a8f9a; --gf:#eef0f3; --pf:#f4f0fd; --pb:#a78bdc; --pt:#8656d6; --gr:#58b07a; --grf:#e9f6ee; --bb:#6c9de0; --bf:#eef4fd; --bt:#3f7fd6 }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; background:#fff; color:var(--ink); font:14px/1.3 'Google Sans','Prompt',system-ui,sans-serif }
+.th { display:block; font-size:.86em; font-weight:400; color:var(--muted) }
+.page { max-width:800px; margin:0 auto; padding:20px 18px 10px; display:grid; gap:0; justify-items:center }
+.bx { width:min(460px,100%); border:2px solid var(--gb); background:var(--gf); border-radius:14px; padding:12px 14px; text-align:center }
+.bx b { display:block; font-size:clamp(17px,2.6vw,21px); font-weight:700 }
+.bx span { display:block; font-size:clamp(14px,2vw,17px); color:var(--muted); margin-top:2px }
+.bx span .th, .bx b .th { font-size:.8em }
+.ar { width:2px; height:22px; background:var(--gb); position:relative }
+.ar::after { content:""; position:absolute; left:-5px; bottom:-2px; border:6px solid transparent; border-top:7px solid var(--gb) }
+.orch { width:100%; border:2px solid var(--pb); background:var(--pf); border-radius:16px; padding:12px 14px 14px; display:grid; gap:10px; margin-top:0 }
+.orch h3 { margin:0; text-align:center; color:var(--pt); font-size:clamp(17px,2.6vw,21px) } .orch h3 .th { font-size:.72em }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+.ag { border:2px solid var(--pb); background:#ece4fb; border-radius:10px; padding:16px 8px; text-align:center; font-size:clamp(15px,2.2vw,19px) }
+.strip { border:2px solid var(--pb); background:#ece4fb; border-radius:10px; padding:10px; text-align:center; font-size:clamp(14px,2vw,17px) }
+.vl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; width:100% } .vl i { justify-self:center; width:2px; height:24px; background:var(--gb) }
+.gx { border:2px solid var(--gr); background:var(--grf); border-radius:10px; padding:12px 8px; text-align:center }
+.gx b { display:block; font-size:clamp(15px,2.2vw,19px) } .gx span { font-size:clamp(13px,1.9vw,16px); color:var(--muted) }
+.fin { border:2px solid var(--gr); background:var(--grf); border-radius:12px; padding:12px 40px; font-size:clamp(16px,2.4vw,20px); text-align:center }
+.obs { width:100%; border:2px solid var(--bb); background:var(--bf); border-radius:14px; padding:12px; text-align:center; margin-top:26px }
+.obs b { display:block; color:var(--bt); font-size:clamp(16px,2.5vw,20px) } .obs span { font-size:clamp(14px,2vw,17px) }
+.credit { font-size:11.5px; color:var(--muted); text-align:center; margin:14px auto 6px }
+@media (max-width:520px) { .three, .vl { grid-template-columns:minmax(0,1fr) } .vl i:not(:nth-child(2)) { display:none } }
+</style>
+</head>
+<body>
+
+<main class="page">
+ <div class="bx"><b>User / Frontend<span class="th">ผู้ใช้ / หน้าบ้าน</span></b><span>Web application<span class="th">เว็บแอป</span></span></div><div class="ar"></div>
+ <div class="bx"><b>WAF + API Gateway</b><span>Rate limiting, request filtering<span class="th">จำกัดอัตรา กรองคำขอ</span></span></div><div class="ar"></div>
+ <div class="bx"><b>Authentication &amp; Authorization<span class="th">ยืนยันตัวตนและสิทธิ์</span></b><span>OAuth2, JWT, RBAC</span></div><div class="ar"></div>
+ <div class="bx"><b>Input Guardrails<span class="th">ด่านตรวจขาเข้า</span></b><span>PII, prompt injection, validation<span class="th">ข้อมูลส่วนบุคคล การแทรกคำสั่ง ตรวจรูปแบบ</span></span></div><div class="ar"></div>
+ <div class="bx"><b>FastAPI + LangGraph</b><span>State, routing, execution limits<span class="th">สถานะ เส้นทาง ขีดจำกัดการทำงาน</span></span></div><div class="ar"></div>
+ <div class="orch"><h3>Agent orchestration<span class="th">การประสานงาน agent</span></h3>
+  <div class="three"><div class="ag">Planner<span class="th">วางแผน</span></div><div class="ag">Research<span class="th">ค้นข้อมูล</span></div><div class="ag">Validator<span class="th">ตรวจผล</span></div></div>
+  <div class="strip">Tool authorization • Human approval • Budget<span class="th">สิทธิ์ใช้เครื่องมือ • คนอนุมัติ • งบ</span></div></div>
+ <div class="vl"><i></i><i></i><i></i></div>
+ <div class="three" style="width:100%"><div class="gx"><b>Model gateway</b><span>Model routing<span class="th">เลือกเส้นทางโมเดล</span></span></div><div class="gx"><b>RAG / Tools</b><span>Access control<span class="th">คุมสิทธิ์เข้าถึง</span></span></div><div class="gx"><b>Redis / DB</b><span>Cache &amp; state<span class="th">แคชและสถานะ</span></span></div></div>
+ <div class="ar" style="height:30px;background:var(--gb)"></div>
+ <div class="bx"><b>Output Guardrails<span class="th">ด่านตรวจขาออก</span></b><span>Validation, masking, grounding<span class="th">ตรวจความถูกต้อง ปิดข้อมูล ยึดหลักฐาน</span></span></div><div class="ar"></div>
+ <div class="fin">Final response<span class="th">คำตอบสุดท้าย</span></div>
+ <div class="obs"><b>LangSmith / Datadog / OpenTelemetry</b><span>Cross-cutting monitoring, evaluation and auditing<span class="th">เฝ้าดู ประเมิน และตรวจสอบย้อนหลังทั้งเส้น</span></span></div>
+ <p class="credit">ฉบับภาษาไทย–อังกฤษ ตามโครงและสีของภาพ "Designing Production-Ready Agentic AI Architecture" (ผู้เขียนไม่ระบุ) · ทำซ้ำเพื่อการเรียนรู้โดย TH8</p>
+</main>
+
+</body>
+</html>

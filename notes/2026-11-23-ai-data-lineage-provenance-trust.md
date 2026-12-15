@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#ai-governance, #data-lineage, #provenance, #rag, #audit]
-related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-kafka-llm-event-driven-backbone]]
+related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-12-08-data-to-ai-governance-five-upgrades]], [[2026-12-08-how-data-lineage-works-net-revenue]], [[2026-12-13-active-metadata-control-plane]]
 ---
 
 # AI Data Lineage, Provenance และ Trust Controls — รู้ว่าข้อมูลมาจากไหน ผ่านอะไร และเชื่อได้ไหม
@@ -119,6 +119,10 @@ related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-zero-
 - [[2026-11-23-board-questions-architecture-spectrum]] — คำถามบอร์ดข้อ 8 (audit trail จากข้อมูลลูกค้าถึงงบการเงิน) คือเรื่อง lineage โดยตรง
 - [[2026-11-18-six-layers-ai-governance]] — ชั้นข้อมูลในกรอบ AI governance
 - [[2026-11-23-kafka-llm-event-driven-backbone]] — event sourcing และ topic doc.ingest คือแหล่ง lineage ของข้อมูล AI
+- [[2026-12-08-data-governance-14-capabilities-connected]] — ช่อง 4 lineage ขยายไปถึงข้อมูลของโมเดล
+- [[2026-12-08-data-to-ai-governance-five-upgrades]] — provenance ละเอียดกว่า
+- [[2026-12-08-how-data-lineage-works-net-revenue]] — ภาพนี้คือ lineage พื้นฐานของ KPI โน้ตนั้นขยายไปถึงหลักฐานความน่าเชื่อถือสำหรับ AI
+- [[2026-12-13-active-metadata-control-plane]] — lineage และ provenance สำหรับ AI
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

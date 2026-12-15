@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<title>งานข้อมูลไม่ตาย แต่ย้ายที่</title>
+<meta name="claude:search" content="อนาคต data analytics งานข้อมูล semantic layer self-service AI ทักษะนักวิเคราะห์ Alex The Analyst">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: the work moves from tools to business; a question loop in a hospital shows why self-service AI creates more questions */
+:root { --bg:#fafaf8; --paper:#ffffff; --ink:#121212; --muted:#55595f; --rule:#e3e1dc;
+  --a:#121212; --a-soft:#efeee9; --b:#b26a00; --b-soft:#f8ecd9; --c:#55595f; --c-soft:#eef0f3;
+  --alert:#d7262e; --alert-soft:#fbe7e7 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141414; --paper:#1d1d1d; --ink:#f2f2f0; --muted:#a7abb1; --rule:#333;
+  --a:#f2f2f0; --a-soft:#262626; --b:#e0a24a; --b-soft:#33281a; --c:#a7abb1; --c-soft:#24272b;
+  --alert:#ff5a60; --alert-soft:#3a1d1e; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141414; --paper:#1d1d1d; --ink:#f2f2f0; --muted:#a7abb1; --rule:#333;
+  --a:#f2f2f0; --a-soft:#262626; --b:#e0a24a; --b-soft:#33281a; --c:#a7abb1; --c-soft:#24272b;
+  --alert:#ff5a60; --alert-soft:#3a1d1e; color-scheme: dark; }
+.en { display:block; font-size:14px; color:var(--muted); font-weight:400; margin-top:2px }
+/* signature: question loop */
+.loop { display:grid; grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr; align-items:stretch; margin-top:22px }
+.node { border:1.5px solid var(--ink); border-radius:14px; background:var(--paper); padding:14px; display:grid; gap:6px; align-content:start }
+.node .k { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.node b { font-size:17px }
+.node p { font-size:14px; color:var(--muted); margin:0 }
+.node.hot { border-color:var(--alert); background:var(--alert-soft) }
+.node.hot b { color:var(--alert) }
+.node.fix { border-color:var(--b); background:var(--b-soft) }
+.node.fix b { color:var(--b) }
+.arr { display:flex; align-items:center; justify-content:center; color:var(--muted) }
+.arr .ms { font-size:22px }
+.mismatch { display:grid; grid-template-columns:1fr auto 1fr; gap:6px; align-items:center; font-size:13px; margin-top:4px }
+.mismatch span { background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:4px 6px; text-align:center }
+.mismatch i { font-style:normal; font-weight:700; color:var(--alert); font-size:18px }
+.back { margin-top:10px; font-size:14px; color:var(--alert); display:flex; gap:6px; align-items:center; font-weight:600 }
+.back .ms { font-size:18px }
+/* shift table */
+.shift td:first-child { color:var(--muted) }
+.shift td:nth-child(2) { font-weight:600 }
+.shift td:nth-child(2) .ms { font-size:16px; color:var(--b); vertical-align:-3px; margin-right:4px }
+/* skills ledger */
+.skills { list-style:none; margin:0; padding:0; display:grid }
+.skills li { display:grid; grid-template-columns:44px 1fr 1.4fr; gap:14px; padding:14px 0; border-top:1px solid var(--rule); align-items:baseline }
+.skills li:last-child { border-bottom:1px solid var(--rule) }
+.skills .no { font-size:22px; font-weight:700; color:var(--b) }
+.skills b { font-size:17px }
+.skills p { margin:0; font-size:15px; color:var(--muted) }
+.skills li.key .no { color:var(--alert) }
+.hire { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:18px; border:1.5px solid var(--ink); border-radius:14px; overflow:hidden }
+.hire div { padding:16px; background:var(--paper); display:grid; gap:6px; border-left:1.5px solid var(--ink) }
+.hire div:first-child { border-left:0 }
+.hire b { font-size:17px }
+.hire p { margin:0; font-size:14px; color:var(--muted) }
+/* tools to scale */
+.scale { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+.scale .panel { padding:18px; display:grid; gap:12px; align-content:start }
+.blocks { display:flex; gap:6px; flex-wrap:wrap }
+.blocks i { width:44px; height:44px; border-radius:8px; background:var(--c-soft); border:1.5px solid var(--c) }
+.blocks.two i { width:100px; background:var(--b-soft); border-color:var(--b) }
+.scale .big { font-size:26px; font-weight:700 }
+.scale .lbl { font-size:14px; color:var(--muted) }
+@media (max-width:900px){
+  .loop { grid-template-columns:1fr; gap:6px }
+  .arr .ms { transform:rotate(90deg) }
+  .hire { grid-template-columns:1fr }
+  .hire div { border-left:0; border-top:1.5px solid var(--ink) }
+  .hire div:first-child { border-top:0 }
+  .scale { grid-template-columns:1fr }
+}
+@media (max-width:640px){
+  .shift thead { display:none }
+  .shift tr { display:grid; gap:4px; padding:10px 0; border-top:1px solid var(--rule) }
+  .shift td { border:0; padding:0 }
+  .shift td:nth-child(1)::before { content:"เดิม: " }
+  .shift td:nth-child(2)::before { content:"ต่อไป: "; color:var(--muted); font-weight:400 }
+  .skills li { grid-template-columns:36px 1fr; }
+  .skills li p { grid-column:2 }
+}
+</style>
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">อาชีพสายข้อมูล · ถอดจากคลิปของ Alex The Analyst</p>
+  <h1>งานวิเคราะห์ข้อมูลไม่ตาย แต่ย้ายจากเครื่องมือไปหาธุรกิจ</h1>
+  <p class="lead">AI ทำ dashboard และเขียน SQL ได้มากขึ้น งานที่มีค่าขึ้นคือรู้ธุรกิจ นิยามตัวเลขให้ทุกฝ่ายใช้ตรงกัน และตรวจว่าสิ่งที่ AI ตอบถูกไหม<span class="en">Data analytics is not dying, but it is changing.</span></p>
+  <div class="loop" role="img" aria-label="หัวหน้าแผนกถาม AI เอง ได้ตัวเลขที่ไม่ตรงกับฝ่ายการเงิน คำถามจึงกลับมาที่ทีมข้อมูล ทางแก้คือนิยามตัวเลขกลาง">
+    <div class="node"><span class="k">1 · self-service</span><b>หัวหน้าแผนกถาม AI เอง</b><p>โรงพยาบาลเปิดให้ถามข้อมูลได้โดยไม่ต้องรอทีม</p></div>
+    <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+    <div class="node hot"><span class="k">2 · mismatch</span><b>ตัวเลขไม่ตรงกัน</b>
+      <div class="mismatch"><span>อัตราครองเตียง<br>ที่ AI ตอบ</span><i>≠</i><span>อัตราครองเตียง<br>ของฝ่ายการเงิน</span></div></div>
+    <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+    <div class="node"><span class="k">3 · more questions</span><b>คำถามกลับมาที่ทีมข้อมูล</b><p>"ทำไมยอดผู้ป่วยนอกเมื่อวานกับวันนี้ไม่ตรงกัน"</p></div>
+    <div class="arr"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+    <div class="node fix"><span class="k">4 · semantic layer</span><b>นิยามตัวเลขกลาง</b><p>ทุกฝ่ายและ AI นับแบบเดียวกัน</p></div>
+  </div>
+  <p class="back"><span class="ms" aria-hidden="true">replay</span>ยิ่งถาม AI มาก ทีมข้อมูลยิ่งได้คำถาม "ทำไมไม่ตรงกัน" มาก ไม่ใช่น้อยลง</p>
+  <p class="cap">ฉากโรงพยาบาลเอกชนเป็นตัวอย่างสมมติ <span class="tag">ตัวอย่าง</span></p>
+</section>
+
+<section>
+  <h2>1 · งานเปลี่ยน ไม่ตาย<span class="en">Less pure reporting, more domain knowledge</span></h2>
+  <p class="sub">ทีมไม่ต้องการคนทำ dashboard เพิ่ม แต่ต้องการคนที่นิยาม "อัตราครองเตียง" ให้แพทย์และฝ่ายการเงินใช้ตรงกัน</p>
+  <div class="panel scroll">
+    <table class="t shift">
+      <thead><tr><th>เดิม</th><th>ทิศทางตามผู้พูด</th></tr></thead>
+      <tbody>
+        <tr><td>จ้างเพราะรู้เครื่องมือ ("รู้ Power BI")</td><td><span class="ms" aria-hidden="true">east</span>จ้างเพราะรู้ธุรกิจ และใช้เครื่องมือได้</td></tr>
+        <tr><td>สอบ SQL เป็นหลัก</td><td><span class="ms" aria-hidden="true">east</span>ถามเหตุผล: ทำไมต้อง join แบบนี้</td></tr>
+        <tr><td>ดูแลชิ้นเดียว (คนทำ dashboard)</td><td><span class="ms" aria-hidden="true">east</span>ดูแลข้อมูลตั้งแต่รับเข้าจนถึงผู้ใช้</td></tr>
+        <tr><td>ทีมใหญ่ มีน้องใหม่หลายคน</td><td><span class="ms" aria-hidden="true">east</span>ทีมเล็กลงและอาวุโสขึ้น</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">ผลข้างเคียงที่ผู้พูดเตือน: junior pipeline gap น้องใหม่มีที่ฝึกงานกับรุ่นพี่น้อยลง และเรียนรู้ธุรกิจได้น้อยลง</p>
+</section>
+
+<section>
+  <h2>2 · ทักษะ 3–5 ปีข้างหน้า<span class="en">Tools still matter, but they are not what you sell</span></h2>
+  <p class="sub">AI เขียน join ระหว่างตารางนัดหมายกับตารางเรียกเก็บเงินผิด คนที่รู้ SQL เห็นทันที คนที่ไม่รู้ก็ส่งต่อไปทั้งอย่างนั้น</p>
+  <ol class="skills">
+    <li class="key"><span class="no num">1</span><b>SQL</b><p>ยังต้องเก่ง เพื่อดูออกทันทีว่า AI เขียนผิด</p></li>
+    <li class="key"><span class="no num">2</span><b>Data modeling + semantic layer</b><p>งานที่ผู้พูดบอกว่ามีค่าขึ้นที่สุด: นิยามตัวเลขกลาง</p></li>
+    <li><span class="no num">3</span><b>AI ในงานประจำวัน</b><p>ใช้ AI ในงานจริง ไม่ใช่แค่ลองเล่น</p></li>
+    <li><span class="no num">4</span><b>Business knowledge</b><p>รู้ธุรกิจที่ตัวเองทำข้อมูลอยู่ให้ลึก</p></li>
+    <li><span class="no num">5</span><b>Cloud และ modern data stack</b><p>เข้าใจเครื่องมือข้อมูลยุคคลาวด์ แม้บริษัทเล็กก็เริ่มย้ายมา</p></li>
+  </ol>
+  <h3 style="margin-top:26px">ผู้จ้างมองหาอะไร<span class="en">What hiring managers look for</span></h3>
+  <div class="hire">
+    <div><b>Thought process</b><p>ถามว่าทำไมต้อง join มากกว่าถามว่าเขียน join เป็นไหม</p></div>
+    <div><b>Domain &gt; tool</b><p>ความรู้ธุรกิจสำคัญกว่าความรู้เครื่องมือ</p></div>
+    <div><b>Own the process</b><p>ดูแลข้อมูลได้ตั้งแต่ต้นจนจบ</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · เครื่องมือน้อยลง คำถามมากขึ้น<span class="en">Fewer tools, more questions</span></h2>
+  <p class="sub">งานไปรวมอยู่บนแพลตฟอร์มเดียวมากขึ้น และ self-service ผ่าน AI สร้างคำถามเพิ่ม ไม่ได้ลดงาน</p>
+  <div class="scale">
+    <div class="panel"><span class="lbl">เดิม</span><span class="big num">6–7 เครื่องมือ</span><div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="lbl">รับข้อมูล ล้าง ทำงานอัตโนมัติ ทำ dashboard แยกกัน license แยกกัน</span></div>
+    <div class="panel"><span class="lbl">ทิศทางตามผู้พูด</span><span class="big num">1–2 แพลตฟอร์ม</span><div class="blocks two" aria-hidden="true"><i></i><i></i></div><span class="lbl">All-in-one data platform เช่น Databricks, Microsoft Fabric</span></div>
+  </div>
+  <p class="cap">ตัวอย่าง self-service ที่ผู้พูดยก: Databricks One (ตอนนี้ชื่อ Genie One) และ BigQuery Data Canvas · ความเห็นที่ผู้พูดยอมรับว่าถูกแย้งมากที่สุด: BI แยกอย่าง Power BI และ Tableau จะค่อย ๆ เสียความโดดเด่น <span class="tag">ความเห็นผู้พูด</span></p>
+</section>
+
+<section>
+  <h2>ระวังก่อนเอาไปเล่าต่อ<span class="en">Before you repeat it</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">record_voice_over</span>ความเห็นของคนคนเดียว</span>ไม่มีข้อมูลสำรวจตลาดแรงงานรองรับ และผู้พูดขายคอร์สกับแพลตฟอร์มฝึกสัมภาษณ์</div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync</span>ชื่อผลิตภัณฑ์เปลี่ยนเร็ว</span>Databricks One เปิดตัว มิ.ย. 2025 ตอนนี้เปลี่ยนชื่อเป็น Genie One แล้ว</div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">shield</span>คลิปไม่พูดเรื่อง governance</span>สิทธิ์การเข้าถึงและการตรวจคำตอบของ AI ที่ถามข้อมูลเอง สำคัญมากในโรงพยาบาล (ความเห็นผู้สรุป)</div>
+  </div>
+</section>
+
+<section>
+  <h2>ทำพรุ่งนี้<span class="en">One small first step</span></h2>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>นิยามตัวชี้วัดกลางหนึ่งหน้า · One shared metric definition</h3>
+    <div class="fields">
+      <div class="fd"><span>ตัวชี้วัด</span>เลือกหนึ่งตัวที่สองฝ่ายนับไม่ตรงกัน เช่น อัตราครองเตียง</div>
+      <div class="fd"><span>นิยาม</span>นับอะไร ตัดอะไรออก ช่วงเวลาไหน มาจากตารางไหน</div>
+      <div class="fd"><span>เจ้าของ</span>ให้เจ้าของทั้งสองฝ่ายรับรอง</div>
+      <div class="fd"><span>วัดผล</span>จำนวนคำถาม "ทำไมไม่ตรงกัน" ต่อเดือน (ต้องวัดก่อน)</div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">คุณรู้ธุรกิจที่คุณทำข้อมูลอยู่ลึกแค่ไหน</p>
+  <p class="src">ที่มา: Alex Freberg (Alex The Analyst), "The Future of Data Analytics" (YouTube, 10 พ.ย. 2026) · ตรวจข้อเท็จจริงกับเอกสารของ Databricks และ Google Cloud · ฉากโรงพยาบาลเป็นตัวอย่างสมมติ</p>
+</section>
+
+</main>

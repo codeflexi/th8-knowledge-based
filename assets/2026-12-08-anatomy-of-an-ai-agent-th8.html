@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กายวิภาคของ AI agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "The Anatomy of an AI Agent", author not named):
+   canvas white, ~1200x1200, yellow #d7262e accent, black ink, dashed grey boxes with tab titles.
+   top-left box MEMORY "context + long-term store": ctx (short-term) bar 5/6 → compact → long-term cylinder (vector / KB / files) → top-k.
+   top-right box TOOLS "function call → exec → observation": chips search · code · files; line {name,args} → dispatch → exec → result.
+   centre: big circle "the agent loop" with Perceive (left) → LLM reasons + plans (top; plan · reflect) → Act (right) → Observe (bottom); centre label Brain.
+     beside circle: "final answer (no tool call)" exit and "stop: done · max iters · budget".
+   dashed edges: context (Memory → Perceive), store (Observe → long-term), invoke (Act → Tools), result (Tools → Observe), gate (Act → Guardrails).
+   bottom box GUARDRAILS "every action passes through a policy gate": action → ◇validate → ◇scope → ◇budget → run; each diamond has ✕ reject below. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --ink:#121212; --y:#d7262e; --yt:#fdeced; --gy:#5b5b5b; --ln:#e2e2e2; --bg:#ffffff; --pa:#fafafa; --rd:#d7262e; --rdt:#fdeced; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1180px; gap: 18px; }
+.top { text-align: center; }
+.top h1 { font-size: 38px; font-weight: 800; letter-spacing: -.01em; }
+.top h1 mark { background: var(--y); color: var(--ink); padding: 0 8px; border-radius: 6px; }
+.top p { color: var(--gy); margin-top: 6px; font-size: 15px; }
+.mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0; }
+.an { display: grid; grid-template-columns: 1fr 1.15fr 1fr; grid-template-rows: auto auto auto auto; gap: 14px 20px; align-items: start; }
+.bx { border: 2px dashed var(--ln); border-radius: 16px; padding: 30px 16px 16px; position: relative; background: var(--bg); }
+.bx > .tab { position: absolute; top: -14px; left: 16px; background: var(--ink); color: #ffffff; font-weight: 700; font-size: 13px; letter-spacing: .08em; padding: 4px 12px; border-radius: 8px; display: flex; gap: 6px; align-items: center; }
+.bx > .tab .ms { font-size: 17px; color: var(--y); }
+.bx > .sub { font-size: 13px; color: var(--gy); margin-bottom: 12px; }
+.bx > .sub .en { display: inline; margin-left: 4px; }
+.mem { grid-column: 1; grid-row: 1 / span 2; }
+.tools { grid-column: 3; grid-row: 1 / span 2; }
+.loopw { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 12px; justify-items: center; }
+.gate { grid-column: 1 / -1; grid-row: 5; }
+/* memory */
+.ctx { display: flex; gap: 10px; align-items: center; }
+.bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; flex: 1; height: 22px; }
+.bar i { border: 1.5px solid var(--ink); border-radius: 4px; }
+.bar i.f { background: var(--y); }
+.lab { font-size: 12.5px; color: var(--gy); }
+.lab b { color: var(--ink); font-weight: 600; }
+.arrowline { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--gy); margin: 10px 0; }
+.arrowline .ms { font-size: 18px; color: var(--ink); }
+.cyl { display: flex; gap: 12px; align-items: center; }
+.cyl .db { width: 64px; height: 74px; flex: none; position: relative; border: 2px solid var(--ink); border-top: none; border-radius: 0 0 32px 32px / 0 0 12px 12px; background: var(--yt); margin-top: 12px; }
+.cyl .db::before { content: ""; position: absolute; left: -2px; right: -2px; top: -12px; height: 24px; border: 2px solid var(--ink); border-radius: 50%; background: var(--y); }
+.chip { display: inline-block; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; background: var(--bg); }
+.chip.y { background: var(--y); }
+/* tools */
+.flow3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.flow3 .chip { font-weight: 600; }
+.flow3 .ms { font-size: 18px; }
+.tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.tl div { border: 1.5px solid var(--ink); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 13px; font-weight: 600; }
+.tl .ms { display: block; margin: 0 auto 4px; font-size: 26px; }
+.tl .en { font-weight: 400; color: var(--gy); opacity: 1; }
+.code { background: var(--pa); border: 1.5px solid var(--ln); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.code .ms { font-size: 16px; color: var(--gy); }
+/* edges */
+.edge { font-size: 12.5px; color: var(--gy); display: flex; align-items: center; gap: 6px; border-top: 2px dashed var(--ink); padding-top: 6px; }
+.edge b { color: var(--ink); font-weight: 700; }
+.edge .ms { font-size: 18px; color: var(--ink); }
+.eL { grid-column: 1; grid-row: 3; display: grid; gap: 10px; }
+.eR { grid-column: 3; grid-row: 3; display: grid; gap: 10px; }
+.eR .edge { justify-content: flex-end; text-align: right; }
+.eG { grid-column: 2; grid-row: 4; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 12.5px; color: var(--gy); }
+.eG::before { content: ""; height: 30px; border-left: 2px dashed var(--ink); }
+.eG b { color: var(--ink); }
+/* loop */
+.lt { font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.lt .en { display: inline; margin-left: 4px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--gy); opacity: 1; }
+.ring { position: relative; width: min(100%, 400px); aspect-ratio: 1; }
+.ring::before { content: ""; position: absolute; inset: 11%; border: 6px solid var(--y); border-radius: 50%; }
+.core { position: absolute; inset: 34%; border-radius: 50%; background: var(--ink); color: #ffffff; display: grid; place-content: center; text-align: center; font-size: 13px; line-height: 1.25; }
+.core .ms { font-size: 30px; color: var(--y); margin: 0 auto 2px; }
+.core .en { color: rgba(255,255,255,.78); opacity: 1; }
+.st { position: absolute; background: var(--bg); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 10px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.25; width: 40%; }
+.st .en { font-weight: 400; color: var(--gy); opacity: 1; font-size: 11px; }
+.st.n { top: 0; left: 30%; background: var(--y); }
+.st.e { top: 42%; right: 0; width: 28%; }
+.st.s { bottom: 2%; left: 30%; }
+.st.w { top: 42%; left: 0; width: 28%; }
+.st small { display: block; font-size: 11px; font-weight: 400; color: var(--ink); }
+.dir { position: absolute; font-size: 22px; color: var(--ink); }
+.dir.ne { top: 17%; right: 17%; transform: rotate(45deg); }
+.dir.se { bottom: 19%; right: 17%; transform: rotate(135deg); }
+.dir.sw { bottom: 19%; left: 17%; transform: rotate(225deg); }
+.dir.nw { top: 17%; left: 17%; transform: rotate(315deg); }
+.exits { display: grid; gap: 8px; width: 100%; max-width: 400px; }
+.exits div { display: flex; gap: 8px; align-items: center; font-size: 13px; border: 1.5px solid var(--ink); border-radius: 10px; padding: 7px 10px; }
+.exits .ms { font-size: 20px; }
+.exits .en { display: inline; color: var(--gy); opacity: 1; margin-left: 4px; }
+/* guardrails */
+.pipe { display: grid; grid-template-columns: auto 26px 1fr 26px 1fr 26px 1fr 26px auto; align-items: start; gap: 0 4px; }
+.pipe .ar { text-align: center; padding-top: 22px; }
+.pipe .ar .ms { font-size: 22px; }
+.act, .run { border: 2px solid var(--ink); border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 14px; text-align: center; margin-top: 6px; }
+.act .en, .run .en { font-weight: 400; color: var(--gy); opacity: 1; font-size: 11.5px; }
+.run { background: var(--y); }
+.dm { display: grid; justify-items: center; gap: 6px; }
+.dm .d { width: 58px; height: 58px; transform: rotate(45deg); border: 2px solid var(--ink); background: var(--yt); border-radius: 6px; display: grid; place-items: center; }
+.dm .d .ms { transform: rotate(-45deg); font-size: 22px; }
+.dm b { font-size: 13.5px; text-align: center; line-height: 1.25; }
+.dm b .en { font-weight: 400; color: var(--gy); opacity: 1; font-size: 11.5px; }
+.dm .rj { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--rd); font-weight: 700; border: 1.5px solid var(--rd); background: var(--rdt); border-radius: 999px; padding: 1px 9px; }
+.dm .rj .ms { font-size: 15px; }
+.dm .rjl { font-size: 11.5px; color: var(--gy); text-align: center; }
+.close { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.close p { padding: 12px 14px 0; font-size: 14px; font-weight: 600; }
+.close p + p { border-left: 1px solid var(--ln); }
+.close .en { font-weight: 400; color: var(--gy); opacity: 1; }
+.big { text-align: center; font-size: 22px; font-weight: 800; }
+.big mark { background: var(--y); padding: 0 6px; border-radius: 4px; color: var(--ink); }
+.big .en { font-size: 14px; font-weight: 400; color: var(--gy); opacity: 1; margin-top: 4px; }
+.credit { color: var(--gy); }
+@media (max-width: 1000px) {
+  .an { grid-template-columns: 1fr; }
+  .mem, .tools, .loopw, .gate, .eL, .eR, .eG { grid-column: 1; grid-row: auto; }
+  .loopw { order: -1; }
+  .eG { display: none; }
+  .pipe { grid-template-columns: 1fr; gap: 8px; }
+  .pipe .ar { padding-top: 0; }
+  .pipe .ar .ms { transform: rotate(90deg); }
+  .close { grid-template-columns: 1fr; }
+  .close p + p { border-left: none; }
+  .top h1 { font-size: 28px; }
+  .st { font-size: 12px; padding: 4px 6px; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.st.n,.run,.chip.y,.top h1 mark,.big mark{color:#fff}.st.n .en,.st.n small,.run .en{color:rgba(255,255,255,.88)}.core .ms{color:#fff}.bx>.tab .ms{color:#fff}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="top">
+  <h1>กายวิภาคของ <mark>AI agent</mark></h1>
+  <p>The Anatomy of an AI Agent · วงคิดที่ห่อด้วยความจำ เครื่องมือ และด่านตรวจ · LLM เป็นแค่สมอง</p>
+</header>
+
+<div class="an">
+  <section class="bx mem">
+    <span class="tab"><span class="ms" aria-hidden="true">memory</span>MEMORY · ความจำ</span>
+    <p class="sub">context + ที่เก็บระยะยาว<span class="en">context + long-term store</span></p>
+    <div class="lab"><b>ctx</b> ระยะสั้น (short-term) · ใช้ไป 5/6</div>
+    <div class="ctx"><div class="bar"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div><span class="chip mono">5/6</span></div>
+    <div class="arrowline"><span class="ms" aria-hidden="true">south</span><span><b>ย่อเมื่อใกล้เต็ม</b> · compact</span></div>
+    <div class="cyl"><span class="db" aria-hidden="true"></span><div><b>ความจำระยะยาว</b><span class="en">long-term · vector / KB / files</span><div style="margin-top:6px"><span class="chip y mono">top-k</span> <span class="lab">ดึงเฉพาะที่เกี่ยว</span></div></div></div>
+  </section>
+
+  <section class="loopw">
+    <p class="lt">วงคิดของ agent<span class="en">the agent loop</span></p>
+    <div class="ring">
+      <div class="st n">LLM คิดและวางแผน<span class="en">reasons + plans</span><small>plan · reflect</small></div>
+      <div class="st e">ลงมือ<span class="en">Act</span></div>
+      <div class="st s">สังเกตผล<span class="en">Observe</span></div>
+      <div class="st w">รับรู้<span class="en">Perceive</span></div>
+      <span class="ms dir ne" aria-hidden="true">arrow_upward</span>
+      <span class="ms dir se" aria-hidden="true">arrow_upward</span>
+      <span class="ms dir sw" aria-hidden="true">arrow_upward</span>
+      <span class="ms dir nw" aria-hidden="true">arrow_upward</span>
+      <div class="core"><span class="ms" aria-hidden="true">psychology</span>สมอง<span class="en">Brain</span></div>
+    </div>
+    <div class="exits">
+      <div><span class="ms" aria-hidden="true">flag</span><span><b>คำตอบสุดท้าย</b> ไม่เรียกเครื่องมือแล้ว<span class="en">final answer (no tool call)</span></span></div>
+      <div><span class="ms" aria-hidden="true">block</span><span><b>หยุด:</b> เสร็จ · ครบรอบ · หมดงบ<span class="en">stop: done · max iters · budget</span></span></div>
+    </div>
+  </section>
+
+  <section class="bx tools">
+    <span class="tab"><span class="ms" aria-hidden="true">build</span>TOOLS · เครื่องมือ</span>
+    <div class="flow3"><span class="chip">เรียกฟังก์ชัน</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip">ทำงาน</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip y">ผลที่สังเกต</span></div>
+    <p class="lab" style="margin-top:4px">function call → exec → observation</p>
+    <div class="tl">
+      <div><span class="ms" aria-hidden="true">search</span>ค้นหา<span class="en">search</span></div>
+      <div><span class="ms" aria-hidden="true">code</span>รันโค้ด<span class="en">code</span></div>
+      <div><span class="ms" aria-hidden="true">description</span>ไฟล์<span class="en">files</span></div>
+    </div>
+    <div class="code mono">{ name, args }<span class="ms" aria-hidden="true">arrow_forward</span>dispatch<span class="ms" aria-hidden="true">arrow_forward</span>exec<span class="ms" aria-hidden="true">arrow_forward</span>result</div>
+  </section>
+
+  <div class="eL">
+    <div class="edge"><b>context</b> ความจำส่งเข้า "รับรู้"<span class="ms" aria-hidden="true">arrow_forward</span></div>
+    <div class="edge"><span class="ms" aria-hidden="true">arrow_back</span><b>store</b> เก็บสิ่งที่สังเกตกลับไปความจำยาว</div>
+  </div>
+  <div class="eR">
+    <div class="edge"><span class="ms" aria-hidden="true">arrow_forward</span><b>invoke</b> "ลงมือ" เรียกเครื่องมือ</div>
+    <div class="edge"><b>result</b> ผลกลับไป "สังเกตผล"<span class="ms" aria-hidden="true">arrow_back</span></div>
+  </div>
+  <div class="eG"><b>gate</b> ทุกการลงมือส่งเข้าด่าน</div>
+
+  <section class="bx gate">
+    <span class="tab"><span class="ms" aria-hidden="true">shield</span>GUARDRAILS · ด่านตรวจ</span>
+    <p class="sub">ทุกการกระทำต้องผ่านด่านนโยบาย<span class="en">every action passes through a policy gate</span></p>
+    <div class="pipe">
+      <div class="act">การกระทำ<span class="en">action</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="dm"><span class="d"><span class="ms" aria-hidden="true">rule</span></span><b>รูปแบบถูกไหม<span class="en">validate</span></b><span class="rj"><span class="ms" aria-hidden="true">close</span>reject</span><span class="rjl">ไม่ผ่าน ปฏิเสธก่อนทำ</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="dm"><span class="d"><span class="ms" aria-hidden="true">fence</span></span><b>อยู่ในขอบเขตไหม<span class="en">scope</span></b><span class="rj"><span class="ms" aria-hidden="true">close</span>reject</span><span class="rjl">นอกขอบเขต ปฏิเสธ</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="dm"><span class="d"><span class="ms" aria-hidden="true">savings</span></span><b>งบพอไหม<span class="en">budget</span></b><span class="rj"><span class="ms" aria-hidden="true">close</span>reject</span><span class="rjl">เกินงบ ปฏิเสธ</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="run">ทำได้<span class="en">run</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="close">
+  <p>ไม่มีความจำ agent ลืม<span class="en">Skip memory and the agent forgets.</span></p>
+  <p>ไม่มีเครื่องมือ ได้แค่พูด<span class="en">Skip tools and it can only talk.</span></p>
+  <p>ไม่มีด่าน การกระทำไม่มีใครตรวจ<span class="en">Skip the gate and nothing checks its actions.</span></p>
+</div>
+<p class="big">วงคือที่ agent <mark>คิด</mark> · ด่านคือที่ทำให้มัน<mark>ปลอดภัย</mark><span class="en">The loop is where the agent thinks. The gate is where it's kept safe.</span></p>
+
+ <div class="th8cta"><div><b>agent ของเราตอนนี้ มีเงื่อนไขหยุด และด่านตรวจก่อนลงมือแล้วหรือยัง?</b><small>เริ่มด้วยกัน: เขียนเงื่อนไขหยุด ด่านตรวจ และสิ่งที่เก็บกลับ ของ agent หนึ่งตัว · Write down one agent's stop conditions, gates and what it stores back</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "The Anatomy of an AI Agent" โดยผู้เขียนไม่ระบุในภาพ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

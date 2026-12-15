@@ -1,7 +1,7 @@
 ---
 title: Hub — Enterprise Architecture
 type: hub
-updated: 2026-12-04
+updated: 2026-12-15
 tags: [#hub, #enterprise-architecture]
 ---
 
@@ -97,6 +97,21 @@ EA ที่ได้ผลมี 4 ชิ้นต่อกัน (ความ
 - [[2026-12-04-capability-based-budgeting]] — Capability-Based Budgeting — เชื่อมกลยุทธ์กับงบด้วย capability
 - [[2026-12-04-ai-enabled-ea-practice]] — AI ใน EA practice: workflow ครบวง · agent เฉพาะทาง · digital twin 7 ชั้น
 - [[2026-12-04-manufacturing-ea-ai-agents]] — EA โรงงานผลิต + AI agent: Why-What-How · Applications & Fit · ร่าง capability L1–L4
+- [[2026-12-08-ea-capability-orbit]] — EA Capability Orbit: EA เป็นวินัยการตัดสินใจระดับองค์กร ไม่ใช่วินัยเทคโนโลยี
+- [[2026-12-08-industry4-ai-ea-scales]] — AI ใน Industry 4.0 ขยายได้เพราะชั้น EA: สี่ชั้น วงห้าจังหวะ ห้าคำถามผู้บริหาร
+- [[2026-12-08-how-to-explain-it-five-domains]] — อธิบาย IT ให้ผู้บริหาร: ห้าวง ห้าคำถาม และพูดเป็นผลธุรกิจ
+- [[2026-12-08-three-levels-of-change]] — Three Levels of Change: วินิจฉัยก่อนว่าต้องเปลี่ยนระดับไหน แต่ละระดับใช้เงิน คน และตัวชี้วัดต่างกัน
+- [[2026-12-08-architecting-artefact-to-capability]] — จาก artefact สู่ capability: 16 artefact คู่กับการตัดสินใจ · วัดทีม EA จากผล ไม่ใช่จำนวนเอกสาร
+- [[2026-12-13-bizbok-vs-togaf-for-business-analyst]] — **BIZBOK vs TOGAF สำหรับ BA:** สองแผนที่ที่ใช้คู่กัน ตัวอย่าง AI อนุมัติเครดิต
+- [[2026-12-13-architecture-governance-folklore-to-living-map]] — **Architecture governance จาก folklore สู่แผนที่ที่ถามได้:** ADM + stage boundary
+- [[2026-12-13-togaf-adm-cycle]] — TOGAF ADM — วงจร EA ที่มี requirements อยู่กลาง
+- [[2026-12-13-business-service-design-methodologies]] — ออกแบบบริการธุรกิจ 12 วิธี — เลือกหรือผสมตามสถานการณ์
+- [[2026-12-13-value-stream-in-enterprise-architecture]] — Value stream ใน EA — จากความต้องการลูกค้าถึงคุณค่า
+- [[2026-12-13-five-common-ea-mistakes]] — ห้าความผิดพลาดของ EA — จากเอกสารสู่คุณค่า
+- [[2026-12-13-technical-leadership-to-enterprise-influence]] — จาก technical leadership สู่ enterprise influence
+- [[2026-12-14-growth-without-architecture]] — EA เป็นผังเมือง: 7 แรงผลัก · 6 บล็อก · ออกแบบเพื่อการเปลี่ยนแปลง
+- [[2026-12-15-grc-standards-and-controls]] — GRC standards & controls: หกมาตรฐานตอบหกคำถาม และวิธีร้อยเข้ากับการตัดสินใจประจำวัน
+- [[2026-12-15-erp-to-erx]] — From ERP to ERX — จากระบบที่บันทึกสู่ระบบที่ลงมือ (Gartner ERX)
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Business capability]] · [[glossary#Technical maturity]] · [[glossary#Enterprise coherence]] · [[glossary#Shared enterprise foundations]] · [[glossary#Local vs enterprise optimization]] · [[glossary#KPI evidence]] · [[glossary#Business capability architecture]] · [[glossary#Capability heatmap]] · [[glossary#Economics of transformation]] · [[glossary#Enterprise Architect vs Solution Architect]] · [[glossary#Governance as a Service / Shift-left]] · [[glossary#Gold layer]] · [[glossary#Semantic model]] · [[glossary#Data mesh]] · [[glossary#Federated governance]] · [[glossary#Architecture Review Board (ARB)]] · [[glossary#Architecture Decision Record (ADR)]] · [[glossary#Idempotency]] · [[glossary#Saga / Compensating transaction]]

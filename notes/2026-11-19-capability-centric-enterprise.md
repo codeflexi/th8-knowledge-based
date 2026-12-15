@@ -5,14 +5,18 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#business-capability, #enterprise-architecture, #capability-architecture, #AI-investment, #operating-model]
-related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-02-ea-reference-model-smart-manufacturing]]
+related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-18-enterprise-ai-platform-before-use-cases]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-13-aieaf-six-layer-framework]], [[2026-12-13-operating-models-over-org-charts]]
 ---
 
 # Capability-centric — เทคโนโลยีช่วยให้ทำได้ดีขึ้น แต่ capability คือสิ่งที่สร้างมูลค่า
 
-**Infographic:** [capability-centric-enterprise.html](../assets/capability-centric-enterprise.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic (ฉบับเดิม ไทยล้วน):** [capability-centric-enterprise.html](../assets/capability-centric-enterprise.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica:** [capability-centric-enterprise-replica.html](../assets/capability-centric-enterprise-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica (ฉบับเดิม ไทยล้วน):** [capability-centric-enterprise-replica.html](../assets/capability-centric-enterprise-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Replica TH8 theme:** [2026-12-13-capability-centric-th8.html](../assets/2026-12-13-capability-centric-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DYqu5FwtkQHG2MgPbvgkGN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Infographic:** [2026-12-13-capability-centric-infographic.html](../assets/2026-12-13-capability-centric-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VZzZBzTHZmMddsPUVRcYXG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว
@@ -151,6 +155,8 @@ related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-deci
 - [[2026-11-20-capability-based-initiative-roadmap]] — เหตุผลว่าทำไมลงทุนที่ capability ไม่ใช่เครื่องมือ
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — หลัก "เริ่มจากผลลัพธ์ ไม่ใช่เครื่องมือ" เดียวกัน และการแยก enabler กับ capability
 - [[2026-12-02-ea-reference-model-smart-manufacturing]] — ชั้น 1 ของภาพนี้ใช้ capability เป็นจุดตั้งต้น
+- [[2026-12-13-aieaf-six-layer-framework]] — AIEAF Part 07: เริ่มจาก capability
+- [[2026-12-13-operating-models-over-org-charts]] — Part 07: capability ก่อนเทคโนโลยี
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -1,0 +1,513 @@
+{
+ "title": "Thought Machine Vault Map",
+ "accent": "#d7262e",
+ "plan": "Vault platform in a bank: EA layers left, Vault parts in the middle, real-time spine, three pillars, data loop",
+ "brand": {
+  "text": "TH8 · อ่านสถาปัตยกรรม core banking",
+  "owl": true
+ },
+ "h1": "ธนาคารทั้งองค์กร\nต่อกันที่ ledger เดียวของ",
+ "h1_em": "Thought Machine Vault",
+ "lead": "core banking รุ่นเก่ารัน batch สิ้นวัน และผูกกติกาผลิตภัณฑ์ไว้ในโค้ด Vault แยกเป็น ledger real-time เล่มเดียว ผลิตภัณฑ์เป็น smart contract และทุกอย่างเปิดผ่าน API แผนภาพนี้วาง Vault ในชั้น EA ของธนาคาร แล้วไล่โอนพร้อมเพย์หนึ่งรายการ",
+ "facts": [
+  {
+   "n": "2",
+   "label": "ผลิตภัณฑ์: Vault Core · Vault Payments"
+  },
+  {
+   "n": "1",
+   "label": "ledger กลาง real-time",
+   "hl": true
+  },
+  {
+   "n": "200+",
+   "label": "contract สำเร็จรูป (TM 2023)"
+  }
+ ],
+ "grid": {
+  "cols": "44px minmax(260px,1fr) 250px 54px 74px 74px 74px",
+  "phone_cols": "30px minmax(0,1fr) 112px 28px",
+  "rows": 7,
+  "min_width": 860
+ },
+ "headers": [
+  {
+   "text": "วงกลับ",
+   "col": "1"
+  },
+  {
+   "text": "ชั้นสถาปัตยกรรม (EA)",
+   "col": "2"
+  },
+  {
+   "text": "Thought Machine Vault",
+   "col": "3",
+   "accent": true
+  },
+  {
+   "text": "คุม",
+   "col": "4",
+   "center": true,
+   "hide_on_phone": true
+  },
+  {
+   "text": "เสาที่ตัดผ่านทุกชั้น",
+   "col": "5/8",
+   "center": true,
+   "hide_on_phone": true
+  }
+ ],
+ "nodes": {
+  "vs": {
+   "kind": "layer",
+   "col": 2,
+   "rows": [
+    1,
+    1
+   ],
+   "no": "1",
+   "name": "ธุรกิจ · propositions",
+   "sub": "เงินฝาก สินเชื่อ บัตร ชำระเงิน",
+   "q": "ออกผลิตภัณฑ์ใหม่ได้เร็วแค่ไหน",
+   "what": "value streams ของธนาคาร: เปิดบัญชีและเงินฝาก สินเชื่อและบ้าน บัตรและ BNPL ชำระเงินและโอน",
+   "ex": "บัญชีออมทรัพย์ดิจิทัล โอนพร้อมเพย์ฟรี วงเงินต่อวัน ฿50,000",
+   "links": [
+    "upe",
+    "loop"
+   ]
+  },
+  "ch": {
+   "kind": "layer",
+   "col": 2,
+   "rows": [
+    2,
+    2
+   ],
+   "no": "2",
+   "name": "ช่องทางลูกค้า · channels",
+   "sub": "mobile · internet · สาขา",
+   "q": "ช่องทางใหม่ต้องแก้ core ไหม",
+   "what": "แอป เว็บ สาขา call center เรียก Vault ผ่าน API gateway ของธนาคาร ไม่แตะ core ตรง",
+   "ex": "ลูกค้ากดโอน ฿500 ในแอปธนาคาร",
+   "links": [
+    "api",
+    "sec"
+   ]
+  },
+  "cus": {
+   "kind": "layer",
+   "col": 2,
+   "rows": [
+    3,
+    3
+   ],
+   "no": "3",
+   "name": "ข้อมูลลูกค้า · customer knowledge",
+   "sub": "CRM · KYC · AML",
+   "q": "ใครเป็นเจ้าของข้อมูลลูกค้า",
+   "what": "CRM, CIF, e-KYC และ AML screening อยู่นอก Vault ส่งข้อมูลเปิดลูกค้าและบัญชีผ่าน Core API",
+   "ex": "ลูกค้าผ่าน e-KYC แล้ว บัญชี SA-001 สถานะปกติ",
+   "links": [
+    "api",
+    "reg"
+   ]
+  },
+  "mm": {
+   "kind": "layer",
+   "col": 2,
+   "rows": [
+    4,
+    4
+   ],
+   "no": "4",
+   "name": "การเคลื่อนเงิน · moving money",
+   "sub": "PromptPay · BAHTNET · บัตร",
+   "q": "ต่อ scheme ของไทยยังไง",
+   "what": "ระบบชำระเงินและ scheme ต่าง ๆ Vault Payments ประมวลผลแบบ ISO 20022 ส่วน connector ไป PromptPay/ITMX ธนาคารต้องวางเอง (ไม่พบข้อมูลสาธารณะ)",
+   "ex": "ส่งคำสั่งโอน ฿500 ไป PromptPay ผ่าน connector ของธนาคาร (สมมติ)",
+   "links": [
+    "pay",
+    "reg"
+   ]
+  },
+  "bo": {
+   "kind": "layer",
+   "col": 2,
+   "rows": [
+    5,
+    5
+   ],
+   "no": "5",
+   "name": "หลังบ้าน · back-office",
+   "sub": "GL · ปฏิบัติการ · เอกสาร",
+   "q": "GL ได้ข้อมูลจาก core ยังไง",
+   "what": "GL เช่น SAP/Oracle และงานปฏิบัติการ รับ event จาก ledger แทนการรอไฟล์สิ้นวัน",
+   "ex": "GL ได้ event เดบิต ฿500 ภายในไม่กี่วินาที",
+   "links": [
+    "led",
+    "str"
+   ]
+  },
+  "dr": {
+   "kind": "layer",
+   "col": 2,
+   "rows": [
+    6,
+    6
+   ],
+   "no": "6",
+   "name": "ข้อมูลและความเสี่ยง · data & risk",
+   "sub": "data platform · fraud · RDT",
+   "q": "รายงาน ธปท. และ fraud ได้ข้อมูลเร็วแค่ไหน",
+   "what": "data platform, fraud, credit risk, ALM และรายงาน ธปท. รับข้อมูลจาก Streaming API",
+   "ex": "fraud model ได้ event โอน ฿500 ไปตรวจแบบ real-time",
+   "links": [
+    "str",
+    "data"
+   ]
+  },
+  "tec": {
+   "kind": "layer",
+   "col": 2,
+   "rows": [
+    7,
+    7
+   ],
+   "no": "7",
+   "name": "เทคโนโลยี · technology",
+   "sub": "cloud · SaaS · hybrid",
+   "q": "รันที่ไหน ข้อมูลอยู่ประเทศไหน",
+   "what": "Vault เป็น cloud-native และ cloud-agnostic รันแบบ SaaS, บน cloud ของธนาคาร หรือ hybrid",
+   "ex": "ธนาคารเลือก hybrid: ข้อมูลอ่อนไหวอยู่ private cloud (สมมติ)",
+   "links": [
+    "run",
+    "sec"
+   ]
+  },
+  "upe": {
+   "kind": "core",
+   "col": 3,
+   "rows": [
+    1,
+    1
+   ],
+   "icon": "code",
+   "name": "Universal Product Engine",
+   "sub": "ผลิตภัณฑ์เป็น smart contract",
+   "q": "ออกผลิตภัณฑ์ใหม่ต้องรอ vendor ไหม",
+   "what": "ผลิตภัณฑ์เขียนเป็น smart contract (Python ชุดย่อย ตามแหล่งรอง) ธนาคารแก้เองได้โดยไม่แตะโค้ดแพลตฟอร์ม มี Product Library 200+ ตัว",
+   "ex": "contract บัญชีออมทรัพย์ตรวจยอด วงเงินต่อวัน และค่าธรรมเนียม ฿0",
+   "links": [
+    "vs",
+    "led",
+    "loop"
+   ]
+  },
+  "api": {
+   "kind": "core",
+   "col": 3,
+   "rows": [
+    2,
+    3
+   ],
+   "icon": "api",
+   "name": "Core API",
+   "sub": "ทุกฟังก์ชันเปิดผ่าน API",
+   "q": "ช่องทางและระบบลูกค้าคุยกับ core ยังไง",
+   "what": "ทุกฟังก์ชันของ Vault เปิดผ่าน API ทั้ง sync และ async ชื่อ API (Core · Postings · Streaming · Contracts · Migration) มาจากแหล่งรอง",
+   "ex": "แอปเรียก Core API ขอโอน ฿500 จากบัญชี SA-001",
+   "links": [
+    "ch",
+    "cus",
+    "sec"
+   ]
+  },
+  "pay": {
+   "kind": "core",
+   "col": 3,
+   "rows": [
+    4,
+    4
+   ],
+   "icon": "sync_alt",
+   "name": "Vault Payments",
+   "sub": "ISO 20022 ตั้งแต่ต้น",
+   "q": "ข้อความชำระเงินแปลงกี่รอบ",
+   "what": "ประมวลผลการชำระเงินเป็นข้อความ ISO 20022 ตั้งแต่ต้น เปิด REST/Streaming API ใช้ได้ทั้งแบบรวม แบบอยู่คู่ระบบเดิม หรือ greenfield",
+   "ex": "สร้างข้อความ ISO 20022 สำหรับโอน ฿500",
+   "links": [
+    "mm",
+    "led",
+    "reg"
+   ]
+  },
+  "led": {
+   "kind": "core",
+   "col": 3,
+   "rows": [
+    5,
+    5
+   ],
+   "icon": "account_balance",
+   "name": "Real-time Ledger",
+   "sub": "ทะเบียนกลางเล่มเดียว",
+   "q": "ยอดเงินจริงอยู่ที่ไหน",
+   "what": "ledger กลางเป็นความจริงหนึ่งเดียว ถือได้ทุกสินทรัพย์ (สกุลเงิน คริปโต แต้ม) ทำงาน real-time ไม่มี batch",
+   "ex": "posting เดบิต SA-001 ฿500 ยอดใหม่ทันที",
+   "links": [
+    "bo",
+    "upe",
+    "str"
+   ]
+  },
+  "str": {
+   "kind": "core",
+   "col": 3,
+   "rows": [
+    6,
+    6
+   ],
+   "icon": "sensors",
+   "name": "Streaming API",
+   "sub": "event ออกแบบ real-time",
+   "q": "ระบบปลายทางรู้เรื่องเงินเข้าออกเมื่อไร",
+   "what": "ทุกการเคลื่อนไหวสตรีมออกจาก ledger ให้ AI รายงาน และระบบปลายทาง แหล่งรองระบุว่าใช้ Kafka",
+   "ex": "event โอน ฿500 ไป fraud, แจ้งเตือน, GL, data platform",
+   "links": [
+    "dr",
+    "bo",
+    "data"
+   ]
+  },
+  "run": {
+   "kind": "core",
+   "col": 3,
+   "rows": [
+    7,
+    7
+   ],
+   "icon": "cloud",
+   "name": "Kubernetes · Istio · Kafka",
+   "sub": "microservices ขยายแนวนอน",
+   "q": "ใช้เทคโนโลยีอะไรข้างใน",
+   "what": "สถาปัตยกรรม microservices ใช้ Kubernetes, Istio และ Kafka ตามโบรชัวร์ Thought Machine",
+   "ex": "รันบน cloud ที่ธนาคารเลือก (สมมติ)",
+   "links": [
+    "tec",
+    "str"
+   ],
+   "ghost": true
+  },
+  "rt": {
+   "kind": "spine",
+   "col": 4,
+   "icon": "bolt",
+   "label": "Real-time · ไม่มี batch",
+   "name": "Real-time, API-first",
+   "sub": "ไม่มีรอบสิ้นวัน",
+   "q": "ยังต้องรอ batch สิ้นวันไหม",
+   "what": "ledger เปิดตลอด ข้อมูลเข้าออกแบบ real-time และทุกฟังก์ชันผ่าน API นี่คือหลักที่ร้อยทุกชั้นเข้ากับ Vault",
+   "ex": "ยอด ฿500 เปลี่ยนทันที ไม่ต้องรอ batch คืนนี้",
+   "links": [
+    "led",
+    "api",
+    "str"
+   ]
+  },
+  "loop": {
+   "kind": "loop",
+   "col": 1,
+   "icon": "insights",
+   "label": "ข้อมูลกลับ",
+   "name": "Data → product loop",
+   "sub": "stream → วิเคราะห์ → แก้ contract",
+   "q": "ข้อมูลจาก ledger ช่วยปรับผลิตภัณฑ์ยังไง",
+   "what": "ข้อมูล real-time ไปที่ AI และรายงาน ผลวิเคราะห์ป้อนกลับไปปรับ smart contract ซึ่งรันหลายเวอร์ชันคู่กันและย้อนกลับได้ (แหล่งรอง)",
+   "ex": "ทดลองวงเงินต่อวันใหม่กับลูกค้ากลุ่มเล็กก่อน (สมมติ)",
+   "links": [
+    "upe",
+    "str",
+    "vs"
+   ]
+  },
+  "reg": {
+   "kind": "pillar",
+   "col": 5,
+   "icon": "gavel",
+   "name": "Regulation · ธปท.",
+   "q": "รายงานและกติกา ธปท. อยู่ตรงไหน",
+   "what": "กติกา ธปท. (รายงาน RDT, e-KYC, outsourcing, IT risk) ตัดผ่านทุกชั้น Vault ไม่ได้มีรายงาน ธปท. สำเร็จรูปในข้อมูลสาธารณะ",
+   "ex": "ข้อมูลรายงานมาจาก stream แทนไฟล์สิ้นวัน (สมมติ)",
+   "links": [
+    "cus",
+    "mm",
+    "dr"
+   ]
+  },
+  "sec": {
+   "kind": "pillar",
+   "col": 6,
+   "icon": "shield_lock",
+   "name": "Security & resilience",
+   "q": "ระบบล่มแล้วเงินหายไหม",
+   "what": "microservices ขยายแนวนอนและทนทาน hybrid cloud ให้ข้อมูลอ่อนไหวอยู่ private cloud ได้",
+   "ex": "ข้อมูลลูกค้าอยู่ private cloud ส่วนที่เหลืออยู่ public cloud",
+   "links": [
+    "ch",
+    "api",
+    "tec"
+   ]
+  },
+  "data": {
+   "kind": "pillar",
+   "col": 7,
+   "icon": "monitoring",
+   "name": "Data & AI",
+   "q": "AI ได้ข้อมูลที่ถูกและสดไหม",
+   "what": "ข้อมูลจาก ledger สตรีมออกแบบ real-time ให้ AI และรายงาน ต้องมีเจ้าของข้อมูลและนิยามเดียวฝั่งธนาคาร",
+   "ex": "fraud model ใช้ event เดียวกับ GL",
+   "links": [
+    "str",
+    "dr",
+    "loop"
+   ]
+  }
+ },
+ "trace": [
+  {
+   "ids": [
+    "ch",
+    "api"
+   ],
+   "k": "ลูกค้ากดโอน",
+   "txt": "ลูกค้ากดโอนพร้อมเพย์ ฿500 ในแอป แอปเรียก Core API ผ่าน gateway ของธนาคาร"
+  },
+  {
+   "ids": [
+    "cus",
+    "api"
+   ],
+   "k": "ตรวจลูกค้า",
+   "txt": "บัญชี SA-001 ผ่าน e-KYC แล้ว สถานะปกติ"
+  },
+  {
+   "ids": [
+    "vs",
+    "upe"
+   ],
+   "k": "กติกาผลิตภัณฑ์",
+   "txt": "smart contract บัญชีออมทรัพย์ตรวจยอดคงเหลือ วงเงิน ฿50,000 ต่อวัน ค่าธรรมเนียม ฿0"
+  },
+  {
+   "ids": [
+    "mm",
+    "pay",
+    "reg"
+   ],
+   "k": "ส่งเข้า scheme",
+   "txt": "Vault Payments สร้างข้อความ ISO 20022 ส่งผ่าน connector ไป PromptPay (สมมติ)"
+  },
+  {
+   "ids": [
+    "led",
+    "rt"
+   ],
+   "k": "ลง ledger",
+   "txt": "posting เดบิต SA-001 ฿500 ยอดใหม่ทันที ไม่ต้องรอ batch"
+  },
+  {
+   "ids": [
+    "str",
+    "bo",
+    "dr"
+   ],
+   "k": "สตรีมออก",
+   "txt": "event ไป fraud, แจ้งเตือนลูกค้า, GL และ data platform ภายในไม่กี่วินาที"
+  },
+  {
+   "ids": [
+    "loop",
+    "data"
+   ],
+   "k": "ปรับผลิตภัณฑ์",
+   "txt": "ข้อมูลการโอนช่วยตัดสินว่าจะปรับวงเงินต่อวันใน contract เวอร์ชันถัดไปไหม"
+  },
+  {
+   "ids": [
+    "tec",
+    "run",
+    "sec"
+   ],
+   "k": "รันบน cloud",
+   "txt": "ทุกอย่างรันบน Kubernetes, Istio, Kafka ใน cloud ที่ธนาคารเลือก"
+  }
+ ],
+ "overview": {
+  "k": "อ่านภาพนี้ยังไง",
+  "h": "ซ้ายคือธนาคาร กลางคือ Vault ขวาคือสิ่งที่ตัดผ่านทุกชั้น",
+  "p": [
+   "เจ็ดชั้นสีเทาคือ EA ของธนาคาร ห้าโดเมนรอบ Vault ตามภาพในโบรชัวร์ Thought Machine เสาสามต้นคือกติกา ธปท. ความปลอดภัย และข้อมูล",
+   "แกนสีแดงคือส่วนของ Vault: Product Engine · Core API · Vault Payments · Ledger · Streaming · แถบ Real-time ร้อยทุกชั้น และข้อมูลไหลกลับไปปรับผลิตภัณฑ์"
+  ],
+  "try_k": "ลองเลย",
+  "try_t": "กด \"ไล่โอนพร้อมเพย์ ฿500\" หรือแตะชั้นไหนก็ได้"
+ },
+ "labels": {
+  "play": "ไล่โอนพร้อมเพย์ ฿500 ผ่านทุกชั้น",
+  "hint": "แตะชั้นไหนก็ได้ เพื่อดูว่ามันต่อกับอะไร",
+  "example": "ในตัวอย่างโอน ฿500",
+  "trace": "ไล่โอน ฿500",
+  "related": "ชั้นที่เกี่ยว",
+  "kinds": {
+   "layer": "ชั้นสถาปัตยกรรมของธนาคาร",
+   "core": "Thought Machine Vault",
+   "spine": "หลักของ Vault",
+   "loop": "วงข้อมูลกลับ",
+   "pillar": "เสาที่ตัดผ่านทุกชั้น"
+  }
+ },
+ "legend": [
+  {
+   "kind": "layer",
+   "text": "ชั้น EA ของธนาคาร"
+  },
+  {
+   "kind": "core",
+   "text": "ส่วนประกอบ Vault"
+  },
+  {
+   "kind": "loop",
+   "text": "ข้อมูลกลับไปปรับผลิตภัณฑ์"
+  },
+  {
+   "kind": "pillar",
+   "text": "เสา ธปท. · security · data"
+  }
+ ],
+ "map_note": "ติดตั้งได้สามแบบตามโบรชัวร์: managed SaaS · บน cloud ของธนาคาร · hybrid (ข้อมูลอ่อนไหวอยู่ private cloud)",
+ "why": [
+  {
+   "icon": "account_balance",
+   "h": "ledger เล่มเดียว real-time",
+   "p": "ทุกผลิตภัณฑ์ใช้ ledger กลาง ไม่มี batch สิ้นวัน ระบบปลายทางได้ข้อมูลทันที"
+  },
+  {
+   "icon": "code",
+   "h": "ผลิตภัณฑ์เป็นโค้ดที่ธนาคารแก้เอง",
+   "p": "smart contract แยกจากแพลตฟอร์ม ทุกธนาคารใช้แกนเดียวกันที่ Thought Machine อัปเกรดให้"
+  },
+  {
+   "icon": "api",
+   "h": "API-first",
+   "p": "ช่องทาง CRM GL fraud ต่อผ่าน API และ stream แทนการแก้ core"
+  }
+ ],
+ "cta": {
+  "q": "ถ้าธนาคารของคุณเปลี่ยน core วันนี้ กติกาผลิตภัณฑ์ข้อไหนจะย้ายเป็น smart contract ก่อน?",
+  "sub": "TH8 ช่วยวาง capability map และ value stream ก่อนเลือก core",
+  "href": "https://th8.ai",
+  "label": "คุยกับ TH8 · th8.ai",
+  "icon": "forum"
+ },
+ "foot": "ที่มา: Thought Machine \"The foundations of modern banking: Vault Core\" (pre-NDA brochure, 2023) · thoughtmachine.net/vaultpayments · Vacuumlabs และ API Evangelist (แหล่งรอง: ชื่อ API, Python, hooks) · Wikipedia · อ่านเมื่อ 8 ธ.ค. 2026 · การวางในธนาคารไทย (PromptPay, ธปท., e-KYC) และตัวเลขโอน ฿500 เป็นตัวอย่างสมมติ · TH8 ไม่มีความเกี่ยวข้องกับ Thought Machine · TH8 · วัดก่อน ค่อยขยาย · th8.ai"
+}

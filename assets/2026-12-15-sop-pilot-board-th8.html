@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S&amp;OP Pilot ห้าขั้น</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: SOP-to-agent board layout (by Nguyen Tran), finished state, filled with the TH8 S&OP Pilot cycle on a fictional snack factory; bottom band "same five steps, another workflow" = modern trade promo approval. */
+
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:13.5px; line-height:1.35; padding:20px 14px 0; }
+.wrap { margin:0 auto; display:grid; gap:14px; max-width:1180px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; }
+.en { display:block; font-size:.8em; font-weight:400; opacity:.78; line-height:1.35; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.mono .en, .num, .bs b, .checks b, .raci th, .stat span.v, .steps div::first-letter { font-family:ui-monospace,'SF Mono',Menlo,monospace; }
+.top { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:start; }
+.eye { color:#d7262e; font-weight:700; letter-spacing:.14em; font-size:13px; } .eye .en { letter-spacing:.04em; display:inline; margin-left:8px; }
+.top h1 { font-size:40px; line-height:1.12; font-weight:800; color:#121212; margin-top:6px; } .top h1 em { font-style:italic; } .top h1 .en { font-size:.5em; font-weight:600; margin-top:4px; }
+.sub { color:#5b5b5b; font-size:14px; margin-top:8px; }
+.side { display:grid; gap:12px; justify-items:end; }
+.pill { border:2px solid #121212; border-radius:999px; padding:6px 16px; font-weight:700; color:#121212; background:#ffffff; }
+.stats { display:grid; grid-template-columns:repeat(3,auto); border-left:1px solid #e2e2e2; }
+.stat { padding:2px 16px; border-right:1px solid #e2e2e2; } .stat b { display:block; font-size:10.5px; letter-spacing:.1em; color:#5b5b5b; font-weight:700; } .stat b .en { letter-spacing:.06em; }
+.stat span.v { font-size:24px; font-weight:700; color:#121212; } .stat.hot span.v { color:#d7262e; }
+.board { border:2px dotted #e2e2e2; border-radius:14px; padding:12px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,2.4fr) minmax(0,1.1fr); gap:12px; }
+.col { display:grid; gap:10px; align-content:start; min-width:0; }
+.lab { font-size:12px; font-weight:700; letter-spacing:.1em; color:#5b5b5b; display:flex; gap:6px; align-items:baseline; flex-wrap:wrap; } .lab .en { display:inline; letter-spacing:.04em; }
+.num { display:inline-grid; place-items:center; width:20px; height:20px; border:1.5px solid #5b5b5b; border-radius:50%; font-size:11px; letter-spacing:0; flex:none; }
+.card { background:#ffffff; border:1.5px solid #e2e2e2; border-radius:9px; padding:7px 10px 7px 14px; position:relative; }
+.card.src::before { content:""; position:absolute; left:5px; top:8px; bottom:8px; width:4px; border-radius:2px; background:#efefef; }
+.card b { display:block; font-weight:700; color:#3a3a3a; } .card small { display:block; color:#5b5b5b; font-size:11.5px; margin-top:2px; }
+.dash { border-style:dashed; }
+.panel { border:1.5px solid #e2e2e2; border-radius:11px; background:#ffffff; padding:10px 12px; display:grid; gap:10px; }
+.logic { min-height:90px; align-content:start; }
+.agent { justify-self:center; width:min(100%,300px); display:flex; gap:10px; align-items:center; }
+.agent .ms { color:#5b5b5b; font-size:26px; }
+.codelab { font-size:11.5px; font-weight:700; letter-spacing:.1em; color:#5b5b5b; }
+.fan { height:18px; border-top:1.5px dotted #cfcfcf; margin:0 8%; }
+.bs { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+.bs .card { padding:6px 8px; } .bs .card small { font-size:10.5px; }
+.modlab { font-size:12px; font-weight:700; color:#d7262e; letter-spacing:.06em; } .modlab .en { display:inline; margin-left:6px; }
+.llm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.llm .card { border-style:dashed; }
+.vhead { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; } .vhead .r { font-size:11.5px; color:#5b5b5b; }
+.checks { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+.rel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.frozen { color:#5b5b5b; font-size:11.5px; }
+.raci { border:1.5px solid #e2e2e2; border-radius:11px; background:#ffffff; padding:10px; display:grid; gap:6px; }
+.raci table { border-collapse:separate; border-spacing:3px; width:100%; font-size:11px; color:#5b5b5b; }
+.raci th { font-weight:700; font-size:9.5px; text-align:center; } .raci th:first-child { text-align:left; }
+.raci td.c { background:#f4f4f5; border-radius:3px; height:20px; min-width:14px; }
+.raci .note { color:#d7262e; font-size:11px; }
+.own .card { padding-left:26px; } .own .card::before { content:""; position:absolute; left:10px; top:11px; width:9px; height:9px; border-radius:50%; background:#d7262e; }
+.audit { background:#121212; border-radius:11px; min-height:300px; padding:12px; color:rgba(255,255,255,.75); font-size:12px; font-weight:700; letter-spacing:.1em; } .audit .en { letter-spacing:.04em; }
+.steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.steps div { border:1.5px solid #121212; border-radius:999px; padding:7px 14px; background:#121212; color:#ffffff; font-weight:600; } .steps .en { color:rgba(255,255,255,.8); }
+.foot { background:#121212; color:#ffffff; margin-top:6px; border-radius:12px; padding:22px 14px 18px; display:grid; gap:10px; justify-items:center; text-align:center; }
+.foot h2 { font-size:24px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center; align-items:center; }
+.chip { background:#d7262e; padding:2px 12px; border-radius:4px; }
+.foot h2 .en { font-size:.6em; color:rgba(255,255,255,.8); }
+.foot p { font-size:12.5px; color:rgba(255,255,255,.8); }
+.credit { text-align:center; font-size:12px; opacity:.7; padding-bottom:10px; }
+@media (max-width:1000px) {
+  .top { grid-template-columns:1fr; } .side { justify-items:start; }
+  .board { grid-template-columns:1fr; }
+  .bs { grid-template-columns:repeat(3,minmax(0,1fr)); } .checks { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .steps { grid-template-columns:1fr; } .fan { display:none; } .audit { min-height:90px; }
+}
+@media (max-width:560px) { .top h1 { font-size:30px; } .llm, .rel { grid-template-columns:1fr; } .bs { grid-template-columns:repeat(2,minmax(0,1fr)); } .stats { grid-template-columns:1fr; border-left:0; } .stat { border-right:0; padding-left:0; } }
+
+.ok::after { content:"✓"; position:absolute; top:-7px; right:-7px; width:17px; height:17px; border-radius:50%; background:#ffffff; border:1.5px solid #d7262e; color:#d7262e; font-size:11px; font-weight:700; display:grid; place-items:center; line-height:1; }
+.card.on { border-color:#d7262e; }
+.chips2 { display:flex; flex-wrap:wrap; gap:6px; } .chips2 span.c2 { border:1.5px solid #e2e2e2; border-radius:999px; padding:4px 12px; font-weight:600; background:#ffffff; }
+.rcards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .rcards div { border:1.5px solid #d7262e; border-radius:7px; padding:5px 9px; background:#fdeced; font-size:12px; } .rcards b { color:#d7262e; display:block; }
+.brk { display:flex; flex-wrap:wrap; gap:8px; align-items:center; } .brk span.p { border:1.5px solid #d7262e; background:#fdeced; color:#b01f26; border-radius:999px; padding:4px 12px; font-size:12px; }
+.stamp { margin-left:auto; border:3px solid #d7262e; color:#d7262e; font-weight:900; font-size:22px; letter-spacing:.12em; padding:2px 14px; border-radius:6px; transform:rotate(-4deg); margin:6px 10px 6px auto; }
+.stamp .en { font-size:10px; letter-spacing:.04em; color:#d7262e; }
+.card.b7 { background:#121212; border-color:#121212; } .card.b7 b, .card.b7 small { color:#ffffff; } .card.b7 .en { color:rgba(255,255,255,.8); }
+.loopn { color:#d7262e; font-size:12px; text-align:center; border-top:1.5px dashed #d7262e; padding-top:6px; margin:0 20%; }
+.raci td.v { border-radius:3px; height:20px; min-width:14px; text-align:center; font-weight:700; font-size:10px; }
+.raci td.ra, .raci td.a { background:#d7262e; color:#ffffff; } .raci td.r { background:#121212; color:#ffffff; } .raci td.cc { background:#efefef; color:#3a3a3a; } .raci td.ii { background:#f4f4f5; color:#5b5b5b; } .raci td.c { background:#ffffff; border:1px solid #efefef; }
+.card.hi { background:#fdeced; border-color:#d7262e; }
+.audit ul { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:7px; letter-spacing:0; font-weight:600; color:#ffffff; font-size:12px; } .audit li::before { content:"› "; color:rgba(255,255,255,.6); } .audit li.m { color:#ff8a8f; } .audit li .en { color:rgba(255,255,255,.65); }
+.band2 { background:#121212; border-radius:12px; padding:14px 18px; color:#ffffff; display:grid; gap:6px; } .band2 .k { color:#ff8a8f; font-size:12px; font-weight:700; letter-spacing:.1em; } .band2 .k .en { letter-spacing:.04em; color:#ff8a8f; } .band2 p.l { font-size:15px; font-weight:600; } .band2 .en { color:rgba(255,255,255,.8); }
+@media (max-width:760px) { .rcards { grid-template-columns:1fr; } .stamp { margin-left:0; } .loopn { margin:0; } }
+
+.rules { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } .rules div { border:1.5px solid #d7262e; border-radius:7px; padding:5px 9px; background:#fdeced; font-size:12px; } .rules b { color:#d7262e; display:block; }
+.steps div.hot { background:#d7262e; border-color:#d7262e; }
+@media (max-width:760px) { .rules { grid-template-columns:1fr; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+  <header class="top">
+    <div>
+      <p class="eye mono">TH8 · S&amp;OP PILOT · จากรอบประชุมสู่ AGENT<span class="en">TH8 · S&amp;OP PILOT · FROM MEETING CYCLE TO AGENT</span></p>
+      <h1>S&amp;OP ห้าขั้น ที่จบด้วย<em>การตัดสินใจ</em><span class="en">Five S&amp;OP steps that end in a decision.</span></h1>
+      <p class="sub">โค้ดคิดเลข · model อ่านและเขียน · คนตัดสิน · โรงงานขนมสมมติ<span class="en">code does the maths · the model reads and writes · people decide · fictional snack factory</span></p>
+    </div>
+    <div class="side">
+      <span class="pill">ตัวอย่างสมมติ<span class="en">Illustrative example</span></span>
+      <div class="stats mono">
+        <div class="stat"><b>รอบเดือนใน PILOT<span class="en">PILOT CYCLES</span></b><span class="v">3/3</span></div>
+        <div class="stat"><b>ข้อตัดสินที่บันทึก<span class="en">DECISIONS LOGGED</span></b><span class="v">12</span></div>
+        <div class="stat hot"><b>ทำพังโดยตั้งใจ<span class="en">BROKEN ON PURPOSE</span></b><span class="v">2/2</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="board">
+    <div class="col">
+      <p class="lab mono"><span class="num">1</span>แหล่งข้อมูล<span class="en">SOURCES</span></p>
+      <div class="card src mono"><b>SAP SD</b><small>ออเดอร์ · ยอดขายย้อนหลัง<span class="en">orders · sales history</span></small></div>
+      <div class="card src mono"><b>SAP MM</b><small>สต็อก · ใบสั่งซื้อค้าง<span class="en">stock · open PO</span></small></div>
+      <div class="card src mono"><b>SAP PP</b><small>routing · BOM · กำลังผลิต<span class="en">routing · BOM · capacity</span></small></div>
+      <div class="card src mono"><b>Excel</b><small>แผนโปรโมชัน modern trade<span class="en">modern trade promo plan</span></small></div>
+      <div class="card src mono"><b>Excel</b><small>เป้าขาย · งบประมาณ<span class="en">sales targets · budget</span></small></div>
+      <div class="card src mono"><b>รายงานรายวัน<span class="en">Daily report</span></b><small>ผลผลิตจริง · OT<span class="en">actual output · OT</span></small></div>
+      <div class="card src on mono"><b>อีเมล<span class="en">Email</span></b><small>ผู้ซื้อ · ซัพพลายเออร์<span class="en">buyers · suppliers</span></small></div>
+      <div class="raci mono">
+        <p class="lab">RACI · ใครตัดสิน<span class="en">RACI · WHO DECIDES</span></p>
+        <table>
+          <tr><th></th><th>DP</th><th>SP</th><th>SAL</th><th>FIN</th><th>EXE</th></tr>
+          <tr><td>forecast<span class="en">forecast</span></td><td class="v ra">RA</td><td class="v ii">I</td><td class="v cc">C</td><td class="v ii">I</td><td class="v c"></td></tr><tr><td>แผน demand<span class="en">demand plan</span></td><td class="v r">R</td><td class="v ii">I</td><td class="v a">A</td><td class="v cc">C</td><td class="v c"></td></tr><tr><td>แผน supply<span class="en">supply plan</span></td><td class="v ii">I</td><td class="v ra">RA</td><td class="v ii">I</td><td class="v cc">C</td><td class="v c"></td></tr><tr><td>scenario เป็นบาท<span class="en">scenarios in baht</span></td><td class="v cc">C</td><td class="v cc">C</td><td class="v cc">C</td><td class="v ra">RA</td><td class="v c"></td></tr><tr><td>ส่งเรื่องขึ้น<span class="en">escalate</span></td><td class="v r">R</td><td class="v a">A</td><td class="v cc">C</td><td class="v cc">C</td><td class="v c"></td></tr><tr><td>ตัดสิน<span class="en">decide</span></td><td class="v cc">C</td><td class="v cc">C</td><td class="v cc">C</td><td class="v cc">C</td><td class="v ra">RA</td></tr><tr><td>แผน/ผลจริง<span class="en">plan/actual</span></td><td class="v r">R</td><td class="v a">A</td><td class="v ii">I</td><td class="v ii">I</td><td class="v ii">I</td></tr>
+        </table>
+        <p class="note">A = ผู้รับผิดชอบหลัก · แถวละหนึ่งคน<span class="en">A = accountable · one per row</span></p>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="panel mono">
+        <p class="lab"><span class="num">2</span>ชั้นกติกา · เขียนก่อนโค้ดใด ๆ<span class="en">LOGIC LAYER · written before any code</span></p>
+        <div class="chips2">
+          <span class="c2">นิยาม 15 คำ<span class="en">15 definitions</span></span>
+          <span class="c2">กติกา 20 ข้อมีเลขกำกับ<span class="en">20 rules with IDs</span></span>
+          <span class="c2">RACI · 5 บทบาท<span class="en">RACI · 5 roles</span></span>
+          <span class="c2">ปฏิทิน 4 สัปดาห์<span class="en">4-week calendar</span></span>
+        </div>
+        <div class="rules">
+          <div><b>R-01</b>ทุกการปรับ forecast มีเหตุผลและชื่อคนปรับ<span class="en">every forecast change has a reason and a name</span></div>
+          <div><b>R-07</b>OT ไม่ใช่ทางแก้วัตถุดิบขาด<span class="en">overtime never fixes a material shortage</span></div>
+          <div><b>R-12</b>สินค้าติดโปร modern trade ได้ capacity ก่อน<span class="en">modern trade promo items get capacity first</span></div>
+        </div>
+      </div>
+      <div class="panel mono">
+        <p class="lab"><span class="num">3</span>RUNTIME · โค้ดคิดเลข model อ่านและเขียน<span class="en">RUNTIME · code does the maths, the model reads and writes</span></p>
+        <div class="card agent ok"><span class="ms" aria-hidden="true">smart_toy</span><div><b>S&amp;OP AGENT · ผู้ประสานงาน<span class="en">S&amp;OP AGENT · orchestrator</span></b><small>เอกสารพร้อมขึ้นห้องผู้บริหาร<span class="en">pack ready for the executive meeting</span></small></div></div>
+        <p class="codelab">โค้ด<span class="en">CODE</span></p>
+        <div class="fan" aria-hidden="true"></div>
+        <div class="bs">
+          <div class="card ok"><b>B1</b><small>Forecast<span class="en">baseline</span></small><small>วัด bias<span class="en">bias, error</span></small></div>
+          <div class="card ok"><b>B2</b><small>Demand<span class="en">demand</span></small><small>รวมช่องทาง + โปร<span class="en">channels + promo</span></small></div>
+          <div class="card ok"><b>B3</b><small>Supply<span class="en">supply</span></small><small>capacity · BOM<span class="en">capacity · BOM</span></small></div>
+          <div class="card ok"><b>B4</b><small>ส่วนต่าง<span class="en">gap</span></small><small>จำนวน + บาท<span class="en">units + baht</span></small></div>
+          <div class="card ok"><b>B5</b><small>Scenario<span class="en">scenarios</span></small><small>ผลต่อกำไร<span class="en">margin impact</span></small></div>
+          <div class="card ok"><b>B6</b><small>ชุดตัวเลข<span class="en">one set</span></small><small>กระทบยอดบัญชี<span class="en">tie to finance</span></small></div>
+        </div>
+        <p class="modlab">MODEL · ใช้วิจารณญาณเท่านั้น<span class="en">MODEL · judgment only</span></p>
+        <div class="llm">
+          <div class="card on ok"><b>LLM · อ่านแผนโปรและอีเมล<span class="en">LLM · read promo plans and emails</span></b><small>ข้อความ → demand และเหตุการณ์ที่มีโครงสร้าง<span class="en">text → structured demand and events</span></small></div>
+          <div class="card on ok"><b>LLM · ร่างเอกสาร Pre-S&amp;OP<span class="en">LLM · draft the pre-S&amp;OP pack</span></b><small>3–5 เรื่อง · 2–3 ทางเลือก ภาษาง่าย<span class="en">3–5 issues · 2–3 options, plain words</span></small></div>
+        </div>
+      </div>
+      <div class="panel mono">
+        <div class="vhead"><p class="lab"><span class="num">4</span>ตรวจสอบ · ก่อนถึงห้องผู้บริหาร<span class="en">VERIFY · before the executive room</span></p><p class="r">ตัวเลขไม่ผ่าน gate ไม่ขึ้นห้อง · จับได้ 2/2<span class="en">no gate, no meeting · 2/2 caught</span></p></div>
+        <div class="checks">
+          <div class="card ok"><b>GATE 1</b><small>ข้อมูลครบ<span class="en">data complete</span></small></div>
+          <div class="card ok"><b>GATE 2</b><small>กระทบยอดบัญชี<span class="en">tie-out to finance</span></small></div>
+          <div class="card ok"><b>RULES</b><small>ตามกติกา<span class="en">rules hold</span></small></div>
+          <div class="card ok"><b>SANITY</b><small>ช่วงค่า<span class="en">ranges</span></small></div>
+          <div class="card ok"><b>ACTUALS</b><small>เทียบผลจริง<span class="en">vs actuals</span></small></div>
+        </div>
+        <div class="brk">
+          <span class="p">ลองทำพัง: forecast SKU หนึ่ง +30% ไม่มีเหตุผล → จับได้ (R-01)<span class="en">break it: one SKU forecast +30%, no reason → caught (R-01)</span></span>
+          <span class="p">ลองทำพัง: ใช้ OT แก้น้ำมันปาล์มขาด → จับได้ (R-07)<span class="en">break it: OT to fix a palm oil shortage → caught (R-07)</span></span>
+          <span class="stamp">FAIL ✓<span class="en">caught on purpose</span></span>
+        </div>
+      </div>
+      <div class="panel mono">
+        <div class="rel">
+          <div class="card b7 ok"><b>B7 · ผู้บริหารตัดสิน<span class="en">B7 · EXECUTIVE DECIDES</span></b><small>ข้อตัดสิน + เหตุผล + เจ้าของ + วันครบกำหนด<span class="en">decision + reason + owner + due date</span></small></div>
+          <div class="card ok"><b>B8 · แผนเทียบผลจริง<span class="en">B8 · PLAN VS ACTUAL</span></b><small>ปรับ forecast, cycle time, OEE ทุกเดือน<span class="en">updates forecast, cycle time, OEE monthly</span></small></div>
+        </div>
+        <p class="loopn">↺ กลับไปปรับ forecast และกติกา ทุกเดือน<span class="en">↺ back to the forecast and the rules, every month</span></p>
+        <p class="frozen">ช่วงล็อกแผน 2–4 สัปดาห์ · แก้ต้องผ่านผู้จัดการฝ่ายผลิต<span class="en">frozen zone 2–4 weeks · changes need the operations manager</span></p>
+      </div>
+    </div>
+
+    <div class="col own">
+      <p class="lab mono"><span class="num">5</span>เจ้าของ<span class="en">OWNERS</span></p>
+      <div class="card mono"><b>Demand Planner<span class="en">Demand planner</span></b><small>bias เกินเกณฑ์ → ทบทวน SKU นั้น<span class="en">bias over threshold → review that SKU</span></small></div>
+      <div class="card hi mono"><b>Supply Planner<span class="en">Supply planner</span></b><small>capacity &gt; 100% → ส่งเข้า Pre-S&amp;OP<span class="en">capacity &gt; 100% → to pre-S&amp;OP</span></small></div>
+      <div class="card mono"><b>ขาย / Key account<span class="en">Sales / key account</span></b><small>ปรับเกิน ±20% ต้องมีหลักฐาน<span class="en">changes over ±20% need evidence</span></small></div>
+      <div class="card mono"><b>การเงิน<span class="en">Finance</span></b><small>scenario กระทบ margin → เข้าห้อง<span class="en">margin impact → joins the meeting</span></small></div>
+      <div class="card mono"><b>ผู้บริหาร<span class="en">Executives</span></b><small>ตัดสิน 3–5 เรื่องต่อเดือน<span class="en">decide 3–5 issues a month</span></small></div>
+      <div class="audit mono">บันทึกข้อตัดสิน<span class="en">DECISION LOG</span>
+        <ul>
+          <li>อีเมลซัพพลายเออร์: น้ำมันปาล์มช้า 5 วัน → เหตุการณ์<span class="en">supplier email: palm oil 5 days late → event</span></li>
+          <li>B2 รวมช่องทาง · เพิ่มโปร modern trade<span class="en">B2 channels merged · promo added</span></li>
+          <li>B4 ส่วนต่าง · จำนวนและบาท<span class="en">B4 gap · units and baht</span></li>
+          <li>gate 1 ข้อมูล · ผ่าน<span class="en">gate 1 data · PASS</span></li>
+          <li>gate 2 กระทบยอดบัญชี · ต่าง 0<span class="en">gate 2 tie-out · 0 delta</span></li>
+          <li class="m">ทำพัง forecast +30% → จับได้<span class="en">mutation forecast +30% → caught</span></li>
+          <li class="m">ทำพัง OT แก้วัตถุดิบ → จับได้<span class="en">mutation OT for material → caught</span></li>
+          <li>Pre-S&amp;OP · 3 เรื่อง · 2–3 ทางเลือก<span class="en">pre-S&amp;OP · 3 issues · 2–3 options</span></li>
+          <li>ผู้บริหารเลือก: ซัพพลายเออร์สำรอง +90,000 บาท<span class="en">executives chose: backup supplier +90,000 baht</span></li>
+          <li>action → เจ้าของ · ระบุชื่อ<span class="en">actions → owners · named</span></li>
+          <li>B8 ผลจริงเทียบแผน · ปรับ forecast<span class="en">B8 actuals vs plan · forecast updated</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="steps mono">
+    <div>1 Forecast<span class="en">1 Forecast</span></div>
+    <div>2 Demand Planning<span class="en">2 Demand Planning</span></div>
+    <div>3 Supply Planning<span class="en">3 Supply Planning</span></div>
+    <div class="hot">4 Pre-S&amp;OP · Pilot รอบ 1<span class="en">4 Pre-S&amp;OP Meeting · Pilot round 1</span></div>
+    <div class="hot">5 Executive S&amp;OP · Pilot รอบ 1<span class="en">5 Executive S&amp;OP Meeting · Pilot round 1</span></div>
+  </nav>
+
+  <section class="band2 mono">
+    <p class="k">ห้าขั้นเดิม ใช้กับอีกงาน<span class="en">SAME FIVE STEPS, ANOTHER WORKFLOW</span></p>
+    <p class="l">อนุมัติโปรโมชัน modern trade · กติกา 12 ข้อ · อนุมัติ / อนุมัติแบบมีเงื่อนไข / ไม่อนุมัติ · ยังไม่ตรวจ ≠ ผ่าน<span class="en">modern trade promo approval · 12 rules · APPROVED / APPROVED WITH CONDITIONS / NOT APPROVED · not checked ≠ passed</span></p>
+  </section>
+
+  <footer class="foot">
+    <h2><span class="chip">S&amp;OP Pilot</span><span>ตัวเลขชุดเดียว ตัดสินทุกเดือน<span class="en">one set of numbers, one decision every month</span></span></h2>
+    <p>โรงงานขนมสมมติ · ตัวเลขและกติกาเป็นตัวอย่าง<span class="en">fictional snack factory · illustrative rules and numbers</span></p>
+  </footer>
+   <div class="th8cta"><div><b>ประชุม S&OP ของบริษัทคุณ เดือนที่แล้วจบด้วยข้อตัดสินกี่เรื่อง?</b><small>เริ่มด้วยกัน: ดูรอบประชุมจริงหนึ่งครั้ง แล้วนับเรื่องที่ตัดสินได้ · Sit in one real S&OP meeting and count the decisions</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ใช้ layout จาก "How I turn an SOP into an AI agent" โดย Nguyen Tran · เนื้อหา S&amp;OP โดย TH8 · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Nguyen Tran</p>
+</main>
+
+</body>
+</html>

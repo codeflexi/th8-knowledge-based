@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI ใน Industry 4.0 ขยายได้เพราะ EA · Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = four stacked layers drawn as a section through a factory, with the pilot line's shortcut (sensor → model, skipping EA) drawn as a dashed red bypass; then the five-beat loop with the stuck beats marked; five leadership questions as a check-sheet with the pilot's answers */
+:root { --bg:#f6f7f4; --paper:#ffffff; --ink:#14201a; --muted:#56635b; --rule:#dde3dc;
+  --out:#2f8a3e; --ops:#d99a12; --ea:#1f5fbf; --fnd:#c8352b;
+  --a:#1f5fbf; --a-soft:#e3ecfa; --b:#2f8a3e; --b-soft:#e2f2e4; --c:#d99a12; --c-soft:#fbf0d6; --alert:#c8352b; --alert-soft:#fbe3e0 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1411; --paper:#18201b; --ink:#e7ede8; --muted:#9fb0a5; --rule:#2c3830;
+  --out:#6cc57a; --ops:#f0c25a; --ea:#7aa6ee; --fnd:#f08478;
+  --a:#7aa6ee; --a-soft:#18294a; --b:#6cc57a; --b-soft:#163a1f; --c:#f0c25a; --c-soft:#3a2e10; --alert:#f08478; --alert-soft:#3d1c19; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0f1411; --paper:#18201b; --ink:#e7ede8; --muted:#9fb0a5; --rule:#2c3830;
+  --out:#6cc57a; --ops:#f0c25a; --ea:#7aa6ee; --fnd:#f08478;
+  --a:#7aa6ee; --a-soft:#18294a; --b:#6cc57a; --b-soft:#163a1f; --c:#f0c25a; --c-soft:#3a2e10; --alert:#f08478; --alert-soft:#3d1c19; color-scheme: dark; }
+.en { display:block; font-size:.86em; color:var(--muted); font-weight:400 }
+.hero h1 .en { font-size:.5em; margin-top:6px }
+.stack { display:grid; grid-template-columns:minmax(0,1fr) 150px; gap:0 14px }
+.ly { border-left:6px solid var(--k); background:var(--paper); border-radius:0 12px 12px 0; padding:12px 14px; display:grid; grid-template-columns:170px minmax(0,1fr); gap:12px; align-items:center; margin-bottom:8px }
+.ly b { color:var(--k); font-size:16px } .ly b .en { font-size:.8em }
+.ly .it { display:flex; flex-wrap:wrap; gap:6px }
+.ly .it span { border:1px solid var(--rule); border-radius:999px; padding:3px 10px; font-size:13.5px }
+.ly.ea { outline:2px solid var(--ea); outline-offset:-2px }
+.byp { grid-row:1 / span 4; grid-column:2; border:2px dashed var(--alert); border-radius:12px; display:grid; align-content:space-between; padding:10px; color:var(--alert); font-size:13.5px; font-weight:600; margin-bottom:8px }
+.byp .ms { font-size:28px }
+.loop { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px }
+.bt { border:1.5px solid var(--rule); border-radius:12px; padding:12px; background:var(--paper); display:grid; gap:4px; position:relative }
+.bt b { font-size:16px } .bt span { font-size:14px }
+.bt.ok { border-color:var(--b) } .bt.ok b { color:var(--b) }
+.bt.no { border-color:var(--alert); border-style:dashed } .bt.no b { color:var(--alert) }
+.bt small { font-size:12px; color:var(--muted) }
+.qs { display:grid; gap:0 }
+.qr { display:grid; grid-template-columns:30px minmax(0,1.2fr) minmax(0,1fr); gap:12px; padding:10px 0; border-top:1px solid var(--rule); font-size:15px; align-items:start }
+.qr i { font-style:normal; width:26px; height:26px; border-radius:50%; background:var(--k); color:var(--paper); display:grid; place-items:center; font-weight:700; font-size:13px }
+.qr .ans { font-size:14px } .qr .ans.no { color:var(--alert) }
+@media (max-width:760px) { .stack { grid-template-columns:minmax(0,1fr) } .byp { grid-row:auto; grid-column:auto } .ly { grid-template-columns:minmax(0,1fr) } .loop { grid-template-columns:minmax(0,1fr) } .qr { grid-template-columns:30px minmax(0,1fr) } .qr .ans { grid-column:2 } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">AI Won't Fix a Fragmented Industry 4.0 Architecture · ถอดบทเรียน</p>
+ <h1>AI ทำให้เครื่องหนึ่งฉลาด EA ทำให้ทั้งโรงงานฉลาด<span class="en">AI makes a machine smarter. EA decides whether the whole operation can.</span></h1>
+ <p class="lead">pilot ที่ต่อตรงจากเซ็นเซอร์ถึงโมเดล ใช้ได้ไลน์เดียว ขยายไม่ได้<span class="en">A pilot that skips the architecture layer works once and doesn't scale.</span></p>
+ <div class="stack" role="img" aria-label="สี่ชั้นจากล่างขึ้นบน และทางลัดของ pilot ที่ข้ามชั้น EA">
+  <div class="ly" style="--k:var(--out)"><b>ผลลัพธ์ธุรกิจ<span class="en">Business outcomes</span></b><div class="it"><span>ประสิทธิภาพ</span><span>ยั่งยืน</span><span>ทนทาน</span><span>คุณค่าลูกค้า</span><span>เติบโต</span></div></div>
+  <div class="ly" style="--k:var(--ops)"><b>งานที่ AI ช่วย<span class="en">AI-enabled operations</span></b><div class="it"><span>Sense</span><span>Understand</span><span>Decide</span><span>Act</span><span>Learn</span></div></div>
+  <div class="ly ea" style="--k:var(--ea)"><b>Enterprise Architecture<span class="en">สะพานกลยุทธ์ ↔ ปฏิบัติการ</span></b><div class="it"><span>ธุรกิจ</span><span>กระบวนการ</span><span>ข้อมูล</span><span>แอป</span><span>เทคโนโลยี</span><span>Governance · Security · Risk</span></div></div>
+  <div class="ly" style="--k:var(--fnd)"><b>ฐาน Industry 4.0<span class="en">Foundation</span></b><div class="it"><span>เครื่องจักร</span><span>IoT</span><span>OT (PLC/SCADA)</span><span>MES</span><span>ERP</span><span>Edge</span><span>Cloud</span></div></div>
+  <div class="byp"><span class="ms" aria-hidden="true">north</span>ไลน์ 3: เซ็นเซอร์ → โมเดล ข้ามชั้น EA<span class="en">Pilot shortcut</span><span class="ms" aria-hidden="true">block</span></div>
+ </div>
+ <p class="cap">โรงปั๊มชิ้นส่วนยานยนต์ ไลน์ 3 จาก 8 ไลน์ <span class="tag">ตัวอย่างสมมติ</span></p>
+</section>
+
+<section>
+ <h2>วงห้าจังหวะ ไลน์ 3 ค้างที่ Decide<span class="en">The five-beat loop — where the pilot stops</span></h2>
+ <div class="loop">
+  <div class="bt ok"><b>Sense</b><span>เซ็นเซอร์สั่นที่เครื่องปั๊ม<span class="en">Real-time data from assets</span></span></div>
+  <div class="bt ok"><b>Understand</b><span>โมเดลทายแม่พิมพ์เสีย<span class="en">Analytics and AI/ML</span></span></div>
+  <div class="bt no"><b>Decide</b><span>ใครมีสิทธิ์สั่งหยุดเครื่อง?<span class="en">Recommendations, autonomous actions</span></span><small>ยังไม่มีเจ้าของ</small></div>
+  <div class="bt no"><b>Act</b><span>ช่างเปลี่ยนแม่พิมพ์ตามแผน<span class="en">People, machines, workflows</span></span><small>ยังทำตามรอบเดิม</small></div>
+  <div class="bt no"><b>Learn</b><span>ผลซ่อมป้อนกลับให้โมเดล<span class="en">Continuous improvement</span></span><small>อยู่ใน Excel แต่ละกะ</small></div>
+ </div>
+</section>
+
+<section>
+ <h2>ห้าคำถามก่อนขยายไลน์ที่สอง<span class="en">Why leadership should care</span></h2>
+ <div class="qs">
+  <div class="qr" style="--k:#c8352b"><i>1</i><span>จะปรับความสามารถหรือการตัดสินใจไหน<span class="en">Which capability or decision are we improving?</span></span><span class="ans">ลดเครื่องหยุดไม่คาดคิด</span></div>
+  <div class="qr" style="--k:#1f5fbf"><i>2</i><span>มีข้อมูลและสถาปัตยกรรมรองรับไหม<span class="en">Do we have the data and architecture?</span></span><span class="ans no">ชื่อสัญญาณ PLC ไม่เหมือนกันทุกไลน์</span></div>
+  <div class="qr" style="--k:#d99a12"><i>3</i><span>ความฉลาดควรอยู่ที่ไหน: เครื่อง edge โรงงาน cloud องค์กร<span class="en">Where should intelligence reside?</span></span><span class="ans">ทายที่ edge · เทรนบน cloud</span></div>
+  <div class="qr" style="--k:#2f8a3e"><i>4</i><span>ใครเป็นเจ้าของข้อมูล โมเดล การตัดสินใจ ผลลัพธ์<span class="en">Who owns data, model, decision, outcome?</span></span><span class="ans no">ยังไม่มีใครรับ</span></div>
+  <div class="qr" style="--k:#7a3fb5"><i>5</i><span>ใช้ซ้ำกับโรงงานและกระบวนการอื่นได้ไหม<span class="en">Can we reuse it across plants?</span></span><span class="ans no">ต้องแก้โค้ดทุกไลน์</span></div>
+ </div>
+ <p class="cap">คำตอบสีแดงคือสิ่งที่ต้องทำก่อนขยาย <span class="tag">ตัวอย่างสมมติ</span></p>
+</section>
+
+<section>
+ <h2>ต้องระวัง<span class="en">Watch out</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">description</span>EA ไม่ใช่เอกสารเพิ่ม<span class="en">Not more documents</span></span><p>คุณค่าคือทำให้ขยายได้ ต้นฉบับพูดเอง<span class="en">Value = conditions to scale.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">factory</span>Act กับเครื่องจักรคือความปลอดภัยของคน<span class="en">OT safety</span></span><p>ต้องมีเกณฑ์แยกว่า AI สั่งเครื่องได้แค่ไหน <span class="tag">ความเห็น</span><span class="en">Set limits for autonomous action on machines.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">help</span>เป็นกรอบ ไม่ใช่หลักฐาน<span class="en">Framework, not evidence</span></span><p>ไม่มีตัวเลขหรือกรณีจริง ผู้เขียนเป็นที่ปรึกษา EA<span class="en">No data; author sells EA.</span></p></div>
+ </div>
+</section>
+
+<section>
+ <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้ · Start tomorrow</h3><div class="fields">
+  <div class="fd"><span>AI pilot ที่เลือก · Pilot</span>[ชื่อ · ไลน์]</div>
+  <div class="fd"><span>คำถามที่ตอบไม่ได้ · Unanswered</span>[ข้อ 1–5]</div>
+  <div class="fd"><span>เจ้าของการตัดสินใจ · Decision owner</span>[ชื่อ ตำแหน่ง]</div>
+ </div></div>
+</section>
+
+<section class="close">
+ <p class="q">AI pilot ในโรงงานของคุณ ตัวไหนพร้อมขยายไปไลน์ที่สองจริง ๆ<span class="en">Which of your AI pilots could really run on a second line tomorrow?</span></p>
+ <p class="src">ที่มา · Source: ภาพและโพสต์ "AI Won't Fix a Fragmented Industry 4.0 Architecture" โดย Transform Partner · ถอดความภาษาไทยโดย TH8 · ฉากโรงปั๊มชิ้นส่วนเป็นตัวอย่างสมมติ</p>
+</section>
+</main>
+
+</body>
+</html>

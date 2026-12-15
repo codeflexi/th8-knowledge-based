@@ -5,14 +5,18 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#strategy-management, #information-architecture, #data-curation, #strategic-intelligence, #ESMS]
-related: [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+related: [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-13-esms-strategic-technology-architecture]], [[2026-12-13-esms-strategic-application-architecture]], [[2026-12-13-esms-what-the-system-looks-like]]
 ---
 
 # Strategic information architecture — ปัญหาไม่ได้อยู่ที่กลยุทธ์ แต่อยู่ที่ข้อมูลที่ใช้ตัดสินกลยุทธ์
 
-**Infographic:** [strategic-information-architecture.html](../assets/strategic-information-architecture.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic (ฉบับเดิม ไทยล้วน):** [strategic-information-architecture.html](../assets/strategic-information-architecture.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica:** [strategic-information-architecture-replica.html](../assets/strategic-information-architecture-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica (ฉบับเดิม ไทยล้วน):** [strategic-information-architecture-replica.html](../assets/strategic-information-architecture-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Replica TH8 theme:** [2026-12-13-esms-info-th8.html](../assets/2026-12-13-esms-info-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/29XTejoc3rcshJ9Heq8reH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Infographic:** [2026-12-13-esms-info-infographic.html](../assets/2026-12-13-esms-info-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LHV8gQDBshryC3j6E5JFBH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว
@@ -162,6 +166,9 @@ related: [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19
 - [[2026-11-19-strategic-governance-architecture]] — ESMS Post 11 ต่อจากนี้: ข้อมูลที่ governance ต้องใช้
 - [[2026-11-19-government-intelligence-value-chain]] — ห่วงโซ่เดียวกันในบริบทการบริหารกลยุทธ์
 - [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — ตอนก่อนหน้าของผู้เขียนภาพสองเรื่อง decision architecture และ curation
+- [[2026-12-13-esms-strategic-technology-architecture]] — ESMS Post 11: ข้อมูลกลยุทธ์
+- [[2026-12-13-esms-strategic-application-architecture]] — Post 11: ข้อมูลกลยุทธ์
+- [[2026-12-13-esms-what-the-system-looks-like]] — Post 11: ข้อมูลกลยุทธ์
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

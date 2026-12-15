@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เป็นเจ้าของ Ontology ของเราเอง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Own Your Ontology" by Rakesh Gohel):
+   canvas cream with faint grid, portrait ~800x1000. title centred: "Own Your" navy + "Ontology" orange; subtitle orange.
+   top caption "ONE ONTOLOGY, EVERY AGENT" with bracket over 5 tiles (APP · AGENT·VENDOR A/B/C · WORKFLOW), blue dot connectors down to plane 1.
+   right of tiles: "Agents from other vendors" + "Will they read the same meaning?".
+   centre: 3 isometric planes stacked: 1 white "Customer — Order — Approval" + pill OWNER: YOUR TEAM; 2 navy with orange edge "Payment → lock → people" + OVER LIMIT → SECOND APPROVER; 3 white with cube grid.
+   left labels per plane: Definitions you own / Who owns the definitions? · THE DIFFERENCE Rules that hold / Can I describe rules, not just terms? (orange) · Vendor platform / Data, logic and actions.
+   right: orange dashed line from plane 1-2 → "OPEN STANDARD EXPORT" → dashed ghost planes → orange plane "YOUR NEXT PLATFORM"; label "Meaning you can take with you / Can the model leave with me?".
+   bottom box with tab "THE DEMO TEST": 4 circles 1 Bring your terms · 2 Load them · 3 Enforce one rule (filled orange) · 4 Export it, dashed orange connectors; big line "Pick a platform. Keep your meaning." (navy + orange).
+   footer navy bar (author promo; replaced by credit). author photo not reproduced. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --nv:#121212; --or:#d7262e; --ort:#fdeced; --line:#e2e2e2; --side:#efefef; --muted:#5b5b5b; --pl:#ffffff; --dot:#55595f; }
+body { background: var(--bg); color: var(--nv); }
+.wrap { max-width: 1040px; gap: 20px; }
+.t { text-align: center; }
+.t h1 { font-size: clamp(34px,6vw,64px); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; }
+.t h1 b { color: var(--or); font-weight: 800; }
+.t h1 .en { font-size: .34em; font-weight: 600; margin-top: 4px; opacity: .8; }
+.t p { margin-top: 8px; font-size: clamp(16px,2.2vw,22px); color: var(--or); font-weight: 600; }
+.t p .en { font-size: .7em; color: var(--or); }
+.mono { font-family: 'Google Sans', 'Prompt', sans-serif; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; font-size: 12px; }
+
+.stage { display: grid; grid-template-columns: 190px minmax(0,1fr) 210px; grid-template-rows: auto auto auto auto; column-gap: 14px; row-gap: 6px; align-items: center; }
+/* agents row */
+.agents { grid-column: 2; grid-row: 1; display: grid; gap: 8px; justify-items: center; }
+.agents .cap { color: var(--or); }
+.agents .bracket { width: 70%; height: 12px; border: 1.5px solid var(--nv); border-bottom: 0; margin-bottom: 4px; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; width: 100%; }
+.tile { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.tile .box { width: 54px; height: 46px; border: 1.5px solid var(--nv); border-radius: 10px; background: var(--pl); display: grid; place-items: center; box-shadow: 0 5px 0 var(--side); }
+.tile .box .ms { font-size: 24px; }
+.tile .mono { font-size: 11px; letter-spacing: 0; line-height: 1.3; }
+.tile .mono .en { font-size: 10px; }
+.tile .stem { width: 2px; height: 22px; background: var(--dot); position: relative; }
+.tile .stem::after { content: ""; position: absolute; left: -4px; bottom: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.vend { grid-column: 3; grid-row: 1; align-self: center; }
+.vend h3, .lbl h3, .take h3 { font-size: 21px; font-weight: 800; line-height: 1.15; }
+.vend h3 .en, .lbl h3 .en, .take h3 .en { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.vend p, .lbl p, .take p { font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+.vend p .en, .lbl p .en, .take p .en { font-size: 12px; }
+
+/* planes */
+.plane { grid-column: 2; position: relative; height: 200px; display: grid; place-items: center; }
+.plane::before, .plane::after { content: ""; position: absolute; left: 4%; right: 4%; top: 6px; bottom: 6px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.plane::after { transform: translateY(14px); background: var(--side); z-index: 0; }
+.plane::before { background: var(--pl); z-index: 1; box-shadow: inset 0 0 0 2px var(--nv); }
+.plane > * { position: relative; z-index: 2; }
+.p1 { grid-row: 2; } .p2 { grid-row: 3; } .p3 { grid-row: 4; }
+.p2::before { background: var(--nv); }
+.p2::after { background: var(--or); }
+.chain { display: flex; align-items: center; gap: 0; }
+.ent { background: var(--pl); border: 1.5px solid var(--nv); border-radius: 8px; padding: 6px 12px 10px; font-weight: 800; font-size: 15px; min-width: 96px; box-shadow: 0 3px 0 var(--side); }
+.ent .en { font-size: 11px; font-weight: 500; }
+.ent i { display: block; height: 3px; width: 70%; background: var(--line); border-radius: 2px; margin-top: 5px; }
+.chain .link { width: 18px; height: 2px; background: var(--nv); position: relative; }
+.chain .link::after { content: ""; position: absolute; left: 50%; top: -3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--nv); }
+.owner { margin-top: 10px; display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--nv); border-radius: 999px; padding: 2px 12px; background: var(--pl); font-size: 11px; }
+.owner .ms { font-size: 16px; }
+.p1 .inner, .p2 .inner, .p3 .inner { display: grid; justify-items: center; }
+.rule { display: flex; align-items: center; gap: 12px; color: #ffffff; }
+.rule .pay { border: 1.5px solid #ffffff; border-radius: 8px; padding: 6px 14px 10px; font-weight: 800; font-size: 15px; }
+.rule .pay .en { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.8); opacity: 1; }
+.rule .pay i { display: block; height: 3px; width: 70%; background: rgba(255,255,255,.5); border-radius: 2px; margin-top: 5px; }
+.rule .lock { width: 44px; height: 44px; border-radius: 10px; background: var(--or); display: grid; place-items: center; }
+.rule .ms { font-size: 26px; color: #ffffff; }
+.rule .arrow { font-size: 22px; }
+.p2 .mono { color: #ffffff; margin-top: 10px; font-size: 11px; text-align: center; }
+.p2 .mono .en { color: rgba(255,255,255,.8); opacity: 1; font-size: 10px; letter-spacing: .06em; }
+.cubes { display: grid; grid-template-columns: repeat(7, 24px); gap: 8px; transform: rotate(0deg); }
+.cubes span { width: 24px; height: 24px; border: 1.5px solid var(--nv); border-radius: 4px; background: #f4f4f5; box-shadow: 3px 3px 0 var(--side); }
+.cubes span.x { visibility: hidden; }
+
+.lbl { grid-column: 1; text-align: right; }
+.lbl.l1 { grid-row: 2; } .lbl.l2 { grid-row: 3; } .lbl.l3 { grid-row: 4; }
+.lbl.l2 h3 { color: var(--or); }
+.lbl .mono { color: var(--or); display: block; margin-bottom: 4px; font-size: 10.5px; }
+
+/* right: export path */
+.exp { grid-column: 3; grid-row: 2 / 5; align-self: stretch; display: grid; grid-template-rows: 1fr auto auto auto auto; justify-items: center; position: relative; padding-top: 60px; }
+.exp::before { content: ""; position: absolute; left: -14px; top: 100px; width: 50%; height: 120px; border: 2px dashed var(--or); border-left: 0; border-bottom: 0; border-top-right-radius: 0; }
+.exp .tag2 { display: flex; gap: 8px; align-items: flex-start; color: var(--or); font-weight: 800; }
+.exp .tag2 .ms { font-size: 22px; }
+.exp .tag2 .mono { font-size: 12px; line-height: 1.4; }
+.exp .tag2 .mono .en { font-size: 10.5px; color: var(--or); letter-spacing: .06em; }
+.exp .vline { width: 0; height: 60px; border-left: 2px dashed var(--or); margin: 6px 0; }
+.ghost { width: 170px; height: 72px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: repeating-linear-gradient(90deg, transparent 0 6px, transparent 6px 12px); position: relative; display: grid; place-items: center; }
+.ghost svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ghost .ms { color: var(--or); font-size: 20px; position: relative; }
+.next { width: 180px; height: 80px; position: relative; display: grid; place-items: center; margin-top: 6px; }
+.next::after { content: ""; position: absolute; inset: 0; transform: translateY(8px); background: var(--or); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.next::before { content: ""; position: absolute; inset: 0; background: var(--ort); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); z-index: 1; }
+.next .mono { position: relative; z-index: 2; color: var(--or); font-size: 10px; text-align: center; line-height: 1.3; }
+.take { margin-top: 18px; text-align: left; justify-self: start; }
+
+/* demo test */
+.demo { position: relative; border: 2px solid var(--nv); border-radius: 18px; background: var(--pl); padding: 34px 22px 22px; margin-top: 14px; text-align: center; }
+.demo .tabl { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--nv); color: #ffffff; border-radius: 999px; padding: 4px 18px; font-size: 12px; white-space: nowrap; }
+.demo .tabl .en { display: inline; color: rgba(255,255,255,.8); opacity: 1; font-size: 11px; margin-left: 6px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); position: relative; }
+.steps::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 30px; border-top: 2px dashed var(--or); }
+.steps li { display: grid; justify-items: center; gap: 8px; position: relative; }
+.steps .c { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--nv); background: var(--pl); display: grid; place-items: center; position: relative; }
+.steps .c .ms { font-size: 26px; }
+.steps .c b { position: absolute; top: -4px; right: -6px; width: 22px; height: 22px; border-radius: 6px; background: var(--or); color: #ffffff; font-size: 12px; display: grid; place-items: center; }
+.steps li.on .c { background: var(--or); border-color: var(--or); color: #ffffff; box-shadow: 0 0 0 6px var(--ort); }
+.steps li.on .c b { background: var(--nv); }
+.steps p { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.steps p .en { font-size: 12px; font-weight: 500; }
+.demo .big { margin-top: 18px; font-size: clamp(24px,3.6vw,38px); font-weight: 800; line-height: 1.15; }
+.demo .big b { color: var(--or); }
+.demo .big .en { font-size: .42em; font-weight: 600; margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .stage { grid-template-columns: minmax(0,1fr); row-gap: 10px; }
+  .agents, .vend, .plane, .lbl, .exp { grid-column: 1; grid-row: auto; }
+  .tiles { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .tile .stem { display: none; }
+  .lbl { text-align: left; }
+  .plane { height: auto; padding: 18px 12px; }
+  .plane::before, .plane::after { clip-path: none; border-radius: 16px; left: 0; right: 0; top: 0; bottom: 0; }
+  .plane::after { transform: translateY(6px); }
+  .chain { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .cubes { grid-template-columns: repeat(7, 18px); gap: 6px; } .cubes span { width: 18px; height: 18px; }
+  .exp { padding-top: 0; } .exp::before { display: none; } .exp .vline { height: 24px; }
+  .steps { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 18px; } .steps::before { display: none; }
+  /* order on phone: agents, vendor question, label then plane */
+  .stage > .agents { order: 1; } .stage > .vend { order: 2; } .stage > .l1 { order: 3; } .stage > .p1 { order: 4; } .stage > .l2 { order: 5; } .stage > .p2 { order: 6; } .stage > .l3 { order: 7; } .stage > .p3 { order: 8; } .stage > .exp { order: 9; }
+  .stage { display: flex; flex-direction: column; align-items: stretch; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="t">
+  <h1>เป็นเจ้าของ <b>Ontology</b> ของเราเอง<span class="en">Own Your Ontology</span></h1>
+  <p>กติกาที่ใช้ได้จริง · นิยามที่เป็นของเรา · ความหมายที่พาไปได้<span class="en">Rules that hold. Definitions you own. Meaning you can take with you.</span></p>
+</header>
+
+<div class="stage">
+  <div class="agents">
+    <span class="mono cap">หนึ่ง ontology ทุก agent · One ontology, every agent</span>
+    <span class="bracket" aria-hidden="true"></span>
+    <div class="tiles">
+      <div class="tile"><span class="box"><span class="ms" aria-hidden="true">web</span></span><span class="mono">แอป<span class="en">App</span></span><span class="stem" aria-hidden="true"></span></div>
+      <div class="tile"><span class="box"><span class="ms" aria-hidden="true">memory</span></span><span class="mono">Agent · ค่าย A<span class="en">Vendor A</span></span><span class="stem" aria-hidden="true"></span></div>
+      <div class="tile"><span class="box"><span class="ms" aria-hidden="true">memory</span></span><span class="mono">Agent · ค่าย B<span class="en">Vendor B</span></span><span class="stem" aria-hidden="true"></span></div>
+      <div class="tile"><span class="box"><span class="ms" aria-hidden="true">memory</span></span><span class="mono">Agent · ค่าย C<span class="en">Vendor C</span></span><span class="stem" aria-hidden="true"></span></div>
+      <div class="tile"><span class="box"><span class="ms" aria-hidden="true">account_tree</span></span><span class="mono">Workflow<span class="en">Workflow</span></span><span class="stem" aria-hidden="true"></span></div>
+    </div>
+  </div>
+  <div class="vend"><h3>Agent จากค่ายอื่น<span class="en">Agents from other vendors</span></h3><p>จะอ่านความหมายเดียวกันไหม?<span class="en">Will they read the same meaning?</span></p></div>
+
+  <div class="lbl l1"><h3>นิยามที่เป็นของเรา<span class="en">Definitions you own</span></h3><p>ใครเป็นเจ้าของนิยาม?<span class="en">Who owns the definitions?</span></p></div>
+  <div class="plane p1"><div class="inner">
+    <div class="chain"><span class="ent">ลูกค้า<span class="en">Customer</span><i></i></span><span class="link" aria-hidden="true"></span><span class="ent">คำสั่งซื้อ<span class="en">Order</span><i></i></span><span class="link" aria-hidden="true"></span><span class="ent">การอนุมัติ<span class="en">Approval</span><i></i></span></div>
+    <span class="owner mono"><span class="ms" aria-hidden="true">person</span>เจ้าของ: ทีมของเรา · Owner: your team</span>
+  </div></div>
+
+  <div class="lbl l2"><span class="mono">จุดที่ต่าง · The difference</span><h3>กติกาที่ใช้ได้จริง<span class="en">Rules that hold</span></h3><p>เขียนกติกาได้ ไม่ใช่แค่คำ?<span class="en">Can I describe rules, not just terms?</span></p></div>
+  <div class="plane p2"><div class="inner">
+    <div class="rule"><span class="pay">การจ่ายเงิน<span class="en">Payment</span><i></i></span><span class="ms arrow" aria-hidden="true">arrow_forward</span><span class="lock"><span class="ms" aria-hidden="true">lock</span></span><span class="ms arrow" aria-hidden="true">arrow_forward</span><span class="ms" aria-hidden="true" style="font-size:34px">group</span></div>
+    <span class="mono">เกินวงเงิน → ผู้อนุมัติคนที่สอง<span class="en">Over limit → second approver</span></span>
+  </div></div>
+
+  <div class="lbl l3"><h3>แพลตฟอร์มของ vendor<span class="en">Vendor platform</span></h3><p>ข้อมูล ตรรกะ และการทำงาน<span class="en">Data, logic and actions</span></p></div>
+  <div class="plane p3"><div class="inner">
+    <div class="cubes" aria-hidden="true"><span class="x"></span><span class="x"></span><span></span><span></span><span></span><span class="x"></span><span class="x"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="x"></span><span></span><span></span><span></span><span></span><span></span><span class="x"></span><span class="x"></span><span class="x"></span><span></span><span></span><span></span><span class="x"></span><span class="x"></span></div>
+  </div></div>
+
+  <div class="exp">
+    <span></span>
+    <div class="tag2"><span class="ms" aria-hidden="true">output</span><span class="mono">Export ตามมาตรฐานเปิด<span class="en">Open standard export</span></span></div>
+    <span class="vline" aria-hidden="true"></span>
+    <div class="ghost" aria-hidden="true"><svg viewBox="0 0 170 72" preserveAspectRatio="none"><polygon points="85,1 169,36 85,71 1,36" fill="none" stroke="#e8742a" stroke-width="1.5" stroke-dasharray="5 4"/></svg><span class="ms">check_circle</span></div>
+    <div class="next"><span class="mono">แพลตฟอร์มถัดไป<br>Your next platform</span></div>
+    <div class="take"><h3>ความหมายที่พาไปได้<span class="en">Meaning you can take with you</span></h3><p>โมเดลย้ายออกไปกับเราได้ไหม?<span class="en">Can the model leave with me?</span></p></div>
+  </div>
+</div>
+
+<section class="demo">
+  <span class="tabl mono">ทดสอบใน demo<span class="en">The demo test</span></span>
+  <ol class="steps">
+    <li><span class="c"><span class="ms" aria-hidden="true">description</span><b>1</b></span><p>นำคำของเรามา<span class="en">Bring your terms</span></p></li>
+    <li><span class="c"><span class="ms" aria-hidden="true">upload</span><b>2</b></span><p>โหลดเข้าระบบ<span class="en">Load them</span></p></li>
+    <li class="on"><span class="c"><span class="ms" aria-hidden="true">lock</span><b>3</b></span><p>บังคับหนึ่งกติกา<span class="en">Enforce one rule</span></p></li>
+    <li><span class="c"><span class="ms" aria-hidden="true">logout</span><b>4</b></span><p>Export ออกมา<span class="en">Export it</span></p></li>
+  </ol>
+  <p class="big">เลือกแพลตฟอร์มได้ <b>แต่ความหมายต้องเป็นของเรา</b><span class="en">Pick a platform. Keep your meaning.</span></p>
+</section>
+
+ <div class="th8cta"><div><b>ถ้าพรุ่งนี้ต้องเปลี่ยนแพลตฟอร์ม นิยาม 'ลูกค้า' ของเราจะย้ายตามไปได้ไหม?</b><small>เริ่มด้วยกัน: เตรียมคำธุรกิจ 3–5 คำ กับกติกาหนึ่งข้อ ไว้ทดสอบทุก demo · Prepare 3–5 terms and one rule for every vendor demo</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "Own Your Ontology" โดย Rakesh Gohel · ไม่ได้ทำซ้ำรูปผู้เขียนและแถบโปรโมตในต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Rakesh Gohel</p>
+</main>
+
+</body>
+</html>

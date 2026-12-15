@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สร้างสถาปัตยกรรมองค์กร จาก artefact สู่ capability</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Architecting the enterprise from artefact to capability" by Kaine Ugwu):
+   canvas black with faint teal swirls (not reproduced), portrait ~800x1000. title white bold, 2 lines.
+   header row: 3 boxes — "Example outputs*" (white border) · "Domain" (teal) · "Why you need this" (white border).
+   centre: vertical teal spine; 5 groups stacked: Business(3) · Data(2) · Application & Integration(4) · Technology(1) · Cross-cutting(6).
+   each group: left dark panel rounded left, items right-aligned (bold title + grey line ending "; enables"); vertical pill on spine with domain name;
+   right dark panel rounded right, teal bold reason per item, aligned row to row; short teal ticks join items to spine.
+   footnote bottom-right italic: "* Outputs as used in this visual refer to artefacts and are not the same as deliverables". signature bottom-left (not reproduced). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --pan:#fafafa; --bd:#e2e2e2; --tl:#d7262e; --tld:#fdeced; --wh:#121212; --mu:#5b5b5b; }
+body { background: var(--bg); color: var(--wh); }
+.wrap { max-width: 1000px; gap: 14px; }
+.t h1 { font-size: clamp(30px,5.4vw,54px); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.t h1 .en { font-size: .4em; font-weight: 600; margin-top: 6px; color: var(--mu); opacity: 1; }
+.heads { display: grid; grid-template-columns: minmax(0,1fr) 92px minmax(0,1fr); gap: 10px; align-items: center; margin-top: 6px; }
+.heads > span { border: 2px solid var(--wh); padding: 6px 12px; text-align: center; font-size: 15px; font-weight: 600; background: var(--bg); }
+.heads span .en { display: block; font-size: 11.5px; color: var(--mu); opacity: 1; }
+.heads > span:first-child { justify-self: end; min-width: 220px; }
+.heads > span:nth-child(2) { border-color: var(--tl); background: var(--tld); padding: 6px 2px; }
+.heads > span:last-child { justify-self: start; min-width: 240px; }
+.board { position: relative; display: grid; gap: 12px; }
+.board::before { content: ""; position: absolute; top: -14px; bottom: -14px; left: 50%; width: 6px; margin-left: -3px; background: var(--tld); border-left: 1.5px solid var(--tl); border-right: 1.5px solid var(--tl); }
+.grp { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 92px minmax(0,1fr); grid-template-rows: repeat(var(--n), auto); }
+.L, .R { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; background: var(--pan); border: 1.5px solid var(--bd); padding: 10px 0; }
+.L { grid-column: 1; border-radius: 18px 0 0 18px; border-right: 0; margin-right: -14px; padding-right: 26px; }
+.R { grid-column: 3; border-radius: 0 18px 18px 0; border-left: 0; margin-left: -14px; padding-left: 26px; }
+.o { text-align: right; padding: 6px 4px 6px 16px; position: relative; align-self: center; }
+.o h3 { font-size: 17px; font-weight: 800; line-height: 1.2; }
+.o p { font-size: 13px; color: var(--mu); line-height: 1.35; margin-top: 2px; }
+.o p .en { font-size: 11px; color: var(--mu); }
+.o::after, .w::before { content: ""; position: absolute; top: 50%; width: 22px; border-top: 1.5px solid var(--tl); }
+.o::after { right: -26px; }
+.w { padding: 6px 16px 6px 4px; position: relative; align-self: center; }
+.w::before { left: -26px; }
+.w p { font-size: 18px; font-weight: 700; color: var(--tl); line-height: 1.25; }
+.w p .en { font-size: 12px; font-weight: 500; color: var(--mu); margin-top: 2px; }
+.dom { grid-column: 2; grid-row: 1 / -1; position: relative; z-index: 2; display: grid; place-items: center; padding: 6px 0; }
+.dom > span { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--tld); border: 2px solid var(--tl); border-radius: 999px; padding: 18px 8px; font-weight: 700; font-size: 15px; text-align: center; line-height: 1.2; color: var(--wh); }
+.dom > span .en { display: block; font-size: 11.5px; color: var(--mu); opacity: 1; }
+.fn { text-align: right; font-size: 12.5px; color: var(--mu); font-style: italic; max-width: 460px; justify-self: end; }
+.fn .en { font-size: 11.5px; }
+@media (max-width: 820px) {
+  .heads { display: none; }
+  .board::before { display: none; }
+  .grp { grid-template-columns: minmax(0,1fr); grid-template-rows: auto; border: 1.5px solid var(--bd); border-radius: 16px; background: var(--pan); overflow: hidden; }
+  .dom { grid-row: 1; grid-column: 1; justify-items: start; padding: 10px 12px 4px; }
+  .dom > span { writing-mode: horizontal-tb; transform: none; padding: 4px 14px; }
+  .dom > span .en { display: inline; margin-left: 6px; }
+  .L, .R { display: none; }
+  .pairs { display: grid; gap: 0; }
+}
+.pairs { display: none; }
+@media (max-width: 820px) {
+  .grp .pairs { display: grid; grid-column: 1; grid-row: 2; padding: 0 12px 10px; }
+  .pr { border-top: 1px solid var(--bd); padding: 9px 0; }
+  .pr h3 { font-size: 16px; font-weight: 800; }
+  .pr p { font-size: 13px; color: var(--mu); margin-top: 2px; }
+  .pr p .en { font-size: 11px; }
+  .pr p.why { color: var(--tl); font-weight: 700; font-size: 15px; display: grid; grid-template-columns: 22px minmax(0,1fr); }
+  .pr p.why .ms { font-size: 18px; grid-row: 1 / span 2; margin-top: 2px; }
+  .pr p.why .en { color: var(--mu); font-weight: 500; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="t"><h1>สร้างสถาปัตยกรรมองค์กร<br>จาก artefact สู่ capability<span class="en">Architecting the enterprise from artefact to capability</span></h1></header>
+<div class="heads"><span>ตัวอย่างผลงาน*<span class="en">Example outputs*</span></span><span>ด้าน<span class="en">Domain</span></span><span>ทำไมต้องมี<span class="en">Why you need this</span></span></div>
+<div class="board">
+<section class="grp" style="--n:3" aria-label="Business">
+  <div class="L"><div class="o"><h3>Business Model Canvas</h3><p>เปิดให้เห็นว่ามูลค่าเกิดและติดขัดตรงไหน<span class="en">Exposes how value is created and constrained; enables</span></p></div><div class="o"><h3>Capability Map</h3><p>ภาษากลางที่มั่นคงว่าธุรกิจทำอะไร<span class="en">Provides a stable language for what the business does; enables</span></p></div><div class="o"><h3>Process Map</h3><p>แจกขั้นงานและจุดส่งต่องาน<span class="en">Details work steps and handoffs; enables</span></p></div></div>
+  <div class="dom"><span>ธุรกิจ<span class="en">Business</span></span></div>
+  <div class="R"><div class="w"><p>เลือกจุดลงทุนและกรอบงานให้ตรงกัน<span class="en">Investment targeting and scope alignment</span></p></div><div class="w"><p>วางแผนตาม capability และกำหนดเจ้าของ<span class="en">Capability-led planning and ownership</span></p></div><div class="w"><p>ออกแบบและปรับปรุงการทำงาน<span class="en">Operational design and improvement</span></p></div></div>
+  <div class="pairs"><div class="pr"><h3>Business Model Canvas</h3><p>เปิดให้เห็นว่ามูลค่าเกิดและติดขัดตรงไหน<span class="en">Exposes how value is created and constrained</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>เลือกจุดลงทุนและกรอบงานให้ตรงกัน<span class="en">Investment targeting and scope alignment</span></p></div><div class="pr"><h3>Capability Map</h3><p>ภาษากลางที่มั่นคงว่าธุรกิจทำอะไร<span class="en">Provides a stable language for what the business does</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>วางแผนตาม capability และกำหนดเจ้าของ<span class="en">Capability-led planning and ownership</span></p></div><div class="pr"><h3>Process Map</h3><p>แจกขั้นงานและจุดส่งต่องาน<span class="en">Details work steps and handoffs</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>ออกแบบและปรับปรุงการทำงาน<span class="en">Operational design and improvement</span></p></div></div>
+</section>
+<section class="grp" style="--n:2" aria-label="Data">
+  <div class="L"><div class="o"><h3>Conceptual Data Model</h3><p>ทำให้ความหมายของข้อมูลหลักตรงกันทุกทีม<span class="en">Aligns meaning of core entities across teams; enables</span></p></div><div class="o"><h3>Data Flow Diagram</h3><p>เห็นการไหลและจุดที่ข้อมูลเปิดออก<span class="en">Visualises movement and exposure of data; enables</span></p></div></div>
+  <div class="dom"><span>ข้อมูล<span class="en">Data</span></span></div>
+  <div class="R"><div class="w"><p>ข้อมูลสอดคล้องกัน มีผู้ดูแล<span class="en">Information coherence and stewardship</span></p></div><div class="w"><p>กำกับและควบคุมข้อมูล<span class="en">Data governance and control</span></p></div></div>
+  <div class="pairs"><div class="pr"><h3>Conceptual Data Model</h3><p>ทำให้ความหมายของข้อมูลหลักตรงกันทุกทีม<span class="en">Aligns meaning of core entities across teams</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>ข้อมูลสอดคล้องกัน มีผู้ดูแล<span class="en">Information coherence and stewardship</span></p></div><div class="pr"><h3>Data Flow Diagram</h3><p>เห็นการไหลและจุดที่ข้อมูลเปิดออก<span class="en">Visualises movement and exposure of data</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>กำกับและควบคุมข้อมูล<span class="en">Data governance and control</span></p></div></div>
+</section>
+<section class="grp" style="--n:4" aria-label="Application &amp; Integration">
+  <div class="L"><div class="o"><h3>Solution Context Diagram</h3><p>กำหนดขอบเขตระบบและสิ่งที่พึ่งพาภายนอก<span class="en">Defines system boundaries and external dependencies; enables</span></p></div><div class="o"><h3>Component Diagram</h3><p>แสดงโครงสร้างโมดูลและหน้าที่<span class="en">Shows modular structure and responsibilities; enables</span></p></div><div class="o"><h3>Application Portfolio Catalogue</h3><p>รายการระบบและวงจรชีวิต<span class="en">Provides inventory and lifecycle insight; enables</span></p></div><div class="o"><h3>API Catalogue</h3><p>ทำให้การเชื่อมต่อชัดเจนและถูกกำกับ<span class="en">Makes integrations explicit and governed; enables</span></p></div></div>
+  <div class="dom"><span>แอปและการเชื่อมต่อ<span class="en">Application &amp; Integration</span></span></div>
+  <div class="R"><div class="w"><p>เชื่อมระบบอย่างปลอดภัย วิเคราะห์ผลกระทบได้<span class="en">Safe integration and impact analysis</span></p></div><div class="w"><p>ประกอบใหม่ได้ ดูแลง่าย<span class="en">Composability and maintainability</span></p></div><div class="w"><p>ลดระบบซ้ำ ตัดสินใจลงทุน<span class="en">Rationalisation and investment decisions</span></p></div><div class="w"><p>ระบบทำงานร่วมกันได้อย่างเชื่อถือได้<span class="en">Reliable interoperability</span></p></div></div>
+  <div class="pairs"><div class="pr"><h3>Solution Context Diagram</h3><p>กำหนดขอบเขตระบบและสิ่งที่พึ่งพาภายนอก<span class="en">Defines system boundaries and external dependencies</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>เชื่อมระบบอย่างปลอดภัย วิเคราะห์ผลกระทบได้<span class="en">Safe integration and impact analysis</span></p></div><div class="pr"><h3>Component Diagram</h3><p>แสดงโครงสร้างโมดูลและหน้าที่<span class="en">Shows modular structure and responsibilities</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>ประกอบใหม่ได้ ดูแลง่าย<span class="en">Composability and maintainability</span></p></div><div class="pr"><h3>Application Portfolio Catalogue</h3><p>รายการระบบและวงจรชีวิต<span class="en">Provides inventory and lifecycle insight</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>ลดระบบซ้ำ ตัดสินใจลงทุน<span class="en">Rationalisation and investment decisions</span></p></div><div class="pr"><h3>API Catalogue</h3><p>ทำให้การเชื่อมต่อชัดเจนและถูกกำกับ<span class="en">Makes integrations explicit and governed</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>ระบบทำงานร่วมกันได้อย่างเชื่อถือได้<span class="en">Reliable interoperability</span></p></div></div>
+</section>
+<section class="grp" style="--n:1" aria-label="Technology">
+  <div class="L"><div class="o"><h3>Environments &amp; Locations Diagram</h3><p>แผนที่ที่ระบบรันและเส้นทางขึ้นใช้งานจริง<span class="en">Maps runtime topology and paths to live; enables</span></p></div></div>
+  <div class="dom"><span>เทคโนโลยี<span class="en">Technology</span></span></div>
+  <div class="R"><div class="w"><p>ขึ้นระบบได้อย่างเชื่อถือได้<span class="en">Deployment reliability</span></p></div></div>
+  <div class="pairs"><div class="pr"><h3>Environments &amp; Locations Diagram</h3><p>แผนที่ที่ระบบรันและเส้นทางขึ้นใช้งานจริง<span class="en">Maps runtime topology and paths to live</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>ขึ้นระบบได้อย่างเชื่อถือได้<span class="en">Deployment reliability</span></p></div></div>
+</section>
+<section class="grp" style="--n:6" aria-label="Cross-cutting">
+  <div class="L"><div class="o"><h3>Strategy Map</h3><p>ทำให้เจตนาวัดได้ และโยงถึงการเปลี่ยนแปลง<span class="en">Makes intent measurable and traceable to change; enables</span></p></div><div class="o"><h3>Stakeholder Map</h3><p>ชัดเรื่องเจ้าของ อิทธิพล และความคาดหวัง<span class="en">Clarifies ownership, influence and expectations; enables</span></p></div><div class="o"><h3>Journey Map</h3><p>เผยช่องว่างของประสบการณ์ เพื่อจัดลำดับการปรับปรุง<span class="en">Reveals experience gaps to prioritise improvements; enables</span></p></div><div class="o"><h3>Architecture Roadmap</h3><p>เรียงผลลัพธ์และสิ่งที่พึ่งพากันเป็นแผนที่ทำได้จริง<span class="en">Sequences outcomes and dependencies into an executable plan; enables</span></p></div><div class="o"><h3>Architecture Decision Record</h3><p>เก็บเหตุผลและข้อแลกเปลี่ยน ไว้ตรวจสอบและเรียนรู้<span class="en">Captures rationale and trade-offs for audit and learning; enables</span></p></div><div class="o"><h3>Risk Catalogue</h3><p>โยงทางเลือกการออกแบบกับความเสี่ยงและการควบคุม<span class="en">Connects design choices to risks and controls; enables</span></p></div></div>
+  <div class="dom"><span>ตัดผ่านทุกด้าน<span class="en">Cross-cutting</span></span></div>
+  <div class="R"><div class="w"><p>กลยุทธ์กับการลงมือทำไปทางเดียวกัน<span class="en">Strategy-to-execution alignment</span></p></div><div class="w"><p>กำกับการเปลี่ยนแปลงแบบมีคนรับผิดชอบ<span class="en">Accountable change governance</span></p></div><div class="w"><p>จัดลำดับตามประสบการณ์ลูกค้า<span class="en">Experience-led prioritisation</span></p></div><div class="w"><p>จัดจังหวะการเปลี่ยนแปลง<span class="en">Change orchestration</span></p></div><div class="w"><p>การตัดสินใจโปร่งใส<span class="en">Decision transparency</span></p></div><div class="w"><p>สถาปัตยกรรมที่คิดเรื่องความเสี่ยงไว้แล้ว<span class="en">Risk-informed architecture</span></p></div></div>
+  <div class="pairs"><div class="pr"><h3>Strategy Map</h3><p>ทำให้เจตนาวัดได้ และโยงถึงการเปลี่ยนแปลง<span class="en">Makes intent measurable and traceable to change</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>กลยุทธ์กับการลงมือทำไปทางเดียวกัน<span class="en">Strategy-to-execution alignment</span></p></div><div class="pr"><h3>Stakeholder Map</h3><p>ชัดเรื่องเจ้าของ อิทธิพล และความคาดหวัง<span class="en">Clarifies ownership, influence and expectations</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>กำกับการเปลี่ยนแปลงแบบมีคนรับผิดชอบ<span class="en">Accountable change governance</span></p></div><div class="pr"><h3>Journey Map</h3><p>เผยช่องว่างของประสบการณ์ เพื่อจัดลำดับการปรับปรุง<span class="en">Reveals experience gaps to prioritise improvements</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>จัดลำดับตามประสบการณ์ลูกค้า<span class="en">Experience-led prioritisation</span></p></div><div class="pr"><h3>Architecture Roadmap</h3><p>เรียงผลลัพธ์และสิ่งที่พึ่งพากันเป็นแผนที่ทำได้จริง<span class="en">Sequences outcomes and dependencies into an executable plan</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>จัดจังหวะการเปลี่ยนแปลง<span class="en">Change orchestration</span></p></div><div class="pr"><h3>Architecture Decision Record</h3><p>เก็บเหตุผลและข้อแลกเปลี่ยน ไว้ตรวจสอบและเรียนรู้<span class="en">Captures rationale and trade-offs for audit and learning</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>การตัดสินใจโปร่งใส<span class="en">Decision transparency</span></p></div><div class="pr"><h3>Risk Catalogue</h3><p>โยงทางเลือกการออกแบบกับความเสี่ยงและการควบคุม<span class="en">Connects design choices to risks and controls</span></p><p class="why"><span class="ms" aria-hidden="true">arrow_forward</span>สถาปัตยกรรมที่คิดเรื่องความเสี่ยงไว้แล้ว<span class="en">Risk-informed architecture</span></p></div></div>
+</section>
+</div>
+<p class="fn">* ผลงานในภาพนี้หมายถึง artefact ไม่ใช่ deliverable<span class="en">* Outputs as used in this visual refer to artefacts and are not the same as deliverables</span></p>
+ <div class="th8cta"><div><b>artefact ชิ้นไหนของทีมเรา ไตรมาสนี้ช่วยให้ใครตัดสินใจอะไรได้บ้าง?</b><small>เริ่มด้วยกัน: เติมคอลัมน์ 'ช่วยตัดสินใจเรื่องอะไร' ให้ทุก artefact · Tie every artefact to a decision it supports</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "Architecting the enterprise from artefact to capability" โดย Kaine Ugwu · ไม่ได้ทำซ้ำลายเซ็นและลายพื้นหลังในต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Kaine Ugwu</p>
+</main>
+
+</body>
+</html>

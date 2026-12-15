@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is Actually an Agent Harness? · Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 800×1000, cream paper texture)
+   title in brick-orange torn-paper banner (serif, cream text); subline italic with last sentence orange; author chip right (photo → text)
+   "These are [Not an Agent Harness]" (orange pill) centred
+   two olive-headed panels side by side:
+     The Model Alone: Inputs (User Query, System Prompt) → Context Window (System, User, blanks) → LLM (green tile, Next Token loop) → Text Out "then forgets it all"; temp · top-p
+       dashed row Memory/Files/Shell/APIs each with red ✕; caption "Next-token loop only…"
+     A Chat UI: Chat UI window (bubbles) ↔ LLM; History; You ("you are the loop") copy code → run it → Your IDE → paste error; Repo ✕ Tests ✕; caption
+   "This is an [Agent Harness]" (olive pill)
+   big panel "Inside the Harness (e.g. Claude Code, Codex CLI)": Context box (Sys Prompt, Memory, Compaction) left-top · Tools box (Bash, Edit, Web, MCP Servers) right-top
+     centre: "Model = the brain / Harness = the body"; ring Think(orange)→Act→Observe→Done? around Model circle
+     left: Task card "Fix the failing test" (orange) → goal; Result card (PR · Answer · File) ← when done
+     bottom: Permissions (Allow green, Ask orange, Deny red, Sandbox) · Sub-agents (Delegate, Parallel, Own Context)
+     right outside: Environment column (Repo, Shell, Browser, APIs) with tool call → / ← result */
+:root { --paper:#f6efe2; --card:#fbf6ec; --ol:#5f7a3c; --olf:#e7ecd9; --br:#cf6d47; --brf:#f7e1d6; --ink:#2d2820; --muted:#6f665a; --red:#cf3b31; --rule:#d9cdb6 }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; background:var(--paper); color:var(--ink); font:13px/1.3 'Google Sans','Prompt',system-ui,sans-serif }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; display:inline-block; white-space:nowrap; font-feature-settings:'liga'; flex:none }
+.th { display:block; font-size:.86em; font-weight:400; color:var(--muted); font-style:normal }
+.page { max-width:1000px; margin:0 auto; padding:14px 14px 4px }
+.ban { background:var(--br); color:#fbf1e4; text-align:center; padding:16px 12px; clip-path:polygon(0 8%,4% 0,12% 6%,22% 1%,35% 7%,48% 0,60% 6%,72% 1%,85% 7%,96% 0,100% 6%,100% 100%,0 100%) }
+.ban h1 { margin:0; font-family:Georgia,'Times New Roman',serif; font-size:clamp(24px,4.4vw,44px) } .ban .th { color:#fde9db; font-family:'Prompt'; font-size:.42em }
+.sub { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; margin:8px 0 }
+.sub p { margin:0; text-align:center; font-style:italic; font-size:clamp(13px,1.8vw,16px) } .sub em { color:var(--br) }
+.au { background:#fff; border:1px solid var(--rule); border-radius:999px; padding:4px 12px; font-weight:700; font-size:13px } .au small { display:block; font-weight:400; color:var(--muted) }
+.sec { text-align:center; font-family:Georgia,serif; font-size:clamp(18px,2.8vw,26px); font-weight:700; margin:8px 0 }
+.sec > span:not(.th) { font-family:'Google Sans',sans-serif; font-size:.7em; color:#fff; background:var(--k); border-radius:999px; padding:3px 14px; margin-left:6px }
+.sec .th { font-family:'Prompt'; font-size:.55em }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.pn { background:var(--card); border:1.5px solid var(--rule); border-radius:12px; overflow:hidden }
+.pn h3 { margin:0; background:var(--ol); color:#fff; font-size:15px; padding:6px 12px; display:flex; gap:6px; align-items:center } .pn h3 .th { color:#e8eedb; display:inline; margin-left:4px }
+.in { padding:10px; display:grid; gap:8px }
+.flow { display:grid; grid-template-columns:auto 14px minmax(0,1fr) 14px auto 14px auto; gap:4px; align-items:center }
+.ch { background:#fff; border:1.5px solid var(--rule); border-radius:8px; padding:5px 7px; font-size:12.5px; font-weight:600; display:flex; gap:4px; align-items:center }
+.cw { background:#fff; border:1.5px solid var(--rule); border-radius:8px; padding:5px; display:grid; gap:3px; font-size:12px; text-align:center; font-weight:700 }
+.cw i { font-style:normal; border-radius:4px; padding:2px; font-weight:500 } .cw .s { background:var(--olf) } .cw .u { background:var(--brf) } .cw .e { border:1px dashed var(--rule); height:12px }
+.llm { background:var(--ol); color:#fff; border-radius:10px; padding:10px 8px; text-align:center; font-weight:800; display:grid; justify-items:center; gap:2px } .llm .ms { font-size:30px }
+.ar { color:var(--ink); text-align:center; font-weight:700 }
+.xs { display:flex; flex-wrap:wrap; gap:6px; border-top:1px dashed var(--rule); padding-top:8px }
+.xs > span { border:1.5px dashed var(--rule); border-radius:8px; padding:3px 8px; font-size:12.5px; display:flex; gap:4px; align-items:center; background:#fff }
+.xs > span::after { content:"✕"; color:#fff; background:var(--red); border-radius:50%; width:16px; height:16px; display:grid; place-items:center; font-size:10px; font-weight:800 }
+.cap { background:#fff; border:1px solid var(--rule); border-radius:8px; padding:6px; text-align:center; font-style:italic; font-size:12.5px }
+.chat { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:center }
+.win { background:#fff; border:1.5px solid var(--rule); border-radius:8px; padding:6px; display:grid; gap:4px; font-size:12px }
+.win .dots { color:var(--br); letter-spacing:2px } .win .b1 { justify-self:end; background:var(--brf); border-radius:8px; padding:2px 8px } .win .b2 { background:#2d2820; color:#fff; border-radius:6px; padding:2px 8px; justify-self:start }
+.you { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:8px; align-items:center; font-size:12.5px }
+.you .me { text-align:center; font-weight:700 } .you .me small { display:block; color:var(--br); font-style:italic; font-weight:500 }
+.ide { background:#2d2820; color:#fff; border-radius:8px; padding:8px 10px; font-weight:700 }
+.big { background:var(--card); border:1.5px solid var(--rule); border-radius:12px; overflow:hidden }
+.bg { display:grid; grid-template-columns:150px minmax(0,1fr) 150px; gap:12px; padding:12px }
+.sbx { background:#fff; border:1.5px solid var(--rule); border-radius:10px; overflow:hidden }
+.sbx h4 { margin:0; background:var(--ol); color:#fff; font-size:13.5px; padding:4px 10px } .sbx h4 .th { display:inline; color:#e8eedb; margin-left:4px }
+.pills { display:flex; flex-wrap:wrap; gap:5px; padding:8px }
+.pills span { border:1px solid var(--rule); background:var(--paper); border-radius:999px; padding:2px 9px; font-size:12.5px }
+.pills .al { background:#e3eed7 } .pills .as { background:var(--brf) } .pills .de { background:#f6d8d2 }
+.ctr { display:grid; gap:10px; justify-items:center }
+.tops { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100% }
+.eq { text-align:center; font-family:Georgia,serif; font-size:17px } .eq b { color:var(--br) } .eq strong { color:var(--ol) } .eq small { display:block; font-style:italic; font-size:12.5px; color:var(--muted); font-family:'Google Sans' }
+.ring { position:relative; width:230px; height:230px; border-radius:50%; border:16px solid #ddd5bd; display:grid; place-items:center }
+.ring .md { width:96px; height:96px; border-radius:50%; background:#fff; border:2px solid var(--ol); display:grid; place-items:center; font-weight:800; font-family:Georgia,serif }
+.ring span { position:absolute; border-radius:999px; padding:4px 12px; font-weight:800; color:#fff; background:var(--ol); font-size:14px }
+.ring .t1 { top:-22px; left:6%; background:var(--br) } .ring .t2 { top:-22px; right:6% } .ring .t3 { bottom:-20px; right:6% } .ring .t4 { bottom:-20px; left:6%; background:#fff; color:var(--ink); border:1.5px solid var(--ink) }
+.side { display:grid; gap:12px; align-content:center }
+.task { background:#fff; border:2px solid var(--br); border-radius:8px; overflow:hidden } .task b { display:block; background:var(--br); color:#fff; padding:3px 8px; font-size:13px } .task p { margin:0; padding:8px; font-family:Georgia,serif; font-style:italic; font-size:14px; text-align:center }
+.res { background:#fff; border:1.5px solid var(--rule); border-radius:8px; overflow:hidden } .res b { display:block; background:var(--ol); color:#fff; padding:3px 8px; font-size:13px } .res p { margin:0; padding:8px; text-align:center }
+.env { background:var(--card); border:1.5px solid var(--rule); border-radius:10px; overflow:hidden } .env h4 { margin:0; background:var(--ol); color:#fff; padding:4px 10px; font-size:13.5px }
+.env div { margin:6px 8px; background:#fff; border:1px solid var(--rule); border-radius:8px; padding:6px 8px; display:flex; gap:6px; align-items:center; font-weight:600 }
+.env .ms { color:var(--br) }
+.lab { font-style:italic; font-size:12px; color:var(--muted); text-align:center }
+.bot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0 12px 12px; max-width:620px; margin:0 auto }
+.credit { font-size:11.5px; color:var(--muted); text-align:center; margin:10px auto }
+@media (max-width:820px) { .two, .bg, .bot { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:520px) { .flow { grid-template-columns:minmax(0,1fr) } .flow .ar { font-size:0; line-height:1 } .flow .ar::before { content:"↓"; font-size:16px } .tops { grid-template-columns:minmax(0,1fr) } .ring { width:200px; height:200px } .chat, .you { grid-template-columns:minmax(0,1fr) } .sub { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="page">
+ <div class="ban"><h1>What is Actually an Agent Harness?<span class="th">Agent Harness คืออะไรกันแน่</span></h1></div>
+ <div class="sub"><p>A model predicts text. A chat window shows it. <em>A harness lets it act.</em><span class="th">โมเดลทำนายข้อความ หน้าแชทแสดงข้อความ harness ทำให้มันลงมือได้</span></p><span class="au">Prasad Rao<small>@kprasadrao</small></span></div>
+ <p class="sec" style="--k:var(--br)">These are <span>Not an Agent Harness</span><span class="th">สองแบบนี้ยังไม่ใช่ agent harness</span></p>
+ <div class="two">
+  <div class="pn"><h3><span class="ms" aria-hidden="true">psychology</span>The Model Alone<span class="th">โมเดลเปล่า</span></h3><div class="in">
+   <div class="flow"><div style="display:grid;gap:4px"><span class="ch"><span class="ms" aria-hidden="true">person</span>User Query</span><span class="ch"><span class="ms" aria-hidden="true">description</span>System Prompt</span></div><span class="ar">→</span><div class="cw">Context Window<i class="s">System</i><i class="u">User</i><i class="e"></i><i class="e"></i></div><span class="ar">→</span><div class="llm"><span class="ms" aria-hidden="true">psychology</span>LLM<small style="font-weight:500">Next Token ↺</small></div><span class="ar">→</span><div class="ch" style="display:grid">Text Out<small class="th"><i>then forgets it all</i></small></div></div>
+   <div class="lab">temp · top-p</div>
+   <div class="xs"><span><span class="ms" aria-hidden="true">database</span>Memory</span><span><span class="ms" aria-hidden="true">folder</span>Files</span><span><span class="ms" aria-hidden="true">terminal</span>Shell</span><span><span class="ms" aria-hidden="true">power</span>APIs</span></div>
+   <div class="cap">Next-token loop only. No tools, no memory, no actions.<span class="th">วนแค่ทำนายคำถัดไป ไม่มีเครื่องมือ ความจำ หรือการลงมือ</span></div></div></div>
+  <div class="pn"><h3><span class="ms" aria-hidden="true">chat</span>A Chat UI<span class="th">หน้าแชท</span></h3><div class="in">
+   <div class="chat"><div class="win"><span class="dots">●●●</span><span class="b1">Fix my bug</span><span class="b2">Here's the code</span><span class="b1">It still fails…</span></div><div style="display:grid;gap:6px;justify-items:center"><span class="lab">request → / ← stream</span><div class="llm"><span class="ms" aria-hidden="true">psychology</span>LLM</div><span class="ch"><span class="ms" aria-hidden="true">database</span>History</span></div></div>
+   <div class="you"><span class="lab">copy code ↓</span><div class="me"><span class="ms" aria-hidden="true">sentiment_neutral</span> You<small>you are the loop · คุณคือวง</small></div><div class="ide">Your IDE<span class="th" style="color:#ddd">run it → · ← paste error</span></div></div>
+   <div class="xs"><span><span class="ms" aria-hidden="true">folder</span>Repo</span><span><span class="ms" aria-hidden="true">check_circle</span>Tests</span></div>
+   <div class="cap">Just an interface. You copy, run and paste every step.<span class="th">เป็นแค่หน้าจอ คุณคัดลอก รัน และวางเองทุกขั้น</span></div></div></div>
+ </div>
+ <p class="sec" style="--k:var(--ol)">This is an <span>Agent Harness</span><span class="th">นี่คือ agent harness</span></p>
+ <div class="big"><h3 style="margin:0;background:var(--ol);color:#fff;font-size:15px;padding:6px 12px;text-align:center"><span class="ms" aria-hidden="true">layers</span> Inside the Harness (e.g. Claude Code, Codex CLI)<span class="th" style="color:#e8eedb;display:inline;margin-left:6px">ข้างใน harness</span></h3>
+  <div class="bg">
+   <div class="side"><div class="task"><b><span class="ms" aria-hidden="true">flag</span> Task</b><p>"Fix the failing test"<span class="th">แก้ test ที่พัง</span></p></div><p class="lab">goal →</p><p class="lab">← when done</p><div class="res"><b><span class="ms" aria-hidden="true">emoji_events</span> Result</b><p>PR · Answer · File</p></div></div>
+   <div class="ctr">
+    <div class="tops"><div class="sbx"><h4>Context<span class="th">บริบท</span></h4><div class="pills"><span>Sys Prompt</span><span>Memory</span><span>Compaction</span></div></div><div class="sbx"><h4>Tools<span class="th">เครื่องมือ</span></h4><div class="pills"><span>Bash</span><span>Edit</span><span>Web</span><span>MCP Servers</span></div></div></div>
+    <div class="eq"><b>Model</b> = the brain · <strong>Harness</strong> = the body<small>hands, memory and rules wrapped around the model · มือ ความจำ และกติกาที่ห่อโมเดล</small></div>
+    <div class="ring"><span class="t1">Think</span><span class="t2">Act</span><span class="t3">Observe</span><span class="t4">Done?</span><div class="md">Model</div></div>
+    <div class="tops" style="margin-top:12px"><div class="sbx"><h4>Permissions<span class="th">สิทธิ์</span></h4><div class="pills"><span class="al">Allow</span><span class="as">Ask</span><span class="de">Deny</span><span>Sandbox</span></div></div><div class="sbx"><h4>Sub-agents<span class="th">agent ย่อย</span></h4><div class="pills"><span>Delegate</span><span>Parallel</span><span>Own Context</span></div></div></div>
+   </div>
+   <div class="side"><p class="lab">tool call → · ← result</p><div class="env"><h4>Environment<span class="th" style="color:#e8eedb;display:inline;margin-left:4px">สภาพแวดล้อม</span></h4><div><span class="ms" aria-hidden="true">folder</span>Repo</div><div><span class="ms" aria-hidden="true">terminal</span>Shell</div><div><span class="ms" aria-hidden="true">language</span>Browser</div><div><span class="ms" aria-hidden="true">power</span>APIs</div></div></div>
+  </div>
+ </div>
+ <p class="credit">ฉบับภาษาไทย–อังกฤษ ตามโครงและสีของภาพ "What is Actually an Agent Harness?" โดย Prasad Rao (@kprasadrao) · ไม่ได้ทำภาพการ์ตูนและรูปโปรไฟล์ซ้ำ · ทำซ้ำเพื่อการเรียนรู้โดย TH8</p>
+</main>
+
+</body>
+</html>

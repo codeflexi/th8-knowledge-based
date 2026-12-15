@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7 รูปแบบสถาปัตยกรรมคลาวด์</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "7 Cloud Architecture Patterns to Climb", Sathish Kumar Subramani): portrait 800x1000 pastel mountain landscape; black pill "SYSTEM DESIGN TRAIL"; heavy title with orange "Patterns" and underline; author name box top-right;
+   7 peaks: 01 centre-top (blue), 02 top-right (orange), 03 left (green), 04 right (blue), 05 centre (orange), 06 lower-left (blue), 07 lower-right (green); each peak = round icon + numbered label pill + Features + Use Cases on a tinted mountain slope.
+   Balloons, clouds, sun decorations (omitted). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#efefef; --ink:#121212; --mut:#5b5b5b; --line:#e2e2e2; --bl:#55595f; --blt:#f4f4f5; --or:#d7262e; --ort:#fdeced; --gn:#2f6b4f; --gnt:#eef4f0; --dk:#121212; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1240px; gap: 14px; }
+.tr { display: inline-block; background: var(--dk); color: #ffffff; border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 800; letter-spacing: .05em; }
+.hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .hd h1 { font-size: clamp(30px,5vw,58px); font-weight: 900; line-height: 1.05; } .hd h1 em { font-style: normal; color: var(--or); border-bottom: 4px solid var(--or); } .hd h1 .en { font-size: .35em; font-weight: 700; }
+.au { border: 2px solid var(--dk); border-radius: 8px; padding: 6px 12px; font-weight: 800; background: #ffffff; white-space: nowrap; }
+.mt { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-areas: ". mi ev" "sv mi ev" "sv cq sm" "sg cq sm" "sg sf sf"; gap: 14px; }
+.pk { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #ffffff; }
+.tp { position: relative; padding: 34px 12px 12px; text-align: center; clip-path: polygon(0 100%, 0 40%, 50% 0, 100% 40%, 100% 100%); }
+.ic { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #ffffff; border: 2px solid currentColor; } .ic .ms { font-size: 28px; }
+.lb { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; border-radius: 8px; padding: 6px 12px; font-weight: 800; font-size: 19px; color: var(--ink); flex-wrap: wrap; justify-content: center; } .lb .en { font-size: 11px; font-weight: 600; width: 100%; }
+.no { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--dk); color: #ffffff; font-size: 12px; }
+.bd { padding: 10px 14px 14px; font-size: 14px; } .bd > b { display: block; margin-top: 4px; font-size: 14.5px; } .bd .en { font-size: 11px; }
+.bd ul { margin: 4px 0 6px; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
+.bl .tp { background: var(--blt); color: var(--bl); } .bl .lb { background: #e4e5e7; } .bl .bd > b { color: var(--bl); }
+.or .tp { background: var(--ort); color: var(--or); } .or .lb { background: #f9d0d2; } .or .bd > b { color: var(--or); }
+.gn .tp { background: var(--gnt); color: var(--gn); } .gn .lb { background: #d6e6dc; } .gn .bd > b { color: var(--gn); }
+.credit { color: var(--mut); text-align: center; }
+@media (max-width: 900px) { .mt { grid-template-columns: minmax(0,1fr); grid-template-areas: "mi" "ev" "sv" "sm" "cq" "sg" "sf"; } .hd { flex-direction: column; } .bd ul { grid-template-columns: 1fr; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<span class="tr">SYSTEM DESIGN TRAIL · เส้นทาง system design</span>
+<header class="hd"><h1>7 รูปแบบสถาปัตยกรรมคลาวด์ <em>ให้ไต่ขึ้นไป</em><span class="en">7 Cloud Architecture Patterns to Climb</span></h1><span class="au">Sathish Kumar Subramani</span></header>
+<div class="mt"><section class="pk bl" style="grid-area:mi"><div class="tp"><span class="ic"><span class="ms" aria-hidden="true">hub</span></span><p class="lb"><span class="no">01</span>Microservices<span class="en">Microservices Architecture</span></p></div><div class="bd"><b>คุณสมบัติ <span class="en">Features:</span></b><ul><li>บริการเล็ก อิสระ<span class="en">Small, independent services</span></li><li>เป็นเจ้าของข้อมูลตัวเอง<span class="en">Each owns its own data</span></li><li>deploy และ scale แยก<span class="en">Deploys &amp; scales alone</span></li><li>คุยผ่าน API หรือ event<span class="en">Talks via APIs or events</span></li></ul><b>กรณีใช้ <span class="en">Use Cases:</span></b><ul><li>ทีมขนานจำนวนมาก<span class="en">Large parallel teams</span></li><li>scale ฟีเจอร์ที่โหลดหนัก<span class="en">Scaling hot features</span></li><li>ปล่อยงานรอบสั้น<span class="en">Fast release cycles</span></li></ul></div></section><section class="pk or" style="grid-area:ev"><div class="tp"><span class="ic"><span class="ms" aria-hidden="true">bolt</span></span><p class="lb"><span class="no">02</span>Event-Driven<span class="en">Event-Driven Architecture</span></p></div><div class="bd"><b>คุณสมบัติ <span class="en">Features:</span></b><ul><li>ตอบสนอง event ไม่ใช่การเรียก<span class="en">Reacts to events, not calls</span></li><li>ผู้ส่งกับผู้รับแยกกัน<span class="en">Decoupled producers &amp; consumers</span></li><li>async ผ่าน message broker<span class="en">Async via a message broker</span></li><li>scale ตามปริมาณ event<span class="en">Scales with event volume</span></li></ul><b>กรณีใช้ <span class="en">Use Cases:</span></b><ul><li>แจ้งเตือนเวลาจริง<span class="en">Real-time alerts</span></li><li>flow สั่งซื้อและจ่ายเงิน<span class="en">Order &amp; payment flows</span></li><li>IoT event streams<span class="en">IoT event streams</span></li></ul></div></section><section class="pk gn" style="grid-area:sv"><div class="tp"><span class="ic"><span class="ms" aria-hidden="true">cloud</span></span><p class="lb"><span class="no">03</span>Serverless<span class="en">Serverless</span></p></div><div class="bd"><b>คุณสมบัติ <span class="en">Features:</span></b><ul><li>ไม่มี server ให้ดูแล<span class="en">No servers to manage</span></li><li>รันโค้ดเมื่อมีงาน<span class="en">Runs code on demand</span></li><li>scale เป็นศูนย์<span class="en">Scales to zero</span></li><li>จ่ายต่อการรัน<span class="en">Pay per execution</span></li></ul><b>กรณีใช้ <span class="en">Use Cases:</span></b><ul><li>ทราฟฟิกเป็นช่วง<span class="en">Spiky traffic</span></li><li>งานตั้งเวลาและ webhook<span class="en">Scheduled jobs &amp; webhooks</span></li><li>ประมวลผลไฟล์<span class="en">File processing</span></li><li>API เบา<span class="en">Lightweight APIs</span></li></ul></div></section><section class="pk bl" style="grid-area:sm"><div class="tp"><span class="ic"><span class="ms" aria-hidden="true">lan</span></span><p class="lb"><span class="no">04</span>Service Mesh<span class="en">Service Mesh</span></p></div><div class="bd"><b>คุณสมบัติ <span class="en">Features:</span></b><ul><li>sidecar คุมทราฟฟิกทั้งหมด<span class="en">Sidecars route all traffic</span></li><li>mTLS ระหว่างบริการ<span class="en">mTLS between services</span></li><li>retry และ circuit breaking<span class="en">Retries &amp; circuit breaking</span></li><li>แบ่งทราฟฟิก<span class="en">Traffic splitting</span></li></ul><b>กรณีใช้ <span class="en">Use Cases:</span></b><ul><li>Kubernetes ขนาดใหญ่<span class="en">Large K8s fleets</span></li><li>เครือข่าย zero-trust<span class="en">Zero-trust networking</span></li><li>canary release<span class="en">Canary releases</span></li><li>ติดตาม latency<span class="en">Latency tracing</span></li></ul></div></section><section class="pk or" style="grid-area:cq"><div class="tp"><span class="ic"><span class="ms" aria-hidden="true">call_split</span></span><p class="lb"><span class="no">05</span>CQRS<span class="en">CQRS Pattern</span></p></div><div class="bd"><b>คุณสมบัติ <span class="en">Features:</span></b><ul><li>แยกเขียนออกจากอ่าน<span class="en">Splits writes from reads</span></li><li>model แยกแต่ละฝั่ง<span class="en">Separate model per side</span></li><li>คู่กับ event sourcing<span class="en">Pairs with event sourcing</span></li><li>ฝั่งอ่าน scale เอง<span class="en">Reads scale on their own</span></li></ul><b>กรณีใช้ <span class="en">Use Cases:</span></b><ul><li>dashboard อ่านหนัก<span class="en">Read-heavy dashboards</span></li><li>โดเมนซับซ้อน<span class="en">Complex domains</span></li><li>ประวัติ audit ครบ<span class="en">Full audit history</span></li></ul></div></section><section class="pk bl" style="grid-area:sg"><div class="tp"><span class="ic"><span class="ms" aria-hidden="true">share</span></span><p class="lb"><span class="no">06</span>Saga<span class="en">Saga Pattern</span></p></div><div class="bd"><b>คุณสมบัติ <span class="en">Features:</span></b><ul><li>ธุรกรรมข้ามบริการ<span class="en">Transactions across services</span></li><li>ขั้นย่อยต่อบริการ<span class="en">Local step per service</span></li><li>ชดเชยเมื่อล้ม<span class="en">Compensates on failure</span></li><li>choreography หรือ orchestration<span class="en">Choreography or orchestration</span></li></ul><b>กรณีใช้ <span class="en">Use Cases:</span></b><ul><li>สั่ง จ่าย ส่ง<span class="en">Order, pay, ship</span></li><li>จองการเดินทาง<span class="en">Travel bookings</span></li><li>โอนเงิน<span class="en">Bank transfers</span></li></ul></div></section><section class="pk gn" style="grid-area:sf"><div class="tp"><span class="ic"><span class="ms" aria-hidden="true">swap_horiz</span></span><p class="lb"><span class="no">07</span>Strangler Fig<span class="en">Strangler Fig</span></p></div><div class="bd"><b>คุณสมบัติ <span class="en">Features:</span></b><ul><li>ย้าย legacy ทีละขั้น<span class="en">Migrates legacy step by step</span></li><li>facade ส่งทราฟฟิกเก่า/ใหม่<span class="en">Facade routes old vs new</span></li><li>บริการใหม่แทนตัวเก่า<span class="en">New services replace old</span></li><li>ปลด monolith ทีหลังสุด<span class="en">Retire the monolith last</span></li></ul><b>กรณีใช้ <span class="en">Use Cases:</span></b><ul><li>monolith → microservices<span class="en">Monolith to microservices</span></li><li>ปรับปรุง mainframe<span class="en">Mainframe modernisation</span></li><li>ย้ายคลาวด์ความเสี่ยงต่ำ<span class="en">Low-risk cloud moves</span></li></ul></div></section></div>
+ <div class="th8cta"><div><b>รูปแบบไหนในระบบของเรา ที่ตอบไม่ได้ว่าแก้ปัญหาอะไร?</b><small>เริ่มด้วยกัน: เขียนปัญหาจริงหนึ่งบรรทัดต่อรูปแบบ ถ้าเขียนไม่ได้ ตัดออก · Start with the simplest one</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “7 Cloud Architecture Patterns to Climb” โดย Sathish Kumar Subramani · ภาพประกอบบอลลูนและเมฆไม่ได้ทำซ้ำ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Sathish Kumar Subramani</p>
+</main>
+
+</body>
+</html>

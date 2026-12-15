@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#enterprise-architecture, #operating-model, #product-operating-model, #platform-engineering, #transformation]
-related: [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-enterprise-context-fabric]], [[2026-12-01-five-ways-assess-ea-maturity]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-03-human-ai-organization-capability-not-value]], [[2026-12-04-ai-shaped-organization-roles-merge]]
+related: [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-enterprise-context-fabric]], [[2026-12-01-five-ways-assess-ea-maturity]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-03-human-ai-organization-capability-not-value]], [[2026-12-04-ai-shaped-organization-roles-merge]], [[2026-12-08-three-levels-of-change]], [[2026-12-08-enterprise-ai-cheat-sheet-six-frameworks]]
 ---
 
 # EA กับ operating model — EA บอกว่าองค์กรต้องมีอะไร operating model บอกว่าทำงานอย่างไร
@@ -110,6 +110,8 @@ Strategy → Business outcomes → Capabilities → Value streams → Operating 
 - [[2026-12-01-accountability-without-authority-ai-handoff]] — operating model ที่เปลี่ยนตามระยะ
 - [[2026-12-03-human-ai-organization-capability-not-value]] — operating model บอกว่าใครทำ คนหรือ agent ตรงกับ "operating system" ที่โพสต์ว่าขาด
 - [[2026-12-04-ai-shaped-organization-roles-merge]] — การเปลี่ยน operating model
+- [[2026-12-08-three-levels-of-change]] — ขยายระดับ 2: operating model เจ็ดส่วนและการเปลี่ยนจาก project เป็นทีมถาวร
+- [[2026-12-08-enterprise-ai-cheat-sheet-six-frameworks]] — วิธีเปลี่ยน operating model ที่ขั้น 6 ต้องการ
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

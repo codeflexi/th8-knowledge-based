@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&amp;OP Pilot · หน้าจอผู้ใช้และผู้บริหาร · TH8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=swap" rel="stylesheet">
+<style>
+/* S&OP Pilot app mock-up: role overview, then five screens (executive, pre-S&OP room, demand planner, supply planner, checks & log). Fictional snack factory, illustrative numbers. TH8 light: white, ink, one red for the item that needs action. */
+:root { --ink:#121212; --muted:#5b5b5b; --rule:#e2e2e2; --soft:#f4f4f5; --paper:#fafafa; --red:#d7262e; --redt:#fdeced; --amber:#b26a00; --ambt:#fbf1e1; --ok:#1f7a4d; --okt:#e8f4ee; --grey:#9a9a9a; }
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#fff; color:var(--ink); font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.45; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+h1,h2,h3,p { margin:0; }
+button { font:inherit; color:inherit; cursor:pointer; }
+.wrap { max-width:1240px; margin:0 auto; padding:18px 16px 40px; display:grid; gap:16px; }
+.brand { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--rule); padding-bottom:12px; }
+.owl { width:30px; height:30px; border-radius:50%; background:var(--red); color:#fff; display:grid; place-items:center; font-weight:700; font-size:12px; }
+.brand b { font-size:15px; } .brand span.t { color:var(--muted); }
+.brand .demo { margin-left:auto; font-size:12px; border:1px solid var(--rule); border-radius:999px; padding:3px 10px; color:var(--muted); }
+.hero h1 { font-size:30px; line-height:1.2; } .hero p { color:var(--muted); margin-top:4px; }
+.roles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.role { border:1px solid var(--rule); border-radius:12px; padding:12px; display:grid; gap:6px; align-content:start; background:#fff; text-align:left; }
+.role:hover { border-color:var(--ink); }
+.role .h { display:flex; gap:8px; align-items:center; font-weight:700; }
+.role .h .ms { color:var(--red); }
+.role .k { font-size:12px; color:var(--muted); font-weight:600; letter-spacing:.04em; }
+.role p { font-size:13px; }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--rule); position:sticky; top:0; background:#fff; z-index:5; padding:8px 0 0; }
+.tab { border:1px solid transparent; border-bottom:none; background:none; padding:8px 14px; border-radius:10px 10px 0 0; color:var(--muted); font-weight:600; display:flex; gap:6px; align-items:center; }
+.tab[aria-selected="true"] { color:var(--ink); border-color:var(--rule); background:#fff; margin-bottom:-1px; }
+.tab .n { background:var(--red); color:#fff; border-radius:999px; font-size:11px; padding:0 7px; }
+.screen { display:none; gap:14px; } .screen.on { display:grid; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--paper); border:1px solid var(--rule); border-radius:12px; padding:10px 14px; }
+.bar b { font-size:15px; } .bar .sp { flex:1; }
+.chip { display:inline-flex; gap:5px; align-items:center; border-radius:999px; padding:3px 10px; font-size:12.5px; font-weight:600; border:1px solid var(--rule); background:#fff; }
+.chip .ms { font-size:16px; }
+.chip.ok { color:var(--ok); border-color:#bfe0cf; background:var(--okt); }
+.chip.warn { color:var(--amber); border-color:#ecd3a8; background:var(--ambt); }
+.chip.bad { color:var(--red); border-color:#f3b9bc; background:var(--redt); }
+.grid { display:grid; gap:14px; align-content:start; } .g4 { grid-template-columns:repeat(4,minmax(0,1fr)); } .g2 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g32 { grid-template-columns:minmax(0,3fr) minmax(0,2fr); } .g23 { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+.card { border:1px solid var(--rule); border-radius:12px; padding:14px; display:grid; gap:10px; align-content:start; background:#fff; min-width:0; }
+.card h2 { font-size:16px; display:flex; gap:8px; align-items:center; } .card h2 .ms { color:var(--red); }
+.card .sub { color:var(--muted); font-size:12.5px; }
+.tile { border:1px solid var(--rule); border-radius:12px; padding:12px 14px; display:grid; gap:2px; }
+.tile .l { color:var(--muted); font-size:12.5px; }
+.tile .v { font-size:28px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; }
+.tile .d { font-size:12.5px; color:var(--muted); }
+.tile.hot { border-color:var(--red); } .tile.hot .v { color:var(--red); }
+.one { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border:1px solid var(--rule); border-radius:12px; overflow:hidden; }
+.one div { padding:10px 14px; border-right:1px solid var(--rule); } .one div:last-child { border-right:0; }
+.one .l { color:var(--muted); font-size:12.5px; } .one .v { font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
+.one .neg { color:var(--red); }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th { text-align:left; font-weight:600; color:var(--muted); font-size:12px; border-bottom:1px solid var(--rule); padding:6px 8px; white-space:nowrap; }
+td { border-bottom:1px solid var(--rule); padding:8px; vertical-align:top; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.sel td { background:var(--paper); }
+tr.click { cursor:pointer; } tr.click:hover td { background:var(--soft); }
+.scroll { overflow-x:auto; }
+.dec { border:1px solid var(--rule); border-radius:12px; padding:14px; display:grid; gap:10px; align-content:start; }
+.dec.hot { border-color:var(--red); }
+.dec .top { display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; }
+.dec .top h3 { font-size:16px; flex:1; min-width:220px; }
+.opts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.opt { border:1px solid var(--rule); border-radius:10px; padding:10px; display:grid; gap:4px; text-align:left; background:#fff; align-content:start; }
+.opt b { font-size:14px; } .opt .m { font-size:13px; } .opt .c { font-size:12.5px; color:var(--muted); }
+.opt.rec { border-color:var(--ink); } .opt .rt { font-size:11.5px; font-weight:700; color:var(--ink); }
+.opt.pick { border-color:var(--red); background:var(--redt); }
+.opt:hover { border-color:var(--ink); }
+.done { font-size:13px; color:var(--ok); font-weight:600; display:none; gap:6px; align-items:center; } .done.on { display:flex; }
+.note { font-size:12.5px; color:var(--muted); }
+.llm { border:1px dashed #c9c9c9; border-radius:10px; padding:10px 12px; background:var(--paper); display:grid; gap:6px; }
+.llm .h { font-size:12px; font-weight:700; color:var(--muted); display:flex; gap:6px; align-items:center; }
+.btns { display:flex; gap:8px; flex-wrap:wrap; }
+.btn { border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:8px; padding:6px 12px; font-weight:600; font-size:13px; }
+.btn.o { background:#fff; color:var(--ink); }
+.log { list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.log li { display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px; padding:7px 0; border-bottom:1px solid var(--rule); font-size:13px; }
+.log li .t { color:var(--muted); font-variant-numeric:tabular-nums; }
+.log li.m { color:var(--red); }
+.log li.new { background:var(--redt); }
+.gate { display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:8px; align-items:center; padding:8px 0; border-bottom:1px solid var(--rule); }
+.gate .ms { font-size:22px; } .gate .ok { color:var(--ok); } .gate .warn { color:var(--amber); } .gate .bad { color:var(--red); }
+.cons { display:grid; gap:8px; }
+.con { border:1px solid var(--rule); border-radius:10px; padding:10px 12px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; }
+.con.hot { border-color:var(--red); }
+.con b { font-size:14px; } .con .p { font-weight:700; text-align:right; font-variant-numeric:tabular-nums; } .con .c { grid-column:1/-1; font-size:12.5px; color:var(--muted); }
+svg { width:100%; height:auto; }
+svg text { font-family:'Google Sans','Prompt',system-ui,sans-serif; }
+.tip { position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12.5px; padding:6px 9px; border-radius:6px; z-index:20; display:none; max-width:240px; }
+.legend { display:flex; gap:14px; font-size:12.5px; color:var(--muted); flex-wrap:wrap; }
+.legend i { display:inline-block; width:18px; height:0; border-top:2px solid var(--ink); vertical-align:middle; margin-right:5px; }
+.legend i.d { border-top:2px dashed var(--grey); }
+.foot { border-top:1px solid var(--rule); padding-top:12px; color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; }
+@media (max-width:980px) { .roles, .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g32, .g23, .g2 { grid-template-columns:1fr; } .opts { grid-template-columns:1fr; } .one { grid-template-columns:repeat(2,minmax(0,1fr)); } .one div:nth-child(2) { border-right:0; } .one div:nth-child(-n+2) { border-bottom:1px solid var(--rule); } }
+@media (max-width:560px) { .roles, .g4 { grid-template-columns:1fr; } .hero h1 { font-size:24px; } .tab { padding:7px 9px; font-size:13px; } .tab .ms { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand"><span class="owl" aria-hidden="true">TH8</span><b>TH8</b><span class="t">· S&amp;OP Pilot</span><span class="demo">ตัวอย่างสมมติ · โรงงานขนมทอด · ตัวเลขประกอบ</span></header>
+
+  <section class="hero">
+    <h1>ทุกคนเห็นตัวเลขชุดเดียว ผู้บริหารเห็นแค่เรื่องที่ต้องตัดสิน</h1>
+    <p>หน้าจอตัวอย่างของรอบ S&amp;OP เดือนธันวาคม 2026 · กลุ่มสินค้าขนมทอด 6 SKU · กดการ์ดหรือแท็บเพื่อดูแต่ละหน้าจอ</p>
+  </section>
+
+  <section class="roles" aria-label="ใครเห็นอะไร">
+    <button class="role" data-go="exec"><span class="k">ผู้บริหาร · ใช้ 30 นาทีต่อเดือน</span><span class="h"><span class="ms" aria-hidden="true">gavel</span>หน้าตัดสินใจ</span><p>เห็นตัวเลขชุดเดียว 2 เรื่องที่ต้องเลือก พร้อมทางเลือกเป็นบาท และผลของข้อตัดสินเดือนก่อน</p></button>
+    <button class="role" data-go="pre"><span class="k">ทีม S&amp;OP · สัปดาห์ที่ 4</span><span class="h"><span class="ms" aria-hidden="true">forum</span>ห้อง Pre-S&amp;OP</span><p>เห็นทุกเรื่องที่เปิดอยู่ ปิดเรื่องเล็กเองตาม RACI ส่งเรื่องใหญ่ขึ้นพร้อม 2–3 ทางเลือก</p></button>
+    <button class="role" data-go="demand"><span class="k">Demand planner + ขาย · สัปดาห์ที่ 1–2</span><span class="h"><span class="ms" aria-hidden="true">trending_up</span>หน้าปรับ demand</span><p>เห็น forecast ของระบบ สิ่งที่ขายปรับ เหตุผล และหลักฐาน ตัวเลขที่ไม่มีหลักฐานถูกกั้นไว้</p></button>
+    <button class="role" data-go="supply"><span class="k">Supply planner + จัดซื้อ · สัปดาห์ที่ 3</span><span class="h"><span class="ms" aria-hidden="true">factory</span>หน้ากำลังผลิต</span><p>เห็นไลน์ที่เกิน 100% วัตถุดิบที่ขาด และราคาที่ต้องจ่ายเพื่อปลดแต่ละข้อจำกัด</p></button>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="exec" aria-selected="true"><span class="ms" aria-hidden="true">gavel</span>ผู้บริหาร <span class="n">2</span></button>
+    <button class="tab" role="tab" data-tab="pre" aria-selected="false"><span class="ms" aria-hidden="true">forum</span>Pre-S&amp;OP</button>
+    <button class="tab" role="tab" data-tab="demand" aria-selected="false"><span class="ms" aria-hidden="true">trending_up</span>Demand <span class="n">1</span></button>
+    <button class="tab" role="tab" data-tab="supply" aria-selected="false"><span class="ms" aria-hidden="true">factory</span>Supply</button>
+    <button class="tab" role="tab" data-tab="checks" aria-selected="false"><span class="ms" aria-hidden="true">fact_check</span>ตรวจสอบ &amp; log</button>
+  </nav>
+
+  <!-- EXECUTIVE -->
+  <section class="screen on" id="exec">
+    <div class="bar"><b>Executive S&amp;OP · 24 ธ.ค. 2026</b><span class="note">แผน ม.ค.–มี.ค. 2027 · ขนมทอด</span><span class="sp"></span>
+      <span class="chip ok"><span class="ms" aria-hidden="true">check_circle</span>ตัวเลขผ่าน gate 1–2</span>
+      <span class="chip warn"><span class="ms" aria-hidden="true">pending</span>1 ตัวเลขรอหลักฐาน (ไม่อยู่ในแผน)</span>
+      <span class="chip bad"><span class="ms" aria-hidden="true">priority_high</span>2 เรื่องรอตัดสิน</span>
+    </div>
+    <div class="grid g4">
+      <div class="tile hot"><span class="l">ส่งตรงเวลาและครบ (OTIF) · พ.ย.</span><span class="v">91%</span><span class="d">เป้า 95% · ต่ำกว่าเป้า 4 จุด</span></div>
+      <div class="tile"><span class="l">Forecast bias · 3 เดือนล่าสุด</span><span class="v">+6%</span><span class="d">คาดสูงกว่าขายจริง</span></div>
+      <div class="tile"><span class="l">สต็อกสินค้าสำเร็จรูป</span><span class="v">38 วัน</span><span class="d">เป้า 30 วัน</span></div>
+      <div class="tile"><span class="l">รู้ปัญหา → ได้ข้อตัดสิน</span><span class="v">1.5 วัน</span><span class="d">ก่อน Pilot 6 วัน (วัดใน Diagnostic)</span></div>
+    </div>
+    <div class="one" aria-label="ตัวเลขชุดเดียว มกราคม">
+      <div><span class="l">Demand ม.ค. (ลัง)</span><br><span class="v">38,900</span></div>
+      <div><span class="l">ผลิตได้ ม.ค. (ลัง)</span><br><span class="v">36,500</span></div>
+      <div><span class="l">ส่วนต่าง</span><br><span class="v neg">−2,400 ลัง</span></div>
+      <div><span class="l">รายได้ตามแผน / งบ</span><br><span class="v">฿18.6 / 19.0 ล้าน</span></div>
+    </div>
+
+    <div class="grid g32">
+      <div class="grid">
+        <div class="dec hot" data-dec="1">
+          <div class="top"><h3>1 · น้ำมันปาล์มมาช้า 5 วัน กระทบออเดอร์โปรโมชัน modern trade สัปดาห์ที่ 2</h3><span class="chip bad">มูลค่าเสี่ยง ฿1.2 ล้าน</span></div>
+          <p class="note">ที่มา: อีเมลซัพพลายเออร์ 17 ธ.ค. → ระบบคำนวณใบสั่งผลิตที่กระทบ 4 SKU · ทีม Pre-S&amp;OP แนะนำทาง A</p>
+          <div class="opts">
+            <button class="opt rec" data-o="A"><span class="rt">ทีมแนะนำ</span><b>A · ซื้อจากซัพพลายเออร์สำรอง</b><span class="m">ต้นทุนเพิ่ม ฿90,000</span><span class="c">ส่งโปรครบ · margin ลด 0.5 จุด</span></button>
+            <button class="opt" data-o="B"><b>B · สลับไปผลิตสินค้าไม่ใช้น้ำมันก่อน</b><span class="m">ต้นทุน ฿0</span><span class="c">โปรส่งขาด 2,400 ลัง · เสี่ยงค่าปรับ ~฿180,000</span></button>
+            <button class="opt" data-o="C"><b>C · ส่งโปรก่อน เลื่อนร้านค้าทั่วไป 2 วัน</b><span class="m">margin หาย ~฿60,000</span><span class="c">ร้านค้าทั่วไป 120 ราย ได้ของช้า</span></button>
+          </div>
+          <div class="done"><span class="ms" aria-hidden="true">check_circle</span><span class="dt"></span></div>
+        </div>
+        <div class="dec" data-dec="2">
+          <div class="top"><h3>2 · ข้าวเกรียบกุ้งสต็อกเกิน 22 วัน หลังเลิกโปรช่องทางร้านค้าทั่วไป</h3><span class="chip warn">เงินจม ฿350,000</span></div>
+          <p class="note">ที่มา: demand ม.ค. ลดลง 16% · การเงินขอให้ตัดสินก่อนปิดงบไตรมาส</p>
+          <div class="opts">
+            <button class="opt" data-o="A"><b>A · ลดการผลิต ม.ค. 30%</b><span class="m">เงินสดกลับ ~฿250,000</span><span class="c">คนไลน์ extruder ว่าง 1 กะต่อสัปดาห์</span></button>
+            <button class="opt rec" data-o="B"><span class="rt">ทีมแนะนำ</span><b>B · ลดการผลิต 15% + โปรระบายสต็อก</b><span class="m">ค่าโปร ฿40,000</span><span class="c">สต็อกกลับ 30 วันภายใน ก.พ.</span></button>
+            <button class="opt" data-o="C"><b>C · คงแผนเดิม</b><span class="m">ต้นทุน ฿0</span><span class="c">สต็อกเกิน 30 วันต่อถึง มี.ค. · เสี่ยงหมดอายุ</span></button>
+          </div>
+          <div class="done"><span class="ms" aria-hidden="true">check_circle</span><span class="dt"></span></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h2><span class="ms" aria-hidden="true">bar_chart</span>ส่วนต่าง demand กับกำลังผลิต รายสัปดาห์ ม.ค.</h2>
+          <p class="sub">ลัง · ค่าลบ = ผลิตไม่ทัน · เอาเมาส์ชี้ดูตัวเลข</p>
+          <svg id="gapChart" viewBox="0 0 360 196" role="img" aria-label="ส่วนต่างรายสัปดาห์: สัปดาห์ 2 ขาด 2,400 ลัง"></svg>
+        </div>
+        <div class="card">
+          <h2><span class="ms" aria-hidden="true">history</span>ข้อตัดสินเดือนก่อน ได้ผลอย่างไร</h2>
+          <table><tr><th>ข้อตัดสิน พ.ย.</th><th>ผลจริง</th></tr>
+            <tr><td>อนุมัติ OT 4 กะ สำหรับโปรปีใหม่</td><td>ส่งครบ 98% · OT จริง ฿62,000 (แผน ฿55,000)</td></tr>
+            <tr><td>ไม่เพิ่มสต็อกรสต้มยำจนกว่ายอด 2 เดือนนิ่ง</td><td>ยอดยังแกว่ง ±35% · ข้อตัดสินยังถูก</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h2><span class="ms" aria-hidden="true">receipt_long</span>Decision log</h2>
+          <ul class="log" id="decLog">
+            <li><span class="t">26 พ.ย.</span><span>อนุมัติ OT 4 กะ · เจ้าของ: ผู้จัดการฝ่ายผลิต · ครบ 15 ธ.ค.</span></li>
+            <li><span class="t">26 พ.ย.</span><span>คงสต็อกรสต้มยำ · เจ้าของ: Demand planner · ทบทวน ม.ค.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRE-S&OP -->
+  <section class="screen" id="pre">
+    <div class="bar"><b>ห้อง Pre-S&amp;OP · 21 ธ.ค. 2026</b><span class="note">กติกาส่งเรื่องขึ้น: มูลค่าเสี่ยงเกิน ฿300,000 หรือกระทบลูกค้า modern trade</span><span class="sp"></span><span class="chip">5 เรื่องเปิด</span></div>
+    <div class="grid g23">
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">list_alt</span>เรื่องที่เปิดอยู่</h2>
+        <div class="scroll"><table id="issues">
+          <tr><th>#</th><th>เรื่อง</th><th class="n">มูลค่าเสี่ยง</th><th>สถานะ</th></tr>
+          <tr class="click sel" data-i="0"><td>1</td><td>น้ำมันปาล์มช้า 5 วัน</td><td class="n">฿1,200,000</td><td><span class="chip bad">ส่งผู้บริหาร</span></td></tr>
+          <tr class="click" data-i="1"><td>2</td><td>ข้าวเกรียบสต็อกเกิน 22 วัน</td><td class="n">฿350,000</td><td><span class="chip bad">ส่งผู้บริหาร</span></td></tr>
+          <tr class="click" data-i="2"><td>3</td><td>Fryer line 2 เกิน 112% สัปดาห์ 2</td><td class="n">฿45,000</td><td><span class="chip ok">ตัดสินในห้อง</span></td></tr>
+          <tr class="click" data-i="3"><td>4</td><td>รสต้มยำ +50% ไม่มีหลักฐาน</td><td class="n">—</td><td><span class="chip warn">รอหลักฐาน (R-01)</span></td></tr>
+          <tr class="click" data-i="4"><td>5</td><td>ฟิล์มซองล็อตใหม่ราคาขึ้น 4%</td><td class="n">฿28,000</td><td><span class="chip ok">ตัดสินในห้อง</span></td></tr>
+        </table></div>
+      </div>
+      <div class="card" id="issueDetail"></div>
+    </div>
+  </section>
+
+  <!-- DEMAND -->
+  <section class="screen" id="demand">
+    <div class="bar"><b>Demand planning · แผน ม.ค. 2027</b><span class="note">ปิดรับการปรับ 10 ธ.ค. · ทุกการปรับต้องมีเหตุผลและชื่อคนปรับ (R-01)</span><span class="sp"></span><span class="chip warn"><span class="ms" aria-hidden="true">pending</span>1 รายการรอหลักฐาน</span></div>
+    <div class="grid g32">
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">table_chart</span>Forecast ของระบบ กับตัวเลขที่ทีมปรับ</h2>
+        <p class="sub">ลัง · ปรับเกิน ±20% ต้องแนบหลักฐาน · กดแถวเพื่อดูกราฟ</p>
+        <div class="scroll"><table id="skuT">
+          <tr><th>SKU</th><th class="n">ระบบ</th><th class="n">หลังปรับ</th><th class="n">ต่าง</th><th>เหตุผล · คนปรับ</th><th>หลักฐาน</th></tr>
+        </table></div>
+      </div>
+      <div class="grid">
+        <div class="tile"><span class="l">Forecast Value Added · 3 เดือน</span><span class="v">+4 จุด</span><span class="d">error ของระบบ 18% → หลังทีมปรับ 14% · การปรับช่วยให้แม่นขึ้น</span></div>
+        <div class="card">
+          <h2><span class="ms" aria-hidden="true">show_chart</span><span id="lineTitle">ขายจริงกับ forecast</span></h2>
+          <div class="legend"><span><i></i>ขายจริง</span><span><i class="d"></i>forecast (ระบบ)</span></div>
+          <svg id="lineChart" viewBox="0 0 360 200" role="img" aria-label="ขายจริงกับ forecast 6 เดือน"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2><span class="ms" aria-hidden="true">mail</span>กล่องข้อความที่ LLM อ่านให้</h2>
+      <div class="llm"><span class="h"><span class="ms" aria-hidden="true">smart_toy</span>LLM อ่านอีเมลผู้ซื้อ modern trade A · 8 ธ.ค. · ร่าง ต้องให้คนยืนยัน</span>
+        <p>โปร 1 แถม 1 มันฝรั่งทอดรสดั้งเดิม 60g สัปดาห์ที่ 2–3 ของ ม.ค. ทุกสาขา → <b>demand เพิ่ม 3,600 ลัง</b> · ความมั่นใจ: กลาง (ไม่ระบุจำนวนสาขา)</p>
+        <div class="btns"><button class="btn" data-ack="ยืนยันแล้ว · บันทึกเป็นเหตุผลของแถวรสดั้งเดิม">ยืนยันและใช้</button><button class="btn o" data-ack="ส่งคำถามกลับ: กี่สาขา และเริ่มวันไหน">ถามกลับผู้ซื้อ</button></div>
+        <p class="note ackout"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPLY -->
+  <section class="screen" id="supply">
+    <div class="bar"><b>Supply planning · ม.ค. 2027</b><span class="note">OT ไม่ใช่ทางแก้วัตถุดิบขาด (R-07) · ใช้ทางแก้ที่ถูกที่สุดก่อน (R-19)</span><span class="sp"></span><span class="chip bad"><span class="ms" aria-hidden="true">warning</span>1 ไลน์เกิน 100%</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">speed</span>การใช้กำลังผลิต สัปดาห์ที่ 2</h2>
+        <p class="sub">% ของกำลังผลิตจริง (คน × OEE) · เส้น = 100%</p>
+        <svg id="utilChart" viewBox="0 0 560 190" role="img" aria-label="Fryer line 2 ใช้กำลังผลิต 112%"></svg>
+      </div>
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">lock_open</span>ข้อจำกัด และราคาที่ต้องจ่ายเพื่อปลด</h2>
+        <div class="cons">
+          <div class="con hot"><b>น้ำมันปาล์มมาช้า 5 วัน</b><span class="p">฿90,000</span><span class="c">ซื้อจากซัพพลายเออร์สำรองในรายชื่อที่อนุมัติ · กระทบ 4 SKU · ส่งผู้บริหาร (เกินเกณฑ์)</span></div>
+          <div class="con"><b>Fryer line 2 เกิน 112%</b><span class="p">฿0</span><span class="c">ย้ายรสบาร์บีคิวไป line 1 (เปลี่ยนรุ่น 3 ชม.) ถูกกว่า OT 2 กะ ฿45,000 · ตาม R-19</span></div>
+          <div class="con"><b>ฟิล์มซองราคาขึ้น 4%</b><span class="p">฿28,000</span><span class="c">รับราคาใหม่ไตรมาสนี้ · เจรจาใหม่ มี.ค.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g32">
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">inventory_2</span>วัตถุดิบหลัก</h2>
+        <div class="scroll"><table>
+          <tr><th>วัตถุดิบ</th><th class="n">สต็อก (วัน)</th><th class="n">ต้องใช้ถึง</th><th>ใบสั่งซื้อค้าง</th><th>สถานะ</th></tr>
+          <tr><td>น้ำมันปาล์ม</td><td class="n">6</td><td class="n">11</td><td>PO-4471 มาช้า 5 วัน</td><td><span class="chip bad"><span class="ms" aria-hidden="true">error</span>ขาด</span></td></tr>
+          <tr><td>มันฝรั่งสด</td><td class="n">9</td><td class="n">7</td><td>PO-4480 ตามกำหนด</td><td><span class="chip ok"><span class="ms" aria-hidden="true">check_circle</span>พอ</span></td></tr>
+          <tr><td>ผงปรุงรส</td><td class="n">21</td><td class="n">14</td><td>—</td><td><span class="chip ok"><span class="ms" aria-hidden="true">check_circle</span>พอ</span></td></tr>
+          <tr><td>ฟิล์มซอง</td><td class="n">12</td><td class="n">14</td><td>PO-4492 ราคาใหม่</td><td><span class="chip warn"><span class="ms" aria-hidden="true">schedule</span>ตาม</span></td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">mail</span>LLM อ่านอีเมลซัพพลายเออร์</h2>
+        <div class="llm"><span class="h"><span class="ms" aria-hidden="true">smart_toy</span>17 ธ.ค. · ร่าง ต้องให้จัดซื้อยืนยัน</span>
+          <p>"รถติดน้ำท่วมทางใต้ ส่งน้ำมันปาล์มล็อตวันที่ 8 ม.ค. ได้ประมาณวันที่ 13 ม.ค." → <b>เหตุการณ์: PO-4471 ช้า 5 วัน</b> · ระบบคำนวณผลต่อใบสั่งผลิตแล้ว</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKS -->
+  <section class="screen" id="checks">
+    <div class="bar"><b>ตรวจสอบก่อนถึงห้องผู้บริหาร</b><span class="note">ตัวเลขที่ไม่ผ่าน gate ไม่ขึ้นห้อง และไม่ถึงลูกค้า</span><span class="sp"></span><span class="chip ok"><span class="ms" aria-hidden="true">verified</span>ลองทำพัง 2/2 จับได้</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">fact_check</span>Gate รอบนี้</h2>
+        <div class="gate"><span class="ms ok" aria-hidden="true">check_circle</span><span><b>GATE 1 · ข้อมูลครบ</b><br><span class="note">ยอดขาย 24 เดือน ครบ 6 SKU · สต็อกและ PO อัปเดต 20 ธ.ค.</span></span><span class="chip ok">ผ่าน</span></div>
+        <div class="gate"><span class="ms ok" aria-hidden="true">check_circle</span><span><b>GATE 2 · กระทบยอดกับบัญชี</b><br><span class="note">ยอดขาย พ.ย. ตรงกับบัญชี ต่าง 0 ลัง</span></span><span class="chip ok">ผ่าน</span></div>
+        <div class="gate"><span class="ms warn" aria-hidden="true">pending</span><span><b>RULES · ตามกติกา 20 ข้อ</b><br><span class="note">R-01: รสต้มยำ +50% ไม่มีหลักฐาน → ใช้ตัวเลขระบบไปก่อน</span></span><span class="chip warn">1 ข้อ</span></div>
+        <div class="gate"><span class="ms ok" aria-hidden="true">check_circle</span><span><b>SANITY · ช่วงค่า</b><br><span class="note">OEE 55–90% · cycle time อยู่ในช่วงมาตรฐาน</span></span><span class="chip ok">ผ่าน</span></div>
+        <div class="gate"><span class="ms ok" aria-hidden="true">check_circle</span><span><b>ACTUALS · เทียบผลจริง พ.ย.</b><br><span class="note">ผลผลิตจริงต่างจากแผน 3%</span></span><span class="chip ok">ผ่าน</span></div>
+        <h2 style="margin-top:6px"><span class="ms" aria-hidden="true">bug_report</span>ลองทำพังโดยตั้งใจ</h2>
+        <div class="gate"><span class="ms ok" aria-hidden="true">verified</span><span>เพิ่ม forecast SKU หนึ่ง +30% โดยไม่มีเหตุผล</span><span class="chip ok">R-01 จับได้</span></div>
+        <div class="gate"><span class="ms ok" aria-hidden="true">verified</span><span>ใส่ OT เพื่อแก้น้ำมันปาล์มขาด</span><span class="chip ok">R-07 จับได้</span></div>
+      </div>
+      <div class="card">
+        <h2><span class="ms" aria-hidden="true">receipt_long</span>Audit log รอบ ธ.ค.</h2>
+        <ul class="log">
+          <li><span class="t">8 ธ.ค.</span><span>LLM อ่านอีเมลผู้ซื้อ → demand +3,600 ลัง · Demand planner ยืนยัน</span></li>
+          <li><span class="t">10 ธ.ค.</span><span>ปิดรับการปรับ demand · 6 SKU · 1 รายการรอหลักฐาน</span></li>
+          <li><span class="t">17 ธ.ค.</span><span>LLM อ่านอีเมลซัพพลายเออร์ → PO-4471 ช้า 5 วัน</span></li>
+          <li><span class="t">18 ธ.ค.</span><span>B3–B5 คำนวณ capacity ส่วนต่าง และ 3 scenario</span></li>
+          <li><span class="t">19 ธ.ค.</span><span>gate 1 ผ่าน · gate 2 ต่าง 0</span></li>
+          <li class="m"><span class="t">19 ธ.ค.</span><span>ทดสอบ forecast +30% → R-01 จับได้</span></li>
+          <li class="m"><span class="t">19 ธ.ค.</span><span>ทดสอบ OT แก้วัตถุดิบ → R-07 จับได้</span></li>
+          <li><span class="t">21 ธ.ค.</span><span>Pre-S&amp;OP ปิด 2 เรื่อง · ส่ง 2 เรื่องขึ้นผู้บริหาร</span></li>
+          <li><span class="t">21 ธ.ค.</span><span>LLM ร่างเอกสารผู้บริหาร · หัวหน้าวางแผนตรวจแล้ว</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot"><span>ตัวอย่างสมมติ · โรงงานขนมทอด · ตัวเลข กติกา และชื่อทั้งหมดเป็นตัวอย่าง</span><span>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย · วัดก่อน ค่อยขยาย</span></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function showTip(e,t){tip.textContent=t;tip.style.display='block';var x=Math.min(e.clientX+12,window.innerWidth-250);tip.style.left=x+'px';tip.style.top=(e.clientY+12)+'px';}
+  function hideTip(){tip.style.display='none';}
+  function hookTips(svg){svg.querySelectorAll('[data-tip]').forEach(function(n){n.addEventListener('mousemove',function(e){showTip(e,n.getAttribute('data-tip'));});n.addEventListener('mouseleave',hideTip);});}
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,text){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;return n;}
+  function fmt(n){return (n<0?'−':(n>0?'+':''))+Math.abs(n).toLocaleString('en-US');}
+
+  // tabs
+  function go(id){document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false');});document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id);});}
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){go(t.dataset.tab);});});
+  if(location.hash){var hid=location.hash.slice(1);if(document.getElementById(hid)&&document.querySelector('.tab[data-tab="'+hid+'"]'))go(hid);}
+  document.querySelectorAll('.role').forEach(function(r){r.addEventListener('click',function(){go(r.dataset.go);document.querySelector('.tabs').scrollIntoView({behavior:'smooth'});});});
+
+  // gap chart (signed bars)
+  (function(){
+    var svg=document.getElementById('gapChart'),d=[['สัปดาห์ 1',0],['สัปดาห์ 2',-2400],['สัปดาห์ 3',-900],['สัปดาห์ 4',600]];
+    var x0=40,w=300,y0=16,h=150,min=-3000,max=1000,Y=function(v){return y0+(max-v)/(max-min)*h;};
+    [1000,0,-1000,-2000].forEach(function(t){svg.appendChild(el('line',{x1:x0,x2:x0+w,y1:Y(t),y2:Y(t),stroke:t===0?'#121212':'#e2e2e2','stroke-width':t===0?1.25:1}));svg.appendChild(el('text',{x:x0-6,y:Y(t)+4,'text-anchor':'end','font-size':10.5,fill:'#5b5b5b'},t.toLocaleString('en-US')));});
+    var bw=44,step=w/d.length;
+    d.forEach(function(r,i){var cx=x0+step*i+step/2,v=r[1],top=Math.min(Y(v),Y(0)),hh=Math.max(Math.abs(Y(v)-Y(0)),v===0?2:0),neg=v<0;
+      var g=el('g',{'data-tip':r[0]+': '+(v===0?'พอดี':fmt(v)+' ลัง')+(neg?' (ผลิตไม่ทัน)':'')});
+      g.appendChild(el('rect',{x:cx-bw/2-6,y:y0,width:bw+12,height:h,fill:'transparent'}));
+      g.appendChild(el('rect',{x:cx-bw/2,y:top,width:bw,height:hh||2,rx:3,fill:neg?'#d7262e':(v===0?'#9a9a9a':'#121212')}));
+      if(v!==0)g.appendChild(el('text',{x:cx,y:neg?Y(v)+14:Y(v)-5,'text-anchor':'middle','font-size':11,'font-weight':600,fill:'#121212'},fmt(v)));
+      g.appendChild(el('text',{x:cx,y:y0+h+18,'text-anchor':'middle','font-size':11,fill:'#5b5b5b'},r[0]));
+      svg.appendChild(g);});
+    hookTips(svg);
+  })();
+
+  // utilisation chart (horizontal bars + 100% line)
+  (function(){
+    var svg=document.getElementById('utilChart'),d=[['Fryer line 1',96],['Fryer line 2',112],['Extruder (ข้าวเกรียบ)',74],['Packing',88]];
+    var x0=150,w=320,max=125,X=function(v){return x0+v/max*w;},rowH=36,y0=14;
+    svg.appendChild(el('line',{x1:X(100),x2:X(100),y1:6,y2:y0+d.length*rowH,stroke:'#5b5b5b','stroke-dasharray':'3 3'}));
+    d.forEach(function(r,i){var y=y0+i*rowH,over=r[1]>100;
+      var g=el('g',{'data-tip':r[0]+': '+r[1]+'%'+(over?' · เกินกำลังผลิต':'')});
+      g.appendChild(el('rect',{x:0,y:y,width:560,height:rowH-6,fill:'transparent'}));
+      g.appendChild(el('text',{x:x0-8,y:y+18,'text-anchor':'end','font-size':13,fill:'#121212'},r[0]));
+      g.appendChild(el('rect',{x:x0,y:y+6,width:X(r[1])-x0,height:16,rx:3,fill:over?'#d7262e':'#121212'}));
+      g.appendChild(el('text',{x:X(r[1])+6,y:y+18,'font-size':13,'font-weight':600,fill:'#121212',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},r[1]+'%'+(over?' เกิน':'')));
+      svg.appendChild(g);});
+    svg.appendChild(el('text',{x:X(100),y:y0+d.length*rowH+12,'text-anchor':'middle','font-size':12,fill:'#5b5b5b'},'100%'));
+    hookTips(svg);
+  })();
+
+  // demand table + line chart
+  var skus=[
+    {n:'มันฝรั่งทอด ดั้งเดิม 60g',s:12000,a:15600,r:'โปร 1 แถม 1 modern trade A · Key account',e:'ok',act:[11200,11800,12500,11900,13600,12200],fc:[11500,11600,12000,12300,12600,12400]},
+    {n:'มันฝรั่งทอด สาหร่าย 60g',s:8000,a:8400,r:'ลูกค้าใหม่ 2 ราย · ฝ่ายขายภาคเหนือ',e:'ok',act:[7600,7900,8100,7800,8300,8000],fc:[7800,7800,7900,8000,8100,8100]},
+    {n:'มันฝรั่งทอด บาร์บีคิว 60g',s:6500,a:6500,r:'—',e:'na',act:[6400,6600,6300,6700,6500,6600],fc:[6500,6500,6500,6500,6500,6500]},
+    {n:'ข้าวเกรียบกุ้ง 45g',s:5000,a:4200,r:'เลิกโปรช่องทางร้านค้าทั่วไป · Trade marketing',e:'ok',act:[5200,5100,4900,5000,4600,4300],fc:[5100,5100,5000,5000,5000,4900]},
+    {n:'มันฝรั่งแท่ง 75g',s:3800,a:3800,r:'—',e:'na',act:[3700,3900,3800,3600,3900,3800],fc:[3800,3800,3800,3800,3800,3800]},
+    {n:'มันฝรั่งทอด ต้มยำ 60g (ใหม่)',s:2000,a:3000,r:'ยอดเปิดตัวดี · Brand manager',e:'miss',act:[0,0,0,1400,2600,1700],fc:[0,0,0,1500,1800,2000]}
+  ];
+  var months=['ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var tb=document.getElementById('skuT');
+  skus.forEach(function(k,i){var dp=Math.round((k.a-k.s)/k.s*100),tr=document.createElement('tr');tr.className='click'+(i===0?' sel':'');
+    var ev=k.e==='ok'?'<span class="chip ok"><span class="ms" aria-hidden="true">attach_file</span>แนบแล้ว</span>':(k.e==='miss'?'<span class="chip bad"><span class="ms" aria-hidden="true">block</span>ไม่มี · R-01 กั้น</span>':'<span class="note">ไม่ต้อง</span>');
+    tr.innerHTML='<td>'+k.n+'</td><td class="n">'+k.s.toLocaleString('en-US')+'</td><td class="n">'+k.a.toLocaleString('en-US')+'</td><td class="n">'+(dp>0?'+':'')+dp+'%</td><td>'+k.r+'</td><td>'+ev+'</td>';
+    tr.addEventListener('click',function(){tb.querySelectorAll('tr').forEach(function(x){x.classList.remove('sel');});tr.classList.add('sel');drawLine(i);});
+    tb.appendChild(tr);});
+  function drawLine(i){
+    var k=skus[i],svg=document.getElementById('lineChart');while(svg.firstChild)svg.removeChild(svg.firstChild);
+    document.getElementById('lineTitle').textContent='ขายจริงกับ forecast · '+k.n;
+    var vals=k.act.concat(k.fc).filter(function(v){return v>0;}),max=Math.ceil(Math.max.apply(null,vals)*1.15/1000)*1000,min=0;
+    var x0=44,w=290,y0=12,h=150,X=function(j){return x0+j*(w/(months.length-1));},Y=function(v){return y0+(max-v)/(max-min)*h;};
+    [0,max/2,max].forEach(function(t){svg.appendChild(el('line',{x1:x0,x2:x0+w,y1:Y(t),y2:Y(t),stroke:t===0?'#121212':'#e2e2e2'}));svg.appendChild(el('text',{x:x0-6,y:Y(t)+4,'text-anchor':'end','font-size':10.5,fill:'#5b5b5b'},t.toLocaleString('en-US')));});
+    months.forEach(function(m,j){svg.appendChild(el('text',{x:X(j),y:y0+h+18,'text-anchor':'middle','font-size':10.5,fill:'#5b5b5b'},m));});
+    function path(a){var d='',started=false;a.forEach(function(v,j){if(v<=0)return;d+=(started?'L':'M')+X(j)+' '+Y(v)+' ';started=true;});return d;}
+    svg.appendChild(el('path',{d:path(k.fc),fill:'none',stroke:'#9a9a9a','stroke-width':2,'stroke-dasharray':'5 4'}));
+    svg.appendChild(el('path',{d:path(k.act),fill:'none',stroke:'#121212','stroke-width':2}));
+    k.act.forEach(function(v,j){if(v<=0)return;var g=el('g',{'data-tip':months[j]+': ขายจริง '+v.toLocaleString('en-US')+' · forecast '+k.fc[j].toLocaleString('en-US')+' ลัง'});
+      g.appendChild(el('rect',{x:X(j)-18,y:y0,width:36,height:h,fill:'transparent'}));g.appendChild(el('circle',{cx:X(j),cy:Y(v),r:4,fill:'#121212',stroke:'#fff','stroke-width':2}));svg.appendChild(g);});
+    hookTips(svg);
+  }
+  drawLine(0);
+
+  // pre-S&OP issue detail
+  var issues=[
+    {t:'น้ำมันปาล์มช้า 5 วัน',r:'ส่งผู้บริหาร · มูลค่าเสี่ยงเกิน ฿300,000 และกระทบลูกค้า modern trade',o:[['A','ซัพพลายเออร์สำรอง','+฿90,000','ส่งโปรครบ'],['B','สลับไปผลิตสินค้าไม่ใช้น้ำมัน','฿0','โปรขาด 2,400 ลัง · ค่าปรับ ~฿180,000'],['C','ส่งโปรก่อน เลื่อนร้านค้าทั่วไป','~฿60,000','ร้านค้า 120 รายได้ของช้า 2 วัน']],rec:'A',llm:'ทาง A ต้นทุนต่ำกว่าความเสี่ยงค่าปรับของทาง B สองเท่า และไม่กระทบลูกค้า ทีมจึงเสนอ A ส่วน C ใช้ได้ถ้าซัพพลายเออร์สำรองส่งไม่ทัน'},
+    {t:'ข้าวเกรียบสต็อกเกิน 22 วัน',r:'ส่งผู้บริหาร · เงินจมเกิน ฿300,000',o:[['A','ลดการผลิต 30%','เงินสดกลับ ~฿250,000','คนไลน์ว่าง 1 กะ/สัปดาห์'],['B','ลด 15% + โปรระบาย','ค่าโปร ฿40,000','สต็อกกลับ 30 วันใน ก.พ.'],['C','คงแผน','฿0','เสี่ยงหมดอายุ']],rec:'B',llm:'ทาง B ลดสต็อกได้ใกล้ทาง A โดยไม่ทำให้คนไลน์ว่าง การเงินและฝ่ายขายเห็นตรงกัน'},
+    {t:'Fryer line 2 เกิน 112% สัปดาห์ 2',r:'ตัดสินในห้อง · ต่ำกว่าเกณฑ์ · ผู้จัดการฝ่ายผลิตเป็น A ตาม RACI',o:[['A','ย้ายรสบาร์บีคิวไป line 1','฿0 + เปลี่ยนรุ่น 3 ชม.','ส่งครบ'],['B','OT 2 กะ','฿45,000','ส่งครบ']],rec:'A',llm:'ตาม R-19 ใช้ทางที่ถูกที่สุดก่อน ทาง A ไม่มีต้นทุนเพิ่ม · ตัดสินแล้ว 21 ธ.ค.'},
+    {t:'รสต้มยำ +50% ไม่มีหลักฐาน',r:'รอหลักฐาน · R-01 กั้นไว้ แผนใช้ตัวเลขระบบ 2,000 ลังไปก่อน',o:[],rec:'',llm:'ส่งคำถามกลับ Brand manager แล้ว: ขอแผนการตลาดหรือออเดอร์ล่วงหน้าที่ใช้ตั้งตัวเลข 3,000 ลัง'},
+    {t:'ฟิล์มซองราคาขึ้น 4%',r:'ตัดสินในห้อง · จัดซื้อเป็น A',o:[['A','รับราคาใหม่ไตรมาสนี้','+฿28,000','ไม่กระทบการส่ง'],['B','เปลี่ยนผู้ขาย','ต้องทดสอบ 6 สัปดาห์','เสี่ยงซองไม่ผ่าน QC']],rec:'A',llm:'รับราคาใหม่และนัดเจรจาใหม่เดือน มี.ค. · ตัดสินแล้ว 21 ธ.ค.'}
+  ];
+  function showIssue(i){var it=issues[i],box=document.getElementById('issueDetail');
+    var rows=it.o.map(function(o){return '<tr'+(o[0]===it.rec?' class="sel"':'')+'><td><b>'+o[0]+'</b></td><td>'+o[1]+(o[0]===it.rec?' <span class="chip">ทีมแนะนำ</span>':'')+'</td><td class="n">'+o[2]+'</td><td>'+o[3]+'</td></tr>';}).join('');
+    box.innerHTML='<h2><span class="ms" aria-hidden="true">compare_arrows</span>'+it.t+'</h2><p class="sub">'+it.r+'</p>'+(rows?'<div class="scroll"><table><tr><th>ทาง</th><th>ทำอะไร</th><th class="n">ต้นทุน / ผล</th><th>ผลต่อลูกค้า</th></tr>'+rows+'</table></div>':'')+'<div class="llm"><span class="h"><span class="ms" aria-hidden="true">smart_toy</span>ร่างโดย LLM · หัวหน้าวางแผนต้องตรวจก่อนส่ง</span><p>'+it.llm+'</p></div>';}
+  document.querySelectorAll('#issues tr.click').forEach(function(tr){tr.addEventListener('click',function(){document.querySelectorAll('#issues tr').forEach(function(x){x.classList.remove('sel');});tr.classList.add('sel');showIssue(+tr.dataset.i);});});
+  showIssue(0);
+
+  // executive decisions
+  var owners={1:'จัดซื้อ · ครบ 27 ธ.ค.',2:'Supply planner · ครบ 31 ธ.ค.'};
+  document.querySelectorAll('.dec').forEach(function(dec){dec.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    dec.querySelectorAll('.opt').forEach(function(x){x.classList.remove('pick');});b.classList.add('pick');
+    var id=dec.dataset.dec,label=b.querySelector('b').textContent,done=dec.querySelector('.done');
+    done.classList.add('on');done.querySelector('.dt').textContent='ตัดสินแล้ว: '+label+' · เจ้าของ: '+owners[id]+' · บันทึกลง Decision log';
+    var log=document.getElementById('decLog'),old=log.querySelector('li[data-d="'+id+'"]');if(old)old.remove();
+    var li=document.createElement('li');li.className='new';li.dataset.d=id;li.innerHTML='<span class="t">24 ธ.ค.</span><span>'+label+' · เจ้าของ: '+owners[id]+'</span>';log.insertBefore(li,log.firstChild);
+    var left=document.querySelectorAll('.dec .opt.pick').length;document.querySelector('.tab[data-tab="exec"] .n').textContent=Math.max(0,2-left);
+  });});});
+
+  // LLM acknowledge buttons
+  document.querySelectorAll('[data-ack]').forEach(function(b){b.addEventListener('click',function(){b.closest('.llm').querySelector('.ackout').textContent=b.dataset.ack;});});
+})();
+</script>
+</body>
+</html>

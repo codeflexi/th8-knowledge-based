@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#AI-security, #agentic-AI, #prompt-injection, #least-privilege, #incident-response]
-related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-data-governance-to-ai-governance]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-shared-enterprise-ontology-agents]]
+related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-data-governance-to-ai-governance]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-08-ai-security-eight-checkpoints]], [[2026-12-09-agentic-ai-security-enterprise-map]]
 ---
 
 # AI Agent Security Control Map — ตรวจก่อนให้สิทธิ์ agent เพิ่ม
@@ -97,6 +97,8 @@ related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-data-governanc
 - [[2026-12-03-agent-delegation-architecture]] — สิทธิ์ที่ส่งต่อกันต้องแคบลง กันการสืบทอดสิทธิ์เกิน
 - [[2026-12-03-enterprise-ready-ai-agent]] — action limits และ audit trail ของ agent ที่พร้อมใช้ในองค์กร
 - [[2026-12-03-shared-enterprise-ontology-agents]] — สิทธิ์และขอบเขตของ agent ฝั่งความปลอดภัย
+- [[2026-12-08-ai-security-eight-checkpoints]] — แผนที่ตัวควบคุม agent ละเอียดกว่า ใช้คู่กันเป็น checklist
+- [[2026-12-09-agentic-ai-security-enterprise-map]] — แผนที่การควบคุมอีกฉบับ
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

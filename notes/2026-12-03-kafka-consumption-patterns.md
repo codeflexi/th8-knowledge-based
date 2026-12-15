@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#kafka, #event-driven, #data-engineering, #reliability, #streaming]
-related: [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-seven-cloud-native-patterns]]
+related: [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-seven-cloud-native-patterns]], [[2026-12-13-end-to-end-data-engineering-18-lessons]]
 ---
 
 # Top 6 Kafka Consumption Patterns — อ่าน ขยาย กู้คืน และ commit บน Kafka
@@ -99,6 +99,7 @@ related: [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-17-event-driv
 - [[2026-11-11-integration-architecture-design-for-failure]] — retry, DLQ และ idempotency เป็นเรื่องออกแบบให้พังอย่างปลอดภัย
 - [[2026-12-03-etl-elt-dbt-what-changed]] — ผู้เขียนคนเดียวกัน มองฝั่ง data pipeline แบบ batch
 - [[2026-12-04-seven-cloud-native-patterns]] — subscriber group ในข้อ 3 คือ consumer group ของ Kafka และวิธีอ่านแบบต่าง ๆ
+- [[2026-12-13-end-to-end-data-engineering-18-lessons]] — วิธีอ่าน Kafka (บทที่ 9)
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

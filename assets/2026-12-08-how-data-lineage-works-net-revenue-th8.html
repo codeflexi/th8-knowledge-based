@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<title>Data Lineage ทำงานอย่างไร</title>
+<meta name="claude:search" content="data lineage ไทย–อังกฤษ upstream downstream column-level net revenue KPI ห้าชั้น source staging fct semantic layer dashboard trace a dependency">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "How Data Lineage Works", author not stated):
+   canvas white, landscape ~955x645.
+   header: title left (black + orange "Data Lineage"), grey subtitle; example box right (pale grey-blue, rounded).
+   direction bar: ← blue line "UPSTREAM LINEAGE / Where does the KPI come from?" | green line "DOWNSTREAM LINEAGE / Where is the KPI used?" →
+   flow grid: 5 tinted columns with 4 arrow gutters. rows: head · row A · row B.
+     c1 Source systems (blue tint): A = ERP card (blue header) sales_order/sales_amount/1,200 EUR; B = Billing card (orange header) invoice/credit_amount 200/discount_amount 50 (orange tint).
+     c2 Transformations (grey-blue tint): A = stg_sales card; B = stg_billing card (discount_amount orange tint).
+     c3 Data warehouse (blue tint): fct_revenue card spans A–B, centred; formula with "- discount_amount" orange; 950 EUR chip.
+     c4 BI layer (green tint): revenue_metrics card spans A–B, centred.
+     c5 Consumption (purple tint): three cards in equal thirds: Finance dashboard (orange border, 950 EUR) · Sales report · Forecast model.
+   edges: g1 A grey, g1 B orange (discount); g2 elbow A grey + B orange → centre; g3 centre orange; g4 fan from centre: top orange, mid grey, bottom grey.
+   trace strip: orange-bordered peach box: magnifier + "Trace a dependency" + 5 nodes with orange arrows (Billing peach · stg_billing grey · fct_revenue blue · revenue_metrics green · Finance dashboard purple).
+   footer band: peach, "Data Lineage" orange + "makes data traceable." + grey sub-line. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+:root { --bg:#ffffff; --ink:#121212; --muted:#5b5b5b; --or:#d7262e; --or-f:#fdeced; --bl:#121212; --gr:#b26a00; --pu:#55595f;
+  --t1:#f4f4f5; --t2:#fafafa; --t3:#f4f4f5; --t4:#fbf1e1; --t5:#fafafa; --card:#ffffff; --chip:#efefef; --edge:#e2e2e2; --arr:#55595f;
+  --pe:#fdeced; --pe-b:#d7262e; --band:#efefef; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1240px; gap: 14px; }
+code, .f { font-family: ui-monospace, Menlo, monospace; }
+/* header */
+.top { display:grid; grid-template-columns: 1fr auto; gap: 18px; align-items:start; }
+.top h1 { font-size: clamp(30px,4.6vw,58px); font-weight: 800; line-height: 1.05; letter-spacing:-.02em; }
+.top h1 b { color: var(--or); }
+.top h1 .en { font-size: .34em; letter-spacing:0; font-weight:600; margin-top: 4px; }
+.top .sub { font-size: 19px; color: var(--muted); margin-top: 6px; line-height:1.3; }
+.top .sub .en { font-size: 14px; }
+.exb { background: var(--t2); border-radius: 12px; padding: 10px 16px; font-size: 14px; line-height:1.45; min-width: 250px; }
+.exb b { font-size: 15.5px; display:block; }
+.exb .en { font-size: 12px; }
+/* direction bar */
+.dir { display:grid; grid-template-columns: 1fr 1fr; gap: 0; align-items:center; }
+.dir .side { display:grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items:center; }
+.dir .ln { height: 2px; background: var(--c); position:relative; }
+.dir .l1::before { content:""; position:absolute; left:-2px; top:-5px; border:6px solid transparent; border-right:10px solid var(--c); border-left:0; }
+.dir .l2::after { content:""; position:absolute; right:-2px; top:-5px; border:6px solid transparent; border-left:10px solid var(--c); border-right:0; }
+.dir .lb { text-align:center; color: var(--c); font-weight:800; font-size: 16px; letter-spacing:.02em; line-height:1.2; }
+.dir .lb .en { color: var(--muted); font-size: 12.5px; font-weight:500; letter-spacing:0; opacity:1; }
+.up { --c: var(--bl); } .dn { --c: var(--gr); }
+/* flow grid */
+.flow { display:grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);
+  grid-template-rows: auto 1fr 1fr; row-gap: 12px; position:relative; padding: 10px; }
+.pan { grid-row: 1 / 4; border-radius: 12px; margin: -10px -10px; z-index:0; }
+.p1 { grid-column:1; background: var(--t1); } .p2 { grid-column:3; background: var(--t2); } .p3 { grid-column:5; background: var(--t3); }
+.p4 { grid-column:7; background: var(--t4); } .p5 { grid-column:9; background: var(--t5); }
+.hd { grid-row:1; z-index:1; display:flex; gap: 8px; align-items:center; font-weight:800; font-size: 17px; line-height:1.15; padding-top: 4px; }
+.hd .en { font-size: 12px; font-weight:600; }
+.hd .num { flex:none; width: 30px; height: 30px; border-radius: 50%; background: var(--c, var(--bl)); color:#ffffff; display:grid; place-items:center; font-size: 15px; font-weight:800; }
+.hd .num .ms { font-size: 19px; color:#ffffff; }
+.h1c { grid-column:1; } .h2c { grid-column:3; } .h3c { grid-column:5; } .h4c { grid-column:7; --c: var(--gr); } .h5c { grid-column:9; --c: var(--pu); color: var(--pu); }
+.h5c .en { color: var(--ink); }
+.ra { grid-row:2; align-self:center; } .rb { grid-row:3; align-self:center; } .rab { grid-row: 2 / 4; align-self:center; }
+.c1 { grid-column:1; } .c2 { grid-column:3; } .c3 { grid-column:5; } .c4 { grid-column:7; } .c5 { grid-column:9; }
+.card { z-index:1; background: var(--card); border: 1.5px solid var(--edge); border-radius: 10px; overflow:hidden; display:grid; align-content:start; }
+.card .ch { display:flex; gap: 8px; align-items:center; padding: 8px 10px; font-weight:800; font-size: 16px; line-height:1.15; }
+.card .ch .ms { font-size: 22px; color: var(--bl); }
+.card .ch .en { font-size: 11.5px; font-weight:500; }
+.card.sys .ch { background: var(--k); color:#ffffff; } .card.sys .ch .ms { color:#ffffff; }
+.erp { --k: var(--bl); } .bil { --k: var(--or); }
+.card .bd { padding: 4px 10px 10px; display:grid; gap: 5px; font-size: 13px; }
+.card .ent { font-weight:800; font-size: 13.5px; }
+.fld { background: var(--chip); border-radius: 6px; padding: 4px 8px; font-size: 12.5px; line-height:1.25; }
+.fld.v { font-weight:700; }
+.fld.o { background: var(--or-f); }
+.ops { background: var(--chip); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; line-height:1.3; display:grid; gap: 3px; }
+.ops .en { font-size: 11px; }
+.fx { background: var(--chip); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; line-height:1.45; }
+.fx .o { color: var(--or); font-weight:700; }
+.big { background: var(--t3); border-radius: 6px; padding: 6px 8px; text-align:center; font-weight:800; font-size: 17px; }
+.cons { grid-column:9; grid-row: 2 / 4; z-index:1; display:grid; grid-template-rows: 1fr 1fr 1fr; gap: 10px; }
+.cons .card { align-self:center; }
+.cons .card .ch .ms { color: var(--or); }
+.cons .fin { border: 2px solid var(--or); }
+.cons .bd { padding-top: 0; }
+.gut { z-index:1; position:relative; min-height: 40px; }
+.gut svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.gut path { fill:none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.gut .g { stroke: var(--arr); } .gut .o { stroke: var(--or); }
+.gut .hdr { position:absolute; right:-3px; width:0; height:0; border:6px solid transparent; border-left:10px solid var(--c); border-right:0; transform: translateY(-50%); }
+.hg { --c: var(--arr); } .ho { --c: var(--or); }
+.g1a { grid-column:2; grid-row:2; } .g1b { grid-column:2; grid-row:3; }
+.g2 { grid-column:4; grid-row: 2 / 4; } .g3 { grid-column:6; grid-row: 2 / 4; } .g4 { grid-column:8; grid-row: 2 / 4; }
+/* trace strip */
+.trace { border: 2px solid var(--pe-b); background: var(--pe); border-radius: 12px; padding: 12px 14px; display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,5fr); gap: 14px; align-items:center; }
+.trace .tt { display:grid; grid-template-columns: auto 1fr; gap: 8px; align-items:start; }
+.trace .tt .ms { font-size: 40px; color: var(--or); }
+.trace .tt b { color: var(--or); font-size: 19px; line-height:1.15; display:block; }
+.trace .tt b .en { color: var(--ink); font-size: 12px; font-weight:600; }
+.trace .tt p { font-size: 13px; line-height:1.3; margin-top: 4px; } .trace .tt p .en { font-size: 11.5px; }
+.chain { display:grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr); align-items:center; }
+.nd { border: 1.5px solid var(--edge); border-radius: 8px; padding: 6px 8px; text-align:center; font-size: 12.5px; line-height:1.3; background: var(--k); }
+.nd b { display:block; font-size: 13px; }
+.n1 { --k: var(--or-f); border-color: var(--pe-b); } .n2 { --k: var(--t2); } .n3 { --k: var(--t3); } .n4 { --k: var(--t4); } .n5 { --k: var(--t5); border-color: var(--pu); }
+.ca { height: 2px; background: var(--or); position:relative; margin: 0 4px; }
+.ca::after { content:""; position:absolute; right:-2px; top:-5px; border:6px solid transparent; border-left:10px solid var(--or); border-right:0; }
+/* footer band */
+.band { background: var(--band); border-radius: 12px; padding: 16px; text-align:center; display:grid; gap: 4px; }
+.band h2 { font-size: clamp(24px,3.4vw,38px); font-weight:800; line-height:1.15; }
+.band h2 b { color: var(--or); }
+.band h2 .en { font-size: .42em; font-weight:600; margin-top: 2px; }
+.band p { font-size: 15.5px; color: var(--muted); } .band p .en { font-size: 13px; }
+@media (max-width: 1000px) {
+  .top { grid-template-columns: 1fr; }
+  .dir { grid-template-columns: 1fr; gap: 10px; }
+  .flow { grid-template-columns: minmax(0,1fr); grid-template-rows: none; row-gap: 10px; }
+  .flow > * { grid-column: 1 !important; grid-row: auto !important; }
+  .pan, .gut { display:none; }
+  .hd { padding: 8px 10px; border-radius: 10px; background: var(--t, var(--t1)); margin-top: 8px; }
+  .h2c { --t: var(--t2); } .h3c { --t: var(--t3); } .h4c { --t: var(--t4); } .h5c { --t: var(--t5); }
+  .hd:not(.h1c)::before { content:"↓"; font-size: 20px; color: var(--arr); margin-right: 4px; }
+  .rab { align-self:auto; }
+  .cons { grid-template-rows: none; }
+  .trace { grid-template-columns: minmax(0,1fr); }
+  .chain { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .ca { width: 2px; height: 18px; margin: 0 auto; }
+  .ca::after { right:-5px; top:auto; bottom:-4px; border:6px solid transparent; border-top:10px solid var(--or); border-bottom:0; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="top">
+  <div>
+    <h1><b>Data Lineage</b> ทำงานอย่างไร<span class="en">How Data Lineage Works</span></h1>
+    <p class="sub">ตาม KPI จากช่องข้อมูลต้นทาง ไปจนถึงรายงานปลายทาง<span class="en">Trace a KPI from source fields to downstream reports.</span></p>
+  </div>
+  <div class="exb"><b>ตัวอย่าง: รายได้สุทธิ<span class="en">Example: Net Revenue</span></b>ช่วงเวลา: ตุลาคม 2026<span class="en">Period: October 2026</span>ระดับ: ลูกค้า (รายเดือน)<span class="en">Granularity: Customer (monthly)</span></div>
+</header>
+
+<div class="dir">
+  <div class="side up"><span class="ln l1"></span><p class="lb">ต้นน้ำ · UPSTREAM LINEAGE<span class="en">KPI มาจากไหน? · Where does the KPI come from?</span></p><span class="ln"></span></div>
+  <div class="side dn"><span class="ln"></span><p class="lb">ปลายน้ำ · DOWNSTREAM LINEAGE<span class="en">KPI ถูกใช้ที่ไหน? · Where is the KPI used?</span></p><span class="ln l2"></span></div>
+</div>
+
+<div class="flow">
+  <div class="pan p1"></div><div class="pan p2"></div><div class="pan p3"></div><div class="pan p4"></div><div class="pan p5"></div>
+
+  <!-- column 1 -->
+  <p class="hd h1c"><span class="num">1</span><span>ระบบต้นทาง<span class="en">Source systems</span></span></p>
+  <div class="card sys erp c1 ra"><p class="ch"><span class="ms" aria-hidden="true">database</span><span>ERP<span class="en">ข้อมูลขาย · Sales data</span></span></p>
+    <div class="bd"><p class="ent f">sales_order</p><p class="fld f">sales_amount</p><p class="fld v">1,200 EUR</p></div></div>
+  <div class="card sys bil c1 rb"><p class="ch"><span class="ms" aria-hidden="true">database</span><span>Billing<span class="en">ใบแจ้งหนี้และเครดิต · Invoicing &amp; credits</span></span></p>
+    <div class="bd"><p class="ent f">invoice</p><p class="fld f">credit_amount</p><p class="fld v">200 EUR</p><p class="fld o f">discount_amount</p><p class="fld o v">50 EUR</p></div></div>
+
+  <!-- gutter 1 -->
+  <div class="gut g1a"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 50 L100 50"/></svg><span class="hdr hg" style="top:50%"></span></div>
+  <div class="gut g1b"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0 50 L100 50"/></svg><span class="hdr ho" style="top:50%"></span></div>
+
+  <!-- column 2 -->
+  <p class="hd h2c"><span class="num">2</span><span>การแปลงข้อมูล<span class="en">Transformations</span></span></p>
+  <div class="card c2 ra"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">stg_sales</span></p>
+    <div class="bd"><div class="ops"><p>กรองคำสั่งซื้อที่เสร็จแล้ว<span class="en">Filter completed orders</span></p><p>รวมตามลูกค้า<span class="en">Aggregate by customer</span></p><p>ปรับสกุลเงินให้เป็นมาตรฐาน<span class="en">Standardize currency</span></p></div><p class="fld f">sales_amount</p></div></div>
+  <div class="card c2 rb"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">stg_billing</span></p>
+    <div class="bd"><div class="ops"><p>รวมยอดเครดิต<span class="en">Aggregate credits</span></p><p>ใช้ส่วนลดที่อนุมัติแล้ว<span class="en">Apply approved discounts</span></p><p>ปรับรูปแบบให้เป็นมาตรฐาน<span class="en">Standardize format</span></p></div><p class="fld f">credit_amount</p><p class="fld o f">discount_amount</p></div></div>
+
+  <!-- gutter 2 -->
+  <div class="gut g2"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 25 L45 25 L45 46 L100 46"/><path class="o" d="M0 75 L55 75 L55 54 L100 54"/></svg><span class="hdr hg" style="top:46%"></span><span class="hdr ho" style="top:54%"></span></div>
+
+  <!-- column 3 -->
+  <p class="hd h3c"><span class="num"><span class="ms" aria-hidden="true">database</span></span><span>คลังข้อมูล<span class="en">Data warehouse</span></span></p>
+  <div class="card c3 rab"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">fct_revenue</span></p>
+    <div class="bd"><p class="fld f v">net_revenue</p>
+      <p class="fx f">net_revenue =<br>&nbsp;&nbsp;sales_amount<br>&nbsp;&nbsp;- credit_amount<br>&nbsp;&nbsp;<span class="o">- discount_amount</span></p>
+      <p class="big">950 EUR</p></div></div>
+
+  <!-- gutter 3 -->
+  <div class="gut g3"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0 50 L100 50"/></svg><span class="hdr ho" style="top:50%"></span></div>
+
+  <!-- column 4 -->
+  <p class="hd h4c"><span class="num"><span class="ms" aria-hidden="true">layers</span></span><span>ชั้น BI<span class="en">BI layer</span></span></p>
+  <div class="card c4 rab"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">revenue_metrics</span></p>
+    <div class="bd"><p class="fld f v">net_revenue</p><p class="ops">เปิดให้รายงานใช้ (semantic layer)<span class="en">Exposed for reporting (semantic layer)</span></p></div></div>
+
+  <!-- gutter 4 -->
+  <div class="gut g4"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0 48 L50 48 L50 16.7 L100 16.7"/><path class="g" d="M0 52 L100 52"/><path class="g" d="M50 52 L50 83.3 L100 83.3"/></svg><span class="hdr ho" style="top:16.7%"></span><span class="hdr hg" style="top:52%"></span><span class="hdr hg" style="top:83.3%"></span></div>
+
+  <!-- column 5 -->
+  <p class="hd h5c"><span class="num">5</span><span>การใช้งาน<span class="en">Consumption</span></span></p>
+  <div class="cons">
+    <div class="card fin"><p class="ch"><span class="ms" aria-hidden="true">bar_chart</span><span>Dashboard การเงิน<span class="en">Finance dashboard</span></span></p>
+      <div class="bd"><p>รายได้สุทธิ (KPI)<span class="en">Net Revenue (KPI)</span></p><p class="fld v">950 EUR</p></div></div>
+    <div class="card"><p class="ch"><span class="ms" aria-hidden="true">bar_chart</span><span>รายงานขาย<span class="en">Sales report</span></span></p>
+      <div class="bd"><p>รายได้สุทธิ<span class="en">Net Revenue</span></p></div></div>
+    <div class="card"><p class="ch"><span class="ms" aria-hidden="true">show_chart</span><span>โมเดลพยากรณ์<span class="en">Forecast model</span></span></p>
+      <div class="bd"><p>ข้อมูลเข้า: รายได้<span class="en">Revenue input</span></p></div></div>
+  </div>
+</div>
+
+<section class="trace">
+  <div class="tt"><span class="ms" aria-hidden="true">search</span><div><b>ตามรอยการพึ่งพา<span class="en">Trace a dependency</span></b><p>ตัวอย่าง: ตาม <code>discount_amount</code> เพื่อดูว่าถูกใช้ที่ไหน<span class="en">Example: follow discount_amount to see where it is used.</span></p></div></div>
+  <div class="chain">
+    <p class="nd n1"><b>Billing</b><span class="f">discount_amount</span><br>(50 EUR)</p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n2"><b class="f">stg_billing</b><span class="f">discount_amount</span></p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n3"><b class="f">fct_revenue</b><span class="f">net_revenue</span><br>(950 EUR)</p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n4"><b class="f">revenue_metrics</b><span class="f">net_revenue</span></p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n5"><b>Dashboard การเงิน</b>รายได้สุทธิ · Net Revenue</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2><b>Data Lineage</b> ทำให้ข้อมูลย้อนรอยได้<span class="en">Data Lineage makes data traceable.</span></h2>
+  <p>จากช่องข้อมูลต้นทาง ผ่านการแปลง ไปถึงการใช้งานปลายทาง<span class="en">From source fields, through transformations, to downstream consumption.</span></p>
+</section>
+
+ <div class="th8cta"><div><b>KPI ที่ผู้บริหารดูบ่อยที่สุดของคุณ ย้อนรอยถึงคอลัมน์ต้นทางได้ภายในกี่นาที?</b><small>เริ่มด้วยกัน: วาดเส้นทางห้าชั้นของ KPI หนึ่งตัว จากคอลัมน์ต้นทางถึงรายงาน · Map one KPI's lineage, source field to report</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "How Data Lineage Works" โดยผู้เขียนไม่ระบุ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9 แนวคิดของข้อมูลพร้อมใช้กับ AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: title pill (last words red) · subtitle · author pill; nine full-width rows.
+   Each row: left coloured panel (number circle · icon circle · title · one line) + right light panel with a small diagram.
+   Row colours cycle blue-grey / pink / green / cream. Row 05 has a red-bordered "Deleted docs" box. */
+:root{--bg:#ffffff;--ink:#121212;--mut:#5b5b5b;--line:#e2e2e2;--red:#d7262e;--redf:#fdeced;
+--b1:#e9eaec;--b1f:#fafafa;--b2:#f1f1f2;--b2f:#fafafa;--b3:#e9eaec;--b3f:#fafafa;--b4:#f1f1f2;--b4f:#fafafa;--chip:#f4f4f5;}
+body{background:var(--bg);margin:0;color:var(--ink);font-family:"Google Sans","Prompt",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 22px 40px;display:flex;flex-direction:column;gap:12px}
+.en{display:block;font-size:.8em;color:var(--mut);font-weight:400;line-height:1.3}
+.nc-top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.nc-top h1{margin:0;border:3px solid var(--ink);border-radius:18px;padding:10px 26px;font-size:40px;line-height:1.15;background:#ffffff}
+.nc-top h1 b{color:var(--red)}
+.nc-top p{margin:0;font-size:20px;font-weight:600}
+.nc-au{border:2px solid var(--ink);border-radius:999px;padding:4px 16px;background:#ffffff;font-weight:600}
+.nc-r{display:grid;grid-template-columns:350px 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.nc-l{display:grid;grid-template-columns:40px 50px 1fr;gap:10px;align-items:center;padding:14px}
+.nc-n{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.nc-i{width:48px;height:48px;border-radius:50%;background:#ffffff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.nc-l h2{margin:0;font-size:19px;line-height:1.2}
+.nc-l p{margin:4px 0 0;font-size:13.5px;line-height:1.35}
+.nc-d{padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;border-left:2px solid var(--ink)}
+.c1 .nc-l{background:var(--b1)} .c1 .nc-d{background:var(--b1f)}
+.c2 .nc-l{background:var(--b2)} .c2 .nc-d{background:var(--b2f)}
+.c3 .nc-l{background:var(--b3)} .c3 .nc-d{background:var(--b3f)}
+.c4 .nc-l{background:var(--b4)} .c4 .nc-d{background:var(--b4f)}
+.nc-col{display:flex;flex-direction:column;gap:5px}
+.nc-ch{border:1.5px dashed var(--mut);border-radius:6px;padding:3px 9px;background:#ffffff;white-space:nowrap}
+.nc-bx{border:2px solid var(--ink);border-radius:8px;padding:8px 12px;background:#ffffff;font-weight:600}
+.nc-bx .en{font-weight:400}
+.nc-pl{border:1.5px solid var(--mut);border-radius:6px;padding:3px 9px;background:var(--chip)}
+.nc-ar{color:var(--mut);font-size:18px}
+.nc-dash{border:1.5px dashed var(--red);border-radius:8px;padding:6px 10px;color:var(--red);font-size:12.5px}
+.nc-del{border:2.5px solid var(--red);background:var(--redf);border-radius:10px;padding:8px 12px;color:var(--red);font-weight:700}
+.nc-del .en{color:var(--red)}
+code{font-family:ui-monospace,monospace;background:#ffffff;border:1.5px solid var(--ink);border-radius:6px;padding:3px 8px;font-size:12.5px}
+.nc-sp{flex:1}
+.credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:1000px){.nc-r{grid-template-columns:1fr}.nc-d{border-left:0;border-top:2px solid var(--ink)}.nc-top h1{font-size:28px}}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';vertical-align:middle}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="nc-top">
+  <h1>9 แนวคิดของ <b>ข้อมูลพร้อมใช้กับ AI</b><span class="en">9 CONCEPTS FOR AI-READY DATA</span></h1>
+  <p>RAG ดีได้แค่เท่าท่อข้อมูลของมัน<span class="en">Your RAG is only as good as your pipeline</span></p>
+  <span class="nc-au">Abhisek Sahu</span>
+</header>
+
+<div class="nc-r c1"><div class="nc-l"><span class="nc-n">01</span><span class="nc-i"><span class="ms" aria-hidden="true">description</span></span><div><h2>แปลงเอกสารไร้โครงสร้าง<span class="en">Unstructured ETL</span></h2><p>เปลี่ยน PDF สไลด์ อีเมล เป็นข้อความสะอาด<span class="en">Turn PDFs, decks and emails into clean text.</span></p></div></div>
+<div class="nc-d"><div class="nc-col"><span class="nc-ch">PDFs</span><span class="nc-ch">Slides</span><span class="nc-ch">Emails</span><span class="nc-ch">Scans</span></div><span class="nc-ar">⇢</span><div class="nc-bx">Parse<span class="en">OCR · layout · tables</span></div><span class="nc-ar">⇢</span><div class="nc-col"><span class="nc-pl">ข้อความสะอาด · Clean text</span><span class="nc-pl">ตาราง · Tables</span><span class="nc-pl">คำบรรยายภาพ · Image captions</span></div></div></div>
+
+<div class="nc-r c2"><div class="nc-l"><span class="nc-n">02</span><span class="nc-i"><span class="ms" aria-hidden="true">content_cut</span></span><div><h2>ตัดเป็นชิ้น<span class="en">Chunking</span></h2><p>ตัดตามความหมาย ไม่ใช่ตามหน้า<span class="en">Split by meaning, not by page size.</span></p></div></div>
+<div class="nc-d"><div class="nc-bx">เอกสาร<span class="en">document</span></div><span class="nc-ar">⇢</span><div class="nc-col"><span class="nc-pl">Chunk 1</span><span class="nc-pl">Chunk 2 <i class="en" style="display:inline">· ซ้อนกัน overlap</i></span><span class="nc-pl">Chunk 3</span></div><span class="nc-sp"></span><div class="nc-dash">เลือกวิธี · Pick a strategy:<br><b>Fixed size</b> · Recursive · Semantic</div></div></div>
+
+<div class="nc-r c3"><div class="nc-l"><span class="nc-n">03</span><span class="nc-i"><span class="ms" aria-hidden="true">deployed_code</span></span><div><h2>ท่อฝังเวกเตอร์<span class="en">Embedding Pipelines</span></h2><p>ข้อความกลายเป็นเวกเตอร์ ทีละชุดหรือต่อเนื่อง<span class="en">Text becomes vectors, batch or streaming.</span></p></div></div>
+<div class="nc-d"><div class="nc-col"><span class="nc-bx">Chunks</span><span class="nc-ch">คำถามผู้ใช้ · User query</span></div><span class="nc-ar">⇢</span><div class="nc-bx" style="border-radius:50%;padding:16px 12px;text-align:center">Embedding<br>model</div><span class="nc-ar">⇢</span><div class="nc-col"><code>[0.21, -0.07, 0.88, …]</code><span class="nc-dash">โมเดลเดียวกันทั้งเอกสารและคำถาม<br>same model for docs + queries</span></div></div></div>
+
+<div class="nc-r c4"><div class="nc-l"><span class="nc-n">04</span><span class="nc-i"><span class="ms" aria-hidden="true">adjust</span></span><div><h2>ดัชนีเวกเตอร์<span class="en">Vector Indexes</span></h2><p>หาความหมายที่ใกล้ที่สุด อย่างเร็ว<span class="en">Find the nearest meaning, fast.</span></p></div></div>
+<div class="nc-d"><div class="nc-bx">ความหมายใกล้ = อยู่ใกล้กัน<span class="en">similar meaning = close together · query + top-k</span></div><span class="nc-ar">⇢</span><div class="nc-col"><span class="nc-pl"><b>HNSW</b> · ค้นแบบกราฟ Graph search</span><span class="nc-pl"><b>IVF</b> · แบ่งกลุ่ม Cluster buckets</span><span class="nc-pl"><b>PQ</b> · บีบอัด Compressed vectors</span></div><span class="nc-ch">+ กรองด้วย metadata · metadata filters</span></div></div>
+
+<div class="nc-r c1"><div class="nc-l"><span class="nc-n">05</span><span class="nc-i"><span class="ms" aria-hidden="true">sync</span></span><div><h2>ความสดของดัชนี<span class="en">Re-Indexing Freshness</span></h2><p>เวกเตอร์เก่าให้คำตอบผิดอย่างมั่นใจ<span class="en">Stale vectors give confident wrong answers.</span></p></div></div>
+<div class="nc-d"><span class="nc-bx">ต้นทางเปลี่ยน<span class="en">Source changes</span></span><span class="nc-ar">→</span><span class="nc-pl">จับส่วนต่าง · Detect diff (CDC)</span><span class="nc-ar">→</span><span class="nc-pl">ฝังใหม่เฉพาะที่เปลี่ยน · Re-embed changed</span><span class="nc-ar">→</span><span class="nc-pl">Upsert / delete</span><span class="nc-ar">↺</span><span class="nc-sp"></span><div class="nc-del">เอกสารที่ถูกลบ<span class="en">Deleted docs — ลบออกด้วย! remove them too!</span></div></div></div>
+
+<div class="nc-r c2"><div class="nc-l"><span class="nc-n">06</span><span class="nc-i"><span class="ms" aria-hidden="true">sell</span></span><div><h2>เติมป้าย metadata<span class="en">Metadata Enrichment</span></h2><p>ป้ายทำให้การค้นแม่นขึ้น<span class="en">Tags turn search into precise search.</span></p></div></div>
+<div class="nc-d"><div class="nc-col"><span class="nc-ch">source</span><span class="nc-ch">owner</span><span class="nc-ch">language</span></div><span class="nc-ar">⇢</span><span class="nc-bx">Chunk</span><span class="nc-ar">⇠</span><div class="nc-col"><span class="nc-ch">date</span><span class="nc-ch">doc type</span><span class="nc-ch">version</span></div><span class="nc-sp"></span><div class="nc-dash" style="color:var(--ink)">ค้นแบบกรอง · filtered search<br><code>dept = 'HR' AND year ≥ 2025 AND lang = 'en'</code></div></div></div>
+
+<div class="nc-r c3"><div class="nc-l"><span class="nc-n">07</span><span class="nc-i"><span class="ms" aria-hidden="true">share</span></span><div><h2>ย้อนรอยคำตอบ AI<span class="en">Lineage for AI Outputs</span></h2><p>ทุกคำตอบย้อนกลับถึงแหล่งได้<span class="en">Every answer traces back to a source.</span></p></div></div>
+<div class="nc-d"><div class="nc-col"><span class="nc-pl">policy.pdf · version 3</span><span class="nc-pl">wiki page · แก้เมื่อ 2 วันก่อน edited 2 days ago</span><span class="nc-pl">pipeline run #812 · embed model v2</span></div><span class="nc-ar">⇠</span><div class="nc-col"><span class="nc-bx">chunk #42</span><span class="nc-bx">chunk #87</span></div><span class="nc-ar">⇠ ย้อนรอย trace back</span><div class="nc-bx">คำตอบ AI<span class="en">AI answer [1] [2]</span></div></div></div>
+
+<div class="nc-r c4"><div class="nc-l"><span class="nc-n">08</span><span class="nc-i"><span class="ms" aria-hidden="true">fact_check</span></span><div><h2>ชุดข้อมูลประเมินผล<span class="en">Eval Datasets</span></h2><p>ถาม-ตอบมาตรฐาน มีเลขรุ่นเหมือนข้อมูลอื่น<span class="en">Golden Q&amp;A, versioned like any other data.</span></p></div></div>
+<div class="nc-d"><div class="nc-bx">Golden set v1.4<span class="en">คำถาม Question · คำตอบที่คาด Expected · แหล่ง Source</span></div><span class="nc-ar">⇄</span><span class="nc-dash">รันใหม่ทุกครั้งที่เปลี่ยน<br>re-run on every change</span><span class="nc-ar">⇄</span><div class="nc-bx">Scorecard v1 · v2<span class="en">Recall@5 · Faithfulness · Accuracy</span></div></div></div>
+
+<div class="nc-r c1"><div class="nc-l"><span class="nc-n">09</span><span class="nc-i"><span class="ms" aria-hidden="true">lock</span></span><div><h2>คุมสิทธิ์ใน RAG<span class="en">Access Control for RAG</span></h2><p>โมเดลต้องไม่เห็นสิ่งที่ผู้ใช้เห็นไม่ได้<span class="en">The model must not see what the user can't.</span></p></div></div>
+<div class="nc-d"><div class="nc-col"><span class="nc-pl">นักวิเคราะห์การเงิน เห็นครบ 8 ชิ้น<span class="en">Finance analyst · sees all 8 chunks</span></span><span class="nc-pl">เด็กฝึกงาน เห็น 4 ชิ้นที่เปิด<span class="en">Intern · sees 4 open chunks</span></span></div><span class="nc-ar">→</span><div class="nc-bx">Vector index<span class="en">ชิ้นเปิด 4 · ชิ้นล็อก 4</span></div><span class="nc-ar">→</span><div class="nc-bx" style="border-color:var(--red)">ACL filter<span class="en">ตอนค้น ซิงก์จากสิทธิ์ต้นทาง · At retrieval time, synced from source permissions</span></div></div></div>
+
+ <div class="th8cta"><div><b>บอต AI ขององค์กรคุณ ถ้าเอกสารถูกลบวันนี้ พรุ่งนี้ยังตอบจากมันอยู่ไหม?</b><small>เริ่มด้วยกัน: ไล่เช็ก 9 ข้อกับบอตที่ใช้อยู่ · Audit your RAG pipeline against nine checks</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทยตามโครงและเนื้อหาของ "9 Concepts for AI-Ready Data" โดย Abhisek Sahu · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Abhisek Sahu</p>
+</main>
+
+</body>
+</html>

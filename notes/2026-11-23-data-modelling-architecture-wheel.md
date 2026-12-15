@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#data-architecture, #data-modelling, #data-platform]
-related: [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-04-data-stack-one-order-journey]]
+related: [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-04-data-stack-one-order-journey]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-08-data-warehouse-vs-lakehouse]], [[2026-12-13-azure-aws-open-source-de-toolkit]]
 ---
 
 # Data modelling & data architecture wheel — 10 วิธีคิดเรื่องข้อมูล ที่ไม่ได้แข่งกัน แต่อยู่คนละชั้น
@@ -126,6 +126,10 @@ Lakehouse (ที่เก็บ)
 - [[2026-12-02-end-to-end-data-mesh-architecture]] — รหัสธุรกิจกลางและสเปกข้อมูลคืองาน data modelling ที่ mesh ต้องการ
 - [[2026-12-02-ai-skills-context-engineering-data-architecture]] — ภูเขา mesh และ lakehouse แบบลงรายละเอียด
 - [[2026-12-04-data-stack-one-order-journey]] — fct_daily_revenue ใน Gold คือ star schema ในวงล้อนั้น
+- [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]] — ที่มาของ Data Vault ในวงล้อการออกแบบข้อมูล
+- [[2026-12-08-data-modelling-18-patterns-six-families]] — วงล้อเดียวกันแต่แบ่งตามชั้น: หน้าตา ที่เก็บ ขั้นกลั่น เจ้าของ
+- [[2026-12-08-data-warehouse-vs-lakehouse]] — lakehouse + medallion + vault + star ใช้ร่วมกัน
+- [[2026-12-13-azure-aws-open-source-de-toolkit]] — วิธีจัดข้อมูลอยู่คนละชั้น
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

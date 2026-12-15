@@ -5,7 +5,7 @@ source_date: unknown (ราวปลายปี 2026)
 captured: 2026-12-02
 type: infographic
 tags: [#process-improvement, #business-analysis, #agent-harness, #secure-RAG, #AI-governance]
-related: [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-12-02-agile-bpm-framework]], [[2026-12-02-agentic-harness-case-study]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-04-ba-60-questions-by-stage]]
+related: [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-12-02-agile-bpm-framework]], [[2026-12-02-agentic-harness-case-study]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-04-ba-60-questions-by-stage]], [[2026-12-09-nine-concepts-ai-ready-data]]
 ---
 
 # จาก AS-IS สู่ TO-BE แล้วสร้างด้วย AI harness และ RAG ที่คุมสิทธิ์
@@ -102,6 +102,7 @@ related: [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-12-02-agile-bpm-framew
 - [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — harness กลางที่ใส่ด่านนโยบายและ log ได้ในที่เดียว
 - [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] — จุดที่ข้อมูลรั่วเมื่อ AI อ่านเอกสาร
 - [[2026-12-04-ba-60-questions-by-stage]] — หกขั้น AS-IS → TO-BE ของ BA คำถามชุดนี้ใช้เติมแต่ละขั้น โดยเฉพาะการหาสาเหตุราก
+- [[2026-12-09-nine-concepts-ai-ready-data]] — secure RAG: เจอ ≠ เปิดได้ ≠ บอกได้ ขยายข้อ 9
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

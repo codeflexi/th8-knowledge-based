@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-04
 type: infographic
 tags: [#agentic-AI, #workflow, #AI-governance, #human-in-the-loop]
-related: [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-04-ba-60-questions-by-stage]], [[2026-12-04-six-agent-design-patterns]]
+related: [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-04-ba-60-questions-by-stage]], [[2026-12-04-six-agent-design-patterns]], [[2026-12-09-agent-durability-eleven-concepts]], [[2026-12-09-one-architecture-every-ai-agent]]
 ---
 
 # Workflow หรือ Agent — คำขอคืนเงินใบเดียว สร้างได้สองแบบ
@@ -90,6 +90,8 @@ related: [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-03-agent-poli
 - [[2026-12-03-agent-policy-decision-point]] — ขั้นจ่ายเงินที่ต้องมีคนอนุมัติคือ REQUIRE APPROVAL ใน PDP
 - [[2026-12-04-ba-60-questions-by-stage]] — BA ต้องถามว่ากฎคืนเงินเป็นกฎจริงหรือนิสัย และข้อยกเว้นใครอนุมัติ ก่อนเลือกแบบ
 - [[2026-12-04-six-agent-design-patterns]] — เส้นแบ่ง workflow กับ agent แบบสองขั้ว ภาพนี้แตกช่วงกลางออกเป็นหกขั้น
+- [[2026-12-09-agent-durability-eleven-concepts]] — ตัวอย่างคืนเงินเดียวกัน มุม workflow กับ agent
+- [[2026-12-09-one-architecture-every-ai-agent]] — คำถามท้ายโพสต์ agent กับ workflow ด้วยตัวอย่างคืนเงิน
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

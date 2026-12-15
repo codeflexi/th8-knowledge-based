@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Lineage + Cleaning + Medallion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "How Data Lineage Works", author not stated):
+   canvas white, landscape ~955x645.
+   header: title left (black + orange "Data Lineage"), grey subtitle; example box right (pale grey-blue, rounded).
+   direction bar: ← blue line "UPSTREAM LINEAGE / Where does the KPI come from?" | green line "DOWNSTREAM LINEAGE / Where is the KPI used?" →
+   flow grid: 5 tinted columns with 4 arrow gutters. rows: head · row A · row B.
+     c1 Source systems (blue tint): A = ERP card (blue header) sales_order/sales_amount/1,200 EUR; B = Billing card (orange header) invoice/credit_amount 200/discount_amount 50 (orange tint).
+     c2 Transformations (grey-blue tint): A = stg_sales card; B = stg_billing card (discount_amount orange tint).
+     c3 Data warehouse (blue tint): fct_revenue card spans A–B, centred; formula with "- discount_amount" orange; 950 EUR chip.
+     c4 BI layer (green tint): revenue_metrics card spans A–B, centred.
+     c5 Consumption (purple tint): three cards in equal thirds: Finance dashboard (orange border, 950 EUR) · Sales report · Forecast model.
+   edges: g1 A grey, g1 B orange (discount); g2 elbow A grey + B orange → centre; g3 centre orange; g4 fan from centre: top orange, mid grey, bottom grey.
+   trace strip: orange-bordered peach box: magnifier + "Trace a dependency" + 5 nodes with orange arrows (Billing peach · stg_billing grey · fct_revenue blue · revenue_metrics green · Finance dashboard purple).
+   footer band: peach, "Data Lineage" orange + "makes data traceable." + grey sub-line. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+:root { --bg:#ffffff; --ink:#121212; --muted:#5b5b5b; --or:#d7262e; --or-f:#fdeced; --bl:#121212; --gr:#b26a00; --pu:#55595f;
+  --t1:#f4f4f5; --t2:#fafafa; --t3:#f4f4f5; --t4:#fbf1e1; --t5:#fafafa; --card:#ffffff; --chip:#efefef; --edge:#e2e2e2; --arr:#55595f;
+  --pe:#fdeced; --pe-b:#d7262e; --band:#efefef; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1240px; gap: 14px; }
+code, .f { font-family: ui-monospace, Menlo, monospace; }
+/* header */
+.top { display:grid; grid-template-columns: 1fr auto; gap: 18px; align-items:start; }
+.top h1 { font-size: clamp(30px,4.6vw,58px); font-weight: 800; line-height: 1.05; letter-spacing:-.02em; }
+.top h1 b { color: var(--or); }
+.top h1 .en { font-size: .34em; letter-spacing:0; font-weight:600; margin-top: 4px; }
+.top .sub { font-size: 19px; color: var(--muted); margin-top: 6px; line-height:1.3; }
+.top .sub .en { font-size: 14px; }
+.exb { background: var(--t2); border-radius: 12px; padding: 10px 16px; font-size: 14px; line-height:1.45; min-width: 250px; }
+.exb b { font-size: 15.5px; display:block; }
+.exb .en { font-size: 12px; }
+/* direction bar */
+.dir { display:grid; grid-template-columns: 1fr 1fr; gap: 0; align-items:center; }
+.dir .side { display:grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items:center; }
+.dir .ln { height: 2px; background: var(--c); position:relative; }
+.dir .l1::before { content:""; position:absolute; left:-2px; top:-5px; border:6px solid transparent; border-right:10px solid var(--c); border-left:0; }
+.dir .l2::after { content:""; position:absolute; right:-2px; top:-5px; border:6px solid transparent; border-left:10px solid var(--c); border-right:0; }
+.dir .lb { text-align:center; color: var(--c); font-weight:800; font-size: 16px; letter-spacing:.02em; line-height:1.2; }
+.dir .lb .en { color: var(--muted); font-size: 12.5px; font-weight:500; letter-spacing:0; opacity:1; }
+.up { --c: var(--bl); } .dn { --c: var(--gr); }
+/* flow grid */
+.flow { display:grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);
+  grid-template-rows: auto 1fr 1fr; row-gap: 12px; position:relative; padding: 10px; }
+.pan { grid-row: 1 / 4; border-radius: 12px; margin: -10px -10px; z-index:0; }
+.p1 { grid-column:1; background: var(--t1); } .p2 { grid-column:3; background: var(--t2); } .p3 { grid-column:5; background: var(--t3); }
+.p4 { grid-column:7; background: var(--t4); } .p5 { grid-column:9; background: var(--t5); }
+.hd { grid-row:1; z-index:1; display:flex; gap: 8px; align-items:center; font-weight:800; font-size: 17px; line-height:1.15; padding-top: 4px; }
+.hd .en { font-size: 12px; font-weight:600; }
+.hd .num { flex:none; width: 30px; height: 30px; border-radius: 50%; background: var(--c, var(--bl)); color:#ffffff; display:grid; place-items:center; font-size: 15px; font-weight:800; }
+.hd .num .ms { font-size: 19px; color:#ffffff; }
+.h1c { grid-column:1; } .h2c { grid-column:3; } .h3c { grid-column:5; } .h4c { grid-column:7; --c: var(--gr); } .h5c { grid-column:9; --c: var(--pu); color: var(--pu); }
+.h5c .en { color: var(--ink); }
+.ra { grid-row:2; align-self:center; } .rb { grid-row:3; align-self:center; } .rab { grid-row: 2 / 4; align-self:center; }
+.c1 { grid-column:1; } .c2 { grid-column:3; } .c3 { grid-column:5; } .c4 { grid-column:7; } .c5 { grid-column:9; }
+.card { z-index:1; background: var(--card); border: 1.5px solid var(--edge); border-radius: 10px; overflow:hidden; display:grid; align-content:start; }
+.card .ch { display:flex; gap: 8px; align-items:center; padding: 8px 10px; font-weight:800; font-size: 16px; line-height:1.15; }
+.card .ch .ms { font-size: 22px; color: var(--bl); }
+.card .ch .en { font-size: 11.5px; font-weight:500; }
+.card.sys .ch { background: var(--k); color:#ffffff; } .card.sys .ch .ms { color:#ffffff; }
+.erp { --k: var(--bl); } .bil { --k: var(--or); }
+.card .bd { padding: 4px 10px 10px; display:grid; gap: 5px; font-size: 13px; }
+.card .ent { font-weight:800; font-size: 13.5px; }
+.fld { background: var(--chip); border-radius: 6px; padding: 4px 8px; font-size: 12.5px; line-height:1.25; }
+.fld.v { font-weight:700; }
+.fld.o { background: var(--or-f); }
+.ops { background: var(--chip); border-radius: 6px; padding: 5px 8px; font-size: 12.5px; line-height:1.3; display:grid; gap: 3px; }
+.ops .en { font-size: 11px; }
+.fx { background: var(--chip); border-radius: 6px; padding: 6px 8px; font-size: 12.5px; line-height:1.45; }
+.fx .o { color: var(--or); font-weight:700; }
+.big { background: var(--t3); border-radius: 6px; padding: 6px 8px; text-align:center; font-weight:800; font-size: 17px; }
+.cons { grid-column:9; grid-row: 2 / 4; z-index:1; display:grid; grid-template-rows: 1fr 1fr 1fr; gap: 10px; }
+.cons .card { align-self:center; }
+.cons .card .ch .ms { color: var(--or); }
+.cons .fin { border: 2px solid var(--or); }
+.cons .bd { padding-top: 0; }
+.gut { z-index:1; position:relative; min-height: 40px; }
+.gut svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.gut path { fill:none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.gut .g { stroke: var(--arr); } .gut .o { stroke: var(--or); }
+.gut .hdr { position:absolute; right:-3px; width:0; height:0; border:6px solid transparent; border-left:10px solid var(--c); border-right:0; transform: translateY(-50%); }
+.hg { --c: var(--arr); } .ho { --c: var(--or); }
+.g1a { grid-column:2; grid-row:2; } .g1b { grid-column:2; grid-row:3; }
+.g2 { grid-column:4; grid-row: 2 / 4; } .g3 { grid-column:6; grid-row: 2 / 4; } .g4 { grid-column:8; grid-row: 2 / 4; }
+/* trace strip */
+.trace { border: 2px solid var(--pe-b); background: var(--pe); border-radius: 12px; padding: 12px 14px; display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,5fr); gap: 14px; align-items:center; }
+.trace .tt { display:grid; grid-template-columns: auto 1fr; gap: 8px; align-items:start; }
+.trace .tt .ms { font-size: 40px; color: var(--or); }
+.trace .tt b { color: var(--or); font-size: 19px; line-height:1.15; display:block; }
+.trace .tt b .en { color: var(--ink); font-size: 12px; font-weight:600; }
+.trace .tt p { font-size: 13px; line-height:1.3; margin-top: 4px; } .trace .tt p .en { font-size: 11.5px; }
+.chain { display:grid; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr); align-items:center; }
+.nd { border: 1.5px solid var(--edge); border-radius: 8px; padding: 6px 8px; text-align:center; font-size: 12.5px; line-height:1.3; background: var(--k); }
+.nd b { display:block; font-size: 13px; }
+.n1 { --k: var(--or-f); border-color: var(--pe-b); } .n2 { --k: var(--t2); } .n3 { --k: var(--t3); } .n4 { --k: var(--t4); } .n5 { --k: var(--t5); border-color: var(--pu); }
+.ca { height: 2px; background: var(--or); position:relative; margin: 0 4px; }
+.ca::after { content:""; position:absolute; right:-2px; top:-5px; border:6px solid transparent; border-left:10px solid var(--or); border-right:0; }
+/* footer band */
+.band { background: var(--band); border-radius: 12px; padding: 16px; text-align:center; display:grid; gap: 4px; }
+.band h2 { font-size: clamp(24px,3.4vw,38px); font-weight:800; line-height:1.15; }
+.band h2 b { color: var(--or); }
+.band h2 .en { font-size: .42em; font-weight:600; margin-top: 2px; }
+.band p { font-size: 15.5px; color: var(--muted); } .band p .en { font-size: 13px; }
+@media (max-width: 1000px) {
+  .top { grid-template-columns: 1fr; }
+  .dir { grid-template-columns: 1fr; gap: 10px; }
+  .flow { grid-template-columns: minmax(0,1fr); grid-template-rows: none; row-gap: 10px; }
+  .flow > * { grid-column: 1 !important; grid-row: auto !important; }
+  .pan, .gut { display:none; }
+  .hd { padding: 8px 10px; border-radius: 10px; background: var(--t, var(--t1)); margin-top: 8px; }
+  .h2c { --t: var(--t2); } .h3c { --t: var(--t3); } .h4c { --t: var(--t4); } .h5c { --t: var(--t5); }
+  .hd:not(.h1c)::before { content:"↓"; font-size: 20px; color: var(--arr); margin-right: 4px; }
+  .rab { align-self:auto; }
+  .cons { grid-template-rows: none; }
+  .trace { grid-template-columns: minmax(0,1fr); }
+  .chain { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .ca { width: 2px; height: 18px; margin: 0 auto; }
+  .ca::after { right:-5px; top:auto; bottom:-4px; border:6px solid transparent; border-top:10px solid var(--or); border-bottom:0; }
+}
+
+/* added: medallion strip, cleaning steps, skip-step warning */
+:root { --bz:#a8692f; --bz-f:#f6ebe0; --sv:#7d8796; --sv-f:#eef0f3; --gd:#b8860b; --gd-f:#fbf3dc; }
+.top h1 .plus { display:block; font-size:.5em; font-weight:800; margin-top:6px; letter-spacing:-.01em; }
+.top h1 .plus i { font-style:normal; color: var(--bz); } .top h1 .plus u { text-decoration:none; color: var(--gd); }
+.mz { display:grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr); padding: 0 10px; align-items:stretch; }
+.mz .z { border-radius: 8px; padding: 6px 10px; font-size: 12.5px; line-height:1.3; border: 1.5px solid var(--zc); background: var(--zf); }
+.mz .z b { display:block; font-size: 14px; color: var(--zc); }
+.mz .z .en { font-size: 11px; }
+.mz .ar { display:grid; place-items:center; color: var(--arr); font-size: 18px; font-weight:800; }
+.zb { --zc: var(--bz); --zf: var(--bz-f); } .zs { --zc: var(--sv); --zf: linear-gradient(90deg, var(--bz-f), var(--sv-f)); }
+.zs { background: linear-gradient(90deg, var(--bz-f), var(--sv-f)); }
+.zg { --zc: var(--gd); --zf: var(--gd-f); } .zu { --zc: var(--pu); --zf: var(--t5); }
+.cl { border: 1.5px dashed var(--bz); background: var(--bz-f); border-radius: 6px; padding: 4px 8px; font-size: 12px; line-height:1.3; }
+.cl b { color: var(--bz); }
+.cln { border: 1.5px solid var(--edge); border-radius: 12px; padding: 14px; display:grid; gap: 10px; }
+.cln h2 { font-size: 21px; font-weight:800; line-height:1.2; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.cln h2 .en { display:inline; font-size: 13px; font-weight:600; }
+.cln h2 .tag { color: var(--muted); }
+.steps { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 8px; }
+.st { border: 1.5px solid var(--edge); border-radius: 10px; padding: 8px; display:grid; gap: 4px; align-content:start; font-size: 12.5px; line-height:1.3; background: var(--card); }
+.st .no { font-weight:800; font-size: 20px; color: var(--or); line-height:1; }
+.st b { font-size: 14px; } .st b .en { font-size: 11px; font-weight:500; }
+.st .ex { background: var(--chip); border-radius: 6px; padding: 4px 6px; font-size: 12px; }
+.st.gate { border-color: var(--or); border-width: 2px; }
+.zbar { display:grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 8px; }
+.zbar p { border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight:700; text-align:center; line-height:1.25; }
+.zbar p .en { font-size: 10.5px; font-weight:500; }
+.zb1 { grid-column: 1; background: var(--bz-f); color: var(--bz); border:1.5px solid var(--bz); }
+.zb2 { grid-column: 2 / 7; background: linear-gradient(90deg, var(--bz-f), var(--sv-f)); color: var(--ink); border:1.5px solid var(--sv); }
+.zb3 { grid-column: 7; background: var(--or-f); color: var(--or); border:1.5px solid var(--or); }
+.zb4 { grid-column: 8; background: linear-gradient(90deg, var(--sv-f), var(--gd-f)); color: var(--gd); border:1.5px solid var(--gd); }
+.zb5 { grid-column: 1 / 9; background: var(--ink); color: #ffffff; }
+.skip { display:grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); gap: 14px; align-items:center; border-left: 4px solid var(--or); background: var(--pe); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 13.5px; line-height:1.4; }
+.skip .ms { font-size: 30px; color: var(--or); }
+.skip b { display:block; font-size: 15px; } .skip .en { font-size: 11.5px; }
+.skip .bad { font-family: ui-monospace, Menlo, monospace; font-weight:700; }
+.skip .bad s { color: var(--or); text-decoration: none; }
+@media (max-width: 1000px) {
+  .mz { grid-template-columns: minmax(0,1fr); gap: 6px; padding:0; } .mz .ar { display:none; }
+  .steps, .zbar { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .zbar p { grid-column: auto !important; } .zbar .zb5 { grid-column: 1 / -1 !important; }
+  .skip { grid-template-columns: minmax(0,1fr); }
+}
+
+/* added: analytics engineering 11 concepts (Lorenzo · Lore So What), illustrated on the same Net Revenue example */
+.ae { border: 1.5px solid var(--edge); border-radius: 14px; padding: 16px; display: grid; gap: 14px; }
+.ae h2 { font-size: 22px; font-weight: 800; line-height: 1.2; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.ae h2 b { color: var(--or); }
+.ae h2 .en { display: inline; font-size: 13px; font-weight: 600; }
+.ae h2 .tag { color: var(--muted); }
+.ae .lede { font-size: 14px; color: var(--muted); }
+.ae .lede .en { display: inline; }
+.aen { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--ink); color: #ffffff; font-size: 11px; font-weight: 800; padding: 0 5px; margin-right: 3px; vertical-align: 1px; }
+.ae-clock { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.ae-clock::before, .ae-clock::after { content: ""; flex: 1; border-top: 2px dashed var(--arr); }
+.ae-clock .ms { font-size: 22px; color: var(--ink); }
+.ae-clock b { color: var(--ink); }
+.ae-line { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.ae-st { display: grid; gap: 6px; align-content: start; text-align: center; position: relative; }
+.ae-st + .ae-st::before { content: "›"; position: absolute; left: -11px; top: 30px; font-size: 22px; font-weight: 800; color: var(--arr); }
+.ae-ill { height: 76px; border-radius: 14px; display: grid; place-items: center; background: var(--zf, var(--chip)); border: 1.5px solid var(--zc, var(--edge)); }
+.ae-ill .ms { font-size: 44px; color: var(--zc, var(--ink)); }
+.ae-st b { font-size: 14.5px; line-height: 1.25; }
+.ae-st b .en { font-size: 11px; font-weight: 500; }
+.ae-st .v { font-size: 12px; background: var(--chip); border-radius: 6px; padding: 3px 6px; font-family: ui-monospace, Menlo, monospace; }
+.ae-st .pins { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; font-size: 11.5px; }
+.ae-st .pins > span { border: 1px solid var(--edge); border-radius: 999px; padding: 1px 7px 1px 2px; background: #ffffff; }
+.ae-st.s1 { --zc: var(--ink); --zf: var(--chip); } .ae-st.s2 { --zc: var(--bz); --zf: var(--bz-f); } .ae-st.s3 { --zc: var(--sv); --zf: var(--sv-f); }
+.ae-st.s4 { --zc: var(--gd); --zf: var(--gd-f); } .ae-st.s5 { --zc: var(--or); --zf: var(--or-f); } .ae-st.s6 { --zc: var(--pu); --zf: var(--t5); }
+.ae-lin { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; }
+.ae-lin p { display: flex; gap: 6px; align-items: center; border-top: 2px solid var(--ink); padding-top: 6px; }
+.ae-lin p:last-child { justify-content: flex-end; text-align: right; }
+.ae-lin .ms { font-size: 18px; }
+.ae-g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.ae-p { border: 1.5px solid var(--edge); border-radius: 12px; padding: 12px; display: grid; gap: 10px; align-content: start; background: var(--card); }
+.ae-p h3 { font-size: 16px; font-weight: 800; display: flex; gap: 8px; align-items: center; }
+.ae-p h3 .ms { font-size: 24px; color: var(--or); }
+.ae-p h3 .en { display: inline; font-size: 11.5px; font-weight: 500; }
+/* ELT + model picture */
+.ae-elt { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; align-items: center; text-align: center; font-size: 12px; }
+.ae-elt div { display: grid; gap: 2px; justify-items: center; }
+.ae-elt .ms { font-size: 34px; }
+.ae-elt .a { color: var(--arr); font-size: 20px; font-weight: 800; }
+.ae-elt .file { color: var(--or); }
+.ae-p .note { font-size: 12.5px; color: var(--muted); }
+/* star picture */
+.ae-star { display: grid; grid-template-columns: 1fr 1.25fr 1fr; grid-template-rows: auto auto; gap: 8px; align-items: center; font-size: 12px; }
+.ae-star .d { border: 1.5px solid var(--edge); border-radius: 8px; padding: 6px; text-align: center; background: var(--chip); font-family: ui-monospace, Menlo, monospace; }
+.ae-star .d .ms { display: block; font-size: 22px; margin: 0 auto 2px; color: var(--muted); }
+.ae-star .fc { grid-column: 2; grid-row: 1 / span 2; border: 2.5px solid var(--gd); background: var(--gd-f); border-radius: 10px; padding: 8px; text-align: center; font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+.ae-star .fc .ms { display: block; font-size: 30px; color: var(--gd); margin: 0 auto 2px; }
+.ae-grain { display: inline-block; background: var(--ink); color: #ffffff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; justify-self: start; }
+.ae-dbl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; font-size: 12px; }
+.ae-dbl i { display: block; height: 12px; border-radius: 3px; background: var(--sv); }
+.ae-dbl i.bad { background: var(--or); }
+/* tests picture */
+.ae-tests { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ae-tests div { border: 1.5px solid var(--edge); border-radius: 10px; padding: 8px; display: grid; gap: 3px; font-size: 12px; }
+.ae-tests div .ms { font-size: 26px; color: var(--ink); }
+.ae-tests code { font-weight: 700; font-size: 12.5px; }
+.ae-tests div.hit { border-color: var(--or); background: var(--pe); }
+.ae-tests div.hit .ms { color: var(--or); }
+/* mistakes */
+.ae-mk { display: grid; gap: 10px; }
+.ae-mk .r { display: grid; grid-template-columns: 28px minmax(0,1fr) 28px minmax(0,1fr); gap: 10px; align-items: center; border-top: 1px solid var(--edge); padding-top: 10px; }
+.ae-mk .side { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; font-size: 13px; }
+.ae-mk .pic { height: 58px; border-radius: 12px; display: grid; place-items: center; }
+.ae-mk .pic .ms { font-size: 34px; }
+.ae-mk .bad .pic { background: var(--pe); border: 1.5px solid var(--pe-b); } .ae-mk .bad .pic .ms { color: var(--or); }
+.ae-mk .good .pic { background: var(--chip); border: 1.5px solid var(--ink); } .ae-mk .good .pic .ms { color: var(--ink); }
+.ae-mk b { display: block; font-size: 14px; }
+.ae-mk b .en { font-size: 11px; font-weight: 500; }
+.ae-mk .bad b { color: var(--or); }
+.ae-mk .to { text-align: center; color: var(--arr); font-size: 24px; font-weight: 800; }
+.ae-cost { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: center; font-size: 11.5px; margin-top: 4px; }
+.ae-cost i { display: block; height: 9px; border-radius: 2px; background: var(--or); }
+.ae-cost i.s { width: 0.14%; min-width: 3px; background: var(--ink); }
+.ae-three { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: 11.5px; font-family: ui-monospace, Menlo, monospace; }
+.ae-three span { border: 1px solid var(--pe-b); border-radius: 6px; padding: 1px 6px; background: #ffffff; }
+.ae-three span b { display: inline; font-size: 12px; color: var(--ink); }
+.ae-one { margin-top: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--or-f); border: 1.5px solid var(--or); border-radius: 6px; padding: 2px 8px; display: inline-block; }
+@media (max-width: 1000px) {
+  .ae-line { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+  .ae-st + .ae-st::before { display: none; }
+  .ae-g { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ae-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ae-lin { grid-template-columns: 1fr; } .ae-lin p:last-child { justify-content: flex-start; text-align: left; }
+  .ae-mk .r { grid-template-columns: 26px 1fr; } .ae-mk .to { display: none; } .ae-mk .good { grid-column: 2; }
+}
+
+/* added: ring of 11 concepts (replica of the clip's "11 concepts" ring), grouped 4 · 2×2 · 3 */
+.rg { border: 1.5px solid var(--edge); border-radius: 14px; padding: 16px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+.rg-ring { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; margin: 0 auto; }
+.rg-arc { position: absolute; inset: 12%; border-radius: 50%; background: conic-gradient(from -16.36deg, var(--ink) 0deg 114.55deg, var(--gr) 114.55deg 245.45deg, var(--or) 245.45deg 343.64deg, var(--ink) 343.64deg 360deg); -webkit-mask: radial-gradient(circle, transparent 64%, #000 64.5%, #000 66.5%, transparent 67%); mask: radial-gradient(circle, transparent 64%, #000 64.5%, #000 66.5%, transparent 67%); opacity: .55; }
+.rg-mid { position: absolute; inset: 30%; display: grid; place-content: center; text-align: center; }
+.rg-mid b { font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.rg-mid span { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.rg-t { position: absolute; transform: translate(-50%, -32%); display: grid; justify-items: center; gap: 4px; width: 22%; text-align: center; }
+.rg-ic { position: relative; width: clamp(40px, 7.5vw, 62px); aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; background: var(--card); border: 2px solid var(--gc); box-shadow: 0 0 0 4px var(--gf); }
+.rg-ic .ms { font-size: clamp(22px, 3.6vw, 30px); color: var(--gc); }
+.rg-ck { position: absolute; top: -9px; right: -9px; min-width: 22px; height: 22px; border-radius: 999px; background: var(--gc); color: #ffffff; font-size: 11px; font-weight: 800; display: grid; place-items: center; padding: 0 4px; }
+.rg-lb { font-size: 12.5px; font-weight: 700; line-height: 1.15; background: var(--bg); padding: 1px 5px; border-radius: 5px; }
+.rg-lb .en { font-size: 10.5px; font-weight: 500; }
+.g-c { --gc: var(--ink); --gf: var(--chip); } .g-f { --gc: var(--gr); --gf: var(--t4); } .g-m { --gc: var(--or); --gf: var(--or-f); }
+.rg-groups { display: grid; gap: 12px; }
+.rg-g { border-top: 3px solid var(--gc); padding-top: 8px; display: grid; gap: 6px; }
+.rg-g h3 { font-size: 16px; font-weight: 800; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.rg-g h3 .k { color: var(--gc); font-size: 22px; line-height: 1; }
+.rg-g h3 .en { display: inline; font-size: 11.5px; font-weight: 500; }
+.rg-g .q { font-size: 13px; color: var(--muted); }
+.rg-g ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; }
+.rg-g li { display: grid; grid-template-columns: 24px 1fr; gap: 6px; align-items: baseline; }
+.rg-g li i { font-style: normal; font-weight: 800; color: var(--gc); }
+.rg-g .fw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.rg-g .fw p { font-size: 12.5px; font-weight: 700; color: var(--gc); margin-bottom: 4px; }
+@media (max-width: 1000px) { .rg { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .rg-lb { font-size: 10.5px; } .rg-lb .en { display: none; } .rg-ck { top: -7px; right: -7px; min-width: 18px; height: 18px; font-size: 10px; } .rg-t { width: 24%; } .rg-g .fw { grid-template-columns: 1fr; } }
+/* ===== Ontology section (ความเห็น) ===== */
+.on { border: 2px solid var(--ink); border-radius: 14px; padding: 18px; display: grid; gap: 16px; }
+.on-h h2 { font-size: clamp(24px,3vw,34px); font-weight: 800; line-height: 1.15; }
+.on-h h2 b { color: var(--or); }
+.on-h h2 .en { font-size: .45em; font-weight: 600; margin-top: 4px; }
+.on-h p { color: var(--muted); font-size: 15.5px; margin-top: 6px; max-width: 980px; } .on-h p .en { font-size: 13px; }
+.on-h .tag { margin-left: 8px; font-size: 11.5px; }
+.on-k { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+/* position strip */
+.on-map { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px 10px; }
+.on-bar { grid-column: 2 / 6; grid-row: 1; border: 2px dashed var(--or); background: var(--pe); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 17px; line-height: 1.2; }
+.on-bar .ms { font-size: 30px; color: var(--or); }
+.on-bar .en { font-size: 12.5px; font-weight: 600; }
+.on-pin { grid-row: 2; display: grid; justify-items: center; }
+.on-pin i { width: 2px; height: 22px; background: var(--or); display: block; }
+.on-pin i::after { content: ""; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--or); margin: 18px 0 0 -4px; }
+.on-col { grid-row: 3; border: 1.5px solid var(--edge); border-radius: 10px; overflow: hidden; display: grid; align-content: start; background: var(--card); }
+.on-col > b { background: var(--chip); padding: 7px 10px; font-size: 14.5px; line-height: 1.2; }
+.on-col > b .en { font-size: 11.5px; font-weight: 600; }
+.on-col p { padding: 8px 10px 10px; font-size: 13.5px; line-height: 1.4; }
+.on-col p .en { font-size: 11.5px; margin-top: 3px; }
+.on-col.on-x { border-style: dashed; } .on-col.on-x > b { background: transparent; }
+.on-col.on-a { border-color: var(--ink); border-width: 2px; }
+/* example graph */
+.on-ex { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 16px; align-items: start; }
+.on-g { border: 1.5px solid var(--edge); border-radius: 12px; padding: 14px; display: grid; gap: 12px; }
+.on-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap: 6px; align-items: center; }
+.on-n { border: 2px solid var(--ink); border-radius: 10px; padding: 7px 9px; display: grid; gap: 1px; background: var(--card); min-height: 64px; align-content: center; }
+.on-n b { font-size: 15px; line-height: 1.2; display: flex; gap: 6px; align-items: center; }
+.on-n b .ms { font-size: 20px; }
+.on-n .en { font-size: 11.5px; }
+.on-n .on-v { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; color: var(--or); }
+.on-e { display: grid; justify-items: center; font-size: 12px; line-height: 1.2; color: var(--muted); text-align: center; min-width: 74px; }
+.on-e::after { content: "⟶"; font-size: 22px; line-height: 1; color: var(--ink); }
+.on-e.up::after { content: "⟵"; }
+.on-e .en { font-size: 10.5px; }
+.on-s { visibility: hidden; }
+.on-rule { border-left: 4px solid var(--or); background: var(--pe); border-radius: 0 10px 10px 0; padding: 9px 12px; font-size: 13.5px; line-height: 1.4; display: grid; gap: 3px; }
+.on-rule b { font-size: 14.5px; } .on-rule .en { font-size: 11.5px; }
+.on-side { display: grid; gap: 10px; }
+.on-m { background: var(--ink); color: #ffffff; border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+.on-m b { font-size: 15px; } .on-m .en { font-size: 11.5px; }
+.on-m code { font-size: 13px; line-height: 1.5; background: rgba(255,255,255,.12); border-radius: 6px; padding: 6px 8px; display: block; }
+.on-m .on-big { font-size: 26px; font-weight: 800; }
+.on-ag { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 10px; font-size: 13.5px; line-height: 1.4; }
+.on-ag .ms { font-size: 30px; grid-row: span 3; }
+.on-ag b { font-size: 14.5px; } .on-ag .en { font-size: 11.5px; }
+.on-ag .on-q { font-weight: 700; } .on-ag .on-a2 { color: var(--muted); }
+/* comparison table */
+.on-t { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.on-t th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 700; padding: 6px 8px; border-bottom: 2px solid var(--ink); }
+.on-t td { padding: 8px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+.on-t td:first-child { font-weight: 800; white-space: nowrap; }
+.on-t tr.on-me td { background: var(--pe); } .on-t tr.on-me td:first-child { color: var(--or); }
+.on-t .en { font-size: 11.5px; }
+.on-note { font-size: 13.5px; color: var(--muted); line-height: 1.45; } .on-note b { color: var(--ink); }
+@media (max-width: 1000px) {
+  .on-map { grid-template-columns: minmax(0,1fr); }
+  .on-bar, .on-pin, .on-col { grid-column: 1 !important; grid-row: auto !important; }
+  .on-pin { display: none; }
+  .on-col:not(.on-x) { border-left: 4px solid var(--or); }
+  .on-ex { grid-template-columns: minmax(0,1fr); }
+  .on-row { grid-template-columns: minmax(0,1fr); }
+  .on-e { justify-self: start; padding-left: 14px; display: flex; gap: 6px; align-items: center; }
+  .on-e::after, .on-e.up::after { content: "↓"; order: -1; font-size: 18px; }
+  .on-s { display: none; }
+  .on-t thead { display: none; }
+  .on-t tr { display: grid; border-bottom: 1px solid var(--edge); padding: 6px 0; }
+  .on-t td { border: 0; padding: 2px 6px; }
+}
+
+.on-up { font-size: 12px; font-weight: 700; color: var(--or); }
+.on-up .en { display: inline; font-size: 11px; font-weight: 500; color: var(--muted); }
+/* ===== Ontology design section (ความเห็น) ===== */
+.od { border: 1.5px solid var(--edge); border-radius: 14px; padding: 18px; display: grid; gap: 16px; }
+.od-steps { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; counter-reset: od; }
+.od-st { border: 1.5px solid var(--edge); border-radius: 10px; padding: 10px; display: grid; gap: 5px; align-content: start; font-size: 13px; line-height: 1.35; background: var(--card); position: relative; }
+.od-st .od-n { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #ffffff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.od-st.od-first .od-n { background: var(--or); }
+.od-st.od-first { border-color: var(--or); border-width: 2px; }
+.od-st b { font-size: 14.5px; line-height: 1.2; } .od-st b .en { font-size: 11px; font-weight: 600; }
+.od-st .od-ex { background: var(--chip); border-radius: 6px; padding: 5px 7px; font-size: 12px; line-height: 1.35; }
+.od-two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: 16px; align-items: start; }
+.od-list { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.od-list p { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--edge); font-size: 13.5px; line-height: 1.4; }
+.od-list .ms { font-size: 22px; color: var(--or); }
+.od-list b { font-size: 14px; } .od-list .en { font-size: 11.5px; }
+.od-lay { display: grid; gap: 8px; }
+.od-ly { border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; }
+.od-ly > b { font-size: 14.5px; display: flex; gap: 8px; align-items: center; } .od-ly > b .ms { font-size: 22px; }
+.od-ly > b .en { display: inline; font-size: 11.5px; font-weight: 600; margin-left: 4px; }
+.od-ly.od-sem { border: 2px dashed var(--or); background: var(--pe); }
+.od-ly.od-dat { background: var(--ink); color: #ffffff; }
+.od-ly.od-dat code { background: rgba(255,255,255,.14); color: #ffffff; }
+.od-ly.od-sl { border: 1.5px solid var(--edge); }
+.od-ly code { font-size: 12.5px; background: var(--chip); border-radius: 5px; padding: 1px 6px; margin: 2px 3px 2px 0; display: inline-block; }
+.od-ly .od-s { font-size: 12.5px; line-height: 1.35; opacity: .85; }
+.od-ar { text-align: center; font-size: 12px; color: var(--muted); line-height: 1.2; }
+.od-ar::before { content: "↕"; display: block; font-size: 18px; color: var(--ink); }
+.od-tb { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.od-tb div { background: #ffffff; border-radius: 8px; padding: 7px 9px; font-size: 12.5px; line-height: 1.35; color: var(--ink); border: 1px solid var(--pe-b); }
+.od-tb div code { font-weight: 800; font-size: 13px; background: none; padding: 0; margin: 0; color: var(--or); }
+.od-tb div i { font-style: normal; display: block; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.od-warn { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.od-warn p { border-left: 3px solid var(--or); padding: 4px 10px; font-size: 13px; line-height: 1.4; }
+.od-warn b { display: block; font-size: 14px; } .od-warn .en { font-size: 11.5px; }
+@media (max-width: 1000px) {
+  .od-steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .od-two, .od-warn { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 640px) { .od-steps, .od-tb { grid-template-columns: minmax(0,1fr); } }
+
+/* ontology design v2 additions */
+.od-cq { border: 2px solid var(--or); border-radius: 12px; padding: 14px; display: grid; gap: 12px; }
+.od-cq h3 { font-size: 19px; font-weight: 800; line-height: 1.2; } .od-cq h3 .en { font-size: 12.5px; font-weight: 600; }
+.od-cq > p { font-size: 14px; line-height: 1.45; color: var(--muted); }
+.od-cq > p b { color: var(--ink); }
+.od-ph { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; }
+.od-ph div { position: relative; padding: 10px 18px 10px 12px; background: var(--chip); font-size: 13px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); padding-left: 22px; }
+.od-ph div:first-child { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); padding-left: 12px; background: var(--pe); }
+.od-ph b { display: block; font-size: 14px; } .od-ph b .en { font-size: 11px; font-weight: 600; }
+.od-ph div:last-child { background: var(--band); }
+.od-src { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.od-src > b { margin-right: 4px; }
+.od-src span { border: 1.5px solid var(--edge); border-radius: 999px; padding: 3px 10px; background: var(--card); }
+.od-cq .on-t td:first-child { white-space: normal; font-weight: 600; }
+.od-cq .on-t td:last-child { color: var(--or); font-weight: 700; }
+.od-cq .od-tip { font-size: 13px; color: var(--muted); }
+.od-list2 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 16px; border-top: 2px solid var(--ink); }
+.od-list2 p { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--edge); font-size: 13.5px; line-height: 1.4; }
+.od-list2 .ms { font-size: 22px; color: var(--or); } .od-list2 b { font-size: 14px; } .od-list2 .en { font-size: 11.5px; }
+.od-where { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px 10px; }
+.od-meta { grid-column: 1 / 6; border: 2px dashed var(--or); background: var(--pe); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.od-meta > b { grid-column: 1 / -1; font-size: 15px; display: flex; gap: 8px; align-items: center; } .od-meta > b .ms { font-size: 24px; color: var(--or); }
+.od-meta > b .en { display: inline; font-size: 12px; font-weight: 600; }
+.od-box { background: #ffffff; border: 1px solid var(--pe-b); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; display: grid; gap: 4px; align-content: start; }
+.od-box > b { font-size: 14px; } .od-box .en { font-size: 11px; }
+.od-box .od-tb { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.od-box .od-tb div { padding: 5px 7px; }
+.od-fl { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12.5px; }
+.od-fl code { font-size: 12px; background: var(--chip); border-radius: 5px; padding: 2px 6px; }
+.od-pt { display: grid; justify-items: center; font-size: 11.5px; line-height: 1.25; text-align: center; color: var(--or); font-weight: 700; }
+.od-pt::before { content: "↓"; font-size: 20px; line-height: 1; }
+.od-pt.od-0::before { content: ""; } .od-pt.od-0 { visibility: hidden; }
+.od-md { border-radius: 10px; padding: 9px 10px; font-size: 12.5px; line-height: 1.35; display: grid; gap: 2px; border: 1.5px solid var(--edge); background: var(--card); }
+.od-md b { font-size: 14px; } .od-md .en { font-size: 11px; }
+.od-md.bz { border-color: var(--bz); background: var(--bz-f); } .od-md.sv { border-color: var(--sv); background: var(--sv-f); } .od-md.gd { border-color: var(--gd); background: var(--gd-f); }
+.od-md.gt { border: 2px solid var(--or); } .od-md.us { border: 2px solid var(--ink); }
+.od-no { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.od-no p { background: var(--chip); border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.4; }
+.od-no b { display: block; font-size: 14px; } .od-no .en { font-size: 11.5px; }
+@media (max-width: 1000px) {
+  .od-ph, .od-list2, .od-no { grid-template-columns: minmax(0,1fr); }
+  .od-ph div, .od-ph div:first-child { clip-path: none; padding-left: 12px; border-left: 4px solid var(--or); margin-bottom: 4px; }
+  .od-where { grid-template-columns: minmax(0,1fr); }
+  .od-meta { grid-column: 1; grid-template-columns: minmax(0,1fr); }
+  .od-pt { display: none; }
+  .od-cq .on-t td:last-child { padding-left: 14px; }
+}
+@media (max-width: 640px) { .od-box .od-tb { grid-template-columns: minmax(0,1fr); } }
+
+.od-md, .od-box { display: block; } .od-md > b, .od-box > b { display: block; margin-bottom: 4px; } .od-box .od-tb, .od-box .od-fl { margin-top: 6px; }
+/* ===== appended: Data Cleaning, Step by Step (scoped #dc) ===== */
+#dc { --bg:#fafafa; --ink:#121212; --navy:#121212; --card:#ffffff; --edge:#e2e2e2; --chip:#ffffff; --chip2:#efefef; --muted:#5b5b5b; --ok:#121212; --ok-f:#f4f4f5; --bad:#d7262e; --bad-f:#fdeced; --line:#121212; }
+#dc { background: var(--bg); color: var(--ink); }
+#dc { max-width: 1180px; gap: 12px; }
+#dc .hero { text-align:center; display:grid; justify-items:center; gap: 6px; }
+#dc .hero h1 { font-size: clamp(30px,5.4vw,66px); font-weight: 800; line-height: 1.05; letter-spacing:-.02em; }
+#dc .hero h1 b { color: var(--navy); }
+#dc .hero h1 .en { font-size:.36em; letter-spacing:0; margin-top:4px; }
+#dc .hero .au { background: var(--navy); color:#ffffff; border-radius: 10px; padding: 3px 12px; font-size: 13px; font-weight:600; display:flex; gap:6px; align-items:center; }
+#dc .hero .au .ms { font-size: 20px; }
+#dc .board { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); column-gap: 22px; }
+#dc .dc-card { background: var(--card); border: 1.5px solid var(--edge); border-radius: 10px; overflow:hidden; display:flex; flex-direction:column; }
+#dc .dc-card .dc-hd { background: var(--navy); color:#ffffff; display:grid; grid-template-columns: auto 1fr; gap: 10px; align-items:center; padding: 10px 14px; border-radius: 8px; margin: 0 0 4px; }
+#dc .dc-card .dc-hd .n { font-size: 22px; font-weight:800; }
+#dc .dc-card .dc-hd h2 { text-align:right; font-size: 18px; font-weight:800; line-height:1.15; }
+#dc .dc-card .dc-hd h2 .en { color:#ffffff; font-size: 13px; font-weight:600; }
+#dc .dc-bd { padding: 10px 12px 14px; display:grid; gap: 8px; align-content:start; flex:1; }
+#dc .cap { text-align:center; font-style: italic; font-size: 13.5px; color: var(--ink); line-height:1.3; }
+#dc .cap .en { font-size: 12px; }
+#dc .lead { text-align:center; font-size: 15px; line-height:1.3; }
+#dc .lead .en { font-size: 12.5px; }
+#dc .chip { background: var(--chip); border: 1.2px solid var(--edge); border-radius: 6px; padding: 5px 9px; font-size: 13.5px; line-height:1.25; }
+#dc .chip.g { background: var(--chip2); border-color: var(--chip2); }
+#dc .code { background: var(--chip2); border-radius: 8px; padding: 9px; text-align:center; font-family: ui-monospace, Menlo, monospace; font-size: 14px; font-weight:600; }
+#dc .icons { display:flex; justify-content:center; align-items:center; gap: 6px; color: var(--navy); padding: 6px 0; }
+#dc .icons .ms { font-size: 40px; color: var(--navy); }
+#dc .icons .ms.dc-s { font-size: 20px; color: var(--muted); }
+#dc .bl { display:grid; gap: 6px; }
+#dc .bl .chip::before { content:"•"; margin-right: 8px; }
+#dc .bl .chip .en-i, #dc .ck .chip .en-i { font-size: 12px; }
+#dc .tf { display:grid; grid-template-columns: minmax(0,1fr) 30px minmax(0,auto); align-items:center; gap: 0; }
+#dc .tf .stk { display:grid; gap: 6px; }
+#dc .tf .br { align-self: stretch; margin: 12px 0; border: 1.6px solid var(--line); border-left: 0; border-radius: 0 6px 6px 0; width: 12px; position:relative; }
+#dc .tf .br::after { content:""; position:absolute; left: 12px; top: calc(50% - 1px); width: 16px; border-top: 1.6px solid var(--line); }
+#dc .tf .dc-ar { text-align:center; color: var(--line); font-size: 18px; }
+#dc .tf .res { background: var(--chip2); border-radius: 6px; padding: 6px 9px; font-size: 14px; font-weight:600; }
+#dc .ck { display:grid; gap: 6px; }
+#dc .ck .chip { display:flex; gap: 8px; align-items:center; }
+#dc .ck .chip .ms { color: var(--ok); font-size: 20px; }
+#dc .pf { display:grid; grid-template-columns: auto 24px 1fr; gap: 6px 4px; align-items:center; }
+#dc .pf .p { background: var(--ok-f); border-radius: 6px; padding: 6px 12px; font-weight:600; text-align:center; }
+#dc .pf .dc-f { background: var(--bad-f); border-radius: 6px; padding: 6px 12px; font-weight:600; text-align:center; }
+#dc .pf .dc-ar { text-align:center; }
+#dc .opt { display:grid; grid-template-columns: 64px 1fr; gap: 10px; align-items:center; background: var(--chip); border:1.2px solid var(--edge); border-radius: 8px; padding: 8px; }
+#dc .opt h4 { font-size: 15px; font-weight:700; }
+#dc .opt h4 .en { display:inline; font-size: 12.5px; margin-left: 4px; }
+#dc .opt p { font-size: 13px; line-height:1.25; }
+#dc .opt p .en { font-size: 11.5px; }
+#dc .mini { border:1.2px solid var(--edge); border-radius: 4px; background: #ffffff; min-height: 40px; display:grid; place-items:center; font-size: 12px; font-weight:600; }
+#dc .mini.strike { background: linear-gradient(transparent 46%, var(--line) 46%, var(--line) 50%, transparent 50%), #efefef; }
+#dc .ffill { display:grid; grid-template-columns: 1fr 1fr; gap: 2px; font-size: 12px; text-align:center; }
+#dc .ffill span { border:1px solid var(--edge); background:#ffffff; }
+#dc .ffill span.e { color: var(--muted); }
+#dc .box { background: #ffffff; border: 1.2px solid var(--edge); border-radius: 8px; padding: 8px; display:grid; gap: 4px; justify-items:center; text-align:center; font-size: 13px; }
+#dc .box b { font-size: 14px; }
+#dc .box svg { width: 100%; height: 70px; }
+#dc .split { display:flex; justify-content:center; gap: 6px; flex-wrap:wrap; }
+#dc .split .chip { background: var(--chip2); border-color: var(--chip2); font-size: 12.5px; }
+#dc .log { display:grid; grid-template-columns: 44px 1fr; gap: 8px; align-items:center; background:#ffffff; border:1.2px solid var(--edge); border-radius:8px; padding: 10px; }
+#dc .log .ms { font-size: 38px; color: var(--navy); }
+#dc .log b { display:block; text-align:center; font-size: 14.5px; margin-bottom: 4px; }
+#dc .log ul.b { font-size: 13.5px; margin: 0; }
+#dc .log ul.b .en-i { font-size: 12px; }
+#dc .pill2 { background: var(--chip2); border-radius: 8px; padding: 7px; text-align:center; font-weight:700; font-size: 14.5px; }
+#dc .pill2 .en-i { font-weight: 500; font-size: 12.5px; }
+#dc .dc-top { grid-row: 1; }
+#dc .bot { grid-row: 3; }
+#dc .pipe { grid-row: 2; grid-column: 1 / -1; position:relative; aspect-ratio: 1080 / 190; }
+#dc .pipe svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+#dc .pipe .c { position:absolute; transform: translate(-50%,-50%); width: 6%; aspect-ratio:1; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: clamp(12px,1.8vw,21px); }
+#dc .pipe .dc-lb { position:absolute; transform: translateX(-50%); font-size: clamp(10px,1.35vw,16px); text-align:center; line-height:1.15; white-space:nowrap; }
+#dc .pipe .dc-lb .en { font-size: .78em; }
+#dc .pipe .src { position:absolute; font-size: clamp(9px,1.15vw,13.5px); font-weight:600; transform: translateY(-50%); }
+#dc .pipe .ic { position:absolute; transform: translate(-50%,-50%); width: 6.6%; aspect-ratio:1; border-radius:50%; background:#ffffff; border: 2px solid var(--line); display:grid; place-items:center; }
+#dc .pipe .ic .ms { font-size: clamp(18px,2.4vw,30px); color: var(--navy); }
+#dc .credit { margin-top: 6px; }
+#dc .med { display:grid; gap: 12px; margin-top: 10px; }
+#dc .med h2 { text-align:center; font-size: 26px; font-weight:800; color: var(--navy); line-height:1.2; }
+#dc .med h2 .en { color: var(--ink); font-size: 15px; font-weight:600; }
+#dc .med .dc-note { text-align:center; font-size: 13.5px; color: var(--muted); }
+#dc .lanes { display:grid; grid-template-columns: minmax(0,1fr) 26px minmax(0,2.3fr) 26px minmax(0,1fr) 26px minmax(0,1fr); align-items:stretch; }
+#dc .zone { border: 2px solid var(--z); background: var(--zf); border-radius: 10px; padding: 10px 12px 12px; display:grid; gap: 7px; align-content:start; }
+#dc .zone .zh { background: var(--z); color:#ffffff; border-radius: 7px; padding: 5px 10px; font-weight:800; font-size: 17px; text-align:center; line-height:1.15; }
+#dc .zone .zh .en { color:#ffffff; font-size: 12px; font-weight:600; }
+#dc .zone p { font-size: 13.5px; line-height:1.35; }
+#dc .zone p .en { font-size: 12px; }
+#dc .zone .dc-ex { background:#ffffff; border:1.2px dashed var(--z); border-radius: 7px; padding: 6px 8px; font-size: 12.5px; }
+#dc .zone .dc-ex b { color: var(--z); }
+#dc .kbz { --z:#b26a00; --zf:#fbf1e1; }
+#dc .ksv { --z:#55595f; --zf:#f4f4f5; }
+#dc .kgd { --z:#121212; --zf:#efefef; }
+#dc .ktr { --z:#121212; --zf:#ffffff; }
+#dc .zone.ktr { border-style: dashed; }
+#dc .steps6 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+#dc .dc-st { display:grid; grid-template-columns: 30px 1fr; gap: 6px; align-items:center; background:#ffffff; border:1.2px solid var(--edge); border-radius: 7px; padding: 5px 6px; font-size: 13px; line-height:1.2; }
+#dc .dc-st .en { font-size: 11px; }
+#dc .dc-st i { font-style:normal; width: 28px; height: 28px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 12.5px; }
+#dc .dc-gate { display:flex; gap: 8px; align-items:center; justify-content:center; background:#ffffff; border: 2px solid var(--navy); border-radius: 8px; padding: 6px 8px; font-size: 13.5px; font-weight:700; }
+#dc .dc-gate i { font-style:normal; width: 28px; height: 28px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 12.5px; }
+#dc .dc-gate .en-i { font-weight:500; font-size: 12px; }
+#dc .arw { display:grid; place-items:center; color: var(--line); font-size: 22px; font-weight:700; }
+#dc .docbar { display:grid; grid-template-columns: auto 1fr; gap: 12px; align-items:center; background: var(--navy); color:#ffffff; border-radius: 10px; padding: 10px 14px; }
+#dc .docbar i { font-style:normal; width: 34px; height: 34px; border-radius:50%; background:#ffffff; color: var(--navy); display:grid; place-items:center; font-weight:800; }
+#dc .docbar p { font-size: 14px; line-height:1.35; }
+#dc .docbar p .en { color:#ffffff; font-size: 12.5px; }
+#dc .docbar b { font-size: 15.5px; }
+#dc .catplane { border:2px solid var(--navy); border-radius:11px; background:#f5f7fa; padding:10px 12px; display:grid; gap:8px; }
+#dc .cathead { display:flex; align-items:center; gap:9px; }
+#dc .cathead .ms { font-size:25px; color:var(--navy); }
+#dc .cathead b { font-size:16px; color:var(--navy); }
+#dc .cathead .en { font-size:11.5px; }
+#dc .catbadge { margin-left:auto; border:1px solid var(--navy); border-radius:999px; padding:3px 8px; color:var(--navy); font-size:11px; font-weight:700; white-space:nowrap; }
+#dc .catitems { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+#dc .catitems > div { border:1px solid var(--edge); border-radius:7px; background:#fff; padding:6px 8px; font-size:12px; line-height:1.3; }
+#dc .catitems b { display:block; font-size:12.5px; color:var(--navy); }
+#dc .catitems .en { font-size:10.5px; }
+#dc .catmap { font-size:12px; line-height:1.4; color:var(--ink); }
+#dc .catmap b { color:var(--navy); }
+#dc .catdist { border-top:1px dashed var(--edge); padding-top:6px; font-size:11.5px; line-height:1.35; color:var(--muted); }
+#dc .catdist b { color:var(--ink); }
+#dc .cattitle { font-size:13px; font-weight:800; color:var(--navy); }
+#dc .cattable-wrap { overflow-x:auto; border:1px solid var(--edge); border-radius:8px; background:#fff; }
+#dc .cattable { border-collapse:collapse; width:100%; min-width:1000px; font-size:11.5px; line-height:1.3; }
+#dc .cattable th { text-align:left; vertical-align:top; background:var(--navy); color:#fff; padding:7px 8px; font-size:11.5px; }
+#dc .cattable td { text-align:left; vertical-align:top; border-top:1px solid var(--edge); padding:7px 8px; }
+#dc .cattable tr:nth-child(even) td { background:#f8f9fb; }
+#dc .cattable code { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; overflow-wrap:anywhere; }
+#dc .cattable .layer { font-weight:800; color:var(--navy); white-space:nowrap; }
+#dc .catwarning { font-size:11px; line-height:1.35; color:var(--muted); }
+#dc .ontotitle { font-size:13px; font-weight:800; color:var(--navy); margin-top:2px; }
+#dc .ontogrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+#dc .ontocard { border:1.3px solid var(--bad); border-radius:8px; background:#fff; padding:8px; font-size:11.5px; line-height:1.35; }
+#dc .ontocard b { display:block; color:var(--bad); font-size:12.5px; margin-bottom:3px; }
+#dc .ontocard code { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; overflow-wrap:anywhere; }
+#dc .ontowarn { border-left:3px solid var(--bad); background:#fff1f1; padding:6px 8px; font-size:11px; line-height:1.35; }
+@media (max-width: 900px) { #dc .catitems { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 900px) { #dc .ontogrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { #dc .catitems { grid-template-columns:minmax(0,1fr); } #dc .cathead { align-items:flex-start; } #dc .catbadge { white-space:normal; text-align:center; } }
+@media (max-width: 520px) { #dc .ontogrid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width: 900px) { #dc .lanes { grid-template-columns: minmax(0,1fr); } #dc .arw { font-size: 0; height: 28px; } #dc .arw::after { content:"↓"; font-size: 22px; } #dc .steps6 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+#dc .s8 { display:grid; gap: 10px; background:#ffffff; border: 1.5px solid var(--edge); border-radius: 10px; padding: 14px; }
+#dc .s8 h3 { font-size: 20px; font-weight:800; color: var(--navy); }
+#dc .s8 h3 .en { font-size: 13px; color: var(--muted); font-weight:600; }
+#dc .s8 .run { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+#dc .s8 .run div { background: var(--chip2); border-radius: 7px; padding: 6px 8px; font-size: 13px; line-height:1.25; }
+#dc .s8 .run b { display:block; font-size: 15px; }
+#dc .s8 .run .en { font-size: 11px; }
+#dc .tbw { overflow-x: auto; }
+#dc .s8 table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 760px; }
+#dc .s8 th { background: var(--navy); color:#ffffff; text-align:left; padding: 6px 8px; font-weight:700; line-height:1.2; }
+#dc .s8 th .en { color:#ffffff; font-size: 11px; }
+#dc .s8 td { border-bottom: 1px solid var(--edge); padding: 6px 8px; vertical-align: top; line-height:1.3; }
+#dc .s8 td i { font-style:normal; display:inline-grid; place-items:center; width: 24px; height: 24px; border-radius:50%; background: var(--navy); color:#ffffff; font-weight:800; font-size: 11.5px; }
+#dc .s8 code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--chip2); border-radius: 4px; padding: 0 4px; }
+#dc .s8 td.n { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; }
+#dc .s8 .pass { color: var(--ok); font-weight:700; }
+#dc .lin { display:flex; flex-wrap:wrap; gap: 6px; align-items:center; font-size: 13px; }
+#dc .lin span.dc-nd { border: 1.5px solid var(--navy); border-radius: 7px; padding: 4px 8px; background:#ffffff; }
+#dc .lin span.dc-nd b { display:block; font-size: 11px; color: var(--muted); }
+#dc .lin .dc-ar { color: var(--line); font-weight:700; }
+@media (max-width: 900px) { #dc .s8 .run { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+#dc .rdy { display:grid; gap: 12px; margin-top: 6px; }
+#dc .rdy h2 { text-align:center; font-size: 26px; font-weight:800; color: var(--navy); line-height:1.2; }
+#dc .rdy h2 .en { color: var(--ink); font-size: 15px; font-weight:600; }
+#dc .rdy .dc-note { text-align:center; font-size: 13.5px; color: var(--muted); }
+#dc .grp3 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+#dc .grp { background: var(--card); border:1.5px solid var(--edge); border-radius: 10px; overflow:hidden; display:flex; flex-direction:column; }
+#dc .grp .gh { background: var(--navy); color:#ffffff; padding: 8px 12px; display:flex; gap: 8px; align-items:center; }
+#dc .grp .gh .ms { font-size: 26px; color:#ffffff; }
+#dc .grp .gh b { font-size: 17px; line-height:1.15; }
+#dc .grp .gh .en { color:#ffffff; font-size: 12px; }
+#dc .grp ol { list-style:none; margin:0; padding: 10px; display:grid; gap: 8px; }
+#dc .grp li { background:#ffffff; border:1.2px solid var(--edge); border-radius: 8px; padding: 7px 9px; display:grid; gap: 3px; }
+#dc .grp li .t { display:flex; gap: 7px; align-items:center; font-weight:700; font-size: 14px; line-height:1.2; }
+#dc .grp li .t i { font-style:normal; flex:none; width: 24px; height: 24px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-size: 11.5px; font-weight:800; }
+#dc .grp li .t .en-i { font-weight:500; font-size: 12px; }
+#dc .grp li .ly { margin-left:auto; flex:none; font-size: 11px; font-weight:700; border-radius: 999px; padding: 1px 8px; background: var(--chip2); color: var(--ink); white-space:nowrap; }
+#dc .grp li .x { font-size: 12.5px; color: var(--muted); line-height:1.3; }
+#dc .grp li .x b { color: var(--bad); font-weight:700; }
+#dc .grp li.go { border: 2px solid var(--navy); }
+#dc .start { display:grid; grid-template-columns: auto 1fr; gap: 12px; align-items:center; background: var(--navy); color:#ffffff; border-radius: 10px; padding: 10px 14px; }
+#dc .start .ms { font-size: 30px; color:#ffffff; }
+#dc .start p { font-size: 14px; line-height:1.4; }
+#dc .start p .en { color:#ffffff; font-size: 12.5px; }
+#dc .start b { font-size: 15.5px; }
+@media (max-width: 900px) { #dc .grp3 { grid-template-columns: minmax(0,1fr); } }
+#dc .prod { display:grid; gap:12px; margin-top:8px; padding:16px; border:2px solid var(--navy); border-radius:14px; background:#f8f8f8; }
+#dc .prod h2 { text-align:center; font-size:25px; font-weight:800; color:var(--navy); line-height:1.2; }
+#dc .prod h2 .en { color:var(--ink); font-size:14px; font-weight:600; }
+#dc .prod .dc-note { text-align:center; font-size:13px; color:var(--muted); }
+#dc .prod-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+#dc .prod-card { background:#fff; border:1.5px solid var(--edge); border-radius:10px; padding:11px; display:grid; align-content:start; gap:6px; }
+#dc .prod-card h3 { display:flex; gap:7px; align-items:center; font-size:15px; line-height:1.2; color:var(--navy); }
+#dc .prod-card h3 .ms { color:var(--bad); font-size:22px; }
+#dc .prod-card .en { font-size:11px; }
+#dc .prod-card ul { margin:0; padding-left:17px; font-size:12.5px; line-height:1.35; }
+#dc .prod-card li { margin:3px 0; }
+#dc .prod-gate { border-left:4px solid var(--bad); border-radius:0 9px 9px 0; background:#fff1f1; padding:10px 12px; font-size:13px; line-height:1.4; }
+#dc .prod-gate b { color:var(--bad); }
+#dc .prod-src { text-align:center; font-size:11.5px; color:var(--muted); }
+#dc .prod-src a { color:var(--navy); }
+@media (max-width: 900px) { #dc .prod-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width: 520px) { #dc .prod-grid { grid-template-columns:minmax(0,1fr); } #dc .prod { padding:12px; } #dc .prod h2 { font-size:21px; } }
+#dc .dc-ae { display:grid; gap: 12px; margin-top: 6px; }
+#dc .dc-ae h2 { text-align:center; font-size: 26px; font-weight:800; color: var(--navy); line-height:1.2; }
+#dc .dc-ae h2 .en { color: var(--ink); font-size: 15px; font-weight:600; }
+#dc .dc-ae .dc-note { text-align:center; font-size: 13.5px; color: var(--muted); }
+#dc .aeled { background: var(--card); border:1.5px solid var(--edge); border-radius: 10px; overflow:hidden; }
+#dc .aerow { display:grid; grid-template-columns: 44px minmax(0,1.25fr) minmax(0,.8fr) minmax(0,2fr); gap: 12px; align-items:start; padding: 10px 14px; border-top: 1px solid var(--edge); background:#ffffff; }
+#dc .aerow.dc-hd { background: var(--navy); color:#ffffff; border-top:0; font-weight:700; font-size: 13px; padding: 8px 14px; }
+#dc .aerow.dc-hd .en { color:#ffffff; font-size: 11px; }
+#dc .aerow .dc-k { font-style:normal; width: 32px; height: 32px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 14px; }
+#dc .aerow .sk b { font-size: 15.5px; line-height:1.2; display:block; }
+#dc .aerow .sk .en { font-size: 12px; }
+#dc .aerow .sk p { font-size: 13px; color: var(--muted); line-height:1.3; margin-top: 3px; }
+#dc .aerow .from { display:flex; flex-wrap:wrap; gap: 4px; }
+#dc .aerow .from i { font-style:normal; width: 26px; height: 26px; border-radius:50%; border: 1.5px solid var(--navy); color: var(--navy); background:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 11.5px; }
+#dc .aerow .from span { font-size: 11.5px; font-weight:700; border-radius:999px; padding: 3px 8px; background: var(--chip2); }
+#dc .aerow .dc-ex { font-size: 13.5px; line-height:1.35; }
+#dc .aerow .dc-ex b { color: var(--navy); }
+#dc .aerow .dc-ex code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--chip2); border-radius: 4px; padding: 0 4px; }
+#dc .aerow.go { box-shadow: inset 4px 0 0 var(--bad); }
+#dc .q4 { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+#dc .q4 div { background:#ffffff; border:1.5px solid var(--edge); border-radius: 10px; padding: 9px 11px; display:grid; gap: 3px; }
+#dc .q4 .qq { font-weight:800; font-size: 15px; color: var(--navy); }
+#dc .q4 .qq .en { font-size: 11.5px; color: var(--muted); font-weight:600; }
+#dc .q4 p { font-size: 13px; line-height:1.3; }
+@media (max-width: 900px) { #dc .aerow { grid-template-columns: 36px minmax(0,1fr); } #dc .aerow.dc-hd { display:none; } #dc .aerow .from, #dc .aerow .dc-ex { grid-column: 2; } #dc .q4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 520px) { #dc .q4 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 900px) { #dc .board { grid-template-columns: minmax(0,1fr); row-gap: 16px; } #dc .pipe { display:none; } #dc .dc-top, #dc .bot { grid-row: auto; } #dc .o1 {order:1} #dc .o2 {order:2} #dc .o3 {order:3} #dc .o4 {order:4} #dc .o5 {order:5} #dc .o6 {order:6} #dc .o7 {order:7} #dc .o8 {order:8} }
+#dc { display:grid; margin:0; padding:26px 22px; border-radius:18px; border-top:3px solid #121212; }
+#dc .dc-k { text-align:center; font-size:13px; font-weight:700; letter-spacing:.12em; color:#5b5b5b; }
+/* dc extra (TH8) */
+#dc .pipe .c { background:#d7262e }
+#dc .dc-card .dc-hd .n { color:#ffffff }
+#dc .dc-st i, #dc .dc-gate i { background:#d7262e }
+#dc .docbar i { color:#d7262e }
+#dc .s8 td i { background:#d7262e }
+#dc .s8 .pass { color:#121212 }
+#dc .grp li.go { border-color:#d7262e }
+#dc .grp li.go .t i { background:#d7262e }
+#dc .grp li .x b { color:#d7262e }
+#dc .aerow .dc-k { background:#d7262e }
+#dc .aerow .from i { border-color:#d7262e; color:#d7262e }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="top">
+  <div>
+    <h1><b>Data Lineage</b> ทำงานอย่างไร<span class="plus">+ ล้างข้อมูล 8 ขั้น · ชั้น <i>Bronze</i> · Silver · <u>Gold</u></span><span class="en">How Data Lineage Works, with data cleaning and the medallion layers</span></h1>
+    <p class="sub">ตาม KPI จากช่องข้อมูลต้นทาง ไปจนถึงรายงานปลายทาง และดูว่าข้อมูลถูกล้างที่ชั้นไหน<span class="en">Trace a KPI from source fields to downstream reports, and see where the data gets cleaned.</span></p>
+  </div>
+  <div class="exb"><b>ตัวอย่าง: รายได้สุทธิ<span class="en">Example: Net Revenue</span></b>ช่วงเวลา: ตุลาคม 2026<span class="en">Period: October 2026</span>ระดับ: ลูกค้า (รายเดือน)<span class="en">Granularity: Customer (monthly)</span>หน่วย: บาท<span class="en">Currency: THB</span></div>
+</header>
+
+<div class="dir">
+  <div class="side up"><span class="ln l1"></span><p class="lb">ต้นน้ำ · UPSTREAM LINEAGE<span class="en">KPI มาจากไหน? · Where does the KPI come from?</span></p><span class="ln"></span></div>
+  <div class="side dn"><span class="ln"></span><p class="lb">ปลายน้ำ · DOWNSTREAM LINEAGE<span class="en">KPI ถูกใช้ที่ไหน? · Where is the KPI used?</span></p><span class="ln l2"></span></div>
+</div>
+
+<div class="mz" aria-label="Medallion layers">
+  <p class="z zb"><b>ต้นทาง → Bronze</b>คัดลอกดิบ ไม่แก้<span class="en">Raw copy, untouched</span></p><span class="ar" aria-hidden="true">›</span>
+  <p class="z zs"><b>Bronze → Silver</b>ล้าง 01–06 · ตรวจ 07<span class="en">Clean, then validate</span></p><span class="ar" aria-hidden="true">›</span>
+  <p class="z zg"><b>Gold · fact</b>สูตรธุรกิจที่เดียว<span class="en">Business logic, once</span></p><span class="ar" aria-hidden="true">›</span>
+  <p class="z zg"><b>Gold · metric</b>นิยามเดียวให้ทุกคน<span class="en">One shared definition</span></p><span class="ar" aria-hidden="true">›</span>
+  <p class="z zu"><b>ใช้งาน · Serve</b>คน · รายงาน · AI agent<span class="en">People, reports, agents</span></p>
+</div>
+
+<div class="flow">
+  <div class="pan p1"></div><div class="pan p2"></div><div class="pan p3"></div><div class="pan p4"></div><div class="pan p5"></div>
+
+  <!-- column 1 -->
+  <p class="hd h1c"><span class="num">1</span><span>ระบบต้นทาง<span class="en">Source systems</span></span></p>
+  <div class="card sys erp c1 ra"><p class="ch"><span class="ms" aria-hidden="true">database</span><span>ERP<span class="en">ข้อมูลขาย · Sales data</span></span></p>
+    <div class="bd"><p class="ent f">sales_order</p><p class="fld f">sales_amount</p><p class="fld v">120,000 บาท</p></div></div>
+  <div class="card sys bil c1 rb"><p class="ch"><span class="ms" aria-hidden="true">database</span><span>Billing<span class="en">ใบแจ้งหนี้และเครดิต · Invoicing &amp; credits</span></span></p>
+    <div class="bd"><p class="ent f">invoice</p><p class="fld f">credit_amount</p><p class="fld v">20,000 บาท</p><p class="fld o f">discount_amount</p><p class="fld o v">5,000 บาท</p></div></div>
+
+  <!-- gutter 1 -->
+  <div class="gut g1a"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 50 L100 50"/></svg><span class="hdr hg" style="top:50%"></span></div>
+  <div class="gut g1b"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0 50 L100 50"/></svg><span class="hdr ho" style="top:50%"></span></div>
+
+  <!-- column 2 -->
+  <p class="hd h2c"><span class="num">2</span><span>การแปลงข้อมูล<span class="en">Transformations</span></span></p>
+  <div class="card c2 ra"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">stg_sales</span></p>
+    <div class="bd"><div class="ops"><p>กรองคำสั่งซื้อที่เสร็จแล้ว<span class="en">Filter completed orders</span></p><p>รวมตามลูกค้า<span class="en">Aggregate by customer</span></p><p>ปรับสกุลเงินให้เป็นมาตรฐาน<span class="en">Standardize currency</span></p></div><p class="fld f">sales_amount</p><p class="cl"><b>02</b> "120,000" → 120000 · <b>03</b> ฿ / Baht → THB</p></div></div>
+  <div class="card c2 rb"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">stg_billing</span></p>
+    <div class="bd"><div class="ops"><p>รวมยอดเครดิต<span class="en">Aggregate credits</span></p><p>ใช้ส่วนลดที่อนุมัติแล้ว<span class="en">Apply approved discounts</span></p><p>ปรับรูปแบบให้เป็นมาตรฐาน<span class="en">Standardize format</span></p></div><p class="fld f">credit_amount</p><p class="fld o f">discount_amount</p><p class="cl"><b>05</b> credit INV-77 ซ้ำ 2 แถว → 1</p></div></div>
+
+  <!-- gutter 2 -->
+  <div class="gut g2"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 25 L45 25 L45 46 L100 46"/><path class="o" d="M0 75 L55 75 L55 54 L100 54"/></svg><span class="hdr hg" style="top:46%"></span><span class="hdr ho" style="top:54%"></span></div>
+
+  <!-- column 3 -->
+  <p class="hd h3c"><span class="num"><span class="ms" aria-hidden="true">database</span></span><span>คลังข้อมูล<span class="en">Data warehouse</span></span></p>
+  <div class="card c3 rab"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">fct_revenue</span></p>
+    <div class="bd"><p class="fld f v">net_revenue</p>
+      <p class="fx f">net_revenue =<br>&nbsp;&nbsp;sales_amount<br>&nbsp;&nbsp;- credit_amount<br>&nbsp;&nbsp;<span class="o">- discount_amount</span></p>
+      <p class="big">95,000 บาท</p></div></div>
+
+  <!-- gutter 3 -->
+  <div class="gut g3"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0 50 L100 50"/></svg><span class="hdr ho" style="top:50%"></span></div>
+
+  <!-- column 4 -->
+  <p class="hd h4c"><span class="num"><span class="ms" aria-hidden="true">layers</span></span><span>ชั้น BI<span class="en">BI layer</span></span></p>
+  <div class="card c4 rab"><p class="ch"><span class="ms" aria-hidden="true">table</span><span class="f">revenue_metrics</span></p>
+    <div class="bd"><p class="fld f v">net_revenue</p><p class="ops">เปิดให้รายงานใช้ (semantic layer)<span class="en">Exposed for reporting (semantic layer)</span></p></div></div>
+
+  <!-- gutter 4 -->
+  <div class="gut g4"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0 48 L50 48 L50 16.7 L100 16.7"/><path class="g" d="M0 52 L100 52"/><path class="g" d="M50 52 L50 83.3 L100 83.3"/></svg><span class="hdr ho" style="top:16.7%"></span><span class="hdr hg" style="top:52%"></span><span class="hdr hg" style="top:83.3%"></span></div>
+
+  <!-- column 5 -->
+  <p class="hd h5c"><span class="num">5</span><span>การใช้งาน<span class="en">Consumption</span></span></p>
+  <div class="cons">
+    <div class="card fin"><p class="ch"><span class="ms" aria-hidden="true">bar_chart</span><span>Dashboard การเงิน<span class="en">Finance dashboard</span></span></p>
+      <div class="bd"><p>รายได้สุทธิ (KPI)<span class="en">Net Revenue (KPI)</span></p><p class="fld v">95,000 บาท</p></div></div>
+    <div class="card"><p class="ch"><span class="ms" aria-hidden="true">bar_chart</span><span>รายงานขาย<span class="en">Sales report</span></span></p>
+      <div class="bd"><p>รายได้สุทธิ<span class="en">Net Revenue</span></p></div></div>
+    <div class="card"><p class="ch"><span class="ms" aria-hidden="true">show_chart</span><span>โมเดลพยากรณ์<span class="en">Forecast model</span></span></p>
+      <div class="bd"><p>ข้อมูลเข้า: รายได้<span class="en">Revenue input</span></p></div></div>
+  </div>
+</div>
+
+<section class="cln">
+  <h2>ข้างในชั้นแปลงข้อมูล: ล้างข้อมูล 8 ขั้น<span class="en">Inside the transformation layer: 8 cleaning steps</span><span class="tag">ตัวอย่างสมมติ</span></h2>
+  <div class="steps">
+    <div class="st"><span class="no">01</span><b>สำรวจ<span class="en">Profile</span></b><p class="ex">amount เป็นข้อความ · credit ซ้ำ 1 แถว</p></div>
+    <div class="st"><span class="no">02</span><b>แก้ชนิดข้อมูล<span class="en">Fix data types</span></b><p class="ex">"120,000" → 120000</p></div>
+    <div class="st"><span class="no">03</span><b>จัดรูปแบบ<span class="en">Standardize</span></b><p class="ex">฿ / Baht → THB</p></div>
+    <div class="st"><span class="no">04</span><b>ค่าว่าง<span class="en">Missing values</span></b><p class="ex">ไม่มี · ถ้าว่างติดธง ไม่เดา</p></div>
+    <div class="st"><span class="no">05</span><b>ค่าซ้ำ<span class="en">Duplicates</span></b><p class="ex">INV-77 สองแถว → หนึ่ง</p></div>
+    <div class="st"><span class="no">06</span><b>ค่าผิดปกติ<span class="en">Outliers</span></b><p class="ex">ไม่มี · ถ้ามีส่งคนตรวจ</p></div>
+    <div class="st gate"><span class="no">07</span><b>ตรวจก่อนผ่าน<span class="en">Validate</span></b><p class="ex">credit รวม 20,000 = Billing</p></div>
+    <div class="st"><span class="no">08</span><b>บันทึก<span class="en">Document</span></b><p class="ex">log ทุกการแก้ + lineage</p></div>
+  </div>
+  <div class="zbar">
+    <p class="zb1">Bronze<span class="en">ดูของดิบ</span></p>
+    <p class="zb2">ล้างระหว่างทาง · Bronze → Silver<span class="en">Cleaning band</span></p>
+    <p class="zb3">ประตู<span class="en">Gate</span></p>
+    <p class="zb4">Silver → Gold<span class="en">Ready to model</span></p>
+    <p class="zb5">08 บันทึก + Lineage ครอบทุกชั้น<span class="en">Documentation and lineage span every layer</span></p>
+  </div>
+</section>
+
+<div class="skip"><span class="ms" aria-hidden="true">error</span>
+  <div><b>ถ้าข้ามขั้น 05 ค่าซ้ำ<span class="en">If step 05 is skipped</span></b>dashboard จะแสดง <span class="bad">120,000 − <s>40,000</s> − 5,000 = <s>75,000</s> บาท</span> แทน 95,000</div>
+  <div><b>Lineage ช่วยหาต้นเหตุ<span class="en">Lineage finds the cause</span></b>ย้อนจาก dashboard → fct_revenue → stg_billing เจอ credit ซ้ำใน Billing export</div>
+</div>
+
+<section class="trace">
+  <div class="tt"><span class="ms" aria-hidden="true">search</span><div><b>ตามรอยการพึ่งพา<span class="en">Trace a dependency</span></b><p>ตัวอย่าง: ตาม <code>discount_amount</code> เพื่อดูว่าถูกใช้ที่ไหน<span class="en">Example: follow discount_amount to see where it is used.</span></p></div></div>
+  <div class="chain">
+    <p class="nd n1"><b>Billing</b><span class="f">discount_amount</span><br>(5,000 บาท)</p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n2"><b class="f">stg_billing</b><span class="f">discount_amount</span></p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n3"><b class="f">fct_revenue</b><span class="f">net_revenue</span><br>(95,000 บาท)</p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n4"><b class="f">revenue_metrics</b><span class="f">net_revenue</span></p><span class="ca" aria-hidden="true"></span>
+    <p class="nd n5"><b>Dashboard การเงิน</b>รายได้สุทธิ · Net Revenue</p>
+  </div>
+</section>
+
+<section class="on" id="ontology">
+  <div class="on-h">
+    <h2>แล้ว <b>Ontology</b> อยู่ตรงไหนของภาพ<span class="tag">ความเห็น · ไม่อยู่ในภาพต้นฉบับ</span><span class="en">Where does ontology fit in this picture?</span></h2>
+    <p>Ontology คือแผนที่ความหมายของธุรกิจ บอกว่ามี "ของ" อะไรบ้าง (ลูกค้า ใบแจ้งหนี้ ใบลดหนี้) แต่ละอย่างเชื่อมกันอย่างไร และมีข้อห้ามอะไร เขียนในรูปที่เครื่องอ่านและบังคับใช้ได้ Lineage บอกว่าตัวเลขเดินผ่านตารางไหน ส่วน ontology บอกว่าตารางเหล่านั้นหมายถึงอะไรในโลกจริง<span class="en">An ontology is a machine-readable map of business meaning: the things (types), how they relate, and what is not allowed. Lineage tracks the path of a number; the ontology says what each table stands for.</span></p>
+  </div>
+
+  <p class="on-k">1 · ตำแหน่งบนเส้นทางเดิม · Its place on the same five columns</p>
+  <div class="on-map">
+    <div class="on-bar"><span class="ms" aria-hidden="true">hub</span><span>Ontology ครอบตั้งแต่ชั้นล้างข้อมูลจนถึงคนและ agent ที่ใช้งาน<span class="en">Spans from the cleaning layer to the people and agents who use the data</span></span></div>
+    <span class="on-pin" style="grid-column:2"><i></i></span><span class="on-pin" style="grid-column:3"><i></i></span><span class="on-pin" style="grid-column:4"><i></i></span><span class="on-pin" style="grid-column:5"><i></i></span>
+    <div class="on-col on-x" style="grid-column:1"><b>1 ระบบต้นทาง<span class="en">Source systems</span></b><p>ERP เรียก sales_order Billing เรียก invoice ต่างคนต่างตั้งชื่อ ยังไม่มีความหมายกลาง<span class="en">Each system names things its own way.</span></p></div>
+    <div class="on-col" style="grid-column:2"><b>2 แปลงและล้าง · Silver<span class="en">Transform &amp; clean</span></b><p>ขั้น 03 จัดรูปแบบ และ 05 ค่าซ้ำ ผูกทุกแถวกับ "ลูกค้า" และ "ใบแจ้งหนี้" ตัวจริงหนึ่งตัว (master ID)<span class="en">Steps 03 and 05 tie each row to one real customer or invoice.</span></p></div>
+    <div class="on-col" style="grid-column:3"><b>3 fct_revenue · Gold<span class="en">Fact table</span></b><p>grain ของตาราง (หนึ่งแถวคืออะไร) ตรงกับชนิดใน ontology: หนึ่งแถวต่อหนึ่งใบแจ้งหนี้<span class="en">The grain matches an ontology type: one row per invoice.</span></p></div>
+    <div class="on-col" style="grid-column:4"><b>4 Semantic layer<span class="en">Metric definitions</span></b><p>สูตรรายได้สุทธิวางบนชนิดและความสัมพันธ์ ไม่ได้วางบนชื่อคอลัมน์ลอย ๆ<span class="en">Net Revenue is defined on types and links, not loose column names.</span></p></div>
+    <div class="on-col on-a" style="grid-column:5"><b>5 คน · รายงาน · AI agent<span class="en">Consumption</span></b><p>agent อ่าน ontology ก่อนตอบ จึงรู้ว่าใบลดหนี้ใบไหนลดยอดใบแจ้งหนี้ใบไหน และอะไรที่ห้ามทำ<span class="en">Agents read the ontology to know what links to what, and what is forbidden.</span></p></div>
+  </div>
+
+  <p class="on-k">2 · ตัวอย่างเดิม 95,000 บาท ในมุม ontology · The same example as types and links <span class="tag">ตัวอย่างสมมติ</span></p>
+  <div class="on-ex">
+    <div class="on-g">
+      <div class="on-row">
+        <div class="on-n"><b><span class="ms" aria-hidden="true">person</span>ลูกค้า</b><span class="en">Customer</span></div>
+        <span class="on-e">วาง<span class="en">places</span></span>
+        <div class="on-n"><b><span class="ms" aria-hidden="true">shopping_cart</span>คำสั่งซื้อ</b><span class="en">Sales order</span><span class="on-v">120,000 บาท</span></div>
+        <span class="on-e">ออกเป็น<span class="en">billed as</span></span>
+        <div class="on-n"><b><span class="ms" aria-hidden="true">receipt_long</span>ใบแจ้งหนี้</b><span class="en">Invoice · INV-77</span></div>
+      </div>
+      <div class="on-row">
+        <div class="on-n on-s"></div><span class="on-e on-s"></span>
+        <div class="on-n"><span class="on-up">↑ ใช้กับคำสั่งซื้อ <span class="en">applies to the order</span></span><b><span class="ms" aria-hidden="true">sell</span>ส่วนลด</b><span class="en">Discount · สถานะ อนุมัติแล้ว</span><span class="on-v">5,000 บาท</span></div>
+        <span class="on-e on-s"></span>
+        <div class="on-n"><span class="on-up">↑ อ้างถึงใบแจ้งหนี้ <span class="en">refers to the invoice</span></span><b><span class="ms" aria-hidden="true">request_quote</span>ใบลดหนี้</b><span class="en">Credit note · INV-77</span><span class="on-v">20,000 บาท</span></div>
+      </div>
+      <div class="on-rule"><b>ข้อห้ามที่เขียนไว้ใน ontology<span class="en">Rules written into the ontology</span></b>
+        ใบลดหนี้หนึ่งใบลดยอดได้ครั้งเดียว · ส่วนลดนับเฉพาะสถานะ "อนุมัติแล้ว" · ใบลดหนี้ต้องอ้างถึงใบแจ้งหนี้ที่มีอยู่จริง
+        <span class="en">One credit note reduces revenue once · only approved discounts count · every credit note must point to a real invoice.</span>
+        ถ้า Billing ส่ง credit ของ INV-77 มาสองแถว กติกาแรกจับได้ แม้ขั้น 05 จะถูกข้าม<span class="en">If INV-77's credit arrives twice, the first rule catches it even if step 05 was skipped.</span></div>
+    </div>
+    <div class="on-side">
+      <div class="on-m"><b>รายได้สุทธิ นิยามบน ontology<span class="en">Net Revenue, defined on the ontology</span></b>
+        <code>ยอดคำสั่งซื้อ<br>− ใบลดหนี้ที่อ้างถึงใบแจ้งหนี้ของคำสั่งนั้น<br>− ส่วนลดที่อนุมัติแล้ว</code>
+        <span>120,000 − 20,000 − 5,000 =</span><span class="on-big">95,000 บาท</span></div>
+      <div class="on-ag"><span class="ms" aria-hidden="true">smart_toy</span>
+        <span class="on-q">ถาม agent: "ทำไมรายได้สุทธิลูกค้ารายนี้ต่ำกว่ายอดขาย"<span class="en">"Why is this customer's net revenue below sales?"</span></span>
+        <span class="on-a2">ไม่มี ontology: agent เดาจากชื่อคอลัมน์ อาจนับ credit ซ้ำ<span class="en">Without it, the agent guesses from column names.</span></span>
+        <span class="on-a2">มี ontology: agent ไล่ความสัมพันธ์ ตอบได้ว่าใบลดหนี้ 20,000 อ้างถึง INV-77 และส่วนลด 5,000 อนุมัติแล้ว<span class="en">With it, the agent follows the links and explains both deductions.</span></span></div>
+    </div>
+  </div>
+
+  <p class="on-k">3 · สี่คำที่มักปนกัน · Four terms that get mixed up</p>
+  <table class="on-t">
+    <thead><tr><th>คำ · Term</th><th>ตอบคำถาม · Answers</th><th>ในตัวอย่าง 95,000 บาท · In this example</th></tr></thead>
+    <tbody>
+      <tr><td>Glossary</td><td>คำนี้แปลว่าอะไร เขียนให้คนอ่าน<span class="en">What does this word mean? Written for people.</span></td><td>"รายได้สุทธิ คือยอดขายหลังหักเครดิตและส่วนลด"</td></tr>
+      <tr><td>Semantic layer</td><td>ตัวเลขนี้คำนวณอย่างไร ให้ทุกรายงานใช้สูตรเดียว<span class="en">How is this number calculated, once for every report?</span></td><td>metric net_revenue ใน revenue_metrics</td></tr>
+      <tr class="on-me"><td>Ontology</td><td>ของแต่ละอย่างคืออะไร เชื่อมกันอย่างไร ห้ามอะไร เขียนให้เครื่องอ่านและบังคับได้<span class="en">What things exist, how they link, what is forbidden. Machine-readable and enforceable.</span></td><td>ใบลดหนี้ → อ้างถึง → ใบแจ้งหนี้ · ลดยอดได้ครั้งเดียว</td></tr>
+      <tr><td>Lineage</td><td>ตัวเลขนี้มาจากไหน ผ่านอะไรมาบ้าง<span class="en">Where did this number come from?</span></td><td>Billing → stg_billing → fct_revenue → dashboard</td></tr>
+    </tbody>
+  </table>
+  <p class="on-note"><b>เริ่มเล็กได้:</b> ไม่ต้องทำ ontology ทั้งองค์กร เลือก KPI หนึ่งตัว เขียนชนิดของที่อยู่เบื้องหลัง (3–5 ชนิด) ความสัมพันธ์ และข้อห้าม 2–3 ข้อ แล้วให้ขั้น 07 ตรวจตามข้อห้ามนั้น Ontology ไม่ได้แทน medallion หรือ lineage แต่ทำให้ชั้น Gold มีความหมายที่ agent ใช้ได้ <span class="en">Start with one KPI: 3–5 types, their links, 2–3 rules, checked at step 07. It adds meaning to Gold; it does not replace medallion or lineage.</span></p>
+</section>
+
+<section class="od" id="ontology-design">
+  <div class="on-h">
+    <h2>ออกแบบ <b>Ontology</b> อย่างไร เก็บไว้ที่ไหน<span class="tag">ความเห็น · ตัวอย่างสมมติ</span><span class="en">How to design an ontology, and where it lives</span></h2>
+    <p>ใช้ตัวอย่างรายได้สุทธิ 95,000 บาทเดิม เริ่มจากคำถามที่ต้องตอบได้ ไม่ได้เริ่มจากการวาดคลาสให้ครบ<span class="en">Same 95,000-baht example. Start from the questions it must answer, not from drawing every class.</span></p>
+  </div>
+
+  <p class="on-k">1 · เจ็ดขั้นออกแบบ · Seven design steps</p>
+  <div class="od-steps">
+    <div class="od-st od-first"><span class="od-n">1</span><b>ตั้งคำถามก่อน<span class="en">Competency questions</span></b>คำถามที่คนและ agent จะถามจริง ใช้กำหนดขอบเขต และใช้เป็นข้อสอบ<p class="od-ex">ดูรายละเอียดด้านล่าง ↓</p></div>
+    <div class="od-st"><span class="od-n">2</span><b>ชนิดของ<span class="en">Types / classes</span></b>แยก "ชนิด" ออกจาก "ตัวจริง"<p class="od-ex">ชนิด: ใบลดหนี้ · ตัวจริง: INV-77</p></div>
+    <div class="od-st"><span class="od-n">3</span><b>คุณสมบัติ<span class="en">Properties</span></b>ข้อมูลของแต่ละชนิด พร้อมชนิดข้อมูลและหน่วย<p class="od-ex">จำนวนเงิน (THB) · วันที่ · สถานะ</p></div>
+    <div class="od-st"><span class="od-n">4</span><b>ความสัมพันธ์<span class="en">Relations</span></b>ทิศทางและจำนวน<p class="od-ex">ใบลดหนี้ อ้างถึง ใบแจ้งหนี้ 1 ใบเท่านั้น</p></div>
+    <div class="od-st"><span class="od-n">5</span><b>กติกา · ข้อห้าม<span class="en">Rules</span></b>สิ่งที่ห้ามเกิด ตรวจได้ด้วยเครื่อง<p class="od-ex">ลดยอดได้ครั้งเดียว · ยอดลดไม่เกินยอดใบแจ้งหนี้</p></div>
+    <div class="od-st"><span class="od-n">6</span><b>ผูกกับข้อมูลจริง<span class="en">Mapping</span></b>ชนิดนี้อยู่ตารางและคอลัมน์ไหน<p class="od-ex">ใบลดหนี้ → stg_billing</p></div>
+    <div class="od-st"><span class="od-n">7</span><b>เจ้าของ · เวอร์ชัน<span class="en">Owner &amp; version</span></b>ใครอนุมัติความหมาย แก้แล้วกระทบใคร<p class="od-ex">ฝ่ายบัญชีเป็นเจ้าของคำว่า "ใบลดหนี้"</p></div>
+  </div>
+
+  <div class="od-cq">
+    <h3>ขั้น 1 ขยาย: ตั้งคำถามตอนไหน ถึงจะครอบคลุม<span class="en">Step 1 in detail: when to ask, and how to know you have enough</span></h3>
+    <p>คำถามไม่ได้ตั้งครั้งเดียวแล้วจบ และคิดให้ครบทั้งองค์กรในรอบเดียวไม่ได้ ให้ตั้ง<b>ต่อหนึ่งขอบเขต</b> (KPI หรือ use case หนึ่งตัว) แล้วใช้คำถามชุดนั้นเป็น<b>ข้อสอบ</b>ไปตลอด "ครอบคลุม" หมายถึงครอบคลุมการตัดสินใจรอบ KPI ตัวนั้น ไม่ได้หมายถึงทุกเรื่องในบริษัท<span class="en">Set questions per scope, keep them as tests. "Complete" means complete for the decisions around that KPI.</span></p>
+    <div class="od-ph">
+      <div><b>ก่อนออกแบบ<span class="en">Before modelling</span></b>รวบรวมจากคนที่จะถามจริง ไม่ใช่ทีมข้อมูลคิดเอง</div>
+      <div><b>ระหว่างออกแบบ<span class="en">While modelling</span></b>คำถามเลือกว่าต้องมีชนิดอะไร ข้อไหนตอบไม่ได้ = ยังขาด</div>
+      <div><b>ก่อนใช้งาน<span class="en">Before go-live</span></b>เขียนแต่ละข้อเป็น query ทดสอบ ทุกข้อต้องตอบถูก</div>
+      <div><b>หลังใช้งาน<span class="en">After go-live</span></b>คำถามใหม่หรือเหตุผิดพลาด เพิ่มเป็นข้อสอบ แล้วค่อยขยาย</div>
+    </div>
+    <p class="od-src"><b>หาคำถามจาก 4 แหล่ง · Four sources</b><span>ผู้บริหารถามอะไรในห้องประชุม</span><span>เหตุการณ์ที่เคยผิด</span><span>สิ่งที่จะให้ AI agent ตอบ</span><span>คำถามจาก audit / บัญชี</span></p>
+    <table class="on-t">
+      <thead><tr><th>คำถาม · Question</th><th>ทำให้ต้องมีใน ontology · Creates</th></tr></thead>
+      <tbody>
+        <tr><td>รายได้สุทธิของลูกค้า A เดือนนี้เท่าไร</td><td>ชนิด ลูกค้า · ความสัมพันธ์ ลูกค้า → คำสั่งซื้อ</td></tr>
+        <tr><td>ยอดนี้หักอะไรไปบ้าง</td><td>ชนิด ใบลดหนี้ · ส่วนลด</td></tr>
+        <tr><td>ใบลดหนี้ใบนี้ลดยอดใบแจ้งหนี้ใบไหน</td><td>ความสัมพันธ์ อ้างถึง (1..1)</td></tr>
+        <tr><td>ส่วนลดใบนี้นับได้หรือยัง</td><td>สถานะ อนุมัติแล้ว (วงจรชีวิต)</td></tr>
+        <tr><td>ทำไมยอดเคยออกมา 75,000</td><td>ข้อห้าม ลดยอดได้ครั้งเดียว</td></tr>
+        <tr><td>ลูกค้า A ใน ERP กับ Billing เป็นคนเดียวกันไหม</td><td>อัตลักษณ์ · master ID</td></tr>
+        <tr><td>ถ้าสองระบบขัดกัน เชื่อระบบไหน</td><td>แหล่งความจริง</td></tr>
+        <tr><td>ใครอนุมัติความหมายของ "ใบลดหนี้"</td><td>เจ้าของ</td></tr>
+      </tbody>
+    </table>
+    <p class="od-tip">คำถามที่ไม่ทำให้ต้องสร้างอะไรเพิ่ม ไม่ต้องสร้าง · ชนิดที่ไม่มีคำถามข้อไหนใช้ ตัดทิ้งได้<span class="en">No question, no class. A class no question uses can go.</span></p>
+  </div>
+
+  <p class="on-k">2 · ต้องอธิบายเพิ่มจาก data model · Beyond the data model</p>
+  <div class="od-list2">
+    <p><span class="ms" aria-hidden="true">menu_book</span><span><b>ความหมายภาษาธุรกิจ</b> พร้อมตัวอย่างที่ใช่และไม่ใช่: ใบลดหนี้ไม่ใช่การคืนเงินสด<span class="en">Business meaning, with examples and non-examples</span></span></p>
+    <p><span class="ms" aria-hidden="true">fingerprint</span><span><b>อัตลักษณ์</b> อะไรทำให้สองแถวเป็นของชิ้นเดียวกัน ผูกกับขั้น 05 ค่าซ้ำ<span class="en">Identity: when two rows are the same thing</span></span></p>
+    <p><span class="ms" aria-hidden="true">translate</span><span><b>ชื่อในแต่ละระบบ</b> ERP เรียก sales_order · Billing เรียก invoice<span class="en">Synonyms across systems</span></span></p>
+    <p><span class="ms" aria-hidden="true">sync</span><span><b>วงจรชีวิตและสถานะ</b> ร่าง → อนุมัติ → ยกเลิก สถานะไหนนับเป็นยอด<span class="en">Lifecycle: which states count</span></span></p>
+    <p><span class="ms" aria-hidden="true">verified</span><span><b>แหล่งความจริง</b> ถ้าสองระบบขัดกัน เชื่อระบบไหน<span class="en">System of record when sources disagree</span></span></p>
+    <p><span class="ms" aria-hidden="true">rule</span><span><b>กติกาที่เครื่องตรวจได้</b> ให้ขั้น 07 ตรวจก่อนผ่าน และ agent รู้ว่าอะไรห้ามทำ<span class="en">Machine-checkable rules for step 07 and for agents</span></span></p>
+  </div>
+
+  <p class="on-k">3 · เก็บไว้ที่ไหน อยู่ชั้นไหน · Where it lives, which layer</p>
+  <div class="od-no">
+    <p><b>ไม่จำเป็นต้องเป็นตาราง<span class="en">It doesn't have to be a table</span></b>ontology คือคำนิยามและกติกา (metadata) ไม่ใช่แถวข้อมูลขาย</p>
+    <p><b>ต้นฉบับเป็นไฟล์ใน git<span class="en">Master copy: files in git</span></b>OWL / SHACL หรือ YAML มีเวอร์ชัน มีคนรีวิวก่อนแก้ ย้อนดูได้ว่าใครเปลี่ยนอะไร</p>
+    <p><b>ไม่อยู่ใน Bronze · Silver · Gold<span class="en">Not inside the medallion</span></b>อยู่ข้าง ๆ ในชั้น metadata ถ้าโหลดเป็นตาราง ให้แยก schema ของตัวเอง ไม่ปนกับ Gold</p>
+  </div>
+  <div class="od-where">
+    <div class="od-meta"><b><span class="ms" aria-hidden="true">hub</span>ชั้น metadata ข้าง ๆ medallion<span class="en">Metadata layer, beside the medallion</span></b>
+      <div class="od-box"><b>Ontology<span class="en">types · links · rules</span></b>
+        <span class="od-fl">ไฟล์ใน git <span>→ โหลดเป็นสำเนา →</span> schema <code>meta</code> / <code>ontology</code></span>
+        <div class="od-tb">
+          <div><code>ont_type</code> ชนิด · ความหมาย · เจ้าของ<i>CreditNote · ฝ่ายบัญชี</i></div>
+          <div><code>ont_relation</code> ความสัมพันธ์ · จำนวน<i>CreditNote → refersTo → Invoice · 1..1</i></div>
+          <div><code>ont_rule</code> ข้อห้าม · ความรุนแรง · ขั้นที่ตรวจ<i>ลดยอดได้ครั้งเดียว · block · 07</i></div>
+          <div><code>ont_mapping</code> ชนิด → ตาราง.คอลัมน์<i>CreditNote → stg_billing.credit_amount</i></div>
+        </div></div>
+      <div class="od-box"><b>Semantic layer<span class="en">metric formulas</span></b>เก็บสูตร <code>net_revenue</code> และอ้างชนิดจาก ontology แทนชื่อคอลัมน์ลอย ๆ</div>
+      <div class="od-box"><b>Data catalog<span class="en">what exists, who owns it</span></b>รายชื่อตาราง คำอธิบาย เจ้าของ และ lineage ลิงก์ไปที่ชนิดใน ontology</div>
+    </div>
+    <span class="od-pt od-0">·</span>
+    <span class="od-pt">ont_mapping ชี้ว่าชนิดอยู่ตารางไหน</span>
+    <span class="od-pt">ont_rule ใช้ตรวจที่ประตู</span>
+    <span class="od-pt">ont_mapping ชี้ตาราง Gold</span>
+    <span class="od-pt">agent อ่านความหมาย</span>
+    <div class="od-md bz"><b>Bronze<span class="en">raw, as landed</span></b>ยังไม่ผูกความหมาย</div>
+    <div class="od-md sv"><b>Silver<span class="en">clean &amp; conform</span></b>ขั้น 03 · 05 ผูกแถวกับชนิดและ master ID</div>
+    <div class="od-md gt"><b>ขั้น 07 ประตู<span class="en">Validate gate</span></b>ตรวจตาม <code>ont_rule</code> ไม่ผ่าน ไม่เข้า Gold</div>
+    <div class="od-md gd"><b>Gold<span class="en">business-ready</span></b><code>fct_credit_note</code> · <code>fct_revenue</code> คือการนำ ontology ไปใช้ ไม่ใช่ตัว ontology</div>
+    <div class="od-md us"><b>ใช้งาน · AI agent<span class="en">Serve</span></b>ตอบผ่านชนิดและความสัมพันธ์ ไม่เดาจากชื่อคอลัมน์</div>
+  </div>
+
+  <div class="od-warn">
+    <p><b>อย่าสร้างคลาสเผื่อ<span class="en">No speculative classes</span></b>สร้างเฉพาะที่คำถามในขั้น 1 ต้องใช้</p>
+    <p><b>หนึ่งคำ หนึ่งความหมาย<span class="en">One term, one meaning</span></b>ถ้า "รายได้" มีสองความหมาย ให้แยกเป็นสองชนิด</p>
+    <p><b>ข้อห้ามใช้ SHACL<span class="en">Use SHACL for must / must-not</span></b>OWL มองโลกแบบเปิด ข้อมูลที่ไม่มีไม่ได้แปลว่าผิด</p>
+  </div>
+  <p class="on-note"><b>เริ่มเล็ก:</b> KPI หนึ่งตัว · คำถาม 6–10 ข้อ · 3–5 ชนิด · ข้อห้าม 2–3 ข้อ เก็บเป็นไฟล์ใน git แล้วให้ขั้น 07 ตรวจตามข้อห้ามนั้น<span class="en">Start with one KPI, 6–10 questions, 3–5 types and 2–3 rules in git, checked at step 07.</span></p>
+</section>
+
+<section class="ae" id="ae">
+  <h2><b>Analytics engineering</b> 11 คำ บนตัวเลขเดียวกัน<span class="en">The 11 analytics engineering concepts, on the same Net Revenue</span><span class="tag">ตัวอย่างสมมติ</span></h2>
+  <p class="lede">จากคลิปของ Lorenzo (Lore So What) ทุกคำคือชิ้นส่วนหนึ่งของสายผลิตตัวเลข ที่พาข้อมูลขายและบิลมาเป็นรายได้สุทธิ 95,000 บาทบน dashboard<span class="en"> · Every concept is one part of the line that turns sales and billing data into a trusted KPI.</span></p>
+
+  <p class="ae-clock"><span class="ms" aria-hidden="true">schedule</span><span><span class="aen">10</span><b>Orchestration</b> ปลุกทุกเช้า 06:00 รันทุกขั้นตามลำดับ แจ้งเตือนเมื่อพัง · runs every step in order</span></p>
+  <div class="ae-line">
+    <div class="ae-st s1"><div class="ae-ill"><span class="ms" aria-hidden="true">cloud_download</span></div><b>ระบบต้นทาง<span class="en">ERP · Billing</span></b><span class="v">sales 120,000</span><div class="pins"><span><span class="aen">2</span>Extract</span></div></div>
+    <div class="ae-st s2"><div class="ae-ill"><span class="ms" aria-hidden="true">inventory_2</span></div><b>Bronze ดิบ<span class="en">Load raw, untouched</span></b><span class="v">invoice ดิบ</span><div class="pins"><span><span class="aen">1</span>Warehouse</span><span><span class="aen">2</span>Load</span><span><span class="aen">9</span>Incremental</span></div></div>
+    <div class="ae-st s3"><div class="ae-ill"><span class="ms" aria-hidden="true">cleaning_services</span></div><b>Silver สะอาด<span class="en">Clean, one row per…</span></b><span class="v">stg_billing</span><div class="pins"><span><span class="aen">3</span>dbt model</span><span><span class="aen">4</span>Layers</span><span><span class="aen">6</span>Grain</span></div></div>
+    <div class="ae-st s4"><div class="ae-ill"><span class="ms" aria-hidden="true">workspace_premium</span></div><b>Gold ตอบหนึ่งคำถาม<span class="en">Fact + dimensions</span></b><span class="v">fct_revenue</span><div class="pins"><span><span class="aen">5</span>Fact / Dim</span><span><span class="aen">7</span>Test</span></div></div>
+    <div class="ae-st s5"><div class="ae-ill"><span class="ms" aria-hidden="true">menu_book</span></div><b>นิยามกลาง<span class="en">Metrics / semantic layer</span></b><span class="v">revenue_metrics</span><div class="pins"><span><span class="aen">11</span>นิยามครั้งเดียว</span></div></div>
+    <div class="ae-st s6"><div class="ae-ill"><span class="ms" aria-hidden="true">dashboard</span></div><b>Dashboard<span class="en">Reads gold + metrics only</span></b><span class="v">95,000 บาท</span></div>
+  </div>
+  <div class="ae-lin">
+    <p><span class="ms" aria-hidden="true">undo</span><span><span class="aen">8</span><b>Lineage ย้อนหลัง:</b> ตัวเลขผิด มาจากไหน · trace back</span></p>
+    <p><span><b>ไปข้างหน้า:</b> แก้ตารางนี้ อะไรพัง · trace forward</span><span class="ms" aria-hidden="true">arrow_forward</span></p>
+  </div>
+
+  <div class="ae-g">
+    <div class="ae-p">
+      <h3><span class="ms" aria-hidden="true">swap_horiz</span>โหลดดิบก่อน ล้างทีหลัง<span class="en">ELT + dbt model</span></h3>
+      <div class="ae-elt">
+        <div><span class="ms" aria-hidden="true">database</span>Billing</div><span class="a">›</span>
+        <div><span class="ms file" aria-hidden="true">description</span><code>stg_billing.sql</code></div><span class="a">›</span>
+        <div><span class="ms" aria-hidden="true">table</span>ตารางใหม่ทุกรอบ</div>
+      </div>
+      <p class="note"><span class="aen">2</span>เก็บของดิบไว้ ล้างใหม่ได้เสมอ · <span class="aen">3</span>model คือ query หนึ่งตัวที่บันทึกเป็นไฟล์ เขียน select ได้ก็เขียน model ได้</p>
+    </div>
+    <div class="ae-p">
+      <h3><span class="ms" aria-hidden="true">hub</span>fact ตรงกลาง บอก grain<span class="en">Star schema + grain</span></h3>
+      <div class="ae-star">
+        <div class="d"><span class="ms" aria-hidden="true">person</span>dim_customer</div>
+        <div class="fc"><span class="ms" aria-hidden="true">payments</span>fct_revenue</div>
+        <div class="d"><span class="ms" aria-hidden="true">calendar_month</span>dim_date</div>
+        <div class="d"><span class="ms" aria-hidden="true">sell</span>dim_product</div>
+        <div class="d"><span class="ms" aria-hidden="true">storefront</span>dim_channel</div>
+      </div>
+      <span class="ae-grain"><span class="aen" style="background:#ffffff;color:var(--ink)">6</span>หนึ่งแถว = ลูกค้า × เดือน</span>
+      <div class="ae-dbl" role="img" aria-label="ถูก 95,000 แต่ join กับตารางรายใบที่มีสองใบต่อลูกค้า กลายเป็น 190,000">
+        <span>ถูก 95,000</span><i style="width:50%"></i>
+        <span>join ตารางรายใบ (2 ใบ)</span><i class="bad" style="width:100%"></i>
+      </div>
+      <p class="note">join ผิด grain ยอดคูณเป็น 190,000 โดยไม่มี error</p>
+    </div>
+    <div class="ae-p">
+      <h3><span class="ms" aria-hidden="true">fact_check</span>ตรวจก่อนใครเห็น<span class="en">4 built-in dbt tests</span></h3>
+      <div class="ae-tests">
+        <div><span class="ms" aria-hidden="true">check_box_outline_blank</span><code>not_null</code>customer_id ห้ามว่าง</div>
+        <div class="hit"><span class="ms" aria-hidden="true">content_copy</span><code>unique</code>invoice_id ห้ามซ้ำ → จับ INV-77 ได้</div>
+        <div><span class="ms" aria-hidden="true">list</span><code>accepted_values</code>currency = THB เท่านั้น</div>
+        <div><span class="ms" aria-hidden="true">link</span><code>relationships</code>customer_id ต้องมีใน dim_customer</div>
+      </div>
+      <p class="note"><span class="aen">7</span>รันทุกครั้งที่สร้างตารางใหม่ ถ้าไม่มี คนที่เจอก่อนคือผู้บริหารกลางที่ประชุม</p>
+    </div>
+  </div>
+
+  <div class="ae-mk">
+    <div class="r"><span class="aen">9</span>
+      <div class="side bad"><div class="pic"><span class="ms" aria-hidden="true">autorenew</span></div><div><b>สร้างใหม่ทั้งหมดทุกเช้า<span class="en">Rebuild everything daily</span></b>คำนวณบิลสองปีใหม่ เพื่อเพิ่มบิลวันเดียว
+        <div class="ae-cost" role="img" aria-label="730 วัน เทียบ 1 วัน"><span>~730 วัน</span><i></i><span>1 วัน</span><i class="s"></i></div></div></div>
+      <span class="to">→</span>
+      <div class="side good"><div class="pic"><span class="ms" aria-hidden="true">add_circle</span></div><div><b>Incremental + backfill</b>เพิ่มเฉพาะบิลของเมื่อวาน ครั้งแรกโหลดย้อนหลังทีเดียว</div></div></div>
+    <div class="r"><span class="aen">10</span>
+      <div class="side bad"><div class="pic"><span class="ms" aria-hidden="true">touch_app</span></div><div><b>ให้คนกดรันเอง<span class="en">Running it by hand</span></b>คนรันลา ตัวเลขค้างทั้งสัปดาห์ หรือขั้นล้างเริ่มก่อนโหลดเสร็จ</div></div>
+      <span class="to">→</span>
+      <div class="side good"><div class="pic"><span class="ms" aria-hidden="true">schedule</span></div><div><b>Orchestration</b>รันตามเวลาและลำดับ แจ้งเมื่อพัง ถ้าคนต้องจำว่าต้องรัน ยังไม่ใช่ pipeline</div></div></div>
+    <div class="r"><span class="aen">11</span>
+      <div class="side bad"><div class="pic"><span class="ms" aria-hidden="true">forum</span></div><div><b>คำถามเดียว สามคำตอบ<span class="en">One question, three answers</span></b>"รายได้เดือนตุลาเท่าไร"
+        <div class="ae-three"><span>ขาย <b>120,000</b></span><span>บัญชีลูกหนี้ <b>100,000</b></span><span>การเงิน <b>95,000</b></span></div></div></div>
+      <span class="to">→</span>
+      <div class="side good"><div class="pic"><span class="ms" aria-hidden="true">menu_book</span></div><div><b>Metrics / semantic layer</b>นิยาม net_revenue ครั้งเดียว ทุก dashboard ดึงจากที่นี่<br><span class="ae-one">net_revenue = 95,000</span></div></div></div>
+  </div>
+</section>
+
+<section class="rg" aria-label="11 concepts ring">
+  <div class="rg-ring" role="img" aria-label="วง 11 คำ: 1 ถึง 4 พื้นฐาน, 5 ถึง 8 กรอบคิดสองชุด, 9 ถึง 11 ความผิดพลาดสามแบบ">
+    <div class="rg-arc" aria-hidden="true"></div>
+    <div class="rg-mid"><b>11 คำ</b><span>11 concepts · 4 · 2 · 3</span></div>
+    <div class="rg-t g-c" style="left:50.00%;top:12.00%"><span class="rg-ic"><span class="ms" aria-hidden="true">warehouse</span><span class="rg-ck">1</span></span><span class="rg-lb">คลังข้อมูล<span class="en">Warehouse</span></span></div>
+    <div class="rg-t g-c" style="left:70.54%;top:18.03%"><span class="rg-ic"><span class="ms" aria-hidden="true">sync_alt</span><span class="rg-ck">2</span></span><span class="rg-lb">ELT<span class="en">ELT</span></span></div>
+    <div class="rg-t g-c" style="left:84.57%;top:34.21%"><span class="rg-ic"><span class="ms" aria-hidden="true">data_object</span><span class="rg-ck">3</span></span><span class="rg-lb">dbt model<span class="en">dbt model</span></span></div>
+    <div class="rg-t g-c" style="left:87.61%;top:55.41%"><span class="rg-ic"><span class="ms" aria-hidden="true">layers</span><span class="rg-ck">4</span></span><span class="rg-lb">ชั้นข้อมูล<span class="en">Layers</span></span></div>
+    <div class="rg-t g-f" style="left:78.72%;top:74.88%"><span class="rg-ic"><span class="ms" aria-hidden="true">star</span><span class="rg-ck">5</span></span><span class="rg-lb">Fact &amp; Dim<span class="en">Facts &amp; dims</span></span></div>
+    <div class="rg-t g-f" style="left:60.71%;top:86.46%"><span class="rg-ic"><span class="ms" aria-hidden="true">view_agenda</span><span class="rg-ck">6</span></span><span class="rg-lb">Grain<span class="en">Grain</span></span></div>
+    <div class="rg-t g-f" style="left:39.29%;top:86.46%"><span class="rg-ic"><span class="ms" aria-hidden="true">verified_user</span><span class="rg-ck">7</span></span><span class="rg-lb">Test<span class="en">Tests</span></span></div>
+    <div class="rg-t g-f" style="left:21.28%;top:74.88%"><span class="rg-ic"><span class="ms" aria-hidden="true">account_tree</span><span class="rg-ck">8</span></span><span class="rg-lb">Lineage<span class="en">Lineage</span></span></div>
+    <div class="rg-t g-m" style="left:12.39%;top:55.41%"><span class="rg-ic"><span class="ms" aria-hidden="true">add</span><span class="rg-ck">9</span></span><span class="rg-lb">Incremental<span class="en">Incremental</span></span></div>
+    <div class="rg-t g-m" style="left:15.43%;top:34.21%"><span class="rg-ic"><span class="ms" aria-hidden="true">schedule</span><span class="rg-ck">10</span></span><span class="rg-lb">Orchestration<span class="en">Orchestration</span></span></div>
+    <div class="rg-t g-m" style="left:29.46%;top:18.03%"><span class="rg-ic"><span class="ms" aria-hidden="true">menu_book</span><span class="rg-ck">11</span></span><span class="rg-lb">นิยามกลาง<span class="en">Metrics layer</span></span></div>
+  </div>
+  <div class="rg-groups">
+    <div class="rg-g g-c"><h3><span class="k">4</span>พื้นฐานที่ต้องรู้ก่อน<span class="en">core beginner concepts</span></h3><p class="q">ข้อมูลอยู่ไหน และไหลอย่างไร · ขาดสี่คำนี้ ฟังบทสนทนาไม่รู้เรื่อง</p>
+      <ul><li><i>1</i><span>Warehouse — ที่เดียวที่ทุกคนมาถาม</span></li><li><i>2</i><span>ELT — โหลดดิบก่อน ล้างทีหลัง</span></li><li><i>3</i><span>dbt model — query หนึ่งตัวบันทึกเป็นไฟล์</span></li><li><i>4</i><span>Layers — bronze ดิบ · silver สะอาด · gold ตอบหนึ่งคำถาม</span></li></ul></div>
+    <div class="rg-g g-f"><h3><span class="k">2</span>กรอบคิด ทำให้ใช้ได้และเชื่อได้<span class="en">frameworks</span></h3>
+      <div class="fw"><div><p>Star schema · รูปทรงของตาราง</p><ul><li><i>5</i><span>Facts &amp; dims — เกิดอะไรอยู่กลาง คำอธิบายอยู่รอบ</span></li><li><i>6</i><span>Grain — หนึ่งแถวคืออะไร</span></li></ul></div>
+      <div><p>Trust · ความเชื่อถือ</p><ul><li><i>7</i><span>Tests — ตรวจก่อนใครเห็นตัวเลข</span></li><li><i>8</i><span>Lineage — แผนที่ว่าตารางไหนป้อนตารางไหน</span></li></ul></div></div></div>
+    <div class="rg-g g-m"><h3><span class="k">3</span>ความผิดพลาดใหญ่ และคำแก้<span class="en">biggest mistakes</span></h3><p class="q">สิ่งที่พังเมื่อ pipeline รันทุกวัน</p>
+      <ul><li><i>9</i><span>สร้างใหม่ทั้งหมดทุกวัน → Incremental</span></li><li><i>10</i><span>ให้คนกดรันเอง → Orchestration</span></li><li><i>11</i><span>คำถามเดียวสามคำตอบ → Metrics layer</span></li></ul></div>
+  </div>
+</section>
+
+<section class="band">
+  <h2><b>Lineage</b> บอกทาง · <b>Cleaning</b> บอกว่าแก้อะไร · <b>Medallion</b> บอกว่าอยู่ชั้นไหน · <b>Ontology</b> บอกว่าแต่ละสิ่งคืออะไร<span class="en">Lineage shows the path, cleaning shows what changed, medallion shows the layer, ontology says what each thing means.</span></h2>
+  <p>สี่เรื่องรวมกัน ตัวเลขบน dashboard จึงย้อนรอยได้ พิสูจน์ได้ และ AI agent อ่านความหมายได้<span class="en">Together they make a KPI traceable, provable and readable by AI agents.</span></p>
+</section>
+
+<section id="dc" class="dcpart">
+<p class="dc-k">ภาคต่อ · ฉบับเต็มของ 8 ขั้นล้างข้อมูล · FULL PAGE: DATA CLEANING, STEP BY STEP</p>
+<header class="hero">
+  <h1><b>ล้างข้อมูล,</b> ทีละขั้น<span class="en">Data Cleaning, Step by Step</span></h1>
+  <span class="au"><span class="ms" aria-hidden="true">account_circle</span>Sohan Sethi · @sohansethi</span>
+</header>
+
+<div class="board">
+  <!-- 01 -->
+  <section class="dc-card dc-top o1">
+    <div class="dc-hd"><span class="n">01</span><h2>สำรวจข้อมูล<span class="en">Profile the Data</span></h2></div>
+    <div class="dc-bd">
+      <div class="icons" aria-hidden="true"><span class="ms">database</span><span class="ms dc-s">arrow_forward</span><span class="ms">frame_inspect</span><span class="ms dc-s">arrow_forward</span><span class="ms">bar_chart</span></div>
+      <p class="lead">สแกนก่อนแตะ<span class="en">Scan it before you touch it</span></p>
+      <div class="bl">
+        <p class="chip">แถว × คอลัมน์ <span class="en-i">· Rows × Columns</span></p>
+        <p class="chip">ชนิดข้อมูลแต่ละคอลัมน์ <span class="en-i">· Data type of each column</span></p>
+        <p class="chip">% ค่าว่างต่อคอลัมน์ <span class="en-i">· Missing % per column</span></p>
+        <p class="chip">ค่าที่ไม่ซ้ำ <span class="en-i">· Unique values</span></p>
+        <p class="chip">ช่วงต่ำสุด / สูงสุด <span class="en-i">· Min / Max ranges</span></p>
+      </div>
+      <p class="code">df.info() · df.describe()</p>
+    </div>
+  </section>
+  <!-- 03 -->
+  <section class="dc-card dc-top o3">
+    <div class="dc-hd"><span class="n">03</span><h2>ทำให้เป็นมาตรฐาน<span class="en">Standardize</span></h2></div>
+    <div class="dc-bd">
+      <div class="tf"><p class="chip">" new YORK "</p><span class="dc-ar">→</span><p class="res">New York</p></div>
+      <p class="cap">ตัดช่องว่าง + แก้ตัวพิมพ์<span class="en">Trim spaces + fix case</span></p>
+      <div class="tf"><div class="stk"><p class="chip">NY</p><p class="chip">N.Y.</p><p class="chip">new york</p></div><span class="br" aria-hidden="true"></span><p class="res">New York</p></div>
+      <p class="cap">หนึ่งชื่อต่อหนึ่งหมวด<span class="en">One label per category</span></p>
+      <div class="tf"><div class="stk"><p class="chip">4-Mar-25</p><p class="chip">March 4 2025</p></div><span class="br" aria-hidden="true"></span><p class="res">2025-03-04</p></div>
+      <p class="cap">รูปแบบวันที่เดียว<span class="en">One date format</span></p>
+      <div class="tf"><p class="chip">5 lbs</p><span class="dc-ar">→</span><p class="res">2.27 kg</p></div>
+      <p class="cap">หน่วยเดียวทุกที่<span class="en">One unit everywhere</span></p>
+    </div>
+  </section>
+  <!-- 05 -->
+  <section class="dc-card dc-top o5">
+    <div class="dc-hd"><span class="n">05</span><h2>ข้อมูลซ้ำ<span class="en">Duplicates</span></h2></div>
+    <div class="dc-bd">
+      <p class="lead">ตกลงก่อนว่าอะไรทำให้แถวไม่ซ้ำ<span class="en">Decide what makes a row unique</span></p>
+      <div class="tf"><div class="stk"><p class="chip">101 · Ana · 50</p><p class="chip">101 · Ana · 50</p></div><span class="br" aria-hidden="true"></span><p class="res">101 · Ana · 50</p></div>
+      <p class="cap">ซ้ำตรงตัว → เก็บหนึ่ง<span class="en">Exact copies → Keep one</span></p>
+      <div class="tf"><div class="stk"><p class="chip">Jon Smith</p><p class="chip">John Smith</p></div><span class="br" aria-hidden="true"></span><p class="res">John Smith</p></div>
+      <p class="cap">ซ้ำแบบใกล้เคียง (fuzzy match)<span class="en">Near-duplicates (fuzzy match)</span></p>
+      <div class="tf"><div class="stk"><p class="chip">ID 7 · Jan</p><p class="chip">ID 7 · Mar</p></div><span class="br" aria-hidden="true"></span><p class="res">ID 7 · Mar</p></div>
+      <p class="cap">ID เดียวกัน? เก็บล่าสุด<span class="en">Same ID? Keep the latest</span></p>
+      <p class="code">df.duplicated().sum()</p>
+    </div>
+  </section>
+  <!-- 07 -->
+  <section class="dc-card dc-top o7">
+    <div class="dc-hd"><span class="n">07</span><h2>ตรวจสอบ<span class="en">Validate</span></h2></div>
+    <div class="dc-bd">
+      <div class="icons" aria-hidden="true"><span class="ms">verified_user</span></div>
+      <div class="ck">
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>จำนวนแถวตรงต้นทาง <span class="en-i">· Row count matches source</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>คอลัมน์คีย์ไม่มีค่าว่าง <span class="en-i">· No nulls in key columns</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>ID ไม่ซ้ำ <span class="en-i">· IDs are unique</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>ค่าอยู่ในช่วงที่ถูก <span class="en-i">· Values in a valid range</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>ยอดรวมตรงต้นทาง <span class="en-i">· Totals match the source</span></span></p>
+      </div>
+      <div class="pf"><span class="p">ผ่าน · Pass</span><span class="dc-ar">→</span><span class="chip">บันทึกข้อมูลสะอาด <span class="en-i">· Save clean data</span></span><span class="dc-f">ไม่ผ่าน · Fail</span><span class="dc-ar">→</span><span class="chip">แก้แล้วตรวจใหม่ <span class="en-i">· Fix &amp; re-check</span></span></div>
+    </div>
+  </section>
+
+  <div class="pipe" aria-hidden="true">
+    <svg viewBox="0 0 1080 190" preserveAspectRatio="none">
+      <path d="M62 30 L70 30 L70 160 L62 160 M62 95 L80 95" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M150 95 L1000 95" style="stroke:#121212;stroke-width:2.4;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M140 0 L140 30 L236 30 L236 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M407 0 L407 30 L430 30 L430 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M673 0 L673 30 L623 30 L623 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M938 0 L938 30 L817 30 L817 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M333 128 L333 165 L140 165 L140 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M527 128 L527 165 L407 165 L407 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M720 128 L720 165 L673 165 L673 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M914 128 L914 165 L938 165 L938 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M990 89 L1002 95 L990 101 Z" style="fill:#121212"/>
+    </svg>
+    <span class="src" style="left:0.5%;top:15.8%">CSV</span><span class="src" style="left:0.5%;top:50%">Excel</span><span class="src" style="left:0.5%;top:84.2%">DB</span>
+    <span class="ic" style="left:10.6%;top:50%"><span class="ms">database</span></span>
+    <span class="dc-lb" style="left:10.6%;top:72%">ข้อมูลดิบ<span class="en">Raw Data</span></span>
+    <span class="c" style="left:21.85%;top:50%">01</span><span class="c" style="left:30.83%;top:50%">02</span><span class="c" style="left:39.81%;top:50%">03</span><span class="c" style="left:48.80%;top:50%">04</span>
+    <span class="c" style="left:57.69%;top:50%">05</span><span class="c" style="left:66.67%;top:50%">06</span><span class="c" style="left:75.65%;top:50%">07</span><span class="c" style="left:84.63%;top:50%">08</span>
+    <span class="dc-lb" style="left:30.83%;top:2%">ชนิดข้อมูล<span class="en">Data Types</span></span><span class="dc-lb" style="left:48.80%;top:2%">ค่าว่าง<span class="en">Missing</span></span><span class="dc-lb" style="left:66.67%;top:2%">ค่าผิดปกติ<span class="en">Outliers</span></span><span class="dc-lb" style="left:84.63%;top:2%">บันทึก<span class="en">Document</span></span>
+    <span class="dc-lb" style="left:21.85%;top:72%">สำรวจ<span class="en">Profile</span></span><span class="dc-lb" style="left:39.81%;top:72%">มาตรฐาน<span class="en">Standardize</span></span><span class="dc-lb" style="left:57.69%;top:72%">ข้อมูลซ้ำ<span class="en">Duplicates</span></span><span class="dc-lb" style="left:75.65%;top:72%">ตรวจสอบ<span class="en">Validate</span></span>
+    <span class="ic" style="left:95.6%;top:50%"><span class="ms">verified</span></span>
+    <span class="dc-lb" style="left:95.6%;top:72%">ข้อมูลสะอาด<span class="en">Clean Data</span></span>
+  </div>
+
+  <!-- 02 -->
+  <section class="dc-card bot o2">
+    <div class="dc-hd"><span class="n">02</span><h2>แก้ชนิดข้อมูล<span class="en">Fix Data Types</span></h2></div>
+    <div class="dc-bd">
+      <div class="tf"><p class="chip">"1,200"</p><span class="dc-ar">→</span><p class="res">1200</p></div>
+      <p class="cap">ข้อความ → ตัวเลข<span class="en">Text → Number</span></p>
+      <div class="tf"><p class="chip">"2025-03-04"</p><span class="dc-ar">→</span><p class="res"><span class="ms" aria-hidden="true" style="font-size:22px">calendar_month</span> Date</p></div>
+      <p class="cap">ข้อความ → วันที่จริง<span class="en">Text → Real date</span></p>
+      <div class="tf"><p class="chip">Full Name</p><span class="dc-ar">→</span><p class="res">First · Last</p></div>
+      <p class="cap">แยกหนึ่งคอลัมน์เป็นสอง<span class="en">Split one column into two</span></p>
+      <div class="tf"><p class="chip">"Cust ID "</p><span class="dc-ar">→</span><p class="res">customer_id</p></div>
+      <p class="cap">ทำชื่อคอลัมน์ให้สะอาด<span class="en">Clean column names</span></p>
+    </div>
+  </section>
+  <!-- 04 -->
+  <section class="dc-card bot o4">
+    <div class="dc-hd"><span class="n">04</span><h2>ค่าว่าง<span class="en">Missing Values</span></h2></div>
+    <div class="dc-bd">
+      <p class="lead">ถามก่อน: ทำไมมันว่าง?<span class="en">First ask: why is it missing?</span></p>
+      <div class="opt"><span class="mini strike"></span><div><h4>ลบแถว<span class="en">Drop the row</span></h4><p>แถวน้อย ช่องว่างแบบสุ่ม<span class="en">Few rows, random gaps</span></p></div></div>
+      <div class="opt"><span class="mini">? → 42</span><div><h4>เติมค่า<span class="en">Fill a value</span></h4><p>ค่าเฉลี่ย / มัธยฐาน / ฐานนิยม<span class="en">Mean / median / mode</span></p></div></div>
+      <div class="opt"><span class="ffill"><span>10</span><span>10</span><span class="e">·</span><span>10</span><span class="e">·</span><span>10</span></span><div><h4>เติมจากค่าก่อนหน้า<span class="en">Forward-fill</span></h4><p>ช่องว่างในอนุกรมเวลา<span class="en">Time-series gaps</span></p></div></div>
+      <div class="opt"><span class="mini">is_missing = 1</span><div><h4>ติดธง<span class="en">Flag it</span></h4><p>เพิ่มคอลัมน์ is_missing<span class="en">Add an is_missing column</span></p></div></div>
+    </div>
+  </section>
+  <!-- 06 -->
+  <section class="dc-card bot o6">
+    <div class="dc-hd"><span class="n">06</span><h2>ค่าผิดปกติ<span class="en">Outliers</span></h2></div>
+    <div class="dc-bd">
+      <div class="box">
+        <svg viewBox="0 0 200 40" aria-hidden="true"><path d="M10 20 L50 20 M10 12 L10 28 M150 20 L180 20 M180 12 L180 28" style="stroke:#121212;stroke-width:2;fill:none"/><rect x="50" y="8" width="100" height="24" rx="4" style="fill:#efefef;stroke:#121212;stroke-width:1.5"/><path d="M95 8 L95 32" style="stroke:#121212;stroke-width:1.5"/><circle cx="190" cy="20" r="3.5" style="fill:#d7262e"/><circle cx="197" cy="20" r="3.5" style="fill:#d7262e"/></svg>
+        <b>กฎ IQR · IQR rule:</b>
+        <span>ต่ำกว่า Q1 − 1.5 × IQR หรือสูงกว่า Q3 + 1.5 × IQR<br><span class="en-i">Below Q1 − 1.5 × IQR · Or above Q3 + 1.5 × IQR</span></span>
+      </div>
+      <div class="box">
+        <svg viewBox="0 0 200 60" aria-hidden="true"><path d="M10 54 C60 54 70 6 100 6 C130 6 140 54 190 54" style="stroke:#121212;stroke-width:2;fill:none"/><path d="M6 55 L194 55" style="stroke:#121212;stroke-width:1.5"/><circle cx="14" cy="54" r="4" style="fill:#d7262e"/><circle cx="186" cy="54" r="4" style="fill:#d7262e"/></svg>
+        <b>Z-score: |z| &gt; 3</b>
+      </div>
+      <div class="box"><b>ผิดจริง หรือเกิดจริง?<span class="en-i"> · Error or real?</span></b>
+        <div class="split"><span class="chip">แก้ · Fix it</span><span class="chip">ตัดเพดาน · Cap it</span><span class="chip">เก็บ + หมายเหตุ · Keep + note</span></div></div>
+      <p class="cap" style="font-style:normal;font-weight:600">อย่าลบโดยไม่ดู<span class="en">Never delete blindly.</span></p>
+    </div>
+  </section>
+  <!-- 08 -->
+  <section class="dc-card bot o8">
+    <div class="dc-hd"><span class="n">08</span><h2>บันทึกทุกอย่าง<span class="en">Document It</span></h2></div>
+    <div class="dc-bd">
+      <div class="icons" aria-hidden="true"><span class="ms">description</span><span class="ms dc-s">arrow_forward</span><span class="ms">manage_accounts</span><span class="ms dc-s">arrow_forward</span><span class="ms">database</span></div>
+      <p class="lead">ห้ามแก้ไฟล์ดิบ<span class="en">Never edit the raw file.</span></p>
+      <div class="log"><span class="ms" aria-hidden="true">checklist</span><div><b>บันทึกการล้าง · Cleaning log</b><ul class="b"><li>เปลี่ยนอะไร <span class="en-i">· What changed</span></li><li>เปลี่ยนเพราะอะไร <span class="en-i">· Why it changed</span></li><li>กระทบกี่แถว <span class="en-i">· Rows affected</span></li></ul></div></div>
+      <p class="pill2">เก็บเป็นสคริปต์ <span class="en-i">· Save it as a script</span></p>
+      <p class="lead" style="font-size:14px">รันซ้ำกับข้อมูลเดือนหน้าได้ในไม่กี่วินาที ไม่ใช่หลายชั่วโมง<span class="en">Re-run it on next month's data in seconds, not hours.</span></p>
+    </div>
+  </section>
+</div>
+<section class="med">
+  <h2>แปดขั้นนี้อยู่ตรงไหนใน Bronze · Silver · Gold<span class="en">Where the eight steps sit in a medallion architecture</span></h2>
+  <p class="dc-note"><span class="tag">ตีความเพิ่ม</span> ส่วนนี้ไม่อยู่ในภาพต้นฉบับ · ตัวอย่างร้านยาเป็นตัวอย่างสมมติ</p>
+  <div class="lanes">
+    <div class="zone kbz">
+      <p class="zh">Bronze<span class="en">ข้อมูลดิบ · Raw</span></p>
+      <p>เก็บตามที่ได้มาจาก CSV · Excel · DB ไม่แก้อะไร<span class="en">Land data as it arrives; never edit it.</span></p>
+      <p><b>ห้ามแก้ไฟล์ดิบ</b> เพื่อย้อนกลับมารันใหม่ได้เมื่อกฎการล้างผิด<span class="en">Raw stays raw so you can re-run.</span></p>
+      <p class="dc-ex"><b>ร้านยา:</b> "กทม." "Bangkok" และ "1,200" ยังปนกันอยู่</p>
+    </div>
+    <span class="arw" aria-hidden="true">→</span>
+    <div class="zone ktr">
+      <p class="zh">ล้างจาก Bronze ไป Silver<span class="en">Bronze → Silver: clean and conform</span></p>
+      <div class="steps6">
+        <p class="dc-st"><i>01</i><span>สำรวจ<span class="en">Profile</span></span></p>
+        <p class="dc-st"><i>02</i><span>แก้ชนิดข้อมูล<span class="en">Data Types</span></span></p>
+        <p class="dc-st"><i>03</i><span>ทำให้เป็นมาตรฐาน<span class="en">Standardize</span></span></p>
+        <p class="dc-st"><i>04</i><span>ค่าว่าง<span class="en">Missing</span></span></p>
+        <p class="dc-st"><i>05</i><span>ข้อมูลซ้ำ<span class="en">Duplicates</span></span></p>
+        <p class="dc-st"><i>06</i><span>ค่าผิดปกติ<span class="en">Outliers</span></span></p>
+      </div>
+      <p class="dc-gate"><i>07</i><span>ประตูคุณภาพ: ไม่ผ่าน ไม่เข้า Silver <span class="en-i">· Validate is the gate</span></span></p>
+      <p class="dc-ex"><b>ร้านยา:</b> รวมชื่อจังหวัด แปลงยอดเป็นตัวเลข รวมรหัสลูกค้าซ้ำ ติดธงบิล 9 ล้าน และยอดรวมต้องตรงระบบบัญชี</p>
+    </div>
+    <span class="arw" aria-hidden="true">→</span>
+    <div class="zone ksv">
+      <p class="zh">Silver<span class="en">ข้อมูลสะอาด · Clean Data</span></p>
+      <p>ชุดเดียวที่ทุกทีมใช้ร่วมกัน ล้างครั้งเดียว ตัวเลขตรงกัน<span class="en">One trusted, shared version.</span></p>
+      <p class="dc-ex"><b>ร้านยา:</b> ตารางขายรายบิลที่ชื่อ หน่วย และรหัสลูกค้าเป็นแบบเดียว</p>
+    </div>
+    <span class="arw" aria-hidden="true">→</span>
+    <div class="zone kgd">
+      <p class="zh">Gold<span class="en">พร้อมใช้ทางธุรกิจ · Business-ready</span></p>
+      <p>รวมยอดตามคำถามธุรกิจ ส่งให้ dashboard และโมเดล<span class="en">Aggregates for dashboards and ML.</span></p>
+      <p class="dc-ex"><b>ร้านยา:</b> ยอดขายรายสาขารายเดือน</p>
+      <p style="font-size:12px"><span class="tag">ไม่อยู่ในภาพต้นฉบับ</span></p>
+    </div>
+  </div>
+  <div class="catplane">
+    <div class="cathead"><span class="ms" aria-hidden="true">inventory_2</span><div><b>Data Catalog · ชั้น metadata คร่อมทุกชั้นข้อมูล</b><span class="en">Cross-cutting metadata plane — records and helps people discover data; it is not another data-processing layer.</span></div><span class="catbadge">Bronze · Silver · Gold · Serving</span></div>
+    <div class="catitems">
+      <div><b>ค้นพบและอธิบาย</b><span class="en">Asset name · schema · description</span></div>
+      <div><b>ใครรับผิดชอบ</b><span class="en">Owner · steward · source of truth</span></div>
+      <div><b>ใช้ได้แค่ไหน</b><span class="en">Classification · access policy · certification</span></div>
+      <div><b>เชื่อถือและตามรอย</b><span class="en">Quality · freshness · lineage · usage</span></div>
+    </div>
+    <p class="cattitle">ตัวอย่างรายการใน Data Catalog <span class="tag">ข้อมูลสมมติ</span></p>
+    <div class="cattable-wrap"><table class="cattable">
+      <thead><tr><th>Asset / ชั้น</th><th>คำอธิบายและ grain</th><th>เจ้าของ</th><th>ชั้นข้อมูลและการเข้าถึง</th><th>Freshness</th><th>Quality rules</th><th>Lineage</th></tr></thead>
+      <tbody>
+        <tr><td><code>bronze.pos_receipt_line</code><br><span class="layer">Bronze</span></td><td>ข้อมูลดิบจาก POS<br>1 แถวต่อ 1 รายการสินค้าในใบเสร็จ</td><td>เจ้าของระบบ POS</td><td>ลับ; จำกัดผู้ได้รับอนุญาต<br>เบอร์สมาชิกต้องป้องกัน</td><td>รับเข้าทุกวัน<br>ก่อน 06:00</td><td>ตรวจ schema และจำนวนแถว<br>เก็บไฟล์ต้นฉบับ</td><td>POS → <code>silver.sales_receipt_line</code></td></tr>
+        <tr><td><code>silver.sales_receipt_line</code><br><span class="layer">Silver</span></td><td>ข้อมูลที่ปรับชนิดและรูปแบบแล้ว<br>1 แถวต่อรายการสินค้าในใบเสร็จ</td><td>Retail Data Steward</td><td>ลับ; ใช้รหัสสมาชิกแทนเบอร์โทร<br>จำกัดสิทธิ์ตามบทบาท</td><td>พร้อมใช้ทุกวัน<br>ก่อน 06:00</td><td><code>receipt_id</code>/<code>sku</code> ต้องมีค่า<br>ตรวจรายการซ้ำและยอดรวมเทียบ POS</td><td><code>bronze.pos_receipt_line</code> → <code>gold.net_revenue_customer_month</code></td></tr>
+        <tr><td><code>gold.net_revenue_customer_month</code><br><span class="layer">Gold</span></td><td>รายได้สุทธิรายเดือน<br>1 แถวต่อลูกค้าหนึ่งรายต่อเดือน</td><td>Finance Data Owner</td><td>ลับ; จำกัดทีมการเงินและ agent ที่อนุมัติ<br>ให้สิทธิ์อ่านเท่าที่จำเป็น</td><td>พร้อมใช้ทุกวัน<br>ก่อน 07:00</td><td>ตรวจยอดกับบัญชี<br>ส่วนลดต้องอนุมัติ; credit ห้ามซ้ำ</td><td>Silver + Billing → semantic layer → Finance dashboard</td></tr>
+      </tbody>
+    </table></div>
+    <p class="catwarning">ตัวอย่าง freshness และสิทธิ์เป็นสมมติฐานเพื่อสาธิต ต้องให้เจ้าของข้อมูลและทีมความปลอดภัยกำหนดค่าและอนุมัติตามระบบจริง · Catalog บันทึก/แสดงนโยบาย แต่ IAM หรือ policy engine เป็นผู้บังคับสิทธิ์</p>
+    <p class="ontotitle">ตัวอย่าง ontology ที่ผูกกับสามตารางนี้ <span class="tag">ข้อมูลสมมติ</span></p>
+    <div class="ontogrid">
+      <div class="ontocard"><b>ont_type · ชนิดข้อมูล</b><code>POSReceiptLine</code> = รายการสินค้าจาก POS<br><code>SalesReceiptLine</code> = รายการขายมาตรฐาน<br><code>CustomerMonthRevenue</code> = รายได้สุทธิของลูกค้าต่อเดือน</div>
+      <div class="ontocard"><b>ont_relation · ความสัมพันธ์</b><code>SalesReceiptLine derivedFrom POSReceiptLine</code><br><code>SalesReceiptLine belongsTo Customer</code> (0..1; ซื้อแบบ guest ได้)<br><code>CustomerMonthRevenue summarizes SalesReceiptLine by Customer × Month</code></div>
+      <div class="ontocard"><b>ont_rule · กฎที่ตรวจได้</b>รายการขายต้องมี key ไม่ซ้ำและจำนวนมากกว่า 0 · นับเฉพาะ receipt ที่เสร็จสมบูรณ์ · ส่วนลดต้องอนุมัติ · credit/refund อ้างอิงรายการต้นทางและนับครั้งเดียว</div>
+      <div class="ontocard"><b>ont_mapping · ผูกกับตาราง</b><code>POSReceiptLine → bronze.pos_receipt_line</code><br><code>SalesReceiptLine → silver.sales_receipt_line</code><br><code>CustomerMonthRevenue.netRevenue → gold.net_revenue_customer_month.net_revenue_thb</code></div>
+    </div>
+    <p class="ontowarn"><b>ต้องยืนยันก่อนใช้จริง:</b> key ของรายการใบเสร็จควรมาจาก <code>receipt_id + line_id</code> หรือ key ที่เจ้าของระบบรับรอง หากต้นทางไม่มี line_id ต้องออกแบบและทดสอบ key ก่อน; อย่าใช้ <code>receipt_id + sku</code> อย่างเดียว เพราะ SKU เดียวกันอาจอยู่หลายบรรทัดได้ · ให้ Finance อนุมัตินิยาม net revenue, วันที่รับรู้, credit/refund และส่วนลด</p>
+    <p class="catmap"><b>ตัวอย่าง metadata:</b> Bronze เก็บต้นทางและ schema · Silver บันทึกกฎคุณภาพและ lineage · Gold แสดง business definition, owner และสถานะรับรอง · Serving อ้างอิงสิทธิ์และการใช้งาน</p>
+    <p class="catdist"><b>แยกหน้าที่:</b> Catalog ช่วยค้นหาและบันทึก metadata · Semantic layer นิยาม metric · Lineage แสดงเส้นทางและ dependency · Policy/IAM เป็นตัวบังคับสิทธิ์จริงที่จุดเข้าถึง</p>
+  </div>
+  <div class="docbar"><i>08</i><p><b>บันทึกทุกอย่าง คลุมทุกชั้น</b> · สคริปต์กลายเป็น pipeline ที่รันซ้ำได้ บันทึกการล้างกลายเป็น lineage ที่บอกว่าข้อมูลมาจากไหน ถูกแก้อะไร<span class="en">Document spans every layer: the script becomes the pipeline, the cleaning log becomes lineage.</span></p></div>
+</section>
+<section class="s8">
+  <h3>ตัวอย่างข้อ 08: บันทึกการล้างของร้านยา <span class="tag">ตัวอย่างสมมติ</span><span class="en">Step 08 example: one month's cleaning log (illustrative data)</span></h3>
+  <div class="run">
+    <div>รอบที่รัน<span class="en">Run</span><b>2026-11-01</b></div>
+    <div>ต้นทาง (Bronze)<span class="en">Source</span><b>pos_sales_2026-10.csv</b></div>
+    <div>สคริปต์<span class="en">Script</span><b>clean_sales.py v1.3</b></div>
+    <div>แถวเข้า → ออก<span class="en">Rows in → out</span><b>120,540 → 120,454</b></div>
+    <div>ผลตรวจข้อ 07<span class="en">Validation</span><b class="pass">ผ่าน · Pass</b></div>
+  </div>
+  <div class="tbw"><table>
+    <thead><tr><th>ขั้น<span class="en">Step</span></th><th>คอลัมน์<span class="en">Column</span></th><th>เปลี่ยนอะไร<span class="en">What changed</span></th><th>เปลี่ยนเพราะอะไร<span class="en">Why it changed</span></th><th>แถวที่กระทบ<span class="en">Rows affected</span></th></tr></thead>
+    <tbody>
+      <tr><td><i>02</i></td><td><code>amount</code></td><td>"1,200" → 1200</td><td>ยอดเป็นข้อความ จึงไม่ถูกบวก</td><td class="n">1,248</td></tr>
+      <tr><td><i>03</i></td><td><code>province</code></td><td>กทม. · Bangkok · กรุงเทพ → กรุงเทพมหานคร</td><td>ใช้รายชื่อจังหวัดมาตรฐานชุดเดียว</td><td class="n">312</td></tr>
+      <tr><td><i>04</i></td><td><code>member_id</code></td><td>ค่าว่าง → <code>is_missing = 1</code></td><td>ผู้ซื้อไม่ใช่สมาชิก ไม่ควรเดารหัส</td><td class="n">5,402</td></tr>
+      <tr><td><i>05</i></td><td><code>customer_id</code></td><td>ลบแถวซ้ำตรงตัว · รวม C-1023 กับ C-8871</td><td>ส่งไฟล์ซ้ำจากสาขา · เบอร์โทรและวันเกิดตรงกัน</td><td class="n">86</td></tr>
+      <tr><td><i>06</i></td><td><code>amount</code></td><td>บิล B-55120 ยอด 9,000,000 → ติดธงรอตรวจ ไม่ลบ</td><td>เกินเกณฑ์ IQR ให้ฝ่ายขายยืนยันว่าพิมพ์ผิดหรือขายจริง</td><td class="n">1</td></tr>
+      <tr><td><i>07</i></td><td>ยอดรวม</td><td>18,452,300 บาท ตรงระบบบัญชี</td><td>ตรวจยอดรวมกับต้นทาง</td><td class="n">—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="lin"><span class="dc-nd"><b>Bronze</b>pos_sales_2026-10.csv</span><span class="dc-ar">→</span><span class="dc-nd"><b>สคริปต์ · Script</b>clean_sales.py v1.3</span><span class="dc-ar">→</span><span class="dc-nd"><b>Silver</b>silver.sales</span><span class="dc-ar">→</span><span class="dc-nd"><b>Gold</b>gold.sales_branch_month</span><span style="color:var(--muted)">· lineage: ย้อนดูได้ว่าตัวเลขใน dashboard มาจากไฟล์ไหนและผ่านการแก้อะไร</span></div>
+</section>
+<section class="rdy">
+  <h2>สะอาดแล้ว ต้องมีอะไรเพิ่ม ให้พร้อมสำหรับ AI agent<span class="en">Clean is not enough: what makes data ready for an AI agent</span></h2>
+  <p class="dc-note"><span class="tag">ตีความเพิ่ม</span> ไม่อยู่ในภาพต้นฉบับ · agent อ่านชื่อตามตัวอักษรและไม่ถามกลับ จึงต้องรู้ความหมาย เข้าถึงอย่างปลอดภัย และพิสูจน์ได้ · ตัวอย่างร้านยาเป็นตัวอย่างสมมติ</p>
+  <div class="grp3">
+    <div class="grp"><p class="gh"><span class="ms" aria-hidden="true">menu_book</span><span><b>รู้ความหมาย</b><span class="en">Understand it</span></span></p><ol><li class="go"><p class="t"><i>1</i><span>นิยามธุรกิจ <span class="en-i">· Business definitions</span></span><span class="ly">Gold</span></p><p class="x"><b>ถ้าไม่มี:</b> นับยอดคืนสินค้าและ VAT รวมใน "ยอดขาย"</p></li><li><p class="t"><i>2</i><span>คำอธิบายที่เครื่องอ่านได้ <span class="en-i">· Metadata</span></span><span class="ly">Gold</span></p><p class="x"><b>ถ้าไม่มี:</b> ไม่รู้ว่าหนึ่งแถวคือหนึ่งบิลหรือหนึ่งรายการ จึงนับบิลเกิน</p></li><li><p class="t"><i>3</i><span>รหัสกลางตรงกันทุกระบบ <span class="en-i">· Master data IDs</span></span><span class="ly">Silver</span></p><p class="x"><b>ถ้าไม่มี:</b> สาขาเดียวถูกนับเป็นสองสาขา</p></li><li><p class="t"><i>9</i><span>เอกสารประกอบ <span class="en-i">· Documents for RAG</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> ตอบนโยบายคืนยาไม่ได้ หรือเดาเอง</p></li><li><p class="t"><i>10</i><span>เหตุผลของข้อยกเว้น <span class="en-i">· Decision traces</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> เห็นส่วนลด 30% แต่ไม่รู้ว่าอนุมัติเพราะอะไร</p></li></ol></div>
+    <div class="grp"><p class="gh"><span class="ms" aria-hidden="true">shield_person</span><span><b>เข้าถึงอย่างปลอดภัย</b><span class="en">Reach it safely</span></span></p><ol><li class="go"><p class="t"><i>5</i><span>สิทธิ์และข้อมูลส่วนบุคคล <span class="en-i">· Access + PII</span></span><span class="ly">Gold → agent</span></p><p class="x"><b>ถ้าไม่มี:</b> ผู้จัดการสาขา A เห็นยอดสาขา B หรือเห็นเบอร์โทรลูกค้า</p></li><li><p class="t"><i>6</i><span>ช่องทางเข้าถึงที่คุมได้ <span class="en-i">· Governed tools (API / MCP)</span></span><span class="ly">Gold → agent</span></p><p class="x"><b>ถ้าไม่มี:</b> ยิง SQL ใส่ตารางดิบ ช้า แพง หรือแก้ข้อมูลโดยไม่ตั้งใจ</p></li></ol></div>
+    <div class="grp"><p class="gh"><span class="ms" aria-hidden="true">fact_check</span><span><b>พิสูจน์ได้</b><span class="en">Trust and prove it</span></span></p><ol><li><p class="t"><i>4</i><span>ความสดของข้อมูล <span class="en-i">· Freshness + SLA</span></span><span class="ly">Gold</span></p><p class="x"><b>ถ้าไม่มี:</b> ตอบจากข้อมูลเมื่อวานซืนโดยไม่บอก</p></li><li><p class="t"><i>7</i><span>ธงคุณภาพที่มองเห็นได้ <span class="en-i">· Visible quality flags</span></span><span class="ly">Silver</span></p><p class="x"><b>ถ้าไม่มี:</b> ตัดหรือรวมบิลที่ติดธงเงียบ ๆ</p></li><li><p class="t"><i>8</i><span>ที่มาของทุกคำตอบ <span class="en-i">· Lineage per answer</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> ไม่มีใครตอบได้ว่าตัวเลขนี้มาจากไหน</p></li><li class="go"><p class="t"><i>11</i><span>ชุดคำถามทดสอบ <span class="en-i">· Golden questions</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> ไม่รู้ว่า agent ตอบถูกกี่เปอร์เซ็นต์</p></li></ol></div>
+  </div>
+  <div class="start"><span class="ms" aria-hidden="true">flag</span><p><b>เริ่มสามข้อ: 1 นิยามธุรกิจ · 5 สิทธิ์และข้อมูลส่วนบุคคล · 11 ชุดคำถามทดสอบ</b> — ข้อ 1 ตัดคำตอบผิดที่พบบ่อยที่สุด ข้อ 5 ตัดความเสี่ยงที่แพงที่สุด ข้อ 11 ทำให้วัดได้ว่าดีขึ้นจริง<span class="en">Start with definitions, access, and a golden question set.</span></p></div>
+</section>
+<section class="prod">
+  <h2>มี Data Readiness แล้ว ยังขาดอะไรเพื่อขึ้น Enterprise Production?<span class="en">The 11 foundations above need these operating controls before go-live</span></h2>
+  <p class="dc-note"><span class="tag">เติมจาก enterprise readiness review</span> ส่วนนี้เป็นข้อเสนอเพิ่มเติม ไม่อยู่ในภาพต้นฉบับ · ต้องกำหนดและพิสูจน์ตามบริบทองค์กร</p>
+  <div class="prod-grid">
+    <article class="prod-card"><h3><span class="ms" aria-hidden="true">groups</span><span>เจ้าของและสัญญาข้อมูล<span class="en">Ownership & data contracts</span></span></h3><ul><li>ระบุ data owner, steward และผู้อนุมัติ metric</li><li>ตกลง source of truth, grain, หน่วย, ช่วงเวลา และกฎข้อยกเว้น</li><li>กำหนด schema, freshness SLO และวิธีแจ้งเมื่อเปลี่ยน</li></ul></article>
+    <article class="prod-card"><h3><span class="ms" aria-hidden="true">admin_panel_settings</span><span>สิทธิ์และขอบเขต agent<span class="en">Access & tool safety</span></span></h3><ul><li>จำกัดสิทธิ์ตามผู้ใช้/แถว/คอลัมน์/ลูกค้า</li><li>เริ่ม read-only ผ่าน API หรือ semantic layer ที่กำหนด</li><li>ขอคนอนุมัติก่อนแก้ข้อมูลหรือทำรายการจริง</li></ul></article>
+    <article class="prod-card"><h3><span class="ms" aria-hidden="true">fact_check</span><span>ทดสอบคำตอบและการเปลี่ยน<span class="en">Evaluation & change control</span></span></h3><ul><li>Golden questions ต้องมีคำตอบอ้างอิงและหลักฐาน</li><li>ทดสอบการอ้างแหล่งข้อมูล การไม่ตอบเมื่อไม่รู้ และขอบเขตสิทธิ์</li><li>ทดสอบซ้ำเมื่อเปลี่ยน model, prompt, data หรือ tool</li></ul></article>
+    <article class="prod-card"><h3><span class="ms" aria-hidden="true">monitor_heart</span><span>เฝ้าระวังและกู้คืน<span class="en">Operate & recover</span></span></h3><ul><li>ติดตาม freshness, quality, latency และ cost</li><li>มี audit trail, incident owner และ runbook</li><li>เตรียม kill switch, rollback และวิธีกู้คืน</li></ul></article>
+  </div>
+  <div class="prod-gate"><b>Go-live gate:</b> ไม่มีการเห็นข้อมูลข้ามสิทธิ์ · quality check สำคัญไม่ผ่านแล้วต้องหยุดเผยแพร่ · ย้อนจากคำตอบไปถึงแหล่งข้อมูลและเวอร์ชันได้ · มีผู้รับผิดชอบและทาง rollback ก่อนเปิดให้ใช้</div>
+  <p class="prod-src">กรอบอ้างอิงเพิ่มเติม: <a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a> · <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/">OWASP GenAI Top 10 (2026)</a></p>
+</section>
+<section class="dc-ae">
+  <h2>ล้างครั้งเดียวยังไม่พอ ต้องให้ทุกคนเชื่อตัวเลขเดียวกันทุกเดือน<span class="en">From one-off cleaning to analytics engineering: six skills</span></h2>
+  <p class="dc-note"><span class="tag">ต่อยอดจากอีกแหล่ง</span> หกทักษะจากคลิปของ Lorenzo Rosa (Lore So What) ไม่อยู่ในภาพต้นฉบับ · AI เขียน query ได้ในไม่กี่วินาที งานที่ยังต้องใช้คนคือทำให้ทั้งบริษัทเชื่อตัวเลขเดียว · ตัวอย่างร้านยาเป็นตัวอย่างสมมติ</p>
+  <div class="aeled">
+    <div class="aerow dc-hd"><span></span><span>ทักษะ<span class="en">Skill</span></span><span>ต่อยอดจากขั้น<span class="en">Builds on</span></span><span>ในร้านยา<span class="en">In the pharmacy chain</span></span></div>
+    <div class="aerow go"><i class="dc-k">1</i><div class="sk"><b>ตกลงความหมาย</b><span class="en">Agreed definition</span><p>คำเดียว ความหมายเดียว ทั้งบริษัท</p></div><div class="from"><i>03</i><span>มาตรฐานของ "ความหมาย"</span></div><p class="dc-ex"><b>ร้านยา:</b> "ยอดขาย" รวม VAT ไหม หักคืนสินค้าไหม ใช้วันที่บิลหรือวันที่รับเงิน และใครรับรอง (definition check สี่ข้อ)</p></div>
+    <div class="aerow"><i class="dc-k">2</i><div class="sk"><b>เขียนตรรกะไว้ที่เดียว</b><span class="en">Single model</span><p>ตรรกะของตัวเลขเขียนครั้งเดียว ทุก dashboard อ่านตารางเดียว</p></div><div class="from"><span>Silver → Gold</span></div><p class="dc-ex"><b>ร้านยา:</b> ยอดขายรายสาขาเขียนครั้งเดียวใน <code>gold.sales_branch_month</code> ฝ่ายขาย บัญชี และผู้บริหารเห็นเลขเดียวกัน</p></div>
+    <div class="aerow"><i class="dc-k">3</i><div class="sk"><b>ตรวจก่อนเชื่อ</b><span class="en">Test before trust</span><p>สี่การตรวจที่รันทุกครั้งที่สร้างตาราง</p></div><div class="from"><i>04</i><i>05</i><i>03</i><i>07</i></div><p class="dc-ex"><b>ร้านยา:</b> ไม่ว่าง (<code>not_null</code>) · ไม่ซ้ำ (<code>unique</code>) · ค่าอยู่ในชุดที่คาด (<code>accepted_values</code>) · บิลทุกใบมีสาขาที่มีอยู่จริง (<code>relationships</code>)</p></div>
+    <div class="aerow"><i class="dc-k">4</i><div class="sk"><b>ทิ้งร่องรอย</b><span class="en">Paper trail</span><p>ใครแก้อะไร · คอลัมน์หมายถึงอะไร · ตัวเลขมาจากไหน</p></div><div class="from"><i>08</i><span>Git + lineage</span></div><p class="dc-ex"><b>ร้านยา:</b> AI ร่างคำอธิบายว่า "amount = ยอดขาย" คนแก้ให้ถูก: "ก่อนหักคืนสินค้า รวม VAT"</p></div>
+    <div class="aerow"><i class="dc-k">5</i><div class="sk"><b>ให้ระบบรันเอง</b><span class="en">Pipeline that runs itself</span><p>โหลด → สร้าง model → ทดสอบ → อัปเดต dashboard ตามเวลา</p></div><div class="from"><i>08</i><span>สคริปต์ → ตั้งเวลา</span></div><p class="dc-ex"><b>ร้านยา:</b> ทุกคืน <code>clean_sales.py</code> รันเอง ถ้าการตรวจไม่ผ่าน ตัวเลขจะไม่ขึ้น dashboard และมีแจ้งเตือน</p></div>
+    <div class="aerow go"><i class="dc-k">6</i><div class="sk"><b>ออกแบบจากการตัดสินใจ</b><span class="en">Business layer</span><p>ตารางชั้นบนออกแบบด้วยสี่คำถามด้านล่าง</p></div><div class="from"><span>Gold</span></div><p class="dc-ex"><b>ร้านยา:</b> ผู้จัดการเขตใช้ตัดสินใจโยกสต๊อกระหว่างสาขา จึงต้องแยกตามสาขา สัปดาห์ และกลุ่มสินค้า</p></div>
+  </div>
+  <div class="q4">
+    <div><p class="qq">ใคร<span class="en"> · Who</span></p><p>คนคนเดียวที่ใช้ตารางนี้ เช่น ผู้จัดการเขต</p></div>
+    <div><p class="qq">ตัดสินใจอะไร<span class="en"> · What decision</span></p><p>โยกสต๊อกสาขาไหนสัปดาห์หน้า</p></div>
+    <div><p class="qq">หนึ่งแถวคืออะไร<span class="en"> · One row</span></p><p>หนึ่งสาขา × หนึ่งสัปดาห์ × หนึ่งกลุ่มสินค้า</p></div>
+    <div><p class="qq">ใครเถียง<span class="en"> · Who argues</span></p><p>ฝ่ายขายกับบัญชีนับยาคืนต่างกัน ต้องตกลงก่อนสร้าง</p></div>
+  </div>
+  <div class="start"><span class="ms" aria-hidden="true">flag</span><p><b>เริ่มสัปดาห์นี้: definition check กับ "ยอดขาย"</b> — นับอะไร ไม่นับอะไร ใช้วันที่ไหน ใครรับรอง แล้วถามฝ่ายขายและบัญชีด้วยสี่ข้อเดียวกัน<span class="en">Run a four-question definition check on one metric you already report.</span></p></div>
+</section>
+</section>
+ <div class="th8cta"><div><b>KPI ที่ผู้บริหารดูบ่อยที่สุดของคุณ ตอบได้ไหมว่าผ่านการล้างอะไรมา และอยู่ชั้นไหน?</b><small>เริ่มด้วยกัน: เลือก KPI หนึ่งตัว วาด lineage ใส่ 8 ขั้นล้างข้อมูลในชั้นที่ถูก · Pick one KPI, map its lineage, clean it in the right layer</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "How Data Lineage Works" (ผู้เขียนไม่ระบุ) และเพิ่มแนวคิดจาก "Data Cleaning, Step by Step" โดย Sohan Sethi (ส่วนท้ายหน้าทำตามเลย์เอาต์และสีเต็มหน้าของภาพนั้น) · ภาพต้นฉบับใช้ 1,200 / 200 / 50 / 950 EUR ฉบับนี้แสดงเป็นเงินบาทตัวอย่าง (คูณ 100 ให้อ่านง่าย ไม่ใช่อัตราแลกเปลี่ยนจริง) ส่วน "120,000" ข้อความ, INV-77 และ 75,000 เป็นตัวอย่างสมมติ · ส่วน "Analytics engineering 11 คำ" สรุปจากคลิป "Give Me 17 Minutes and I'll Teach You Analytics Engineering" โดย Lorenzo (Lore So What) ตัวเลขในส่วนนี้เป็นตัวอย่างสมมติ · ส่วน "Ontology อยู่ตรงไหน" และ "ออกแบบ Ontology อย่างไร" เป็นความเห็นของผู้ทำฉบับนี้ ไม่อยู่ในภาพหรือคลิปต้นฉบับ · วง 11 คำทำตามภาพสรุปในคลิปเดียวกัน จัดกลุ่ม 4 · 2 · 3 ตามที่ผู้พูดเรียง · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

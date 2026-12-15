@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-04
 type: infographic
 tags: [#ontology, #semantic-layer, #agentic-AI, #knowledge-graph]
-related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]]
+related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-13-nvidia-auto-ontology-hands-on]]
 ---
 
 # AI agent ตอบผิดเพราะขาด context สามชั้น — ความหมาย ความเชื่อถือ ขั้นตอน
@@ -96,6 +96,7 @@ related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shar
 - [[2026-12-03-ontology-connective-tissue-agentic-ai]] — ontology ตอบสี่คำถาม มีอะไร หมายถึงอะไร ต่อกันอย่างไร ทำอะไรได้ ภาพนี้ใช้สามข้อหลังเป็นสามชั้น
 - [[2026-12-03-shared-enterprise-ontology-agents]] — ความหมายร่วมมีเจ้าของและเวอร์ชัน คือชั้น trust ในภาพนี้
 - [[2026-12-03-ontology-knowledge-layer-answer-path]] — แยกทางตอบตามชนิดคำถาม ชั้น meaning ในภาพนี้คือทางของคำถามตัวเลข
+- [[2026-12-13-nvidia-auto-ontology-hands-on]] — agent ตอบผิดเพราะขาดบริบทสามชั้น (กล่าวถึง Auto Ontology)
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

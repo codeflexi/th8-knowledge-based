@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIP SaaS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: portrait 800x1000 light lavender; header: tombstone "RIP SaaS" left, huge "RIP SaaS" (SaaS purple), subtitle with highlighted "digital workforce"; row "SaaS (Then)": label panel + 4 numbered steps with mock cards (app grid, form, stacked windows, bar chart); row "AaaS": purple-tinted panel + 4 steps (quote, hub of tools, checklist, two result cards); comparison table 5 rows (icon + label | SaaS | AaaS purple header); "Key Benefits of AaaS" row with 5 icons; purple closing band with infinity icon. Product logos and author watermark not reproduced */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background:#ffffff; color:#121212; font-family: 'Google Sans', 'Prompt', system-ui, sans-serif; font-size: 15px; line-height: 1.45;
+  padding: 26px max(14px, env(safe-area-inset-right, 0px)) 36px max(14px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 14px; max-width: 1100px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .8; line-height: 1.3; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+
+/* header */
+.hd { display:grid; grid-template-columns: 170px 1fr; gap:18px; align-items:center; }
+.tomb { background:#efefef; border:3px solid #d0d0d0; border-radius:80px 80px 10px 10px; padding:34px 10px 26px; text-align:center; font-weight:900; font-size:30px; line-height:1.05; color:#55595f; box-shadow: 0 10px 0 -4px #d7262e; }
+.tomb .en { font-size:12px; font-weight:600; margin-top:6px; }
+.tt { font-size:84px; font-weight:900; line-height:1; letter-spacing:-.01em; } .tt b { color:#d7262e; }
+.tt .en { font-size:15px; font-weight:600; letter-spacing:.04em; margin-top:4px; }
+.sub { font-size:22px; font-weight:700; margin-top:8px; } .sub mark { background:#fdeced; color:#d7262e; border-radius:8px; padding:0 8px; font-style:italic; } .sub .en { font-size:15px; font-weight:500; }
+/* rows */
+.row { display:grid; grid-template-columns: 190px repeat(4, minmax(0,1fr)); gap:12px; border:2px solid #e2e2e2; background:#ffffff; border-radius:18px; padding:14px; align-items:start; }
+.row.ag { background:#fafafa; border-color:#e2e2e2; }
+.lbl { border-right:2px solid #e2e2e2; padding-right:10px; align-self:stretch; display:grid; align-content:center; gap:6px; }
+.lbl h2 { font-size:22px; font-weight:900; line-height:1.15; } .lbl h2 .en { font-size:13px; font-weight:700; }
+.row.ag .lbl h2 { color:#d7262e; }
+.lbl p { font-size:14px; } .lbl p .en { font-size:12px; }
+.stp { display:grid; gap:8px; }
+.sn { display:grid; grid-template-columns: 26px 1fr; gap:6px; align-items:start; font-weight:800; font-size:14.5px; line-height:1.2; }
+.sn i { font-style:normal; width:26px; height:26px; border-radius:50%; background:#d7262e; color:#ffffff; display:grid; place-content:center; font-size:14px; }
+.sn .en { font-size:11.5px; font-weight:600; }
+.mk { border:1.5px solid #e2e2e2; border-radius:12px; background:#fafafa; padding:10px; min-height:96px; display:grid; gap:6px; align-content:center; }
+.apps { grid-template-columns: 1fr 1fr; justify-items:center; } .apps .ms { font-size:30px; color:#55595f; }
+.ln { height:12px; border-radius:6px; background:#efefef; } .ln.on { border:2px solid #d7262e; background:#ffffff; height:16px; }
+.win { border:1.5px solid #e2e2e2; border-radius:6px; height:22px; background:#ffffff; position:relative; } .win::before { content:"• • •"; font-size:9px; color:#d7262e; position:absolute; left:6px; top:3px; }
+.bars { display:flex; gap:5px; align-items:flex-end; height:52px; } .bars span { width:12px; background:#d7262e; border-radius:3px 3px 0 0; opacity:.85; }
+.qt { font-style:italic; font-size:13.5px; font-weight:600; } .qt .en { font-size:11.5px; }
+.hub { display:grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 28px); gap:4px; justify-items:center; align-items:center; }
+.hub .ms { font-size:22px; color:#55595f; } .hub .c { grid-area: 2 / 2; width:44px; height:44px; border-radius:50%; border:2px solid #d7262e; display:grid; place-content:center; background:#ffffff; } .hub .c .ms { color:#d7262e; }
+.chk { display:grid; gap:5px; } .chk p { background:#ffffff; border:1px solid #e2e2e2; border-radius:8px; padding:4px 6px; font-size:12.5px; display:grid; grid-template-columns: 20px 1fr; gap:4px; } .chk .ms { font-size:18px; color:#d7262e; } .chk .en { font-size:10.5px; }
+.res { display:grid; gap:6px; } .res p { background:#f4f4f5; border:1.5px solid #121212; border-radius:10px; padding:6px 8px; display:grid; grid-template-columns: 26px 1fr; gap:6px; align-items:center; font-size:12.5px; } .res .ms { color:#121212; } .res b { font-size:20px; display:block; line-height:1.1; } .res .en { font-size:10.5px; }
+/* table */
+.tb { width:100%; border-collapse:separate; border-spacing:0; font-size:14px; }
+.tb th { padding:10px; font-size:18px; text-align:center; } .tb th .en { font-size:12px; font-weight:600; }
+.tb th.s { background:#efefef; border-radius:12px 12px 0 0; } .tb th.a { background:#d7262e; color:#ffffff; border-radius:12px 12px 0 0; }
+.tb td { padding:8px 10px; border-bottom:1px solid #e2e2e2; vertical-align:top; } .tb td.a { background:#fafafa; } .tb td .en { font-size:11.5px; }
+.tb td.k { font-weight:800; white-space:nowrap; } .tb td.k .ms { color:#55595f; margin-right:6px; }
+/* benefits */
+.bn { display:grid; grid-template-columns: 1.4fr repeat(5, minmax(0,1fr)); gap:10px; border:2px solid #e2e2e2; background:#ffffff; border-radius:18px; padding:12px; align-items:center; }
+.bl { background:#fdeced; border-radius:12px; padding:10px; display:grid; grid-template-columns: 34px 1fr; gap:6px; align-items:center; font-weight:900; font-size:19px; line-height:1.15; } .bl .ms { color:#d7262e; font-size:34px; } .bl .en { font-size:12px; font-weight:700; }
+.bi { text-align:center; font-weight:800; font-size:14px; border-left:1px solid #e2e2e2; padding:0 4px; } .bi .ms { display:block; font-size:36px; color:#d7262e; margin:0 auto 4px; } .bi .en { font-size:11px; font-weight:600; }
+.band { background:#121212; color:#ffffff; border-radius:18px; padding:18px; display:grid; grid-template-columns: 80px 1fr; gap:16px; align-items:center; }
+.band .ms { font-size:64px; } .band p { font-size:26px; font-weight:900; line-height:1.2; } .band mark { background:transparent; color:#f4a4a8; font-style:italic; } .band .en { font-size:14px; font-weight:600; }
+@media (max-width: 900px) {
+  .hd { grid-template-columns: 110px 1fr; } .tomb { font-size:20px; padding:22px 6px 16px; } .tt { font-size:52px; } .sub { font-size:17px; }
+  .row { grid-template-columns: repeat(2, minmax(0,1fr)); } .lbl { grid-column: 1 / -1; border-right:0; border-bottom:2px solid #e2e2e2; padding:0 0 8px; }
+  .bn { grid-template-columns: repeat(3, minmax(0,1fr)); } .bl { grid-column: 1 / -1; } .bi { border-left:0; }
+  .band { grid-template-columns: 50px 1fr; } .band .ms { font-size:44px; } .band p { font-size:19px; }
+}
+@media (max-width: 560px) {
+  .hd { grid-template-columns: minmax(0,1fr); } .tomb { max-width:150px; } .tt { font-size:44px; }
+  .row { grid-template-columns: minmax(0,1fr); } .bn { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tb, .tb tbody, .tb tr, .tb td { display:block; width:100%; } .tb thead { display:none; } .tb tr { margin-bottom:10px; } .tb td { border-bottom:0; } .tb td.k { border-top:2px solid #e2e2e2; padding-top:10px; }
+  .tb td.s::before { content:"SaaS · "; font-weight:800; } .tb td.a::before { content:"AaaS · "; font-weight:800; color:#d7262e; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd">
+<div class="tomb">RIP<br>SaaS<span class="en">ป้ายหลุมศพ · tombstone</span></div>
+<div><h1 class="tt">RIP <b>SaaS</b><span class="en">ลาก่อน SaaS · RIP SaaS</span></h1><p class="sub">จากเครื่องมือซอฟต์แวร์ สู่<mark>แรงงานดิจิทัล</mark><span class="en">From software tools to a digital workforce.</span></p></div>
+</header>
+
+<section class="row">
+<div class="lbl"><h2>SaaS (เดิม)<span class="en">SaaS (Then)</span></h2><p>เครื่องมือที่คุณใช้ทำงาน<span class="en">Tools you use to do the work.</span></p></div>
+<div class="stp"><p class="sn"><i>1</i><span>เปิดแอป<span class="en">Open apps</span></span></p><div class="mk apps"><span class="ms" aria-hidden="true">tag</span><span class="ms" aria-hidden="true">cloud</span><span class="ms" aria-hidden="true">description</span><span class="ms" aria-hidden="true">mail</span></div></div>
+<div class="stp"><p class="sn"><i>2</i><span>กรอกข้อมูล<span class="en">Enter data</span></span></p><div class="mk"><span class="ln"></span><span class="ln"></span><span class="ln on"></span></div></div>
+<div class="stp"><p class="sn"><i>3</i><span>สลับแท็บและ sync<span class="en">Switch tabs &amp; sync</span></span></p><div class="mk"><span class="win"></span><span class="win"></span><span class="win"></span></div></div>
+<div class="stp"><p class="sn"><i>4</i><span>ดู dashboard<span class="en">Monitor dashboards</span></span></p><div class="mk"><div class="bars"><span style="height:30%"></span><span style="height:45%"></span><span style="height:60%"></span><span style="height:80%"></span><span style="height:100%"></span></div></div></div>
+</section>
+
+<section class="row ag">
+<div class="lbl"><h2>Agentic-as-a-Service (AaaS)<span class="en">Agentic-as-a-Service (AaaS)</span></h2><p>แรงงานดิจิทัลที่ทำผลลัพธ์ให้คุณ<span class="en">A digital workforce that gets results for you.</span></p></div>
+<div class="stp"><p class="sn"><i>1</i><span>บอกเป้าหมาย<span class="en">Express intent (the goal)</span></span></p><div class="mk"><p class="qt">“หา lead ที่ผ่านเกณฑ์ 100 ราย อัปเดต Salesforce และส่งอีเมลติดตาม”<span class="en">“Find 100 qualified leads, update Salesforce, and send follow-ups.”</span></p></div></div>
+<div class="stp"><p class="sn"><i>2</i><span>agent ประสานงาน<span class="en">Agents coordinate the work</span></span></p><div class="mk"><div class="hub"><span class="ms" aria-hidden="true">tag</span><span></span><span class="ms" aria-hidden="true">cloud</span><span></span><span class="c"><span class="ms" aria-hidden="true">smart_toy</span></span><span></span><span class="ms" aria-hidden="true">description</span><span></span><span class="ms" aria-hidden="true">bolt</span></div></div></div>
+<div class="stp"><p class="sn"><i>3</i><span>ลงมือเอง<span class="en">Autonomous execution</span></span></p><div class="chk"><p><span class="ms" aria-hidden="true">check_box</span><span>หาและเติมข้อมูล lead<span class="en">Find &amp; enrich leads</span></span></p><p><span class="ms" aria-hidden="true">check_box</span><span>อัปเดต CRM<span class="en">Update CRM</span></span></p><p><span class="ms" aria-hidden="true">check_box</span><span>ส่งอีเมลเฉพาะบุคคล<span class="en">Send personalized emails</span></span></p><p><span class="ms" aria-hidden="true">check_box</span><span>นัดติดตาม<span class="en">Schedule follow-ups</span></span></p></div></div>
+<div class="stp"><p class="sn"><i>4</i><span>ได้ผลที่วัดได้<span class="en">Receive measurable results</span></span></p><div class="res"><p><span class="ms" aria-hidden="true">trending_up</span><span><b>+100</b>lead ที่ผ่านเกณฑ์<span class="en">qualified leads</span></span></p><p><span class="ms" aria-hidden="true">calendar_month</span><span><b>32</b>นัดประชุม<span class="en">meetings booked</span></span></p></div></div>
+</section>
+
+<table class="tb"><thead><tr><th></th><th class="s">SaaS (แบบเดิม)<span class="en">SaaS (Traditional)</span></th><th class="a">AaaS (agentic)<span class="en">AaaS (Agentic)</span></th></tr></thead><tbody>
+<tr><td class="k"><span class="ms" aria-hidden="true">settings</span>บทบาท<span class="en">Role</span></td><td class="s">เครื่องมือซอฟต์แวร์<span class="en">Software tools</span></td><td class="a">AI agent ที่ส่งผลลัพธ์<span class="en">AI agents that deliver outcomes</span></td></tr>
+<tr><td class="k"><span class="ms" aria-hidden="true">person</span>ใครทำงาน<span class="en">Who works</span></td><td class="s">คน (คุณและทีม)<span class="en">Humans (you and your team)</span></td><td class="a">agent อิสระ (แรงงาน AI)<span class="en">Autonomous agents (AI workforce)</span></td></tr>
+<tr><td class="k"><span class="ms" aria-hidden="true">account_tree</span>ทำงานอย่างไร<span class="en">How it works</span></td><td class="s">คุณใช้เครื่องมือและ workflow เอง<span class="en">You manually operate tools and workflows</span></td><td class="a">คุณตั้งเป้า agent วางแผน ใช้เครื่องมือ และลงมือ<span class="en">You set the goal, agents plan, use tools, and execute</span></td></tr>
+<tr><td class="k"><span class="ms" aria-hidden="true">database</span>ราคา<span class="en">Pricing</span></td><td class="s">ต่อที่นั่ง / ต่อผู้ใช้ (เช่น $10–$100+/เดือน)<span class="en">Per seat / per user (e.g., $10–$100+/mo)</span></td><td class="a">ต่อผลลัพธ์ / ต่องาน (เช่น ต่อ lead รายงาน ดีล)<span class="en">Per outcome / per task (e.g., per lead, report, deal)</span></td></tr>
+<tr><td class="k"><span class="ms" aria-hidden="true">bar_chart</span>ผลลัพธ์<span class="en">Outcome</span></td><td class="s">ผลิตภาพสูงขึ้น (คุณยังทำงานเอง)<span class="en">Higher productivity (you still do the work)</span></td><td class="a">ผลทางธุรกิจ (งานเสร็จให้คุณ)<span class="en">Business results (the work gets done for you)</span></td></tr>
+</tbody></table>
+
+<section class="bn">
+<div class="bl"><span class="ms" aria-hidden="true">bolt</span><span>ประโยชน์หลักของ AaaS<span class="en">Key Benefits of AaaS</span></span></div>
+<p class="bi"><span class="ms" aria-hidden="true">track_changes</span>เน้นผลลัพธ์<span class="en">Outcome-driven</span></p>
+<p class="bi"><span class="ms" aria-hidden="true">stacks</span>อัตโนมัติครบทาง<span class="en">End-to-end automation</span></p>
+<p class="bi"><span class="ms" aria-hidden="true">schedule</span>ประหยัดชั่วโมงทุกสัปดาห์<span class="en">Saves hours weekly</span></p>
+<p class="bi"><span class="ms" aria-hidden="true">signal_cellular_alt</span>ขยายได้โดยไม่จ้างเพิ่ม<span class="en">Scales without hiring</span></p>
+<p class="bi"><span class="ms" aria-hidden="true">diamond</span>ROI สูงขึ้น<span class="en">Higher ROI</span></p>
+</section>
+
+<section class="band"><span class="ms" aria-hidden="true">all_inclusive</span><p>ซอฟต์แวร์รุ่นต่อไปไม่ใช่เครื่องมือ แต่เป็น<mark>แรงงานดิจิทัล</mark><span class="en">The next generation of software is not a tool — it’s a digital workforce.</span></p></section>
+ <div class="th8cta"><div><b>ถ้าจะซื้องานจาก agent แบบจ่ายต่อผลลัพธ์ ทีมคุณนิยามคำว่า “เสร็จ” ได้แล้วหรือยัง?</b><small>เริ่มด้วยกัน: เขียนนิยามผลลัพธ์หนึ่งอย่าง ใครตรวจ และเมื่อไรไม่จ่าย · Start by defining one outcome, who checks it, and when you don’t pay</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “RIP SaaS: From software tools to a digital workforce” โดย Anastasiia Shapovalova (ชื่อตามลายน้ำในภาพ) · ไม่ได้นำโลโก้ผลิตภัณฑ์และลายน้ำมาใช้<span class="en">Thai version following the layout of “RIP SaaS: From software tools to a digital workforce” by Anastasiia Shapovalova (name from the image watermark) · product logos and watermark not reproduced</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Anastasiia Shapovalova</p>
+</main>
+
+</body>
+</html>

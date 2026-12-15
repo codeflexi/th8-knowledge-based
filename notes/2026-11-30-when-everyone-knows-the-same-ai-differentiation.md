@@ -141,6 +141,7 @@ tags: [#ai-adoption, #career, #differentiation, #human-skills, #leadership]
 - [[hub-leadership-mindset]]
 
 ---
+- [[2026-12-08-future-of-data-analytics]] — เมื่อทุกคนรู้เครื่องมือเหมือนกัน ความต่างมาจากความรู้ธุรกิจ ซึ่งเป็นข้อสรุปเดียวกัน
 
 ## ภาคผนวก
 

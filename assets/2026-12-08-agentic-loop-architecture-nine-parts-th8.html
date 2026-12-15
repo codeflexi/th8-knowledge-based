@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Agentic Loop Architecture · TH8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 800×980, pale blue with circuit lines at top)
+   header: navy rounded banner "AI Agentic Loop Architecture" (white, "Loop" lighter) + subtitle "Plan → Act → Observe → Reflect → Improve"
+   row: Input bar (person icon) spanning centre
+   grid 3 cols: left rail (yellow-cream "Guardrails and Safety" with shield + 4 checks, dashed connectors to harness)
+     centre: big blue-bordered box "9 Agent Harness: you own the loop" — Perception bar; left column Memory / Planning(Plan tag) / Instructions;
+       right: Supervisor agent (Reflect tag) → 3 agent cards (research/analysis/reviewer) → Action layer (Observe tag)
+     right column: LLM providers (logos → text chips) → 4 AI gateway → 5 Inference economics → 1 Agentic loop (red border) → Goal achieved? (trophy) → Output (green)
+   under centre: 2 MCP (Act tag) with 6 tool icons · 8 Observability with 5 tool chips · right: 6 Evals with 4 chips
+   footer navy band: author name + roles + 5 icon skills + script tagline (photo not reproduced)
+   numbers are white-on-blue circles (1 is red); phase tags are red pills */
+:root { --navy:#121212; --blue:#121212; --lb:#f6f6f6; --bd:#cfcfcf; --ink:#121212; --muted:#5b5b5b; --red:#d7262e; --yel:#fbf1e1; --ybd:#b26a00; --grn:#b26a00; --gf:#fbf1e1 }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; background:#ffffff; color:var(--ink); font:12.5px/1.25 'Google Sans','Prompt',system-ui,sans-serif }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:24px; line-height:1; display:inline-block; white-space:nowrap; font-feature-settings:'liga'; flex:none }
+.th { display:block; font-size:.86em; font-weight:400; color:var(--muted) }
+.page { max-width:1060px; margin:0 auto; padding:12px 12px 0 }
+.hdr { background:var(--navy); color:#fff; border-radius:22px; padding:12px 18px; text-align:center; width:min(760px,100%); margin:0 auto }
+.hdr h1 { margin:0; font-size:clamp(22px,3.6vw,36px); font-weight:800 } .hdr h1 span { font-weight:400; opacity:.85 }
+.hdr p { margin:4px 0 0; font-size:clamp(14px,2vw,19px); font-weight:600 } .hdr .th { color:rgba(255,255,255,.75) }
+.inp { margin:10px auto; width:min(640px,100%); background:#fff; border:1.5px solid var(--bd); border-radius:8px; padding:6px 12px; display:flex; gap:8px; align-items:center; font-weight:600; font-size:14px }
+.grid { display:grid; grid-template-columns:130px minmax(0,1fr) 240px; gap:10px; align-items:start }
+.rail { background:var(--yel); border:1.5px solid var(--ybd); border-radius:12px; padding:12px 10px; display:grid; gap:12px; align-self:stretch; align-content:start }
+.rail .sh { display:grid; justify-items:center; text-align:center; font-weight:800; font-size:15px } .rail .sh .ms { font-size:46px; color:var(--blue) }
+.rail div.c { display:grid; grid-template-columns:22px minmax(0,1fr); gap:6px; font-size:13.5px } .rail .c .ms { color:var(--blue); font-size:20px }
+.no { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; font-size:14px; flex:none }
+.no.r { background:var(--red) }
+.tg { background:var(--red); color:#fff; border-radius:8px; padding:2px 10px; font-weight:700; font-size:12.5px; position:absolute; right:8px; top:-10px }
+.box { background:#fff; border:1.5px solid var(--bd); border-radius:10px; padding:8px 10px; position:relative }
+.box b { font-size:14px } .box p { margin:2px 0 0; font-size:12.5px; color:var(--muted) }
+.hz { border:2.5px solid var(--blue); background:var(--lb); border-radius:14px; padding:10px; display:grid; gap:8px }
+.hz > .t { display:flex; gap:8px; align-items:center; font-weight:800; font-size:16px }
+.hin { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:8px }
+.col { display:grid; gap:8px; align-content:start }
+.ic { display:grid; grid-template-columns:30px minmax(0,1fr); gap:8px; align-items:start } .ic > .ms { color:var(--blue); font-size:28px }
+.ags { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
+.ag { background:#fff; border:1.5px solid var(--bd); border-radius:8px; text-align:center; padding:6px 4px; font-weight:700; font-size:13px }
+.ag .ms { color:var(--blue) } .ag small { display:block; font-weight:400; color:var(--muted) }
+.right { display:grid; gap:8px }
+.chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px }
+.chips span { border:1.5px solid var(--bd); background:#fff; border-radius:999px; padding:2px 9px; font-weight:700; font-size:12.5px }
+.goal { background:var(--gf); border:1.5px solid var(--grn) } .goal .ms { color:#b26a00 }
+.outp { background:var(--gf); border:1.5px solid var(--grn) } .outp .ms { color:var(--grn) }
+.red { border:2px solid var(--red) }
+.lbl { text-align:center; font-size:12px; color:var(--muted) }
+.low { display:grid; grid-template-columns:130px minmax(0,1fr) 240px; gap:10px; margin-top:10px }
+.tools { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:6px }
+.tools span { background:#fff; border:1.5px solid var(--bd); border-radius:8px; display:grid; justify-items:center; padding:4px 2px; font-size:12px; font-weight:600 } .tools .ms { color:var(--blue) }
+.ft { margin-top:12px; background:var(--navy); color:#fff; padding:14px 16px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto; gap:14px; align-items:center }
+.ft b { font-size:26px; display:block } .ft small { font-size:12.5px; color:rgba(255,255,255,.75) }
+.sk { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; text-align:center; font-size:12px } .sk span { border-left:1px solid #3a3a3a; padding:0 4px; display:grid; justify-items:center; gap:2px } .sk .ms { color:#ff9a9f; font-size:28px }
+.ft em { font-family:'Brush Script MT',cursive; font-size:22px; font-style:italic; color:#ff9a9f; line-height:1.1 }
+.credit { font-size:11.5px; color:var(--muted); text-align:center; margin:10px auto }
+@media (max-width:880px) { .grid, .low { grid-template-columns:minmax(0,1fr) } .low > .sp { display:none } .ft { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:560px) { .hin { grid-template-columns:minmax(0,1fr) } .tools { grid-template-columns:repeat(3,minmax(0,1fr)) } .sk { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+
+.rail .sh .ms, .rail .c .ms { color:#d7262e } .no { background:#121212 } .hz { border-color:#121212 }
+
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta a .ms { font-size:20px; color:#fff }
+.th8s { width:100%; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="page">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+ <div class="hdr"><h1>AI Agentic <span>Loop</span> Architecture</h1><p>Plan → Act → Observe → Reflect → Improve<span class="th">วางแผน → ลงมือ → ดูผล → ทบทวน → ปรับปรุง</span></p></div>
+ <div class="inp"><span class="ms" aria-hidden="true">person</span><span>Input: user text, API calls, sensor data, events, triggers<span class="th">ข้อมูลเข้า: ข้อความผู้ใช้ การเรียก API ข้อมูลเซ็นเซอร์ เหตุการณ์ ตัวกระตุ้น</span></span></div>
+ <div class="grid">
+  <aside class="rail"><div class="sh"><span class="ms" aria-hidden="true">verified_user</span>Guardrails and Safety<span class="th">รั้วและความปลอดภัย</span></div>
+   <div class="c"><span class="ms" aria-hidden="true">check_circle</span><span>Permissions<span class="th">สิทธิ์</span></span></div><div class="c"><span class="ms" aria-hidden="true">check_circle</span><span>Content filters<span class="th">ตัวกรองเนื้อหา</span></span></div><div class="c"><span class="ms" aria-hidden="true">check_circle</span><span>Rate limits<span class="th">จำกัดอัตรา</span></span></div><div class="c"><span class="ms" aria-hidden="true">check_circle</span><span>Human in the loop<span class="th">มีคนในวง</span></span></div></aside>
+  <div class="hz"><div class="t"><span class="no">9</span>Agent Harness: you own the loop<span class="th" style="display:inline;margin-left:6px">คุณเป็นเจ้าของวง</span></div>
+   <div class="box ic"><span class="ms" aria-hidden="true">psychology</span><span><b>Perception layer:</b> parse, classify, normalise input<span class="th">ชั้นรับรู้: แยกแยะ จัดประเภท ปรับรูปแบบข้อมูลเข้า</span></span></div>
+   <div class="hin">
+    <div class="col">
+     <div class="box ic"><span class="ms" aria-hidden="true">database</span><span><b>Memory</b><p>short-term: working state, conversation · long-term: vectors, lessons learned</p><span class="th">ความจำระยะสั้นและยาว</span></span></div>
+     <div class="box ic"><span class="tg">Plan</span><span class="ms" aria-hidden="true">checklist</span><span><b>Planning</b><p>goal into sub-tasks: step 1, 2, 3; re-plans on failure</p><span class="th">แตกเป้าเป็นงานย่อย พลาดก็วางแผนใหม่</span></span></div>
+     <div class="box ic"><span class="ms" aria-hidden="true">description</span><span><b>Instructions</b><p>prompt templates, AGENTS.md, skills, versioned</p><span class="th">คำสั่ง แม่แบบ skills มีเวอร์ชัน</span></span></div>
+    </div>
+    <div class="col">
+     <div class="box ic"><span class="tg">Reflect</span><span class="ms" aria-hidden="true">smart_toy</span><span><b>Supervisor agent: reasoning engine</b><p>drives the loop, reflects on results, repeats until the goal check passes or a budget runs out, delegates to agents, merges results</p><span class="th">ขับวง ทบทวนผล วนจนตรวจผ่านหรืองบหมด แจกงานและรวมผล</span></span></div>
+     <div style="display:flex;gap:6px;align-items:center"><span class="no">3</span><div class="ags" style="flex:1"><div class="ag"><span class="ms" aria-hidden="true">search</span>Agent 1<small>research · ค้นข้อมูล</small></div><div class="ag"><span class="ms" aria-hidden="true">bar_chart</span>Agent 2<small>analysis · วิเคราะห์</small></div><div class="ag"><span class="ms" aria-hidden="true">check_circle</span>Agent 3<small>reviewer · ตรวจทาน</small></div></div></div>
+     <div class="box ic"><span class="tg" style="top:auto;bottom:-10px">Observe</span><span class="ms" aria-hidden="true">settings</span><span><b>Action layer: tool execution</b><p>action policy checks every call: allow-list, arguments, clearance; irreversible writes need approval; sandboxed; results go back up</p><span class="th">ตรวจนโยบายทุกคำสั่ง การเขียนที่ย้อนไม่ได้ต้องอนุมัติ ทำใน sandbox ผลส่งกลับขึ้นไป</span></span></div>
+    </div>
+   </div>
+  </div>
+  <div class="right">
+   <div class="box"><b>LLM providers<span class="th">ผู้ให้บริการโมเดล</span></b><div class="chips"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>Mistral</span></div></div>
+   <div class="box ic"><span class="ms" aria-hidden="true">cloud</span><span><b><span class="no">4</span> AI gateway</b><p>auth, routing, cache, rate limits, logs</p><span class="th">ยืนยันตัวตน เลือกเส้นทาง แคช จำกัดอัตรา log</span></span></div>
+   <div class="box ic"><span class="ms" aria-hidden="true">trending_up</span><span><b><span class="no">5</span> Inference economics</b><p>tokens, caching, model choice, budgets</p><span class="th">token แคช เลือกโมเดล งบ</span></span></div>
+   <div class="box red"><b><span class="no r">1</span> Agentic loop</b><p>no: loop back<span class="th">ไม่ผ่าน: วนกลับ</span></p></div>
+   <div class="box ic goal"><span class="ms" aria-hidden="true">emoji_events</span><span><b>Goal achieved?</b><p>the harness's verifier: tests, schemas, criteria</p><span class="th">ตัวตรวจของ harness: test schema เกณฑ์</span></span></div>
+   <p class="lbl">yes · ผ่าน</p>
+   <div class="box ic outp"><span class="ms" aria-hidden="true">check_circle</span><span><b>Output</b><p>(after output guardrails)</p><span class="th">ผลลัพธ์ หลังผ่านด่านขาออก</span></span></div>
+   <p class="lbl">tests and gates changes · ทดสอบและกั้นทุกการเปลี่ยน</p>
+  </div>
+ </div>
+ <div class="low">
+  <div class="sp"></div>
+  <div style="display:grid;gap:10px">
+   <div class="box"><span class="tg">Act</span><b><span class="no">2</span> MCP: one protocol to every tool<span class="th">โปรโตคอลเดียวไปทุกเครื่องมือ</span></b><div class="tools"><span><span class="ms" aria-hidden="true">cloud</span>APIs</span><span><span class="ms" aria-hidden="true">code</span>Code exec</span><span><span class="ms" aria-hidden="true">database</span>Databases</span><span><span class="ms" aria-hidden="true">folder</span>Files</span><span><span class="ms" aria-hidden="true">hub</span>GitHub</span><span><span class="ms" aria-hidden="true">mail</span>Email</span></div></div>
+   <div class="box ic"><span class="ms" aria-hidden="true">bar_chart</span><span><b><span class="no">8</span> Observability</b><p>traces, logs, metrics, cost and latency from every step; feeds evals, cost reports and the audit trail</p><span class="th">trace log metric ต้นทุน เวลา ทุกขั้น ป้อน evals รายงานต้นทุน และ audit</span><div class="chips"><span>Langfuse</span><span>LangSmith</span><span>OpenObserve</span><span>Datadog</span><span>OpenTelemetry</span></div></span></div>
+  </div>
+  <div class="box ic"><span class="ms" aria-hidden="true">assignment</span><span><b><span class="no">6</span> Evals</b><div class="chips"><span>Braintrust</span><span>promptfoo</span><span>DeepEval</span><span>Inspect</span></div><p>test suites + scored traces; gate every release</p><span class="th">ชุดทดสอบ + trace ที่ให้คะแนน กั้นทุกการปล่อย</span></span></div>
+ </div>
+ <div class="ft"><div><b>Mihir Jha</b><small>Cloud &amp; AI Engineering | Cloud Architect | AI Systems Architecture | Technical Author</small></div>
+  <div class="sk"><span><span class="ms" aria-hidden="true">cloud</span>Cloud Architecture</span><span><span class="ms" aria-hidden="true">psychology</span>Generative AI &amp; LLMs</span><span><span class="ms" aria-hidden="true">database</span>RAG</span><span><span class="ms" aria-hidden="true">hub</span>Agentic AI &amp; Multi-Agent</span><span><span class="ms" aria-hidden="true">all_inclusive</span>MLOps</span></div>
+  <em>Design, Build, Scale, with AI.</em></div>
+ <div class="th8cta"><div><b>agent ของคุณ ใครตัดสินว่างานเสร็จ: โมเดลเอง หรือตัวตรวจที่คุณเขียน?</b><small>ไล่สามคำถาม: อะไรตัดสินว่าจบ · อะไรย้อนไม่ได้ · ต้นทุนต่องาน · Who decides done?</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย–อังกฤษ ตามโครงและสีของภาพ "AI Agentic Loop Architecture" โดย Mihir Jha · โลโก้ผู้ให้บริการและรูปผู้เขียนแทนด้วยข้อความ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Mihir Jha</p>
+</main>
+
+</body>
+</html>

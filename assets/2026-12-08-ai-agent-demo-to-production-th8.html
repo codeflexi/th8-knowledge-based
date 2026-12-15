@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI agent จาก demo ถึง production · รวม 4 ภาพ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: combined page of four replicas, each kept as its own section in source order of the story:
+   s1 "What is AI-DLC and why it matters" (Jason Moccia) · s2 "The Anatomy of an AI Agent" (author not named) ·
+   s3 8-layer production AI agent stack (author not named) · s4 "AgenticRAG: Multi-Tenant AI Customer Support Platform" (author not named).
+   Added by us: hero, 4-step route map with anchors, cross-reference table (marked ความเห็น), part bands between sections. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --ink:#121212; --red:#d7262e; --rt:#fdeced; --mut:#5b5b5b; --rule:#e2e2e2; --paper:#fafafa; --amb:#b26a00; }
+body { background:#ffffff; color: var(--ink); }
+main.wrap { max-width: 1400px; gap: 26px; }
+.part { margin: 0 auto; width: 100%; padding: 8px 0 4px; }
+.hero h1 { font-size: 42px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero h1 .en { font-size: 17px; font-weight: 600; color: var(--mut); opacity: 1; margin-top: 8px; letter-spacing: .02em; }
+.hero p { margin-top: 10px; font-size: 16px; max-width: 900px; }
+.hero p .en { color: var(--mut); opacity: 1; }
+.route { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr; align-items: stretch; }
+.route a { display: grid; gap: 4px; align-content: start; text-decoration: none; color: var(--ink); border: 1.5px solid var(--rule); border-radius: 14px; padding: 14px; background: #ffffff; }
+.route a:hover { border-color: var(--red); }
+.route a.core { border: 2px solid var(--red); background: var(--rt); }
+.route .no { font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .06em; }
+.route .ms { font-size: 28px; }
+.route b { font-size: 17px; line-height: 1.25; }
+.route b .en { font-size: 12.5px; font-weight: 400; color: var(--mut); opacity: 1; }
+.route small { font-size: 13px; color: var(--mut); }
+.route .ar { display: grid; place-items: center; color: var(--mut); }
+.xref h2 { font-size: 22px; }
+.xref h2 .en { font-size: 14px; color: var(--mut); opacity: 1; font-weight: 400; }
+.xref .tag { color: var(--amb); margin-left: 6px; font-size: 11.5px; }
+.xt { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+.xt th { text-align: left; font-size: 12.5px; letter-spacing: .04em; color: var(--mut); border-bottom: 2px solid var(--ink); padding: 8px 10px; font-weight: 600; }
+.xt td { border-bottom: 1px solid var(--rule); padding: 8px 10px; vertical-align: top; }
+.xt td:first-child { font-weight: 700; white-space: nowrap; }
+.xt td:first-child b { color: var(--red); margin-right: 6px; }
+.xt .no-x { color: var(--mut); }
+.xt .en { font-size: 12px; color: var(--mut); opacity: 1; }
+.dlc { margin-top: 10px; font-size: 14px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; }
+.dlc .en { color: var(--mut); opacity: 1; }
+.pband { display: flex; gap: 14px; align-items: baseline; border-top: 3px solid var(--ink); padding-top: 12px; margin-top: 18px; }
+.pband .n { font-size: 34px; font-weight: 800; color: var(--red); line-height: 1; }
+.pband h2 { font-size: 22px; }
+.pband h2 .en { font-size: 13.5px; color: var(--mut); opacity: 1; font-weight: 400; }
+.pband p { margin-left: auto; font-size: 13px; color: var(--mut); text-align: right; max-width: 420px; }
+.finale { text-align: center; font-size: 22px; font-weight: 800; border-top: 3px solid var(--ink); padding-top: 18px; }
+.finale .en { font-size: 14.5px; font-weight: 400; color: var(--mut); opacity: 1; margin-top: 4px; }
+@media (max-width: 1000px) {
+  .route { grid-template-columns: 1fr; gap: 6px; }
+  .route .ar .ms { transform: rotate(90deg); }
+  .hero h1 { font-size: 28px; }
+  .pband { flex-wrap: wrap; } .pband p { margin-left: 0; text-align: left; }
+  .xt, .xt tbody, .xt tr, .xt td { display: block; width: 100%; }
+  .xt thead { display: none; }
+  .xt tr { border-bottom: 1px solid var(--rule); padding: 6px 0; }
+  .xt td { border: none; padding: 3px 0; }
+  .xt td[data-h]::before { content: attr(data-h) " · "; color: var(--mut); font-size: 12px; }
+}
+/* ai-dlc-why-it-matters */
+#s1 { --nv:#121212; --bl:#121212; --blt:#f4f4f5; --gt:#fdeced; --pt:#fbf1e1; --vt:#efefef; --yt:#fafafa; --rx:#d7262e; --gc:#121212; --mu:#5b5b5b; --ln:#e2e2e2; --bg:#ffffff; --wh:#ffffff; }
+#s1 { background: var(--bg); color: var(--nv); }
+#s1 { max-width: 1080px; gap: 18px; }
+#s1 .band { background: var(--bl); color: #ffffff; border-radius: 18px; padding: 26px 28px; text-align: center; }
+#s1 .band h1 { font-size: 36px; font-weight: 800; letter-spacing: .01em; line-height: 1.2; }
+#s1 .band h1 .en { font-size: 16px; letter-spacing: .12em; color: rgba(255,255,255,.85); opacity: 1; margin-top: 6px; }
+#s1 .band p { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,.9); }
+#s1 .panel { background: var(--wh); border: 1.5px solid var(--ln); border-radius: 18px; padding: 18px 20px 20px; }
+#s1 .ph { font-size: 14px; font-weight: 800; letter-spacing: .02em; color: var(--bl); margin-bottom: 14px; display: flex; gap: 8px; align-items: baseline; }
+#s1 .ph .en { display: inline; font-weight: 600; color: var(--mu); opacity: 1; letter-spacing: .08em; font-size: 12px; }
+#s1 .life { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+#s1 .lc { border-radius: 14px; padding: 16px; text-align: center; }
+#s1 .lc .ms { font-size: 36px; color: var(--nv); }
+#s1 .lc h3 { font-size: 19px; margin-top: 6px; }
+#s1 .lc h3 .en { font-size: 12.5px; color: var(--mu); opacity: 1; }
+#s1 .lc p { font-size: 14px; margin-top: 6px; }
+#s1 .lc p .en { color: var(--mu); opacity: 1; }
+#s1 .lc.a { background: var(--blt); }
+#s1 .lc.b { background: var(--gt); }
+#s1 .lc.c { background: var(--pt); }
+#s1 .la { display: grid; place-items: center; color: var(--bl); }
+#s1 .la .ms { font-size: 26px; }
+#s1 .shift { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: stretch; gap: 0; }
+#s1 .sc { border-radius: 14px; padding: 16px 18px; }
+#s1 .sc h3 { font-size: 18px; margin-bottom: 8px; }
+#s1 .sc h3 .en { display: inline; font-size: 13px; color: var(--mu); opacity: 1; margin-left: 6px; }
+#s1 .sc.old { background: var(--pt); }
+#s1 .sc.new { background: var(--gt); }
+#s1 .sc li { list-style: none; display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; font-size: 15px; }
+#s1 .sc ul { margin: 0; padding: 0; }
+#s1 .sc li .ms { font-size: 20px; flex: none; }
+#s1 .sc li .en { color: var(--mu); opacity: 1; font-size: 12.5px; }
+#s1 .old .ms { color: var(--rx); }
+#s1 .new .ms { color: var(--gc); }
+#s1 .sa { display: grid; place-items: center; color: var(--bl); }
+#s1 .sa .ms { font-size: 44px; }
+#s1 .reasons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+#s1 .rc { grid-column: span 2; border-radius: 14px; padding: 14px; display: grid; gap: 8px; align-content: start; }
+#s1 .rc:nth-child(4) { grid-column: 2 / span 2; }
+#s1 .rc:nth-child(5) { grid-column: 4 / span 2; }
+#s1 .rc .no { font-size: 26px; font-weight: 800; color: var(--bl); line-height: 1; }
+#s1 .rc h3 { font-size: 16.5px; line-height: 1.25; }
+#s1 .rc h3 .en { font-size: 12px; color: var(--mu); opacity: 1; }
+#s1 .rc.r1 { background: var(--blt); }
+#s1 .rc.r2 { background: var(--gt); }
+#s1 .rc.r3 { background: var(--vt); }
+#s1 .rc.r4 { background: var(--yt); }
+#s1 .rc.r5 { background: var(--pt); }
+#s1 .viz { background: var(--wh); border-radius: 10px; padding: 10px; font-size: 12.5px; min-height: 92px; display: grid; place-items: center; }
+#s1 .venn { position: relative; width: 230px; height: 128px; }
+#s1 .venn span { position: absolute; width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--nv); display: grid; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.1; }
+#s1 .venn .p { left: 10px; top: 0; place-items: start start; padding: 24px 0 0 12px; background: rgba(45,91,211,.12); }
+#s1 .venn .e { right: 10px; top: 0; place-items: start end; padding: 24px 10px 0 0; background: rgba(46,157,91,.12); }
+#s1 .venn .g { left: 67px; top: 32px; place-items: end center; padding-bottom: 14px; background: rgba(214,69,69,.10); }
+#s1 .cmp { display: flex; align-items: center; gap: 8px; }
+#s1 .cmp div { border: 2px solid var(--nv); border-radius: 8px; padding: 6px 8px; text-align: center; line-height: 1.2; }
+#s1 .cmp div b { display: block; font-size: 13px; }
+#s1 .cmp .big { font-size: 26px; font-weight: 800; color: var(--bl); }
+#s1 .cmp .bolt { border-color: var(--bl); background: var(--blt); }
+#s1 .chain { display: grid; gap: 4px; justify-items: center; }
+#s1 .chain > span:not(.ms) { border: 1.5px solid var(--nv); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+#s1 .chain > span.sh { background: var(--bl); color: #ffffff; border-color: var(--bl); }
+#s1 .chain .ms { font-size: 16px; }
+#s1 .cyc { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+#s1 .cyc > span:not(.ms):not(.back) { border: 1.5px solid var(--nv); border-radius: 8px; padding: 3px 8px; font-weight: 600; }
+#s1 .cyc .ms { font-size: 16px; color: var(--bl); }
+#s1 .cyc .back { flex-basis: 100%; text-align: center; color: var(--mu); font-size: 11.5px; }
+#s1 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+#s1 .split div { border-radius: 8px; padding: 6px 8px; }
+#s1 .split b { display: block; font-size: 11px; letter-spacing: .08em; margin-bottom: 2px; }
+#s1 .split .ai { background: var(--blt); }
+#s1 .split .hu { background: var(--gt); }
+#s1 .split li { font-size: 11.5px; list-style: none; line-height: 1.3; }
+#s1 .split ul { margin: 0; padding: 0; }
+#s1 .rc p { font-size: 13px; }
+#s1 .rc p .en { color: var(--mu); opacity: 1; }
+#s1 .close { text-align: center; font-size: 19px; font-weight: 700; }
+#s1 .close .en { font-size: 14px; font-weight: 400; color: var(--mu); opacity: 1; margin-top: 4px; }
+#s1 .credit { color: var(--mu); }
+@media (max-width: 860px) { #s1 .life, #s1 .shift { grid-template-columns: 1fr; gap: 6px; } #s1 .la .ms, #s1 .sa .ms { transform: rotate(90deg); } #s1 .sa .ms { font-size: 32px; } #s1 .reasons { grid-template-columns: 1fr; } #s1 .rc, #s1 .rc:nth-child(4), #s1 .rc:nth-child(5) { grid-column: 1; } #s1 .band h1 { font-size: 26px; } }
+/* anatomy-of-an-ai-agent */
+#s2 { --ink:#121212; --y:#d7262e; --yt:#fdeced; --gy:#5b5b5b; --ln:#e2e2e2; --bg:#ffffff; --pa:#fafafa; --rd:#d7262e; --rdt:#fdeced; }
+#s2 { background: var(--bg); color: var(--ink); }
+#s2 { max-width: 1180px; gap: 18px; }
+#s2 .top { text-align: center; }
+#s2 .top h1 { font-size: 38px; font-weight: 800; letter-spacing: -.01em; }
+#s2 .top h1 mark { background: var(--y); color: var(--ink); padding: 0 8px; border-radius: 6px; }
+#s2 .top p { color: var(--gy); margin-top: 6px; font-size: 15px; }
+#s2 .mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0; }
+#s2 .an { display: grid; grid-template-columns: 1fr 1.15fr 1fr; grid-template-rows: auto auto auto auto; gap: 14px 20px; align-items: start; }
+#s2 .bx { border: 2px dashed var(--ln); border-radius: 16px; padding: 30px 16px 16px; position: relative; background: var(--bg); }
+#s2 .bx > .tab { position: absolute; top: -14px; left: 16px; background: var(--ink); color: #ffffff; font-weight: 700; font-size: 13px; letter-spacing: .08em; padding: 4px 12px; border-radius: 8px; display: flex; gap: 6px; align-items: center; }
+#s2 .bx > .tab .ms { font-size: 17px; color: var(--y); }
+#s2 .bx > .sub { font-size: 13px; color: var(--gy); margin-bottom: 12px; }
+#s2 .bx > .sub .en { display: inline; margin-left: 4px; }
+#s2 .mem { grid-column: 1; grid-row: 1 / span 2; }
+#s2 .tools { grid-column: 3; grid-row: 1 / span 2; }
+#s2 .loopw { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 12px; justify-items: center; }
+#s2 .gate { grid-column: 1 / -1; grid-row: 5; }
+#s2 .ctx { display: flex; gap: 10px; align-items: center; }
+#s2 .bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; flex: 1; height: 22px; }
+#s2 .bar i { border: 1.5px solid var(--ink); border-radius: 4px; }
+#s2 .bar i.f { background: var(--y); }
+#s2 .lab { font-size: 12.5px; color: var(--gy); }
+#s2 .lab b { color: var(--ink); font-weight: 600; }
+#s2 .arrowline { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--gy); margin: 10px 0; }
+#s2 .arrowline .ms { font-size: 18px; color: var(--ink); }
+#s2 .cyl { display: flex; gap: 12px; align-items: center; }
+#s2 .cyl .db { width: 64px; height: 74px; flex: none; position: relative; border: 2px solid var(--ink); border-top: none; border-radius: 0 0 32px 32px / 0 0 12px 12px; background: var(--yt); margin-top: 12px; }
+#s2 .cyl .db::before { content: ""; position: absolute; left: -2px; right: -2px; top: -12px; height: 24px; border: 2px solid var(--ink); border-radius: 50%; background: var(--y); }
+#s2 .chip { display: inline-block; border: 1.5px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; background: var(--bg); }
+#s2 .chip.y { background: var(--y); }
+#s2 .flow3 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+#s2 .flow3 .chip { font-weight: 600; }
+#s2 .flow3 .ms { font-size: 18px; }
+#s2 .tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+#s2 .tl div { border: 1.5px solid var(--ink); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 13px; font-weight: 600; }
+#s2 .tl .ms { display: block; margin: 0 auto 4px; font-size: 26px; }
+#s2 .tl .en { font-weight: 400; color: var(--gy); opacity: 1; }
+#s2 .code { background: var(--pa); border: 1.5px solid var(--ln); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#s2 .code .ms { font-size: 16px; color: var(--gy); }
+#s2 .edge { font-size: 12.5px; color: var(--gy); display: flex; align-items: center; gap: 6px; border-top: 2px dashed var(--ink); padding-top: 6px; }
+#s2 .edge b { color: var(--ink); font-weight: 700; }
+#s2 .edge .ms { font-size: 18px; color: var(--ink); }
+#s2 .eL { grid-column: 1; grid-row: 3; display: grid; gap: 10px; }
+#s2 .eR { grid-column: 3; grid-row: 3; display: grid; gap: 10px; }
+#s2 .eR .edge { justify-content: flex-end; text-align: right; }
+#s2 .eG { grid-column: 2; grid-row: 4; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 12.5px; color: var(--gy); }
+#s2 .eG::before { content: ""; height: 30px; border-left: 2px dashed var(--ink); }
+#s2 .eG b { color: var(--ink); }
+#s2 .lt { font-weight: 800; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+#s2 .lt .en { display: inline; margin-left: 4px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--gy); opacity: 1; }
+#s2 .ring { position: relative; width: min(100%, 400px); aspect-ratio: 1; }
+#s2 .ring::before { content: ""; position: absolute; inset: 11%; border: 6px solid var(--y); border-radius: 50%; }
+#s2 .core { position: absolute; inset: 34%; border-radius: 50%; background: var(--ink); color: #ffffff; display: grid; place-content: center; text-align: center; font-size: 13px; line-height: 1.25; }
+#s2 .core .ms { font-size: 30px; color: var(--y); margin: 0 auto 2px; }
+#s2 .core .en { color: rgba(255,255,255,.78); opacity: 1; }
+#s2 .st { position: absolute; background: var(--bg); border: 2px solid var(--ink); border-radius: 12px; padding: 6px 10px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.25; width: 40%; }
+#s2 .st .en { font-weight: 400; color: var(--gy); opacity: 1; font-size: 11px; }
+#s2 .st.n { top: 0; left: 30%; background: var(--y); }
+#s2 .st.e { top: 42%; right: 0; width: 28%; }
+#s2 .st.s { bottom: 2%; left: 30%; }
+#s2 .st.w { top: 42%; left: 0; width: 28%; }
+#s2 .st small { display: block; font-size: 11px; font-weight: 400; color: var(--ink); }
+#s2 .dir { position: absolute; font-size: 22px; color: var(--ink); }
+#s2 .dir.ne { top: 17%; right: 17%; transform: rotate(45deg); }
+#s2 .dir.se { bottom: 19%; right: 17%; transform: rotate(135deg); }
+#s2 .dir.sw { bottom: 19%; left: 17%; transform: rotate(225deg); }
+#s2 .dir.nw { top: 17%; left: 17%; transform: rotate(315deg); }
+#s2 .exits { display: grid; gap: 8px; width: 100%; max-width: 400px; }
+#s2 .exits div { display: flex; gap: 8px; align-items: center; font-size: 13px; border: 1.5px solid var(--ink); border-radius: 10px; padding: 7px 10px; }
+#s2 .exits .ms { font-size: 20px; }
+#s2 .exits .en { display: inline; color: var(--gy); opacity: 1; margin-left: 4px; }
+#s2 .pipe { display: grid; grid-template-columns: auto 26px 1fr 26px 1fr 26px 1fr 26px auto; align-items: start; gap: 0 4px; }
+#s2 .pipe .ar { text-align: center; padding-top: 22px; }
+#s2 .pipe .ar .ms { font-size: 22px; }
+#s2 .act, #s2 .run { border: 2px solid var(--ink); border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 14px; text-align: center; margin-top: 6px; }
+#s2 .act .en, #s2 .run .en { font-weight: 400; color: var(--gy); opacity: 1; font-size: 11.5px; }
+#s2 .run { background: var(--y); }
+#s2 .dm { display: grid; justify-items: center; gap: 6px; }
+#s2 .dm .d { width: 58px; height: 58px; transform: rotate(45deg); border: 2px solid var(--ink); background: var(--yt); border-radius: 6px; display: grid; place-items: center; }
+#s2 .dm .d .ms { transform: rotate(-45deg); font-size: 22px; }
+#s2 .dm b { font-size: 13.5px; text-align: center; line-height: 1.25; }
+#s2 .dm b .en { font-weight: 400; color: var(--gy); opacity: 1; font-size: 11.5px; }
+#s2 .dm .rj { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--rd); font-weight: 700; border: 1.5px solid var(--rd); background: var(--rdt); border-radius: 999px; padding: 1px 9px; }
+#s2 .dm .rj .ms { font-size: 15px; }
+#s2 .dm .rjl { font-size: 11.5px; color: var(--gy); text-align: center; }
+#s2 .close { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+#s2 .close p { padding: 12px 14px 0; font-size: 14px; font-weight: 600; }
+#s2 .close p + p { border-left: 1px solid var(--ln); }
+#s2 .close .en { font-weight: 400; color: var(--gy); opacity: 1; }
+#s2 .big { text-align: center; font-size: 22px; font-weight: 800; }
+#s2 .big mark { background: var(--y); padding: 0 6px; border-radius: 4px; color: var(--ink); }
+#s2 .big .en { font-size: 14px; font-weight: 400; color: var(--gy); opacity: 1; margin-top: 4px; }
+#s2 .credit { color: var(--gy); }
+@media (max-width: 1000px) { #s2 .an { grid-template-columns: 1fr; } #s2 .mem, #s2 .tools, #s2 .loopw, #s2 .gate, #s2 .eL, #s2 .eR, #s2 .eG { grid-column: 1; grid-row: auto; } #s2 .loopw { order: -1; } #s2 .eG { display: none; } #s2 .pipe { grid-template-columns: 1fr; gap: 8px; } #s2 .pipe .ar { padding-top: 0; } #s2 .pipe .ar .ms { transform: rotate(90deg); } #s2 .close { grid-template-columns: 1fr; } #s2 .close p + p { border-left: none; } #s2 .top h1 { font-size: 28px; } #s2 .st { font-size: 12px; padding: 4px 6px; } }
+/* ai-agent-eight-layer-stack */
+#s3 { --bg:#ffffff; --pn:#fafafa; --tx:#121212; --mu:#5b5b5b; --ln:#e2e2e2; }
+#s3 { background: var(--bg); color: var(--tx); }
+#s3 { max-width: 1160px; gap: 18px; }
+#s3 .top h1 { font-size: 36px; font-weight: 800; line-height: 1.2; }
+#s3 .top h1 .en { font-size: 16px; color: var(--mu); opacity: 1; letter-spacing: .14em; margin-top: 6px; font-weight: 600; }
+#s3 .top p { color: var(--mu); margin-top: 8px; font-size: 15px; }
+#s3 .mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .06em; }
+#s3 .stack { display: grid; gap: 0; }
+#s3 .ly { display: grid; grid-template-columns: 430px 1fr minmax(0, 420px); align-items: center; height: 82px; }
+#s3 .sl { position: relative; height: 96px; margin-top: -14px; }
+#s3 .sl i { position: absolute; display: block; }
+#s3 .sl .tp { left: 0; right: 0; top: 0; height: 64%; clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); background: color-mix(in srgb, var(--k) 24%, var(--bg)); }
+#s3 .sl .fr { left: 0; width: 88%; top: 64%; height: 22%; background: color-mix(in srgb, var(--k) 70%, var(--bg)); }
+#s3 .sl .sd { left: 88%; width: 12%; top: 0; height: 86%; clip-path: polygon(0 74.4%, 100% 0, 100% 25.6%, 0 100%); background: color-mix(in srgb, var(--k) 50%, var(--bg)); }
+#s3 .sl .nm { position: absolute; left: 13%; top: 22%; font-size: 15px; font-weight: 700; color: var(--tx); }
+#s3 .sl .nm b { color: var(--k); margin-right: 8px; }
+#s3 .ld { display: flex; align-items: center; padding: 0 10px; }
+#s3 .ld::before { content: ""; flex: 1; border-top: 2px dashed var(--k); opacity: .8; }
+#s3 .ld::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--k); }
+#s3 .ds { display: grid; grid-template-columns: 52px 1fr; gap: 0 10px; align-items: baseline; }
+#s3 .ds .n { font-size: 26px; font-weight: 800; color: var(--k); grid-row: 1 / span 2; }
+#s3 .ds h3 { font-size: 16px; font-weight: 700; }
+#s3 .ds h3 .en { display: inline; font-size: 13px; color: var(--mu); opacity: 1; margin-left: 6px; font-weight: 600; letter-spacing: .06em; }
+#s3 .ds p { font-size: 14px; color: var(--tx); opacity: .9; }
+#s3 .ds p .en { color: var(--mu); opacity: 1; }
+#s3 .cap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+#s3 .cap div { border: 1.5px solid var(--ln); border-radius: 14px; padding: 14px 16px; background: var(--pn); }
+#s3 .cap b { font-size: 18px; display: block; }
+#s3 .cap .en { color: var(--mu); opacity: 1; }
+#s3 .credit { color: var(--mu); }
+@media (max-width: 1000px) { #s3 .ly { grid-template-columns: 1fr; height: auto; padding: 10px 0; border-bottom: 1px solid var(--ln); } #s3 .sl { height: 70px; margin-top: 0; max-width: 340px; } #s3 .ld { display: none; } #s3 .cap { grid-template-columns: 1fr; } #s3 .top h1 { font-size: 26px; } }
+/* agenticrag-multi-tenant-support-platform */
+#s4 { --ink:#121212; --bl:#d7262e; --blt:#fdeced; --sl:#5b5b5b; --ln:#e2e2e2; --bg:#ffffff; --pa:#fafafa; --gr:#121212; --grt:#efefef; --am:#b26a00; --amt:#fbf1e1; --gy:#55595f; --gyt:#f4f4f5; }
+#s4 { background: var(--bg); color: var(--ink); }
+#s4 { max-width: 1400px; gap: 18px; }
+#s4 .top { text-align: center; }
+#s4 .top h1 { font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
+#s4 .top h1 b { color: var(--bl); }
+#s4 .top p { color: var(--sl); font-size: 15px; margin-top: 4px; }
+#s4 .arch { display: grid; grid-template-columns: 1fr 30px 1.05fr 30px 1.35fr 30px 1.55fr 30px 1.25fr; column-gap: 0; row-gap: 10px; align-items: stretch; }
+#s4 .hd { grid-row: 2; display: flex; gap: 8px; align-items: flex-start; padding: 0 4px 6px; border-bottom: 2px solid var(--ink); }
+#s4 .hd .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #ffffff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+#s4 .hd h2 { font-size: 13.5px; font-weight: 700; letter-spacing: .04em; line-height: 1.25; }
+#s4 .hd h2 .en { font-size: 11.5px; letter-spacing: .06em; color: var(--sl); opacity: 1; }
+#s4 .hd p { font-size: 12px; color: var(--sl); font-style: italic; }
+#s4 .c1 { grid-column: 1; }
+#s4 .c2 { grid-column: 3; }
+#s4 .c3 { grid-column: 5; }
+#s4 .c4 { grid-column: 7; }
+#s4 .c5 { grid-column: 9; }
+#s4 .k1 { grid-column: 2; }
+#s4 .k2 { grid-column: 4; }
+#s4 .k3 { grid-column: 6; }
+#s4 .k4 { grid-column: 8; }
+#s4 .col { grid-row: 3; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#s4 .box { border: 1.5px dashed var(--ln); border-radius: 14px; padding: 12px 10px; background: var(--pa); }
+#s4 .nd { border: 1.5px solid var(--ln); border-radius: 10px; background: #ffffff; padding: 9px 10px; display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; line-height: 1.3; }
+#s4 .nd .ms { color: var(--bl); font-size: 22px; flex: none; margin-top: 1px; }
+#s4 .nd b { font-weight: 600; display: block; }
+#s4 .nd small { display: block; font-size: 11.5px; color: var(--sl); margin-top: 2px; }
+#s4 .nd .en { font-size: 11.5px; color: var(--sl); opacity: 1; }
+#s4 .nd.big { border-color: var(--bl); border-width: 2px; }
+#s4 .dn { text-align: center; color: var(--sl); font-size: 18px; line-height: 1; height: 14px; }
+#s4 .dn .ms { font-size: 18px; }
+#s4 .who { display: grid; gap: 8px; }
+#s4 .kn { grid-row: 3; display: flex; align-items: center; justify-content: center; color: var(--sl); }
+#s4 .kn .ms { font-size: 24px; }
+#s4 .kn.dual { flex-direction: column; gap: 2px; }
+#s4 .lg { border: 2px solid var(--bl); border-radius: 12px; padding: 8px; background: #ffffff; display: flex; flex-direction: column; gap: 6px; }
+#s4 .lg > .ttl { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; color: var(--bl); }
+#s4 .lg > .ttl .en { display: inline; font-size: 11.5px; color: var(--sl); opacity: 1; margin-left: 4px; font-weight: 400; }
+#s4 .out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#s4 .out > span { border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12.5px; font-weight: 600; border: 1.5px solid; }
+#s4 .out > span .en { font-weight: 400; font-size: 10.5px; }
+#s4 .out .a { color: var(--gr); background: var(--grt); border-color: var(--gr); }
+#s4 .out .c { color: var(--am); background: var(--amt); border-color: var(--am); }
+#s4 .out .x { color: var(--gy); background: var(--gyt); border-color: var(--gy); }
+#s4 .topline { grid-row: 1; grid-column: 3 / 8; display: flex; align-items: center; gap: 8px; color: var(--bl); font-size: 12.5px; font-weight: 600; }
+#s4 .topline::before { content: ""; flex: 1; border-top: 2px solid var(--bl); }
+#s4 .topline::after { content: ""; flex: 1; border-top: 2px solid var(--bl); }
+#s4 .topline .ms { font-size: 18px; }
+#s4 .topline .en { display: inline; color: var(--sl); font-weight: 400; margin-left: 4px; }
+#s4 .mid { writing-mode: vertical-rl; font-size: 11px; color: var(--sl); text-align: center; }
+#s4 .arc { grid-row: 4; grid-column: 5 / 10; border: 2px dashed var(--sl); border-top: none; border-radius: 0 0 18px 18px; height: 40px; position: relative; display: flex; justify-content: center; align-items: flex-end; }
+#s4 .arc span { background: var(--bg); padding: 0 10px; transform: translateY(50%); font-size: 12.5px; color: var(--ink); text-align: center; }
+#s4 .arc span .en { color: var(--sl); opacity: 1; }
+#s4 .foot { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; margin-top: 12px; }
+#s4 .foot div { display: flex; gap: 10px; align-items: center; padding: 12px 16px; font-weight: 600; font-size: 14px; }
+#s4 .foot div + div { border-left: 1.5px solid var(--ink); }
+#s4 .foot .ms { color: var(--bl); }
+#s4 .foot .en { font-weight: 400; color: var(--sl); opacity: 1; }
+#s4 .lessons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; border-top: 1px solid var(--ln); padding-top: 14px; }
+#s4 .lessons h3 { grid-column: 1 / -1; font-size: 15px; margin-bottom: 6px; }
+#s4 .lessons h3 .en { display: inline; margin-left: 6px; color: var(--sl); opacity: 1; }
+#s4 .lessons p { font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid var(--ln); }
+#s4 .lessons p .en { color: var(--sl); opacity: 1; }
+#s4 .credit { color: var(--sl); }
+@media (max-width: 1000px) { #s4 .arch { grid-template-columns: 1fr; } #s4 .hd, #s4 .col { grid-row: auto; grid-column: 1; } #s4 .hd { margin-top: 10px; } #s4 .hd.c1 {order:1} #s4 .col.c1 {order:2} #s4 .hd.c2 {order:3} #s4 .col.c2 {order:4} #s4 .hd.c3 {order:5} #s4 .col.c3 {order:6} #s4 .hd.c4 {order:7} #s4 .col.c4 {order:8} #s4 .hd.c5 {order:9} #s4 .col.c5 {order:10} #s4 .kn, #s4 .topline, #s4 .arc { display: none; } #s4 .cue { display: block !important; } #s4 .foot, #s4 .lessons { grid-template-columns: 1fr; } #s4 .foot div + div { border-left: none; border-top: 1.5px solid var(--ink); } #s4 .top h1 { font-size: 26px; } }
+#s4 .cue { display: none; font-size: 12px; color: var(--sl); text-align: center; }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+#s1 .rc .no, #s1 .ph {color:#d7262e}
+#s1 .chain span.sh {background:#d7262e;border-color:#d7262e}
+#s1 .cmp .big {color:#d7262e}
+#s1 .cmp .bolt {border-color:#d7262e;background:#fdeced}
+#s1 .venn .p {background:rgba(18,18,18,.06)}
+#s1 .venn .e {background:rgba(85,89,95,.10)}
+#s1 .venn .g {background:rgba(215,38,46,.10)}
+#s1 .rc.r5 {background:#efefef}
+#s1 .new {border:2px solid #d7262e}
+#s2 .st.n, #s2 .run, #s2 .chip.y, #s2 .top h1 mark, #s2 .big mark {color:#fff}
+#s2 .st.n .en, #s2 .st.n small, #s2 .run .en {color:rgba(255,255,255,.88)}
+#s2 .core .ms {color:#fff}
+#s2 .bx>.tab .ms {color:#fff}
+#s4 .nd .ms {color:#55595f}
+#s4 .nd.big .ms, #s4 .lg>.ttl .ms {color:#d7262e}
+#s4 .foot .ms {color:#121212}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hero">
+  <h1>AI agent <em>จาก demo ถึง production</em><span class="en">How we build it · what's inside · what production needs · one real system</span></h1>
+  <p>สี่ภาพนี้เล่าเรื่องเดียวกันจากสี่มุม: สร้างอย่างไร ข้างในมีอะไร รอบตัวต้องมีกี่ชั้น และหน้าตาระบบจริงหนึ่งระบบ<span class="en">Four images, one story: the lifecycle, the anatomy, the production stack, and a working platform.</span></p>
+</header>
+
+<nav class="route" aria-label="สี่ส่วน">
+  <a href="#s1"><span class="no">ส่วนที่ 1</span><span class="ms" aria-hidden="true">sync</span><b>วิธีสร้าง<span class="en">AI-DLC · the lifecycle</span></b><small>Inception → Construction → Operations</small></a>
+  <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+  <a href="#s2" class="core"><span class="no">ส่วนที่ 2</span><span class="ms" aria-hidden="true">psychology</span><b>ข้างใน agent หนึ่งตัว<span class="en">Anatomy · loop, memory, tools, gate</span></b><small>LLM เป็นแค่สมอง</small></a>
+  <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+  <a href="#s3"><span class="no">ส่วนที่ 3</span><span class="ms" aria-hidden="true">stacks</span><b>รอบตัวใน production<span class="en">8-layer stack</span></b><small>ชั้น 01 ได้ demo · 02–08 ได้ production</small></a>
+  <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+  <a href="#s4"><span class="no">ส่วนที่ 4</span><span class="ms" aria-hidden="true">support_agent</span><b>ระบบจริงหนึ่งระบบ<span class="en">AgenticRAG platform</span></b><small>อัปโหลดเอกสาร ถึงคำตอบมีอ้างอิง</small></a>
+</nav>
+
+<section class="xref">
+  <h2>แปดชั้น เจอที่ไหนในอีกสองภาพ<span class="tag">ความเห็น · TH8 เชื่อมเอง</span><span class="en">Where each of the 8 layers shows up in the anatomy and in AgenticRAG</span></h2>
+  <table class="xt">
+    <thead><tr><th>ชั้น · Layer</th><th>ในกายวิภาค agent · Anatomy</th><th>ใน AgenticRAG</th></tr></thead>
+    <tbody>
+      <tr><td><b>01</b>API Call</td><td data-h="Anatomy">LLM คิดและวางแผน (สมอง)<span class="en">LLM reasons + plans</span></td><td data-h="AgenticRAG">OpenAI โมเดลภาษา<span class="en">OpenAI language models</span></td></tr>
+      <tr><td><b>02</b>System Prompt</td><td data-h="Anatomy">plan · reflect และกติกาการหยุด<span class="en">plan, reflect, stop rules</span></td><td data-h="AgenticRAG">LLM ตัดสิน ตอบ / ถามกลับ / ไม่ตอบ<span class="en">Unified LLM Decision</span></td></tr>
+      <tr><td><b>03</b>RAG</td><td data-h="Anatomy">ความจำยาว ดึง top-k<span class="en">long-term memory, top-k</span></td><td data-h="AgenticRAG">Hybrid search + RRF เหลือ 5 ชิ้นหลักฐาน<span class="en">Hybrid search, RRF top 5</span></td></tr>
+      <tr><td><b>04</b>MCP Tools</td><td data-h="Anatomy">Tools: {name,args} → dispatch → exec<span class="en">function call → exec → observation</span></td><td data-h="AgenticRAG" class="no-x">ไม่มีในภาพ (ระบบนี้ตอบอย่างเดียว ไม่ลงมือ)<span class="en">not shown: answers only, no actions</span></td></tr>
+      <tr><td><b>05</b>RBAC + OAuth</td><td data-h="Anatomy">ด่าน scope<span class="en">scope check</span></td><td data-h="AgenticRAG">JWT · RBAC · แยกข้อมูลตามองค์กร<span class="en">JWT, RBAC, tenant isolation</span></td></tr>
+      <tr><td><b>06</b>Guardrails</td><td data-h="Anatomy">ด่าน validate ก่อนทุกการกระทำ<span class="en">policy gate: validate</span></td><td data-h="AgenticRAG">AI safety &amp; guardrails · ตรวจอ้างอิง<span class="en">guardrails, citation validation</span></td></tr>
+      <tr><td><b>07</b>Cache + Router</td><td data-h="Anatomy">ด่าน budget<span class="en">budget check</span></td><td data-h="AgenticRAG">cache ลดการเรียก LLM (ผู้เขียนเล่าในโพสต์)<span class="en">caching to cut LLM calls (from the post)</span></td></tr>
+      <tr><td><b>08</b>Observability</td><td data-h="Anatomy" class="no-x">ไม่มีในภาพ<span class="en">not shown</span></td><td data-h="AgenticRAG">Evaluation &amp; LLMOps · วัดการค้นแยกจากการตอบ<span class="en">separate retrieval and generation evals</span></td></tr>
+    </tbody>
+  </table>
+  <p class="dlc"><b>AI-DLC อยู่ตรงไหน:</b> Inception ตัดสินว่าต้องมีชั้นไหน · Construction สร้างทีละ bolt พร้อม test · Operations ดูชั้น 08 แล้ววนกลับไปปรับ (ความเห็น)<span class="en">Inception picks the layers · Construction builds them in bolts · Operations watches layer 08 and feeds back</span></p>
+</section>
+
+<div class="pband"><span class="n">1</span><h2>วิธีสร้าง: AI-DLC<span class="en">How we build it</span></h2><p>ทำตามภาพของ Jason Moccia</p></div>
+<section id="s1" class="wrap part">
+<header class="band">
+  <h1>AI-DLC คืออะไร และทำไมสำคัญ<span class="en">WHAT IS AI-DLC AND WHY IT MATTERS</span></h1>
+  <p>วงจรพัฒนาซอฟต์แวร์ที่ออกแบบใหม่รอบ AI ให้คนกับ AI ทำงานร่วมกันตั้งแต่ไอเดียจนถึงระบบที่ใช้งานจริง · AI-Driven Development Life Cycle</p>
+</header>
+
+<section class="panel">
+  <p class="ph">วงจรในภาพเดียว<span class="en">THE LIFECYCLE AT A GLANCE</span></p>
+  <div class="life">
+    <div class="lc a"><span class="ms" aria-hidden="true">lightbulb</span><h3>เริ่มต้น<span class="en">Inception</span></h3><p>เปลี่ยนเจตนาเป็นแผน<span class="en">Turn intent into a plan</span></p></div>
+    <div class="la"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+    <div class="lc b"><span class="ms" aria-hidden="true">construction</span><h3>สร้าง<span class="en">Construction</span></h3><p>ออกแบบ เขียนโค้ด ทดสอบ<span class="en">Design, code, and test</span></p></div>
+    <div class="la"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+    <div class="lc c"><span class="ms" aria-hidden="true">rocket_launch</span><h3>ใช้งานจริง<span class="en">Operations</span></h3><p>ขึ้นระบบ รัน และปรับปรุง<span class="en">Deploy, run, and improve</span></p></div>
+  </div>
+</section>
+
+<section class="panel">
+  <p class="ph">สิ่งที่เปลี่ยน<span class="en">THE KEY SHIFT</span></p>
+  <div class="shift">
+    <div class="sc old"><h3>SDLC แบบเดิม<span class="en">Traditional SDLC</span></h3>
+      <ul><li><span class="ms" aria-hidden="true">close</span><span>ส่งต่องานเป็นทอด ๆ<span class="en">Sequential handoffs</span></span></li>
+      <li><span class="ms" aria-hidden="true">close</span><span>คนลงมือทำเองทั้งหมด<span class="en">Human-led execution</span></span></li>
+      <li><span class="ms" aria-hidden="true">close</span><span>รอบพัฒนายาว<span class="en">Long development cycles</span></span></li></ul></div>
+    <div class="sa"><span class="ms" aria-hidden="true">double_arrow</span></div>
+    <div class="sc new"><h3>AI-DLC<span class="en">AI-Driven Development Life Cycle</span></h3>
+      <ul><li><span class="ms" aria-hidden="true">check</span><span>งานไหลต่อเนื่อง<span class="en">Connected workflows</span></span></li>
+      <li><span class="ms" aria-hidden="true">check</span><span>คนกับ AI ทำงานร่วมกัน<span class="en">Human + AI collaboration</span></span></li>
+      <li><span class="ms" aria-hidden="true">check</span><span>รอบพัฒนาสั้นลง<span class="en">Shorter development cycles</span></span></li></ul></div>
+  </div>
+</section>
+
+<section class="panel">
+  <p class="ph">5 เหตุผลที่ AI-DLC สำคัญ<span class="en">5 REASONS AI-DLC MATTERS</span></p>
+  <div class="reasons">
+    <div class="rc r1"><span class="no">01</span><h3>ส่งต่องานน้อยลง<span class="en">Fewer handoffs</span></h3>
+      <div class="viz"><div class="venn"><span class="p">Product</span><span class="e">Engineer</span><span class="g">AI Agent</span></div></div>
+      <p>product, engineering และ AI ทำงานบนสิ่งเดียวกัน<span class="en">One shared space, not a relay</span></p></div>
+    <div class="rc r2"><span class="no">02</span><h3>รอบพัฒนาสั้นลง<span class="en">Shorter development cycles</span></h3>
+      <div class="viz"><div class="cmp"><div><b>Sprints</b>สัปดาห์<br>Weeks</div><span class="big">≫</span><div class="bolt"><b>Bolts</b>ชั่วโมงถึงวัน<br>Hours or days</div></div></div>
+      <p>sprint กลายเป็น bolt · epic กลายเป็น unit of work<span class="en">Sprints become bolts</span></p></div>
+    <div class="rc r3"><span class="no">03</span><h3>context หายน้อยลง<span class="en">Less context loss</span></h3>
+      <div class="viz"><div class="chain"><span>Requirements</span><span class="ms" aria-hidden="true">south</span><span>Decisions + Plans</span><span class="ms" aria-hidden="true">south</span><span class="sh">Shared Context</span></div></div>
+      <p>requirement การตัดสินใจ และแผน ไหลต่อทั้งวงจร<span class="en">Context carries through the lifecycle</span></p></div>
+    <div class="rc r4"><span class="no">04</span><h3>feedback เร็วขึ้น<span class="en">Faster feedback</span></h3>
+      <div class="viz"><div class="cyc"><span>Build</span><span class="ms" aria-hidden="true">arrow_forward</span><span>Test</span><span class="ms" aria-hidden="true">arrow_forward</span><span>Validate</span><span class="back">↺ วนกลับทุก bolt · loop back</span></div></div>
+      <p>AI ช่วยสร้าง ทดสอบ และตรวจ ต่อเนื่อง<span class="en">Build, test and validate continuously</span></p></div>
+    <div class="rc r5"><span class="no">05</span><h3>ใช้ความเชี่ยวชาญของคนได้ดีขึ้น<span class="en">Better use of human expertise</span></h3>
+      <div class="viz"><div class="split">
+        <div class="ai"><b>AI รับไป · AI HANDLES</b><ul><li>งานทำซ้ำ · Repetitive execution</li><li>เขียนโค้ด · Code generation</li><li>ช่วยทดสอบ · Testing support</li></ul></div>
+        <div class="hu"><b>คนถือไว้ · HUMANS OWN</b><ul><li>Architecture</li><li>การตรวจ · Validation</li><li>การตัดสินใจสำคัญ · Critical decisions</li></ul></div>
+      </div></div></div>
+  </div>
+</section>
+
+<p class="close">ระยะห่างระหว่างไอเดีย การตัดสินใจ และของที่ใช้งานได้ ต้องสั้นลง<span class="en">Reducing the distance between an idea, a decision, and a working product.</span></p>
+
+
+</section>
+
+<div class="pband"><span class="n">2</span><h2>ข้างใน agent หนึ่งตัว<span class="en">What's inside one agent</span></h2><p>ทำตามภาพ The Anatomy of an AI Agent (ผู้เขียนไม่ระบุ)</p></div>
+<section id="s2" class="wrap part">
+<header class="top">
+  <h1>กายวิภาคของ <mark>AI agent</mark></h1>
+  <p>The Anatomy of an AI Agent · วงคิดที่ห่อด้วยความจำ เครื่องมือ และด่านตรวจ · LLM เป็นแค่สมอง</p>
+</header>
+
+<div class="an">
+  <section class="bx mem">
+    <span class="tab"><span class="ms" aria-hidden="true">memory</span>MEMORY · ความจำ</span>
+    <p class="sub">context + ที่เก็บระยะยาว<span class="en">context + long-term store</span></p>
+    <div class="lab"><b>ctx</b> ระยะสั้น (short-term) · ใช้ไป 5/6</div>
+    <div class="ctx"><div class="bar"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div><span class="chip mono">5/6</span></div>
+    <div class="arrowline"><span class="ms" aria-hidden="true">south</span><span><b>ย่อเมื่อใกล้เต็ม</b> · compact</span></div>
+    <div class="cyl"><span class="db" aria-hidden="true"></span><div><b>ความจำระยะยาว</b><span class="en">long-term · vector / KB / files</span><div style="margin-top:6px"><span class="chip y mono">top-k</span> <span class="lab">ดึงเฉพาะที่เกี่ยว</span></div></div></div>
+  </section>
+
+  <section class="loopw">
+    <p class="lt">วงคิดของ agent<span class="en">the agent loop</span></p>
+    <div class="ring">
+      <div class="st n">LLM คิดและวางแผน<span class="en">reasons + plans</span><small>plan · reflect</small></div>
+      <div class="st e">ลงมือ<span class="en">Act</span></div>
+      <div class="st s">สังเกตผล<span class="en">Observe</span></div>
+      <div class="st w">รับรู้<span class="en">Perceive</span></div>
+      <span class="ms dir ne" aria-hidden="true">arrow_upward</span>
+      <span class="ms dir se" aria-hidden="true">arrow_upward</span>
+      <span class="ms dir sw" aria-hidden="true">arrow_upward</span>
+      <span class="ms dir nw" aria-hidden="true">arrow_upward</span>
+      <div class="core"><span class="ms" aria-hidden="true">psychology</span>สมอง<span class="en">Brain</span></div>
+    </div>
+    <div class="exits">
+      <div><span class="ms" aria-hidden="true">flag</span><span><b>คำตอบสุดท้าย</b> ไม่เรียกเครื่องมือแล้ว<span class="en">final answer (no tool call)</span></span></div>
+      <div><span class="ms" aria-hidden="true">block</span><span><b>หยุด:</b> เสร็จ · ครบรอบ · หมดงบ<span class="en">stop: done · max iters · budget</span></span></div>
+    </div>
+  </section>
+
+  <section class="bx tools">
+    <span class="tab"><span class="ms" aria-hidden="true">build</span>TOOLS · เครื่องมือ</span>
+    <div class="flow3"><span class="chip">เรียกฟังก์ชัน</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip">ทำงาน</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip y">ผลที่สังเกต</span></div>
+    <p class="lab" style="margin-top:4px">function call → exec → observation</p>
+    <div class="tl">
+      <div><span class="ms" aria-hidden="true">search</span>ค้นหา<span class="en">search</span></div>
+      <div><span class="ms" aria-hidden="true">code</span>รันโค้ด<span class="en">code</span></div>
+      <div><span class="ms" aria-hidden="true">description</span>ไฟล์<span class="en">files</span></div>
+    </div>
+    <div class="code mono">{ name, args }<span class="ms" aria-hidden="true">arrow_forward</span>dispatch<span class="ms" aria-hidden="true">arrow_forward</span>exec<span class="ms" aria-hidden="true">arrow_forward</span>result</div>
+  </section>
+
+  <div class="eL">
+    <div class="edge"><b>context</b> ความจำส่งเข้า "รับรู้"<span class="ms" aria-hidden="true">arrow_forward</span></div>
+    <div class="edge"><span class="ms" aria-hidden="true">arrow_back</span><b>store</b> เก็บสิ่งที่สังเกตกลับไปความจำยาว</div>
+  </div>
+  <div class="eR">
+    <div class="edge"><span class="ms" aria-hidden="true">arrow_forward</span><b>invoke</b> "ลงมือ" เรียกเครื่องมือ</div>
+    <div class="edge"><b>result</b> ผลกลับไป "สังเกตผล"<span class="ms" aria-hidden="true">arrow_back</span></div>
+  </div>
+  <div class="eG"><b>gate</b> ทุกการลงมือส่งเข้าด่าน</div>
+
+  <section class="bx gate">
+    <span class="tab"><span class="ms" aria-hidden="true">shield</span>GUARDRAILS · ด่านตรวจ</span>
+    <p class="sub">ทุกการกระทำต้องผ่านด่านนโยบาย<span class="en">every action passes through a policy gate</span></p>
+    <div class="pipe">
+      <div class="act">การกระทำ<span class="en">action</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="dm"><span class="d"><span class="ms" aria-hidden="true">rule</span></span><b>รูปแบบถูกไหม<span class="en">validate</span></b><span class="rj"><span class="ms" aria-hidden="true">close</span>reject</span><span class="rjl">ไม่ผ่าน ปฏิเสธก่อนทำ</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="dm"><span class="d"><span class="ms" aria-hidden="true">fence</span></span><b>อยู่ในขอบเขตไหม<span class="en">scope</span></b><span class="rj"><span class="ms" aria-hidden="true">close</span>reject</span><span class="rjl">นอกขอบเขต ปฏิเสธ</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="dm"><span class="d"><span class="ms" aria-hidden="true">savings</span></span><b>งบพอไหม<span class="en">budget</span></b><span class="rj"><span class="ms" aria-hidden="true">close</span>reject</span><span class="rjl">เกินงบ ปฏิเสธ</span></div>
+      <div class="ar"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+      <div class="run">ทำได้<span class="en">run</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="close">
+  <p>ไม่มีความจำ agent ลืม<span class="en">Skip memory and the agent forgets.</span></p>
+  <p>ไม่มีเครื่องมือ ได้แค่พูด<span class="en">Skip tools and it can only talk.</span></p>
+  <p>ไม่มีด่าน การกระทำไม่มีใครตรวจ<span class="en">Skip the gate and nothing checks its actions.</span></p>
+</div>
+<p class="big">วงคือที่ agent <mark>คิด</mark> · ด่านคือที่ทำให้มัน<mark>ปลอดภัย</mark><span class="en">The loop is where the agent thinks. The gate is where it's kept safe.</span></p>
+
+
+</section>
+
+<div class="pband"><span class="n">3</span><h2>รอบตัวใน production: แปดชั้น<span class="en">What production needs</span></h2><p>ทำตามภาพ 8-layer stack (ผู้เขียนไม่ระบุ)</p></div>
+<section id="s3" class="wrap part">
+<header class="top">
+  <h1>AI agent ระดับ production คือกองแปดชั้น<span class="en">THE PRODUCTION AI AGENT STACK · 8 LAYERS</span></h1>
+  <p>หลายคนคิดว่าทำ agent คือห่อ LLM ด้วย prompt · Most people think an agent is just an LLM wrapped in a prompt</p>
+</header>
+
+<div class="stack">
+  <div class="ly" style="--k:#b26a00"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>08</b>OBSERVABILITY</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">08</span><h3>ตรวจดูระบบ<span class="en">OBSERVABILITY</span></h3><p>trace · eval · latency · ค่าใช้จ่าย ทุกการทำงาน<span class="en">Traces, evals, latency &amp; cost monitoring</span></p></div></div>
+  <div class="ly" style="--k:#b26a00"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>07</b>CACHE + ROUTER</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">07</span><h3>แคชและเลือกโมเดล<span class="en">CACHE + ROUTER</span></h3><p>จำคำตอบคำถามที่ความหมายคล้ายกัน และส่งไปโมเดลที่เหมาะ<span class="en">Semantic caching &amp; smart model routing</span></p></div></div>
+  <div class="ly" style="--k:#d7262e"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>06</b>GUARDRAILS</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">06</span><h3>ด่านตรวจขาเข้าขาออก<span class="en">GUARDRAILS</span></h3><p>กันคำสั่งแฝง ข้อมูลส่วนบุคคลรั่ว และคำตอบนอกนโยบาย<span class="en">Input/output safety &amp; PII filtering</span></p></div></div>
+  <div class="ly" style="--k:#d7262e"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>05</b>RBAC + OAUTH</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">05</span><h3>ยืนยันตัวตนและสิทธิ์<span class="en">RBAC + OAUTH</span></h3><p>agent เห็นเฉพาะที่ผู้ใช้มีสิทธิ์เห็น<span class="en">User auth &amp; role-based permissions</span></p></div></div>
+  <div class="ly" style="--k:#121212"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>04</b>MCP TOOLS</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">04</span><h3>เครื่องมือผ่าน MCP<span class="en">MCP TOOLS</span></h3><p>ต่อแอปและ API ภายนอกแบบมาตรฐาน เพื่อลงมือทำ<span class="en">Standardized external app &amp; API actions</span></p></div></div>
+  <div class="ly" style="--k:#55595f"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>03</b>RAG</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">03</span><h3>ดึงความรู้ภายใน<span class="en">RAG</span></h3><p>ตอบจากความรู้ขององค์กรที่เป็นปัจจุบัน<span class="en">Live private knowledge retrieval</span></p></div></div>
+  <div class="ly" style="--k:#121212"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>02</b>SYSTEM PROMPT</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">02</span><h3>คำสั่งระบบ<span class="en">SYSTEM PROMPT</span></h3><p>บทบาท กติกา และขอบเขตพฤติกรรมของ agent<span class="en">Agent role, rules &amp; behavior boundaries</span></p></div></div>
+  <div class="ly" style="--k:#55595f"><div class="sl"><i class="tp"></i><i class="fr"></i><i class="sd"></i><span class="nm mono"><b>01</b>API CALL</span></div><div class="ld"></div>
+    <div class="ds"><span class="n">01</span><h3>เรียก API โมเดล<span class="en">API CALL</span></h3><p>การคิดและตอบหลักของ LLM<span class="en">Core LLM inference &amp; reasoning</span></p></div></div>
+</div>
+
+<div class="cap">
+  <div><b>ชั้น 01 ได้แค่ demo</b><span class="en">Layer 01 gets you a demo.</span></div>
+  <div><b>ชั้น 02–08 พาไปถึง production</b><span class="en">Layers 02–08 get you to production.</span></div>
+</div>
+
+
+</section>
+
+<div class="pband"><span class="n">4</span><h2>ระบบจริงหนึ่งระบบ: AgenticRAG<span class="en">One working system</span></h2><p>ทำตามภาพ AgenticRAG (ผู้เขียนไม่ระบุ · โปรเจกต์เพื่อการเรียนรู้)</p></div>
+<section id="s4" class="wrap part">
+<header class="top">
+  <h1><b>AgenticRAG</b> · แพลตฟอร์มตอบลูกค้าด้วย AI หลายองค์กรในระบบเดียว</h1>
+  <p>Multi-Tenant AI Customer Support Platform · จากอัปโหลดเอกสาร ถึงคำตอบที่มีอ้างอิง</p>
+</header>
+
+<div class="arch">
+  <div class="topline"><span class="ms" aria-hidden="true">arrow_forward</span>คำถามลูกค้าส่งเข้าวง LangGraph<span class="en">customer question path</span></div>
+
+  <div class="hd c1"><span class="n">1</span><div><h2>ผู้ใช้และหน้าเว็บ<span class="en">USERS &amp; FRONTEND</span></h2><p>ใครใช้ระบบ · who uses it</p></div></div>
+  <div class="hd c2"><span class="n">2</span><div><h2>API และบริการหลัก<span class="en">API &amp; CORE SERVICES</span></h2><p>ประตูทางเข้าที่ปลอดภัย · secure entry point</p></div></div>
+  <div class="hd c3"><span class="n">3</span><div><h2>สายนำเข้าเอกสาร<span class="en">DOCUMENT INGESTION PIPELINE</span></h2><p>เส้นทางเจ้าหน้าที่อัปโหลด · staff upload path</p></div></div>
+  <div class="hd c4"><span class="n">4</span><div><h2>ค้นและสร้างคำตอบ<span class="en">RETRIEVAL &amp; GENERATION</span></h2><p>เส้นทางลูกค้าถาม · customer question path</p></div></div>
+  <div class="hd c5"><span class="n">5</span><div><h2>ข้อมูลและแพลตฟอร์ม<span class="en">DATA &amp; PLATFORM SERVICES</span></h2><p>ที่เก็บและผู้ให้บริการโมเดล · stores and model provider</p></div></div>
+
+  <div class="col c1">
+    <div class="who">
+      <div class="nd"><span class="ms" aria-hidden="true">badge</span><div><b>เจ้าหน้าที่</b><span class="en">Staff</span><small>อัปโหลดและจัดการเอกสาร · Upload &amp; manage documents</small></div></div>
+      <div class="nd"><span class="ms" aria-hidden="true">group</span><div><b>ลูกค้า</b><span class="en">Customers</span><small>ถามผ่านแชตบอต · Chatbot</small></div></div>
+    </div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd big"><span class="ms" aria-hidden="true">web</span><div><b>Next.js Web App</b><small>หน้าเว็บเดียว ทั้งเจ้าหน้าที่และลูกค้า</small></div></div>
+  </div>
+  <div class="kn k1"><span class="ms" aria-hidden="true">sync_alt</span></div>
+
+  <div class="col c2">
+    <div class="nd big"><span class="ms" aria-hidden="true">api</span><div><b>FastAPI</b><small>Backend ทุกคำขอผ่านที่นี่</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">lock_person</span><div><b>ยืนยันตัวตนและคุมสิทธิ์</b><span class="en">Authentication &amp; Access Control</span></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">key</span><div><b>JWT · RBAC</b><small>บัตรผ่าน + สิทธิ์ตามบทบาท</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">apartment</span><div><b>แยกข้อมูลตามองค์กร</b><span class="en">Tenant Isolation</span></div></div>
+  </div>
+  <div class="kn k2"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="col c3 box">
+    <div class="nd"><span class="ms" aria-hidden="true">upload_file</span><div><b>อัปโหลดและตรวจ PDF</b><span class="en">Upload &amp; Validate PDF</span></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">queue</span><div><b>คิวงานถาวร</b><span class="en">Persistent Job Queue</span><small>Leases · Heartbeats · Retries</small></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">document_scanner</span><div><b>Docling อ่านเอกสาร</b><small>OCR · ผังหน้า · ตาราง · ONNX Runtime</small></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">segment</span><div><b>ตัดชิ้นตามโครงเอกสาร</b><span class="en">Structure-aware Chunking</span></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">scatter_plot</span><div><b>ทำ Embeddings</b><small>แปลงข้อความเป็นเวกเตอร์</small></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">dataset</span><div><b>ทำดัชนีเวกเตอร์</b><span class="en">Vector Indexing</span></div></div>
+  </div>
+  <div class="kn k3"><span class="mid">ลูกค้าถาม</span></div>
+
+  <div class="col c4 box">
+    <div class="lg">
+      <div class="ttl"><span class="ms" aria-hidden="true">account_tree</span>LangGraph<span class="en">Orchestration</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">forum</span><div><b>จำบทสนทนาหลายรอบ</b><span class="en">Conversational Context (Multi-turn)</span></div></div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">manage_search</span><div><b>ค้นแบบผสม</b><span class="en">Hybrid Search</span><small>Vector + Full-text · กรอง Metadata</small></div></div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">format_list_numbered</span><div><b>RRF รวมอันดับ</b><small>เหลือหลักฐาน 5 ชิ้นบนสุด · Top 5 Evidence Chunks</small></div></div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd big"><span class="ms" aria-hidden="true">psychology</span><div><b>LLM ตัดสินใจครั้งเดียว</b><span class="en">Unified LLM Decision</span></div></div>
+      <div class="out">
+        <span class="a">ตอบ<span class="en">Answer</span></span>
+        <span class="c">ถามกลับ<span class="en">Clarify</span></span>
+        <span class="x">ไม่ตอบ<span class="en">Abstain</span></span>
+      </div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">fact_check</span><div><b>ตรวจอ้างอิงแล้วบันทึก</b><span class="en">Validate Citations &amp; Save</span></div></div>
+    </div>
+  </div>
+  <div class="kn k4 dual"><span class="ms" aria-hidden="true">sync_alt</span><span class="mid">อ่านหลักฐาน · บันทึกแชต</span></div>
+
+  <div class="col c5 box">
+    <div class="nd big"><span class="ms" aria-hidden="true">database</span><div><b>PostgreSQL + pgvector</b><small>เอกสาร · ชิ้น · Embeddings · Metadata</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">folder_open</span><div><b>ที่เก็บไฟล์ในเครื่อง</b><span class="en">Local File Storage</span><small>PDFs · ผลการแยกเอกสาร</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">neurology</span><div><b>OpenAI</b><small>โมเดล Embeddings และโมเดลภาษา</small></div></div>
+    <p class="cue">ซ้าย ↔ ขวา: อ่านหลักฐาน · บันทึกประวัติแชต (Read evidence · Save chat history)</p>
+  </div>
+
+  <div class="arc"><span>สายนำเข้าเขียน PDF ชิ้นข้อความ และเวกเตอร์ · เรียกโมเดล embedding<span class="en">Ingestion writes PDFs, chunks and vectors · Calls embedding model</span></span></div>
+</div>
+
+<div class="foot">
+  <div><span class="ms" aria-hidden="true">shield</span><span>ความปลอดภัย AI และ Guardrails<span class="en">AI Safety, Security &amp; Guardrails</span></span></div>
+  <div><span class="ms" aria-hidden="true">monitoring</span><span>ประเมินผลและ LLMOps<span class="en">Evaluation &amp; LLMOps</span></span></div>
+  <div><span class="ms" aria-hidden="true">deployed_code</span><span>รันด้วย Docker Compose<span class="en">Docker Compose</span></span></div>
+</div>
+
+<section class="lessons">
+  <h3>สิ่งที่ผู้เขียนได้เรียนรู้<span class="en">What the author learned</span></h3>
+  <p>คุณภาพการค้นขึ้นกับโครงเอกสาร การตัดชิ้น และการจัดอันดับ มากกว่า prompt<span class="en">Retrieval quality depends on structure, chunking and ranking — not just prompts</span></p>
+  <p>วัดการค้น (Recall@K · MRR · nDCG) แยกจากการตอบ เพื่อรู้ว่าพลาดตรงไหน<span class="en">Separate retrieval and generation evaluation</span></p>
+  <p>คิวงานที่ทำซ้ำได้ไม่ซ้อน ทำให้ไฟล์ใหญ่ไม่ทำระบบพัง<span class="en">Leases, heartbeats, retries and idempotency</span></p>
+  <p>บอตต้องเลือกไม่ตอบได้ ทุกคำตอบมีอ้างอิงที่ตรวจแล้ว<span class="en">Abstain when evidence is thin; validate every citation</span></p>
+</section>
+
+
+</section>
+
+<p class="finale">วิธีสร้าง · ข้างใน · รอบตัว · ระบบจริง ต้องมาครบทั้งสี่<span class="en">Build it right, know what's inside, wrap it in the layers, then show it working.</span></p>
+ <div class="th8cta"><div><b>agent ที่ทีมกำลังทำอยู่ ตอนนี้อยู่ตรงไหนระหว่าง demo กับ production?</b><small>เริ่มด้วยกัน: ไล่ agent หนึ่งตัวผ่านสี่ส่วนนี้ แล้วเลือกช่องว่างที่ต้องปิดก่อนเปิดใช้ · Walk one agent through all four views and pick the gap to close first</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย รวมสี่ภาพ ทำตามเลย์เอาต์และสีของ "What is AI-DLC and why it matters" โดย Jason Moccia · "The Anatomy of an AI Agent" · ภาพ 8-layer AI agent stack · "AgenticRAG: Multi-Tenant AI Customer Support Platform" (สามภาพหลังผู้เขียนไม่ระบุ) · ไม่ได้ทำซ้ำรูปผู้เขียน โลโก้ และเครื่องหมายในต้นฉบับ · ตารางเชื่อมและลำดับเรื่องเป็นความเห็นของ TH8 · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Jason Moccia และผู้เขียนต้นฉบับอีกสามภาพ</p>
+</main>
+
+</body>
+</html>

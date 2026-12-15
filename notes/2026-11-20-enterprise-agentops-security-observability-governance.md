@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-20
 type: infographic
 tags: [#AgentOps, #agentic-AI, #zero-trust, #observability, #AI-governance, #OpenTelemetry, #CloudOps]
-related: [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-zero-trust-ai-agents-reference]]
+related: [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-08-agent-devops-eight-stages]], [[2026-12-08-ai-security-operating-flow]], [[2026-12-08-debug-ai-agent-ten-logs]], [[2026-12-13-defense-in-depth-autonomous-agents]]
 ---
 
 # Enterprise AgentOps — security, observability และ governance สำหรับ agent ที่ลงมือทำจริง
@@ -281,6 +281,10 @@ Security บอกว่า "ตรวจอะไร" Observability บอก�
 - [[2026-11-23-cybersecurity-trends-2026-cheatsheet]] — ความปลอดภัยของ agent ในองค์กร ส่วนหนึ่งของ AI governance ในรายการ 8 ข้อ
 - [[2026-11-23-nine-ai-concepts-before-buying]] — logs, evals และ guardrails ในระดับปฏิบัติการ
 - [[2026-11-23-zero-trust-ai-agents-reference]] — การเฝ้าดูและตอบสนองของ agent ระดับปฏิบัติการ
+- [[2026-12-08-agent-devops-eight-stages]] — AgentOps มุมองค์กร ภาพนี้คือขั้นตอนปฏิบัติ
+- [[2026-12-08-ai-security-operating-flow]] — สามเสาเดียวกัน มองจากฝั่ง AgentOps
+- [[2026-12-08-debug-ai-agent-ten-logs]] — trace ทั้งเส้นเป็นหนึ่งในสามเสาของ AgentOps
+- [[2026-12-13-defense-in-depth-autonomous-agents]] — AgentOps สามเสา: security, observability, governance
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 

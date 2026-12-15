@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#strategy-management, #governance, #decision-rights, #accountability, #ESMS]
-related: [[2026-11-19-strategic-information-architecture]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-19-government-intelligence-value-chain]]
+related: [[2026-11-19-strategic-information-architecture]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-19-government-intelligence-value-chain]], [[2026-12-13-eight-key-roles-ai-transformation]], [[2026-12-13-technical-leadership-to-enterprise-influence]], [[2026-12-13-office-of-ceo-management-system]], [[2026-12-13-esms-strategic-application-architecture]], [[2026-12-13-esms-what-the-system-looks-like]]
 ---
 
 # Strategic governance architecture — กลยุทธ์ไม่ได้กำกับตัวเอง ต้องมีคนดูแลต่อเนื่อง ไม่ใช่แค่อนุมัติปีละครั้ง
@@ -159,6 +159,11 @@ related: [[2026-11-19-strategic-information-architecture]], [[2026-11-18-ai-gove
 - [[2026-11-12-ai-governance-raci-who-owns-ai]] — RACI ใช้ทำ accountability model
 - [[2026-11-13-strategy-to-capability-map]] — strategic intent ที่ governance ต้องดูแล
 - [[2026-11-19-government-intelligence-value-chain]] — decision accountability และการทบทวน
+- [[2026-12-13-eight-key-roles-ai-transformation]] — governance เชิงกลยุทธ์
+- [[2026-12-13-technical-leadership-to-enterprise-influence]] — governance เชิงกลยุทธ์
+- [[2026-12-13-office-of-ceo-management-system]] — ซีรีส์เดียวกัน: governance เชิงกลยุทธ์และ ESMO
+- [[2026-12-13-esms-strategic-application-architecture]] — Post 10: governance เชิงกลยุทธ์
+- [[2026-12-13-esms-what-the-system-looks-like]] — Post 10: ก้อน governance เจาะลึก
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

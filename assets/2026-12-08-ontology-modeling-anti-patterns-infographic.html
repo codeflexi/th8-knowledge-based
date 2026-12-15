@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<title>Ontology พลาดตรงไหนบ่อย</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="claude:search" content="ontology anti-patterns open world instance class univocity competency questions reasoner">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* split */
+.split { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+.split .zone { font-size: 13px; font-weight: 600; letter-spacing: .05em; }
+.split .items { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.split .it { display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 0 10px; padding: 6px 12px 6px 0; }
+.split .it + .it { padding-left: 12px; border-left: 1px solid var(--rule); }
+.split .it .ms { grid-row: 1 / 3; font-size: 32px; color: var(--zc); }
+.split .it b { color: var(--zc); }
+.split .it span { font-size: 14px; color: var(--muted); }
+.split .line { position: relative; border-top: 2px dashed var(--alert); margin-block: 14px 8px; }
+.split .line > span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -55%); background: var(--paper); padding: 0 12px; color: var(--alert); font-weight: 600; font-size: 14px; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+@media (max-width: 640px) {
+  .split .items { grid-template-columns: minmax(0,1fr); }
+  .split .it, .split .it + .it { padding: 8px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .split .line > span { white-space: normal; text-align: center; width: max-content; max-width: 92%; }
+}
+/* bar */
+.pbar { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px; display: grid; gap: 10px; }
+.pbar .big { margin: 0; font-size: 21px; font-weight: 600; }
+.pbar .big em { font-style: normal; color: var(--b); }
+.pbar .track { height: 32px; border-radius: 8px; background: var(--b-soft); border: 1.5px solid var(--b); position: relative; overflow: hidden; }
+.pbar .track i { position: absolute; inset: 0 auto 0 0; background: var(--c); }   /* set width inline = real ratio */
+.pbar .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: a knowledge graph that flips one arrow and reasons its way to a wrong fact; then the three fixes */
+:root { --bg:#fafaf8; --paper:#ffffff; --ink:#121212; --muted:#55595f; --rule:#e3e1dc;
+  --a:#121212; --a-soft:#efeee9; --b:#b26a00; --b-soft:#f8ecd9; --c:#55595f; --c-soft:#eef0f3;
+  --alert:#d7262e; --alert-soft:#fbe7e7 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#141414; --paper:#1d1d1d; --ink:#f2f2f0; --muted:#a7abb1; --rule:#333;
+  --a:#f2f2f0; --a-soft:#262626; --b:#e0a24a; --b-soft:#33281a; --c:#a7abb1; --c-soft:#24272b;
+  --alert:#ff5a60; --alert-soft:#3a1d1e; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#141414; --paper:#1d1d1d; --ink:#f2f2f0; --muted:#a7abb1; --rule:#333;
+  --a:#f2f2f0; --a-soft:#262626; --b:#e0a24a; --b-soft:#33281a; --c:#a7abb1; --c-soft:#24272b;
+  --alert:#ff5a60; --alert-soft:#3a1d1e; color-scheme: dark; }
+.en { display:block; font-size:14px; color:var(--muted); font-weight:400; margin-top:2px }
+.kg { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+.kg .side { padding:18px 20px; display:grid; gap:14px }
+.kg .side h3 { margin:0; display:flex; align-items:center; gap:8px }
+.kg .side.bad { border-color:var(--alert) }
+.trip { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px }
+.node { border:1.5px solid var(--ink); border-radius:999px; padding:6px 14px; font-weight:600; white-space:nowrap; font-size:15px }
+.node.work { border-style:dashed }
+.edge { position:relative; text-align:center; font-size:13px; color:var(--muted); border-bottom:2px solid var(--ink); padding-bottom:4px }
+.edge::after { content:""; position:absolute; right:-2px; bottom:-6px; border:5px solid transparent; border-left:8px solid var(--ink) }
+.bad .edge { border-color:var(--alert); color:var(--alert) }
+.bad .edge::after { border-left-color:var(--alert) }
+.rule-l { font-size:13px; color:var(--muted); border-top:1px dashed var(--rule); padding-top:10px }
+.infer { display:flex; gap:8px; align-items:center; font-weight:600 }
+.infer .ms { font-size:20px }
+.bad .infer { color:var(--alert) }
+.three { counter-reset:t }
+.three .r .dim { font-weight:600 }
+.pair td:first-child { font-weight:600 }
+.pair .no { color:var(--alert) }
+.ghost { display:grid; grid-template-columns:repeat(20,1fr); gap:4px; margin-top:6px }
+.ghost i { aspect-ratio:1; border-radius:3px; border:1px dashed var(--muted) }
+.ghost i.f { background:var(--ink); border-color:var(--ink) }
+@media (max-width:760px){ .kg { grid-template-columns:1fr } .node{ font-size:14px; padding:5px 10px } }
+</style>
+<main class="wrap">
+
+<section class="hero">
+  <p class="eyebrow">Ontology anti-patterns · ถอดจากคลิปของ Ebrahim Norouzi</p>
+  <h1>เครื่องไม่ได้โง่ มันเชื่อโมเดลเราทุกบรรทัด</h1>
+  <p class="lead">กลับทิศลูกศรผิดแค่เส้นเดียว reasoner ก็สรุปได้อย่างมีเหตุผลว่า "เชกสเปียร์เป็นหนังสือ" และความผิดเล็ก ๆ แบบนี้จะลามไปทั้ง knowledge graph โดยไม่มีใครเห็น<span class="en">The machine has no common sense: flawed model in, confident wrong deduction out.</span></p>
+  <div class="kg">
+    <div class="panel side">
+      <h3><span class="ms" aria-hidden="true">check</span>ทิศถูก <small class="cap">correct direction</small></h3>
+      <div class="trip"><span class="node work">Macbeth</span><span class="edge">writtenBy</span><span class="node">Shakespeare</span></div>
+      <p class="rule-l">กติกา: ปลายลูกศรของ writtenBy ต้องเป็น Person</p>
+      <p class="infer"><span class="ms" aria-hidden="true">arrow_forward</span>Shakespeare เป็นคน</p>
+    </div>
+    <div class="panel side bad">
+      <h3><span class="ms" aria-hidden="true">warning</span>กลับทิศ <small class="cap">flipped direction</small></h3>
+      <div class="trip"><span class="node">Shakespeare</span><span class="edge">writtenBy</span><span class="node work">Macbeth</span></div>
+      <p class="rule-l">กติกาเดิม ข้อมูลกลับด้าน</p>
+      <p class="infer"><span class="ms" aria-hidden="true">error</span>Macbeth เป็นคน · Shakespeare เป็นงานเขียน</p>
+    </div>
+  </div>
+  <p class="cap">ตัวอย่างจากคลิป วาดใหม่ให้เห็นกลไก ชื่อความสัมพันธ์ writtenBy เราตั้งเอง</p>
+</section>
+
+<section>
+  <h2>สามเรื่องที่ต้องจำ<span class="en">Three things to remember</span></h2>
+  <p class="sub">แต่ละแถวคือกับดักที่พบบ่อย และทางออกที่คลิปแนะนำ</p>
+  <div class="ledger three">
+    <div class="r"><span class="dim">1 · โลกเปิด<br><small class="cap">open world</small></span><span class="from">คิดแบบคลาสในโค้ด: อะไรไม่ได้ประกาศ ใช้ไม่ได้</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ยังไม่รู้ ≠ ไม่จริง ใครก็เติมข้อมูลได้</span></div>
+    <div class="r"><span class="dim">2 · แยกให้ชัด<br><small class="cap">be precise</small></span><span class="from">ทุกอย่างเป็นคลาส · is-a ครอบทุกเรื่อง · คำเดียวหลายความหมาย</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ตัวจริงเป็น instance · หนึ่งคำหนึ่งความหมาย</span></div>
+    <div class="r"><span class="dim">3 · หยุดเมื่อพอ<br><small class="cap">know when to stop</small></span><span class="from">สร้างคลาสว่างไว้เผื่ออนาคต</span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">competency questions + reasoner + ใช้มาตรฐานซ้ำ</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>1 · ฐานข้อมูลปิด ontology เปิด<span class="en">Closed templates vs the open world</span></h2>
+  <p class="sub">ทีมที่มาจากงานเขียนโค้ดหรือฐานข้อมูลมักพลาดข้อนี้เป็นข้อแรก</p>
+  <div class="split">
+    <div class="zone" style="color:var(--c)">โค้ดแบบคลาส / ฐานข้อมูล</div>
+    <div class="items" style="--zc:var(--c)">
+      <div class="it"><span class="ms" aria-hidden="true">lock</span><b>แม่แบบปิด</b><span>คุณสมบัติต้องประกาศในคลาสก่อนใช้</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">block</span><b>ไม่มี = ไม่จริง</b><span>ไม่มีแถวในตาราง แปลว่าไม่มีเรื่องนั้น</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">database</span><b>เจ้าของเดียว</b><span>schema คุมจากที่เดียว</span></div>
+    </div>
+    <div class="line"><span><span class="ms" aria-hidden="true">sync_alt</span>คนละกติกา</span></div>
+    <div class="zone" style="color:var(--b)">Ontology (OWL / RDF)</div>
+    <div class="items" style="--zc:var(--b)">
+      <div class="it"><span class="ms" aria-hidden="true">public</span><b>โลกเปิด</b><span>คุณสมบัติอยู่แยกจากคลาส</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">help</span><b>ไม่มี = ยังไม่รู้</b><span>ไม่มีบันทึกแพ้ยา ไม่ได้แปลว่าไม่แพ้</span></div>
+      <div class="it"><span class="ms" aria-hidden="true">groups</span><b>ใครก็เติมได้</b><span>"Anybody can say anything about any topic"</span></div>
+    </div>
+  </div>
+  <p class="cap">ตัวอย่างในฉากโรงพยาบาล: ถ้าเขียนว่าผู้ป่วยมีได้แค่ประกันสามแบบ พอบริษัทประกันรายใหม่ส่งข้อมูลเข้ามา โมเดลก็พัง (exclusivity) <span class="tag">ตัวอย่างสมมติ</span></p>
+</section>
+
+<section>
+  <h2>2 · คู่ที่ชอบปนกัน<span class="en">Pairs that get mixed up</span></h2>
+  <div class="panel scroll">
+    <table class="t pair">
+      <thead><tr><th>คู่ที่ปน</th><th>ผิด</th><th>ถูก</th></tr></thead>
+      <tbody>
+        <tr><td>ตัวจริง vs หมวด<br><small class="cap">instance vs class</small></td><td class="no">The Tempest เป็นคลาสย่อยของบทละคร</td><td>The Tempest เป็น instance ของบทละคร (มีผู้แต่งและวันที่เฉพาะ)</td></tr>
+        <tr><td>เป็นชนิดย่อย vs เป็นตัวหนึ่ง<br><small class="cap">subclass vs instance-of</small></td><td class="no">ใช้ is-a ครอบทุกความสัมพันธ์</td><td>ระบุให้ชัดว่าเป็น subClassOf หรือ type</td></tr>
+        <tr><td>คน vs ผลตรวจ<br><small class="cap">mixing categories</small></td><td class="no">"smoker" อยู่ใต้หมวด finding</td><td>คนเป็นคน ผลตรวจเป็นผลตรวจ แล้วโยงด้วยความสัมพันธ์</td></tr>
+        <tr><td>คำหลายความหมาย<br><small class="cap">univocity</small></td><td class="no">ใช้ "โรค" กับ "การวินิจฉัย" สลับกัน</td><td>คำหลักหนึ่งคำ คำอื่นผูกเป็น synonym</td></tr>
+        <tr><td>นิยามวนกลับ<br><small class="cap">circular definition</small></td><td class="no">poodle คือสิ่งที่มีลักษณะแบบ poodle</td><td>นิยามด้วยคำอื่นที่เครื่องคำนวณต่อได้</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">ตัวอย่าง smoker มาจากงานวิจัยของ Ceusters, Smith และคณะเรื่อง SNOMED CT (ในคลิปพูดว่า non-smoker) ส่วนตัวอย่าง poodle ยังไม่ได้ตรวจแหล่ง <span class="tag">ยังไม่ยืนยัน</span></p>
+</section>
+
+<section>
+  <h2>3 · เมืองร้างของคลาสว่าง<span class="en">A ghost town of empty classes</span></h2>
+  <p class="sub">ถ้าแผนผังมีคลาสมาก แต่มีข้อมูลจริงอยู่ไม่กี่คลาส แปลว่าเราออกแบบเผื่อเกินจำเป็น</p>
+  <div class="pbar">
+    <p class="big">คลาสที่มีข้อมูลจริง 60 จาก 400 = <em>15%</em> <span class="tag">ตัวอย่างสมมติ</span></p>
+    <div class="track" role="img" aria-label="15 เปอร์เซ็นต์ของคลาสมีข้อมูล"><i style="width:15%"></i></div>
+    <div class="ghost" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>มีข้อมูลและมีคำถามใช้</span><span><span class="sw" style="border:1px dashed var(--muted)"></span>คลาสว่าง ไม่มีใครใช้</span></div>
+  </div>
+  <div class="g3">
+    <div><h3><span class="ms" aria-hidden="true">checklist</span> Competency questions</h3><p>คำถามที่ ontology ต้องตอบได้ คลาสไหนไม่มีคำถามใช้ ตัดออก</p></div>
+    <div><h3><span class="ms" aria-hidden="true">fact_check</span> Reasoner</h3><p>ให้โปรแกรมอนุมานจับข้อขัดแย้ง แทนการไล่ตรวจด้วยตา คลิปเรียกว่าเป็นของจำเป็น ไม่ใช่ของฟุ่มเฟือย</p></div>
+    <div><h3><span class="ms" aria-hidden="true">menu_book</span> ใช้มาตรฐานซ้ำ</h3><p>เริ่มจาก upper ontology เช่น BFO หรือ DOLCE ประหยัดเวลา และต่อกับระบบอื่นได้</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>ระวังก่อนเอาไปเล่าต่อ<span class="en">Before you repeat it</span></h2>
+  <div class="cautions">
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">warning</span>ตัวอย่างบางเรื่องยังไม่มีแหล่ง</span><p>เรื่อง ocean crust layer ของ NASA JPL และนิยาม poodle เรายังหาแหล่งต้นทางไม่เจอ</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">rule</span>โลกเปิดไม่ได้แปลว่าห้ามตรวจ</span><p>งานจริงยังต้องมีชั้นตรวจแบบปิด เช่น SHACL เพื่อเช็กว่าข้อมูลครบ (ความเห็น)</p></div>
+    <div class="caution"><span class="h"><span class="ms" aria-hidden="true">hearing</span>ประโยคเรื่อง single inheritance</span><p>ในคลิปฟังสับสน อย่าอ้างเป็นกฎ</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="form">
+    <h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้ · Start tomorrow</h3>
+    <div class="fields">
+      <div class="fd"><span>ใคร</span>เจ้าของ ontology</div>
+      <div class="fd"><span>ทำอะไร</span>เขียน competency questions 10 ข้อที่ agent ต้องตอบได้</div>
+      <div class="fd"><span>วัดอะไร</span>นับคลาสที่ไม่มีคำถามข้อใดใช้</div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="q">ontology ของทีมคุณมีคลาสว่างอยู่กี่คลาส<span class="en">How many empty classes are in your ontology?</span></p>
+  <p class="src">ที่มา: Ebrahim Norouzi, "Mastering Ontology Development: Common Modeling Mistakes &amp; Design Patterns" (YouTube, 16 ต.ค. 2026) · ตัวอย่างโรงพยาบาลและตัวเลข 60/400 เป็นตัวอย่างสมมติ · ตัวอย่าง SNOMED CT ตรวจกับงานของ Ceusters, Smith และคณะ</p>
+</section>
+</main>

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#AI-governance, #authorization, #policy-as-code, #agentic-AI, #CloudOps]
-related: [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-03-gcc-tech-opportunities-2027]], [[2026-12-03-data-governance-to-ai-governance]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-04-workflow-vs-agent-refund]]
+related: [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-03-gcc-tech-opportunities-2027]], [[2026-12-03-data-governance-to-ai-governance]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-04-workflow-vs-agent-refund]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-12-08-context-graph-what-how-why]], [[2026-12-08-pre-bill-readiness-six-dimensions]], [[2026-12-08-data-cleaning-eight-steps]], [[2026-12-08-ontology-guardrails-agent-loop]]
 ---
 
 # Agent Policy Decision Point (PDP) — agent เสนอ PDP ตัดสิน PEP บังคับ
@@ -133,6 +133,11 @@ related: [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-digital-twin
 - [[2026-12-03-ai-agent-security-control-map]] — "approval for high-impact actions" และ "restrict tool access" ทำผ่าน PDP และ PEP
 - [[2026-12-03-shared-enterprise-ontology-agents]] — ขั้น Policy Evaluation ทำจริงด้วย PDP
 - [[2026-12-04-workflow-vs-agent-refund]] — ขั้นจ่ายเงินที่ต้องมีคนอนุมัติคือ REQUIRE APPROVAL ใน PDP
+- [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]] — เติมสิ่งที่ภาพขาด: agent ที่ Execute ต้องผ่านด่านสิทธิ์
+- [[2026-12-08-context-graph-what-how-why]] — ที่ที่กฎและ override ถูกบังคับและบันทึก
+- [[2026-12-08-pre-bill-readiness-six-dimensions]] — ข้อกำหนดของลูกค้าคือ policy ที่ตรวจก่อนลงมือ แบบเดียวกับ PDP
+- [[2026-12-08-data-cleaning-eight-steps]] — สิทธิ์ของ agent (ข้อ 5–6) ตัดสินที่ด่านนโยบาย
+- [[2026-12-08-ontology-guardrails-agent-loop]] — ตัวตรวจในวง tool use คือจุดตัดสินนโยบายก่อน agent ลงมือ ตามหลัก "agent เสนอ กฎตัดสิน"
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

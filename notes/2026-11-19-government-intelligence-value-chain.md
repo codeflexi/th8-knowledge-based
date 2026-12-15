@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#public-sector, #government-AI, #decision-intelligence, #knowledge-management, #public-value]
-related: [[2026-11-19-strategic-information-architecture]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-17-ai-replayability]]
+related: [[2026-11-19-strategic-information-architecture]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-17-ai-replayability]], [[2026-12-13-ai-native-public-service-workforce]]
 ---
 
 # Government intelligence value chain — ภาครัฐไม่ได้ขาดข้อมูล แต่แปลงข้อมูลเป็นคุณค่าสาธารณะไม่ได้
@@ -149,6 +149,7 @@ related: [[2026-11-19-strategic-information-architecture]], [[2026-11-19-decisio
 - [[2026-11-18-ai-governance-architecture-discipline]] — การกำกับและรับรอง AI
 - [[2026-11-11-ai-enterprise-pilot-to-value-gap]] — ทำไมลงทุน AI แล้วไม่ถึงคุณค่า
 - [[2026-11-17-ai-replayability]] — ตรวจย้อนการตัดสินใจของ AI
+- [[2026-12-13-ai-native-public-service-workforce]] — ห่วงโซ่ข่าวกรองภาครัฐ
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

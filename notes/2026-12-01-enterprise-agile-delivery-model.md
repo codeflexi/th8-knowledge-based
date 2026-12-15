@@ -5,7 +5,7 @@ captured: 2026-12-01
 source: ภาพ "Enterprise Agile Delivery Model" และข้อความประกอบ (ผู้เขียนไม่ระบุในภาพ)
 type: framework
 tags: [#agile, #operating-model, #delivery, #governance, #banking]
-related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-17-ea-operating-model-transformation]], [[2026-12-02-agile-bpm-framework]]
+related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-17-ea-operating-model-transformation]], [[2026-12-02-agile-bpm-framework]], [[2026-12-08-agile-or-a-jail-ai]]
 ---
 
 # Enterprise Agile Delivery Model — ใครทำอะไร เชื่อมกันอย่างไร จากไอเดียถึง production
@@ -194,6 +194,7 @@ related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-architectur
 
 ---
 - [[2026-12-02-agile-bpm-framework]] — backlog และ sprint ฝั่งการส่งมอบระบบ ภาพนี้ใช้กับการเปลี่ยนกระบวนการ
+- [[2026-12-08-agile-or-a-jail-ai]] — เกี่ยวข้องกัน
 
 ## ภาคผนวก
 

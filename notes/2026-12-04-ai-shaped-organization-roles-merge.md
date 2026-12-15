@@ -5,7 +5,7 @@ source_date: 2026-10-30
 captured: 2026-12-04
 type: article + infographic
 tags: [#AI-adoption, #operating-model, #org-design, #FDE, #platform-team, #roles]
-related: [[2026-12-03-fde-vs-engineer-consultant]], [[2026-12-03-internal-fde-team-six-layers]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-11-17-ea-operating-model-transformation]]
+related: [[2026-12-03-fde-vs-engineer-consultant]], [[2026-12-03-internal-fde-team-six-layers]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-11-17-ea-operating-model-transformation]], [[2026-12-08-agile-or-a-jail-ai]], [[2026-12-08-technical-cognitive-org-debt]], [[2026-12-13-fde-vs-frontier-engineer]]
 ---
 
 # The AI-Shaped Organization — บทบาทรวมกัน ทีมใหม่เกิดขึ้น
@@ -109,6 +109,9 @@ Scrum master อยู่ในคอลัมน์แรก แต่ไม่
 - [[2026-12-03-data-ai-roles-2027]] — บทบาทข้อมูลและ AI ปี 2027 (AI Engineer)
 - [[2026-12-01-ai-theater-10-20-70-ai-native]] — องค์กร AI-native และสัดส่วนคน กระบวนการ เทคโนโลยี
 - [[2026-11-17-ea-operating-model-transformation]] — การเปลี่ยน operating model
+- [[2026-12-08-agile-or-a-jail-ai]] — เกี่ยวข้องกัน
+- [[2026-12-08-technical-cognitive-org-debt]] — เกี่ยวข้องกัน
+- [[2026-12-13-fde-vs-frontier-engineer]] — Gartner: บทบาทเดิมรวมเป็นทีม FDE และอื่น ๆ
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Harness: 12 terms</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: white page. Black header "AGENT HARNESS: 12 TERMS YOU NEED IN PRODUCTION" + subtitle. Diagram panel on pale lavender: label EVERY TURN; left: context window box containing chips AGENTS.md(5), skill names(6), tool schemas(2), summary(4), badge 3; arrow to Model (1); model → tool call run_tests() → Permission allow·ask·deny (10) → Sandbox $ pytest (11) → Verification (9) pass→done / red dashed "fail: back to the model"; orange dashed "result → new turn" back to context; right column: Memory MEMORY.md (8) read at start, Subagent own context window (7) sub-task↓ summary↑; bottom strip ACROSS THE RUN: Trace one record per step (12). Below: 2-column list of 6 coloured groups (purple, blue, pink, orange, green, teal) with numbered terms and two ↳ lines. Footer: author + sources. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px 14px 30px; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:14px; max-width:1200px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.75; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.7; }
+.hd { background:#121212; color:#ffffff; border-radius:10px; padding:16px 18px; } .hd h1 { font-size:28px; font-weight:900; letter-spacing:.02em; } .hd h1 .en { font-size:.5em; letter-spacing:0; } .hd p { font-size:15px; margin-top:4px; } .hd p .en { font-size:12px; }
+.dg { background:#fafafa; border-radius:14px; padding:14px; display:grid; gap:10px; }
+.lab { font-size:12px; font-weight:900; letter-spacing:.1em; color:#121212; } .lab .en { letter-spacing:0; display:inline; margin-left:6px; }
+.loop { display:grid; grid-template-columns: minmax(0,1.3fr) 40px minmax(0,.7fr) 40px minmax(0,1fr) 40px minmax(0,1fr) minmax(0,1fr); gap:6px; align-items:center; }
+.ctx { border:2px solid #121212; border-radius:12px; background:#ffffff; padding:10px; display:grid; gap:6px; position:relative; }
+.ctx h3 { font-size:14px; } .ctx h3 .en { font-size:11px; }
+.chip { border:1px solid #e2e2e2; border-radius:8px; padding:4px 8px; font-size:12.5px; font-weight:700; display:flex; justify-content:space-between; gap:6px; align-items:center; } .chip .en { display:inline; font-size:10.5px; }
+.n { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; color:#ffffff; font-size:11.5px; font-weight:900; flex:none; }
+.p1 { background:#121212; } .p2 { background:#3a3a3a; } .p3 { background:#5b5b5b; } .p4 { background:#b26a00; } .p5 { background:#d7262e; } .p6 { background:#5b5b5b; }
+.ar { text-align:center; font-weight:900; font-size:20px; color:#121212; }
+.box { border:2px solid #121212; border-radius:12px; background:#ffffff; padding:10px; display:grid; gap:4px; justify-items:center; text-align:center; font-weight:800; } .box .en { font-size:11px; font-weight:500; } .box code { font-size:12px; background:#fafafa; padding:2px 6px; border-radius:4px; }
+.box.mdl { border-color:#121212; } .box.ver { border-color:#d7262e; }
+.pm { display:flex; gap:4px; } .pm span { font-size:11px; padding:2px 6px; border-radius:999px; border:1px solid #e2e2e2; }
+.side { display:grid; gap:8px; }
+.fb { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.fb p { border:1.5px dashed; border-radius:8px; padding:6px 10px; font-size:12.5px; font-weight:700; text-align:center; } .fb p .en { font-size:10.5px; }
+.fb .ok { border-color:#b26a00; color:#b26a00; } .fb .bad { border-color:#d7262e; color:#d7262e; }
+.trace { border:2px solid #5b5b5b; border-radius:10px; background:#ffffff; padding:8px 12px; display:flex; gap:10px; align-items:center; font-weight:800; } .trace .en { font-size:11px; font-weight:500; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.grp { border-radius:12px; padding:10px 12px; display:grid; gap:8px; align-content:start; }
+.grp h2 { font-size:13px; font-weight:900; letter-spacing:.08em; } .grp h2 .en { letter-spacing:0; font-size:11px; }
+.g1 { background:#fafafa; } .g1 h2 { color:#121212; } .g2 { background:#f4f4f5; } .g2 h2 { color:#3a3a3a; } .g3 { background:#f4f4f5; } .g3 h2 { color:#5b5b5b; } .g4 { background:#fbf1e1; } .g4 h2 { color:#b26a00; } .g5 { background:#fdeced; } .g5 h2 { color:#d7262e; } .g6 { background:#f4f4f5; } .g6 h2 { color:#5b5b5b; }
+.t { background:#ffffff; border-radius:10px; padding:8px 10px; display:grid; grid-template-columns:26px minmax(0,1fr); gap:2px 8px; }
+.t b { font-size:15.5px; } .t b .en { font-size:11.5px; font-weight:600; } .t p { grid-column:2; font-size:13px; } .t p .en { font-size:11px; }
+.ft { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12.5px; border-top:1px solid #e2e2e2; padding-top:8px; } .ft .en { font-size:11px; }
+@media (max-width:1000px) { .loop, .grid, .fb { grid-template-columns:minmax(0,1fr); } .ar { display:none; } .hd h1 { font-size:21px; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>AGENT HARNESS: 12 คำที่ต้องรู้ใน PRODUCTION<span class="en">AGENT HARNESS: 12 TERMS YOU NEED IN PRODUCTION</span></h1><p>ทุกอย่างที่สร้างรอบโมเดล เพื่อให้ agent ทำงานได้ใน production<span class="en">Everything built around the model to make an agent work in production</span></p></header>
+
+<section class="dg">
+  <p class="lab">ทุกรอบ<span class="en">EVERY TURN</span></p>
+  <div class="loop">
+    <div class="ctx"><h3><span class="n p2">3</span> หน้าต่าง context<span class="en">Context window</span></h3>
+      <p class="chip">AGENTS.md<span class="n p3">5</span></p><p class="chip">ชื่อ skill<span class="en">skill names</span><span class="n p3">6</span></p><p class="chip">schema เครื่องมือ<span class="en">tool schemas</span><span class="n p1">2</span></p><p class="chip">สรุป<span class="en">summary</span><span class="n p2">4</span></p></div>
+    <p class="ar">→</p>
+    <div class="box mdl"><span class="n p1">1</span><span class="ms" aria-hidden="true">neurology</span>โมเดล<span class="en">Model</span></div>
+    <p class="ar">→</p>
+    <div class="box"><code>run_tests()</code>เรียกเครื่องมือ<span class="en">tool call</span><span class="n p5">10</span>สิทธิ์<span class="en">Permission</span><span class="pm"><span>allow</span><span>ask</span><span>deny</span></span></div>
+    <p class="ar">→</p>
+    <div class="box"><span class="n p5">11</span>Sandbox<span class="en">Sandbox</span><code>$ pytest</code></div>
+    <div class="box ver"><span class="n p5">9</span>ตรวจผล<span class="en">Verification</span>ผ่าน → เสร็จ<span class="en">pass → done</span></div>
+  </div>
+  <div class="fb"><p class="ok">ผลลัพธ์ → รอบใหม่ (กลับเข้า context)<span class="en">result → new turn</span></p><p class="bad">ไม่ผ่าน: ส่งกลับให้โมเดล<span class="en">fail: back to the model</span></p></div>
+  <div class="fb">
+    <div class="box"><span class="n p4">8</span>ความจำ<span class="en">Memory</span><code>MEMORY.md</code>เขียน · อ่านตอนเริ่ม<span class="en">write · read at start</span></div>
+    <div class="box"><span class="n p4">7</span>Subagent<span class="en">Subagent</span>หน้าต่าง context ของตัวเอง<span class="en">own context window</span>งานย่อย ↓ สรุป ↑<span class="en">sub-task ↓ summary ↑</span></div>
+  </div>
+  <p class="lab">ตลอดการรัน<span class="en">ACROSS THE RUN</span></p>
+  <p class="trace"><span class="n p6">12</span>Trace · หนึ่งบันทึกต่อหนึ่งขั้น<span class="en">one record per step</span></p>
+</section>
+
+<div class="grid">
+  <section class="grp g1"><h2>วงหลัก<span class="en">THE CORE LOOP</span></h2>
+    <div class="t"><span class="n p1">1</span><b>วง agent<span class="en">Agent loop</span></b><p>↳ คิด ทำ ดูผล วนจนเสร็จ<span class="en">Reason, act, observe, repeat until done</span></p><p>↳ ทุกรอบ context และต้นทุนโตขึ้น<span class="en">Each lap grows the context and the cost</span></p></div>
+    <div class="t"><span class="n p1">2</span><b>นิยามเครื่องมือ<span class="en">Tool definition</span></b><p>↳ ชื่อ คำอธิบาย และ input schema<span class="en">Name, description and input schema</span></p><p>↳ เครื่องมือน้อย และแยกหน้าที่ชัด<span class="en">Keep tools few and clearly distinct</span></p></div></section>
+  <section class="grp g2"><h2>จัดการ context<span class="en">CONTEXT MANAGEMENT</span></h2>
+    <div class="t"><span class="n p2">3</span><b>Context เสื่อม<span class="en">Context rot</span></b><p>↳ จำได้แย่ลงเมื่อ context เต็ม<span class="en">Recall drops as the context fills</span></p><p>↳ context ที่ตรงจุด ดีกว่า context ที่มาก<span class="en">Targeted context beats more context</span></p></div>
+    <div class="t"><span class="n p2">4</span><b>บีบอัด<span class="en">Compaction</span></b><p>↳ สรุปรอบเก่าเพื่อเว้นที่<span class="en">Summarises old turns to free the window</span></p><p>↳ สูญรายละเอียด ซึ่งอาจสำคัญทีหลัง<span class="en">Lossy: dropped details can matter later</span></p></div></section>
+  <section class="grp g3"><h2>ความรู้ที่โหลดเข้ามา<span class="en">LOADED KNOWLEDGE</span></h2>
+    <div class="t"><span class="n p3">5</span><b>ไฟล์คำสั่ง<span class="en">Instruction file</span></b><p>↳ AGENTS.md โหลดทุก session<span class="en">AGENTS.md, loaded into every session</span></p><p>↳ ให้สั้น เป็นแผนที่ไปยังเอกสาร<span class="en">Keep it a short map into your docs</span></p></div>
+    <div class="t"><span class="n p3">6</span><b>Skills<span class="en">Skills</span></b><p>↳ คำสั่งและสคริปต์เฉพาะงาน<span class="en">Task-specific instructions and scripts</span></p><p>↳ โหลดเต็มเฉพาะเมื่องานต้องใช้<span class="en">Loaded in full only when a task needs it</span></p></div></section>
+  <section class="grp g4"><h2>นอกหน้าต่าง<span class="en">BEYOND THE WINDOW</span></h2>
+    <div class="t"><span class="n p4">7</span><b>Subagent<span class="en">Subagent</span></b><p>↳ agent ลูกที่มี context ของตัวเอง<span class="en">A child agent with its own context</span></p><p>↳ ทำงานย่อย ส่งกลับแค่ผล<span class="en">Runs a sub-task, returns only the result</span></p></div>
+    <div class="t"><span class="n p4">8</span><b>ความจำของ agent<span class="en">Agent memory</span></b><p>↳ สิ่งที่ agent เก็บข้าม session<span class="en">What the agent keeps between sessions</span></p><p>↳ ออกแบบว่าเก็บ อ่าน และทิ้งอะไร<span class="en">Design what's saved, read and dropped</span></p></div></section>
+  <section class="grp g5"><h2>การตรวจและรั้ว<span class="en">CHECKS &amp; GUARDRAILS</span></h2>
+    <div class="t"><span class="n p5">9</span><b>วงตรวจผล<span class="en">Verification loop</span></b><p>↳ ตรวจงาน ส่งที่ไม่ผ่านกลับ<span class="en">Checks the work, sends failures back</span></p><p>↳ เทสต์ต้องผ่านก่อนจบงาน<span class="en">Tests must pass before a task finishes</span></p></div>
+    <div class="t"><span class="n p5">10</span><b>โหมดสิทธิ์<span class="en">Permission mode</span></b><p>↳ กำหนดว่า agent ทำอะไรเองได้<span class="en">Sets what the agent can do on its own</span></p><p>↳ allow, ask หรือ deny ต่อเครื่องมือและ path<span class="en">Allow, ask or deny, per tool and path</span></p></div>
+    <div class="t"><span class="n p5">11</span><b>Sandbox<span class="en">Sandbox</span></b><p>↳ พื้นที่แยกที่คำสั่งรัน<span class="en">Isolated space where commands run</span></p><p>↳ จำกัดวงความเสียหายถ้าถูกโจมตี<span class="en">Contains the blast radius of an attack</span></p></div></section>
+  <section class="grp g6"><h2>การตรวจดู<span class="en">OBSERVABILITY</span></h2>
+    <div class="t"><span class="n p6">12</span><b>Trace<span class="en">Trace</span></b><p>↳ บันทึกทุกขั้นของการรัน<span class="en">The record of every step in a run</span></p><p>↳ ใช้หาว่ารันพังเพราะอะไร<span class="en">How you find why a run went wrong</span></p></div></section>
+</div>
+<p class="ft"><span>Shivani Virdi · neosage.io</span><span>แหล่ง: OpenAI, Unrolling the Codex agent loop (ม.ค. 2026); Anthropic, Effective context engineering<span class="en">Sources: OpenAI, Unrolling the Codex agent loop (Jan 2026); Anthropic, Effective context engineering</span></span></p>
+ <div class="th8cta"><div><b>agent ของทีมคุณ มีรั้วเรื่องสิทธิ์และ sandbox อยู่นอก prompt แล้วหรือยัง?</b><small>เริ่มด้วยกัน: เขียนรายการ allow · ask · deny ของ agent หนึ่งตัว · List allow, ask, deny for one agent</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “Agent Harness: 12 Terms You Need in Production” โดย Shivani Virdi · ไม่ใช้รูปและโลโก้<span class="en">Thai version following the layout of “Agent Harness: 12 Terms You Need in Production” by Shivani Virdi · photo and logo omitted</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Shivani Virdi</p>
+</main>
+
+</body>
+</html>

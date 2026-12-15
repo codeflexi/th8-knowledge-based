@@ -165,6 +165,8 @@ tags: [#BPM, #business-model-canvas, #process-architecture, #business-architectu
 - [[hub-enterprise-architecture]]
 
 ---
+- [[2026-12-09-th8-customer-fit-guide-50-lessons]] — วิธีอ่าน BMC ไปสู่กระบวนการ
+- [[2026-12-09-business-design-workshop-sketchnotes]] — ต่อ BMC ไปสู่กระบวนการ
 
 ## ภาคผนวก
 

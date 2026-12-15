@@ -157,6 +157,8 @@ tags: [#enterprise-architecture, #ontology, #knowledge-graph, #ai-architecture, 
 - [[2026-12-03-ontology-connective-tissue-agentic-ai]] — ภาพสถาปัตยกรรมเต็มที่มีชั้นความหมายคั่นกลาง
 - [[2026-12-03-shared-enterprise-ontology-agents]] — ontology วางตรงไหนในสถาปัตยกรรม
 - [[2026-12-03-ontology-knowledge-layer-answer-path]] — ตำแหน่งของชั้นความหมายในสถาปัตยกรรม
+- [[2026-12-07-ai-first-architecture-five-layers]] — ภาพเดียวกันในอีกรูป: ข้อมูล → ความหมาย → ความฉลาด → ผลลัพธ์ ภาพนี้แทรกชั้น data product เพิ่ม
+- [[2026-12-14-enterprise-semantic-architecture]] — สถาปัตยกรรมที่มีชั้นความหมายคั่นระหว่างข้อมูลกับ AI
 
 ## ภาคผนวก
 

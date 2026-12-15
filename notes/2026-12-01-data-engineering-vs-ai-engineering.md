@@ -5,7 +5,7 @@ captured: 2026-12-01
 source: ภาพ "Data Engineering vs AI Engineering — What you build, what breaks it, and how you keep it running" และโพสต์ประกอบ โดย Ahmed Ullah Quadri Syed
 type: framework
 tags: [#data-engineering, #AI-engineering, #DataOps, #LLMOps, #reliability]
-related: [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-11-16-claude-code-data-engineer]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-04-genai-databases-nine-types]]
+related: [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-11-16-claude-code-data-engineer]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-04-genai-databases-nine-types]], [[2026-12-14-ai-pilot-vs-actual-implementation]]
 ---
 
 # Data Engineering vs AI Engineering — สร้างอะไร อะไรทำให้พัง และดูแลอย่างไร
@@ -200,6 +200,7 @@ Data engineering กับ AI engineering ต่างกันจริงต�
 ---
 - [[2026-12-03-data-ai-roles-2027]] — ความต่างของ data engineer กับ AI engineer ละเอียดขึ้น
 - [[2026-12-04-genai-databases-nine-types]] — งานข้อมูลกับงาน AI
+- [[2026-12-14-ai-pilot-vs-actual-implementation]] — ฐานข้อมูลที่เชื่อได้ใต้ AI
 
 ## ภาคผนวก
 

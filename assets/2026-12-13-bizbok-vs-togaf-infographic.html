@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIZBOK + TOGAF: คำขอ AI อนุมัติเครดิต</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* th8kit */
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 500; color: var(--muted); line-height: 1.35; }
+.k-hero { display: grid; gap: 10px; }
+.k-hero .k-eye { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--red); text-transform: uppercase; }
+.k-hero h1 { font-size: clamp(30px,4.6vw,54px); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; }
+.k-hero h1 b { color: var(--red); }
+.k-hero h1 .en { font-size: .36em; font-weight: 600; letter-spacing: 0; margin-top: 6px; }
+.k-hero .lead { font-size: 18px; color: var(--muted); max-width: 70ch; } .k-hero .lead .en { font-size: 14px; }
+.k-sec { border: 1.5px solid var(--rule); border-radius: 14px; padding: 18px; display: grid; gap: 14px; min-width: 0; background: var(--paper); }
+.k-sec.k-strong { border: 2px solid var(--ink); }
+.k-h { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px; align-items: start; }
+.k-h > .ms { font-size: 34px; color: var(--red); grid-row: span 2; margin-top: 2px; }
+.k-h h2 { font-size: clamp(22px,2.8vw,32px); font-weight: 800; line-height: 1.15; }
+.k-h h2 b { color: var(--red); } .k-h h2 .en { font-size: .46em; font-weight: 600; margin-top: 3px; }
+.k-h .tag { margin-left: 8px; font-size: 11.5px; vertical-align: middle; }
+.k-h p { color: var(--muted); font-size: 15px; max-width: 980px; } .k-h p .en { font-size: 12.5px; }
+.k-k { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+/* numbered step cards */
+.k-steps { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); gap: 8px; }
+.k-st { display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 10px; font-size: 13px; line-height: 1.4; background: var(--paper); }
+.k-st .k-n { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+.k-st > b { display: block; font-size: 15px; line-height: 1.2; margin-bottom: 3px; } .k-st > b .en { font-size: 11px; font-weight: 600; }
+.k-st .k-ex { display: block; background: var(--soft); border-radius: 6px; padding: 5px 7px; font-size: 12px; margin-top: 6px; }
+.k-st.k-on { border: 2px solid var(--red); } .k-st.k-on .k-n { background: var(--red); }
+/* flow columns with arrows */
+.k-flow { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); gap: 14px 30px; }
+.k-col { position: relative; display: grid; gap: 8px; align-content: start; }
+.k-col:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--ink); font-weight: 700; }
+.k-ch { display: flex; gap: 8px; align-items: center; font-weight: 800; font-size: 16px; line-height: 1.15; }
+.k-ch .en { font-size: 11.5px; font-weight: 600; }
+.k-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+.k-num .ms { font-size: 18px; color: #fff; }
+.k-card { display: block; border: 1.5px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--paper); font-size: 13px; line-height: 1.4; }
+.k-card > .k-ct { display: flex; gap: 8px; align-items: center; padding: 7px 10px; font-weight: 800; font-size: 14.5px; background: var(--soft); }
+.k-card > .k-ct .ms { font-size: 21px; color: var(--ink); } .k-card > .k-ct .en { font-size: 11px; }
+.k-card > p:not(.k-ct) { padding: 0 10px; margin: 6px 0; }
+.k-card.k-hot { border: 2px solid var(--red); } .k-card.k-hot > .k-ct { background: var(--red); color: #fff; } .k-card.k-hot > .k-ct .ms, .k-card.k-hot > .k-ct .en { color: #fff; }
+.k-v { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--red); }
+.k-big { font-size: 24px; font-weight: 800; }
+/* trace chain */
+.k-chain { display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: stretch; }
+.k-nd { position: relative; display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 8px 10px; background: var(--paper); font-size: 12.5px; line-height: 1.35; min-width: 120px; flex: 1; text-align: center; }
+.k-nd b { display: block; font-size: 14px; }
+.k-nd:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 700; color: var(--red); }
+.k-nd.k-hot { border: 2px solid var(--red); background: var(--red-f); }
+/* spanning bar with pins over columns */
+.k-span { display: grid; grid-template-columns: repeat(var(--n,5), minmax(0,1fr)); gap: 0 10px; }
+.k-bar { grid-column: var(--from,1) / -1; grid-row: 1; border: 2px dashed var(--red); background: var(--red-f); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 17px; line-height: 1.2; }
+.k-bar .ms { font-size: 30px; color: var(--red); } .k-bar .en { font-size: 12.5px; font-weight: 600; }
+.k-span > .k-card { grid-row: 2; margin-top: 30px; position: relative; overflow: visible; }
+.k-span > .k-card.k-pin::before { content: ""; position: absolute; left: 50%; top: -30px; width: 2px; height: 24px; background: var(--red); }
+.k-span > .k-card.k-pin::after { content: ""; position: absolute; left: calc(50% - 5px); top: -10px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.k-span > .k-card.k-off { border-style: dashed; } .k-span > .k-card.k-off > .k-ct { background: transparent; }
+/* node graph: rows of node · edge · node */
+.k-graph { border: 1.5px solid var(--rule); border-radius: 12px; padding: 14px; display: grid; gap: 12px; background: var(--paper); }
+.k-row { display: grid; grid-template-columns: repeat(var(--n,3), minmax(0,1fr)); column-gap: 74px; row-gap: 10px; }
+.k-node { position: relative; display: block; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; background: var(--paper); font-size: 12.5px; line-height: 1.35; }
+.k-node > b { display: flex; gap: 6px; align-items: center; font-size: 15px; } .k-node > b .ms { font-size: 20px; }
+.k-node .k-up { display: block; font-size: 12px; font-weight: 700; color: var(--red); }
+.k-node[data-e]::after { content: attr(data-e) "\A⟶"; white-space: pre; position: absolute; right: -72px; width: 68px; top: 50%; transform: translateY(-50%); text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--muted); }
+.k-node.k-gap { visibility: hidden; }
+/* metadata layer above tiers */
+.k-layers { display: grid; grid-template-columns: repeat(var(--n,5), minmax(0,1fr)); gap: 8px 10px; }
+.k-meta { grid-column: 1 / -1; border: 2px dashed var(--red); background: var(--red-f); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; }
+.k-meta > b { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; font-size: 15px; } .k-meta > b .ms { font-size: 24px; color: var(--red); }
+.k-meta > b .en { display: inline; margin-left: 4px; }
+.k-box { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; }
+.k-box > b { display: block; font-size: 14px; margin-bottom: 3px; }
+.k-link { display: grid; justify-items: center; text-align: center; font-size: 11.5px; line-height: 1.25; font-weight: 700; color: var(--red); }
+.k-link::before { content: "↓"; font-size: 20px; line-height: 1; } .k-link:empty { visibility: hidden; }
+.k-tier { display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; line-height: 1.35; background: var(--paper); }
+.k-tier > b { display: block; font-size: 14px; margin-bottom: 2px; }
+.k-tier.t1 { border-color: var(--s1); background: var(--s1-f); } .k-tier.t2 { border-color: var(--s2); background: var(--s2-f); } .k-tier.t3 { border-color: var(--s3); background: var(--s3-f); }
+.k-tier.k-gate { border: 2px solid var(--red); } .k-tier.k-use { border: 2px solid var(--ink); }
+/* callouts */
+.k-rule { display: block; border-left: 4px solid var(--red); background: var(--red-f); border-radius: 0 10px 10px 0; padding: 9px 12px; font-size: 13.5px; line-height: 1.45; }
+.k-rule > b { display: block; font-size: 14.5px; }
+.k-metric { display: block; background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+.k-metric .en { color: rgba(255,255,255,.75); }
+.k-metric code { display: block; font-size: 13px; line-height: 1.5; background: rgba(255,255,255,.12); border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
+.k-metric .k-big { display: block; color: #fff; }
+.k-ask { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 10px; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; }
+.k-ask > .ms { font-size: 30px; grid-row: span 3; }
+.k-ask .k-q { font-weight: 700; } .k-ask .k-a { color: var(--muted); }
+/* comparison table */
+.k-tbl { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.k-tbl th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 700; padding: 6px 8px; border-bottom: 2px solid var(--ink); }
+.k-tbl td { padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.k-tbl td:first-child { font-weight: 800; }
+.k-tbl tr.k-me td { background: var(--red-f); } .k-tbl tr.k-me td:first-child { color: var(--red); }
+/* warnings, phases, band */
+.k-warn { display: grid; grid-template-columns: repeat(var(--n,3), minmax(0,1fr)); gap: 8px; }
+.k-warn p { border-left: 3px solid var(--red); padding: 4px 10px; font-size: 13px; line-height: 1.4; } .k-warn b { display: block; font-size: 14px; }
+.k-phase { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); }
+.k-phase > div { padding: 10px 20px 10px 24px; background: var(--soft); font-size: 13px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+.k-phase > div:first-child { background: var(--red-f); padding-left: 12px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+.k-phase b { display: block; font-size: 14px; }
+.k-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.k-chips > span { border: 1.5px solid var(--rule); border-radius: 999px; padding: 3px 10px; background: var(--paper); }
+.k-chips > span .ms { font-size: 18px; vertical-align: -4px; }
+.k-band { background: var(--red-f); border-radius: 12px; padding: 16px; text-align: center; display: grid; gap: 4px; }
+.k-band h2 { font-size: clamp(22px,3vw,34px); font-weight: 800; line-height: 1.2; } .k-band h2 b { color: var(--red); } .k-band h2 .en { font-size: .45em; font-weight: 600; margin-top: 4px; }
+.k-band p { color: var(--muted); }
+.k-note { font-size: 13.5px; color: var(--muted); line-height: 1.45; } .k-note b { color: var(--ink); }
+@media (max-width: 1000px) {
+  .k-steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .k-flow, .k-span, .k-layers, .k-warn, .k-phase { grid-template-columns: minmax(0,1fr); }
+  .k-col:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -22px; transform: none; }
+  .k-flow { row-gap: 30px; }
+  .k-bar, .k-span > .k-card, .k-meta { grid-column: 1 !important; grid-row: auto !important; }
+  .k-span { row-gap: 8px; } .k-span > .k-card { margin-top: 0; } .k-span > .k-card.k-pin { border-left: 4px solid var(--red); }
+  .k-span > .k-card.k-pin::before, .k-span > .k-card.k-pin::after { display: none; }
+  .k-chain { flex-direction: column; gap: 26px; } .k-nd:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -24px; transform: none; }
+  .k-row { grid-template-columns: minmax(0,1fr); row-gap: 34px; }
+  .k-node[data-e]::after { content: "↓ " attr(data-e); right: auto; left: 14px; top: auto; bottom: -26px; width: auto; transform: none; white-space: nowrap; }
+  .k-node.k-gap { display: none; }
+  .k-link { display: none; }
+  .k-phase > div, .k-phase > div:first-child { clip-path: none; padding-left: 12px; border-left: 4px solid var(--red); margin-bottom: 4px; }
+  .k-tbl thead { display: none; } .k-tbl tr { display: grid; border-bottom: 1px solid var(--rule); padding: 6px 0; } .k-tbl td { border: 0; padding: 2px 6px; }
+}
+@media (max-width: 640px) { .k-steps { grid-template-columns: minmax(0,1fr); } }
+:root { color-scheme: light; }
+
+/* Layout: one running example (sales asks for AI credit approval; 30% of orders wait 1.5 days) carried through flow → chain → layers → phase → steps → table → warn */
+:root { --bg:#ffffff; --paper:#ffffff; --soft:#f1f1f2; --ink:#121212; --muted:#5b5b5b; --rule:#e2e2e2;
+  --red:#d7262e; --red-f:#fdeced; --amber:#b26a00; --amber-f:#fbf1e1;
+  --s1:#2f7a55; --s1-f:#e6f2ec; --s2:#3b5b9a; --s2-f:#e8eef8; --s3:#7d8796; --s3-f:#eef0f3;
+  --a:var(--red); --a-soft:var(--red-f); --b:var(--ink); --b-soft:var(--soft); --c:var(--amber); --c-soft:var(--amber-f); --alert:var(--red); --alert-soft:var(--red-f); }
+.wrap { max-width: 1240px; gap: 18px; }
+.bt-bz { border-color: var(--s1) !important; background: var(--s1-f) !important; }
+.bt-tg { border-color: var(--s2) !important; background: var(--s2-f) !important; }
+.k-tier.t1 { border-color: var(--s2); background: var(--s2-f); }
+.k-tier.t2 { border-color: var(--s2); background: var(--s2-f); }
+.k-tier.t3 { border-color: var(--s2); background: var(--s2-f); }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="k-hero">
+  <p class="k-eye">BIZBOK® + TOGAF® สำหรับ BA · ตัวอย่างสมมติ</p>
+  <h1>ฝ่ายขายขอ "AI อนุมัติเครดิต" BA ควรถามอะไร <b>ก่อนเขียน requirement</b><span class="en">Sales asks for "AI credit approval". What should a BA ask before writing requirements?</span></h1>
+  <p class="lead">บริษัทจัดจำหน่ายแห่งหนึ่ง คำสั่งซื้อ <span class="k-v">30%</span> รออนุมัติวงเงินเฉลี่ย <span class="k-v">1.5 วัน</span> ใช้สองแผนที่ BIZBOK บอกว่าปัญหาอยู่ตรงไหนของธุรกิจ TOGAF บอกว่าทางแก้กระทบอะไรและใครกำกับ<span class="en">30% of orders wait 1.5 days for credit approval. BIZBOK shows where the problem sits in the business; TOGAF shows what the fix touches and who governs it.</span></p>
+</header>
+
+<section class="k-sec k-strong">
+  <div class="k-h"><span class="ms" aria-hidden="true">compare_arrows</span><h2>สองแผนที่ในงานเดียว<span class="en">Two maps, one job</span></h2><p>คำขอเดียว ผ่านแผนที่ธุรกิจก่อน แล้วค่อยวางในแผนที่องค์กร<span class="en">One request: business map first, then the enterprise map.</span></p></div>
+  <div class="k-flow" style="--n:4">
+    <div class="k-col"><p class="k-ch"><span class="k-num">1</span><span>คำขอ<span class="en">The request</span></span></p>
+      <div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">campaign</span>ฝ่ายขาย</p><p>"อยากได้ AI อนุมัติเครดิตเร็วขึ้น"</p><p class="k-v">30% รอ 1.5 วัน</p></div></div>
+    <div class="k-col"><p class="k-ch"><span class="k-num">2</span><span>BIZBOK · แผนที่ธุรกิจ<span class="en">Business map</span></span></p>
+      <div class="k-card bt-bz"><p class="k-ct"><span class="ms" aria-hidden="true">category</span>ติดที่ไหน</p><p>capability บริหารเครดิต ในขั้นอนุมัติคำสั่งซื้อ</p></div>
+      <div class="k-card bt-bz"><p class="k-ct"><span class="ms" aria-hidden="true">policy</span>นโยบาย</p><p>เกิน 200,000 บาท ต้องผู้จัดการเซ็น</p></div></div>
+    <div class="k-col"><p class="k-ch"><span class="k-num">3</span><span>TOGAF · แผนที่องค์กร<span class="en">Enterprise map</span></span></p>
+      <div class="k-card bt-tg"><p class="k-ct"><span class="ms" aria-hidden="true">dns</span>กระทบอะไร</p><p>ERP โมดูลขาย · ข้อมูลลูกหนี้</p></div>
+      <div class="k-card bt-tg"><p class="k-ct"><span class="ms" aria-hidden="true">gavel</span>ใครกำกับ</p><p>บอร์ดสถาปัตยกรรม + เจ้าของนโยบาย</p></div></div>
+    <div class="k-col"><p class="k-ch"><span class="k-num"><span class="ms" aria-hidden="true">check</span></span><span>คำตอบ<span class="en">The answer</span></span></p>
+      <div class="k-card k-hot"><p class="k-ct"><span class="ms" aria-hidden="true">lightbulb</span>ทำตามลำดับ</p><p>ปรับเกณฑ์อนุมัติก่อน แล้วค่อยให้ AI แนะนำวงเงิน</p><p class="k-big">ไม่ใช่แค่ฟีเจอร์ AI</p></div></div>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">travel_explore</span><h2>BIZBOK: ไล่หาว่าปัญหาอยู่ตรงไหน<span class="en">BIZBOK: trace where the problem sits</span></h2><p>จากสายคุณค่า ลงไปถึงนโยบายและข้อมูล<span class="en">From value stream down to policy and information.</span></p></div>
+  <div class="k-chain">
+    <p class="k-nd"><b>สายคุณค่า · Value stream</b>Order-to-Cash</p>
+    <p class="k-nd"><b>ขั้น · Stage</b>อนุมัติคำสั่งซื้อ</p>
+    <p class="k-nd"><b>Capability</b>บริหารเครดิตลูกค้า</p>
+    <p class="k-nd k-hot"><b>นโยบาย · Policy</b>เกิน 200,000 บาท รอผู้จัดการ</p>
+    <p class="k-nd"><b>ข้อมูล · Information</b>วงเงิน · ประวัติชำระ</p>
+  </div>
+  <p class="k-rule"><b>สิ่งที่ค้นพบ<span class="en">Finding</span></b>คำสั่งซื้อที่รอส่วนใหญ่ติดเกณฑ์ผู้อนุมัติ ไม่ได้ติดเพราะคำนวณช้า AI จึงช่วยได้หลังปรับเกณฑ์ <span class="tag">ตัวอย่างสมมติ</span></p>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">layers</span><h2>TOGAF: ทางแก้แตะสถาปัตยกรรมชั้นไหน<span class="en">TOGAF: which architecture layers the fix touches</span></h2><p>สี่ชั้น และประตูกำกับก่อนขึ้นระบบ<span class="en">Four layers and a governance gate.</span></p></div>
+  <div class="k-layers" style="--n:5">
+    <div class="k-meta"><b><span class="ms" aria-hidden="true">category</span>จาก BIZBOK<span class="en">input from the business map</span></b>
+      <div class="k-box"><b>Capability</b>บริหารเครดิตลูกค้า</div><div class="k-box"><b>Policy</b>เกณฑ์ผู้อนุมัติ</div></div>
+    <span class="k-link">ปรับเกณฑ์</span><span class="k-link">ใช้ข้อมูล</span><span class="k-link">ต่อระบบ</span><span class="k-link">รันที่ไหน</span><span class="k-link">อนุมัติ</span>
+    <div class="k-tier t1"><b>ธุรกิจ · Business</b>ขั้นอนุมัติใหม่</div>
+    <div class="k-tier t2"><b>ข้อมูล · Data</b>ลูกหนี้ ประวัติชำระ</div>
+    <div class="k-tier t3"><b>แอป · Application</b>ERP โมดูลขาย</div>
+    <div class="k-tier t2"><b>เทคโนโลยี · Technology</b>โมเดล AI บน cloud</div>
+    <div class="k-tier k-gate"><b>กำกับ · Governance</b>บอร์ดสถาปัตยกรรม</div>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">autorenew</span><h2>TOGAF ADM: เปลี่ยนเป็นรอบ มีลำดับ<span class="en">TOGAF ADM: change in ordered cycles</span></h2><p>ย่อวงจร ADM เป็นสี่ช่วง ใช้กับคำขอนี้<span class="tag">ความเห็น</span><span class="en">The ADM cycle grouped into four stretches.</span></p></div>
+  <div class="k-phase" style="--n:4">
+    <div><b>เห็นภาพ · A</b>เป้าหมาย: ลดเวลารอจาก 1.5 วัน</div>
+    <div><b>ออกแบบ · B–D</b>ธุรกิจ ข้อมูล แอป เทคโนโลยี</div>
+    <div><b>วางแผน · E–F</b>นโยบายก่อน แล้วค่อย AI</div>
+    <div><b>กำกับ · G–H</b>ตรวจตอนสร้าง ปรับเมื่อเปลี่ยน</div>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">co_present</span><h2>ห้าบทบาทของ BA ในเรื่องนี้<span class="en">The BA's five contributions here</span></h2><p>ไล่จากเข้าใจ ไปจนดูแลหลังขึ้นระบบ<span class="en">From understanding to long-term care.</span></p></div>
+  <div class="k-steps" style="--n:5">
+    <div class="k-st k-on"><span class="k-n"><span class="ms" aria-hidden="true">search</span></span><b>เข้าใจธุรกิจ<span class="en">Understand the business</span></b>หาว่าติดที่ capability ไหน<span class="k-ex">บริหารเครดิต</span></div>
+    <div class="k-st"><span class="k-n"><span class="ms" aria-hidden="true">track_changes</span></span><b>จัดโครง requirement<span class="en">Structure requirements</span></b>โยงกับเป้าหมาย<span class="k-ex">ลดเวลารอ</span></div>
+    <div class="k-st"><span class="k-n"><span class="ms" aria-hidden="true">signpost</span></span><b>ออกแบบทางเลือก<span class="en">Design solutions</span></b>เทียบ ปรับเกณฑ์ / AI / ทั้งคู่<span class="k-ex">3 ทางเลือก</span></div>
+    <div class="k-st"><span class="k-n"><span class="ms" aria-hidden="true">route</span></span><b>ช่วยการเปลี่ยน<span class="en">Support transformation</span></b>วาง roadmap และฝึกทีม<span class="k-ex">นโยบาย → AI</span></div>
+    <div class="k-st"><span class="k-n"><span class="ms" aria-hidden="true">verified_user</span></span><b>รักษาความสอดคล้อง<span class="en">Ensure cohesion</span></b>ผ่านบอร์ด ดูแลระยะยาว<span class="k-ex">governance</span></div>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">table_view</span><h2>สามกรอบที่มักสับสน<span class="en">Three terms often mixed up</span></h2><p>BA ใช้ทั้งสามได้ แต่ตอบคนละคำถาม<span class="en">Each answers a different question.</span></p></div>
+  <table class="k-tbl"><thead><tr><th>กรอบ · ของใคร</th><th>ตอบคำถาม</th><th>ในฉากนี้</th></tr></thead><tbody>
+    <tr><td>BABOK® · IIBA</td><td>BA ทำงานอย่างไร (หกหมวดความรู้)</td><td>วิธีเก็บและจัดการ requirement</td></tr>
+    <tr class="k-me"><td>BIZBOK® · Business Architecture Guild</td><td>ธุรกิจมีความสามารถอะไร คุณค่าไหลยังไง</td><td>ติดที่ capability บริหารเครดิต</td></tr>
+    <tr><td>TOGAF® · The Open Group</td><td>องค์กรทั้งระบบเปลี่ยนอย่างไร ใครกำกับ</td><td>กระทบ ERP และต้องผ่านบอร์ด</td></tr></tbody></table>
+</section>
+
+<section class="k-sec k-strong">
+  <div class="k-h"><span class="ms" aria-hidden="true">smart_toy</span><h2>ยุค AI ยังสำคัญไหม<span class="tag">ความเห็น</span><span class="en">Do they still matter in the AI era?</span></h2><p>ยังสำคัญ แต่เปลี่ยนจากเอกสารสถาปัตยกรรม มาเป็นบริบทให้ AI<span class="en">Yes, but they shift from architecture documents to context for AI.</span></p></div>
+  <table class="k-tbl"><thead><tr><th>เรื่อง</th><th>เดิมใช้ทำ</th><th>ยุค AI ใช้ทำ</th></tr></thead><tbody>
+    <tr><td>แผนที่ธุรกิจ (BIZBOK)</td><td>เอกสาร capability map</td><td>บอก AI ว่าทำงานอยู่ขั้นไหน ใช้ข้อมูลอะไร อยู่ใต้กฎอะไร</td></tr>
+    <tr><td>หาจุดแก้</td><td>วิเคราะห์ก่อนทำโครงการ</td><td>กันไม่ให้ทำของผิดจุดได้เร็วขึ้น</td></tr>
+    <tr><td>ภาพรวมองค์กร (TOGAF)</td><td>ผังระบบสี่ชั้น</td><td>ให้ pilot หลายตัวต่อกันได้ ไม่ต่อ ERP กันเองจนซ้ำซ้อน</td></tr>
+    <tr class="k-me"><td>Governance</td><td>ระบบนี้ผ่านบอร์ดหรือยัง</td><td>agent ตัวนี้ทำอะไรได้เอง ใครรับผิดชอบ</td></tr></tbody></table>
+  <div class="k-warn" style="--n:2">
+    <p><b>สำคัญน้อยลง<span class="en">Matters less</span></b>ท่องกรอบให้ครบ · ผลิตเอกสารชุดใหญ่ (AI ร่างได้ในไม่กี่นาที) · ใช้ certificate เป็นตัววัด</p>
+    <p><b>ยังต้องใช้คน<span class="en">Still needs people</span></b>ตัดสินว่าร่างที่ได้มาถูกหรือไม่ และใครเป็นเจ้าของแต่ละเรื่อง</p>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">school</span><h2>Skill หลัก 6 ข้อ + 1<span class="tag">ความเห็น</span><span class="en">Six core skills, plus one</span></h2><p>แต่ละข้อผูกกับตัวอย่างเครดิตเดิม<span class="en">Each tied to the same credit example.</span></p></div>
+  <table class="k-tbl"><thead><tr><th>Skill</th><th>ใช้ทำอะไร</th><th>ในตัวอย่างเครดิต</th></tr></thead><tbody>
+    <tr><td>1 · คิดเป็น capability และ value stream</td><td>โยงคำขอกับ capability และขั้นของ value stream แล้วหาคอขวดตัวจริง</td><td>ติดที่เกณฑ์อนุมัติ ไม่ได้ติดที่การคำนวณ</td></tr>
+    <tr><td>2 · นิยามข้อมูลและความหมาย<br><small>business information · glossary · ontology</small></td><td>ให้คน ระบบ และ AI เข้าใจคำเดียวกันตรงกัน</td><td>"วงเงิน" กับ "ยอดค้าง" ต่างกันอย่างไร</td></tr>
+    <tr class="k-me"><td>3 · ออกแบบกฎและสิทธิ์ตัดสินใจ<br><small>policy · decision rights</small></td><td>AI ทำได้เองแค่ไหน เกินเท่าไรส่งคน ใครเป็นเจ้าของกฎ</td><td>ไม่เกิน 200,000 บาท AI แนะนำได้ เกินนั้นผู้จัดการเซ็น</td></tr>
+    <tr><td>4 · ประเมินผลกระทบข้ามชั้นสถาปัตยกรรม</td><td>บอกได้ว่าทางแก้แตะระบบ ข้อมูล integration ตัวไหน โดยไม่ต้องเขียนโค้ดเอง</td><td>กระทบ ERP โมดูลขาย และข้อมูลลูกหนี้</td></tr>
+    <tr><td>5 · วัดคุณค่าเป็นตัวเลข</td><td>ตั้ง baseline และ KPI ก่อนเริ่ม แล้วคิดเป็นบาท</td><td>ลดเวลารอจาก 1.5 วัน คิดเป็นเงินกี่บาท</td></tr>
+    <tr><td>6 · จัดลำดับ roadmap และ governance แบบเบา</td><td>ใช้ ADM เป็นรอบสั้น ทีละขั้น ไม่ทำทีเดียวทั้งองค์กร</td><td>ปรับนโยบายก่อน แล้วค่อยต่อ AI</td></tr></tbody></table>
+  <p class="k-rule"><b>ข้อ 7 ที่ทุกข้อต้องใช้<span class="en">Skill 7, used by all</span></b>ใช้ AI เป็นผู้ช่วยงานสถาปัตยกรรม ให้ AI ร่าง capability map หรือ glossary แล้วเราตรวจ แก้ และระบุเจ้าของ</p>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">rocket_launch</span><h2>ถ้าจะเริ่มพรุ่งนี้<span class="en">If you start tomorrow</span></h2><p>สี่อย่างนี้คือส่วนที่คุ้มที่สุดของสองกรอบในยุค AI<span class="en">The highest-value slice of both frameworks for the AI era.</span></p></div>
+  <div class="k-steps" style="--n:4">
+    <div class="k-st k-on"><span class="k-n">1</span><b>เลือกหนึ่งสาย<span class="en">Pick one value stream</span></b>สายที่เจ็บที่สุด<span class="k-ex">Order-to-Cash</span></div>
+    <div class="k-st"><span class="k-n">2</span><b>วาด capability ระดับ 1<span class="en">Draw L1 capabilities</span></b>เฉพาะส่วนที่สายนั้นผ่าน<span class="k-ex">บริหารเครดิต</span></div>
+    <div class="k-st"><span class="k-n">3</span><b>เขียน glossary<span class="en">Write a glossary</span></b>ราว 20 คำในสายนั้น<span class="k-ex">วงเงิน · ยอดค้าง</span></div>
+    <div class="k-st"><span class="k-n">4</span><b>ตารางสิทธิ์ตัดสินใจ<span class="en">Decision-rights table</span></b>ให้ use case AI หนึ่งตัว<span class="k-ex">200,000 บาท</span></div>
+  </div>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">warning</span><h2>อ่านอย่างระวัง<span class="en">Read with care</span></h2></div>
+  <div class="k-warn" style="--n:3">
+    <p><b>ภาพย่อ BIZBOK<span class="en">Simplified</span></b>ฉบับจริง v15 มีโดเมนหลักสิบ รวม stakeholders, strategies, metrics, initiatives</p>
+    <p><b>สองกรอบทับกัน<span class="en">They overlap</span></b>TOGAF มีส่วนธุรกิจและอ้าง BIZBOK เป็นเอกสารอ้างอิง</p>
+    <p><b>เริ่มเล็ก<span class="en">Start small</span></b>capability ระดับ 1 กับ value stream หนึ่งสาย ก่อนใช้เต็มรูปแบบ <span class="tag">ความเห็น</span></p>
+  </div>
+</section>
+
+<section class="k-band"><h2><b>BIZBOK</b> บอกว่าปัญหาอยู่ตรงไหน · <b>TOGAF</b> บอกว่าแก้แล้วกระทบอะไรและใครกำกับ<span class="en">BIZBOK finds where; TOGAF shows what it touches and who governs.</span></h2></section>
+ <div class="th8cta"><div><b>requirement ล่าสุดที่ทีมรับมา ระบุได้ไหมว่าติดที่ capability ไหน และกระทบระบบอะไร?</b><small>เริ่มด้วยกัน: ไล่ requirement หนึ่งข้อผ่านสองแผนที่ใน 45 นาที · Trace one requirement through both maps in 45 minutes</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">อ้างอิง "BIZBOK® vs TOGAF®" ผู้เขียนไม่ระบุ · BIZBOK v15 (Business Architecture Guild) · TOGAF Standard 10th Edition (The Open Group) · BABOK v3 (IIBA) · ตัวเลขบริษัทเป็นตัวอย่างสมมติ</p>
+</main>
+
+</body>
+</html>

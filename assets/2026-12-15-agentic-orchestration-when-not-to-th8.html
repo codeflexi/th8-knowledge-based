@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic AI orchestration: กรอบตัดสินใจ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+:root { color-scheme: light; }
+
+/* Layout spec (replica of "Agentic AI Orchestration — What, Why, When, How… and When Not To"):
+   navy header band. grid 3 cols: left (01 necessity, 02 when not to) | centre decision flow (objective → 4 drivers → choices → outcomes) | right (03 scope, 04 technology).
+   second row 3 cols: 05 govern, 06 scenario, 07 measure. bottom: key insights + navy closing band.
+   panel colours: 01 blue #55595f, 02 red #d7262e, centre navy #121212, 03 purple #b26a00, 04 green #55595f, 05 navy, 06 blue, 07 green. */
+*{box-sizing:border-box;min-width:0}
+:root{--navy:#121212;--blue:#55595f;--red:#d7262e;--pur:#b26a00;--grn:#55595f;--ink:#121212;--muted:#5b5b5b;--line:#e2e2e2;--tint:#f4f4f5}
+.wrap{max-width:1240px;margin:0 auto;padding:0 0 20px;background:#fff;font-family:'Google Sans',Prompt,sans-serif;color:var(--ink);font-size:13.5px}
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400}
+.top{background:var(--navy);color:#fff;padding:18px;text-align:center}
+.top h1{margin:0;font-size:30px}.top .en{color:rgba(255,255,255,.8)}
+.top p{margin:6px 0 0;font-weight:700}
+.g3{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;padding:12px 14px 0}
+.pn{border:1px solid var(--line);border-top:5px solid var(--c);padding:10px;background:#fff}
+.pn h3{margin:0 0 6px;font-size:15px;color:var(--c)}
+.pn h3 b{display:inline-block;background:var(--c);color:#fff;padding:1px 6px;margin-right:6px}
+.pn ul{margin:0;padding-left:16px}.pn li{margin:3px 0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.flow{border:2px solid var(--navy);padding:10px;background:var(--tint)}
+.flow h3{margin:0 0 8px;text-align:center;color:var(--navy)}
+.fb{background:#fff;border:1px solid var(--line);padding:8px;text-align:center}
+.arr{text-align:center;color:var(--muted);font-size:18px;line-height:1.2}
+.drv{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.drv div{background:var(--navy);color:#fff;padding:8px 6px;text-align:center}
+.drv .en{color:rgba(255,255,255,.8)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips>span{border:1px solid var(--line);padding:3px 7px;background:var(--tint)}
+.key{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.key>span{background:var(--red);color:#fff;padding:6px;text-align:center;font-weight:700}
+.key .en{color:rgba(255,255,255,.8)}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.ins{margin:12px 14px 0;border:1px solid var(--line);padding:10px}
+.ins h3{margin:0 0 6px;color:var(--navy)}
+.close{margin:12px 14px 0;background:var(--navy);color:#fff;padding:14px;text-align:center;font-weight:700}
+.close .en{color:rgba(255,255,255,.8)}
+.credit{font-size:12px;color:var(--muted);margin:12px 14px 0}
+@media(max-width:900px){.g3,.drv,.key,.sc{grid-template-columns:1fr}}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="top"><h1>Agentic AI orchestration: อะไร ทำไม เมื่อไร อย่างไร และเมื่อไรไม่ควร<span class="en">Agentic AI Orchestration — What, Why, When, How — and When Not To</span></h1>
+<p>กรอบการตัดสินใจเชิงสถาปัตยกรรมองค์กร · orchestration คือความสามารถ ไม่จำเป็นต้องเป็นแพลตฟอร์มแยก<span class="en">An Enterprise Architecture Decision Framework · Orchestration is a capability, not necessarily a dedicated platform.</span></p></header>
+
+<div class="g3">
+ <div class="stack">
+  <div class="pn" style="--c:#55595f"><h3><b>01</b>พิสูจน์ว่าจำเป็น (ทำไม)<span class="en">Establish necessity (Why)</span></h3><ul>
+   <li>ซอฟต์แวร์ดั้งเดิม: กฎและการประมวลผล<span class="en">Traditional Software — Rules and processing</span></li>
+   <li>Machine learning: ทำนายและจัดกลุ่ม<span class="en">Machine Learning — Prediction and classification</span></li>
+   <li>Generative AI: สร้างและตีความ<span class="en">Generative AI — Generation and interpretation</span></li>
+   <li>Agentic AI: ตัดสินใจและลงมือแบบปรับตัว<span class="en">Agentic AI — Adaptive decisions and actions</span></li>
+   <li>ถ้าควรใช้ agent: ตัวเดียวหรือหลายตัว?<span class="en">If agents are justified: single or multiple agents?</span></li></ul></div>
+  <div class="pn" style="--c:#d7262e"><h3><b>02</b>เมื่อไรไม่ควร<span class="en">When not to</span></h3><ul>
+   <li>ไม่ใช่ทุกปัญหาธุรกิจต้องใช้ AI<span class="en">Not every business problem requires AI</span></li>
+   <li>ไม่ใช่ทุกโซลูชัน AI ต้องมี agent<span class="en">Not every AI solution requires agents</span></li>
+   <li>อย่าเพิ่ม orchestration เมื่อของเดิมพอ<span class="en">Avoid additional orchestration when existing capabilities are sufficient</span></li>
+   <li>อย่าเพิ่มความซับซ้อนถ้าไม่ตอบข้อกำหนดหรือให้คุณค่า<span class="en">Do not add architectural complexity unless it satisfies requirements or delivers value</span></li></ul></div>
+ </div>
+
+ <div class="flow"><h3>ลำดับการตัดสินใจเชิงสถาปัตยกรรม<span class="en">Architectural decision flow</span></h3>
+  <div class="fb"><b>เป้าหมายธุรกิจ<span class="en">Business objective</span></b>ข้อกำหนด · ข้อจำกัด · คุณค่าที่คาด<span class="en">Requirements · Constraints · Expected value</span></div>
+  <p class="arr">↓</p>
+  <div class="drv">
+   <div><b>Complexity</b>ประสานแค่ไหน<span class="en">How much coordination?</span></div>
+   <div><b>Risk</b>รับประกันแค่ไหน<span class="en">How much assurance?</span></div>
+   <div><b>Durability</b>เก็บสถานะแค่ไหน<span class="en">How much persistence?</span></div>
+   <div><b>Ownership</b>คุมอยู่ที่ใคร<span class="en">Where should control reside?</span></div></div>
+  <p class="arr">↓</p>
+  <div class="fb"><b>ทางเลือกเชิงสถาปัตยกรรม<span class="en">Architectural choices</span></b>โครงสร้าง agent · ตำแหน่งวาง · รูปแบบการทำงาน · พฤติกรรม · ความเป็นเจ้าของ · Choreography<span class="en">Agent topology · Placement · Execution patterns · Behavior · Ownership · Choreography</span></div>
+  <p class="arr">↓</p>
+  <div class="fb"><b>ผลธุรกิจที่ยืนยันแล้ว<span class="en">Verified business outcomes</span></b>ทำงานเชื่อถือได้ · คุมความเสี่ยง · วัดคุณค่าได้<span class="en">Reliable execution · Controlled risk · Measurable business value</span></div>
+ </div>
+
+ <div class="stack">
+  <div class="pn" style="--c:#b26a00"><h3><b>03</b>ขอบเขตการประสาน<span class="en">Orchestration scope</span></h3>
+   <div class="chips"><span>Agents</span><span>Tasks</span><span>Models</span><span>Knowledge &amp; Memory</span><span>Context</span><span>State</span><span>Tools</span><span>Processes</span></div>
+   <p>ใครนำการทำงาน: agent นำ · กระบวนการนำ · ผสม<span class="en">Execution ownership: Agent-led · Process-led · Hybrid</span></p>
+   <p>การวางระบบ: รวมศูนย์ · ลำดับชั้น · กระจาย · สหพันธ์<span class="en">Deployment &amp; operation: Centralized · Hierarchical · Distributed · Federated</span></p></div>
+  <div class="pn" style="--c:#55595f"><h3><b>04</b>เลือกเทคโนโลยีตามความสามารถ<span class="en">Select technology by capability</span></h3>
+   <div class="chips"><span>Agent SDKs &amp; harnesses</span><span>Agent orchestration</span><span>Durable workflows</span><span>Managed platforms</span><span>Enterprise-native</span><span>MCP · A2A · APIs</span><span>Integration &amp; events</span></div>
+   <p>ใช้ความสามารถที่มีอยู่ก่อน<span class="en">Reuse existing capabilities</span></p></div>
+ </div>
+</div>
+
+<div class="g3">
+ <div class="pn" style="--c:#121212"><h3><b>05</b>กำกับ ทำงาน และยืนยัน<span class="en">Govern, execute &amp; verify</span></h3>
+  <div class="chips"><span>Intelligence</span><span>Orchestration</span><span>Authority</span><span>Transaction integrity</span><span>Verification</span></div>
+  <div class="key"><span>ประสาน ≠ สิทธิ์<span class="en">Coordination ≠ Authority</span></span><span>ทนทาน ≠ ธุรกรรมถูกต้อง<span class="en">Durability ≠ Transaction Integrity</span></span><span>agent สำเร็จ ≠ ธุรกิจสำเร็จ<span class="en">Agent Success ≠ Business Success</span></span></div>
+  <p>ตรวจสิทธิ์และสถานะธุรกิจล่าสุดอีกครั้งที่ transaction boundary<span class="en">Revalidate current authority and relevant business state at the transaction boundary</span></p></div>
+ <div class="pn" style="--c:#55595f"><h3><b>06</b>ตัวอย่างในองค์กร<span class="en">Practical enterprise scenario</span></h3>
+  <div class="sc">
+   <span>"ของฉันอยู่ไหน"<span class="en">Where is my order?</span></span><span>API ตรง หรือ agent ในแอป<span class="en">Direct API or embedded agent</span></span>
+   <span>"ทำไมส่งช้า"<span class="en">Why is my delivery delayed?</span></span><span>สืบหาสาเหตุแบบปรับตัว<span class="en">Adaptive investigation</span></span>
+   <span>"เปลี่ยนสินค้าเสียหายไม่เสียเงินเพิ่ม"<span class="en">Replace my damaged product without extra cost</span></span><span>ลงมือโดยมีสิทธิ์: เงื่อนไข ความยินยอม สต็อก ยืนยันรายการ<span class="en">Authorized execution: eligibility, consent, inventory, authorized commit</span></span>
+   <span>"แก้ปัญหาส่งของข้ามแพลตฟอร์ม"<span class="en">Resolve cross-platform fulfillment exceptions</span></span><span>ประสานแบบทนทานหรือสหพันธ์เมื่อสมเหตุผล<span class="en">Durable or federated coordination where justified</span></span></div></div>
+ <div class="pn" style="--c:#55595f"><h3><b>07</b>วัดสิ่งที่สำคัญ<span class="en">Measure what matters</span></h3>
+  <div class="chips"><span>Quality</span><span>Reliability</span><span>Performance</span><span>Scalability</span><span>Risk &amp; ROI</span></div>
+  <p>เศรษฐศาสตร์: ต้นทุนต่อผลลัพธ์ที่ยืนยันแล้ว<span class="en">Economics: Cost per verified outcome</span></p></div>
+</div>
+
+<div class="ins"><h3>ข้อคิดเชิงสถาปัตยกรรม<span class="en">Key architectural insights</span></h3>
+ <div class="chips"><span>Identity</span><span>Policies</span><span>Bounded Autonomy</span><span>Approvals</span><span>Durable State</span><span>Idempotency</span><span>Recovery</span><span>Observability</span><span>Evaluation</span></div></div>
+<div class="close">ความฉลาดที่ใช่ · การประสานที่ใช่ · ระดับการควบคุมที่ใช่ — ซับซ้อนเท่าที่จำเป็น คุณค่าธุรกิจที่ยั่งยืนที่สุด<span class="en">The right intelligence. The right orchestration. The right level of control. Minimum necessary complexity. Maximum sustainable business value.</span></div>
+ <div class="th8cta"><div><b>use case agent ของคุณ ผ่านข้อ 02 "เมื่อไรไม่ควร" หรือยัง?</b><small>เริ่มด้วยกัน: ให้คะแนนสี่ตัวขับก่อนเลือกเครื่องมือ · Score the four drivers first</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทยตามโครงและสีของ "Agentic AI Orchestration — What, Why, When, How… and When Not To" (ผู้เขียนไม่ระบุ)<span class="en">Thai version following the original layout; original author not named.</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

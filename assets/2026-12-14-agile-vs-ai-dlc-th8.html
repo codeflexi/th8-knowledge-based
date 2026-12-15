@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agile vs AI-DLC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: portrait. Title AGILE VS AI-DLC + subtitle. Top: two header panels side by side — Agile (blue: Backlog → Sprint 2–4 weeks → Test → Release, loop "Iterate and improve") and AI-DLC (teal: Inception → Elaboration (Mob) → Construction (Mob) → Validate → Operations, band "Shared context (project repository)"). Then five comparison rows: row title pill across; left Agile card (3 step chips + caption), centre arrow, right AI-DLC card (3 step chips + caption). Author photo not reproduced. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px max(14px,env(safe-area-inset-right,0px)) 30px max(14px,env(safe-area-inset-left,0px)); }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:12px; max-width:1100px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.t1 { text-align:center; font-size:40px; font-weight:900; } .t1 i { font-style:normal; color:#121212; } .t1 u { text-decoration:none; color:#d7262e; } .t1 .en { font-size:.4em; font-weight:700; }
+.t2 { text-align:center; font-size:18px; color:#5b5b5b; } .t2 .en { font-size:.75em; }
+.hd2 { display:grid; grid-template-columns: 1fr 1.3fr; gap:14px; }
+.hp { border:2px solid #121212; background:#f4f4f5; border-radius:14px; padding:12px; display:grid; gap:8px; }
+.hp.t { border-color:#d7262e; background:#fdeced; }
+.hp h2 { font-size:22px; color:#121212; } .hp.t h2 { color:#d7262e; } .hp h2 .en { font-size:12px; color:#5b5b5b; font-weight:500; }
+.fl { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.fl > span:not(.a) { background:#ffffff; border:1.5px solid #121212; border-radius:8px; padding:5px 8px; font-size:13px; font-weight:700; text-align:center; } .fl > span .en { font-size:10.5px; font-weight:500; }
+.hp.t .fl > span:not(.a) { border-color:#d7262e; }
+.a { font-weight:900; color:#5b5b5b; }
+.lp { font-size:12.5px; font-style:italic; color:#121212; } .lp .en { display:inline; margin-left:4px; }
+.sh { background:#d7262e; color:#ffffff; border-radius:8px; padding:5px 10px; font-size:13px; font-weight:700; text-align:center; } .sh .en { display:inline; margin-left:4px; }
+.rw { border:1.5px solid #e2e2e2; border-radius:14px; padding:10px; display:grid; gap:8px; }
+.rt { justify-self:center; background:#121212; color:#ffffff; border-radius:999px; padding:5px 16px; font-size:16px; font-weight:800; text-align:center; } .rt .en { font-size:11.5px; font-weight:500; color:#e6e6e6; opacity:1; }
+.cmp { display:grid; grid-template-columns: 1fr 40px 1fr; gap:8px; align-items:stretch; }
+.cc { border:2px solid #121212; background:#fafafa; border-radius:12px; padding:10px; display:grid; gap:6px; align-content:start; }
+.cc.t { border-color:#d7262e; background:#fdf6f6; }
+.cl { font-size:12px; font-weight:800; letter-spacing:.04em; color:#121212; } .cc.t .cl { color:#d7262e; } .cl .en { display:inline; margin-left:4px; }
+.cp { font-size:13px; color:#333333; } .cp .en { font-size:11.5px; }
+.mid { display:grid; place-items:center; font-size:26px; font-weight:900; color:#d7262e; }
+.ftr { text-align:center; font-size:15px; font-weight:700; } .ftr .en { font-size:.8em; font-weight:500; }
+@media (max-width:1000px) { .hd2, .cmp { grid-template-columns: minmax(0,1fr); } .mid { display:none; } .t1 { font-size:28px; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="t1"><i>AGILE</i> VS <u>AI-DLC</u><span class="en">AGILE VS AI-DLC</span></h1>
+<p class="t2">ใส่ AI ในทุก sprint ได้ แต่ก็ยังพลาดโอกาสที่ใหญ่กว่า<span class="en">You can add AI to every sprint and still miss the bigger opportunity.</span></p>
+<div class="hd2">
+<div class="hp"><h2>AGILE<span class="en">An iterative, people-led workflow · งานวนรอบ ขับเคลื่อนโดยคน</span></h2>
+<div class="fl"><span>Backlog<span class="en">Backlog</span></span><span class="a">→</span><span>Sprint (2–4 สัปดาห์)<span class="en">Sprint (2–4 weeks)</span></span><span class="a">→</span><span>ทดสอบ<span class="en">Test</span></span><span class="a">→</span><span>ปล่อย<span class="en">Release</span></span></div>
+<p class="lp">↺ วนรอบและปรับปรุง<span class="en">Iterate and improve</span></p></div>
+<div class="hp t"><h2>AI-DLC<span class="en">An AI-driven, context-continuous lifecycle · วงจรที่ AI ขับ บริบทต่อเนื่อง</span></h2>
+<div class="fl"><span>Inception<span class="en">Inception</span></span><span class="a">→</span><span>Elaboration (Mob)<span class="en">Elaboration (Mob)</span></span><span class="a">→</span><span>Construction (Mob)<span class="en">Construction (Mob)</span></span><span class="a">→</span><span>ตรวจสอบ<span class="en">Validate</span></span><span class="a">→</span><span>Operations<span class="en">Operations</span></span></div>
+<p class="sh">บริบทร่วม (project repository)<span class="en">Shared context (project repository)</span></p></div>
+</div>
+
+<section class="rw"><p class="rt">จาก Sprint สู่ Bolt<span class="en">From Sprints to Bolts</span></p><div class="cmp">
+<div class="cc"><p class="cl">AGILE<span class="en">Agile</span></p><div class="fl"><span>วางแผน sprint<span class="en">Plan sprints</span></span><span class="a">→</span><span>ทำ sprint<span class="en">Run sprints</span></span><span class="a">→</span><span>ส่งมอบคุณค่า<span class="en">Deliver value</span></span></div><p class="cp">จัดงานเป็น sprint ยาว 2–4 สัปดาห์<span class="en">Work organized into sprints. Sprint duration: 2–4 weeks.</span></p></div>
+<p class="mid">→</p>
+<div class="cc t"><p class="cl">AI-DLC<span class="en">AI-DLC</span></p><div class="fl"><span>รอบทำงานสั้นลง<span class="en">Shorten execution cycles</span></span><span class="a">→</span><span>ส่งเร็วขึ้น<span class="en">Ship faster</span></span><span class="a">→</span><span>deploy หลายครั้ง<span class="en">Multiple deployments</span></span></div><p class="cp">รอบสั้นเรียกว่า bolt (ชั่วโมงหรือวัน) วนเร็วหลายรอบ<span class="en">Shorter execution cycles called bolts (hours or days). Multiple rapid execution cycles.</span></p></div>
+</div></section>
+
+<section class="rw"><p class="rt">จากเก็บ requirement สู่ Mob Elaboration<span class="en">From Requirement Gathering to Mob Elaboration</span></p><div class="cmp">
+<div class="cc"><p class="cl">AGILE<span class="en">Agile</span></p><div class="fl"><span>เก็บ requirement<span class="en">Gather requirements</span></span><span class="a">→</span><span>วางแผนและจัดลำดับ<span class="en">Plan &amp; prioritize</span></span><span class="a">→</span><span>ขยาย feature<span class="en">Elaborate features</span></span></div><p class="cp">ทีมกำหนดและปรับ requirement เอง<span class="en">Teams define and refine requirements.</span></p></div>
+<p class="mid">→</p>
+<div class="cc t"><p class="cl">AI-DLC<span class="en">AI-DLC</span></p><div class="fl"><span>รวบรวมความต้องการ<span class="en">Collect needs</span></span><span class="a">→</span><span>ปรับความคิด<span class="en">Refine ideas</span></span><span class="a">→</span><span>สร้างทางออก<span class="en">Build solutions</span></span></div><p class="cp">AI ร่าง requirement, story และ unit of work ทีมทบทวนและปรับ<span class="en">AI drafts requirements, stories, and units of work. Teams review and refine.</span></p></div>
+</div></section>
+
+<section class="rw"><p class="rt">จากงานพัฒนาแยกส่วน สู่ Mob Construction<span class="en">From Separate Development Tasks to Mob Construction</span></p><div class="cmp">
+<div class="cc"><p class="cl">AGILE<span class="en">Agile</span></p><div class="fl"><span>แตกงาน<span class="en">Break tasks</span></span><span class="a">→</span><span>พัฒนาเป็นรอบ<span class="en">Develop in iteration</span></span><span class="a">→</span><span>รวมและส่งมอบ<span class="en">Integrate and deliver</span></span></div><p class="cp">ทีมร่วมมือข้ามขั้นตอนการพัฒนา<span class="en">Teams collaborate across development stages.</span></p></div>
+<p class="mid">→</p>
+<div class="cc t"><p class="cl">AI-DLC<span class="en">AI-DLC</span></p><div class="fl"><span>อัตโนมัติงาน<span class="en">Automate tasks</span></span><span class="a">→</span><span>สร้างโมดูล<span class="en">Build modules</span></span><span class="a">→</span><span>ประกอบแบบ mob<span class="en">Assemble mob</span></span></div><p class="cp">AI เสนอสถาปัตยกรรม โค้ด และ test คนชี้แจง ตรวจ หรือแก้ทับ<span class="en">AI proposes architecture, code, and tests. People clarify, validate, or override.</span></p></div>
+</div></section>
+
+<section class="rw"><p class="rt">จากการส่งต่องาน สู่บริบทต่อเนื่อง<span class="en">From Handoffs to Continuous Context</span></p><div class="cmp">
+<div class="cc"><p class="cl">AGILE<span class="en">Agile</span></p><div class="fl"><span>ส่งต่องาน<span class="en">Handover work</span></span><span class="a">→</span><span>รักษาบริบท<span class="en">Maintain context</span></span><span class="a">→</span><span>ส่งมอบร่วมกัน<span class="en">Deliver together</span></span></div><p class="cp">บริบทหายได้ระหว่างทีมและขั้นตอน<span class="en">Context can get lost between teams and stages.</span></p></div>
+<p class="mid">→</p>
+<div class="cc t"><p class="cl">AI-DLC<span class="en">AI-DLC</span></p><div class="fl"><span>แชร์บริบท<span class="en">Share context</span></span><span class="a">→</span><span>ให้ AI รู้ตลอด<span class="en">Keep AI informed</span></span><span class="a">→</span><span>ทำงานต่อเนื่อง<span class="en">Act continuously</span></span></div><p class="cp">แผนและเอกสารเทคนิคเดินต่อไปตลอดวงจร<span class="en">Plans and technical artifacts carry forward across the lifecycle.</span></p></div>
+</div></section>
+
+<section class="rw"><p class="rt">จากคนลงมือเอง สู่คนกับ AI ร่วมงาน<span class="en">From Human Execution to Human-AI Collaboration</span></p><div class="cmp">
+<div class="cc"><p class="cl">AGILE<span class="en">Agile</span></p><div class="fl"><span>คนพัฒนา<span class="en">Human develops</span></span><span class="a">→</span><span>ร่วมมือใน sprint<span class="en">Collaborate in sprints</span></span><span class="a">→</span><span>ส่งมอบร่วมกัน<span class="en">Deliver together</span></span></div><p class="cp">คนขับเคลื่อนงานพัฒนาเกือบทั้งหมด<span class="en">People drive most development activities.</span></p></div>
+<p class="mid">→</p>
+<div class="cc t"><p class="cl">AI-DLC<span class="en">AI-DLC</span></p><div class="fl"><span>คน + AI ร่วมงาน<span class="en">Human + AI collaborate</span></span><span class="a">→</span><span>สำเร็จ<span class="en">Achieve</span></span></div><p class="cp">AI รับงานวางแผนและลงมือมากขึ้น คนดูสถาปัตยกรรม trade-off การตรวจ และการตัดสินใจ<span class="en">AI takes on more planning and execution. People focus on architecture, trade-offs, validation, and decisions.</span></p></div>
+</div></section>
+ <div class="th8cta"><div><b>ฟีเจอร์ล่าสุดของคุณ ใช้เวลาเขียนโค้ดกี่ส่วนจากทั้งหมด?</b><small>เริ่มด้วยกัน: วัด lead time หนึ่งฟีเจอร์ แยกช่วงรอ ช่วงทำ ช่วงส่งต่อ · Measure one feature’s lead time</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “Agile vs AI-DLC” โดย Jason Moccia · ไม่ได้นำรูปผู้เขียนมาใช้<span class="en">Thai version following the layout of “Agile vs AI-DLC” by Jason Moccia · author photo not reproduced</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Jason Moccia</p>
+</main>
+
+</body>
+</html>

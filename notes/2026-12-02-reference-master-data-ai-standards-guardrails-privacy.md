@@ -5,7 +5,7 @@ source_date: unknown (ราวปลายปี 2026)
 captured: 2026-12-02
 type: infographic
 tags: [#data-governance, #master-data, #AI-governance, #guardrails, #privacy, #PDPA]
-related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]]
+related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-08-data-cleaning-eight-steps]]
 ---
 
 # ข้อมูลสะอาด กติกาชัด ด่านต่อกัน: สี่ภาพเรื่องข้อมูล มาตรฐาน AI guardrails และ privacy
@@ -100,6 +100,7 @@ related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-12-01-ai-guardr
 - [[2026-12-01-ai-guardrails-working-layers]] — guardrails ทำงานอย่างไรในแต่ละด่าน
 - [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] · [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — ชั้นละการควบคุมและหลักฐาน
 - [[2026-11-17-enterprise-ai-data-leak-points]] · [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — จุดที่ข้อมูลรั่วเมื่อ AI อ่านเอกสาร
+- [[2026-12-08-data-cleaning-eight-steps]] — รายชื่อมาตรฐาน (reference data) คือคำตอบของขั้น standardize ในระดับองค์กร
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

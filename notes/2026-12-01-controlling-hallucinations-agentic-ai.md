@@ -5,7 +5,7 @@ captured: 2026-12-01
 source: ภาพ "Controlling Hallucinations in Agentic AI — 6 layers of defence" และโพสต์ประกอบ โดย oolooroo (oolooroo.io / oolooroo.substack.com)
 type: framework
 tags: [#agentic-AI, #hallucination, #evals, #guardrails, #observability]
-related: [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-24-fifteen-ai-layers-what-breaks]], [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-03-enterprise-ready-ai-agent]]
+related: [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-11-17-visualizing-rag-pipeline]], [[2026-11-24-fifteen-ai-layers-what-breaks]], [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-08-nine-ways-grade-ai-agent]], [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-13-hidden-costs-of-ai-eight-layers]]
 ---
 
 # คุม hallucination ใน Agentic AI — 6 ชั้นป้องกัน จากคำตอบที่เดา สู่คำตอบที่ตรวจได้
@@ -190,6 +190,9 @@ related: [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-what-is-agent
 - [[2026-12-02-agentic-harness-case-study]] — ชั้น verification ลด hallucination ภาพนี้แสดงจุดที่มันวางอยู่
 - [[2026-12-02-eight-ai-risks-cto-owners]] — ข้อ 03 คำตอบที่แต่งขึ้น แบบละเอียด
 - [[2026-12-03-enterprise-ready-ai-agent]] — Observability และ eval loop ขยายวง Monitoring
+- [[2026-12-08-nine-ways-grade-ai-agent]] — groundedness คือชั้น grounding/verification ในเรื่องนั้น
+- [[2026-12-08-ontology-guardrails-agent-loop]] — ชั้น Verification ในโน้ตนั้นทำได้ด้วย validator แบบในคลิป
+- [[2026-12-13-hidden-costs-of-ai-eight-layers]] — ภาพอีกชิ้นของ oolooroo (คุม hallucination หกชั้น)
 
 ## ภาคผนวก
 

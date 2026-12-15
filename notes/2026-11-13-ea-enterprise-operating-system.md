@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-13
 type: infographic
 tags: [#enterprise-architecture, #operating-model, #governance, #AI-governance, #platform-engineering]
-related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]]
+related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-16-newsroom-multi-agent-architecture]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-12-08-three-levels-of-change]], [[2026-12-14-growth-without-architecture]]
 ---
 
 # Enterprise Architecture คือระบบปฏิบัติการขององค์กร — ห้าชั้นของสถาปนิก กับวงตัดสินใจต่อเนื่อง
@@ -192,6 +192,8 @@ enterprise roadmaps · capability models · target architecture · standards & g
 - [[2026-11-16-transition-to-ea-executive-operating-tools]] — วงตัดสินใจของ EA ลงรายละเอียดเป็น 10 เครื่องมือหน้าเดียว
 - [[2026-11-17-ea-operating-model-transformation]] — EA เป็นระบบปฏิบัติการขององค์กร ภาพนี้แตกเป็นส่วนที่ EA ออกแบบกับส่วนที่ operating model กำหนด
 - [[2026-11-23-ea-function-influences-ceo-cio-cfo]] — EA เป็นระบบปฏิบัติการขององค์กร
+- [[2026-12-08-three-levels-of-change]] — มุม EA ที่ใช้วางว่าการเปลี่ยนแต่ละระดับแตะชั้นไหนขององค์กร
+- [[2026-12-14-growth-without-architecture]] — EA เป็นระบบปฏิบัติการขององค์กร
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

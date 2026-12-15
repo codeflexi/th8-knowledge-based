@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#digital-twin, #simulation, #agentic-AI, #operations, #human-in-the-loop]
-related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-01-bpm-center-of-excellence-framework]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-gcc-tech-opportunities-2027]], [[2026-12-04-ai-enabled-ea-practice]]
+related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-01-bpm-center-of-excellence-framework]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-gcc-tech-opportunities-2027]], [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-08-industry4-ai-ea-scales]]
 ---
 
 # Digital Twin · Simulation · AI Agent — สามคำถาม สามชั้นของระบบเดียว
@@ -96,6 +96,7 @@ related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-rea
 - [[2026-12-01-bpm-center-of-excellence-framework]] — มี simulation และ digital twin ขององค์กรเป็นเครื่องมือหนึ่ง
 - [[2026-12-03-gcc-tech-opportunities-2027]] — โพสต์บริบท GCC เช่นกัน และตรงกับข้อ 07 Industrial AI & digital twins
 - [[2026-12-04-ai-enabled-ea-practice]] — digital twin เห็นตอนนี้ · agent ลงมือ; ที่นี่นำแนวคิดเดียวกันมาใช้กับ EA ทั้งองค์กร
+- [[2026-12-08-industry4-ai-ea-scales]] — twin เห็น simulation ลอง agent ลงมือ ตรงกับ Understand → Decide → Act
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

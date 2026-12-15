@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IT Governance, Risk & Compliance (GRC)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "IT Governance, Risk & Compliance (GRC)" by Excellog.Biz): portrait 800x1200 white inside blue frame; centered title, tagline, three icons;
+   section bars (blue tab with italic question): Governance (checks + frameworks left, 4 icons + COBIT|ITIL|ISO 38500 + checks right) | Risk (4 risk-type icons, two check columns, tools line) |
+   Compliance (standards, 5-step chevron, checks, tools; right: "How GRC Works Together" cycle Governance->Compliance->Risk + 4 outcomes); three stat tiles; "Who uses IT GRC?"; blue footer. Source typos ("Decision R34", "Typcal") corrected. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --mut:#5b5b5b; --line:#e2e2e2; --bl:#d7262e; --nv:#121212; --blt:#fdeced; }
+body { background: #efefef; color: var(--ink); }
+.wrap { max-width: 1000px; gap: 12px; background: var(--bg); border: 10px solid var(--bl); border-radius: 10px; padding: 16px; }
+.hd { text-align: center; } .hd h1 { font-size: clamp(24px,3.6vw,38px); font-weight: 900; color: var(--nv); } .hd h1 .en { display: block; font-size: .45em; color: var(--ink); } .hd p { color: var(--bl); font-size: 17px; } .hd .by { font-weight: 800; color: var(--nv); }
+.ic3 { display: flex; justify-content: center; gap: 30px; } .ic3 .ms { font-size: 54px; color: var(--bl); }
+.sc { display: grid; gap: 8px; }
+.br { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; background: linear-gradient(90deg,var(--bl) 0 55%, var(--blt) 55%); color: #ffffff; padding: 6px 14px; border-radius: 4px; font-size: 21px; } .br i { font-size: 14px; color: #fde6e7; } .br .en { font-size: 11px; color: var(--mut); margin-left: auto; }
+.g2c { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ck { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 14.5px; } .ck li::before { content: "✓"; color: var(--bl); font-weight: 900; margin-right: 8px; }
+.fw { font-size: 14px; margin: 8px 0 0; border-top: 1px solid var(--line); padding-top: 6px; } .fw b { color: var(--nv); } .fw small { color: var(--mut); }
+.i4 { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; font-size: 11px; color: var(--mut); } .i4 p { margin: 0; display: grid; justify-items: center; } .i4 .ms { font-size: 40px; color: var(--bl); }
+.fx { text-align: center; font-weight: 800; color: var(--nv); font-size: 17px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.r4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; text-align: center; } .r4 p { margin: 0; display: grid; justify-items: center; font-size: 13.5px; border-right: 1px solid var(--line); } .r4 p:last-child { border: 0; } .r4 .ms { font-size: 46px; color: var(--bl); } .r4 small { color: var(--mut); font-size: 11px; }
+.tl { font-size: 13px; margin: 0; border-top: 1px solid var(--line); padding-top: 6px; }
+.cv { display: flex; margin: 8px 0; } .cv span { flex: 1; background: var(--bl); color: #ffffff; font-size: 12px; font-weight: 700; text-align: center; padding: 6px 4px 6px 12px; clip-path: polygon(0 0,90% 0,100% 50%,90% 100%,0 100%,8% 50%); }
+.hw { display: grid; gap: 8px; align-content: start; } .hwt { background: var(--nv); color: #ffffff; text-align: center; font-weight: 800; padding: 6px; margin: 0; } .hwt .en { display: block; font-size: 11px; color: #d9d9d9; font-weight: 500; }
+.cy { position: relative; width: 190px; height: 190px; border: 4px solid var(--bl); border-radius: 50%; margin: 36px auto 18px; } .cy p { position: absolute; margin: 0; background: #ffffff; border: 2px solid var(--bl); border-radius: 50%; width: 92px; height: 92px; display: grid; place-items: center; font-weight: 800; color: var(--nv); font-size: 13px; }
+.c1 { left: 50%; top: -30px; transform: translateX(-50%); } .c2 { right: -24px; bottom: -14px; } .c3 { left: -24px; bottom: -14px; }
+.sts { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; } .st { background: var(--blt); border-radius: 6px; padding: 10px; text-align: center; } .st b { display: block; font-size: 36px; color: var(--nv); } .st small { font-weight: 700; font-size: 13px; } .st .en { display: block; font-size: 10.5px; color: var(--mut); font-weight: 500; } .wn { display: block; margin-top: 4px; font-size: 11px; color: #b26a00; }
+.wh { text-align: center; } .wh b { color: var(--nv); font-size: 19px; display: block; } .wh p { font-size: 16px; margin: 4px 0 0; }
+.ftb { background: var(--bl); color: #ffffff; display: flex; justify-content: space-between; padding: 8px 16px; font-weight: 800; border-radius: 4px; }
+.credit { color: var(--mut); text-align: center; }
+@media (max-width: 900px) { .g2c, .sts { grid-template-columns: minmax(0,1fr); } .r4 { grid-template-columns: repeat(2,1fr); } .r4 p { border: 0; } .cv { flex-wrap: wrap; gap: 2px; } .cv span { clip-path: none; border-radius: 4px; } .br { background: var(--bl); } .br .en { color: #fde6e7; margin-left: 0; } .ftb { flex-direction: column; gap: 4px; text-align: center; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>การกำกับ ความเสี่ยง และ compliance ด้าน IT (GRC)<span class="en">IT Governance, Risk &amp; Compliance (GRC)</span></h1><p>สอดคล้องกลยุทธ์ • จัดการความเสี่ยง • ทำตามข้อกำหนด · Align Strategy • Manage Risk • Ensure Compliance</p><p class="by">by Excellog.Biz</p></header>
+<div class="ic3"><span class="ms" aria-hidden="true">chess</span><span class="ms" aria-hidden="true">verified_user</span><span class="ms" aria-hidden="true">assignment_turned_in</span></div>
+<section class="sc"><h2 class="br"><b>Governance</b><i>“เราทำสิ่งที่ถูกไหม?”<span class="en">“Are we doing the right things?”</span></i><span class="en">Are we doing the right things?</span></h2><div class="g2c"><div><ul class="ck"><li>กลยุทธ์ IT และความสอดคล้อง<span class="en">IT Strategy & Alignment</span></li><li>Policy และความรับผิด<span class="en">Policies & Accountability</span></li><li>Portfolio และการลงทุน<span class="en">Portfolio & Investments</span></li><li>ผลงานและคุณค่า<span class="en">Performance & Value</span></li></ul><p class="fw"><b>กรอบงาน · Frameworks</b> COBIT · ITIL<br><small>สิทธิ์ตัดสินใจและ policy · Project Portfolio Management · KPI (OKR, value delivery)</small></p></div><div><div class="i4"><p><span class="ms" aria-hidden="true">lock</span>ความปลอดภัย<span class="en">Security</span></p><p><span class="ms" aria-hidden="true">sync</span>ปรับต่อเนื่อง<span class="en">Continuous Improvement</span></p><p><span class="ms" aria-hidden="true">support_agent</span>บริการ<span class="en">Services</span></p><p><span class="ms" aria-hidden="true">schedule</span>ทันเวลา<span class="en">On Time</span></p></div><p class="fx">COBIT &nbsp;|&nbsp; ITIL &nbsp;|&nbsp; ISO 38500</p><ul class="ck"><li>สิทธิ์ตัดสินใจและ policy<span class="en">Decision Rights & Policies</span></li><li>Project portfolio management</li><li>การลงทุน IT เชิงกลยุทธ์<span class="en">Strategic IT Investments</span></li><li>KPI (OKR, value delivery)</li></ul></div></div></section><section class="sc"><h2 class="br"><b>Risk</b><i>“อะไรอาจผิดพลาด?”<span class="en">“What could go wrong?”</span></i><span class="en">What could go wrong?</span></h2><div class="r4"><p><span class="ms" aria-hidden="true">lock</span><b>ความเสี่ยงไซเบอร์และข้อมูล<span class="en">Cyber & Data Risk</span></b><small>Cyber & Data Risk</small></p><p><span class="ms" aria-hidden="true">settings</span><b>ความเสี่ยงปฏิบัติการ<span class="en">Operational Risk</span></b><small>Operational Risk</small></p><p><span class="ms" aria-hidden="true">storefront</span><b>ความเสี่ยงบุคคลที่สาม<span class="en">Third-Party Risk</span></b><small>Third-Party Risk</small></p><p><span class="ms" aria-hidden="true">request_quote</span><b>ความเสี่ยงโครงการและการเงิน<span class="en">Project & Financial Risk</span></b><small>Project & Financial Risk</small></p></div><div class="g2c"><ul class="ck"><li>ระบุและให้คะแนนความเสี่ยง<span class="en">Risk Identification & Scoring</span></li><li>วิเคราะห์โอกาสและผลกระทบ<span class="en">Likelihood & Impact Analysis</span></li><li>ติดตาม control และ KRI<span class="en">Controls & KRIs Monitoring</span></li></ul><ul class="ck"><li>map และทดสอบ control<span class="en">Controls Mapping & Testing</span></li><li>Dashboard KRI และเกณฑ์<span class="en">KRIs Dashboard & Thresholds</span></li><li>รายงานและแก้ไขปัญหา<span class="en">Issue Reporting & Remediation</span></li></ul></div><p class="tl"><b>เครื่องมือ:<span class="en">Tools:</span></b> Risk Register | Heat Map Dashboard &nbsp;·&nbsp; <b>เครื่องมือ:<span class="en">Tools:</span></b> Policy Library | RCM | Audit Tracking</p></section><section class="sc"><h2 class="br"><b>Compliance</b><i>“เราทำตามข้อผูกพันไหม?”<span class="en">“Are we meeting our obligations?”</span></i><span class="en">Are we meeting obligations?</span></h2><div class="g2c"><div><ul class="ck"><li>ISO 27001 / SOC 2</li><li>GDPR และ HIPAA<span class="en">GDPR & HIPAA</span></li><li>PCI DSS / SOX</li></ul><p class="cv"><span>Requirements</span><span>Controls</span><span>Evidence</span><span>Audit</span><span>Remediation</span></p><ul class="ck"><li>Map กฎระเบียบ<span class="en">Regulations Mapping</span></li><li>ออกแบบและทดสอบ control<span class="en">Control Design & Testing</span></li><li>เก็บหลักฐานการตรวจ<span class="en">Audit Evidence Collection</span></li><li>แก้ไขข้อตรวจพบ<span class="en">Findings & Issue Remediation</span></li></ul><p class="tl"><b>เครื่องมือทั่วไป:<span class="en">Typical Tools:</span></b> Policy Library | RCM | Audit Tracking</p></div><div class="hw"><p class="hwt">GRC ทำงานร่วมกันอย่างไร<span class="en">How GRC Works Together</span></p><div class="cy"><p class="c1">Governance</p><p class="c2">Compliance</p><p class="c3">Risk</p></div><ul class="ck"><li>ตัดสินใจดีขึ้น<span class="en">Better Decisions</span></li><li>เหตุน้อยลง<span class="en">Fewer Incidents</span></li><li>พร้อมรับตรวจ<span class="en">Audit Readiness</span></li><li>ความเชื่อใจทางธุรกิจ<span class="en">Business Trust</span></li></ul></div></div></section>
+<div class="sts"><div class="st"><b>30–40%</b><small>ข้อยกเว้น policy น้อยลง<span class="en">Fewer policy exceptions</span></small><span class="wn">⚠️ ไม่มีแหล่งอ้างอิงในต้นฉบับ<span class="en">⚠️ No source given in the original</span></span></div><div class="st"><b>25–50%</b><small>เตรียมรับตรวจเร็วขึ้น<span class="en">Faster audit prep</span></small><span class="wn">⚠️ ไม่มีแหล่งอ้างอิงในต้นฉบับ<span class="en">⚠️ No source given in the original</span></span></div><div class="st"><b>20–30%</b><small>เหตุจากผู้ให้บริการลดลง<span class="en">Lower vendor incidents</span></small><span class="wn">⚠️ ไม่มีแหล่งอ้างอิงในต้นฉบับ<span class="en">⚠️ No source given in the original</span></span></div></div>
+<div class="wh"><b>ใครใช้ IT GRC? · Who Uses IT GRC?</b><p>IT · Cybersecurity · Risk · Audit · Compliance · PMO · ผู้บริหาร</p></div>
+<div class="ftb"><span>© Excellog.Biz</span><span>ติดตามเพิ่มเติม · Follow for more</span></div>
+ <div class="th8cta"><div><b>สามฝ่าย governance ความเสี่ยง และ compliance ใช้ทะเบียน vendor ชุดเดียวกันไหม?</b><small>เริ่มด้วยกัน: ตอบสามคำถาม GRC บนข้อมูลชุดเดียว ก่อนลงทุนเครื่องมือ</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “IT Governance, Risk &amp; Compliance (GRC)” โดย Excellog.Biz · แก้คำพิมพ์ผิดในต้นฉบับ · ตัวเลขสามตัวไม่มีแหล่งอ้างอิงในต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Excellog.Biz</p>
+</main>
+
+</body>
+</html>

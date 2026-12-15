@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-04
 type: infographic
 tags: [#data-engineering, #medallion, #data-pipeline, #orchestration]
-related: [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-23-data-modelling-architecture-wheel]]
+related: [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-08-six-data-pipeline-types]], [[2026-12-08-analytics-engineering-eleven-concepts]], [[2026-12-13-ai-driven-adaptive-backfill]], [[2026-12-13-data-engineering-on-aws-core-services]]
 ---
 
 # Modern data stack ผ่านออร์เดอร์เดียว — เกิด · ย้าย · เก็บ · แปลง · ใช้ และมีคนคุมจังหวะ
@@ -97,6 +97,10 @@ Data lead เลือกตัวเลขหนึ่งตัวบน dashbo
 - [[2026-11-17-medallion-architecture-three-infographics]] — ขยายชั้น Bronze/Silver/Gold ที่ภาพนี้วาดสั้น ๆ พร้อมความผิดพลาดที่พบบ่อย
 - [[2026-11-12-databricks-medallion-architecture-guide]] — กติกาแต่ละชั้นแบบละเอียด เช่นห้ามดึงจาก Bronze ตรง
 - [[2026-11-23-data-modelling-architecture-wheel]] — fct_daily_revenue ใน Gold คือ star schema ในวงล้อนั้น
+- [[2026-12-08-six-data-pipeline-types]] — ตามคำสั่งซื้อเดียวผ่านทั้ง data stack ภาพนี้ขยายช่วง "ท่อ" ว่ามีหกแบบ
+- [[2026-12-08-analytics-engineering-eleven-concepts]] — data stack ทั้งสายผ่านหนึ่งออร์เดอร์ รวม orchestration
+- [[2026-12-13-ai-driven-adaptive-backfill]] — orchestration และ data stack
+- [[2026-12-13-data-engineering-on-aws-core-services]] — data stack ผ่านออร์เดอร์เดียว
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

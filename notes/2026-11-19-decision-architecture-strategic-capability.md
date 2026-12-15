@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-19
 type: infographic
 tags: [#decision-architecture, #enterprise-architecture, #decision-intelligence, #decision-rights, #AI-governance]
-related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]]
+related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-13-office-of-ceo-management-system]], [[2026-12-13-aieaf-six-layer-framework]]
 ---
 
 # Decision architecture — ข้อมูลไม่สร้างมูลค่า จนกว่าจะเปลี่ยนการตัดสินใจ
@@ -171,6 +171,8 @@ related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-17-ea-d
 - [[2026-11-19-strategic-governance-architecture]] — decision rights ในมุมการออกแบบการตัดสินใจ
 - [[2026-11-19-government-intelligence-value-chain]] — ห่วงโซ่ต้นฉบับในซีรีส์ AIEAF
 - [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — ตอนก่อนหน้าของผู้เขียนภาพสองเรื่อง decision architecture และ curation
+- [[2026-12-13-office-of-ceo-management-system]] — สถาปัตยกรรมการตัดสินใจ
+- [[2026-12-13-aieaf-six-layer-framework]] — AIEAF Part 05: decision architecture
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -153,6 +153,7 @@ tags: [#enterprise-architecture, #business-architecture, #capability-map, #value
 - [[2026-12-02-ea-reference-model-cj-express]] — จาก capability map ไปเลือก pilot
 - [[2026-12-04-capability-based-budgeting]] — จาก heat map ไปถึง pilot
 - [[2026-12-04-manufacturing-ea-ai-agents]] — ต่อจาก capability ไปหา pilot
+- [[2026-12-13-value-stream-in-enterprise-architecture]] — จากกลยุทธ์สู่ pilot ผ่าน value stream
 
 ## ภาคผนวก
 

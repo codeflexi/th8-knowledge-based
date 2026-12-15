@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-04
 type: infographic
 tags: [#agentic-AI, #agent-patterns, #AI-architecture]
-related: [[2026-12-04-workflow-vs-agent-refund]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-24-four-agentic-loops]]
+related: [[2026-12-04-workflow-vs-agent-refund]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-24-four-agentic-loops]], [[2026-12-08-production-agentic-reference-architecture]], [[2026-12-08-self-verifying-agent-anatomy]]
 ---
 
 # 6 รูปแบบออกแบบ agent — เลือกแบบที่ง่ายที่สุดที่งานยังผ่าน
@@ -98,6 +98,8 @@ related: [[2026-12-04-workflow-vs-agent-refund]], [[2026-11-11-multi-agent-orche
 - [[2026-12-04-workflow-vs-agent-refund]] — เส้นแบ่ง workflow กับ agent แบบสองขั้ว ภาพนี้แตกช่วงกลางออกเป็นหกขั้น
 - [[2026-11-11-multi-agent-orchestration-vs-swarm]] — orchestrator-workers ในภาพนี้คือแบบมีหัวหน้า ต่างจาก swarm
 - [[2026-11-24-four-agentic-loops]] — รูปแบบที่ 5 และ 6 คือวงรอบตรวจ-แก้ และวงรอบวางแผน-ทำ-ดูผล
+- [[2026-12-08-production-agentic-reference-architecture]] — ช่วยตอบว่าเมื่อไรใช้ workflow agent เดียว หรือหลาย agent
+- [[2026-12-08-self-verifying-agent-anatomy]] — นี่คือ evaluator-optimizer ที่ให้ code คุมเส้นทาง
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

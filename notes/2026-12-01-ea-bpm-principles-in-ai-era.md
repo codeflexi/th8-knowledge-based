@@ -137,6 +137,7 @@ tags: [#enterprise-architecture, #BPM, #ai-adoption, #business-architecture, #sy
 
 ---
 - [[2026-12-02-agile-bpm-framework]] — ความเร็วเป็นหนึ่งในห้าเรื่องที่ EA/BPM ต้องเติมในยุค AI
+- [[2026-12-08-how-to-explain-it-five-domains]] — ภาพนี้คือภาษาคุยกับผู้บริหาร ส่วนกรอบ EA คือโครงจริงข้างหลัง
 
 ## ภาคผนวก
 - ร่าง CJ Express ที่ใช้เป็นตัวอย่างในหลายโน้ต: `~/Documents/Current/02-LEARN/06-AI/langchain-update/value-stream-cases/cj-express-capability-value-streams/`

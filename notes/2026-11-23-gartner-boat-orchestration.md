@@ -5,7 +5,7 @@ source_date: unknown (หลัง Gartner Magic Quadrant for BOAT ฉบับ�
 captured: 2026-11-23
 type: infographic
 tags: [#enterprise-architecture, #orchestration, #bpmn, #dmn, #agentic-ai, #automation]
-related: [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]]
+related: [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-13-governed-autonomy-agent-orchestration-manager]]
 ---
 
 # Gartner BOAT — รวม BPMN, DMN และ AI agent ไว้บนแกน orchestration เดียว
@@ -131,6 +131,7 @@ Business Outcomes: ทำเร็วขึ้น · ผลิตภาพสู
 - [[2026-11-23-kafka-llm-event-driven-backbone]] — event backbone ที่ BOAT ใช้รับ event และกระจายงาน
 - [[2026-11-23-ai-governance-target-operating-model]] — Governance & Observability ของ BOAT คือหลักฐานที่ TOM ต้องการ
 - [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]] — BOAT ขยายชั้น orchestration ด้วย BPMN และ DMN
+- [[2026-12-13-governed-autonomy-agent-orchestration-manager]] — BPMN คุมขั้นตอน DMN คุมกฎ agent คิด คนตัดสิน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>งานนี้ควรเป็น AI agent ไหม · ภาพและสรุปบทความ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Should this task be an AI agent?" by Hanane Dupouy, figures from Anthropic's article Dec 7 2026):
+   cream canvas ~1280x1600. big black heavy title with "AI agent?" teal; grey subtitle. six white rounded cards in three rows (1|2 equal, 3|4, 5 narrower | 6 wider);
+   each card: teal-tint number circle, bold title + grey description, outlined teal tag pill right (THE PATH / BEFORE YOU BUILD / WHILE YOU BUILD), inner beige panel holding the figure.
+   1 loop on a timeline with four compass labels + numbered step lists; 2 decision tree to Build (brick) / Delay / Redirect (mint) / Backlog; 3 two flows deterministic vs judgment;
+   4 2x2 matrix (top-right brick); 5 two bar panels (right outlined brick, Go pill); 6 4-step loop + bar chart v0..v5 with dashed bar line, last bar brick.
+   footer source line; mint banner with course plug and author name pill (photo not reproduced). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --card:#ffffff; --pan:#efefef; --ink:#121212; --mut:#5b5b5b; --tl:#121212; --tlt:#e4e5e7; --br:#d7262e; --brt:#fdeced; --mint:#eef0f3; --bei:#ffffff; --line:#e2e2e2; --dark:#121212; --bar:#7a7e83; --barl:#cfd1d4; --ban:#121212; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1280px; gap: 16px; }
+.hd h1 { font-size: clamp(30px,4.6vw,58px); font-weight: 900; line-height: 1.08; }
+.hd h1 em { font-style: normal; color: #d7262e; }
+.hd h1 .en { font-size: .42em; font-weight: 800; } .hd h1 .en em { color: #d7262e; }
+.hd p { font-size: 19px; color: var(--mut); } .hd p .en { font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 16px; }
+.cd { grid-column: span 6; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.cd.w5 { grid-column: span 5; } .cd.w7 { grid-column: span 7; }
+.cd > header { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; align-items: start; }
+.cd .no { width: 32px; height: 32px; border-radius: 50%; background: var(--tlt); color: var(--ink); font-weight: 800; display: grid; place-content: center; }
+.cd h2 { font-size: 18px; font-weight: 800; line-height: 1.3; }
+.cd h2 .ds { font-weight: 400; color: var(--mut); font-size: 15px; }
+.cd h2 .en { font-size: 12px; font-weight: 500; }
+.cd .tg { border: 1.5px solid var(--tl); color: var(--tl); border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 800; letter-spacing: .08em; white-space: nowrap; }
+.in { background: var(--pan); border-radius: 10px; padding: 14px; }
+small { display: block; font-size: 11px; font-weight: 500; color: var(--mut); }
+ol { margin: 0; padding-left: 26px; font-size: 12.5px; line-height: 1.5; }
+ol li::marker { color: var(--br); font-weight: 700; }
+/* f1 */
+.f1 { display: grid; grid-template-columns: minmax(0,1fr) 190px minmax(0,1fr); grid-template-rows: auto auto auto auto; gap: 8px 10px; align-items: center; }
+.f1-idea { grid-column: 1; grid-row: 1; font: 600 18px Prompt, serif; }
+.f1-sus { grid-column: 3; grid-row: 1; justify-self: end; }
+.f1-sus b { font-size: 18px; }
+.f1-sus .on { display: block; color: var(--br); font-size: 11px; font-weight: 700; letter-spacing: .06em; margin-top: 2px; }
+.f1-line { grid-column: 1 / 4; grid-row: 2; position: relative; height: 14px; border-top: 2px solid var(--ink); margin-top: 6px; }
+.f1-line .dot { position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--br); transform: translateX(-50%); }
+.f1-line .tick { position: absolute; right: 12%; top: -8px; width: 12px; height: 12px; border-radius: 50%; background: var(--br); }
+.f1-line .arr { position: absolute; right: -4px; top: -14px; font-size: 18px; }
+.f1-ring { grid-column: 2; grid-row: 3; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; display: grid; place-content: center; text-align: center; padding: 18px; gap: 4px; }
+.f1-ring b { font: 600 16px Prompt, serif; }
+.f1-ring p { font-size: 11px; color: var(--mut); line-height: 1.35; }
+.f1-n b { font: 600 17px Prompt, serif; display: block; }
+.f1-n span { font-size: 12px; color: var(--mut); }
+.f1-go { grid-column: 1; grid-row: 3; text-align: right; align-self: start; margin-top: 20px; }
+.f1-pr { grid-column: 3; grid-row: 3; align-self: start; margin-top: 20px; }
+.f1-bd { grid-column: 1; grid-row: 4; } .f1-ds { grid-column: 3; grid-row: 4; }
+.f1-bd b, .f1-ds b { margin-bottom: 4px; }
+/* f2 */
+.f2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1.25fr); grid-template-rows: repeat(4,auto); gap: 8px 4px; align-items: center; font-size: 12px; }
+.f2-c { grid-column: 1; grid-row: 1 / 5; background: var(--dark); color: #ffffff; border-radius: 8px; padding: 10px; font-weight: 700; color: #ff9a9e; }
+.f2-c small { color: #ff9a9e; } .f2-c span { display: block; color: #e4e5e7; font-weight: 400; margin-top: 4px; }
+.f2-k { background: #ffffff; border: 1.5px solid var(--br); border-radius: 8px; padding: 8px; color: var(--mut); }
+.f2-k b { color: var(--br); font-size: 13px; display: block; }
+.f2-k1 { grid-column: 2; grid-row: 2 / 4; }
+.f2-k2 { grid-column: 4; grid-row: 1 / 3; } .f2-k3 { grid-column: 4; grid-row: 3 / 5; border-color: var(--line); }
+.f2-k3 b { color: var(--ink); }
+.f2-l { font-size: 10.5px; font-weight: 700; color: var(--br); text-align: center; line-height: 1.15; }
+.f2-yes { grid-column: 3; grid-row: 1 / 3; } .f2-no { grid-column: 3; grid-row: 3 / 5; color: var(--mut); }
+.f2-r1 { grid-column: 5; grid-row: 1; } .f2-n1 { grid-column: 5; grid-row: 2; color: var(--mut); }
+.f2-r2 { grid-column: 5; grid-row: 3; color: var(--mut); } .f2-n2 { grid-column: 5; grid-row: 4; color: var(--mut); }
+.f2-o { grid-column: 6; border-radius: 8px; padding: 8px 10px; background: var(--bei); border: 1px solid var(--line); color: var(--mut); line-height: 1.35; }
+.f2-o b { font: 600 16px Prompt, serif; color: var(--ink); display: block; }
+.f2-build { grid-row: 1; background: var(--br); border-color: var(--br); color: #ffffff; } .f2-build b, .f2-build small { color: #ffffff; }
+.f2-delay { grid-row: 2; } .f2-redir { grid-row: 3; background: var(--mint); } .f2-back { grid-row: 4; background: #f4f4f5; }
+/* f3 */
+.f3 { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.4fr); gap: 18px; }
+.f3-d { border-right: 1px solid var(--line); padding-right: 16px; }
+.f3 b { font-size: 15px; } .mut { font-size: 11.5px; color: var(--mut); margin: 2px 0 10px; }
+.f3-d ol { list-style: none; padding: 0; display: grid; gap: 14px; }
+.f3-d li { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 7px; text-align: center; font-size: 12.5px; font-weight: 600; position: relative; }
+.f3-d li + li::before { content: "↓"; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); color: var(--mut); font-size: 12px; }
+.hi { background: var(--br) !important; color: #ffffff !important; border-color: var(--br) !important; }
+.hi small { color: #ffffff; }
+.ft { font-size: 12px; font-weight: 600; margin-top: 10px; }
+.dots { color: var(--br); letter-spacing: 2px; }
+.j { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 7px; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+.j-top { width: 60%; margin: 0 auto; }
+.j-g { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 12px 0; }
+/* f4 */
+.f4 { display: grid; grid-template-columns: 26px minmax(0,1fr) minmax(0,1fr); grid-template-rows: auto auto auto; gap: 10px; position: relative; }
+.ax-y { grid-column: 1; grid-row: 1 / 3; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; color: var(--mut); text-align: center; }
+.ax-hi, .ax-lo { position: absolute; left: 0; font-size: 11px; color: var(--mut); } .ax-hi { top: 0; } .ax-lo { top: calc(100% - 46px); }
+.q { background: #ffffff; border: 1px solid var(--ink); border-radius: 4px; padding: 12px; min-height: 150px; }
+.q b { font: 600 16px Prompt, serif; display: block; line-height: 1.25; }
+.q em { display: block; font-style: normal; color: var(--br); font-size: 11.5px; font-weight: 600; margin-top: 8px; }
+.q p { font-size: 12px; color: var(--mut); line-height: 1.4; }
+.q1 { grid-column: 2; grid-row: 1; } .q2 { grid-column: 3; grid-row: 1; background: var(--br); border-color: var(--br); color: #ffffff; }
+.q2 small, .q2 p { color: #ffffff; }
+.q3 { grid-column: 2; grid-row: 2; border-color: var(--line); } .q4 { grid-column: 3; grid-row: 2; }
+.ax-x { grid-column: 2 / 4; grid-row: 3; text-align: center; font-size: 11.5px; color: var(--mut); }
+/* f5 */
+.f5 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.p5 { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; align-content: start; gap: 4px; }
+.p5.ok { border-color: var(--br); }
+.p5 > b { font: 600 15px Prompt, serif; }
+.ch { display: grid; grid-template-columns: 70px minmax(0,1fr); gap: 10px; height: 190px; align-items: end; position: relative; margin-top: 10px; border-bottom: 1px solid var(--ink); }
+.ch .bar { background: var(--bar); display: block; width: 56px; justify-self: center; }
+.ch .ln { position: absolute; left: 0; width: 76px; border-top: 1.5px dashed var(--br); }
+.ch .go { position: absolute; left: 14px; bottom: calc(72% + 4px); background: var(--br); color: #ffffff; font-size: 10px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+.lb { align-self: start; font-size: 11px; line-height: 1.35; display: grid; gap: 1px; }
+.lb em { font-style: normal; color: var(--br); font-weight: 600; } .lb b { font-size: 11.5px; margin-top: 4px; } .lb span { color: var(--mut); }
+.cap { font-size: 10.5px; color: var(--mut); padding-left: 8px; }
+/* f6 */
+.f6 { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 16px; }
+.lp { display: grid; grid-template-columns: minmax(0,1fr) 22px minmax(0,1fr); gap: 6px; align-items: center; }
+.st { background: #ffffff; border: 1px solid var(--line); border-radius: 8px; padding: 9px; font-size: 12px; color: var(--mut); line-height: 1.35; }
+.st b { font-size: 13.5px; color: var(--ink); display: block; }
+.st.hi { background: #ffffff !important; color: var(--mut) !important; border: 2px solid var(--br) !important; } .st.hi small { color: var(--mut); }
+.a { text-align: center; color: var(--mut); font-size: 16px; }
+.au { color: var(--br); font-size: 16px; text-align: left; } .au small { display: inline; color: var(--br); font-weight: 700; font-size: 11px; margin-left: 4px; }
+.ad { text-align: center; }
+.nt { grid-column: 1 / -1; font-size: 11.5px; color: var(--mut); margin-top: 4px; }
+.vr > b { font-size: 13.5px; }
+.vl { display: flex; justify-content: space-between; color: var(--br); font-size: 11px; margin: 4px 0; } .vl em { font-style: normal; font-weight: 600; }
+.bc { position: relative; height: 170px; display: flex; gap: 8px; align-items: flex-end; border-bottom: 1.5px solid var(--ink); padding-top: 10px; }
+.bln { position: absolute; left: 0; right: 0; top: 2px; border-top: 1.5px dashed var(--br); }
+.b { flex: 1; background: var(--barl); position: relative; display: block; }
+.b-0 { background: #e4e5e7; } .b-last { background: var(--br); }
+.b i { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10.5px; font-weight: 700; }
+.b small { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); }
+.ph { display: flex; justify-content: space-around; font-size: 11px; font-weight: 700; margin-top: 22px; }
+.src { font-size: 13px; color: var(--mut); }
+.ban { background: var(--ban); border-radius: 999px; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ban p { font-size: 16px; color: #ffffff; } .ban b { font-weight: 800; }
+.ban .nm { background: #ffffff; color: #121212; border-radius: 8px; padding: 4px 14px; font-weight: 800; font-size: 17px; }
+.credit { color: var(--mut); }
+
+/* translation section appended below the six figures */
+.tr { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px,3vw,40px); display: grid; gap: 12px; font-size: 16px; line-height: 1.7; }
+.tr .en { display: block; font-size: .6em; font-weight: 500; color: var(--mut); }
+.tr-hd { border-bottom: 2px solid var(--ink); padding-bottom: 14px; display: grid; gap: 6px; }
+.tr-eye { color: var(--br); font-weight: 800; font-size: 13px; letter-spacing: .06em; }
+.tr-hd h2 { font-size: clamp(26px,3.4vw,40px); font-weight: 900; line-height: 1.15; }
+.tr-meta { font-size: 13.5px; color: var(--mut); } .tr-meta a { color: var(--br); }
+.tr-note { font-size: 13px; color: var(--mut); background: var(--pan); border-radius: 8px; padding: 8px 12px; }
+.tr-box { background: var(--pan); border-radius: 10px; padding: 16px 20px; display: grid; gap: 8px; }
+.tr-box h3 { font-size: 20px; font-weight: 800; }
+.tr-end { border-left: 4px solid var(--br); }
+.tr-ph { display: flex; align-items: center; gap: 12px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+.tr-pn { background: var(--br); color: #ffffff; font-weight: 800; font-size: 13px; border-radius: 999px; padding: 3px 12px; white-space: nowrap; }
+.tr-ph h3 { font-size: 24px; font-weight: 800; line-height: 1.2; }
+.tr h4 { font-size: 18.5px; font-weight: 800; display: flex; gap: 10px; align-items: baseline; margin-top: 6px; }
+.tr-sn { color: var(--br); font-weight: 900; font-size: 15px; min-width: 26px; }
+.tr h5 { font-size: 17px; font-weight: 800; color: var(--br); margin-bottom: 4px; }
+.tr ul, .tr-ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 15.5px; }
+.tr ul li::marker { color: var(--br); }
+.tr-two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; }
+.tr-two > div { display: grid; gap: 8px; align-content: start; background: var(--pan); border-radius: 10px; padding: 14px 16px; }
+.tr-tip { border-left: 3px solid var(--ink); padding: 4px 0 4px 12px; font-size: 15px; }
+.tr-key { border-left: 3px solid var(--br); background: var(--brt); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 15px; }
+.tr-res { font-size: 13.5px; color: var(--mut); }
+.tr-tg { font-size: 11px; font-weight: 700; border: 1px solid var(--mut); color: var(--mut); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+@media (max-width: 760px) { .tr-two { grid-template-columns: minmax(0,1fr); } .tr { font-size: 15px; } }
+
+@media (max-width: 1100px) {
+  .cd, .cd.w5, .cd.w7 { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .cd > header { grid-template-columns: 34px minmax(0,1fr); } .cd .tg { grid-column: 2; justify-self: start; }
+  .f1 { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .f1-idea { grid-column: 1; } .f1-sus { grid-column: 2; } .f1-line { grid-column: 1 / 3; }
+  .f1-ring { grid-column: 1 / 3; grid-row: 3; width: 200px; justify-self: center; }
+  .f1-go { grid-column: 1; grid-row: 4; text-align: left; margin: 0; } .f1-pr { grid-column: 2; grid-row: 4; margin: 0; }
+  .f1-bd { grid-column: 1 / 3; grid-row: 5; } .f1-ds { grid-column: 1 / 3; grid-row: 6; }
+  .f2 { grid-template-columns: minmax(0,1fr); }
+  .f2 > * { grid-column: 1 !important; grid-row: auto !important; }
+  .f2-l { text-align: left; }
+  .f3, .f5, .f6 { grid-template-columns: minmax(0,1fr); }
+  .f3-d { border-right: 0; padding-right: 0; }
+  .j-g { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .f4 { grid-template-columns: 20px minmax(0,1fr) minmax(0,1fr); } .q { min-height: 0; padding: 8px; } .q b { font-size: 13px; }
+  .lp { grid-template-columns: minmax(0,1fr); } .lp .a { display: none; }
+  .ban { border-radius: 16px; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>งานนี้ควรเป็น <em>AI agent</em> ไหม?<span class="en">Should this task be an <em>AI agent?</em></span></h1><p>วิศวกร Anthropic พา agent จากไอเดียสู่ production อย่างไร ใน 6 ภาพ<span class="en">How Anthropic's engineers take an agent from idea to production, in 6 figures</span></p></header>
+<div class="grid">
+<section class="cd "><header><span class="no">1</span><h2>13 ขั้น เป็นวง <span class="ds">use case ใหม่เริ่มที่ขั้น 1 บนแพลตฟอร์มเดิม</span><span class="en">13 steps, in a loop · Each new use case starts again at step 1, on the same platform</span></h2><span class="tg">THE PATH</span></header><div class="in"><div class="f1">
+<p class="f1-idea">ไอเดีย<small>Idea</small></p>
+<div class="f1-line"><span class="dot"></span><span class="tick"></span><span class="arr">→</span></div>
+<div class="f1-sus"><b>ดูแลต่อเนื่อง<small>Sustain</small></b><ol start="12"><li>ขยายการใช้ · Rollout</li><li>ดูแลรักษา · Maintain</li></ol><span class="on">ต่อเนื่อง · ONGOING</span></div>
+<div class="f1-ring"><b>วงจรสร้าง<small>The build loop</small></b><p>use case ใหม่เริ่มที่ขั้น 1 บนแพลตฟอร์มเดิม · Each new use case starts again at Step 1 on the same platform</p></div>
+<p class="f1-n f1-go"><b>ขึ้นระบบ<small>Go live</small></b><span>11 เซ็นอนุมัติขึ้นระบบ · Finalize go-live sign-off</span></p>
+<p class="f1-n f1-pr"><b>จัดลำดับ<small>Prioritize</small></b><span>01 จัดลำดับ use case · Prioritize the use case</span></p>
+<div class="f1-n f1-bd"><b>สร้าง<small>Build</small></b><ol start="6"><li>prototype agent · Build agent prototype</li><li>สร้าง evals · Create the evals</li><li>ไต่คะแนน evals · Hillclimb the evals</li><li>ตั้ง prod environment · Set up the prod environment</li><li>รัน shadow mode · Run in production shadow mode</li></ol></div>
+<div class="f1-n f1-ds"><b>ค้นหาและออกแบบ<small>Discover and design</small></b><ol start="2"><li>ค้นหา use case · Discover the use case</li><li>ออกแบบสถาปัตยกรรม agent · Design the agent architecture</li><li>ออกแบบแพลตฟอร์ม agent · Design the agent platform</li><li>ออกแบบเกณฑ์ยอมรับ · Design the acceptance criteria</li></ol></div>
+</div></div></section>
+<section class="cd "><header><span class="no">2</span><h2>สองด่านก่อนสร้าง <span class="ds">เป็นงานแบบ agent ไหม? พร้อมสร้างไหม?</span><span class="en">Two checks before building · Is it agent-shaped? Is it ready to build?</span></h2><span class="tg">BEFORE YOU BUILD</span></header><div class="in"><div class="f2">
+<p class="f2-c">use case ที่เสนอ<small>Candidate use case</small><span>ลูกค้าเสนอ หรือดึงจาก backlog · Surfaced by customer or pulled from the use case backlog</span></p>
+<p class="f2-k f2-k1"><b>ด่านตรวจ<small>Checkpoint</small></b>เป็นงานแบบ agent ไหม<small>Is it agent-shaped?</small></p>
+<p class="f2-k f2-k2"><b>ด่านตรวจ<small>Checkpoint</small></b>พร้อมสร้างไหม<small>Is it ready to build?</small></p>
+<p class="f2-k f2-k3"><b>ด่านตรวจ<small>Checkpoint</small></b>พร้อมสร้างไหม<small>Is it ready to build?</small></p>
+<span class="f2-l f2-yes">ใช่ · Yes</span><span class="f2-l f2-no">ไม่ · No</span>
+<span class="f2-l f2-r1">พร้อม · Ready</span><span class="f2-l f2-n1">ยัง · Not yet</span><span class="f2-l f2-r2">พร้อม · Ready</span><span class="f2-l f2-n2">ยัง · Not yet</span>
+<p class="f2-o f2-build"><b>สร้าง<small>Build</small></b>ต่อไปขั้นค้นหาและออกแบบ · Continues to Discover &amp; Design</p>
+<p class="f2-o f2-delay"><b>เลื่อน<small>Delay</small></b>อยู่ใน roadmap ระหว่างปิดช่องว่าง · Stays on the roadmap while gaps close</p>
+<p class="f2-o f2-redir"><b>ส่งต่อ<small>Redirect</small></b>เครื่องมืออื่น เช่น Claude Code, Cowork, Claude Design · Other tooling</p>
+<p class="f2-o f2-back"><b>เก็บไว้ก่อน<small>Backlog</small></b>กลับมาดูเมื่อโมเดลและความพร้อมเปลี่ยน · Revisit as models and readiness change</p>
+</div></div></section>
+<section class="cd "><header><span class="no">3</span><h2>กฎ หรือวิจารณญาณ? <span class="ds">ขั้นเดิมทุกครั้ง: เขียนโค้ด · หลายเส้นทางถูก: สร้าง agent</span><span class="en">Rules or judgment? · Same steps every time: write code. Many valid paths: build an agent.</span></h2><span class="tg">BEFORE YOU BUILD</span></header><div class="in"><div class="f3">
+<div class="f3-d"><b>แบบกำหนดได้<small>Deterministic</small></b><p class="mut">automation แบบเดิม หรือโค้ดตายตัว · Traditional automation or deterministic code</p>
+<ol><li class="hi">1. รับงาน · Task arrives</li><li class="">2. ดึงข้อมูล · Pull the data</li><li class="">3. ใช้กฎ · Apply the rules</li><li class="">4. คำนวณผล · Compute the result</li><li class="hi">5. ส่งผลลัพธ์ · Deliver output</li></ol><p class="ft">ขั้นเดิม ลำดับเดิม ทุกครั้ง · Same steps in the same order, every time.</p></div>
+<div class="f3-j"><b>ต้องใช้วิจารณญาณสูง<small>High judgment</small></b><p class="mut">หลายเส้นทางให้คำตอบได้ · Many valid paths to the answer <span class="dots">● ● ●</span> แต่ละสีคือหนึ่งรอบ · each color is one example run</p>
+<p class="j hi j-top">งานเข้ามา · Task arrives</p>
+<div class="j-g"><p class="j">อ่านเอกสาร<small>Read the documents</small></p><p class="j">query ระบบ<small>Query the systems</small></p><p class="j">เช็กนโยบายหรือแนวทางเดิม<small>Check policy or precedent</small></p>
+<p class="j">กระทบยอดตัวเลข<small>Reconcile the figures</small></p><p class="j">ส่งให้คนตรวจ<small>Flag for human review</small></p><p class="j">ปรับวิธี<small>Revise the approach</small></p></div>
+<p class="j hi j-top">คำตอบพร้อมเหตุผล · Answer, with rationale</p><p class="ft">agent เลือกเส้นทางตามสิ่งที่เจอ · The agent chooses its route based on what it finds.</p></div>
+</div></div></section>
+<section class="cd "><header><span class="no">4</span><h2>เหมาะทางเทคนิค × คุ้มทางธุรกิจ <span class="ds">เริ่มจากงานที่สูงทั้งสองแกน</span><span class="en">Technical fit × business fit · Start with what is high on both.</span></h2><span class="tg">BEFORE YOU BUILD</span></header><div class="in"><div class="f4"><span class="ax-y">ความคุ้มทางธุรกิจ · Commercial fit</span><span class="ax-hi">สูง High</span><span class="ax-lo">ต่ำ Low</span>
+<div class="q q1"><b>agent ที่ต้องพิสูจน์ทางเทคนิค<small>Agent candidate: prove the tech case</small></b><em>ระวัง · Watch out</em><p>ยืนยันว่าการใช้เหตุผลเหนือกว่ากฎหรือ RPA ก่อนตัดสินใจ · ความเสี่ยง: over-engineering</p></div>
+<div class="q q2"><b>สร้างก่อน<small>Highest priority builds</small></b><p>สูงทั้งสองแกน · High on both axes.</p></div>
+<div class="q q3"><b>เลื่อนออกไป<small>Deprioritize</small></b><p>ต่ำทั้งสองแกน · Low on both axes.</p></div>
+<div class="q q4"><b>agent ที่ต้องพิสูจน์ทางธุรกิจ<small>Agent candidate: prove the business case</small></b><em>ระวัง · Watch out</em><p>มี human-in-the-loop ที่เหมาะ และหาความซ้ำได้ก่อนขยาย</p></div>
+<span class="ax-x">ต่ำ Low · ความเหมาะทางเทคนิค Technical fit · สูง High</span></div></div></section>
+<section class="cd w5"><header><span class="no">5</span><h2>ตกลงเกณฑ์ก่อน <span class="ds">ตั้งก่อนเห็นผล วันขึ้นระบบเหลือแค่ใช่หรือไม่</span><span class="en">Agree the bar first · Set before the results, go-live becomes a yes or no.</span></h2><span class="tg">WHILE YOU BUILD</span></header><div class="in"><div class="f5">
+<div class="p5"><b>ตั้งเกณฑ์หลังเห็นผล<small>Bar set after the results</small></b><p class="mut">ผู้อนุมัติเห็นผลแล้วยกเกณฑ์ หรือยกเคสขอบที่ไม่เคยคุย · Approvers raise the bar or bring up edge cases nobody discussed</p>
+<div class="ch"><span class="bar" style="height:100%"></span><span class="ln" style="bottom:106%"></span><div class="lb"><em>--- เกณฑ์ยอมรับ · Acceptance bar</em><b>เป้าขยับไปเรื่อย ๆ</b><small>The target keeps shifting</small><span>ทุกครั้งที่ agent ถึงเกณฑ์ ทีมถูกส่งกลับไปไต่ใหม่</span></div></div><p class="cap">ผลของ agent · Agent results</p></div>
+<div class="p5 ok"><b>ตกลงเกณฑ์ตอนออกแบบ<small>Bar agreed at design time</small></b><p class="mut">ตั้งเกณฑ์จากข้อกำหนดที่ชัดและความแม่นของ workflow วันนี้ · Set from well-defined requirements and today's workflow accuracy</p>
+<div class="ch"><span class="bar" style="height:72%"></span><span class="ln" style="bottom:72%"></span><span class="go">Go</span><div class="lb"><em>--- เกณฑ์ยอมรับ · Acceptance bar</em><b>ขั้น 2 · Step 2</b><span>เกณฑ์ตกลงกับคนเซ็นอนุมัติ</span><b>ขั้น 3 · Step 3</b><span>เก็บหลักฐานเทียบเกณฑ์</span><b>ขั้น 4 · Step 4</b><span>เหลือแค่ go/no-go</span></div></div><p class="cap">ผลของ agent · Agent results</p></div>
+</div></div></section>
+<section class="cd w7"><header><span class="no">6</span><h2>ปรับเป็นวง <span class="ds">รันทุกเคส อ่าน trace จัดกลุ่มความล้มเหลว แก้ที่พบบ่อยก่อน</span><span class="en">Improve in loops · Run every case, read the traces, group the failures, fix the most common first.</span></h2><span class="tg">WHILE YOU BUILD</span></header><div class="in"><div class="f6">
+<div class="lp">
+<p class="st"><b>1 · รันทั้งชุด<small>Run the full set</small></b>ทุกเคส หลายรอบต่อเคส · Every case, with several trials each</p><span class="a ar">→</span>
+<p class="st"><b>2 · อ่าน trace<small>Read the traces</small></b>หาขั้นที่ agent ผิด · Mark the step where the agent went wrong</p>
+<span class="a au">↑<small>รันทั้งชุดใหม่ · Rerun the full set</small></span><span></span><span class="a ad">↓</span>
+<p class="st hi"><b>4 · แก้ primitives<small>Patch the primitives</small></b>system prompt เครื่องมือ หรือ skill</p><span class="a al">←</span>
+<p class="st"><b>3 · จัดกลุ่มความล้มเหลว<small>Cluster the failures</small></b>แก้กลุ่มที่พบบ่อยก่อน · Fix the most common mode first</p>
+<p class="nt">จัดกลุ่มก่อนแก้ ทำให้ agent เก่งทั้ง workflow ไม่ใช่เก่งแค่บางเคส · Clustering before patching keeps the agent tuned to the end-to-end workflow</p></div>
+<div class="vr"><b>รุ่นที่ปล่อย<small>Versioned releases</small></b><div class="vl"><em>เกณฑ์ยอมรับ · Acceptance bar</em><em>10% สุดท้าย · The last 10%</em></div>
+<div class="bc"><span class="bln"></span><span class="b b-0" style="height:50%"><i>50%</i><small>v0</small></span><span class="b" style="height:62%"><i></i><small>v1</small></span><span class="b" style="height:68%"><i></i><small>v2</small></span><span class="b" style="height:76%"><i></i><small>v3</small></span><span class="b" style="height:81%"><i></i><small>v4</small></span><span class="b b-last" style="height:90%"><i>~90%</i><small>v5</small></span></div>
+<p class="ph"><span>Prototype</span><span>Hillclimb · ไต่คะแนน</span></p></div>
+</div></div></section>
+</div>
+<section class="tr">
+<header class="tr-hd">
+  <p class="tr-eye">สรุปบทความฉบับละเอียด (ภาษาไทย) · Detailed Thai summary</p>
+  <h2>วิศวกร Anthropic เปลี่ยนไอเดียเป็น AI agent อย่างไร<span class="en">How Anthropic's engineers turn ideas into AI agents</span></h2>
+  <p class="tr-meta">Abby Sticha · Anthropic · 7 ธ.ค. 2026 · ซีรีส์ Notes from the Field · ร่วมเขียนโดย Giorgio Demarchi, Alex Paris, Garvan Doyle, Joe Sweeny, Alena Fedorenko และทีม Forward Deployed Engineering (FDE) · <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents">อ่านต้นฉบับ</a></p>
+  <p class="tr-note">หน้านี้เป็นการสรุปและเรียบเรียงใหม่เป็นภาษาไทย ไม่ใช่คำแปลทีละประโยค ตัวอย่างที่ติดป้าย (ตัวอย่าง) เป็นของ TH8 ไม่ได้มาจากบทความ</p>
+</header>
+
+<div class="tr-box"><h3>ทำไมบทความนี้สำคัญ</h3>
+<p>บริษัทใหญ่สร้าง prototype ของ agent ได้ในไม่กี่วัน แต่กว่าจะขึ้น production จริงใช้เวลานานกว่ามาก โดยเฉพาะในอุตสาหกรรมที่มีการกำกับ เวลาส่วนใหญ่ไม่ได้หมดไปกับตัว agent แต่หมดไปกับงานรอบ ๆ ได้แก่ การขอสิทธิ์เข้าระบบ เวลาของผู้เชี่ยวชาญ (SME) ที่ต้องมารีวิว และการขออนุมัติจากฝ่ายความเสี่ยงและ compliance</p>
+<p>ปัญหาที่พบซ้ำคือแต่ละฝ่ายเห็นไม่ตรงกันว่า agent ควรทำอะไรและต้องใช้หลักฐานแบบไหน แล้วปัญหาจะโผล่ช้า เช่น เพิ่งรู้ว่าเข้าข้อมูลไม่ได้ เกณฑ์ผ่านถูกขยับ หรือ security review ครั้งแรกเกิดขึ้นสัปดาห์ก่อนขึ้นระบบ ทีม FDE จึงสรุปเป็นวิธีทำงานที่ทำซ้ำได้ <b>5 ช่วง 13 ขั้น</b> และ use case ถัดไปจะเริ่มที่ขั้น 1 บนแพลตฟอร์มเดิม (ภาพ 1)</p></div>
+
+<div class="tr-ph"><span class="tr-pn">ช่วง 1</span><h3>จัดลำดับ<span class="en">Prioritize</span></h3></div>
+<p>ช่วงนี้ตอบสามคำถาม: งานนี้เหมาะกับ agent ไหม คุ้มที่จะสร้างไหม และพร้อมสร้างไหม ก่อนหน้านั้นผู้บริหารควรตกลงกลยุทธ์ให้ชัดก่อน ว่าจะไปไกลแค่ไหน (ใกล้ขอบเทคโนโลยีเพียงใด) และเร็วแค่ไหน จะทำทีละส่วน หลายส่วนพร้อมกัน หรือสร้างองค์กรคู่ขนานแบบ AI-native</p>
+<h4><span class="tr-sn">01</span>จัดลำดับ use case</h4>
+<p>องค์กรใหญ่มักมีไอเดีย agent เป็นสิบถึงหลายร้อยเรื่อง ทีม FDE คัดให้เหลือเรื่องที่คุ้มและพร้อม โดยผ่านสองด่าน (ภาพ 2) ผลออกได้สี่ทาง: <b>สร้าง</b> (ไปช่วง 2) · <b>เลื่อน</b> · <b>ส่งไปเครื่องมืออื่น</b> · <b>เก็บไว้ใน backlog</b></p>
+<div class="tr-two">
+<div><h5>ด่าน 1 · เป็นงานแบบ agent ไหม</h5>
+<p><b>ตัดทางเลือกอื่นออกก่อน</b> อาจมีผลิตภัณฑ์ Claude ที่ทำได้อยู่แล้ว ส่วนงานทำนายเหมาะกับ ML งานจัดสรรเหมาะกับ solver งานที่เป็นกฎล้วนเหมาะกับโค้ดธรรมดา และงานจัดหมวดหรือสรุปรอบเดียวเหมาะกับการเรียก API ครั้งเดียว</p>
+<p>งานจริงส่วนใหญ่เป็นลูกผสม ตัวอย่างในบทความคือการตรวจเคลม ซึ่งมีทั้งขั้นที่เป็นกฎ การตัดสินใจไม่กี่จุด และงานดึงข้อมูลกับจัดรูปแบบอีกมาก ให้ตัดสินทีละขั้น ใช้โค้ดในขั้นที่กฎพอ (ภาพ 3) ความผิดพลาดที่พบบ่อยคือสร้าง agent ให้งานที่พอเขียนกฎออกมาแล้วกลายเป็นกฎล้วน</p>
+<p><b>รูปร่างทางเทคนิค (agent ทำได้ดีไหม)</b></p>
+<ul><li><b>Orchestration</b> หลายขั้น หลายระบบ ต้องคิดระหว่างขั้น</li><li><b>Judgment</b> ต้องตีความบริบท ความกำกวม หรือนโยบายเป็นรายกรณี</li><li><b>Steerability</b> มี SOP นโยบาย หรือแม่แบบ หรือเขียนได้ในไม่กี่วัน</li><li><b>Verifiable output</b> ผลลัพธ์มีโครงสร้างและตรวจได้</li><li><b>Definability</b> อธิบายตัวกระตุ้น ข้อมูลเข้า และนิยามคำว่า "เสร็จ" ได้ข้อละหนึ่งประโยค</li></ul>
+<p><b>รูปร่างทางธุรกิจ (ควรสร้างไหม)</b></p>
+<ul><li><b>คุณค่าทางธุรกิจ</b> วัดได้ เช่น ต้นทุน เวลา กำลังคน รายได้ หรือความเสี่ยง</li><li><b>ปริมาณและความถี่</b> มากพอให้คุ้มหลังหักต้นทุนต่อเคส</li><li><b>ความทนต่อความผิดพลาด</b> รับรูปแบบความผิดพลาดของ agent ได้ หรือมีคนตรวจ</li><li><b>Control ซ้อนชั้น</b> เช่น maker-checker หรือการกระทบยอด ให้ความผิดพลาดหนึ่งจุดไม่หลุดถึงผลลัพธ์</li><li><b>ความคงทน</b> ยังมีค่าในอีกหนึ่งปี ไม่ถูกความสามารถของโมเดลรุ่นใหม่ทำให้หมดความจำเป็น</li></ul>
+<p>ถ้าตอบว่าใช่หรือเกือบใช่ทั้งหมด แนะนำให้สร้างเป็น agent แล้ววางงานบนตารางความเหมาะทางเทคนิค × ความคุ้มทางธุรกิจ (ภาพ 4)</p></div>
+<div><h5>ด่าน 2 · พร้อมสร้างไหม</h5>
+<p>งานที่ทั้งเหมาะและคุ้มอาจยังไม่พร้อม ทีม FDE จะจัดคนเต็มเวลาให้ก็ต่อเมื่อห้าเรื่องนี้พร้อมแล้ว หรือมีวันที่แน่นอน</p>
+<ul><li><b>ระบบและ environment</b> ระบุระบบต้นทางและ API ยืนยัน credential และเส้นทาง network และมี test environment ที่เหมือน production</li><li><b>ความรู้ของกระบวนการ</b> SOP ล่าสุด ตรรกะการตัดสินใจ และเคสขอบที่คนเก่าทำด้วยสัญชาตญาณ</li><li><b>การเข้าถึงข้อมูล</b> อ่านข้อมูล production จริงได้ และทำ snapshot ได้ยิ่งดี</li><li><b>คน</b> DRI ฝั่งธุรกิจที่ชี้ขาดเคสที่เถียงกันได้ · SME ที่มีเวลารีวิวทุกสัปดาห์ · วิศวกรที่สร้าง connector ได้ · ผู้บริหารสนับสนุน · ทีมที่พร้อมเปลี่ยนวิธีทำงาน</li><li><b>Security และ compliance</b> รู้เส้นทางการรีวิว และเริ่มเร็วพอให้เดินคู่กับการสร้าง</li></ul>
+<p class="tr-key">ความเสี่ยงด้านเวลาส่วนใหญ่อยู่ในรายการนี้ ให้เริ่มขอสิทธิ์ ตั้ง environment และเริ่ม security/architecture review ตั้งแต่วันแรก เพราะต้องพึ่งทีมอื่นและอาจนานกว่าการสร้างเอง</p>
+<p>งานที่เหมาะแต่ยังไม่พร้อมไปอยู่ทาง <b>เลื่อน</b> พร้อมรายการสั้น ๆ ว่าต้องเปลี่ยนอะไร งานที่ผ่านทั้งสองด่านจะได้ทีมเฉพาะแล้วไปช่วง 2</p></div>
+</div>
+
+<div class="tr-ph"><span class="tr-pn">ช่วง 2</span><h3>ค้นหาและออกแบบ<span class="en">Discover and design</span></h3></div>
+<p>การค้นหากับการออกแบบเดินไปพร้อมกัน เพราะต่างช่วยให้อีกฝั่งคมขึ้น</p>
+<h4><span class="tr-sn">02</span>ค้นหา use case</h4>
+<p>วิธีทำงานจริงในองค์กรส่วนใหญ่ไม่ได้เขียนไว้หรือเขียนไว้แต่ล้าสมัย และอยู่กับคนที่งานยุ่ง จึงต้องใช้เวลาของเขาให้คุ้ม ทำเป็นรอบเจาะลึกกับ SME และวิศวกร ดูงานตั้งแต่ต้นจนจบ จดทุกขั้นและทุกระบบที่ใช้ บันทึกค่าพื้นฐาน (ปริมาณ เวลาต่อรอบ อัตราผิดพลาด และตัวชี้วัดคุณภาพของทีม) ไว้เทียบคุณค่าภายหลัง และอัดเสียงการประชุมให้ Claude ช่วยวิเคราะห์</p>
+<p>ผลลัพธ์คือ <b>Agent Requirement Document (ARD)</b> คล้าย PRD ประกอบด้วย ปัญหาและผลกระทบทางธุรกิจ · workflow ปัจจุบัน · ขอบเขตของ agent · guardrail และการรีวิวโดยคน · เกณฑ์ประเมินและความสำเร็จ · security และ governance · บทบาท ความเสี่ยง และไทม์ไลน์ ทุกหัวข้อต้องมีเจ้าของความเสี่ยง</p>
+<p class="tr-tip"><b>เคล็ดลับ</b> เริ่ม ARD ตั้งแต่วันแรกแม้ส่วนใหญ่ยังว่าง ช่องที่ว่างจะกลายเป็นวาระของแต่ละรอบ ดีกว่าการสัมภาษณ์แบบปลายเปิด และจะเห็นเร็วว่าขอบเขตแคบเกินจะขยายหรือกว้างเกินจะสร้าง</p>
+<h4><span class="tr-sn">03</span>ออกแบบสถาปัตยกรรม agent</h4>
+<p>เริ่มจากกระบวนการปัจจุบัน แล้วออกแบบ workflow ใหม่ที่มี agent อยู่ข้างใน บางขั้นหายไป บางขั้นเพิ่มขึ้น ลำดับอาจเปลี่ยน ต้องระบุว่าขั้นไหน agent ทำ ขั้นไหนคนทำ คนทำอะไรต่างจากเดิม คนรีวิวงาน agent ตรงไหน และเคสที่ agent ทำไม่ได้ไปที่ไหน แล้วค่อยออกแบบตัวกระตุ้น เครื่องมือ จุดตัดสินใจ เส้นทางส่งต่อ และการแบ่งงานเป็น sub-agent กับเครื่องมือ</p>
+<p class="tr-tip"><b>เคล็ดลับ</b> เขียนภาพอนาคตให้ละเอียดเท่าภาพปัจจุบัน SME จะเทียบได้ว่าไม่มีอะไรตกหล่น</p>
+<h4><span class="tr-sn">04</span>ออกแบบแพลตฟอร์ม agent</h4>
+<ul><li><b>MCP server</b> ไล่ว่าแต่ละขั้นต้องอ่านและเขียนอะไร จัดกลุ่มเป็น server (มักหนึ่งตัวต่อหนึ่งระบบต้นทาง) และออกแบบเครื่องมือตามงาน ไม่ใช่ลอกทุก API endpoint</li><li><b>Runtime</b> sandbox ที่ agent และเครื่องมือทำงาน ออกแบบเรื่องการแยกส่วน การจัดการ credential และการเข้าถึง network</li><li><b>โครงสร้างสนับสนุน</b> วงจรชีวิต container การเก็บ session state และ observability ให้ตั้งตั้งแต่ต้น</li><li><b>ที่ตั้ง</b> ให้ Anthropic โฮสต์ (Claude Managed Agents, public beta) ใช้ผู้ให้บริการอื่น หรือโฮสต์เอง (Self-hosted Claude Managed Agents) มักเลือกตามว่าข้อมูลไปได้ถึงไหน ทีมแพลตฟอร์มรันอะไรอยู่แล้ว และใครดูแลหลังส่งมอบ</li></ul>
+<p class="tr-tip"><b>เคล็ดลับ</b> แพลตฟอร์มกลาง (runtime และ MCP gateway ร่วม) ทำให้ agent ตัวถัดไปเร็วขึ้นมาก หนึ่งแพลตฟอร์มต่อองค์กรหรือต่อหน่วยธุรกิจได้ผลดี หนึ่งแพลตฟอร์มต่อ use case ไม่ได้ผล</p>
+<h4><span class="tr-sn">05</span>ออกแบบเกณฑ์ยอมรับ</h4>
+<p>นี่คือสิ่งที่ผู้อนุมัติจะใช้ตัดสิน agent ประกอบด้วย</p>
+<ul><li><b>เป้าความแม่นยำ</b> และวิธีวัด รวมความครอบคลุมของการสุ่มและ regression test</li><li><b>ความผิดพลาดร้ายแรง</b> รายการสั้นที่ตกลงกับฝ่ายความเสี่ยงว่า agent ห้ามพลาดหรือต้องจับได้เสมอ แบ่งระดับความเสี่ยงเพื่อให้เป้าความแม่นต่างกันได้</li><li><b>จุดที่คนต้องอยู่ในวง</b> สำหรับการกระทำเสี่ยงสูงหรือย้อนไม่ได้</li><li><b>สิทธิ์</b> อะไร agent อ่านได้ เขียนได้ และอะไรต้องเหลือให้คน</li><li><b>การใช้งาน</b> เริ่มอย่างไร ผู้ใช้เห็นผลที่ไหน ส่งต่อหรือแก้ทับอย่างไร</li><li><b>ตัวชี้วัดธุรกิจ</b> ทั้งนำและตาม พร้อมค่าพื้นฐาน</li></ul>
+<p class="tr-key">ตกลงเป็นลายลักษณ์อักษรก่อนเริ่มสร้าง เป้าคุณภาพเป็นจุดตั้งต้นที่ปรับได้หลังทดลองจริง แต่ต้องล็อกก่อนทดสอบใน production เกณฑ์ที่ขยับไปมาเป็นสาเหตุหลักที่ทำให้วันขึ้นระบบเลื่อน (ภาพ 5) เกณฑ์นี้เป็นประตูขึ้นระบบ ไม่ใช่เพดาน agent ยังพัฒนาต่อได้หลังขึ้นระบบ</p>
+
+<div class="tr-ph"><span class="tr-pn">ช่วง 3</span><h3>สร้าง ประเมิน และพิสูจน์ใน production<span class="en">Build, evaluate, and prove it in production</span></h3></div>
+<p>ห้าขั้นในช่วงนี้มักซ้อนกันในทางปฏิบัติ</p>
+<h4><span class="tr-sn">06</span>สร้าง prototype</h4>
+<p>สร้าง prototype "วันที่ศูนย์" จาก SOP และ ARD ประกอบด้วย system prompt, skill ที่บอกวิธีทำงาน, เครื่องมือต่อระบบ และแหล่งความรู้ ซึ่งเป็นชิ้นเดียวกับที่จะปรับในช่วงไต่คะแนน SME ให้ความเห็นกับ demo ได้เร็วกว่าเอกสารสเปกมาก และผู้สนับสนุนเห็นความคืบหน้าเร็ว จากนั้นสร้างเวอร์ชันแรกบน runtime ที่เลือก</p>
+<h4><span class="tr-sn">07</span>สร้าง evals</h4>
+<p>วัด agent กับ <b>golden dataset</b> คือเคสจริงพร้อมข้อมูลเข้าที่ agent เห็นและผลที่ควรได้ ยิ่งใกล้ production ยิ่งดี แหล่งที่ดีที่สุดคือ snapshot ของทุกระบบที่ agent อ่าน ครอบทุกเคสในช่วงเวลาหนึ่ง แทนเคสที่ SME เลือกมาเอง</p>
+<p class="tr-tip"><b>เคล็ดลับ</b> ใช้ snapshot ของ production ผ่าน mock MCP server ที่เหมือนของจริง จะเจอเรื่องไม่คาดคิดตอนขึ้นระบบน้อยลง และช่วยดึงการตั้ง production environment มาเร็วขึ้น</p>
+<p>ทำหน้าจอรีวิวง่าย ๆ ให้ SME ใช้โดยไม่ต้องเขียนโค้ด มีชุดรันที่สั่งครั้งเดียวรันทุกเคส ให้คะแนน และรายงานผลเทียบรอบ agent แปลงความเห็นของ SME เป็นข้อเสนอแก้ prompt หรือ skill ให้วิศวกรรีวิว และทุกการแก้กลายเป็นเคสใหม่</p>
+<p>ถ้ายังเข้าข้อมูลจริงไม่ได้ ให้เริ่มจากเคสในอดีตที่ SME ใส่เหตุผลไว้ แต่จะเป็นงานเพิ่มตอน shadow mode เพราะประวัติมักเอียงไปทางเคสทั่วไปและไม่ค่อยบันทึกเหตุผล ส่วนข้อมูลสังเคราะห์ไม่ควรพึ่งเกิน prototype แรก ควรใช้ข้อมูลจริงที่ปิดบังแล้วซึ่งยังเก็บความยุ่งเหยิงของจริงไว้</p>
+<p><b>กติกาของชุด eval</b></p>
+<ul><li>แช่แข็งข้อมูลเข้าแบบที่ agent เห็น ไม่ทำความสะอาดก่อน ไม่เลือกเฉพาะเคสสวย</li><li>สัดส่วนเคสทั่วไป เคสขอบ และเคสยากต้องตรงกับ production</li><li>เก็บเหตุผล ไม่ใช่แค่ผ่าน/ไม่ผ่าน</li><li>ใส่เวอร์ชันและล็อกชุด ไต่คะแนนบนชุดที่แช่แข็ง เคสใหม่ใส่ชุดถัดไป แก้หรือลบเคสที่ผิดก่อนเทียบผล</li><li>เก็บชุดกันไว้ที่ไม่เคยใช้ไต่คะแนน และตรวจก่อนปล่อยทุกครั้ง เพื่อจับการจูนเข้าหาชุด eval</li><li>ตกลงเรื่องข้อมูลอ่อนไหวก่อนย้ายข้อมูลใด ๆ</li></ul>
+<p>แปลงเกณฑ์ยอมรับจากช่วง 2 เป็นตัวให้คะแนน ใช้โค้ดตรวจเมื่อคำตอบเทียบตรงได้ ใช้โมเดลให้คะแนนตาม rubric ของ SME เมื่อต้องตัดสิน (และให้ SME สุ่มตรวจ) ถ่วงน้ำหนักตามต้นทุนของความผิด ในงานที่มีการกำกับ การพลาดไม่จับความผิดมักแพงกว่าเตือนผิดมาก</p>
+<h4><span class="tr-sn">08</span>ไต่คะแนน evals (hillclimb)</h4>
+<p>ปรับคำสั่งของ agent ทีละรอบจนถึงเกณฑ์ หลายทีมใช้ Claude Code ช่วยรีวิวผลรัน หาโหมดความล้มเหลว และเสนอวิธีแก้ หนึ่งรอบมีสี่ขั้น (ภาพ 6)</p>
+<ol class="tr-ol"><li><b>รันทั้งชุด</b> หลายรอบต่อเคสถ้าทำได้</li><li><b>อ่าน trace</b> SME อ่านผลและ transcript เต็ม (การเรียกเครื่องมือ เหตุผล ผลระหว่างทาง) หาขั้นที่ดีและขั้นที่ผิด</li><li><b>จัดกลุ่มความล้มเหลว</b> Claude Code อ่านเส้นทางจำนวนมากกับความเห็นของ SME เพื่อหาต้นเหตุ เช่น หยุดก่อนตรวจผล หรือเลือกเครื่องมือผิด แก้โหมดที่พบบ่อยที่สุดก่อน ไม่ใช่เคสล่าสุด</li><li><b>แก้ primitives</b> แก้ system prompt เครื่องมือ หรือ skill แล้วรันทั้งชุดใหม่เพื่อยืนยันว่าดีขึ้นและไม่มีอะไรถอยหลัง</li></ol>
+<p>บางครั้งเฉลยผิด ไม่ใช่ agent ผิด ตัวอย่างในบทความ: ผู้ตรวจเคลมติดป้ายว่า "อนุมัติ" แต่ agent ปฏิเสธอย่างถูกต้อง เพราะนโยบายเปลี่ยนเมื่อไตรมาสก่อน ต้องแก้เฉลยด้วย ปล่อยเป็นเวอร์ชันเพื่อให้ผลทุกครั้งย้อนถึงเวอร์ชันได้ และตั้งงบกับกติกาหยุดก่อนเริ่ม เพราะทุกรอบรันทุกเคสและทุกตัวให้คะแนน ใช้ชุดย่อยสำหรับเช็กเร็ว เก็บการรันเต็มไว้ยืนยันการเปลี่ยนที่สำคัญ (กราฟในภาพ 6 เป็นภาพประกอบ)</p>
+<h4><span class="tr-sn">09</span>ตั้ง production environment</h4>
+<p>เมื่อผ่านเกณฑ์บน golden dataset ทีมภายในย้าย MCP server, container และ runtime จาก test ไป production · ชี้เครื่องมือไประบบจริงด้วย credential จริง · เชื่อมระบบรอบข้าง (case management, ticketing, คลังเอกสาร) · ทำตัวกระตุ้น (ตามเวลา ตามเหตุการณ์ หรือผู้ใช้สั่ง) · ติดตั้งหน้าจอที่ผู้ใช้และผู้รีวิวใช้ · ทำตัวตน การควบคุมสิทธิ์ และ entitlement ตามเกณฑ์ยอมรับ แล้วทำ smoke test ว่า agent เข้าทุกเครื่องมือและทำเคสจบได้</p>
+<h4><span class="tr-sn">10</span>รันแบบ shadow mode ใน production</h4>
+<p>ให้ agent ทำงานกับเคสจริงคู่กับกระบวนการเดิม โดยยังไม่ใช้ผลของมัน SME ให้คะแนนทั้ง agent และกระบวนการเดิมด้วย rubric เดียวกัน ความผิดที่เจอใส่กลับเข้า golden dataset แล้วไต่คะแนนต่อ shadow mode สร้างความมั่นใจ วัดต้นทุนและความเร็ว และเผยปัญหาการเชื่อมต่อที่ test environment ไม่เห็น</p>
+<p class="tr-tip"><b>เคล็ดลับ</b> เข้า shadow mode ให้เร็วที่สุด การไต่คะแนนทำต่อในนั้นได้ ลดการพึ่ง snapshot และยัง snapshot เคสจริงเข้าชุด eval ไปพร้อมกัน</p>
+
+<div class="tr-ph"><span class="tr-pn">ช่วง 4</span><h3>ขึ้นระบบ<span class="en">Go live</span></h3></div>
+<h4><span class="tr-sn">11</span>ปิดการอนุมัติขึ้นระบบ</h4>
+<p>การตัดสินใจควรเกือบเป็นไปโดยอัตโนมัติ เพราะเกณฑ์ตกลงไว้ในช่วง 2 และหลักฐานเก็บไว้ในช่วง 3 บันทึกคำตัดสิน go/no-go พร้อมหลักฐาน และปิดการอนุมัติจากผู้สนับสนุนฝั่งธุรกิจและผู้กำกับที่เกี่ยวข้อง ความล้มเหลวที่พบบ่อยมีสองแบบ</p>
+<ul><li><b>ไม่มีเจ้าของการตัดสินใจคนเดียว</b> หลายฝ่ายถือการตัดสินใจคนละส่วน จึงไม่มีใครตัดสินได้</li><li><b>ฝ่ายปฏิบัติการยังไม่พร้อม</b> ไม่มีเจ้าของ ไม่มีจุดสั่งย้อนกลับ ทีมยังไม่ได้ฝึก ในงานที่มีการกำกับ เอกสาร governance อาจยังไม่สะท้อนกระบวนการใหม่</li></ul>
+
+<div class="tr-ph"><span class="tr-pn">ช่วง 5</span><h3>ดูแลต่อเนื่อง<span class="en">Sustain</span></h3></div>
+<p>ช่วงนี้ต่างจากสี่ช่วงแรกตรงที่ไม่มีวันจบ จนกว่าจะปลดระวาง agent</p>
+<h4><span class="tr-sn">12</span>วางแผน rollout</h4>
+<p>เลือกเปิดเต็ม เปิดเฉพาะบางประเภทเคส หรือทดลองแบบมีกำหนดเวลา ถ้าเปิดเป็นระยะ ให้เริ่มจากประเภทเคสที่ทำได้ดีที่สุดใน shadow mode การรีวิวโดยคนมักเริ่มกว้าง ตรวจบางส่วนหรือทั้งหมด แล้วตกลงกับฝ่ายธุรกิจและความเสี่ยงว่าต้องมีหลักฐานแบบไหนจึงลดเป็นการสุ่มตรวจ</p>
+<p>วางแผนการสลับระบบก่อนขึ้นจริง รวมถึงเคสที่ค้างอยู่ระหว่างทาง กำหนดจุดสั่งย้อนกลับให้ชัดพอที่คนเวรตัดสินได้โดยไม่ต้องประชุม ฝึกคนที่ทำงานกับ agent ว่ามันทำอะไรได้และไม่ได้ ส่งต่ออย่างไร แก้ทับอย่างไร และย้ำว่าการแก้ทับเป็นเรื่องปกติ ไม่ใช่ความล้มเหลว การฝึกอย่างเดียวไม่พอ ต้องบอกแต่ละกลุ่มผู้ใช้ว่าอะไรง่ายขึ้น วันทำงานเปลี่ยนอย่างไร และอะไรยังเป็นงานของเขา</p>
+<h4><span class="tr-sn">13</span>ดูแล agent</h4>
+<p>ตั้งเจ้าของก่อนขึ้นระบบ มักเป็น tech lead ของ use case คู่กับหัวหน้า SME เจ้าของดูแล runbook, ชุด eval, prompt และขั้นตอนย้อนกลับให้ทันสมัย เพื่อให้คนนอกทีมสร้างดูแลต่อได้ นำ agent เข้ากระบวนการ release เดิมขององค์กร การเปลี่ยน prompt เครื่องมือ หรือโมเดล ต้องรีวิว ทดสอบกับชุด eval และปล่อยเป็นระยะเหมือนระบบ production อื่น</p>
+<ul><li><b>วัดผลต่อเนื่อง</b> สุ่มตรวจผลจริง รัน regression eval ทุกครั้งที่เปลี่ยน รวมถึงตอนอัปเกรดโมเดล แจ้งเตือนเมื่อผลเพี้ยนหรือต้นทุนต่อเคสสูงขึ้น ความผิดที่ผู้รีวิวเจอใส่เข้า golden dataset เมื่อมีสิ่งนี้ การอัปเกรดโมเดลกลายเป็นงานประจำ ไม่ใช่โครงการ</li><li><b>ให้ agent กับ SOP เดินไปพร้อมกัน</b> เมื่อขั้นตอนงานเปลี่ยน ให้แก้คำสั่งของ agent พร้อมกัน และการตัดสินใจที่ SME ทำระหว่างสร้างก็ควรกลับไปปรับ SOP ด้วย ซึ่งช่วยทั้งคนและ agent</li></ul>
+
+<div class="tr-box tr-end"><h3>กระบวนการที่ทำซ้ำได้ มีค่าเท่ากับตัว agent</h3>
+<p>นอกจาก agent ที่ขึ้น production แล้ว การสร้างหนึ่งครั้งยังทิ้งของที่ใช้ซ้ำได้: ด่านจัดลำดับ · MCP server · runtime · ชุด eval · กรอบเกณฑ์ยอมรับ · runbook · และทีมที่ผ่านวงจรมาแล้วหนึ่งรอบ</p>
+<p>สิ่งที่กินเวลาที่สุดมักไม่ใช่การสร้าง แต่เป็นการตั้ง environment การขอสิทธิ์ เวลาของผู้เชี่ยวชาญ การกำหนดขอบเขต และการอนุมัติ ทีมที่ทำได้เร็วจะตรวจความพร้อมทางเทคนิคก่อนเริ่ม ระบุ SME พร้อมเวลาที่จัดไว้ และตกลงเกณฑ์ยอมรับกับผู้อนุมัติตั้งแต่ต้น</p>
+<p class="tr-res"><b>แหล่งอ่านต่อที่บทความแนะนำ:</b> Building effective agents · Scaling Managed Agents · Self-hosted Claude Managed Agents · Claude Agent SDK overview · Securely deploying AI agents · Writing effective tools for agents · Define success criteria and build evaluations · Demystifying evals for AI agents</p></div>
+
+<div class="tr-box tr-th"><h3>ใช้ในองค์กรไทย <span class="tr-tg">ความเห็น TH8</span></h3>
+<ul><li>เริ่มขอสิทธิ์ระบบและนัด security review ตั้งแต่สัปดาห์แรก ในหลายองค์กรขั้นตอนนี้ต้องผ่านหลายฝ่ายและรอบประชุม</li><li>ให้มี DRI ฝั่งธุรกิจหนึ่งคนที่ชี้ขาดได้จริง เพื่อลดการรอฉันทามติจากทุกฝ่าย</li><li>ตกลงเกณฑ์ผ่านเป็นเอกสารที่ผู้บริหารเซ็นก่อนเริ่ม วันขึ้นระบบจะไม่กลายเป็นการเปิดประเด็นใหม่</li><li>คำว่า "Redirect" อ่านเป็นการใช้เครื่องมือที่มีอยู่แล้ว เช่น RPA, workflow tool หรือ copilot</li></ul></div>
+</section>
+
+<p class="src">ภาพจาก Anthropic, "How Anthropic's engineers turn ideas into AI agents" (claude.com/resources/articles, 7 ธ.ค. 2026) · Figures: Anthropic</p>
+<div class="ban"><p><b>เรียนสร้าง AI agent สำหรับงานการเงิน:</b> คอร์สของผู้ทำภาพที่ ai-agent-in-finance.com/training</p><span class="nm">Hanane Dupouy</span></div>
+ <div class="th8cta"><div><b>งาน AI ชิ้นต่อไปขององค์กรเรา ต้องใช้ agent จริง หรือเขียนกฎก็พอ?</b><small>เริ่มด้วยกัน: แตกงานเป็นขั้น แล้วติดป้าย 'กฎ' หรือ 'วิจารณญาณ' ทุกขั้น · Label every step: rules or judgment</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "Should this task be an AI agent?" โดย Hanane Dupouy (สรุปจากบทความของ Anthropic) · ไม่ได้ทำซ้ำรูปถ่าย · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Hanane Dupouy (จากบทความของ Anthropic)</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Full Load, Incremental, CDC or Streaming? · Replica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 800×800, very light blue-grey)
+   title navy heavy, last word "Streaming?" on yellow highlight pill; navy pill subtitle white text
+   left half: rounded panel; "STAGE 1: CHANGE PATTERN" light-blue header pill; navy Source Data box (db icon)
+     ↓ peach diamond-ish box Q1 (Yes green tag left → down to Full Load; No red tag ↓)
+     light-blue box Q2 (No red ↓ Incremental; Yes green → right → CDC)
+     three result boxes: orange Full Load, blue Incremental, purple CDC (icon + coloured name pill + 2 lines)
+     dashed rule; "STAGE 2: DELIVERY LATENCY" header; Q3 box; No red ← Scheduled Batch (blue) · Yes green → Streaming (green)
+   right half: four cards stacked: 01 orange, 02 blue, 03 purple, 04 green; header pill with number circle;
+     flow of 3 small boxes with → ; "Use case:" and "Watch for:" bold labels */
+:root { --navy:#0f2a6b; --ink:#16224a; --muted:#4a5678; --bg:#f2f6fc; --o:#e2781b; --of:#fdf0e1; --bl:#2459c7; --blf:#e6eefc; --pu:#7a44c6; --puf:#f1e9fc; --gr:#2f9a4a; --grf:#e5f5e8; --yes:#2f9a4a; --no:#d8443a }
+* { box-sizing:border-box; min-width:0 }
+body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.25 'Google Sans','Prompt',system-ui,sans-serif }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:22px; line-height:1; display:inline-block; white-space:nowrap; font-feature-settings:'liga'; flex:none }
+.th { display:block; font-size:.86em; font-weight:400; color:var(--muted); text-transform:none; letter-spacing:0 }
+.page { max-width:1000px; margin:0 auto; padding:14px 14px 6px }
+h1 { margin:0; text-align:center; font-weight:900; color:var(--navy); font-size:clamp(26px,4.6vw,46px); line-height:1.05 }
+h1 em { font-style:normal; background:#ffd23f; color:#7a3a10; border-radius:10px; padding:0 8px }
+h1 .th { font-size:.36em; font-weight:600; color:var(--navy); margin-top:4px }
+.subt { width:fit-content; max-width:100%; margin:8px auto 14px; background:var(--navy); color:#fff; border-radius:999px; padding:6px 18px; font-weight:700; font-size:clamp(13px,1.8vw,17px); text-align:center }
+.subt .th { color:#d6e0f8 }
+.grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px }
+.pnl { background:#fff; border:1.5px solid #c9d6ee; border-radius:16px; padding:12px; display:grid; gap:8px; align-content:start }
+.sh { justify-self:center; background:var(--blf); border:1.5px solid #b8c9ef; border-radius:999px; padding:4px 16px; font-weight:800; color:var(--navy); letter-spacing:.03em; font-size:15px }
+.src { justify-self:center; background:var(--navy); color:#fff; border-radius:10px; padding:8px 16px; display:flex; gap:10px; align-items:center; font-weight:700; font-size:16px }
+.src small { display:block; font-weight:400; font-size:12px; color:#d6e0f8 } .src .ms { font-size:30px }
+.q { justify-self:center; text-align:center; border:2px solid var(--qb); background:var(--qf); border-radius:12px; padding:8px 12px; font-weight:800; font-size:14.5px; max-width:330px }
+.q small { display:block; font-weight:400; font-size:12px; color:var(--muted) } .q .th { font-weight:500 }
+.yn { display:flex; justify-content:center; gap:10px; font-size:12px; font-weight:800 }
+.yn span { border-radius:6px; padding:1px 10px; border:1.5px solid } .yn .y { color:var(--yes); background:#e8f6ea } .yn .n { color:var(--no); background:#fde9e7 }
+.res { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.rs { border:2px solid var(--k); background:var(--kf); border-radius:12px; padding:8px 6px; text-align:center; display:grid; gap:4px; justify-items:center }
+.rs .ms { color:var(--k); font-size:28px }
+.rs b { background:var(--k); color:#fff; border-radius:8px; padding:2px 10px; font-size:15px }
+.rs span { font-size:12.5px }
+.dash { border-top:2px dashed #b8c9ef; margin:4px 0 }
+.res2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.rs2 { border:2px solid var(--k); background:var(--kf); border-radius:12px; padding:8px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px; align-items:center }
+.rs2 .ms { color:var(--k); font-size:28px } .rs2 b { color:var(--navy); font-size:15px; display:block } .rs2 small { font-size:12px; color:var(--muted) }
+.cards { display:grid; gap:10px }
+.cd { border:2px solid var(--k); background:var(--kf); border-radius:14px; overflow:hidden }
+.cd .hd { background:var(--k); color:#fff; display:flex; gap:10px; align-items:center; padding:6px 12px; font-weight:800; font-size:clamp(17px,2.2vw,22px) }
+.cd .hd i { font-style:normal; background:#fff; color:var(--k); border-radius:50%; width:32px; height:32px; display:grid; place-items:center; font-size:15px; font-weight:900 }
+.cd .hd .th { color:#fff; opacity:.9; display:inline; margin-left:6px; font-size:.62em }
+.fl { display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); align-items:center; padding:8px 10px }
+.fb { background:#fff; border:1.5px solid var(--k); border-radius:8px; padding:5px 4px; text-align:center; font-weight:700; font-size:12.5px; display:grid; justify-items:center; gap:2px }
+.fb .ms { color:var(--k) } .fb .th { font-size:.86em }
+.ar { color:var(--k); text-align:center; font-weight:900 }
+.uw { background:#fff; margin:0 10px 10px; border-radius:8px; padding:6px 10px; font-size:13px; display:grid; gap:2px }
+.uw b { color:var(--navy) } .uw .th { display:inline; margin-left:4px }
+.credit { font-size:11.5px; color:var(--muted); text-align:center; margin:12px auto 10px }
+@media (max-width:760px) { .grid { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:460px) { .res, .res2 { grid-template-columns:minmax(0,1fr) } .fl { grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr); padding:8px 6px } }
+</style>
+</head>
+<body>
+
+<main class="page">
+ <h1>Full Load, Incremental, CDC or <em>Streaming?</em><span class="th">ดึงทั้งหมด ดึงเฉพาะที่เปลี่ยน CDC หรือ Streaming?</span></h1>
+ <p class="subt">Decision Tree on Change Pattern, Deletes, Latency, Source Capability<span class="th">ต้นไม้ตัดสินใจจากรูปแบบการเปลี่ยน การลบ ความหน่วง และความสามารถของต้นทาง</span></p>
+ <div class="grid">
+  <div class="pnl">
+   <span class="sh">STAGE 1: CHANGE PATTERN<span class="th">ขั้น 1: รูปแบบการเปลี่ยน</span></span>
+   <div class="src"><span class="ms" aria-hidden="true">database</span><span>Source Data<small>Database / API / Files / Events</small></span></div>
+   <div class="q" style="--qb:#e9a35a;--qf:#fdf0e1">Small dataset and affordable full refresh?<small>No change history required</small><span class="th">ข้อมูลเล็ก ดึงทั้งหมดได้คุ้มไหม</span></div>
+   <div class="yn"><span class="y">Yes → Full Load</span><span class="n">No ↓</span></div>
+   <div class="q" style="--qb:#9cb6ea;--qf:#eaf0fc">Need deletes or change history? Or no reliable watermark?<small>Check source capabilities</small><span class="th">ต้องรู้การลบ/ประวัติ หรือไม่มี watermark ที่เชื่อได้?</span></div>
+   <div class="yn"><span class="n">No ↓ Incremental</span><span class="y">Yes → CDC</span></div>
+   <div class="res">
+    <div class="rs" style="--k:var(--o);--kf:var(--of)"><span class="ms" aria-hidden="true">database</span><b>Full Load</b><span>Read all rows<br>Replace snapshot<span class="th">อ่านทั้งหมด แทนที่</span></span></div>
+    <div class="rs" style="--k:var(--bl);--kf:var(--blf)"><span class="ms" aria-hidden="true">layers</span><b>Incremental</b><span>Read changed rows<br>Watermark required<span class="th">อ่านเฉพาะที่เปลี่ยน</span></span></div>
+    <div class="rs" style="--k:var(--pu);--kf:var(--puf)"><span class="ms" aria-hidden="true">sync</span><b>CDC</b><span>Capture changes (I / U / D)<br>Supported feed needed<span class="th">จับเพิ่ม/แก้/ลบ</span></span></div>
+   </div>
+   <div class="dash"></div>
+   <span class="sh">STAGE 2: DELIVERY LATENCY<span class="th">ขั้น 2: ความหน่วงที่ต้องการ</span></span>
+   <div class="q" style="--qb:#9cb6ea;--qf:#eaf0fc"><span class="ms" aria-hidden="true">schedule</span> Continuous low latency needed?<span class="th">ต้องต่อเนื่อง หน่วงต่ำไหม</span></div>
+   <div class="yn"><span class="n">No ←</span><span class="y">→ Yes</span></div>
+   <div class="res2">
+    <div class="rs2" style="--k:var(--bl);--kf:var(--blf)"><span class="ms" aria-hidden="true">calendar_month</span><span><b>Scheduled Batch</b><small>Full Load / Incremental / CDC</small><span class="th">ส่งตามรอบเวลา</span></span></div>
+    <div class="rs2" style="--k:var(--gr);--kf:var(--grf)"><span class="ms" aria-hidden="true">sensors</span><span><b>Streaming</b><small>Event stream / CDC stream</small><span class="th">ไหลต่อเนื่อง</span></span></div>
+   </div>
+  </div>
+  <div class="cards">
+   <div class="cd" style="--k:var(--o);--kf:var(--of)"><div class="hd"><i>01</i>Full Load<span class="th">ดึงทั้งหมด</span></div>
+    <div class="fl"><div class="fb"><span class="ms" aria-hidden="true">database</span>Product Master</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">settings</span>Full Extract</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">table</span>Replace Target</div></div>
+    <div class="uw"><span><b>Use case:</b> Small reference tables<span class="th">ตารางอ้างอิงเล็ก</span></span><span><b>Watch for:</b> Repeated source reads<span class="th">อ่านต้นทางซ้ำ</span></span></div></div>
+   <div class="cd" style="--k:var(--bl);--kf:var(--blf)"><div class="hd"><i>02</i>Incremental Load<span class="th">ดึงเฉพาะที่เปลี่ยน</span></div>
+    <div class="fl"><div class="fb"><span class="ms" aria-hidden="true">database</span>Orders DB</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">filter_alt</span>Watermark Filter</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">table</span>Append / Merge</div></div>
+    <div class="uw"><span><b>Use case:</b> Hourly order updates<span class="th">อัปเดตคำสั่งซื้อรายชั่วโมง</span></span><span><b>Watch for:</b> Hard deletes can be missed<span class="th">อาจพลาดการลบจริง</span></span></div></div>
+   <div class="cd" style="--k:var(--pu);--kf:var(--puf)"><div class="hd"><i>03</i>Change Data Capture (CDC)</div>
+    <div class="fl"><div class="fb"><span class="ms" aria-hidden="true">database</span>Transactional DB</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">description</span>Change Feed</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">layers</span>Apply I / U / D</div></div>
+    <div class="uw"><span><b>Use case:</b> Customer replication<span class="th">จำลองข้อมูลลูกค้า</span></span><span><b>Watch for:</b> Change retention and ordering<span class="th">อายุ log และลำดับการเปลี่ยน</span></span></div></div>
+   <div class="cd" style="--k:var(--gr);--kf:var(--grf)"><div class="hd"><i>04</i>Streaming</div>
+    <div class="fl"><div class="fb"><span class="ms" aria-hidden="true">sensors</span>Kafka / Events</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">settings</span>Stream Processing</div><span class="ar">→</span><div class="fb"><span class="ms" aria-hidden="true">table</span>Delta Tables</div></div>
+    <div class="uw"><span><b>Use case:</b> Live transaction events<span class="th">ธุรกรรมสด</span></span><span><b>Watch for:</b> Lag, state and late events<span class="th">ความล่าช้า สถานะ และ event มาช้า</span></span></div></div>
+  </div>
+ </div>
+ <p class="credit">ฉบับภาษาไทย–อังกฤษ ตามโครงและสีของภาพ "Full Load, Incremental, CDC or Streaming?" (ผู้เขียนไม่ระบุ) · ทำซ้ำเพื่อการเรียนรู้โดย TH8</p>
+</main>
+
+</body>
+</html>

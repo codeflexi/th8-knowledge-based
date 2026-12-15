@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15 แนวคิด AI SDLC ที่ต้องรู้</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "15 Must-Know AI SDLC Concepts" by Prashant Rathi): white canvas ~800x1000; heavy black title with "AI SDLC Concepts" blue; name pill under title (photo not reproduced); dashed rule;
+   5x3 grid of cards: coloured header (green / purple / blue pattern per row: g p g b g), white figure area with small chips and arrows, light-green caption box bottom. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --mut:#5b5b5b; --gr:#121212; --pu:#d7262e; --bl:#55595f; --grt:#efefef; --line:#e2e2e2; --red:#d7262e; --chip:#f7f7f8; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1280px; gap: 14px; }
+.hd { text-align: center; display: grid; gap: 8px; justify-items: center; border-bottom: 2px dashed var(--line); padding-bottom: 14px; }
+.hd h1 { font-size: clamp(30px,4.4vw,54px); font-weight: 900; line-height: 1.1; } .hd h1 em { font-style: normal; color: #d7262e; }
+.hd h1 .en { font-size: .42em; }
+.pill { border: 1.5px solid var(--line); border-radius: 10px; padding: 4px 16px; font-weight: 800; color: var(--bl); } .pill small { display: block; color: var(--mut); font-weight: 500; font-size: 12px; }
+.gd { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; }
+.cd { border: 1.5px solid var(--line); border-radius: 6px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; background: #ffffff; }
+.cd h2 { color: #ffffff; font-size: 16px; font-weight: 800; text-align: center; padding: 8px 6px; line-height: 1.25; }
+.cd h2 .en { color: #ffffff; opacity: .85; font-size: 11.5px; font-weight: 600; }
+.hg { background: var(--gr); } .hp { background: var(--pu); } .hb { background: var(--bl); }
+.fg { padding: 12px 8px; display: grid; align-content: center; gap: 6px; min-height: 170px; font-size: 12px; }
+.cap { margin: 0 8px 8px; background: var(--grt); border: 1px solid #e2e2e2; border-radius: 6px; padding: 8px; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.cap .en { font-size: 11px; font-weight: 500; }
+small { display: block; font-size: 10.5px; color: var(--mut); }
+.ch { display: inline-block; border: 1.5px solid var(--gr); border-radius: 5px; padding: 3px 6px; background: var(--chip); font-weight: 600; font-size: 11.5px; line-height: 1.2; text-align: center; }
+.ch.k { border-color: var(--pu); } .ch.d { border-color: var(--bl); color: var(--bl); }
+.ch.ok { border-color: var(--gr); color: var(--gr); } .ch.bad { border-color: var(--red); color: var(--red); }
+.ar { color: var(--mut); font-weight: 700; }
+.fan, .lp { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; }
+.col { display: grid; gap: 4px; }
+.sm { text-align: center; font-size: 11px; color: var(--mut); }
+.bd { color: var(--red); font-weight: 700; font-size: 11px; }
+.ring { position: relative; width: 150px; height: 150px; margin: 0 auto; border: 2px solid var(--ink); border-radius: 50%; display: grid; place-content: center; }
+.ring b { color: var(--gr); font-size: 24px; font-weight: 900; }
+.ring span { position: absolute; font-size: 11px; font-weight: 700; background: #ffffff; padding: 0 2px; text-align: center; line-height: 1.1; }
+.r1 { top: -10px; left: 50%; transform: translateX(-50%); } .r2 { top: 40px; right: -26px; } .r3 { bottom: -12px; right: 4px; } .r4 { bottom: -12px; left: 0; } .r5 { top: 40px; left: -26px; }
+.pa p { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; } .pa hr { border: 0; border-top: 2px solid var(--ink); margin: 4px 0; }
+.lb { width: 100%; color: var(--bl); font-size: 12px; }
+.fun { display: grid; gap: 4px; justify-items: center; }
+.fun span { background: #f4f4f5; border: 1.5px solid #7d8796; text-align: center; font-weight: 700; padding: 4px; font-size: 11.5px; }
+.f1 { width: 96%; } .f2 { width: 80%; } .f3 { width: 64%; } .f4 { width: 48%; border-color: var(--gr) !important; color: var(--gr); }
+.fun .bk { background: #ffffff; border-color: var(--red); color: var(--red); justify-self: end; }
+.hc { display: grid; gap: 5px; justify-items: center; } .hc code { background: var(--ink); color: #ffffff; padding: 4px 8px; border-radius: 4px; font-size: 11.5px; }
+.debt { display: flex; gap: 6px; align-items: center; justify-content: center; }
+.st { display: grid; gap: 3px; justify-items: center; } .st i { font-style: normal; border: 1.5px solid var(--pu); border-radius: 4px; padding: 0 8px; font-size: 11px; } .st i.ok { border-color: var(--gr); color: var(--gr); }
+.mt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .mt span { border: 1.5px solid var(--line); padding: 10px 4px; text-align: center; font-weight: 700; font-size: 11.5px; } .mt .x { background: #fdeced; color: var(--red); }
+.pol { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; justify-items: center; } .pol .sh { grid-column: 1 / -1; border: 2px solid var(--gr); border-radius: 50%; padding: 6px 10px; font-weight: 800; color: var(--gr); font-size: 11px; order: 0; }
+.credit { color: var(--mut); text-align: center; }
+@media (max-width: 1100px) { .gd { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 700px) { .gd { grid-template-columns: minmax(0,1fr); } .fg { min-height: 0; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>15 แนวคิด <em>AI SDLC</em> ที่ต้องรู้<span class="en">15 Must-Know <em>AI SDLC Concepts</em></span></h1><p class="pill">Prashant Rathi<small>@prashantrathi1</small></p></header>
+<div class="gd"><section class="cd"><h2 class="hg">AI SDLC<span class="en">AI SDLC</span></h2><div class="fg"><div class="ring"><b>AI</b><span class="r1">วางแผน<small>Plan</small></span><span class="r2">เขียนโค้ด<small>Code</small></span><span class="r3">ทดสอบ<small>Test</small></span><span class="r4">รีวิว<small>Review</small></span><span class="r5">ส่งขึ้นระบบ<small>Ship</small></span></div></div><p class="cap">AI ช่วยทุกขั้น: วางแผน เขียน ทดสอบ รีวิว ส่งขึ้นระบบ<span class="en">AI supports every stage: plan, code, test, review and ship</span></p></section><section class="cd"><h2 class="hp">เขียน spec ก่อน<span class="en">Spec-Driven Development</span></h2><div class="fg"><div class="fan"><span class="ch k">SPEC</span><span class="ar">→</span><span class="ch d">AI</span><span class="col"><span class="ch ">โค้ด · Code</span><span class="ch ">เทสต์ · Test</span><span class="ch ">เอกสาร · Docs</span></span></div></div><p class="cap">เขียน spec ก่อน แล้ว AI สร้างโค้ด เทสต์ และเอกสารจากมัน<span class="en">Write the spec first; AI builds code, tests and docs from it</span></p></section><section class="cd"><h2 class="hg">ออกแบบ context<span class="en">Context Engineering</span></h2><div class="fg"><div class="fan"><span class="col"><span class="ch ">Repo</span><span class="ch ">Docs</span><span class="ch ">กฎ · Rules</span></span><span class="ar">→</span><span class="ch k">Context</span><span class="ar">→</span><span class="ch d">AI</span></div></div><p class="cap">ให้ AI ได้ repo เอกสาร และกฎที่ถูก ไม่ใช่แค่ prompt<span class="en">Give AI the right repo, docs and rules, not just a prompt</span></p></section><section class="cd"><h2 class="hb">ผู้ช่วย vs agent<span class="en">Pair Programming vs Agentic Coding</span></h2><div class="fg"><div class="pa"><p><b class="lb">ผู้ช่วย · Assist</b><span class="ch ">AI เสนอ · suggests</span><span class="ar">→</span><span class="ch ">Code</span><small>คุณเป็นคนขับ · you drive</small></p><hr><p><b class="lb">Agent</b><span class="ch ">เป้าหมาย · Goal</span><span class="ar">→</span><span class="ch d">วางแผนและทำ · plans &amp; acts</span><span class="col"><span class="ch ">✓ แก้ไฟล์ · edit files</span><span class="ch ">✓ รันเทสต์ · run tests</span><span class="ch ">✓ เปิด PR · open PR</span></span></p></div></div><p class="cap">ผู้ช่วย: AI เสนอ คุณขับ · Agent: AI วางแผนและลงมือเอง<span class="en">Pair: AI suggests, you drive. Agent: AI plans and executes</span></p></section><section class="cd"><h2 class="hg">AI สร้างเทสต์<span class="en">AI Test Generation</span></h2><div class="fg"><div class="fan"><span class="ch k">โค้ด · Code</span><span class="ar">→</span><span class="ch d">AI</span><span class="col"><span class="ch ok">Unit ✓</span><span class="ch ok">edge ✓</span><span class="ch bad">null ✗</span></span></div></div><p class="cap">AI เขียนเทสต์ unit และ edge case แล้วหาช่องโหว่<span class="en">AI writes unit and edge-case tests and finds gaps</span></p></section><section class="cd"><h2 class="hg">AI รีวิวโค้ด<span class="en">AI Code Review</span></h2><div class="fg"><div class="fan"><span class="ch k">PR #42</span><span class="ar">→</span><span class="col"><span class="ch bad">เสี่ยงบั๊ก · bug risk</span><span class="ch bad">ไม่ปลอดภัย · insecure</span></span></div></div><p class="cap">AI แจ้งบั๊กและการแก้ที่เสี่ยง ก่อนคนรีวิว PR<span class="en">AI flags bugs and risky changes before a human reviews the PR</span></p></section><section class="cd"><h2 class="hp">คนอนุมัติก่อน<span class="en">Human-in-the-Loop Gate</span></h2><div class="fg"><div class="fan"><span class="ch d">Agent</span><span class="ar">→</span><span class="ch k">คน · Human</span><span class="ar">→</span><span class="ch ok">Prod</span></div><p class="sm"><span class="bd">ไม่ผ่าน → แก้ใหม่ · reject → rework</span> · อนุมัติ · approve</p></div><p class="cap">คนอนุมัติก่อนที่การแก้ของ AI จะถึง production<span class="en">A person approves before AI changes reach production</span></p></section><section class="cd"><h2 class="hg">วัดด้วย eval<span class="en">Eval-Driven Development</span></h2><div class="fg"><div class="lp"><span class="ch ">แก้ · Change</span><span class="ar">→</span><span class="ch k">ชุด eval · Eval set</span><span class="ar">→</span><span class="ch ">คะแนน · Score</span><span class="ar">→</span><span class="ch ">ปรับ · Improve</span></div><p class="sm">ผ่าน 92% · 92% pass</p></div><p class="cap">ให้คะแนนผลของ AI บนชุดทดสอบเดิม ก่อนและหลังแก้ทุกครั้ง<span class="en">Score AI output on a fixed test set before and after each change</span></p></section><section class="cd"><h2 class="hb">ด่านใน CI<span class="en">Guardrails in CI</span></h2><div class="fg"><div class="fun"><span class="f1">สแกน secrets · Secrets scan</span><span class="f2">ความปลอดภัย · Security</span><span class="f3">License</span><span class="f4">Merge ✓</span><span class="bk">ถูกบล็อก · Blocked</span></div></div><p class="cap">ตรวจอัตโนมัติกันโค้ดไม่ปลอดภัยหรือไม่ตามกติกาไม่ให้ merge<span class="en">Automated checks stop insecure or non-compliant code from merging</span></p></section><section class="cd"><h2 class="hg">ความเสี่ยงโค้ดที่ AI แต่ง<span class="en">Hallucinated Code Risk</span></h2><div class="fg"><div class="hc"><code>pip install fastjsonx</code><span class="bd">ไม่มีอยู่จริง · doesn't exist</span><span class="ch k">Registry</span><span class="bd">ผู้โจมตีจดชื่อนั้น · Attacker registers the name</span></div></div><p class="cap">AI แต่งชื่อ package ได้ แล้วผู้โจมตีไปจดชื่อนั้น ตรวจทุกการติดตั้ง<span class="en">AI can invent packages that attackers then register. Verify every install</span></p></section><section class="cd"><h2 class="hg">ทำเวอร์ชัน prompt และโมเดล<span class="en">Prompt &amp; Model Versioning</span></h2><div class="fg"><div class="lp"><span class="ch ">V1 · A·X</span><span class="ar">→</span><span class="ch k">V2 · B·X</span><span class="ar">→</span><span class="ch bad">V3 · B·Y ✗</span></div><p class="sm">ย้อนไป <span class="ch ok">v2.1 test</span> · prompt · model</p></div><p class="cap">ทำเวอร์ชัน prompt และโมเดลเหมือนโค้ด เพื่อย้อนกลับได้<span class="en">Version prompts and models like code so you can roll back</span></p></section><section class="cd"><h2 class="hp">หนี้เทคนิคจาก AI<span class="en">AI Tech Debt</span></h2><div class="fg"><div class="debt"><span class="st"><i>&lt;/&gt;</i><i>&lt;/&gt;</i><i>&lt;/&gt;</i><i>&lt;/&gt;</i><i>&lt;/&gt;</i><i>&lt;/&gt;</i><small>โค้ด AI ที่ส่ง · AI code shipped</small></span><span class="bd">หนี้ · DEBT</span><span class="st"><i class=ok>✓</i><i class=ok>✓</i><small>ที่ทีมเข้าใจ · Understood</small></span></div></div><p class="cap">โค้ดออกเร็วกว่าที่ทีมเข้าใจ หนี้จึงโต<span class="en">Code ships faster than teams understand it, so debt grows</span></p></section><section class="cd"><h2 class="hg">ตัวชี้วัด productivity<span class="en">Productivity Metrics</span></h2><div class="fg"><div class="mt"><span>Cycle time ↘</span><span>คุณภาพ ↗</span><span>Rework ↘</span><span class="x">บรรทัดโค้ด AI<br><s>Lines of AI code</s></span></div></div><p class="cap">วัด cycle time คุณภาพ และงานแก้ซ้ำ ไม่ใช่จำนวนบรรทัดโค้ด AI<span class="en">Track cycle time, quality and rework, not lines of AI code</span></p></section><section class="cd"><h2 class="hb">นโยบาย AI coding<span class="en">AI Coding Policy</span></h2><div class="fg"><div class="pol"><span class="ch ">เครื่องมือ · Tools</span><span class="ch ">ข้อมูล · Data</span><span class="sh">นโยบาย</span><span class="ch ">รีวิว · Review</span><span class="ch ">IP</span></div></div><p class="cap">กติกาชัดเรื่องเครื่องมือ ข้อมูล การรีวิวโดยคน และ IP<span class="en">Clear rules on tools, data, human review and IP</span></p></section><section class="cd"><h2 class="hg">พัฒนาทักษะนักพัฒนา<span class="en">Upskilling Developers</span></h2><div class="fg"><div class="pol"><span class="ch ">เขียน prompt</span><span class="ch ">ให้ context</span><span class="ch ">กำกับ agent</span><span class="ch ">รีวิว</span></div></div><p class="cap">ฝึกนักพัฒนาให้เขียน prompt ให้ context กำกับ agent และรีวิว<span class="en">Train devs to prompt, give context, guide agents and review</span></p></section></div>
+ <div class="th8cta"><div><b>ทีมของเราวัดผล AI coding ด้วยอะไร: จำนวน PR หรือ cycle time กับงานแก้ซ้ำ?</b><small>เริ่มด้วยกัน: เลือก 3 ด่านแรกที่ทีมควรมี · Pick your first three gates</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "15 Must-Know AI SDLC Concepts" โดย Prashant Rathi · ไม่ได้ทำซ้ำรูปถ่าย · ชื่อ fastjsonx และ 92% เป็นตัวอย่างในภาพต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Prashant Rathi</p>
+</main>
+
+</body>
+</html>

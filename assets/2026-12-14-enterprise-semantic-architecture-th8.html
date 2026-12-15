@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enterprise Semantic Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: dark; }
+
+/* Layout spec: landscape 1536x1024 dark navy; title (white + gold "SEMANTIC") + subtitle; three panels: left stack of 6 layers with up arrows (gold, navy, teal, gold core, teal, navy), centre light wheel of 8 elements around a navy core circle, right list 01–12 with icon, name, one-liner; value-flow row: gold label + 7 chevrons (3rd gold = ontology); foundations row: gold label + 5 boxes + gold-framed "Enterprise Intelligence Capital"; author line. Head and tree artwork not reproduced */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background:#ffffff; color:#121212; font-family: 'Google Sans', 'Prompt', system-ui, sans-serif; font-size: 15px; line-height: 1.45;
+  padding: 28px max(16px, env(safe-area-inset-right, 0px)) 36px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 16px; max-width: 1400px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .8; line-height: 1.3; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+
+.tt { text-align:center; font-size:46px; font-weight:900; letter-spacing:.02em; line-height:1.1; }
+.tt em { font-style:normal; color:#d7262e; } .tt .en { font-size:.4em; font-weight:600; letter-spacing:.04em; margin-top:4px; }
+.sub { text-align:center; font-size:18px; } .sub .en { font-size:14px; }
+.top { display:grid; grid-template-columns: 1fr 1.05fr 1fr; gap:14px; }
+.pn { border:2px solid #e2e2e2; border-radius:18px; background:#fafafa; padding:14px; display:grid; gap:10px; align-content:start; }
+.pn h2 { color:#d7262e; font-size:20px; text-align:center; font-weight:900; } .pn h2 .en { color:#5b5b5b; font-size:12.5px; font-weight:600; }
+.ps { text-align:center; font-size:14px; } .ps .en { font-size:12px; }
+/* left stack */
+.stk { display:grid; gap:0; }
+.ly { border-radius:12px; padding:10px 12px; display:grid; grid-template-columns:44px 1fr; gap:10px; align-items:center; color:#ffffff; }
+.ly .ms { font-size:34px; } .ly b { font-size:16px; display:block; } .ly b .en { font-size:11.5px; font-weight:600; }
+.ly small { display:block; font-size:13px; } .ly small .en { font-size:11px; }
+.ly.g { background:#fdeced; color:#121212; border:2px solid #d7262e; } .ly.n { background:#121212; } .ly.t { background:#55595f; }
+.ly.core { background:#d7262e; color:#ffffff; border:0; } .ly.core b { font-size:20px; }
+.up { text-align:center; color:#b0b0b0; font-size:18px; line-height:1; padding:2px 0; }
+/* wheel */
+.wh { background:#efefef; color:#121212; border-radius:18px; padding:12px; display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; align-items:stretch; }
+.sg { background:#ffffff; border:1px solid #e2e2e2; border-radius:14px; padding:8px; text-align:center; display:grid; gap:3px; align-content:start; }
+.sg .ms { font-size:28px; color:#121212; margin:0 auto; } .sg b { font-size:14.5px; line-height:1.2; } .sg b .en { font-size:11px; font-weight:600; }
+.sg p { font-size:12.5px; } .sg p .en { font-size:10.5px; }
+.ctr { background:#ffffff; color:#121212; border:4px solid #d7262e; border-radius:50%; display:grid; place-content:center; text-align:center; padding:14px 8px; gap:4px; }
+.ctr .ms { font-size:34px; margin:0 auto; } .ctr b { font-size:17px; line-height:1.15; } .ctr b .en { font-size:11px; } .ctr p { font-size:12px; } .ctr p .en { font-size:10.5px; }
+/* twelve */
+.tw { display:grid; gap:6px; }
+.it { display:grid; grid-template-columns: 34px 28px minmax(0,1fr) minmax(0,1.15fr); gap:8px; align-items:center; background:#ffffff; color:#121212; border-radius:10px; padding:5px 8px; }
+.it .k { background:#121212; color:#ffffff; font-weight:900; border-radius:8px; text-align:center; font-size:14px; padding:3px 0; }
+.it .ms { font-size:22px; color:#121212; } .it b { font-size:13.5px; line-height:1.15; } .it b .en { font-size:10.5px; font-weight:600; }
+.it small { font-size:12px; line-height:1.25; border-left:2px solid #e2e2e2; padding-left:7px; } .it small .en { font-size:10.5px; }
+/* value flow */
+.vf { display:grid; grid-template-columns: 170px repeat(7, minmax(0,1fr)); gap:4px; align-items:stretch; border:2px solid #e2e2e2; border-radius:16px; padding:8px; background:#fafafa; }
+.vl { background:#d7262e; color:#ffffff; font-weight:900; font-size:19px; border-radius:10px; padding:10px; display:grid; align-content:center; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
+.vl .en { font-size:11.5px; font-weight:700; }
+.cv { background:#121212; color:#ffffff; padding:10px 14px 10px 20px; display:grid; grid-template-columns: 30px 1fr; gap:6px; align-items:center; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 10% 50%); }
+.cv .ms { font-size:26px; } .cv b { font-size:14px; line-height:1.15; } .cv b .en { font-size:10.5px; font-weight:600; }
+.cv.on { background:#d7262e; color:#ffffff; }
+/* foundations */
+.fd { display:grid; grid-template-columns: 1.3fr repeat(5, minmax(0,1fr)) 1.6fr; gap:10px; border:2px solid #e2e2e2; border-radius:16px; padding:12px; background:#fafafa; align-items:stretch; }
+.fl b { color:#d7262e; font-size:24px; font-weight:900; line-height:1.1; display:block; } .fl b .en { font-size:12px; color:#5b5b5b; }
+.fl p { font-size:13px; margin-top:6px; } .fl p .en { font-size:11.5px; }
+.fb { border:1.5px solid #e2e2e2; border-radius:12px; background:#121212; color:#ffffff; padding:10px 6px; text-align:center; display:grid; gap:4px; align-content:start; }
+.fb .ms { font-size:30px; margin:0 auto; } .fb b { font-size:14px; line-height:1.2; } .fb b .en { font-size:10.5px; font-weight:600; } .fb small { font-size:11.5px; } .fb small .en { font-size:10.5px; }
+.cap { border:2px solid #d7262e; border-radius:14px; background:#fdeced; padding:12px; display:grid; grid-template-columns:44px 1fr; gap:10px; align-items:center; }
+.cap .ms { font-size:40px; color:#d7262e; } .cap b { font-size:18px; color:#d7262e; display:block; line-height:1.15; } .cap b .en { font-size:11.5px; color:#5b5b5b; }
+.cap p { font-size:12.5px; } .cap p .en { font-size:11px; }
+.by { text-align:center; font-size:18px; font-weight:700; border-top:2px solid #d7262e; padding-top:10px; } .by i { font-weight:400; } .by .en { font-size:13px; }
+@media (max-width: 1100px) {
+  .top { grid-template-columns: minmax(0,1fr); }
+  .vf { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .vl { grid-column: 1 / -1; clip-path:none; } .cv { clip-path:none; border-radius:10px; padding:10px; }
+  .fd { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .fl, .cap { grid-column: 1 / -1; }
+  .tt { font-size:32px; }
+}
+@media (max-width: 520px) {
+  .wh { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .ctr { grid-column: 1 / -1; aspect-ratio:auto; border-radius:18px; }
+  .it { grid-template-columns: 30px 24px minmax(0,1fr); } .it small { grid-column: 3; border-left:0; padding-left:0; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="tt">สถาปัตยกรรม<em>ความหมาย</em>ขององค์กร<span class="en">ENTERPRISE SEMANTIC ARCHITECTURE</span></h1>
+<p class="sub">บทบาทสำคัญของ Enterprise Ontology ในการสร้างองค์กรที่ฉลาด เข้าใจบริบท และพร้อมใช้ AI<span class="en">The Critical Role of Enterprise Ontology in Building Intelligent, Context-Aware and AI-Enabled Enterprises.</span></p>
+
+<div class="top">
+<section class="pn">
+<h2>สถาปัตยกรรมความหมายขององค์กร<span class="en">THE ENTERPRISE SEMANTIC ARCHITECTURE</span></h2>
+<p class="ps">จากข้อมูล สู่การตัดสินใจที่ฉลาด และคุณค่าขององค์กร<span class="en">From data to intelligent decisions and enterprise value.</span></p>
+<div class="stk">
+<div class="ly g"><span class="ms" aria-hidden="true">track_changes</span><div><b>การสร้างคุณค่าขององค์กร<span class="en">ENTERPRISE VALUE CREATION</span></b><small>การเติบโต · ประสิทธิภาพ · นวัตกรรม · ผลกระทบ<span class="en">Growth · Efficiency · Innovation · Impact</span></small></div></div>
+<p class="up" aria-hidden="true">▲</p>
+<div class="ly n"><span class="ms" aria-hidden="true">chess</span><div><b>ชั้นปัญญาและการตัดสินใจ<span class="en">INTELLIGENCE &amp; DECISION LAYER</span></b><small>AI agent · การใช้เหตุผล · analytics · สนับสนุนการตัดสินใจ<span class="en">AI agents · Reasoning · Analytics · Decision support</span></small></div></div>
+<p class="up" aria-hidden="true">▲</p>
+<div class="ly t"><span class="ms" aria-hidden="true">share</span><div><b>ชั้นบริการความหมาย<span class="en">SEMANTIC SERVICES LAYER</span></b><small>knowledge graph · semantic search · reasoning engine · API<span class="en">Knowledge graphs · Semantic search · Reasoning engines · APIs</span></small></div></div>
+<p class="up" aria-hidden="true">▲</p>
+<div class="ly g core"><span class="ms" aria-hidden="true">layers</span><div><b>Enterprise Ontology<span class="en">ENTERPRISE ONTOLOGY</span></b><small>ตัวแทนความหมายขององค์กร ที่เป็นทางการและเครื่องอ่านได้<span class="en">The formal, machine-readable representation of enterprise meaning</span></small></div></div>
+<p class="up" aria-hidden="true">▲</p>
+<div class="ly t"><span class="ms" aria-hidden="true">sync_alt</span><div><b>ชั้นรวมความหมาย<span class="en">SEMANTIC INTEGRATION LAYER</span></b><small>metadata · entity resolution · data mapping · ใส่บริบท<span class="en">Metadata · Entity resolution · Data mapping · Contextualisation</span></small></div></div>
+<p class="up" aria-hidden="true">▲</p>
+<div class="ly n"><span class="ms" aria-hidden="true">database</span><div><b>แหล่งข้อมูลและความรู้ขององค์กร<span class="en">ENTERPRISE DATA &amp; KNOWLEDGE SOURCES</span></b><small>แอป · ฐานข้อมูล · เอกสาร · event · ความรู้ภายนอก<span class="en">Applications · Databases · Documents · Events · External knowledge</span></small></div></div>
+</div>
+</section>
+
+<section class="pn">
+<h2>กายวิภาคของ Enterprise Ontology<span class="en">THE ANATOMY OF AN ENTERPRISE ONTOLOGY</span></h2>
+<p class="ps">องค์ประกอบหลักที่จำลองความหมายขององค์กรอย่างเป็นทางการ<span class="en">The core elements that formally model enterprise meaning.</span></p>
+<div class="wh">
+<div class="sg"><span class="ms" aria-hidden="true">sync_alt</span><b>บริบทและการจับคู่<span class="en">Context &amp; Mappings</span></b><p>ให้ตรงกันข้ามโดเมนและระบบ (เช่น customer ↔ policyholder)<span class="en">Alignment across domains and systems (e.g. customer ↔ policyholder)</span></p></div>
+<div class="sg"><span class="ms" aria-hidden="true">stacks</span><b>แนวคิดและคลาส<span class="en">Concepts &amp; Classes</span></b><p>สิ่งสำคัญในธุรกิจ (เช่น Customer, Asset, Product)<span class="en">The key things in the business (e.g. Customer, Asset, Product)</span></p></div>
+<div class="sg"><span class="ms" aria-hidden="true">tune</span><b>คุณสมบัติ<span class="en">Properties &amp; Attributes</span></b><p>ลักษณะของแนวคิด (เช่น มูลค่า สถานะ หมวด)<span class="en">Characteristics of concepts (e.g. value, status, category)</span></p></div>
+<div class="sg"><span class="ms" aria-hidden="true">menu_book</span><b>คำศัพท์และนิยาม<span class="en">Vocabulary &amp; Definitions</span></b><p>คำธุรกิจและความหมายที่ตกลงกัน (เช่น นิยาม “active customer”)<span class="en">Agreed business terms and meanings (e.g. definition of “active customer”)</span></p></div>
+<div class="ctr"><span class="ms" aria-hidden="true">share</span><b>ENTERPRISE ONTOLOGY<span class="en">Enterprise ontology</span></b><p>แบบจำลองร่วมขององค์กรที่เป็นทางการ<span class="en">A formal, shared model of the enterprise</span></p></div>
+<div class="sg"><span class="ms" aria-hidden="true">account_tree</span><b>ความสัมพันธ์<span class="en">Relationships</span></b><p>แนวคิดเชื่อมกันอย่างไร (เช่น เป็นเจ้าของ เป็นส่วนหนึ่งของ รายงานต่อ)<span class="en">How concepts are connected (e.g. owns, part of, reports to)</span></p></div>
+<div class="sg"><span class="ms" aria-hidden="true">badge</span><b>Instance และรหัส<span class="en">Instances &amp; Identifiers</span></b><p>ตัวอย่างจริง (เช่น Customer 001)<span class="en">Specific, real-world examples (e.g. Customer 001)</span></p></div>
+<div class="sg"><span class="ms" aria-hidden="true">settings</span><b>กฎและตรรกะ<span class="en">Rules &amp; Logic</span></b><p>ตรรกะการใช้เหตุผลและธุรกิจ (เช่น กฎ if–then สิทธิ์)<span class="en">Reasoning and business logic (e.g. if–then rules, eligibility)</span></p></div>
+<div class="sg"><span class="ms" aria-hidden="true">verified_user</span><b>Axiom และข้อบังคับ<span class="en">Axioms &amp; Constraints</span></b><p>ความจริงและเงื่อนไขที่เป็นทางการ (เช่น ทุกสินทรัพย์ต้องมีเจ้าของ)<span class="en">Formal truths and conditions (e.g. every asset has an owner)</span></p></div>
+</div>
+</section>
+
+<section class="pn">
+<h2>อะไรทำให้ Enterprise Ontology ได้ผล<span class="en">WHAT MAKES AN ENTERPRISE ONTOLOGY EFFECTIVE?</span></h2>
+<p class="ps">สิบสองลักษณะสำคัญที่สร้างคุณค่าทางธุรกิจ<span class="en">Twelve critical characteristics for business value.</span></p>
+<div class="tw">
+<div class="it"><span class="k">01</span><span class="ms" aria-hidden="true">apartment</span><b>ตรงกับธุรกิจจริง<span class="en">Business Fidelity</span></b><small>สะท้อนความจริงขององค์กรอย่างแม่นยำ<span class="en">Accurately represents enterprise reality.</span></small></div>
+<div class="it"><span class="k">02</span><span class="ms" aria-hidden="true">menu_book</span><b>ความหมายชัด<span class="en">Semantic Clarity</span></b><small>นิยามชัดเจน ไม่กำกวม<span class="en">Provides explicit and unambiguous definitions.</span></small></div>
+<div class="it"><span class="k">03</span><span class="ms" aria-hidden="true">account_tree</span><b>ตรรกะสอดคล้อง<span class="en">Logical Consistency</span></b><small>ไม่มีแนวคิดหรือความสัมพันธ์ที่ขัดกัน<span class="en">Avoids contradictory concepts and relationships.</span></small></div>
+<div class="it"><span class="k">04</span><span class="ms" aria-hidden="true">layers</span><b>ตรงบริบท<span class="en">Contextual Relevance</span></b><small>รักษาความหมายข้ามโดเมนธุรกิจ<span class="en">Preserves meaning across business domains.</span></small></div>
+<div class="it"><span class="k">05</span><span class="ms" aria-hidden="true">track_changes</span><b>เหมาะกับเป้าหมาย<span class="en">Fitness for Purpose</span></b><small>รองรับ use case ธุรกิจและการตัดสินใจที่กำหนด<span class="en">Supports defined business and decision use cases.</span></small></div>
+<div class="it"><span class="k">06</span><span class="ms" aria-hidden="true">sync_alt</span><b>ทำงานข้ามระบบ<span class="en">Interoperability</span></b><small>ทุกระบบตีความตรงกัน<span class="en">Enables consistent interpretation across systems.</span></small></div>
+<div class="it"><span class="k">07</span><span class="ms" aria-hidden="true">memory</span><b>เครื่องอ่านได้<span class="en">Machine Interpretability</span></b><small>รองรับการประมวลผลและใช้เหตุผลอัตโนมัติ<span class="en">Supports automated processing and reasoning.</span></small></div>
+<div class="it"><span class="k">08</span><span class="ms" aria-hidden="true">verified_user</span><b>มีเจ้าของและอำนาจ<span class="en">Governance &amp; Authority</span></b><small>กำหนดเจ้าของ การอนุมัติ และความรับผิดชอบ<span class="en">Establishes ownership, approval and accountability.</span></small></div>
+<div class="it"><span class="k">09</span><span class="ms" aria-hidden="true">fingerprint</span><b>ตามรอยที่มาได้<span class="en">Traceability &amp; Provenance</span></b><small>ตามที่มาและการเปลี่ยนของความหมายได้<span class="en">Makes the origins and evolution of meaning traceable.</span></small></div>
+<div class="it"><span class="k">10</span><span class="ms" aria-hidden="true">autorenew</span><b>ปรับตัวได้<span class="en">Adaptability</span></b><small>เปลี่ยนตามองค์กรและสภาพแวดล้อม<span class="en">Evolves as the enterprise and its environment change.</span></small></div>
+<div class="it"><span class="k">11</span><span class="ms" aria-hidden="true">deployed_code</span><b>แยกส่วนและขยายได้<span class="en">Modularity &amp; Scalability</span></b><small>ขยายและใช้ซ้ำข้ามโดเมนได้<span class="en">Supports extension and reuse across domains.</span></small></div>
+<div class="it"><span class="k">12</span><span class="ms" aria-hidden="true">lan</span><b>ใช้งานจริง<span class="en">Operational Adoption</span></b><small>ฝังอยู่ในระบบ กระบวนการ และ workflow ของ AI<span class="en">Is embedded in enterprise systems, processes and AI workflows.</span></small></div>
+</div>
+</section>
+</div>
+
+<div class="vf">
+<div class="vl">เส้นทางคุณค่า<span class="en">THE VALUE FLOW</span></div>
+<div class="cv"><span class="ms" aria-hidden="true">database</span><b>ข้อมูลองค์กร<span class="en">Enterprise Data</span></b></div>
+<div class="cv"><span class="ms" aria-hidden="true">layers</span><b>คัดสรรข้อมูล<span class="en">Digital Curation</span></b></div>
+<div class="cv on"><span class="ms" aria-hidden="true">share</span><b>Enterprise Ontology<span class="en">Enterprise Ontology</span></b></div>
+<div class="cv"><span class="ms" aria-hidden="true">hub</span><b>Knowledge Graph<span class="en">Knowledge Graphs</span></b></div>
+<div class="cv"><span class="ms" aria-hidden="true">psychology</span><b>ปัญญาองค์กร<span class="en">Enterprise Intelligence</span></b></div>
+<div class="cv"><span class="ms" aria-hidden="true">signpost</span><b>สถาปัตยกรรมการตัดสินใจ<span class="en">Decision Architecture</span></b></div>
+<div class="cv"><span class="ms" aria-hidden="true">monitoring</span><b>คุณค่าองค์กร<span class="en">Enterprise Value</span></b></div>
+</div>
+
+<div class="fd">
+<div class="fl"><b>ฐานรากที่ช่วยให้เกิดผล<span class="en">THE ENABLING FOUNDATIONS</span></b><p>วินัยที่ตัดผ่านทุกชั้น เพื่อรักษาและขยายคุณค่าของความหมาย<span class="en">Cross-cutting disciplines that sustain and scale semantic value.</span></p></div>
+<div class="fb"><span class="ms" aria-hidden="true">account_tree</span><b>สถาปัตยกรรมองค์กร<span class="en">Enterprise Architecture</span></b><small>โครงสร้างและความสามารถ<span class="en">(structure and capabilities)</span></small></div>
+<div class="fb"><span class="ms" aria-hidden="true">database</span><b>Data Governance<span class="en">Data Governance</span></b><small>คุณภาพ การควบคุม และความเชื่อถือ<span class="en">(quality, control and trust)</span></small></div>
+<div class="fb"><span class="ms" aria-hidden="true">folder_open</span><b>Digital Curation<span class="en">Digital Curation</span></b><small>บริบท ความถูกต้อง และการใช้งานได้<span class="en">(context, integrity and usability)</span></small></div>
+<div class="fb"><span class="ms" aria-hidden="true">menu_book</span><b>Knowledge Governance<span class="en">Knowledge Governance</span></b><small>การสร้าง การดูแล และการใช้ซ้ำ<span class="en">(creation, stewardship and reuse)</span></small></div>
+<div class="fb"><span class="ms" aria-hidden="true">autorenew</span><b>จัดการวงจรชีวิตความหมาย<span class="en">Semantic Lifecycle Management</span></b><small>ดูแล ปรับ และขยาย<span class="en">(maintain, evolve and extend)</span></small></div>
+<div class="cap"><span class="ms" aria-hidden="true">psychology</span><div><b>ทุนปัญญาขององค์กร<span class="en">ENTERPRISE INTELLIGENCE CAPITAL</span></b><p>ความสามารถขององค์กรในการแปลงข้อมูล ความรู้ และบริบท เป็นปัญญาที่เชื่อถือได้และคุณค่าที่ยั่งยืน<span class="en">The institutional capacity to convert data, knowledge and context into trusted intelligence and sustainable value.</span></p></div></div>
+</div>
+
+<p class="by">Gaitsewe Lenepa – <i>ผู้นำด้านกลยุทธ์และการเปลี่ยนแปลงองค์กร</i><span class="en">Gaitsewe Lenepa – Strategy and Enterprise Transformation Leader</span></p>
+ <div class="th8cta"><div><b>คำว่า “ลูกค้า” ในองค์กรคุณ มีกี่นิยาม และใครเป็นคนตัดสิน?</b><small>เริ่มด้วยกัน: เลือกหนึ่งคำ เขียนว่าแต่ละระบบนับใครบ้าง · Start with one term and how each system counts it</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “Enterprise Semantic Architecture” โดย Gaitsewe Lenepa · ไม่ได้นำภาพศีรษะดิจิทัลและภาพต้นไม้มาใช้<span class="en">Thai version following the layout of “Enterprise Semantic Architecture” by Gaitsewe Lenepa · head and tree artwork not reproduced</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Gaitsewe Lenepa</p>
+</main>
+
+</body>
+</html>

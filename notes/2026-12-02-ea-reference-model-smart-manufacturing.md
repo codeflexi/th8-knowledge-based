@@ -5,7 +5,7 @@ source_date: 2026-07 (ตามปก)
 captured: 2026-12-02
 type: infographic
 tags: [#enterprise-architecture, #manufacturing, #reference-model, #IT-OT, #EA-governance]
-related: [[2026-11-24-ai-use-case-to-enterprise-architecture-steel-oee]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-30-ea-team-50-operational-mechanisms]], [[2026-12-01-minimum-viable-business-architecture]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-02-ea-reference-model-cj-express]], [[2026-12-04-manufacturing-ea-ai-agents]]
+related: [[2026-11-24-ai-use-case-to-enterprise-architecture-steel-oee]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-30-ea-team-50-operational-mechanisms]], [[2026-12-01-minimum-viable-business-architecture]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-02-ea-reference-model-cj-express]], [[2026-12-04-manufacturing-ea-ai-agents]], [[2026-12-08-ea-capability-orbit]], [[2026-12-08-industry4-ai-ea-scales]]
 ---
 
 # โมเดลอ้างอิงสถาปัตยกรรมองค์กรสำหรับโรงงานอัจฉริยะ — ผลลัพธ์บนหัว หกชั้นต่อกัน ฐานรากคือการตัดสินใจ
@@ -103,6 +103,8 @@ related: [[2026-11-24-ai-use-case-to-enterprise-architecture-steel-oee]], [[2026
 - [[2026-12-02-end-to-end-data-mesh-architecture]] — "ข้อมูลเป็นสินทรัพย์องค์กร" และ federated governance
 - [[2026-12-02-ea-reference-model-cj-express]] — ต้นฉบับโรงงานของโมเดลนี้
 - [[2026-12-04-manufacturing-ea-ai-agents]] — โมเดลอ้างอิงโรงงานอัจฉริยะเป็นมุมชั้นสถาปัตยกรรม ส่วนที่นี่เป็นมุม capability
+- [[2026-12-08-ea-capability-orbit]] — ภาพอีกชิ้นจาก Transform Partner
+- [[2026-12-08-industry4-ai-ea-scales]] — ภาพก่อนหน้าของ Transform Partner: หกชั้นโรงงานอัจฉริยะ ภาพนี้ย่อเหลือสี่ชั้นและเพิ่มวง AI
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ต้นทุนซ่อนของ AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "The Hidden Costs of AI" by oolooroo):
+   canvas off-white, portrait ~720x900. top mono eyebrow left "AI BUDGETS · 2026" right "1 REQUEST · 8 HIDDEN COSTS"; mint bar + big navy title, "Hidden" on yellow highlight; subtitle.
+   main: 8 dashed rounded bands, colour ramp maroon → red → orange → yellow → lime → green → blue → navy; numbered circle on a vertical line at left; label block (icon + caps name, question, mono sub) then a small visual per band.
+   right column "THE BILL (illustrative)": stacked blocks 8 (top) → 1 on "API tokens", coin icon on top.
+   bottom box: "THE INFERENCE PARADOX · GARTNER, AUG 2026" headline in navy + red, Epoch AI line; small chart $/token falling green, $/workflow rising red with "5×+" pill, 2025 → 2028.
+   footer mono: oolooroo.io left, oolooroo.substack.com right. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --hl:#fdeced; --mint:#d7262e; --rd:#d7262e; --gr:#121212; --line:#e2e2e2; --muted:#5b5b5b; --card:#ffffff; }
+.r1 { --c:#121212; --ct:#efefef; }
+.r2 { --c:#d7262e; --ct:#fdeced; }
+.r3 { --c:#b26a00; --ct:#fbf1e1; }
+.r4 { --c:#2f3237; --ct:#f4f4f5; }
+.r5 { --c:#44474c; --ct:#f4f4f5; }
+.r6 { --c:#55595f; --ct:#f4f4f5; }
+.r7 { --c:#676b70; --ct:#f4f4f5; }
+.r8 { --c:#7a7e83; --ct:#f4f4f5; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1120px; gap: 14px; }
+.mono, .sub, .eye { font-family: ui-monospace, Menlo, monospace; }
+.eye { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; letter-spacing: .1em; color: var(--muted); }
+.tt { border-left: 6px solid var(--mint); padding-left: 16px; }
+.tt h1 { font-size: clamp(30px,5vw,50px); font-weight: 900; line-height: 1.08; }
+.tt h1 mark { background: var(--hl); color: inherit; padding: 0 6px; border-radius: 4px; }
+.tt h1 .en { font-size: .42em; font-weight: 700; margin-top: 4px; }
+.lead { font-size: 18px; font-weight: 600; color: var(--muted); }
+.lead .en { font-size: 13.5px; font-weight: 500; }
+.main { display: grid; grid-template-columns: minmax(0,1fr) 130px; gap: 14px; align-items: stretch; }
+.rows { display: grid; gap: 8px; position: relative; }
+.rows::before { content: ""; position: absolute; left: 25px; top: 20px; bottom: 20px; width: 2px; background: var(--line); }
+.row { position: relative; display: grid; grid-template-columns: 34px minmax(0,230px) minmax(0,1fr); gap: 14px; align-items: center; border: 2px dashed var(--c); background: var(--ct); border-radius: 12px; padding: 10px 14px 10px 8px; }
+.num { width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #ffffff; display: grid; place-content: center; font-weight: 800; position: relative; z-index: 1; }
+.nm { font-weight: 800; color: var(--c); font-size: 16px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nm .ms { font-size: 22px; }
+.nm .en-i { font-size: 12px; letter-spacing: .08em; }
+.qq { font-weight: 700; font-size: 16px; line-height: 1.25; margin-top: 2px; }
+.qq .en { font-size: 12px; font-weight: 500; }
+.sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.vz { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; }
+.vz.col { display: grid; gap: 6px; }
+.vz small { color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+.ar { color: var(--c); font-weight: 800; font-size: 18px; }
+.pk { background: var(--c); color: #ffffff; border-radius: 8px; padding: 8px 10px; font-weight: 700; }
+.cs { display: grid; gap: 4px; }
+.cs i { font-style: normal; border: 1.5px solid var(--c); background: var(--card); border-radius: 999px; padding: 2px 10px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; }
+.cs.ok i { border-radius: 6px; border-color: var(--line); }
+.cs.bad i { background: var(--ct); }
+.gl { border: 1.5px solid var(--c); background: var(--card); border-radius: 8px; padding: 6px 10px; display: grid; gap: 4px; min-width: 130px; flex: 1; }
+.gl b { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; }
+.gl s { display: block; height: 6px; border-radius: 3px; background: var(--c); }
+.vz p { display: flex; align-items: center; gap: 8px; }
+.lb { font-family: ui-monospace, Menlo, monospace; width: 64px; font-size: 11.5px; }
+.tk { display: flex; gap: 2px; flex-wrap: wrap; flex: 1; }
+.tk i { width: 9px; height: 16px; background: var(--c); border-radius: 2px; }
+.pp { flex-wrap: wrap; color: var(--c); font-weight: 800; }
+.pp i { font-style: normal; font-weight: 500; color: var(--ink); border: 1.5px solid var(--c); background: var(--card); border-radius: 999px; padding: 2px 9px; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; }
+.sh { border: 3px solid var(--c); border-radius: 50%; width: 64px; height: 64px; display: grid; place-content: center; text-align: center; font-weight: 800; font-size: 12px; background: var(--card); line-height: 1.1; }
+.gs { display: grid; grid-template-columns: repeat(10,14px); gap: 3px; }
+.gs i { height: 14px; border-radius: 3px; background: var(--c); }
+.gs i.x { background: var(--rd); }
+.sc { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.rel { display: flex; gap: 8px; align-items: flex-end; height: 64px; border: 1.5px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 10px; }
+.rel span { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; height: 100%; font-size: 11px; font-family: ui-monospace, Menlo, monospace; }
+.rel i { width: 26px; background: var(--c); border-radius: 3px 3px 0 0; }
+.rel .bl i { background: var(--rd); }
+.cf { display: flex; gap: 6px; }
+.cf i { font-style: normal; border: 1.5px solid var(--c); background: var(--card); border-radius: 6px; padding: 3px 7px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; text-align: center; line-height: 1.2; }
+.cf i small { display: block; font-size: 10px; }
+.cf i.h { border-color: var(--line); }
+.q { border: 1.5px solid var(--c); background: var(--card); border-radius: 8px; padding: 6px 10px; }
+.ft2 { width: 100%; }
+.tr, .ln { border: 1.5px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 10px; display: grid; gap: 3px; flex: 1; min-width: 160px; }
+.tr b, .ln b { font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 600; }
+.tr p { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; align-items: center; }
+.tr p i { display: block; height: 7px; background: var(--c); border-radius: 2px; }
+.ln { color: var(--c); position: relative; }
+.ln svg { width: 100%; height: 46px; }
+.ln circle { fill: var(--rd); }
+.ln em { position: absolute; right: 8px; top: 6px; font-style: normal; font-size: 10.5px; color: var(--rd); border: 1px solid var(--rd); border-radius: 999px; padding: 0 6px; }
+.mv { margin-top: 8px; border: 2px solid var(--line); border-radius: 8px; padding: 8px 10px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--card); position: relative; }
+.mv em { position: absolute; top: -10px; left: 6px; font-style: normal; font-size: 10px; background: var(--card); color: var(--rd); border: 1px solid var(--rd); border-radius: 999px; padding: 0 6px; }
+.mv.n { border-color: var(--c); border-style: dashed; }
+.bill { border: 1.5px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.bill h2 { font-family: ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: .06em; }
+.bill h2 small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; letter-spacing: 0; }
+.bill .sp { flex: 1; border: 1.5px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; display: grid; place-content: end center; padding-bottom: 4px; font-size: 22px; color: #2f3237; }
+.bill .b { background: var(--c); color: #ffffff; border-radius: 4px; display: grid; place-content: center; font-weight: 800; min-height: 54px; }
+.bill .api { background: #121212; color: #ffffff; text-align: center; border-radius: 6px; padding: 4px; font-size: 12px; font-weight: 700; }
+.bill .api + span { text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--muted); }
+.par { border: 1.5px solid var(--line); background: var(--card); border-radius: 14px; padding: 14px 18px; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 16px; align-items: center; }
+.par .mono { font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+.par h2 { font-size: clamp(20px,2.6vw,28px); font-weight: 800; line-height: 1.2; margin-top: 4px; }
+.par h2 em { font-style: normal; color: var(--rd); display: block; }
+.par h2 .en { font-size: 13px; font-weight: 500; }
+.par p.ep { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-family: ui-monospace, Menlo, monospace; }
+.par svg { width: 100%; height: 120px; }
+.par svg text { font-family: ui-monospace, Menlo, monospace; font-size: 11px; fill: var(--muted); }
+.par .g { stroke: var(--gr); } .par .r { stroke: var(--rd); }
+.par .pill { fill: var(--rd); }
+.fot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 15px; }
+.credit { color: var(--muted); }
+@media (max-width: 900px) {
+  .main { grid-template-columns: minmax(0,1fr); }
+  .bill { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .bill h2 { width: 100%; } .bill .sp { display: none; }
+  .bill .b { min-height: 34px; min-width: 34px; flex: 1; }
+  .row { grid-template-columns: 34px minmax(0,1fr); }
+  .row .vz { grid-column: 1 / -1; }
+  .par { grid-template-columns: minmax(0,1fr); }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<p class="eye"><span>งบ AI · AI BUDGETS · 2026</span><span>1 คำขอ · 8 ต้นทุนซ่อน · 1 REQUEST · 8 HIDDEN COSTS</span></p>
+<header class="tt"><h1>ต้นทุน<mark>ซ่อน</mark>ของ AI<span class="en">The Hidden Costs of AI</span></h1></header>
+<p class="lead">token คือรายการที่คุณเห็นในบิล ลองตามคำขอหนึ่งครั้งลงไป<span class="en">Tokens are the line item you see. Follow one request down.</span></p>
+<section class="main">
+ <div class="rows">
+  <div class="row r1"><span class="num">1</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">hub</span>การเชื่อมระบบ<span class="en-i"> · INTEGRATION</span></p><p class="qq">ใครต่อระบบให้?<span class="en">Who wires it in?</span></p><p class="sub">SSO · APIs · MCP</p></div><div class="vz"><span class="pk">แอปของเรา · your app</span><span class="ar">→</span><span class="cs"><i>SSO · Okta</i><i>REST APIs</i><i>MCP servers</i></span><span class="gl"><b>glue code</b><s style="width:85%"></s><s style="width:70%"></s><s style="width:55%"></s></span></div></div>
+  <div class="row r2"><span class="num">2</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">all_inclusive</span>วงของ agent<span class="en-i"> · AGENT LOOPS</span></p><p class="qq">ทำไม token พุ่ง?<span class="en">Why did tokens spike?</span></p><p class="sub">5–30× token ต่องาน</p></div><div class="vz col"><p><span class="lb">chatbot</span><span class="tk"><i></i></span><b>×1</b></p><p><span class="lb">agent ↻</span><span class="tk"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>×30</b></p><small>วางแผน › เรียกเครื่องมือ › ทบทวน › ลองใหม่ … · plan › call tool › reflect › retry</small></div></div>
+  <div class="row r3"><span class="num">3</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">layers</span>เตรียมข้อมูล<span class="en-i"> · DATA PREP</span></p><p class="qq">ข้อมูลพร้อมไหม?<span class="en">Is the data ready?</span></p><p class="sub">ล้าง · ตัด chunk · embed</p></div><div class="vz col"><p class="pp"><i>เอกสารดิบ · raw docs</i>→<i>ล้าง · clean</i>→<i>chunk</i>→<i>embed</i>→<i>vector DB</i></p><small>↻ embed ใหม่เมื่อแหล่งเปลี่ยน · re-embed when sources change</small></div></div>
+  <div class="row r4"><span class="num">4</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">shield</span>ราวกันตก<span class="en-i"> · GUARDRAILS</span></p><p class="qq">ปลอดภัยพอจะลงมือไหม?<span class="en">Is it safe to act?</span></p><p class="sub">red-team · ตัวกรอง</p></div><div class="vz"><span class="cs bad"><i>inject</i><i>jailbreak</i><i>PII รั่ว</i></span><span class="ar">→</span><span class="sh">กันไว้<br><small>blocked</small></span><span class="cs ok"><i>กรอง input ✓</i><i>ปิด PII ✓</i><i>บันทึก audit ✓</i></span></div></div>
+  <div class="row r5"><span class="num">5</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">assignment</span>ทดสอบคุณภาพ<span class="en-i"> · EVALS</span></p><p class="qq">คุณภาพตกไหม?<span class="en">Did quality drop?</span></p><p class="sub">golden set ทุกครั้งที่แก้</p></div><div class="vz"><span class="gs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><b class="sc">19/20 golden set</b><span class="rel"><span><i style="height:32px"></i>v4</span><span><i style="height:35px"></i>v5</span><span class="bl"><i style="height:26px"></i>v6 ✕</span><span><i style="height:38px"></i>v7</span></span></div></div>
+  <div class="row r6"><span class="num">6</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">person_search</span>คนตรวจ<span class="en-i"> · HUMAN REVIEW</span></p><p class="qq">ใครตรวจผลที่เสี่ยง?<span class="en">Who checks risky output?</span></p><p class="sub">คิวตรวจ · 24/7</p></div><div class="vz"><span class="cf"><i>0.94<small>auto</small></i><i class="h">0.61<small>คน</small></i><i>0.88<small>auto</small></i><i class="h">0.57<small>คน</small></i></span><span class="ar">→</span><span class="q">คิวตรวจ · review queue <b>2</b></span><span class="q">เวร 24/7 · on-call</span><small class="ft2">ความมั่นใจ &lt; 0.80 → ส่งคน · conf &lt; 0.80 → a person</small></div></div>
+  <div class="row r7"><span class="num">7</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">monitoring</span>การติดตาม<span class="en-i"> · OBSERVABILITY</span></p><p class="qq">จ่ายไปเท่าไร?<span class="en">What did that cost?</span></p><p class="sub">traces · alerts · บาท/งาน</p></div><div class="vz"><span class="tr"><b>trace · 1 คำขอ</b><p>llm<i style="margin-left:0;width:30%"></i></p><p>rag<i style="margin-left:28%;width:22%"></i></p><p>tool<i style="margin-left:48%;width:24%"></i></p><p>llm<i style="margin-left:70%;width:28%"></i></p></span><span class="ln"><b>ต้นทุนต่องาน · $ per task</b><svg viewBox="0 0 160 50" aria-hidden="true"><polyline points="0,38 25,34 50,36 75,28 100,30 112,12 125,32 160,30" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="112" cy="12" r="4"/></svg><em>alert</em></span></div></div>
+  <div class="row r8"><span class="num">8</span><div class="lab"><p class="nm"><span class="ms" aria-hidden="true">link</span>ย้ายโมเดล<span class="en-i"> · MIGRATION</span></p><p class="qq">โมเดลถูกปลด?<span class="en">Model retired?</span></p><p class="sub">สลับ · ทดสอบใหม่ · ฝึกใหม่</p></div><div class="vz"><span class="mv"><em>ปลดแล้ว · retired</em>model v1</span><span class="ar">⇢</span><span class="mv n">model v2</span><span class="cs ok"><i>รัน eval ใหม่ ✓</i><i>ปรับ prompt ✓</i><i>อบรมทีมใหม่ ✓</i></span></div></div>
+ </div>
+ <aside class="bill"><h2>บิลจริง · THE BILL<small>ภาพประกอบ · illustrative</small></h2><span class="sp">฿</span><span class="b r8">8</span><span class="b r7">7</span><span class="b r6">6</span><span class="b r5">5</span><span class="b r4">4</span><span class="b r3">3</span><span class="b r2">2</span><span class="b r1">1</span><span class="api">API</span><span>token</span></aside>
+</section>
+<section class="par">
+ <div><p class="mono">ความย้อนแย้งของ inference · THE INFERENCE PARADOX · GARTNER, AUG 2026</p>
+  <h2>token ถูกลงเรื่อย ๆ…<em>…แต่ workflow แบบ agent แพงขึ้นกว่า 5 เท่าภายในปี 2028</em><span class="en">Tokens keep getting cheaper… yet agentic workflows cost 5×+ more by 2028.</span></h2>
+  <p class="ep">Epoch AI: ความสามารถเท่าเดิม ถูกลงราว 13 เท่าต่อปี · กราฟแสดงแนวโน้ม</p></div>
+ <svg viewBox="0 0 320 130" aria-hidden="true">
+  <text x="4" y="14">บาท / token</text>
+  <path class="g" d="M10 24 C 90 40, 170 78, 300 104" fill="none" stroke-width="3"/>
+  <path class="r" d="M10 108 C 120 104, 200 70, 300 30" fill="none" stroke-width="3"/>
+  <rect class="pill" x="250" y="10" width="44" height="18" rx="9"/><text x="259" y="23" style="fill:#ffffff;font-weight:700">5×+</text>
+  <text x="200" y="98">บาท / workflow</text>
+  <text x="4" y="126">2025</text><text x="282" y="126">2028</text>
+ </svg>
+</section>
+<p class="fot"><span>oolooroo.io</span><span>oolooroo.substack.com</span></p>
+ <div class="th8cta"><div><b>โครงการ AI ที่กำลังขออนุมัติ ใส่ต้นทุนครบกี่ชั้นจากแปดชั้นนี้?</b><small>เริ่มด้วยกัน: เขียนแปดชั้นของโครงการหนึ่งตัว พร้อมว่าใครจ่าย จ่ายเท่าไร · List the eight layers of one AI project with owner and cost</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "The Hidden Costs of AI" โดย oolooroo · ตัวเลข Gartner และ Epoch AI ตามที่ต้นฉบับอ้าง · กราฟและบิลเป็นภาพประกอบ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ oolooroo</p>
+</main>
+
+</body>
+</html>

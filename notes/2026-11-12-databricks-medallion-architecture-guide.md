@@ -5,7 +5,7 @@ source_date: 2026-10-29 (last updated)
 captured: 2026-11-12
 type: article
 tags: [#data-architecture, #medallion, #databricks, #data-quality, #lakehouse]
-related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-data-stack-one-order-journey]]
+related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-16-claude-code-data-engineer]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-data-stack-one-order-journey]], [[2026-12-08-data-cleaning-eight-steps]], [[2026-12-08-analytics-engineering-six-skills]], [[2026-12-08-data-engineering-architecture-aws-azure-gcp]], [[2026-12-13-lakehouse-delta-lake-transaction-layer]], [[2026-12-13-medallion-sales-pipeline]]
 ---
 
 # Medallion architecture ตามคู่มือ Databricks — แต่ละชั้นทำอะไร ห้ามทำอะไร
@@ -181,6 +181,11 @@ related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-
 - [[2026-11-23-data-modelling-architecture-wheel]] — ลงลึกซี่ Medallion: แต่ละชั้นทำอะไร ห้ามทำอะไร
 - [[2026-12-03-etl-elt-dbt-what-changed]] — ชั้น Bronze/Silver/Gold คือ ELT ที่จัดเป็นชั้น
 - [[2026-12-04-data-stack-one-order-journey]] — กติกาแต่ละชั้นแบบละเอียด เช่นห้ามดึงจาก Bronze ตรง
+- [[2026-12-08-data-cleaning-eight-steps]] — Raw → Clean ในภาพคือ bronze → silver ใน medallion
+- [[2026-12-08-analytics-engineering-six-skills]] — bronze / silver / gold แบบเต็ม ที่ทักษะ 2 ใช้แบบย่อ
+- [[2026-12-08-data-engineering-architecture-aws-azure-gcp]] — bronze/silver/gold อยู่ในชั้น lake และ processing ของภาพนี้
+- [[2026-12-13-lakehouse-delta-lake-transaction-layer]] — คู่มือ medallion ของ Databricks
+- [[2026-12-13-medallion-sales-pipeline]] — คู่มือ medallion
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

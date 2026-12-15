@@ -1,5 +1,7 @@
 # TH8 SME Core — Reference Architecture
 
+**EA + System architecture (ชุดคู่ Vault):** [2026-12-08-th8-sme-erp-architecture.html](../assets/2026-12-08-th8-sme-erp-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Y2itxcMjkPFVnztHDhw9rf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
 > ฉบับออนไลน์ (มี diagram 3 ภาพ): https://claude.ai/artifact/YVREeHGdGgd29xCQeEV9sv (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · ที่มา [[2026-12-06-sme-vibe-coding-erp]] · step-map [th8-sme-core-map.html](../assets/th8-sme-core-map.html)
 
 
@@ -276,6 +278,7 @@ R = ลงมือทำ · A = ตัดสินและรับผิด�
 - เป็นแนวคิดการออกแบบของ TH8 (ความเห็น) ยังไม่ได้ทดสอบกับร้านจริง ตัวเลขเพดานและเกณฑ์เป็นค่าเริ่มต้นที่ต้องปรับ
 - ตัวอย่าง ORD-1042 และร้านอาหารในเอกสารเป็นตัวอย่างสมมติ
 - ไม่ได้ครอบคลุมเรื่องภาษีและกฎหมายเฉพาะ ร้านควรปรึกษาผู้ทำบัญชีหรือผู้เชี่ยวชาญของตัวเอง
+- [[2026-12-14-probabilistic-ai-deterministic-world]] — AI เสนอ กติกาตัดสิน บัญชีไม่แก้ทับ
 
 ## ภาคผนวก
 
@@ -308,3 +311,4 @@ R = ลงมือทำ · A = ตัดสินและรับผิด�
 - [ERPNext](https://erpnext.com/) และ [Odoo](https://www.odoo.com/) — ERP โอเพนซอร์สที่เสนอให้ใช้เป็น Core Ledger
 
 TH8 ไม่มีความเกี่ยวข้องทางธุรกิจกับบริษัทหรือผลิตภัณฑ์ที่กล่าวถึง
+- แผนที่ interactive (TH8 theme): [th8-sme-erp-architecture-map.html](../assets/th8-sme-erp-architecture-map.html) · [ลิงก์](https://claude.ai/artifact/W7rE9Uk3tghsKpeqL44ZdL)

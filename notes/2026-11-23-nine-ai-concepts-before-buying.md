@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#ai-adoption, #ai-agents, #vendor-selection, #mcp, #evals]
-related: [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agent-evolution-mcp-api-identity]]
+related: [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-adding-ai-vs-redesigning-workflow]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-08-agent-harness-model-brain-body]], [[2026-12-08-ten-ai-product-decision-frameworks]], [[2026-12-08-nine-ways-grade-ai-agent]], [[2026-12-08-agents-and-skills-desk-shelf]], [[2026-12-08-ai-agent-eight-layer-stack]], [[2026-12-13-hidden-costs-of-ai-eight-layers]], [[2026-12-13-evaluate-ai-tool-eight-gates]]
 ---
 
 # 9 คำที่ต้องรู้ก่อนซื้อหรือใช้ AI — ทุกคำคือการตัดสินใจ
@@ -118,6 +118,13 @@ related: [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-17-ai-a
 - [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]] — 9 คำกระจายอยู่ใน 7 ชั้นและ cross-cutting
 - [[2026-12-02-agentic-harness-case-study]] — harness เป็นหนึ่งในคำที่ต้องเข้าใจก่อนซื้อ
 - [[2026-12-02-agent-evolution-mcp-api-identity]] — MCP, harness, agent loop คือคำที่ต้องรู้ก่อนซื้อ
+- [[2026-12-08-agent-harness-model-brain-body]] — harness เป็นหนึ่งในเก้าคำที่ต้องรู้ก่อนซื้อ ภาพนี้อธิบายข้างใน
+- [[2026-12-08-ten-ai-product-decision-frameworks]] — ศัพท์ AI ที่ผู้บริหารควรรู้ก่อนซื้อ
+- [[2026-12-08-nine-ways-grade-ai-agent]] — Evals, Logs, Tokens คือของที่ต้องถาม vendor หลังซื้อ
+- [[2026-12-08-agents-and-skills-desk-shelf]] — Subagents เป็นหนึ่งในเก้าคำ คลิปนี้บอกว่าเมื่อไรควรใช้
+- [[2026-12-08-ai-agent-eight-layer-stack]] — คำที่ต้องเข้าใจก่อนซื้อ รวม MCP และ guardrails
+- [[2026-12-13-hidden-costs-of-ai-eight-layers]] — Evals, Logs, Tokens ก่อนซื้อ
+- [[2026-12-13-evaluate-ai-tool-eight-gates]] — 9 คำก่อนซื้อ AI
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

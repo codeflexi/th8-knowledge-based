@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<title>Data Engineering บน AWS, Azure, GCP</title>
+<meta name="claude:search" content="data engineering AWS Azure GCP ไทย–อังกฤษ ห้าชั้น ingestion data lake processing warehouse lakehouse serving BI">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Data Engineering Architecture Across AWS, Azure, and GCP", Abhisek Sahu):
+   canvas white, portrait ~800x1000. title box cream with dark border, two lines; author chip below.
+   header row: 5 coloured pills aligned to 5 columns (Ingestion lavender · Data Lake slate · Processing & Orchestration mauve · Warehouse/Lakehouse lilac · Serving & BI steel-blue).
+   three bands, each: left vertical label strip + logo, 5 columns of white service boxes with 4 arrow gutters.
+     AWS (lavender): r1 Kinesis → … → Flink (dashed); r2 Firehose → S3 → Glue → Redshift → QuickSight; r3 MSK · Glue Data Catalog · EMR → S3 Tables → OpenSearch+DynamoDB; r4 DMS · Athena.
+     Azure (light blue): r1 Event Hubs → … → Stream Analytics (dashed); r2 IoT Hub · ADLS Gen2 → Databricks → Fabric → Power BI; r3 Data Factory → OneLake (zero-copy) · Synapse → Azure SQL+Cosmos DB.
+     GCP (peach): r1 Cloud Run functions → … → Dataflow; r2 Pub/Sub → Cloud Storage → Dataproc → BigQuery (spans r1–r3) → Looker/Data Studio; r3 Datastream · BigLake (zero-copy) → serving DBs.
+   legend row: solid = batch / standard flow · dashed = streaming / real-time · dotted with dot = zero-copy / optional.
+   edges simplified to straight gutter arrows per row (source has elbows and long bypass lines). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+:root { --bg:#ffffff; --ink:#121212; --muted:#5b5b5b; --cream:#fafafa;
+  --p1:#f4f4f5; --p2:#e2e2e2; --p3:#fdeced; --p4:#f4f4f5; --p5:#e2e2e2;
+  --aws:#f4f4f5; --aws-s:#e2e2e2; --az:#fafafa; --az-s:#e2e2e2; --gcp:#fbf1e1; --gcp-s:#f3dfbf;
+  --node:#ffffff; --edge:#e2e2e2; --ia:#121212; --iz:#55595f; --ig:#b26a00;
+  --ln:#121212; --st:#55595f; --gl:#b26a00; --err:#d7262e; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1260px; gap: 12px; }
+/* title */
+.ttl { justify-self:center; background: var(--cream); border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px 26px 12px; text-align:center; box-shadow: 4px 4px 0 var(--ink); }
+.ttl h1 { font-size: clamp(22px,3.3vw,38px); font-weight: 800; line-height: 1.12; letter-spacing: .01em; }
+.ttl h1 .l2 { display:block; font-size: 1.22em; }
+.ttl h1 .en { font-size: .42em; letter-spacing:0; font-weight:600; margin-top: 4px; }
+.au { justify-self:center; background: var(--ink); color:#ffffff; border-radius: 8px; padding: 2px 10px; font-size: 13px; font-weight:700; display:flex; gap:6px; align-items:center; margin-top: -4px; }
+.au .ms { font-size: 18px; }
+/* shared grid */
+.cols, .band .g { display:grid; grid-template-columns: 64px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); column-gap: 0; }
+.cols .pill { border-radius: 10px; padding: 8px 6px; text-align:center; font-weight:800; font-size: 16px; line-height:1.15; }
+.cols .pill .s { display:block; font-size: 12px; font-weight:500; margin-top: 2px; }
+.cols .pill .en { font-size: 11.5px; font-weight:600; }
+.k1 { grid-column:2; background: var(--p1); } .k2 { grid-column:4; background: var(--p2); } .k3 { grid-column:6; background: var(--p3); } .k4 { grid-column:8; background: var(--p4); } .k5 { grid-column:10; background: var(--p5); }
+.band { border: 1.5px solid var(--edge); border-radius: 14px; background: var(--b); overflow:hidden; }
+.band .g { row-gap: 10px; padding: 12px 12px 12px 0; }
+.aws { --b: var(--aws); --s: var(--aws-s); --ic: var(--ia); } .az { --b: var(--az); --s: var(--az-s); --ic: var(--iz); } .gcp { --b: var(--gcp); --s: var(--gcp-s); --ic: var(--ig); --ln: var(--gl); }
+.lab { grid-column:1; grid-row: 1 / -1; background: var(--s); margin: -12px 10px -12px 0; display:flex; align-items:center; justify-content:center; }
+.lab p { writing-mode: vertical-rl; transform: rotate(180deg); font-weight:800; font-size: 22px; line-height:1.1; text-align:center; }
+.lab p .en { font-size: 13px; font-weight:600; }
+.nd { background: var(--node); border: 1.5px solid var(--edge); border-radius: 9px; padding: 7px 9px; display:grid; grid-template-columns: auto 1fr; gap: 8px; align-items:center; align-self:center; }
+.nd .ms { font-size: 22px; color: var(--ic); }
+.nd b { display:block; font-size: 13.5px; line-height:1.2; }
+.nd .s { display:block; font-size: 11.5px; color: var(--muted); line-height:1.25; }
+.nd .ly { display:none; }
+.nd .tag { margin-top: 3px; }
+.nd .tag.err { color: var(--err); }
+.c1{grid-column:2}.c2{grid-column:4}.c3{grid-column:6}.c4{grid-column:8}.c5{grid-column:10}
+.g1{grid-column:3}.g2{grid-column:5}.g3{grid-column:7}.g4{grid-column:9}
+.r1{grid-row:1}.r2{grid-row:2}.r3{grid-row:3}.r4{grid-row:4}.r13{grid-row:1 / 4}
+.ar, .ps { align-self:center; height:0; border-top: 2px solid var(--ln); position:relative; }
+.ar { margin: 0 5px 0 3px; }
+.ar::after { content:""; position:absolute; right:-3px; top:-7px; border:6px solid transparent; border-left:9px solid var(--ln); border-right:0; }
+.ar.d, .ps.d { border-top-style: dashed; border-top-color: var(--st); } .ar.d::after { border-left-color: var(--st); }
+.ar.z, .ps.z { border-top-style: dotted; border-top-width: 3px; }
+.ar.z::before { content:""; position:absolute; left:-4px; top:-6px; width:9px; height:9px; border-radius:50%; background: var(--ln); }
+/* legend */
+.leg { display:flex; flex-wrap:wrap; gap: 26px; justify-content:center; font-size: 13.5px; font-weight:600; }
+.leg span { display:flex; gap: 8px; align-items:center; }
+.leg i { position:relative; width: 46px; height:0; border-top: 2px solid var(--ln); }
+.leg i::after { content:""; position:absolute; right:-3px; top:-7px; border:6px solid transparent; border-left:9px solid var(--ln); border-right:0; }
+.leg i.d { border-top-style: dashed; } .leg i.z { border-top-style: dotted; border-top-width: 3px; }
+.leg i.s::before, .leg i.z::before { content:""; position:absolute; left:-3px; top:-6px; width:9px; height:9px; border-radius:50%; background: var(--ln); }
+.leg .en-i { font-weight:500; }
+@media (max-width: 1000px) {
+  .cols { display:none; }
+  .band .g { grid-template-columns: minmax(0,1fr); padding: 0 12px 12px; row-gap: 8px; }
+  .band .g > * { grid-column: 1 !important; grid-row: auto !important; }
+  .lab { margin: 0 -12px 4px; padding: 8px; }
+  .lab p { writing-mode: horizontal-tb; transform:none; font-size: 20px; }
+  .ar, .ps { display:none; }
+  .nd .ly { display:block; font-size: 11px; font-weight:700; color: var(--muted); text-transform: uppercase; letter-spacing:.04em; grid-column: 1 / -1; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.k3 { border: 2px solid #d7262e }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="ttl"><h1>สถาปัตยกรรม DATA ENGINEERING <span class="l2">บน AWS, AZURE และ GCP</span><span class="en">Data Engineering Architecture Across AWS, Azure, and GCP</span></h1></header>
+<p class="au"><span class="ms" aria-hidden="true">account_circle</span>Abhisek Sahu</p>
+
+<div class="cols">
+  <p class="pill k1">รับข้อมูลเข้า<span class="en">Ingestion</span><span class="s">stream &amp; batch</span></p>
+  <p class="pill k2">Data Lake<span class="en">ที่เก็บข้อมูลดิบ</span><span class="s">stream &amp; batch</span></p>
+  <p class="pill k3">ประมวลผลและจัดลำดับงาน<span class="en">Processing &amp; Orchestration</span><span class="s">แปลง · ตั้งเวลา · transform &amp; schedule</span></p>
+  <p class="pill k4">Warehouse / Lakehouse<span class="en">คลังวิเคราะห์ · analytical store</span></p>
+  <p class="pill k5">ให้บริการและ BI<span class="en">Serving &amp; BI</span><span class="s">BI + ฐานข้อมูลสำหรับแอป</span></p>
+</div>
+
+<!-- AWS -->
+<section class="band aws"><div class="g">
+  <div class="lab"><p>AWS<span class="en">Amazon</span></p></div>
+  <div class="nd c1 r1"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">stream</span><p><b>Kinesis Data Streams</b><span class="s">สตรีมข้อมูล · streaming</span></p></div>
+  <div class="nd c1 r2"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">move_down</span><p><b>Amazon Data Firehose</b><span class="s">ส่งสตรีมลงที่เก็บ · delivery</span></p></div>
+  <div class="nd c1 r3"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">hub</span><p><b>Amazon MSK</b><span class="s">Kafka แบบจัดการให้ · managed Kafka</span></p></div>
+  <div class="nd c1 r4"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">sync_alt</span><p><b>AWS DMS</b><span class="s">ดึงการเปลี่ยนแปลง · CDC</span></p></div>
+  <div class="nd c2 r2"><span class="ly">Data Lake</span><span class="ms" aria-hidden="true">inventory_2</span><p><b>Amazon S3</b><span class="s">data lake</span></p></div>
+  <div class="nd c2 r3"><span class="ly">Data Lake</span><span class="ms" aria-hidden="true">menu_book</span><p><b>Glue Data Catalog</b><span class="s">ทะเบียนข้อมูล · metadata</span></p></div>
+  <div class="nd c3 r1"><span class="ly">Processing</span><span class="ms" aria-hidden="true">bolt</span><p><b>Managed Service for Apache Flink</b><span class="s">ประมวลผลสตรีม · streaming</span></p></div>
+  <div class="nd c3 r2"><span class="ly">Processing</span><span class="ms" aria-hidden="true">build</span><p><b>AWS Glue</b><span class="s">ETL</span></p></div>
+  <div class="nd c3 r3"><span class="ly">Processing</span><span class="ms" aria-hidden="true">memory</span><p><b>Amazon EMR</b><span class="s">Spark</span></p></div>
+  <div class="nd c4 r2"><span class="ly">Warehouse / Lakehouse</span><span class="ms" aria-hidden="true">warehouse</span><p><b>Amazon Redshift</b><span class="s">คลังข้อมูล · warehouse</span></p></div>
+  <div class="nd c4 r3"><span class="ly">Warehouse / Lakehouse</span><span class="ms" aria-hidden="true">table_chart</span><p><b>S3 Tables</b><span class="s">Iceberg</span></p></div>
+  <div class="nd c4 r4"><span class="ly">Warehouse / Lakehouse</span><span class="ms" aria-hidden="true">search</span><p><b>Amazon Athena</b><span class="s">query บน lake</span></p></div>
+  <div class="nd c5 r2"><span class="ly">Serving &amp; BI</span><span class="ms" aria-hidden="true">bar_chart</span><p><b>Amazon QuickSight</b><span class="s">BI</span></p></div>
+  <div class="nd c5 r3"><span class="ly">Serving &amp; BI</span><span class="ms" aria-hidden="true">dns</span><p><b>OpenSearch + DynamoDB</b><span class="s">ให้บริการแอป · serving</span></p></div>
+  <span class="ar d g1 r1"></span><span class="ps d c2 r1"></span><span class="ar d g2 r1"></span>
+  <span class="ar g1 r2"></span><span class="ar g2 r2"></span><span class="ar g3 r2"></span><span class="ar g4 r2"></span>
+  <span class="ar d g1 r3"></span><span class="ar g3 r3"></span><span class="ar d g4 r3"></span>
+  <span class="ar g1 r4"></span><span class="ps c2 r4"></span><span class="ps g2 r4"></span><span class="ps c3 r4"></span><span class="ar g3 r4"></span><span class="ar g4 r4"></span>
+</div></section>
+
+<!-- Azure -->
+<section class="band az"><div class="g">
+  <div class="lab"><p>Azure<span class="en">Microsoft</span></p></div>
+  <div class="nd c1 r1"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">stream</span><p><b>Azure Event Hubs</b><span class="s">สตรีมข้อมูล · streaming</span></p></div>
+  <div class="nd c1 r2"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">sensors</span><p><b>Azure IoT Hub</b><span class="s">ข้อมูลอุปกรณ์ · IoT</span></p></div>
+  <div class="nd c1 r3"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">factory</span><p><b>Azure Data Factory</b><span class="s">ดึงข้อมูล + CDC · ingest + CDC</span></p></div>
+  <div class="nd c2 r2"><span class="ly">Data Lake</span><span class="ms" aria-hidden="true">inventory_2</span><p><b>Data Lake Storage Gen2</b><span class="s">shortcut แบบไม่คัดลอก · zero-copy shortcut</span></p></div>
+  <div class="nd c2 r3"><span class="ly">Data Lake</span><span class="ms" aria-hidden="true">water</span><p><b>OneLake</b><span class="s">Fabric</span></p></div>
+  <div class="nd c3 r1"><span class="ly">Processing</span><span class="ms" aria-hidden="true">bolt</span><p><b>Stream Analytics</b><span class="s">ประมวลผลสตรีม · streaming</span></p></div>
+  <div class="nd c3 r2"><span class="ly">Processing</span><span class="ms" aria-hidden="true">memory</span><p><b>Azure Databricks</b><span class="s">Spark</span></p></div>
+  <div class="nd c4 r2"><span class="ly">Warehouse / Lakehouse</span><span class="ms" aria-hidden="true">layers</span><p><b>Microsoft Fabric</b><span class="s">Eventhouse · Lakehouse WH</span></p></div>
+  <div class="nd c4 r3"><span class="ly">Warehouse / Lakehouse</span><span class="ms" aria-hidden="true">warehouse</span><p><b>Azure Synapse Analytics</b><span class="s">คลังข้อมูล · warehouse</span></p></div>
+  <div class="nd c5 r2"><span class="ly">Serving &amp; BI</span><span class="ms" aria-hidden="true">bar_chart</span><p><b>Microsoft Power BI</b><span class="s">BI</span></p></div>
+  <div class="nd c5 r3"><span class="ly">Serving &amp; BI</span><span class="ms" aria-hidden="true">dns</span><p><b>Azure SQL + Cosmos DB</b><span class="s">ให้บริการแอป · serving</span></p></div>
+  <span class="ar d g1 r1"></span><span class="ps d c2 r1"></span><span class="ar d g2 r1"></span>
+  <span class="ar d g1 r2"></span><span class="ar g2 r2"></span><span class="ar g3 r2"></span><span class="ar g4 r2"></span>
+  <span class="ar g1 r3"></span><span class="ar z g2 r3"></span><span class="ps z c3 r3"></span><span class="ar z g3 r3"></span><span class="ar d g4 r3"></span>
+</div></section>
+
+<!-- GCP -->
+<section class="band gcp"><div class="g">
+  <div class="lab"><p>GCP<span class="en">Google</span></p></div>
+  <div class="nd c1 r1"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">function</span><p><b>Cloud Run functions</b><span class="s">โค้ดรับข้อมูล · event code</span></p></div>
+  <div class="nd c1 r2"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">hub</span><p><b>Pub/Sub</b><span class="s">สตรีมข้อมูล · messaging</span></p></div>
+  <div class="nd c1 r3"><span class="ly">Ingestion</span><span class="ms" aria-hidden="true">sync_alt</span><p><b>Datastream</b><span class="s">ดึงการเปลี่ยนแปลง · CDC</span></p></div>
+  <div class="nd c2 r2"><span class="ly">Data Lake</span><span class="ms" aria-hidden="true">inventory_2</span><p><b>Cloud Storage</b><span class="s">data lake</span></p></div>
+  <div class="nd c2 r3"><span class="ly">Data Lake</span><span class="ms" aria-hidden="true">table_chart</span><p><b>BigLake</b><span class="s">ชั้นตาราง · table layer</span></p></div>
+  <div class="nd c3 r1"><span class="ly">Processing</span><span class="ms" aria-hidden="true">bolt</span><p><b>Dataflow</b><span class="s">Apache Beam</span></p></div>
+  <div class="nd c3 r2"><span class="ly">Processing</span><span class="ms" aria-hidden="true">memory</span><p><b>Dataproc</b><span class="s">Spark</span></p></div>
+  <div class="nd c4 r13"><span class="ly">Warehouse / Lakehouse</span><span class="ms" aria-hidden="true">warehouse</span><p><b>BigQuery</b><span class="s">คลังข้อมูลไม่ต้องดูแลเครื่อง · serverless WH</span></p></div>
+  <div class="nd c5 r2"><span class="ly">Serving &amp; BI</span><span class="ms" aria-hidden="true">bar_chart</span><p><b>Looker / Data Studio</b><span class="s">BI</span></p></div>
+  <div class="nd c5 r3"><span class="ly">Serving &amp; BI</span><span class="ms" aria-hidden="true">dns</span><p><b>OpenSearch + DynamoDB</b><span class="tag err">ในภาพต้นฉบับ · เป็นบริการ AWS</span><span class="s">Bigtable + Spanner + Cloud SQL</span></p></div>
+  <span class="ar g1 r1"></span><span class="ps c2 r1"></span><span class="ar g2 r1"></span><span class="ar g3 r1"></span>
+  <span class="ar g1 r2"></span><span class="ar g2 r2"></span><span class="ar g3 r2"></span><span class="ar g4 r2"></span>
+  <span class="ar d g1 r3"></span><span class="ar z g2 r3"></span><span class="ps z c3 r3"></span><span class="ar z g3 r3"></span><span class="ar d g4 r3"></span>
+</div></section>
+
+<div class="leg">
+  <span><i class="s"></i>batch / ไหลปกติ <span class="en-i">· standard flow</span></span>
+  <span><i class="d"></i>streaming / เรียลไทม์ <span class="en-i">· real-time</span></span>
+  <span><i class="z"></i>zero-copy / ไม่บังคับ <span class="en-i">· optional</span></span>
+</div>
+
+ <div class="th8cta"><div><b>แพลตฟอร์มข้อมูลของคุณ แต่ละชั้นใช้บริการอะไร และเส้นไหนเป็นสตรีมจริง ๆ?</b><small>เริ่มด้วยกัน: วาดห้าชั้นของแพลตฟอร์มที่ใช้อยู่ พร้อมชื่อบริการจริงหนึ่งหน้า · Map your own five layers on one page</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "Data Engineering Architecture Across AWS, Azure, and GCP" โดย Abhisek Sahu · เส้นเชื่อมทำแบบย่อเป็นลูกศรตรงต่อแถว · ไม่ได้ใส่โลโก้คลาวด์ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Abhisek Sahu</p>
+</main>

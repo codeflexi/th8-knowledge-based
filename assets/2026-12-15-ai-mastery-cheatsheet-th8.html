@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Mastery Cheatsheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: blueprint background (blue with grid lines). Top: white title box + subtitle. Mind map: centre circle "AI Mastery"; top = Machine Learning hub with Learning types (Supervised · Unsupervised leaves, left) and Model evaluation (Classification · Regression leaves, right) + Generalization; left = Math & Data (Math · Statistics · Data prep · Optimization); right = Deep Learning (Architectures · Training); bottom = GenAI & LLMs with 7 branches. Badge CrackML Academy near centre. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background-color:#ffffff; background-image:linear-gradient(#f0f0f0 1px, transparent 1px), linear-gradient(90deg, #f0f0f0 1px, transparent 1px); background-size:28px 28px; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px 14px 30px; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:16px; max-width:1240px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; color:#121212; opacity:.85; }
+.tbox { background:#ffffff; border-radius:12px; padding:12px 16px; text-align:center; }
+.t1 { font-size:40px; font-weight:900; color:#d7262e; letter-spacing:.02em; } .t1 .en { font-size:.42em; color:#121212; }
+.t2 { text-align:center; color:#121212; font-weight:700; font-size:16px; } .t2 .en { font-size:.8em; }
+.hub { background:#121212; color:#ffffff; border:1.5px solid #e2e2e2; border-radius:8px; padding:8px 12px; font-weight:800; font-size:17px; text-align:center; } .hub .en { font-size:11.5px; font-weight:500; }
+.sub { background:#f4f4f5; border:1.5px solid #e2e2e2; border-radius:8px; padding:6px 10px; font-weight:800; font-size:15px; text-align:center; } .sub .en { font-size:11px; font-weight:500; }
+.lf { display:grid; gap:6px; } .lf p { background:#ffffff; border-radius:6px; padding:5px 8px; font-size:12.5px; text-align:center; } .lf p .en { font-size:10.5px; }
+.grp { display:grid; gap:8px; align-content:start; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.map { display:grid; grid-template-columns: minmax(0,1fr) 280px minmax(0,1fr); gap:16px; align-items:center; }
+.top { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:16px; }
+.core { width:240px; height:240px; margin:0 auto; border-radius:50%; background:#ffffff; border:6px solid #d7262e; display:grid; place-content:center; text-align:center; gap:4px; }
+.core .ms { font-size:46px; color:#d7262e; margin:0 auto; } .core b { font-size:34px; color:#121212; line-height:1.05; } .core .en { font-size:12px; }
+.badge { background:#ffffff; border:1.5px solid #e2e2e2; border-radius:6px; font-size:11px; font-weight:700; padding:3px 8px; justify-self:center; }
+.vl { width:2px; height:22px; background:#e2e2e2; margin:0 auto; }
+.gen { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.gen2 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+@media (max-width:1000px) { .map, .top, .gen, .gen2 { grid-template-columns:minmax(0,1fr); } .core { width:200px; height:200px; } .vl { display:none; } .t1 { font-size:28px; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<div class="tbox"><h1 class="t1">AI Mastery Cheatsheet<span class="en">แผนที่ความรู้ AI ฉบับย่อ · AI Mastery Cheatsheet</span></h1></div>
+<p class="t2">แนวคิด ML, deep learning และ GenAI ที่การสัมภาษณ์ทุกที่คาดหวังให้รู้<span class="en">The ML, deep learning and GenAI concepts every interview expects you to know</span></p>
+
+<div class="top">
+  <section class="grp"><div class="two">
+    <div class="grp"><div class="lf"><p>Linear, logistic reg.<span class="en">Linear, logistic reg.</span></p><p>Decision trees, KNN<span class="en">Decision trees, KNN</span></p><p>Random forest, XGBoost<span class="en">Random forest, XGBoost</span></p><p>SVM, Naive Bayes<span class="en">SVM, Naive Bayes</span></p></div><p class="sub">เรียนแบบมีเฉลย<span class="en">Supervised</span></p></div>
+    <div class="grp"><div class="lf"><p>k-means, DBSCAN<span class="en">k-means, DBSCAN</span></p><p>จัดกลุ่มแบบลำดับชั้น<span class="en">Hierarchical clustering</span></p><p>PCA, SVD<span class="en">PCA, SVD</span></p><p>t-SNE, UMAP<span class="en">t-SNE, UMAP</span></p></div><p class="sub">เรียนแบบไม่มีเฉลย<span class="en">Unsupervised</span></p></div>
+  </div><p class="sub">ประเภทการเรียนรู้<span class="en">Learning types</span></p></section>
+  <section class="grp"><div class="two">
+    <div class="grp"><div class="lf"><p>Precision, Recall<span class="en">Precision, Recall</span></p><p>F1 score<span class="en">F1 score</span></p><p>ROC-AUC<span class="en">ROC-AUC</span></p><p>Confusion matrix<span class="en">Confusion matrix</span></p></div><p class="sub">จำแนกประเภท<span class="en">Classification</span></p></div>
+    <div class="grp"><div class="lf"><p>MAE, RMSE<span class="en">MAE, RMSE</span></p><p>R² score<span class="en">R² score</span></p><p>MAPE<span class="en">MAPE</span></p><p>กราฟ residual<span class="en">Residual plots</span></p></div><p class="sub">ทำนายค่าตัวเลข<span class="en">Regression</span></p></div>
+  </div><p class="sub">วัดผลโมเดล<span class="en">Model evaluation</span></p></section>
+</div>
+<div class="map">
+  <div></div>
+  <p class="hub">Machine Learning<span class="en">การเรียนรู้ของเครื่อง · Machine Learning</span></p>
+  <section class="grp"><p class="sub">ใช้ได้กับข้อมูลใหม่<span class="en">Generalization</span></p><div class="lf"><p>Bias-variance<span class="en">Bias-variance</span></p><p>Regularization<span class="en">Regularization</span></p><p>Cross-validation<span class="en">Cross-validation</span></p></div></section>
+</div>
+<div class="vl"></div>
+<div class="map">
+  <section class="grp"><p class="hub">คณิตและข้อมูล<span class="en">Math &amp; Data</span></p><div class="two">
+    <div class="grp"><p class="sub">คณิต<span class="en">Math</span></p><div class="lf"><p>เวกเตอร์และเมทริกซ์<span class="en">Vectors &amp; matrices</span></p><p>Eigenvalues, SVD<span class="en">Eigenvalues, SVD</span></p><p>อนุพันธ์, chain rule<span class="en">Derivatives, chain rule</span></p><p>ความน่าจะเป็น, Bayes<span class="en">Probability, Bayes' theorem</span></p></div></div>
+    <div class="grp"><p class="sub">สถิติ<span class="en">Statistics</span></p><div class="lf"><p>การแจกแจง, CLT, ทดสอบสมมติฐาน, p-value<span class="en">Distributions, CLT, hypothesis tests, p-values</span></p></div></div>
+    <div class="grp"><p class="sub">เตรียมข้อมูล<span class="en">Data prep</span></p><div class="lf"><p>ค่าว่าง · scaling, encoding · ข้อมูลรั่ว<span class="en">Missing values · Scaling, encoding · Data leakage</span></p></div></div>
+    <div class="grp"><p class="sub">หาค่าที่ดีที่สุด<span class="en">Optimization</span></p><div class="lf"><p>Gradient descent · SGD, Adam · MSE, cross-entropy<span class="en">Gradient descent · SGD, Adam · MSE, cross-entropy</span></p></div></div>
+  </div></section>
+  <div class="grp"><div class="core"><span class="ms" aria-hidden="true">settings_suggest</span><b>AI<br>Mastery</b><span class="en">เชี่ยวชาญ AI</span></div><p class="badge">CrackML Academy</p></div>
+  <section class="grp"><p class="hub">Deep Learning<span class="en">การเรียนรู้เชิงลึก · Deep Learning</span></p><div class="two">
+    <div class="grp"><p class="sub">สถาปัตยกรรม<span class="en">Architectures</span></p><div class="lf"><p>CNN · RNN, LSTM<span class="en">CNN · RNN, LSTM</span></p><p>Transformer · Diffusion<span class="en">Transformer · Diffusion</span></p></div></div>
+    <div class="grp"><p class="sub">การฝึกโมเดล<span class="en">Training</span></p><div class="lf"><p>Backprop · ReLU, softmax · Vanishing gradients<span class="en">Backprop · ReLU, softmax · Vanishing gradients</span></p><p>Dropout · Batch / LayerNorm · Early stopping<span class="en">Dropout · Batch / LayerNorm · Early stopping</span></p></div></div>
+  </div></section>
+</div>
+<div class="vl"></div>
+<p class="hub" style="max-width:320px;justify-self:center;width:100%">GenAI และ LLM<span class="en">GenAI &amp; LLMs</span></p>
+<div class="gen">
+  <section class="grp"><p class="sub">Token และ embedding<span class="en">Tokens &amp; embeddings</span></p></section>
+  <section class="grp"><p class="sub">การเขียน prompt<span class="en">Prompting</span></p><div class="lf"><p>Few-shot · Chain-of-thought<span class="en">Few-shot · Chain-of-thought</span></p></div></section>
+  <section class="grp"><p class="sub">RAG<span class="en">RAG</span></p><div class="lf"><p>แบ่งชิ้น · ค้นเวกเตอร์ · จัดอันดับใหม่<span class="en">Chunking · Vector search · Reranking</span></p></div></section>
+  <section class="grp"><p class="sub">Attention และ context<span class="en">Attention &amp; context</span></p></section>
+</div>
+<div class="gen2">
+  <section class="grp"><p class="sub">Agent<span class="en">Agents</span></p><div class="lf"><p>เรียกเครื่องมือ · MCP · ความจำและการวางแผน<span class="en">Tool calling · MCP · Memory &amp; planning</span></p></div></section>
+  <section class="grp"><p class="sub">Fine-tuning<span class="en">Fine-tuning</span></p><div class="lf"><p>LoRA, QLoRA · RLHF, DPO<span class="en">LoRA, QLoRA · RLHF, DPO</span></p></div></section>
+  <section class="grp"><p class="sub">MLOps และ deploy<span class="en">MLOps &amp; deploy</span></p><div class="lf"><p>Model registry · LLM evals · เฝ้าดู drift<span class="en">Model registry · LLM evals · Drift monitoring</span></p></div></section>
+</div>
+ <div class="th8cta"><div><b>ทีมคุณอธิบายได้ไหมว่าโมเดลที่ใช้อยู่ วัดผลด้วยตัวชี้วัดอะไร และทำไม?</b><small>เริ่มด้วยกัน: ไล่หนึ่งโมเดลจากข้อมูลถึงตัวชี้วัด · Trace one model from data to metric</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “AI Mastery Cheatsheet” · ป้าย CrackML Academy ในภาพ · ใช้ไอคอนทั่วไป<span class="en">Thai version following the layout of “AI Mastery Cheatsheet” · CrackML Academy badge in the source · generic icons</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ CrackML Academy</p>
+</main>
+
+</body>
+</html>

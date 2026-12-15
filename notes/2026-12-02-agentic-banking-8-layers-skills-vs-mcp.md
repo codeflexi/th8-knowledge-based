@@ -5,7 +5,7 @@ source_date: unknown (ราวปลายปี 2026)
 captured: 2026-12-02
 type: infographic
 tags: [#agentic-AI, #banking, #architecture, #MCP, #agent-skills, #model-risk]
-related: [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-11-how-a-bank-works-interview]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-core-banking-to-ai-first-banking]]
+related: [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-11-18-claude-ai-operating-system]], [[2026-11-11-how-a-bank-works-interview]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-08-agents-and-skills-desk-shelf]]
 ---
 
 # สถาปัตยกรรม agent ในธนาคาร 8 ชั้น และ Agent Skills ต่างจาก MCP อย่างไร
@@ -109,6 +109,7 @@ related: [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-16-ai-agent-
 - [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — gateway และเสา governance ในธนาคาร
 - [[2026-12-03-ai-native-enterprise-h2l-ontology]] — Skills สอนวิธีทำ MCP เชื่อมระบบ ตรงกับชั้น orchestration ในภาพ
 - [[2026-12-03-core-banking-to-ai-first-banking]] — แปดชั้นของ agent ในธนาคาร ภาพนี้เพิ่มมุมเส้นทางจาก core เดิมไปถึงชั้นนั้น
+- [[2026-12-08-agents-and-skills-desk-shelf]] — skill สอนวิธีทำ ส่วน MCP เชื่อมระบบ ซึ่งคลิปนี้ไม่ได้แยก
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

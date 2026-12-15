@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI agent ไม่ได้ autonomous แต่ไม่มีใครคุม</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Your AI Agent Is Not Autonomous. It's Uncontrolled." by Suhruth Dantu): portrait 800x1000 pale blue;
+   navy title banner with orange last word; subtitle; framed "Enterprise Agentic AI Architecture": five resource boxes -> navy Control Plane bar -> five coloured agent boxes, orange feedback loop on the right with "AI Agents" tag;
+   navy band "7 Production-Grade Capabilities" + seven coloured cards; bottom three panels Why It Matters (checks) | Pharma R&D example (three agents with arrows + note) | Key Takeaway (trophy, orange header);
+   footer bar with author name (LinkedIn logo NOT reproduced). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#efefef; --ink:#121212; --mut:#5b5b5b; --line:#e2e2e2; --nv:#121212; --or:#d7262e; --blt:#f4f4f5; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1100px; gap: 12px; }
+.hd { background: var(--nv); color: #ffffff; text-align: center; border-radius: 12px; padding: 14px; } .hd h1 { font-size: clamp(26px,4vw,46px); font-weight: 900; color: #ffffff; line-height: 1.12; } .hd h1 em { color: var(--or); font-style: normal; } .hd h1 .en { display: block; font-size: .42em; color: #dcdcdc; }
+.sb { text-align: center; font-size: 19px; font-weight: 800; border-bottom: 2px solid var(--or); padding-bottom: 8px; } .sb .en { font-size: 13px; }
+.fr { background: #ffffff; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 10px; position: relative; }
+.fr h2, .bd { justify-self: center; background: var(--nv); color: #ffffff; border-radius: 999px; padding: 4px 18px; font-size: 17px; text-align: center; } .fr h2 .en, .bd .en { font-size: 11px; color: #dcdcdc; }
+.r5 { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; }
+.tb, .ag { margin: 0; display: grid; justify-items: center; text-align: center; border-radius: 8px; padding: 8px 4px; font-weight: 700; font-size: 13.5px; } .tb { background: var(--blt); border: 1px solid var(--line); } .tb .ms { color: #3a3a3a; font-size: 28px; } .tb small, .ag small { font-weight: 500; font-size: 10.5px; color: var(--mut); }
+.ag { background: color-mix(in srgb, var(--k) 14%, white); border: 1px solid color-mix(in srgb, var(--k) 40%, white); } .ag .ms { color: var(--k); font-size: 28px; }
+.cpb { background: var(--nv); color: #ffffff; border-radius: 10px; padding: 10px; display: flex; gap: 14px; justify-content: center; align-items: center; margin-right: 110px; } .cpb .ms { font-size: 40px; color: #ffffff; } .cpb b { font-size: 28px; display: block; } .cpb small { color: #dcdcdc; font-size: 12.5px; }
+.lp { position: absolute; right: 12px; top: 175px; bottom: 56px; width: 92px; border: 3px solid var(--or); border-left: 0; border-radius: 0 14px 14px 0; display: grid; place-items: center; } .lp span { background: #fdeced; border: 1.5px solid var(--or); border-radius: 8px; padding: 6px; font-weight: 800; font-size: 13px; text-align: center; margin-left: 30px; }
+.fb { justify-self: center; background: var(--blt); border: 1px solid var(--line); border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 13px; }
+.agr { margin-right: 110px; }
+.bd { border-radius: 10px; width: 100%; font-weight: 800; } .bd em { color: var(--or); font-style: normal; font-size: 1.2em; }
+.r7 { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 6px; }
+.cp { background: color-mix(in srgb, var(--k) 10%, white); border: 1.5px solid color-mix(in srgb, var(--k) 40%, white); border-radius: 8px; padding: 8px 4px; display: grid; justify-items: center; text-align: center; gap: 4px; font-size: 12px; } .cp .nb { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--k); color: #ffffff; font-weight: 800; } .cp b { font-size: 12.5px; } .cp .en { display: block; font-size: 10.5px; font-weight: 500; color: var(--mut); } .cp .ms { font-size: 32px; color: var(--k); }
+.r3 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr); gap: 10px; }
+.pn { background: #ffffff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; font-size: 13px; } .pn h3 { font-size: 17px; color: var(--nv); margin-bottom: 6px; } .pn h3 .en { font-size: 11px; color: var(--mut); display: block; font-weight: 500; }
+.pn ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; } .pn li::before { content: "✓"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; background: #2f6b4f; color: #ffffff; font-size: 11px; margin-right: 6px; }
+.exr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; } .ex { margin: 0; display: grid; justify-items: center; text-align: center; font-size: 12px; } .ex .ms { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--blt); color: #3a3a3a; font-size: 26px; } .ex small { color: var(--mut); }
+.nt { background: var(--blt); border-radius: 6px; padding: 6px; text-align: center; font-weight: 700; margin-top: 8px; }
+.kt { border-color: var(--or); background: #fdf5f5; } .kt h3 { background: var(--or); color: #ffffff; border-radius: 6px; padding: 4px; text-align: center; } .kt .ms { font-size: 40px; color: #b8901f; display: block; text-align: center; } .kt p { margin: 0 0 6px; font-weight: 600; }
+.au { background: var(--nv); color: #ffffff; border-radius: 10px; padding: 10px 16px; display: flex; gap: 16px; align-items: center; justify-content: center; } .au b { font-size: 20px; } .au i { color: #dcdcdc; }
+.credit { color: var(--mut); text-align: center; }
+@media (max-width: 900px) { .r5, .r3 { grid-template-columns: minmax(0,1fr); } .r7 { grid-template-columns: repeat(2,minmax(0,1fr)); } .cpb, .agr { margin-right: 0; } .lp { display: none; } .au { flex-direction: column; gap: 4px; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>AI agent ของคุณไม่ได้ autonomous <em>แต่ไม่มีใครคุม</em><span class="en">Your AI Agent Is Not Autonomous. It's Uncontrolled.</span></h1></header>
+<p class="sb">control plane ที่ขาดหายไป เบื้องหลัง agentic AI ระดับ production<span class="en"> · The missing control plane behind production-grade Agentic AI.</span></p>
+<section class="fr"><h2>สถาปัตยกรรม Agentic AI ขององค์กร<span class="en"> · Enterprise Agentic AI Architecture</span></h2>
+<div class="r5"><p class="tb"><span class="ms" aria-hidden="true">database</span>ข้อมูลองค์กร<span class="en">Enterprise Data</span><small>Enterprise Data</small></p><p class="tb"><span class="ms" aria-hidden="true">work</span>เครื่องมือธุรกิจ<span class="en">Business Tools</span><small>Business Tools</small></p><p class="tb"><span class="ms" aria-hidden="true">cloud</span>API และบริการ<span class="en">APIs & Services</span><small>APIs & Services</small></p><p class="tb"><span class="ms" aria-hidden="true">groups</span>ผู้ใช้และหน่วยงาน<span class="en">Users & Departments</span><small>Users & Departments</small></p><p class="tb"><span class="ms" aria-hidden="true">description</span>ฐานความรู้<span class="en">Knowledge Bases</span><small>Knowledge Bases</small></p></div>
+<div class="cpb"><span class="ms" aria-hidden="true">verified_user</span><p><b>Control Plane</b><small>กำกับ • เฝ้าดู • บังคับใช้ • กำกับในระดับใหญ่ · Govern • Monitor • Enforce • Govern at Scale</small></p></div>
+<div class="r5 agr"><p class="ag" style="--k:#2f6b4f"><span class="ms" aria-hidden="true">shopping_cart</span>Agent ขาย<span class="en">Sales Agent</span><small>Sales Agent</small></p><p class="ag" style="--k:#55595f"><span class="ms" aria-hidden="true">search</span>Agent วิจัย<span class="en">Research Agent</span><small>Research Agent</small></p><p class="ag" style="--k:#3d7a5c"><span class="ms" aria-hidden="true">bar_chart</span>Agent วิเคราะห์<span class="en">Analytics Agent</span><small>Analytics Agent</small></p><p class="ag" style="--k:#6b7280"><span class="ms" aria-hidden="true">settings</span>Agent ปฏิบัติการ<span class="en">Operations Agent</span><small>Operations Agent</small></p><p class="ag" style="--k:#55595f"><span class="ms" aria-hidden="true">support_agent</span>Agent บริการ<span class="en">Support Agent</span><small>Support Agent</small></p></div>
+<p class="fb">ป้อนกลับและปรับปรุงต่อเนื่อง · Feedback & Continuous Improvement</p>
+<div class="lp"><span>AI Agents</span></div></section>
+<p class="bd"><em>7</em> ความสามารถระดับ production สำหรับ Agentic AI<span class="en"> · 7 Production-Grade Capabilities for Agentic AI</span></p>
+<div class="r7"><div class="cp" style="--k:#3a3a3a"><span class="nb">1</span><b>Agent Identity<span class="en">ตัวตนของ agent<span class="en">Agent Identity</span></span></b><span class="ms" aria-hidden="true">badge</span><small>identity เจ้าของ และสิทธิ์ ที่ไม่ซ้ำ<span class="en">Unique identity, ownership & permissions.</span></small></div><div class="cp" style="--k:#2f6b4f"><span class="nb">2</span><b>Policy Enforcement<span class="en">บังคับใช้ policy<span class="en">Policy Enforcement</span></span></b><span class="ms" aria-hidden="true">verified_user</span><small>กำหนดว่าทำอะไรได้<span class="en">Define what can be done.</span></small></div><div class="cp" style="--k:#b26a00"><span class="nb">3</span><b>Context Governance<span class="en">คุม context<span class="en">Context Control</span></span></b><span class="ms" aria-hidden="true">database</span><small>คุมการเข้าถึงและขอบเขตข้อมูล<span class="en">Control data access & scope.</span></small></div><div class="cp" style="--k:#6b7280"><span class="nb">4</span><b>Runtime Evaluation<span class="en">ประเมินขณะรัน<span class="en">Runtime Evaluation</span></span></b><span class="ms" aria-hidden="true">monitoring</span><small>ประเมินการตัดสินใจและการกระทำ<span class="en">Assess decisions & actions.</span></small></div><div class="cp" style="--k:#55595f"><span class="nb">5</span><b>Observability & Auditability<span class="en">ติดตามและตรวจสอบ<span class="en">Traceability & Audit</span></span></b><span class="ms" aria-hidden="true">manage_search</span><small>trace ทุกกิจกรรม<span class="en">Trace every activity.</span></small></div><div class="cp" style="--k:#2f6b4f"><span class="nb">6</span><b>Human Approval<span class="en">คนอนุมัติ<span class="en">Human Approval</span></span></b><span class="ms" aria-hidden="true">person_check</span><small>ยืนยันงานผลกระทบสูง<span class="en">Validate high-impact actions.</span></small></div><div class="cp" style="--k:#b26a00"><span class="nb">7</span><b>Cost & Failure Controls<span class="en">คุมงบและความล้มเหลว<span class="en">Cost & Failure Controls</span></span></b><span class="ms" aria-hidden="true">savings</span><small>ตั้งงบ ขีดจำกัด และ kill switch<span class="en">Set budgets, limits & kill switch.</span></small></div></div>
+<div class="r3">
+<section class="pn"><h3>ทำไมสำคัญ?<span class="en">Why It Matters?</span></h3><ul><li>กันการกระทำที่ไม่ตั้งใจและความเสี่ยง compliance<span class="en">Prevents unintended actions and compliance risks</span></li><li>สร้างความเชื่อใจใน AI ขององค์กร<span class="en">Builds trust in enterprise AI</span></li><li>ทำ multi-agent workflow ได้ปลอดภัย<span class="en">Enables safe multi-agent workflows</span></li><li>เปลี่ยน demo ที่น่าทึ่งให้เป็นระบบ production<span class="en">Turns impressive demos into production-ready systems</span></li></ul></section>
+<section class="pn"><h3>ตัวอย่างจริง: งานวิจัยและพัฒนายา<span class="en">Real-World Example: Pharma R&amp;D</span></h3><div class="exr"><p class="ex"><span class="ms" aria-hidden="true">biotech</span><b>Study Agent</b><small>ดึงข้อมูลการศึกษาทางคลินิก<span class="en">Fetch clinical study info</span></small></p><p class="ex"><span class="ms" aria-hidden="true">plagiarism</span><b>Analysis Agent</b><small>ตรวจข้อกำหนด protocol<span class="en">Check protocol requirements</span></small></p><p class="ex"><span class="ms" aria-hidden="true">edit_document</span><b>Authoring Agent</b><small>ร่างแบบประเมิน (มีการอนุมัติ)<span class="en">Prepare assessment (with approvals)</span></small></p></div><p class="nt">ไม่มีการแก้เอกสารที่อยู่ใต้กฎระเบียบโดยลำพัง หากไม่ผ่านการตรวจ<span class="en">No independent changes to regulated documents without validation.</span></p></section>
+<section class="pn kt"><h3>ข้อคิดสำคัญ · Key Takeaway</h3><span class="ms" aria-hidden="true">emoji_events</span><p>อย่าวัดความ mature ของ agent จากจำนวนงานที่ทำได้โดยไม่มีคน<span class="en">Don't measure agentic maturity by how many tasks an agent can execute without humans.</span></p><p>ให้วัดจากความน่าเชื่อถือในการกำกับ อธิบาย และกู้คืนการกระทำของมัน<span class="en">Measure it by how reliably you can govern, explain and recover from its actions.</span></p></section></div>
+<div class="au"><b>Suhruth Dantu</b><i>Engineering Agentic AI for an Enterprise-Ready Future</i></div>
+ <div class="th8cta"><div><b>agent หรือ automation ที่เราใช้อยู่ ตอบได้ครบไหมว่า ใครอนุญาต ทำอะไรได้ และย้อนดูได้ไหม?</b><small>เริ่มด้วยกัน: ไล่เจ็ดความสามารถของ control plane กับ agent ตัวแรกขององค์กร</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “Your AI Agent Is Not Autonomous. It's Uncontrolled.” โดย Suhruth Dantu · ไม่ได้ทำซ้ำโลโก้ในต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Suhruth Dantu</p>
+</main>
+
+</body>
+</html>

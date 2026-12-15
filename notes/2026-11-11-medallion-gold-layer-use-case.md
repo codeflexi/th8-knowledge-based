@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: infographic
 tags: [#data-architecture, #medallion, #data-modeling, #BI, #enterprise-architecture]
-related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-18-finance-systems-modernization]]
+related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-ai-agent-context-types]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-18-finance-systems-modernization]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-13-gold-is-not-the-finish-line]]
 ---
 
 # Gold layer ต้องนิยามด้วย use case ที่มันรับใช้
@@ -172,6 +172,8 @@ related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-r
 - [[2026-11-17-medallion-architecture-three-infographics]] — Gold ต้องนิยามด้วย use case ซึ่งภาพทั้งสามพูดแค่ "business-ready"
 - [[2026-11-17-gcp-lakehouse-reference-architecture]] — Gold ในภาพนี้ก็นิยามด้วย data product ตาม use case
 - [[2026-11-18-finance-systems-modernization]] — finance data hub คือ gold layer ของข้อมูลการเงิน
+- [[2026-12-08-data-modelling-18-patterns-six-families]] — Gold ต้องนิยามด้วย use case ซึ่งเป็นที่ของ star/OBT
+- [[2026-12-13-gold-is-not-the-finish-line]] — Gold ต้องนิยามด้วย use case
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

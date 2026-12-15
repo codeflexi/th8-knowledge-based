@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What ontologies and graphs give an AI Agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: portrait light. Navy title + orange subtitle. Three columns: left (The idea card; "What the agent asks" with three source cards NVIDIA green / AWS orange / Google blue), centre dashed frame (illustrative tag; AI Agent box purple with question pill; three data chips; Meaning green dashed panel; Facts orange dashed panel; Action blue dashed panel; Grounded answer purple), right (Three sources card; "Where it fits" three cards; peach summary box). Bottom: The Semantic Spine bar Meaning → Facts → Context (dashed grey) → Action with brackets. Connector dots between side cards and panels simplified. Author photo and logos not reproduced. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px max(14px,env(safe-area-inset-right,0px)) 30px max(14px,env(safe-area-inset-left,0px)); }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:12px; max-width:1100px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.t1 { text-align:center; font-size:36px; font-weight:900; color:#121212; } .t1 .en { font-size:.45em; font-weight:700; }
+.t2 { text-align:center; font-size:20px; color:#d7262e; } .t2 .en { font-size:.7em; }
+.cols { display:grid; grid-template-columns: 1fr 2.2fr 1fr; gap:14px; align-items:start; }
+.side { background:#f4f4f5; border-radius:14px; padding:10px; display:grid; gap:10px; }
+.cd { background:#ffffff; border:2px solid #d7262e; border-radius:12px; padding:10px; font-size:13px; } .cd b { display:block; font-size:15px; } .cd b .en { font-size:11.5px; font-weight:600; }
+.cd.g { border-color:#121212; } .cd.o { border-color:#b26a00; } .cd.b { border-color:#55595f; } .cd.pe { background:#fbf1e1; border-color:#fbf1e1; text-align:center; }
+.tag { display:inline-block; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; margin-bottom:6px; background:#f4f4f5; border:1px solid #121212; } .tag .en { display:inline; margin-left:4px; }
+.cd.o .tag { background:#fbf1e1; border-color:#b26a00; } .cd.b .tag { background:#f4f4f5; border-color:#55595f; }
+.hd { font-size:16px; font-weight:800; color:#121212; } .hd .en { font-size:11.5px; font-weight:500; color:#5b5b5b; }
+.ctr { border:2px dashed #e2e2e2; border-radius:14px; padding:12px; display:grid; gap:10px; }
+.ill { justify-self:center; background:#f4f4f5; border-radius:999px; padding:3px 12px; font-size:12px; font-style:italic; } .ill .en { display:inline; margin-left:6px; }
+.ag { justify-self:center; border:2px solid #d7262e; background:#fdeced; border-radius:12px; padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center; }
+.ag b { font-size:22px; } .ag b .en { font-size:11px; } .ag .ic { width:40px; height:40px; border-radius:50%; background:#d7262e; color:#ffffff; display:grid; place-items:center; }
+.q { border:1.5px solid #d7262e; border-radius:8px; background:#ffffff; padding:4px 10px; font-size:13.5px; } .q .en { font-size:11px; }
+.chips { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; } .chip { border:1.5px solid #121212; border-radius:8px; background:#ffffff; padding:4px 10px; font-size:13px; font-weight:600; } .chip .en { display:inline; margin-left:4px; font-size:11px; }
+.cap { text-align:center; font-size:12px; font-style:italic; color:#5b5b5b; } .cap .en { display:inline; margin-left:4px; }
+.pn { border:2px dashed #121212; background:#fafafa; border-radius:12px; padding:10px; display:grid; gap:8px; }
+.pn.o { border-color:#b26a00; background:#fdf8f0; } .pn.b { border-color:#55595f; background:#fafafa; }
+.pt { justify-self:start; border:1.5px solid #121212; background:#f4f4f5; border-radius:999px; padding:3px 12px; font-weight:800; font-size:14px; } .pt .en { display:inline; margin-left:4px; font-size:11px; font-weight:600; }
+.pn.o .pt { border-color:#b26a00; background:#fbf1e1; } .pn.b .pt { border-color:#55595f; background:#f4f4f5; }
+.row { display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; }
+.mono { font-family:ui-monospace,Menlo,monospace; border:1.5px solid #121212; background:#ffffff; border-radius:6px; padding:3px 8px; font-size:12.5px; }
+.core { background:#121212; color:#ffffff; border-radius:10px; padding:6px 16px; font-weight:800; font-size:18px; } .core .en { font-size:11px; }
+.core.o { background:#ffffff; color:#121212; border:2px solid #b26a00; }
+.nd { border:1.5px solid #9a9a9a; background:#ffffff; border-radius:999px; padding:4px 14px; font-size:13px; } .nd .en { display:inline; margin-left:4px; font-size:11px; }
+.std { border:1.5px solid #b26a00; background:#ffffff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; }
+.st { border:1.5px solid #55595f; background:#ffffff; border-radius:8px; padding:5px 8px; font-size:12.5px; text-align:center; } .st .en { font-size:10.5px; }
+.st.on { background:#55595f; color:#ffffff; } .st.on .en { color:#ffffff; }
+.ar { font-weight:900; color:#55595f; }
+.sub { border:1.5px dashed #55595f; border-radius:10px; padding:6px; } .sub > p.cap { margin-bottom:4px; }
+.ans { justify-self:center; border:2px solid #d7262e; border-radius:12px; padding:10px 16px; display:grid; grid-template-columns:40px 1fr; gap:10px; align-items:center; background:#ffffff; } .ans b { font-size:18px; } .ans b .en { font-size:11px; }
+.ans .ms { width:36px; height:36px; border-radius:50%; background:#d7262e; color:#ffffff; display:grid; place-items:center; }
+.src { display:grid; gap:6px; font-size:13px; } .src > span { display:grid; grid-template-columns:24px 1fr; gap:6px; align-items:center; font-weight:700; } .src .en { font-size:11px; font-weight:400; grid-column:2; }
+.pills { display:flex; gap:4px; margin-bottom:6px; } .pills i { font-style:normal; border:1.5px solid #55595f; border-radius:6px; padding:1px 6px; font-size:11.5px; font-weight:700; }
+.spine { border:1.5px solid #e2e2e2; border-radius:14px; padding:12px; display:grid; gap:8px; }
+.sh { justify-self:center; border:2px solid #55595f; border-radius:999px; padding:4px 16px; font-weight:800; font-size:18px; } .sh .en { display:inline; margin-left:6px; font-size:12px; }
+.sp { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:26px; }
+.sb { border:2px solid #121212; background:#f4f4f5; border-radius:8px; padding:8px; text-align:center; font-weight:800; font-size:16px; position:relative; } .sb .en { font-size:11px; font-weight:600; }
+.sb.o { border-color:#b26a00; background:#fbf1e1; } .sb.c { border:2px dashed #9a9a9a; background:#f4f4f5; color:#5b5b5b; } .sb.p { border-color:#d7262e; background:#fdeced; }
+.sb:not(:last-child)::after { content:"→"; position:absolute; right:-21px; top:30%; font-weight:900; }
+.br { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:26px; font-size:12px; font-style:italic; text-align:center; color:#5b5b5b; } .br p { border-top:1.5px solid #9a9a9a; padding-top:4px; } .br .en { display:inline; margin-left:4px; }
+@media (max-width:1000px) { .cols { grid-template-columns: minmax(0,1fr); } .sp, .br { grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; } .sb::after { display:none; } .t1 { font-size:26px; } }
+@media (max-width:560px) { .sp, .br { grid-template-columns: minmax(0,1fr); } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="t1">ontology และกราฟให้อะไรกับ AI agent<span class="en">What ontologies and graphs give an AI Agent</span></h1>
+<p class="t2">บริบทเชิงความหมายจาก NVIDIA, AWS และ Google<span class="en">Semantic context from NVIDIA, AWS and Google</span></p>
+<div class="cols">
+<div class="side">
+<p class="cd"><b>แนวคิด<span class="en">The idea</span></b>agent ทุกตัวอ่านข้อมูลของคุณ · ontology และกราฟตัดสินว่ามันเข้าใจอะไร<span class="en">Every AI Agent reads your data. Ontology and graph decide what it understands.</span></p>
+<p class="hd">agent ถามอะไร<span class="en">What the agent asks — three questions, three answers</span></p>
+<div class="cd g"><p class="tag">NVIDIA Auto Ontology<span class="en">NVIDIA</span></p><b>คำนี้หมายถึงอะไรที่นี่?<span class="en">What does this term mean here?</span></b>จับคู่คำธุรกิจกับคอลัมน์และ SQL attribute ที่ใช้ซ้ำได้<span class="en">Maps business terms to columns and reusable SQL attributes</span></div>
+<div class="cd o"><p class="tag">AWS Context Ontology Accelerator<span class="en">AWS</span></p><b>เชื่อนิยามนี้ข้ามระบบได้ไหม?<span class="en">Can I trust this definition across systems?</span></b>AI ร่าง ผู้เชี่ยวชาญอนุมัติทุกส่วน<span class="en">AI drafts, experts approve every element</span></div>
+<div class="cd b"><p class="tag">Google Procedural Graphs<span class="en">Google</span></p><b>ควรทำอะไรต่อ?<span class="en">What should I do next?</span></b>เปลี่ยนกราฟย่อยใกล้ ๆ เป็นคำใบ้ของขั้นถัดไป<span class="en">Turns the nearby subgraph into a step hint</span></div>
+</div>
+<div class="ctr">
+<p class="ill">ภาพประกอบ: สามแนวทางต่อกันได้อย่างไร<span class="en">Illustrative: how the three approaches could fit together</span></p>
+<div class="ag"><span class="ic"><span class="ms" aria-hidden="true">smart_toy</span></span><b>AI Agent<span class="en">AI Agent</span></b><span class="q">ทำไมรายได้ Q3 ลดลง?<span class="en">Why did Q3 revenue drop?</span></span></div>
+<p class="cap">ข้อมูลองค์กรเข้ามา<span class="en">Enterprise data in</span></p>
+<div class="chips"><span class="chip">ฐานข้อมูล<span class="en">Databases</span></span><span class="chip">Metadata<span class="en">Metadata</span></span><span class="chip">เอกสาร<span class="en">Documents</span></span></div>
+<div class="pn"><p class="pt">ความหมาย<span class="en">Meaning</span></p>
+<div class="row"><span class="mono">orders.amount</span><span class="mono">refunds.amount</span></div>
+<div class="row"><span class="cap">maps_to ↘ ↙ maps_to</span></div>
+<div class="row"><span class="core">Revenue<span class="en">Revenue</span></span><span class="ar">→</span><span class="mono">SQL attribute</span></div>
+<p class="cap">คำเดียว จับคู่กับคอลัมน์ของมัน<span class="en">One term, mapped to its columns</span></p></div>
+<p class="cap">↓ คำเดิม ตอนนี้อนุมัติแล้ว<span class="en">same term, now approved</span></p>
+<div class="pn o"><p class="pt">ข้อเท็จจริง<span class="en">Facts</span></p>
+<p class="cap">อนุมัติก่อน agent ใช้<span class="en">Approved before agents use it</span></p>
+<div class="row"><span class="core o">Revenue<span class="en">Revenue</span></span></div>
+<div class="row"><span class="nd">ลูกค้า<span class="en">Customer</span></span><span class="nd">สินค้า<span class="en">Product</span></span><span class="nd">ภูมิภาค<span class="en">Region</span></span></div>
+<p class="cap">knowledge graph ที่คุณเป็นเจ้าของ<span class="en">Knowledge graph you own</span></p>
+<div class="row"><span class="std">RDF</span><span class="std">OWL 2</span><span class="std">SHACL</span><span class="std">SPARQL</span></div></div>
+<div class="pn b"><p class="pt">การกระทำ<span class="en">Action</span></p>
+<div class="sub"><p class="cap">กราฟย่อย<span class="en">Subgraph</span></p><div class="row"><span class="st">หาตัวชี้วัด<span class="en">Find metric</span></span><span class="ar">→</span><span class="st">ตรวจนิยาม<span class="en">Check definition</span></span><span class="ar">→</span><span class="st on">รัน query<span class="en">Run query</span></span><span class="ar">→</span><span class="st">เทียบไตรมาส<span class="en">Compare quarters</span></span><span class="ar">→</span><span class="st">รายงาน<span class="en">Report</span></span></div></div>
+<div class="row"><span class="st">guidance model<span class="en">Guidance model</span></span><span class="ar">→</span><span class="st">คำใบ้ของขั้นนี้ · แนะนำ ไม่สั่ง<span class="en">Hint for the current step — guides, does not dictate</span></span><span class="st">รอบที่ล้มเหลว + สำเร็จ · ตัวปรับแก้กราฟ<span class="en">Failed + successful runs · refiner edits the graph</span></span></div></div>
+<div class="ans"><span class="ms" aria-hidden="true">check</span><span><b>คำตอบที่อิงข้อมูล<span class="en">Grounded answer</span></b>ความหมายเดียว ข้อเท็จจริงที่อนุมัติ ขั้นถัดไปที่มีคำแนะนำ<span class="en">One meaning, approved facts, a guided next step</span></span></div>
+</div>
+<div class="side">
+<div class="cd"><b>สามแหล่ง<span class="en">Three sources</span></b><p class="src"><span><span class="ms" aria-hidden="true">memory</span>NVIDIA<span class="en">open-source library</span></span><span><span class="ms" aria-hidden="true">cloud</span>AWS<span class="en">open-source accelerator</span></span><span><span class="ms" aria-hidden="true">science</span>Google<span class="en">research paper</span></span></p></div>
+<p class="hd">ใช้ตรงไหน<span class="en">Where it fits — each answer suits a different job</span></p>
+<div class="cd g"><p class="pills"><i>MCP</i><i>CLI</i><i>API</i></p><b>Enterprise analytics<span class="en">Enterprise analytics</span></b>ตัวชี้วัดเดียวกัน ได้ตัวเลขเดียวกัน<span class="en">Same number for the same metric</span></div>
+<div class="cd o"><p class="pills"><i>MCP</i></p><b>นิยามร่วมข้ามระบบ<span class="en">Shared definitions across systems</span></b>มาตรฐานช่วยให้ให้เหตุผลได้ แต่ไม่รับประกัน<span class="en">Standards enable reasoning, not guarantee it</span></div>
+<div class="cd b"><p class="pills"><i>วิจัยระยะต้น · Early research: test first</i></p><b>งานยาวหลายขั้น<span class="en">Long, multi-step tasks</span></b>ที่ agent หลงเป้าหรือเรียกเครื่องมือผิดลำดับ<span class="en">Where agents lose the objective or call tools out of order</span></div>
+<p class="cd pe">ความหมาย ความน่าเชื่อถือ และขั้นถัดไป เป็นสามปัญหาแยกกัน<span class="en">Meaning, trust and next steps are three separate problems</span></p>
+</div>
+</div>
+<section class="spine"><p class="sh">แกนความหมาย<span class="en">The Semantic Spine</span></p>
+<div class="sp"><p class="sb">ความหมาย<span class="en">Meaning</span></p><p class="sb o">ข้อเท็จจริง<span class="en">Facts</span></p><p class="sb c">บริบท<span class="en">Context</span></p><p class="sb p">การกระทำ<span class="en">Action</span></p></div>
+<div class="br"><p>NVIDIA + AWS<span class="en">NVIDIA + AWS</span></p><p>สามตัวนี้ไม่ครอบคลุม<span class="en">Not covered by these three</span></p><p>Google<span class="en">Google</span></p></div></section>
+ <div class="th8cta"><div><b>ตัวชี้วัดไหนในองค์กรคุณ ที่ยังมีสองนิยาม?</b><small>เริ่มด้วยกัน: เขียนนิยาม ผู้อนุมัติ และขั้นที่ agent ต้องตรวจ สำหรับตัวชี้วัดเดียว · Start with one metric</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “What ontologies and graphs give an AI Agent” โดย Rakesh Gohel · ไม่ได้นำโลโก้และรูปผู้เขียนมาใช้<span class="en">Thai version following the layout of “What ontologies and graphs give an AI Agent” by Rakesh Gohel · logos and author photo not reproduced</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Rakesh Gohel</p>
+</main>
+
+</body>
+</html>

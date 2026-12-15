@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>8 caching strategies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: portrait. Title + subtitle. Example bar: read GET product #42 / write UPDATE price #42 → $19, three actors App · Cache · DB. Three group bands (Reading blue, Writing orange, Freshness & size green), each with numbered cards: name, mini sequence App/Cache/DB arrows, "use when", "risk". Takeaway band. Footer note about example tools. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px max(14px,env(safe-area-inset-right,0px)) 30px max(14px,env(safe-area-inset-left,0px)); }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:22px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:12px; max-width:1200px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p,ul { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.t1 { text-align:center; font-size:36px; font-weight:900; } .t1 .en { font-size:.45em; font-weight:700; }
+.ex { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.ex p { border:1.5px solid #121212; border-radius:10px; padding:6px 12px; font-weight:700; } .ex p .en { font-size:11.5px; font-weight:500; }
+.ex code, .sq code { font-family:ui-monospace,Menlo,monospace; }
+.act { display:flex; gap:8px; justify-content:center; } .act span { display:flex; gap:6px; align-items:center; border-radius:999px; padding:4px 12px; background:#f4f4f5; font-weight:700; }
+.gp { border:2px solid #121212; border-radius:14px; padding:10px; display:grid; gap:10px; background:#fafafa; }
+.gp.w { border-color:#b26a00; background:#fdf8f0; } .gp.f { border-color:#55595f; background:#f6f6f7; }
+.gp h2 { font-size:20px; color:#121212; } .gp.w h2 { color:#b26a00; } .gp.f h2 { color:#55595f; } .gp h2 .en { display:inline; margin-left:6px; font-size:12px; color:#5b5b5b; }
+.gc { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; }
+.gp.f .gc { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.cd { background:#ffffff; border:1.5px solid #e2e2e2; border-radius:12px; padding:10px; display:grid; gap:8px; align-content:start; }
+.nm { font-size:15.5px; font-weight:800; } .nm .en { font-size:11px; font-weight:500; }
+.no { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#121212; color:#ffffff; margin-right:8px; font-size:14px; }
+.gp.w .no { background:#b26a00; } .gp.f .no { background:#55595f; }
+.sq { list-style:none; padding:0; display:grid; gap:4px; } .sq li { display:grid; grid-template-columns: 52px 16px 52px minmax(0,1fr); gap:4px; align-items:center; font-size:12px; }
+.lane { background:#f4f4f5; border-radius:4px; text-align:center; padding:2px 0; font-weight:700; } .arw { text-align:center; font-weight:900; color:#5b5b5b; }
+.sq code { font-size:11.5px; color:#121212; }
+.us, .rk { font-size:13px; } .us b, .rk b { display:block; font-size:11.5px; color:#5b5b5b; letter-spacing:.04em; } .us b .en, .rk b .en { display:inline; margin-left:4px; }
+.rk { background:#fdeced; border-radius:8px; padding:6px 8px; } .rk b { color:#d7262e; }
+.tk { background:#121212; color:#ffffff; border-radius:12px; padding:12px; text-align:center; font-size:18px; font-weight:800; } .tk .en { color:#e6e6e6; opacity:1; font-size:13px; font-weight:500; }
+.nt { text-align:center; font-size:12.5px; color:#5b5b5b; }
+@media (max-width:1000px) { .gc, .gp.f .gc { grid-template-columns: minmax(0,1fr); } .t1 { font-size:26px; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="t1">แปดกลยุทธ์ caching<span class="en">8 caching strategies — one request, 8 ways</span></h1>
+<div class="ex"><p>อ่าน: <code>GET product #42</code><span class="en">Read</span></p><p>เขียน: <code>UPDATE price #42 → $19</code><span class="en">Write</span></p></div>
+<div class="act"><span><span class="ms" aria-hidden="true">smartphone</span>App</span><span><span class="ms" aria-hidden="true">bolt</span>Cache</span><span><span class="ms" aria-hidden="true">database</span>DB</span></div>
+<section class="gp r"><h2>อ่าน<span class="en">Reading</span></h2><div class="gc"><div class="cd"><p class="nm"><span class="no">1</span>Cache-aside (lazy loading)<span class="en">Cache-aside (lazy loading)</span></p><ul class="sq"><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>get #42 → miss</code></li><li><span class="lane">App</span><span class="arw">→</span><span class="lane">DB</span><code>SELECT #42</code></li><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>set #42</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>แอปที่อ่านมาก (ค่าเริ่มต้น)<span class="en">Read-heavy apps (the default)</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>อ่านครั้งแรกช้า<span class="en">First read is slow</span></p></div><div class="cd"><p class="nm"><span class="no">2</span>Read-through<span class="en">Read-through</span></p><ul class="sq"><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>get #42</code></li><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">DB</span><code>load #42 on miss</code></li><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">App</span><code>return #42</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>โค้ดแอปเรียบง่าย<span class="en">Simple app code</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>cache ต้องรู้จัก DB<span class="en">Cache must know the DB</span></p></div><div class="cd"><p class="nm"><span class="no">3</span>Refresh-ahead<span class="en">Refresh-ahead</span></p><ul class="sq"><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">DB</span><code>reload #42 before expiry</code></li><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>get #42 → hit</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>key ฮิตที่คาดเดาได้<span class="en">Predictable hot keys</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>อาจเติม key ที่ไม่มีใครใช้<span class="en">May refresh unused keys</span></p></div></div></section>
+<section class="gp w"><h2>เขียน<span class="en">Writing</span></h2><div class="gc"><div class="cd"><p class="nm"><span class="no">4</span>Write-through<span class="en">Write-through</span></p><ul class="sq"><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>set price #42 = $19</code></li><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">DB</span><code>UPDATE now</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>การอ่านต้องสดเสมอ<span class="en">Reads must be fresh</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>เขียนช้าลง<span class="en">Slower writes</span></p></div><div class="cd"><p class="nm"><span class="no">5</span>Write-back (write-behind)<span class="en">Write-back (write-behind)</span></p><ul class="sq"><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>set price #42 = $19</code></li><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">DB</span><code>UPDATE later, batched</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>งานเขียนมาก<span class="en">Write-heavy</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>ข้อมูลหายถ้า cache ล่ม<span class="en">Data loss if cache dies</span></p></div><div class="cd"><p class="nm"><span class="no">6</span>Write-around<span class="en">Write-around</span></p><ul class="sq"><li><span class="lane">App</span><span class="arw">→</span><span class="lane">DB</span><code>UPDATE price #42</code></li><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>skip / delete #42</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>ข้อมูลที่ไม่ค่อยถูกอ่านซ้ำ<span class="en">Data rarely re-read</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>อ่านครั้งถัดไป miss<span class="en">Next read misses</span></p></div></div></section>
+<section class="gp f"><h2>ความสดและขนาด<span class="en">Freshness & size</span></h2><div class="gc"><div class="cd"><p class="nm"><span class="no">7</span>TTL expiry (60 s)<span class="en">TTL expiry (60 s)</span></p><ul class="sq"><li><span class="lane">App</span><span class="arw">→</span><span class="lane">Cache</span><code>set #42, TTL 60 s</code></li><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">Cache</span><code>expire after 60 s</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>เก่าได้นิดหน่อยไม่เป็นไร<span class="en">A little stale is OK</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>เก่าได้ถึง 60 วินาที<span class="en">Stale for up to 60 s</span></p></div><div class="cd"><p class="nm"><span class="no">8</span>Eviction (LRU)<span class="en">Eviction (LRU)</span></p><ul class="sq"><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">Cache</span><code>memory full</code></li><li><span class="lane">Cache</span><span class="arw">→</span><span class="lane">Cache</span><code>evict least recently used</code></li></ul><p class="us"><b>ใช้เมื่อ<span class="en">Use when</span></b>หน่วยความจำจำกัด<span class="en">Memory is limited</span></p><p class="rk"><b>เสี่ยง<span class="en">Risk</span></b>key ฮิตถูกไล่ = miss<span class="en">Evicted hot key = miss</span></p></div></div></section>
+<p class="tk">แอปส่วนใหญ่เริ่มที่ cache-aside + TTL แล้วค่อยเพิ่มแบบอื่น<span class="en">Most apps start with cache-aside + TTL, then add the rest.</span></p>
+<p class="nt">Redis และ PostgreSQL เป็นเครื่องมือตัวอย่าง · ภาพประกอบ<span class="en">Redis and PostgreSQL shown as example tools. Example illustrative.</span></p>
+ <div class="th8cta"><div><b>ข้อมูลใน cache ของคุณ ธุรกิจยอมให้เก่าได้นานกี่วินาที?</b><small>เริ่มด้วยกัน: เทียบ TTL ที่ตั้งจริงกับที่ธุรกิจยอมได้ · Compare real TTLs with what the business accepts</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “8 caching strategies” โดย AI Coach John (ProITBridge) · ใช้ไอคอนทั่วไป ไม่ได้นำโลโก้มาใช้<span class="en">Thai version following the layout of “8 caching strategies” by AI Coach John (ProITBridge) · generic icons, no logos</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ AI Coach John (ProITBridge)</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>S&OP ผ่านสามชั้น</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Inter:wght@400;500;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{--bg:#f6f6f4;--paper:#fff;--ink:#121212;--muted:#5b5b5b;--rule:#e2e2e2;--red:#d7262e;--red-s:#fdeced;--amb:#b26a00;--amb-s:#fbf1e1;--grey:#55595f;--grey-s:#f4f4f5;--l1:#121212;--l2:#3a1416;--l3:#62171b;--l4:#8a1b20;--l5:#b22026}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1350px;background:var(--bg);color:var(--ink);font-family:Prompt,Inter,sans-serif}
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.en{font-family:Inter,sans-serif;color:var(--muted);font-weight:400}
+.pg{padding:40px 56px 30px;height:1350px;display:flex;flex-direction:column;gap:28px}
+.eb{font-size:17px;font-weight:600;color:var(--red);letter-spacing:.04em}
+h1{margin:6px 0 0;font-size:54px;line-height:1.1;font-weight:600}
+h1 em{font-style:normal;color:var(--red)}
+h1 .en{display:block;font-size:25px;margin-top:6px;font-weight:500}
+.lead{margin:10px 0 0;font-size:19px;line-height:1.45;color:var(--muted)}
+.lead .en{display:block;font-size:15px}
+.tag{display:inline-block;font-size:13px;border-radius:999px;padding:1px 10px;background:var(--red-s);color:var(--red);font-weight:600;vertical-align:3px;margin-left:6px}
+.st{font-size:20px;font-weight:600;margin:0 0 10px}.st .en{font-size:14.5px;margin-left:8px}
+/* floors */
+.floors{display:grid;gap:10px}
+.fl{display:grid;grid-template-columns:300px minmax(0,1fr);border-radius:14px;overflow:hidden;background:var(--paper);border:1.5px solid var(--ink)}
+.fl .nm{padding:18px 16px;font-size:19px;font-weight:600;line-height:1.25;display:flex;gap:10px;align-items:center}
+.fl .nm .ms{font-size:26px}
+.fl .nm small{display:block;font-family:Inter;font-size:13px;font-weight:400;opacity:.8}
+.fl .dt{padding:16px 18px;font-size:17px;line-height:1.4;border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+.fl .dt .en{font-size:13px}
+.f1 .nm{background:var(--ink);color:#fff}
+.f2{border-color:var(--red)}.f2 .nm{background:var(--red-s);color:var(--red)}
+.f3{border-color:var(--red)}.f3 .nm{background:var(--red);color:#fff}
+.eng{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.eng span{font-size:13.5px;font-weight:600;color:#fff;border-radius:7px;padding:2px 9px}
+/* chevrons */
+.chev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.cv{background:var(--grey-s);padding:14px 22px 14px 26px;clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%,9% 50%);font-size:16px;line-height:1.35;min-height:236px}
+.cv:first-child{clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%);padding-left:16px}
+.cv .n{font-size:13px;font-weight:600;color:var(--red)}
+.cv b{display:block;font-size:19px;line-height:1.2;margin:2px 0}
+.cv b .en{display:block;font-size:12.5px;font-weight:500;margin-top:1px}
+.cv .fc{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin:5px 0 6px;background:#fff;color:var(--red);border:1px solid var(--red)}
+.cv.hot{background:var(--red);color:#fff}.cv.hot .n,.cv.hot b .en{color:#fff}.cv.hot .fc{background:#fff}
+/* value */
+.val{border:1.5px solid var(--amb);background:var(--amb-s);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:center}
+.val h3{margin:0;font-size:18px;color:#8a5200;line-height:1.3}.val h3 .ms{font-size:22px;vertical-align:-5px}
+.val h3 .en{display:block;font-size:13px;color:#8a5200;opacity:.8;font-weight:500}
+.val p{margin:6px 0 0;font-size:14px;color:#5a3a00;line-height:1.35}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:20px;border-radius:4px;background:var(--grey)}
+.bar.best i{background:var(--red)}.bar b{text-align:right;font-family:Inter;font-variant-numeric:tabular-nums}
+.bar .en{font-size:12px;display:block;line-height:1.1}
+/* foot */
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pil div{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.35;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}
+.pil .ms{font-size:24px;color:var(--red)}.pil b{display:block;font-size:16px}.pil b .en{font-size:12.5px;margin-left:6px;font-weight:500}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.q{font-size:22px;font-weight:600;line-height:1.3;max-width:770px}.q .en{display:block;font-size:15.5px;font-weight:400;margin-top:4px}
+.br{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;white-space:nowrap}
+.br small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+</style></head><body>
+<div class="pg">
+  <div>
+    <div class="eb">S&amp;OP × TH8 ENGINE · ONE CYCLE, THREE FLOORS</div>
+    <h1>S&amp;OP หนึ่งรอบ <em>ผ่านสามชั้น</em><span class="en">One S&amp;OP cycle through three floors</span></h1>
+    <p class="lead">ห้องประชุมเลิกเถียงว่าตัวเลขไหนถูก เมื่อทุกขั้นใช้คำเดียวกัน และรู้ว่าเรื่องไหนใครตัดสิน<span class="en">Stop arguing about numbers: one vocabulary, clear rules on who decides what.</span></p>
+  </div>
+
+  <div class="floors">
+    <div class="fl f1"><div class="nm"><span class="ms">flag</span><span>EA &amp; Governance<small>เลือกน้ำหนัก · ตั้งกรอบ</small></span></div>
+      <div class="dt">ผู้บริหารบอกลำดับ: ส่งทัน · เงินทุนหมุนเวียน · กำไร และกรอบที่ทีมอนุมัติเองได้<span class="en">Priorities and the approval band, set before the meeting</span></div></div>
+    <div class="fl f2"><div class="nm"><span class="ms">menu_book</span><span>Ontology = Context<small>คำเดียว ความหมายเดียว</small></span></div>
+      <div class="dt">"ยอดขายจริง" = ยอดส่ง · "capacity" = หลังหักวันซ่อม<br>"confirmed date" = วันที่ซัพพลายเออร์ยืนยันล่าสุด<span class="en">Shared definitions, each with an owner</span></div></div>
+    <div class="fl f3"><div class="nm"><span class="ms">hub</span><span>TH8 Engine<small>ทำงาน · ตัดสิน · คุม</small></span></div>
+      <div class="dt">agent ร่างแผนให้เลือก กติกาตัดสินว่าเรื่องไหนปิดที่ทีม แผนเข้า ERP เดิมพร้อม log
+        <div class="eng"><span style="background:var(--l2)">Rules</span><span style="background:var(--l3)">Agents</span><span style="background:var(--l4)">Control</span><span style="background:var(--l5)">Runs on your stack</span></div></div></div>
+  </div>
+
+  <div>
+    <p class="st">ไล่ S&amp;OP หนึ่งรอบ <span class="tag">ตัวอย่างสมมติ · นม UHT</span><span class="en">Five steps, one product family</span></p>
+    <div class="chev">
+      <div class="cv"><span class="n">1</span><b>Forecast<span class="en">พยากรณ์</span></b><span class="fc">Context</span><br>statistical forecast<br>จากยอดส่งย้อนหลัง<br><b>120,000 ลัง</b></div>
+      <div class="cv"><span class="n">2</span><b>Demand<span class="en">วางแผนความต้องการ</span></b><span class="fc">Rules</span><br>เซลส์ใส่ 165,000<br>เกินกรอบ 15%<br>ต้องมีเหตุผล<br><b>consensus 140,000</b></div>
+      <div class="cv"><span class="n">3</span><b>Supply<span class="en">วางแผนผลิต · จัดหา</span></b><span class="fc">Agents</span><br>หักวันซ่อมไลน์ 2<br>เหลือ 134,000<br>agent ร่างแผน<br><b>A · B · C</b></div>
+      <div class="cv"><span class="n">4</span><b>Pre-S&amp;OP<span class="en">ประชุมเตรียม</span></b><span class="fc">Rules + Control</span><br>สูงกว่าแผน<br>เดือนก่อน 12%<br>เกินกรอบ ±5%<br><b>ส่งผู้บริหาร</b></div>
+      <div class="cv hot"><span class="n">5</span><b>Executive<span class="en">ผู้บริหารตัดสิน</span></b><span class="fc">EA · คนตัดสิน</span><br>เลือกแผน A ในห้อง<br>ล่วงเวลา 6,000 ลัง<br><b>฿180,000</b></div>
+    </div>
+  </div>
+
+  <div class="val">
+    <div><h3><span class="ms">north</span> Value · วัดกลับทุกเดือน<span class="en">Learn: who missed by how much</span></h3>
+      <p>ขายจริง 136,000 ลัง ความคลาดเคลื่อนของแต่ละตัวเลข ใช้ปรับกรอบ override รอบหน้า</p></div>
+    <div class="bars">
+      <div class="bar"><span>ตัวเลขเซลส์<span class="en">sales input 165,000</span></span><i style="width:100%"></i><b>21%</b></div>
+      <div class="bar"><span>statistical<span class="en">forecast 120,000</span></span><i style="width:56%"></i><b>11.8%</b></div>
+      <div class="bar best"><span>consensus<span class="en">agreed 140,000</span></span><i style="width:14%"></i><b>2.9%</b></div>
+    </div>
+  </div>
+
+  <div class="pil">
+    <div><span class="ms">gavel</span><span><b>Governance<span class="en">who owns</span></b>demand planner เป็นเจ้าของ forecast ตัวสุดท้าย</span></div>
+    <div><span class="ms">warning</span><span><b>Risk<span class="en">what can break</span></b>แผน C เลื่อนซ่อม ต้องมีคนรับรองก่อน</span></div>
+    <div><span class="ms">shield</span><span><b>Security<span class="en">who sees what</span></b>เซลส์เห็นผลต่อลูกค้า ไม่เห็นต้นทุนต่อลัง</span></div>
+  </div>
+
+  <div class="foot">
+    <div class="q">S&amp;OP ขององค์กรคุณติดชั้นไหน: เป้าไม่ชัด คำไม่ตรงกัน<br>หรือไม่มีกติกาตัดสิน?<span class="en">Which floor holds your S&amp;OP back: priorities, meaning, or decision rules?</span></div>
+    <div class="br"><svg width="46" height="46" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#D7262E"/><path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/><circle cx="157" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="243" cy="214" r="38" fill="none" stroke="#fff" stroke-width="15"/><circle cx="157" cy="214" r="12" fill="#D7262E"/><circle cx="243" cy="214" r="12" fill="#D7262E"/><path d="M188 274 L212 274 L200 296 Z" fill="#fff"/></svg><span>TH8<small>วัดก่อน ค่อยขยาย · th8.ai</small><small>ตัวอย่างสมมติ · TH8 Engine (ความเห็น)</small></span></div>
+  </div>
+</div>
+</body></html>

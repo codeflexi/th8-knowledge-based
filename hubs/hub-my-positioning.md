@@ -1,7 +1,7 @@
 ---
 title: Hub — จุดขายของผม (ลูกค้า · สัมภาษณ์งาน)
 type: hub
-updated: 2026-11-18
+updated: 2026-12-09
 tags: [#hub, #career, #positioning, #consulting]
 ---
 
@@ -20,7 +20,7 @@ tags: [#hub, #career, #positioning, #consulting]
 **TH8 SME Core Map (step-map, ไล่ Order ผ่าน 5 ชั้น):** [th8-sme-core-map.html](../assets/th8-sme-core-map.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9X8phg9PJUMTzkhqyi3LAk) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · แนวคิดยืมหลัก Thought Machine สำหรับ ERP ของ SME · อ้างอิง [[2026-12-06-sme-vibe-coding-erp]]
 **TH8 SME Core — Reference Architecture (เอกสารฉบับเต็ม):** [[2026-12-06-th8-sme-core-reference-architecture]] · [เวอร์ชันออนไลน์ มี diagram](https://claude.ai/artifact/YVREeHGdGgd29xCQeEV9sv) (ส่วนตัว) · 5 ชั้น, Contract Layer, Agent Control, RACI, บันได 4 ขั้น
 
-**TH8 Business Model Canvas:** [th8-business-model-canvas.html](../assets/th8-business-model-canvas.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**TH8 Business Model Canvas v2 (9 ธ.ค., แยกแคนวาส A: CFO ขนาดกลาง · B: องค์กรมีทีม AI กลาง):** [th8-business-model-canvas.html](../assets/th8-business-model-canvas.html) (เปิดในเบราว์เซอร์) · v1 เดิม: [th8-business-model-canvas-v1-2026-11-30.html](../assets/th8-business-model-canvas-v1-2026-11-30.html) · ตรวจตาม [[2026-12-09-th8-customer-fit-guide-50-lessons]] · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 **TH8 Engine Map (interactive):** [th8-engine-architecture-map.html](../assets/th8-engine-architecture-map.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SUrx8ZW5gBJ3tR2g7YNv5Y) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · 2026-12-03 เพิ่มส่วน "Context คือ ontology ขององค์กร" เชื่อม [[2026-12-03-ontology-connective-tissue-agentic-ai]] และ [[2026-12-03-ea-value-realization-governance]]
 **EA × Ontology × Engine (สามชั้น หนึ่งวง):** [Infographic](../assets/ea-ontology-engine-infographic.html) · [Poster](../assets/ea-ontology-engine-poster.html) · [Post image](../assets/ea-ontology-engine-post.png) · artifact: [Infographic](https://claude.ai/artifact/MykFAwNk61mGTmR6pruQdo) · [Poster](https://claude.ai/artifact/KYR6HejfhaJj1z76fzGBMk) · 2026-12-03 เชื่อม [[2026-12-03-ea-value-realization-governance]] และ [[2026-12-03-ontology-connective-tissue-agentic-ai]] กับ TH8 Engine Map
@@ -30,6 +30,8 @@ tags: [#hub, #career, #positioning, #consulting]
 **Trade Promotion Map (interactive):** [th8-trade-promotion-map.html](../assets/th8-trade-promotion-map.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Gi65RNQSwCxvWR1q8poyXe) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · โปรหนึ่งแคมเปญผ่าน 6 ขั้น ใบหัก ฿260,000 เทียบข้อตกลง ฿240,000 (ตัวอย่างสมมติ) · config: `assets/th8-trade-promotion-map.json`
 
 **TH8 Enterprise Architecture:** [th8-enterprise-architecture.html](../assets/th8-enterprise-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5xpD8eBXqKBQuUsuY1jU91) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**TH8 Pilot Reference Architecture:** [th8-pilot-reference-architecture.html](../assets/th8-pilot-reference-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SdN8AMZ2Si6QByro2jhPpi) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 **TH8 แผนทดสอบ 90 วัน (doc):** เปิดเอกสาร (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · เกณฑ์ไปต่อ ปรับ หยุด ที่วันที่ 30, 60, 90
 
@@ -105,3 +107,9 @@ tags: [#hub, #career, #positioning, #consulting]
 [[hub-enterprise-architecture]] · [[hub-data-platform]] · [[hub-ai-adoption]] · [[hub-system-design]] · [[hub-banking]] · [[hub-leadership-mindset]]
 
 - [[2026-11-18-field-cto-operating-model]] — Field CTO operating model — พาโจทย์ลูกค้าไปจนถึงมูลค่าที่วัดได้ และรับผิดชอบว่าส่งมอบได้
+- [TH8 SME Core · แผนที่ interactive](../assets/th8-sme-erp-architecture-map.html) — กดดูแต่ละชั้น ไล่ Order ORD-1042 ผ่าน Gateway → Contract → Ledger (2026-12-08) · [ลิงก์](https://claude.ai/artifact/W7rE9Uk3tghsKpeqL44ZdL)
+- [S&OP × TH8 Engine · แผนที่ interactive](../assets/2026-12-08-sop-th8-engine-map.html) — ไล่ S&OP หนึ่งรอบ Forecast → Demand → Supply → Pre-S&OP → Executive ผ่าน Context, Agents, Rules, คนตัดสิน (2026-12-08) · [ลิงก์](https://claude.ai/artifact/Ukrx2MfomXF1Dyix1GEYe7)
+
+- [[2026-12-09-th8-customer-fit-guide-50-lessons]] — **TH8 Customer-Fit Guide + ตรวจ BMC (9 ธ.ค.):** 8 หลักจาก 50 บทเรียน และผลตรวจ BMC รายบล็อก
+- [[2026-12-09-business-design-workshop-sketchnotes]] — **Business Design toolkit (sketchnote 7 หน้า + แหล่งอ่านต่อ):** เครื่องมือ Strategyzer ที่ใช้ออกแบบและทดสอบข้อเสนอของ TH8
+- [[2026-12-09-th8-playbook-pad-jang-du-yaek-long-mong]] — **TH8 Playbook ปวด · จ้าง · ดู · แยก · ลอง · มอง:** 50 บทเรียนจัดเป็น 6 คำ พร้อมสคริปต์และแม่แบบใช้จริง

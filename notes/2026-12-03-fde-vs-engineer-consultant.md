@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#FDE, #AI-adoption, #consulting, #operating-model, #career]
-related: [[2026-11-30-fde-decision-making-framework]], [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-03-internal-fde-team-six-layers]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-04-ai-shaped-organization-roles-merge]]
+related: [[2026-11-30-fde-decision-making-framework]], [[2026-12-01-nine-ai-pilot-debts-fde]], [[2026-12-03-internal-fde-team-six-layers]], [[2026-12-03-data-ai-roles-2027]], [[2026-12-04-ai-shaped-organization-roles-merge]], [[2026-12-13-fde-vs-frontier-engineer]]
 ---
 
 # What Is a Forward Deployed Engineer, Really? — FDE ต่างจากวิศวกรและที่ปรึกษาอย่างไร
@@ -91,6 +91,7 @@ related: [[2026-11-30-fde-decision-making-framework]], [[2026-12-01-nine-ai-pilo
 - [[2026-12-03-internal-fde-team-six-layers]] — FDE ภายในองค์กร หกชั้น
 - [[2026-12-03-data-ai-roles-2027]] — บทบาทข้อมูลและ AI อื่น ๆ
 - [[2026-12-04-ai-shaped-organization-roles-merge]] — FDE ต่างจากวิศวกรและที่ปรึกษาอย่างไร
+- [[2026-12-13-fde-vs-frontier-engineer]] — FDE เทียบ engineer และ consultant
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

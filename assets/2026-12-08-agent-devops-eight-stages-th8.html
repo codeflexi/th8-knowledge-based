@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<title>DevOps ของ Agentic AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="infographic DevOps ของ agentic AI แปดแผง ไทย–อังกฤษ ตาม release เดียวผ่าน version, CI gate, offline eval, canary, runtime, observability และ watch-outs แบบ LLMOps pipeline">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "DevOps in Agentic AI Applications", oolooroo):
+   canvas off-white with dot grid; top meta row (AGENTIC AI · NOVEMBER 2026 | 8 STAGES · 1 RELEASE).
+   title: green bar at left, "DevOps in" navy + "Agentic AI Applications" orange; one-line subtitle.
+   dark stat strip: icon, "89% … observability. Only 52% run evals." + two thin bars + survey note right.
+   8 panels in 2 columns, numbered rows 1|2, 3|4, 5|6, 7|8, a dotted centre spine with small circles between.
+   each panel: dashed border + pale fill in its colour, square icon tile, kicker "N · TAG", title, MEASURE + metric right,
+   a mini visual, footer "✓ Catches …" and "Try …".
+   colours: 1 blue, 2 purple, 3 teal, 4 orange, 5 green, 6 amber, 7 crimson, 8 orange-red.
+   bottom: dark tile "PRODUCTION-READY IF… 5/5 checks" + 5 outlined check tiles, each in a panel colour.
+   footer: oolooroo.io · survey note · substack. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --mut:#5b5b5b; --dot:#ffffff; --navy:#121212; --orange:#d7262e; --dark:#121212;
+  --c1:#b26a00; --f1:#fbf1e1; --c2:#121212; --f2:#f4f4f5; --c3:#55595f; --f3:#f4f4f5; --c4:#d7262e; --f4:#fdeced;
+  --c5:#121212; --f5:#f4f4f5; --c6:#55595f; --f6:#f4f4f5; --c7:#d7262e; --f7:#f4f4f5; --c8:#55595f; --f8:#f4f4f5; --ok:#121212; --bad:#d7262e; }
+body { background: var(--bg); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 14px 14px; color: var(--ink); }
+.wrap { max-width: 1100px; gap: 16px; }
+.mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .02em; }
+.meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--mut); font-weight: 600; flex-wrap: wrap; gap: 6px; }
+.title { border-left: 7px solid var(--c5); padding-left: 16px; }
+.title h1 { font-size: clamp(30px, 5vw, 50px); font-weight: 700; line-height: 1.05; color: var(--navy); letter-spacing: -.01em; }
+.title h1 b { color: var(--orange); }
+.title h1 .en { font-size: .4em; color: var(--mut); margin-top: 4px; letter-spacing: 0; }
+.title p { margin-top: 8px; font-size: 16px; color: var(--mut); }
+.title p .en { font-size: 13.5px; }
+.stat { background: var(--dark); color: #ffffff; border-radius: 10px; padding: 12px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr) 140px auto; gap: 16px; align-items: center; }
+.stat .ms { color: #ffffff; font-size: 26px; }
+.stat p { font-size: 17px; font-weight: 700; }
+.stat p b { color: #ffffff; }
+.stat p em { font-style: normal; color: #ff8a8f; }
+.stat p .en { font-size: 13px; font-weight: 400; color: #ffffff; }
+.stat .bars { display: grid; gap: 6px; }
+.stat .bars span { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); }
+.stat .bars i { display: block; height: 100%; border-radius: 3px; }
+.stat small { font-size: 11px; color: #ffffff; opacity: .75; text-align: right; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); gap: 16px 10px; }
+.spine { position: relative; }
+.spine::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dotted #e2e2e2; }
+.spine i { position: absolute; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid #e2e2e2; background: var(--bg); top: 50%; }
+.p { border: 2px dashed var(--c); background: var(--f); border-radius: 12px; padding: 14px; display: grid; gap: 10px; align-content: start; }
+.p .hd { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.p .ico { width: 44px; height: 44px; border-radius: 10px; background: var(--c); display: grid; place-items: center; }
+.p .ico .ms { color: #ffffff; font-size: 26px; }
+.p .kick { font-size: 11.5px; font-weight: 700; color: var(--c); }
+.p h2 { font-size: 22px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.p h2 .en { font-size: 13px; color: var(--mut); }
+.p .meas { text-align: right; font-size: 11px; color: var(--mut); font-weight: 700; }
+.p .meas b { display: block; font-size: 13px; color: var(--c); }
+.p .ft { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; border-top: 1px solid var(--c); padding-top: 8px; }
+.p .ft .c { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.p .ft .c .ms { font-size: 18px; color: var(--ok); }
+.p .ft .c b { color: var(--c); }
+.p .ft .t { color: var(--mut); }
+.k1 { --c: var(--c1); --f: var(--f1); } .k2 { --c: var(--c2); --f: var(--f2); } .k3 { --c: var(--c3); --f: var(--f3); } .k4 { --c: var(--c4); --f: var(--f4); }
+.k5 { --c: var(--c5); --f: var(--f5); } .k6 { --c: var(--c6); --f: var(--f6); } .k7 { --c: var(--c7); --f: var(--f7); } .k8 { --c: var(--c8); --f: var(--f8); }
+/* mini visuals */
+.steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 11.5px; }
+.steps span { display: grid; justify-items: center; gap: 3px; color: var(--mut); }
+.steps b { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--c); display: grid; place-items: center; font-size: 13px; color: var(--c); background: #ffffff; }
+.steps .on b { background: var(--c); color: #ffffff; }
+.fb { font-size: 12px; color: var(--mut); text-align: center; border: 1px dashed var(--c); border-top: 0; border-radius: 0 0 8px 8px; padding: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1.5px solid var(--c); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; background: #ffffff; color: var(--ink); }
+.chip.on { background: var(--c); color: #ffffff; }
+.term { background: var(--dark); color: #ffffff; border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.55; }
+.term .g { color: #ffffff; } .term .r { color: #ff8a8f; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 170px); gap: 10px; align-items: start; }
+.gates { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 11px; color: var(--mut); }
+.gates span { display: grid; justify-items: center; gap: 3px; }
+.gates .ms { font-size: 22px; color: var(--ok); }
+.ev { position: relative; height: 130px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; border-bottom: 1px solid var(--mut); padding: 0 6px; }
+.ev span { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 11px; color: var(--mut); }
+.ev i { display: block; width: 70%; background: var(--c); border-radius: 4px 4px 0 0; }
+.ev em { font-style: normal; font-weight: 700; color: var(--c); font-size: 12px; }
+.ev .gate { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--bad); }
+.ev .gate small { position: absolute; right: 0; top: -17px; font-size: 11px; color: var(--bad); font-weight: 700; }
+.evl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font-size: 11.5px; text-align: center; color: var(--mut); padding: 2px 6px 0; }
+.side { display: grid; gap: 6px; font-size: 12px; }
+.side div { border: 1.5px solid var(--c); border-radius: 8px; padding: 5px 8px; background: #ffffff; }
+.side .pass { background: var(--dark); color: #ffffff; }
+.roll { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.roll .chip:first-child { background: var(--c); color: #ffffff; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; font-size: 12px; color: var(--mut); align-items: center; }
+.line .lim { color: var(--bad); font-weight: 700; }
+.flag { border: 1.5px solid var(--c); border-radius: 8px; padding: 5px 8px; font-size: 12px; background: #ffffff; }
+.rt { display: grid; gap: 8px; }
+.rt .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+.rt .row .ms { font-size: 16px; color: var(--mut); }
+.rt .approve { border-style: dashed; }
+.rt p { font-size: 12.5px; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.kpis div { background: #ffffff; border: 1.5px solid var(--c); border-radius: 8px; padding: 6px 8px; font-size: 11px; color: var(--mut); }
+.kpis b { display: block; font-size: 19px; color: var(--ink); }
+.kpis div:first-child { border-width: 2.5px; }
+.drift { font-size: 12px; color: var(--mut); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.drift svg { width: 100%; height: 40px; }
+.risks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.risks div { background: #ffffff; border: 1.5px solid var(--c); border-radius: 8px; padding: 5px 8px; font-size: 12.5px; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 4px; }
+.risks div:first-child { background: var(--f); border-width: 2.5px; }
+.risks .ms { font-size: 16px; color: var(--ok); }
+.risks small { display: block; color: var(--mut); font-size: 11.5px; }
+.ready { display: grid; grid-template-columns: 1.2fr repeat(5, minmax(0, 1fr)); gap: 10px; }
+.ready > div { border: 2px solid var(--c); border-radius: 10px; padding: 10px 12px; background: #ffffff; font-size: 12.5px; color: var(--mut); }
+.ready > div b { display: flex; gap: 6px; align-items: center; color: var(--c); font-size: 13px; margin-bottom: 3px; }
+.ready > div b .ms { font-size: 18px; color: var(--ok); }
+.ready .lead { background: var(--dark); border-color: var(--dark); color: #ffffff; }
+.ready .lead b { color: #ffffff; font-size: 16px; }
+.foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--navy); font-weight: 700; }
+.foot span:nth-child(2) { color: var(--mut); font-weight: 400; }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .spine { display: none; }
+  .stat { grid-template-columns: auto minmax(0, 1fr); }
+  .stat .bars, .stat small { display: none; }
+  .ready { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ready .lead { grid-column: 1 / -1; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 8px; }
+  .gates { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 8px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .risks { grid-template-columns: minmax(0, 1fr); }
+  .p .hd { grid-template-columns: 44px minmax(0, 1fr); }
+  .p .meas { grid-column: 1 / -1; text-align: left; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.k7 { --c:#55595f; --f:#f4f4f5 } .stat .bars i { background:#ffffff !important } .stat .bars span:nth-child(2) i { background:#d7262e !important }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+  <div class="meta mono"><span>AGENTIC AI · NOVEMBER 2026</span><span>8 STAGES · 1 RELEASE</span></div>
+  <header class="title">
+    <h1>DevOps ใน <b>แอป Agentic AI</b><span class="en">DevOps in Agentic AI Applications</span></h1>
+    <p>หนึ่ง release ผ่านทุกแผง: UPI refund agent v2.4 มี prompt ใหม่ + tool schema ใหม่<span class="en">One release through every panel: UPI refund agent v2.4, new prompt + new tool schema.</span></p>
+  </header>
+  <div class="stat">
+    <span class="ms" aria-hidden="true">monitoring</span>
+    <p><b>89%</b> ของทีม agent มี observability · รัน evals แค่ <em>52%</em><span class="en">89% of agent teams have observability. Only 52% run evals.</span></p>
+    <div class="bars" role="img" aria-label="89% เทียบ 52%"><span><i style="width:89%;background:#ffffff"></i></span><span><i style="width:52%;background:#ff8a8f"></i></span></div>
+    <small class="mono">LangChain State of Agent<br>Engineering · n=1,340 · Dec '25</small>
+  </div>
+
+  <div class="grid">
+    <section class="p k1">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">sync</span></span><div><p class="kick mono">1 · LOOP · PLAN → SHIP → LEARN</p><h2>วงจร DevOps<span class="en">DevOps Loop</span></h2></div><p class="meas mono">MEASURE<b>lead time · MTTR</b></p></div>
+      <p class="kick mono" style="color:#5b5b5b">RELEASE v2.4 · STAGE 1/7 idea</p>
+      <div class="steps"><span class="on"><b>1</b>idea</span><span><b>2</b>git</span><span><b>3</b>build</span><span><b>4</b>package</span><span><b>5</b>deploy</span><span><b>6</b>observe</span><span><b>7</b>improve</span></div>
+      <p class="fb">feedback → eval case ใหม่ → แก้ prompt · feedback → new eval case → prompt fix</p>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>release ทางเดียว</b> · one-way releases</span><span class="t">ลองใช้ · Try GitHub Actions</span></div>
+    </section>
+    <div class="spine" aria-hidden="true"><i></i></div>
+    <section class="p k2">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">sell</span></span><div><p class="kick mono">2 · VERSION · ONE RELEASE MANIFEST</p><h2>ทำเวอร์ชันทุกอย่าง<span class="en">Version Everything</span></h2></div><p class="meas mono">MEASURE<b>reproducible build</b></p></div>
+      <div class="two">
+        <div><p class="kick mono" style="color:#5b5b5b">เวอร์ชันไปด้วยกัน · VERSIONED TOGETHER</p>
+          <div class="chips" style="margin-top:6px"><span class="chip on">code</span><span class="chip">prompt</span><span class="chip">model</span><span class="chip">tools</span><span class="chip">graph</span><span class="chip">RAG cfg</span><span class="chip">policy</span><span class="chip">evals</span></div>
+          <p style="font-size:12px;color:#5b5b5b;margin-top:8px">git tag → ย้อนด้วยคำสั่งเดียว · one-command rollback<br>v2.1 → v2.2 → v2.3 → <b>v2.4</b></p></div>
+        <div class="term mono">release v2.4<br><span class="g">prompt</span> v16+v17<br><span class="g">tools</span> schema v3<br><span class="g">model</span> pinned id<br>sha 9f3c1a2</div>
+      </div>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>การแก้ prompt แอบ ๆ</b> · hidden prompt edits</span><span class="t">Try MLflow prompts</span></div>
+    </section>
+
+    <section class="p k3">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">checklist</span></span><div><p class="kick mono">3 · TEST · BLOCK BAD MERGES</p><h2>ประตูคุณภาพใน CI<span class="en">CI Quality Gates</span></h2></div><p class="meas mono">MEASURE<b>gates green</b></p></div>
+      <div class="gates"><span><span class="ms" aria-hidden="true">check_circle</span>lint</span><span><span class="ms" aria-hidden="true">check_circle</span>unit</span><span><span class="ms" aria-hidden="true">check_circle</span>prompt regress</span><span><span class="ms" aria-hidden="true">check_circle</span>tool schema</span><span><span class="ms" aria-hidden="true">check_circle</span>RAG quality</span><span><span class="ms" aria-hidden="true">check_circle</span>safety</span><span><span class="ms" aria-hidden="true">check_circle</span>load p95</span><span><span class="ms" aria-hidden="true">check_circle</span>human review</span></div>
+      <div class="term mono"><span class="r">#41 ✗ tool schema: refund() missing upi_ref</span><br><span class="g">#42 ✓ 8/8 gates green → merge to main</span></div>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>สัญญาเครื่องมือพัง</b> · broken tool contracts</span><span class="t">Try promptfoo · pytest</span></div>
+    </section>
+    <div class="spine" aria-hidden="true"><i></i></div>
+    <section class="p k4">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">science</span></span><div><p class="kick mono">4 · EVALUATE · SCORE BEHAVIOUR</p><h2>ประเมินแบบ offline<span class="en">Offline Evals</span></h2></div><p class="meas mono">MEASURE<b>task success ≥ 90%</b></p></div>
+      <div class="two">
+        <div><p class="kick mono" style="color:#5b5b5b">240 งานมาตรฐาน · 240 GOLD TASKS</p>
+          <div class="ev" role="img" aria-label="task 91%, tools 97%, grounded 93%, safety 99%, gate 90%">
+            <span><em>91%</em><i style="height:91%"></i></span><span><em>97%</em><i style="height:97%"></i></span><span><em>93%</em><i style="height:93%"></i></span><span><em>99%</em><i style="height:99%"></i></span>
+            <b class="gate" style="bottom:90%"><small>gate 90%</small></b>
+          </div>
+          <div class="evl"><span>task</span><span>tools</span><span>grounded</span><span>safety</span></div></div>
+        <div class="side"><div>v2.3 → v2.4<br>judge + rules</div><div>cost / task<br>₹1.9 → ₹1.6</div><div class="pass">verdict<br>PASS → ship</div></div>
+      </div>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>คุณภาพตกแบบเงียบ</b> · silent regressions</span><span class="t">Try Braintrust · LangSmith</span></div>
+    </section>
+
+    <section class="p k5">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">cloud_upload</span></span><div><p class="kick mono">5 · RELEASE · STAGED + REVERSIBLE</p><h2>ปล่อยอย่างปลอดภัย<span class="en">Safe Rollout</span></h2></div><p class="meas mono">MEASURE<b>canary error &lt; 1%</b></p></div>
+      <div class="roll"><span class="chip">staging</span><span class="chip">shadow</span><span class="chip">5%</span><span class="chip">25%</span><span class="chip">100%</span></div>
+      <div class="line"><span>error % · canary เทียบ v2.3 · canary vs v2.3 <span class="lim">· limit 1%</span></span><span class="flag mono">feature flag<br>refund_v2 ●</span></div>
+      <p class="flag mono" style="justify-self:end">auto-rollback if err &gt;1% for 2m</p>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>การปล่อยทีเดียวทั้งก้อน</b> · big-bang releases</span><span class="t">Try Argo Rollouts</span></div>
+    </section>
+    <div class="spine" aria-hidden="true"><i></i></div>
+    <section class="p k6">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">dns</span></span><div><p class="kick mono">6 · RUN · BOUNDED ACTIONS</p><h2>ตัวรัน agent<span class="en">Agent Runtime</span></h2></div><p class="meas mono">MEASURE<b>p95 latency</b></p></div>
+      <div class="rt">
+        <div class="row"><span class="chip on">channels</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip">gateway</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip">planner</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip">LLM</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="chip">tools·MCP</span></div>
+        <div class="row"><span class="chip">vector DB</span><span class="chip">SQL</span><span class="chip">cache</span><span class="chip">queue</span><span class="chip approve">approve</span></div>
+        <p>คืนเงิน &gt; ₹10,000 → คนอนุมัติการเรียกเครื่องมือ · refund &gt; ₹10,000 → a human approves the tool call</p>
+      </div>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>การกระทำที่หลุดควบคุม</b> · runaway actions</span><span class="t">Try LangGraph · MCP</span></div>
+    </section>
+
+    <section class="p k7">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">visibility</span></span><div><p class="kick mono">7 · OBSERVE · TRACE + MEASURE</p><h2>สังเกตการณ์<span class="en">Observability</span></h2></div><p class="meas mono">MEASURE<b>SLOs + cost/task</b></p></div>
+      <div class="kpis"><div>task success<b>94%</b></div><div>tool calls ok<b>97%</b></div><div>p95 latency<b>3.8 s</b></div><div>cost / task<b>₹1.6</b></div></div>
+      <div class="drift"><span>groundedness<br>7 วัน · 7 days<br><b style="color:#d7262e">alert &lt; 0.85</b></span>
+        <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 L30 18 L60 24 L90 16 L120 20 L150 14 L180 22 L210 18 L240 26 L270 20 L300 22" style="fill:none;stroke:#d7262e;stroke-width:2"/><path d="M0 34 L300 34" style="stroke:#d7262e;stroke-width:1;stroke-dasharray:4 4"/></svg></div>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>การเพี้ยนแบบเงียบ</b> · silent drift</span><span class="t">Try OpenTelemetry</span></div>
+    </section>
+    <div class="spine" aria-hidden="true"><i></i></div>
+    <section class="p k8">
+      <div class="hd"><span class="ico"><span class="ms" aria-hidden="true">warning</span></span><div><p class="kick mono">8 · HARDEN · COMMON FAILURES</p><h2>จุดที่ต้องระวัง<span class="en">Watch-outs</span></h2></div><p class="meas mono">MEASURE<b>risks closed 6/6</b></p></div>
+      <div class="risks">
+        <div><span class="ms" aria-hidden="true">check_circle</span><span>prompt drift<small>→ prompt registry + evals</small></span></div>
+        <div><span class="ms" aria-hidden="true">check_circle</span><span>broken tool contract<small>→ schema tests in CI</small></span></div>
+        <div><span class="ms" aria-hidden="true">check_circle</span><span>stale RAG index<small>→ re-index + freshness SLO</small></span></div>
+        <div><span class="ms" aria-hidden="true">check_circle</span><span>silent model swap<small>→ pin the model version</small></span></div>
+        <div><span class="ms" aria-hidden="true">check_circle</span><span>no rollback plan<small>→ flags + canary + tags</small></span></div>
+        <div><span class="ms" aria-hidden="true">check_circle</span><span>leaked secrets<small>→ vault + scoped keys</small></span></div>
+      </div>
+      <div class="ft"><span class="c"><span class="ms" aria-hidden="true">check_circle</span>จับ <b>เหตุซ้ำ</b> · repeat incidents</span><span class="t">Try Vault · OPA</span></div>
+    </section>
+  </div>
+
+  <div class="ready">
+    <div class="lead"><b>พร้อม production ถ้า…</b>PRODUCTION-READY IF… 5/5 checks</div>
+    <div class="k1" style="--c:var(--c1)"><b><span class="ms" aria-hidden="true">check_circle</span>REPRODUCIBLE</b>ทำเวอร์ชันทุกอย่าง · everything versioned</div>
+    <div style="--c:var(--c3)"><b><span class="ms" aria-hidden="true">check_circle</span>TESTED</b>gate เขียวทุกขั้น · gates green at every step</div>
+    <div style="--c:var(--c7)"><b><span class="ms" aria-hidden="true">check_circle</span>OBSERVABLE</b>metric, trace และ alert · metrics, traces and alerts</div>
+    <div style="--c:var(--c6)"><b><span class="ms" aria-hidden="true">check_circle</span>SECURE</b>guardrail + secret ที่ล็อกไว้ · guardrails + locked secrets</div>
+    <div style="--c:var(--c5)"><b><span class="ms" aria-hidden="true">check_circle</span>RELEASABLE</b>อัตโนมัติและย้อนได้ · automated and reversible</div>
+  </div>
+  <div class="foot mono"><span>oolooroo.io</span><span>survey: LangChain, Dec 2025 · release + metrics simulated <span class="tag">ตัวเลขแผงเป็นตัวอย่าง</span></span><span>oolooroo.substack.com</span></div>
+   <div class="th8cta"><div><b>pipeline ของ agent คุณขาดขั้นไหน: version, eval gate, canary หรือทางถอย?</b><small>เริ่มด้วยกัน: เอา prompt เข้า git ล็อกรุ่นโมเดล แล้วตั้ง eval ชุดแรก · Version prompts, pin the model, add a first eval set</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "DevOps in Agentic AI Applications" โดย oolooroo · ไม่ได้เพิ่มเนื้อหาจากต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ oolooroo</p>
+</main>

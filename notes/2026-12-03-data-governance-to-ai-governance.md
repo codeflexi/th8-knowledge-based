@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#AI-governance, #data-governance, #EU-AI-Act, #ISO-42001, #agent-guardrails]
-related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-ai-agent-security-control-map]]
+related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-12-08-data-to-ai-governance-five-upgrades]], [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]], [[2026-12-13-ai-governance-four-layers]]
 ---
 
 # Turn Data Governance Into AI Governance — ต่อยอดหกตัวควบคุมที่มีอยู่แล้ว
@@ -99,6 +99,10 @@ related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-18-six-layer
 - [[2026-11-12-ai-governance-raci-who-owns-ai]] — AI system owner ต้องอยู่ใน RACI
 - [[2026-12-03-agent-policy-decision-point]] — agent guardrails ทำได้จริงด้วย PDP และ PEP
 - [[2026-12-03-ai-agent-security-control-map]] — มองฝั่งความปลอดภัยของ agent คู่กัน
+- [[2026-12-08-data-governance-14-capabilities-connected]] — ต่อยอดตัวควบคุมข้อมูลเป็นตัวควบคุม AI
+- [[2026-12-08-data-to-ai-governance-five-upgrades]] — ชื่อเรื่องเดียวกัน คนละผู้เขียน ต่อยอดหกตัวควบคุมอีกชุด
+- [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]] — หกตัวควบคุมเดิมที่อัปเกรดทีละขั้น
+- [[2026-12-13-ai-governance-four-layers]] — ต่อยอดจาก data governance
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

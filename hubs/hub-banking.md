@@ -1,11 +1,13 @@
 ---
 title: Hub — Banking
 type: hub
-updated: 2026-12-03
+updated: 2026-12-15
 tags: [#hub, #banking]
 ---
 
 # Hub — Banking
+
+**Thought Machine Vault · EA + System architecture:** [2026-12-08-thought-machine-vault-architecture.html](../assets/2026-12-08-thought-machine-vault-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7fCbrJEkrWqWGZTA5GAXvx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 **หัวข้อนี้คืออะไร:** ธนาคารทำงานยังไง ทั้งเงิน กฎ คน และระบบ ใช้เตรียมสัมภาษณ์และคุยงานกับลูกค้าธนาคาร
 
@@ -25,6 +27,9 @@ tags: [#hub, #banking]
 3. [[2026-11-12-ai-governance-raci-who-owns-ai]] — AI ในธนาคาร: RACI + three lines + แนวทาง AI ของ ธปท.
 - [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — แปดชั้นของ agent ในธนาคาร และ Skills สอน MCP เชื่อม (ตัวอย่างสไลด์พอร์ต SME)
 - [[2026-12-03-core-banking-to-ai-first-banking]] — จาก Core Banking สู่ AI-First Banking: ห้าขั้น monolith → API-first → microservices → event-driven → AI-first โดย ledger ยังเป็นตัวจริง
+- [[2026-12-14-probabilistic-ai-deterministic-world]] — AI คิด กติกาคุม core banking ทำ: สามชั้นสำหรับงานเงิน
+- [[2026-12-15-core-banking-ea-strategy]] — Core banking modernization ผ่าน EA — อะไรอยู่ใน core อะไรย้ายออก
+- [[2026-12-15-banking-api-platform]] — Banking API platform — ข้างหลัง gateway มีอะไร และพร้อมให้ agent เรียกไหม
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Basel III / CET1 ratio]] · [[glossary#Risk-weighted assets (RWA)]] · [[glossary#LCR / NSFR]] · [[glossary#Net interest income (NII)]] · [[glossary#ALCO / ALM]] · [[glossary#Three lines model]] · [[glossary#Core banking system]] · [[glossary#KYC / AML]]
@@ -35,3 +40,4 @@ tags: [#hub, #banking]
 
 ## หัวข้อที่เกี่ยวข้อง
 [[hub-enterprise-architecture]] · [[hub-ai-adoption]] · [[hub-my-positioning]]
+- [Thought Machine Vault · แผนที่ interactive](../assets/thought-machine-vault-architecture-map.html) — กดดูแต่ละชั้น ไล่โอนพร้อมเพย์ ฿500 ผ่าน Vault (2026-12-08) · [ลิงก์](https://claude.ai/artifact/5YUgWQu1kM9xu2KDsS9mf2)

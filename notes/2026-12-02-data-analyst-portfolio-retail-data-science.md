@@ -5,7 +5,7 @@ source_date: unknown (โพสต์ช่วง Black Friday)
 captured: 2026-12-02
 type: infographic
 tags: [#data-analytics, #data-science, #retail, #forecasting, #portfolio, #decision-making]
-related: [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-01-case-study-retail-sales-ai-value-realization]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-ea-reference-model-cj-express]]
+related: [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-01-case-study-retail-sales-ai-value-realization]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-ea-reference-model-cj-express]], [[2026-12-08-statistics-number-pipeline-seven-ideas]], [[2026-12-08-future-of-data-analytics]]
 ---
 
 # 5 โปรเจกต์ของนักวิเคราะห์ข้อมูล กับ 6 งาน data science เบื้องหลัง Black Friday
@@ -121,6 +121,8 @@ related: [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-01-case-study-ret
 - [[2026-11-18-retail-decision-authority-engineering]] — ผลทำนายจะเป็นการตัดสินใจได้ ต้องรู้ว่าใครมีสิทธิ์ตัดส่วนลดหรือสั่งของ
 - [[2026-12-02-agentic-harness-case-study]] — หลักเดียวกัน: LLM เสนอ แต่ตัวเลขและข้อจำกัดให้โมเดลหรือ solver ตัดสิน
 - [[2026-12-02-ea-reference-model-cj-express]] — งานพยากรณ์และเติมสินค้าในค้าปลีก และส่วนที่ LLM ช่วยได้หรือไม่ได้
+- [[2026-12-08-statistics-number-pipeline-seven-ideas]] — โปรเจกต์ A/B ในพอร์ตควรเล่าด้วยขนาดตัวอย่างและ significance ตามโน้ตนี้
+- [[2026-12-08-future-of-data-analytics]] — พอร์ตควรโชว์ความรู้ธุรกิจและการดูแลข้อมูลตั้งแต่ต้นจนจบ ไม่ใช่แค่เครื่องมือ
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

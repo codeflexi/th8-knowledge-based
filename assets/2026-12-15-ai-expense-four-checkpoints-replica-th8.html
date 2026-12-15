@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI ตรวจ คนอนุมัติ: 4 ด่านก่อนใช้ AI กับงานเงิน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+:root { color-scheme: light; }
+
+/* Layout spec (poster in the style of the four replicas): ink header band; 3-col grid
+   row A: panel 01 (where AI sits, mini layer stack from Gartner) | centre: claim journey with checkpoint badges | panel 02 (one meaning, 4-step chevrons from Ontology)
+   row B: panel 03 (really passed, three ≠ pills from Orchestration) | centre: what goes wrong chain | panel 04 (who signs, COSO five bars from GRC)
+   row C: rubber stamp vs real review | three executive questions. governance bar spanning (Gartner-style), ink closing band, credit. */
+*{box-sizing:border-box;min-width:0}
+:root{--ink:#121212;--red:#d7262e;--redf:#fdeced;--grey:#55595f;--greyf:#f4f4f5;--amber:#b26a00;--amberf:#fbf1e1;--rule:#e2e2e2;--muted:#5b5b5b}
+.wrap{max-width:1240px;margin:0 auto;padding:0 0 20px;background:#fff;font-family:'Google Sans',Prompt,sans-serif;color:var(--ink);font-size:13.5px}
+.en{display:block;font-size:.82em;color:var(--muted);font-weight:400}
+.top{background:var(--ink);color:#fff;padding:18px;text-align:center}
+.top h1{margin:0;font-size:30px;line-height:1.2}.top .en{color:rgba(255,255,255,.78)}
+.top p{margin:8px 0 0;font-weight:600}
+.g3{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;padding:12px 14px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px 0}
+.pn{border:1px solid var(--rule);border-top:5px solid var(--c);padding:10px;background:#fff}
+.pn h3{margin:0 0 4px;font-size:15px;color:var(--c)}
+.pn h3 b{display:inline-block;background:var(--c);color:#fff;padding:1px 6px;margin-right:6px}
+.src{font-size:12px;color:var(--muted);margin:0 0 8px}
+.case{background:var(--greyf);padding:7px 8px;margin-top:8px;border-left:3px solid var(--c)}
+.case b{display:block}
+/* mini stack */
+.stk{display:flex;flex-direction:column;gap:4px}
+.stk div{border:1px solid var(--rule);padding:5px 7px;text-align:center;background:#fff}
+.stk .ai{border:2px solid var(--red);background:var(--redf);font-weight:700}
+.stk .gate{background:var(--ink);color:#fff}.stk .gate .en{color:rgba(255,255,255,.78)}
+/* chevrons */
+.chev{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.chev div{background:var(--grey);color:#fff;padding:6px 4px;text-align:center;font-size:12.5px;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,8% 50%)}
+.chev div:first-child{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}
+.chev .on{background:var(--red)}
+.chev .en{color:rgba(255,255,255,.8)}
+/* ne pills */
+.ne{display:flex;flex-direction:column;gap:5px}
+.ne span{background:var(--red);color:#fff;padding:6px 8px;font-weight:700;text-align:center}
+.ne .en{color:rgba(255,255,255,.8)}
+/* coso bars */
+.coso{display:flex;flex-direction:column;gap:3px}
+.coso div{color:#fff;padding:5px 8px;font-size:12.5px}
+.coso .en{color:rgba(255,255,255,.82)}
+/* centre flow */
+.flow{border:2px solid var(--ink);padding:10px;background:var(--greyf)}
+.flow h3{margin:0 0 8px;text-align:center}
+.st{background:#fff;border:1px solid var(--rule);padding:7px 8px;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center}
+.st i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--grey)}
+.st.hot{border:2px solid var(--red)}.st.hot i{background:var(--red)}
+.arr{text-align:center;color:var(--muted);font-size:16px;line-height:1.1;margin:2px 0}
+.cp{display:inline-block;background:var(--red);color:#fff;font-size:11px;padding:0 5px;margin-left:4px;vertical-align:middle}
+.bad{border:2px solid var(--red);padding:10px;background:#fff}
+.bad h3{margin:0 0 8px;color:var(--red);text-align:center}
+.bad .k{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.bad .k div{border:1px solid var(--rule);padding:7px;text-align:center}
+.bad .k .x{background:var(--redf);border-color:var(--red);font-weight:700}
+.bad p{margin:8px 0 0;font-weight:700;text-align:center}
+.cmp{border:1px solid var(--rule);padding:10px}
+.cmp h3{margin:0 0 8px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs div{padding:8px;border:1px solid var(--rule)}
+.vs .good{border:2px solid var(--red);background:var(--redf)}
+.vs b{display:block}
+.q{display:flex;flex-direction:column;gap:6px}
+.q div{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.q i{font-style:normal;width:26px;height:26px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.gov{margin:12px 14px 0;border:2px solid var(--grey);padding:10px}
+.gov h3{margin:0 0 8px;color:var(--grey)}
+.gov .row{display:grid;grid-template-columns:170px repeat(5,1fr);gap:6px}
+.gov .row div{border:1px solid var(--grey);padding:7px;font-size:12.5px}
+.gov .row .hd{background:var(--grey);color:#fff;font-weight:700}.gov .row .hd .en{color:rgba(255,255,255,.8)}
+.close{margin:12px 14px 0;background:var(--ink);color:#fff;padding:14px;text-align:center;font-weight:700;font-size:17px}
+.close .en{color:rgba(255,255,255,.78)}
+.credit{font-size:12px;color:var(--muted);margin:12px 14px 0}
+@media(max-width:900px){.g3,.g2,.vs,.gov .row,.chev,.bad .k{grid-template-columns:1fr!important}.chev div{clip-path:none!important}}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="top"><h1>AI ตรวจ คนอนุมัติ: 4 ด่านก่อนใช้ AI กับงานเงิน<span class="en">AI checks, a person approves: four checkpoints before AI touches money</span></h1>
+<p>รวม 4 ภาพที่คนในวงการแชร์กัน เล่าผ่านใบเบิกค่าเดินทางหนึ่งใบ (ตัวอย่างสมมติ)<span class="en">Four widely shared pictures, told through one travel expense claim (illustrative)</span></p></header>
+
+<div class="g3">
+ <div class="pn" style="--c:#121212"><h3><b>01</b>AI อยู่ตรงไหน<span class="en">Where the AI sits</span></h3>
+  <p class="src">จากภาพ Gartner · Application-centric agentic architecture<span class="en">From Gartner's architecture picture</span></p>
+  <div class="stk">
+   <div>พนักงาน · หัวหน้า<span class="en">Employee · manager</span></div>
+   <div class="ai">AI ในระบบเบิกเดิม<span class="en">AI inside the existing claim system</span></div>
+   <div>ส่งต่อให้คนตัดสินใจ<span class="en">Human handoff</span></div>
+   <div class="gate">ประตูกลาง เช็กสิทธิ์ + บันทึก<span class="en">API gateway: permissions + logs</span></div>
+   <div>ระบบบัญชี · ระบบจ่ายเงิน<span class="en">Accounting · payments</span></div>
+  </div>
+  <div class="case"><b>ในเคสใบเบิก<span class="en">In the claim</span></b>AI ดูข้อมูลพนักงานได้ แต่แตะระบบจ่ายเงินผ่านประตูกลางเท่านั้น<span class="en">AI sees employee data, reaches payments only through the gate</span></div></div>
+
+ <div class="flow"><h3>ใบเบิกหนึ่งใบ เดินทางยังไง<span class="en">The journey of one claim</span></h3>
+  <div class="st"><i>1</i><div><b>พนักงานส่งใบเบิก 1,640 บาท</b><span class="en">Employee submits 1,640 baht</span></div></div>
+  <p class="arr">↓</p>
+  <div class="st hot"><i>2</i><div><b>AI อ่านระเบียบ <span class="cp">ด่าน 02</span></b>ค่าน้ำมัน กม.ละ 5 บาท นับจากไหน?<span class="en">AI reads the policy: 5 baht/km, from where?</span></div></div>
+  <p class="arr">↓</p>
+  <div class="st hot"><i>3</i><div><b>AI ติดป้าย "ผ่าน" <span class="cp">ด่าน 03</span></b>ผ่านจริง หรือแค่ป้ายบอกว่าผ่าน?<span class="en">AI marks "pass": really, or only a label?</span></div></div>
+  <p class="arr">↓</p>
+  <div class="st hot"><i>4</i><div><b>หัวหน้าอนุมัติ <span class="cp">ด่าน 04</span></b>อ่านจริง หรือกดตาม AI?<span class="en">Manager approves: read it, or follow the AI?</span></div></div>
+  <p class="arr">↓</p>
+  <div class="st"><i>5</i><div><b>บัญชีจ่ายเงิน <span class="cp">ด่าน 01</span></b>ผ่านประตูกลางที่เช็กสิทธิ์<span class="en">Accounting pays through the checked gate</span></div></div>
+ </div>
+
+ <div class="pn" style="--c:#55595f"><h3><b>02</b>คำมีความหมายเดียว<span class="en">One meaning per word</span></h3>
+  <p class="src">จากภาพ The Evolution of Ontology · Year of the Graph<span class="en">From the ontology picture</span></p>
+  <div class="chev"><div>ความหมาย<span class="en">Meaning</span></div><div>เชื่อม<span class="en">Traversal</span></div><div>ตัดสิน<span class="en">Reasoning</span></div><div class="on">ลงมือ<span class="en">Action</span></div></div>
+  <div class="case"><b>ในเคสใบเบิก<span class="en">In the claim</span></b>"ระยะทาง" ต้องนับแบบเดียวทั้งบริษัท ก่อนให้ AI ตีความแทนคน<span class="en">"Distance" needs one company-wide meaning before AI interprets it</span></div>
+  <div class="case"><b>ถ้าไม่ชัด<span class="en">If unclear</span></b>คนรู้จักถาม AI เลือกเองแล้วทำต่อ<span class="en">People ask; AI picks one and carries on</span></div></div>
+</div>
+
+<div class="g3">
+ <div class="pn" style="--c:#d7262e"><h3><b>03</b>ผ่านจริงในระบบ<span class="en">Really passed in the system</span></h3>
+  <p class="src">จากภาพ Agentic AI Orchestration — When Not To<span class="en">From the orchestration framework</span></p>
+  <div class="ne"><span>AI บอกว่าผ่าน ≠ ผ่านจริง<span class="en">AI says pass ≠ really correct</span></span><span>สั่งงานได้ ≠ มีสิทธิ์อนุมัติ<span class="en">Coordination ≠ authority</span></span></div>
+  <div class="case"><b>ในเคสใบเบิก<span class="en">In the claim</span></b>เช็กซ้ำกับระบบหลักก่อนเงินออก งานง่ายอย่างถามสถานะใบเบิก ไม่ต้องสร้างระบบใหญ่<span class="en">Re-check against the system of record before paying; simple status checks need no big system</span></div></div>
+
+ <div class="bad"><h3>ถ้าไม่มีด่าน<span class="en">Without the checkpoints</span></h3>
+  <div class="k"><div>AI นับระยะจากบ้าน<span class="en">AI counts from home</span></div><div>ติดป้าย "ผ่าน" 40 ใบ<span class="en">Marks 40 claims "pass"</span></div><div class="x">หัวหน้ากดทั้งหมดใน 2 นาที<span class="en">Manager approves all in 2 minutes</span></div><div class="x">ตรวจพบผิดทั้ง 40 ใบ ลายเซ็นครบ<span class="en">Audit: 40 wrong, all signed</span></div></div>
+  <p>มีคนอยู่ใน loop ครบ แต่คนนั้นแทบไม่ได้อ่าน<span class="en">A human was in the loop, but barely read anything</span></p></div>
+
+ <div class="pn" style="--c:#b26a00"><h3><b>04</b>คนอนุมัติรู้ว่ารับผิดชอบอะไร<span class="en">The approver knows what they sign</span></h3>
+  <p class="src">จากภาพ GRC Standards &amp; Controls · Excellog.Biz<span class="en">From the GRC standards picture</span></p>
+  <div class="coso">
+   <div style="background:#121212">สภาพแวดล้อมการควบคุม: ใครเป็นเจ้าของ<span class="en">Control environment: who owns it</span></div>
+   <div style="background:#55595f">ประเมินความเสี่ยง: ใบแบบไหนเสี่ยง<span class="en">Risk assessment: which claims are risky</span></div>
+   <div style="background:#d7262e">กิจกรรมควบคุม: วงเงินและเกณฑ์<span class="en">Control activities: limits and rules</span></div>
+   <div style="background:#b26a00">สารสนเทศ: AI บอกเหตุผล<span class="en">Information: AI gives its reasons</span></div>
+   <div style="background:#5b5b5b">ติดตามผล: สุ่มตรวจทุกเดือน<span class="en">Monitoring: monthly sample checks</span></div>
+  </div></div>
+</div>
+
+<div class="g2">
+ <div class="cmp"><h3>คนอนุมัติที่อ่านจริง หน้าตาเป็นยังไง<span class="en">What a real human check looks like</span></h3>
+  <div class="vs"><div><b>กดผ่านตาม AI<span class="en">Rubber stamp</span></b>เห็นแค่ป้ายเขียว ทุกใบเหมือนกัน กดทีเดียวจบ<span class="en">Only a green label, every claim alike, one click</span></div>
+   <div class="good"><b>อ่านจริง<span class="en">Real review</span></b>AI บอกเหตุผล ใบที่ไม่แน่ใจแยกมาให้ดู มีสุ่มตรวจ<span class="en">AI explains, doubtful claims set apart, sample checks</span></div></div></div>
+ <div class="cmp"><h3>3 คำถามให้ผู้บริหาร<span class="en">Three questions for executives</span></h3>
+  <div class="q"><div><i>1</i><span>AI บอกเหตุผลไหม ว่าทำไมให้ผ่าน<span class="en">Does the AI explain why it passed a claim?</span></span></div>
+   <div><i>2</i><span>ใบที่ AI ไม่แน่ใจ ส่งให้คนดูแยกหรือเปล่า<span class="en">Are doubtful claims routed to a person?</span></span></div>
+   <div><i>3</i><span>เราวัดว่าอนุมัติถูก หรือแค่อนุมัติเร็ว<span class="en">Do we measure correct approvals, or just faster ones?</span></span></div></div></div>
+</div>
+
+<div class="gov"><h3>สิ่งที่ต้องมีทุกขั้น<span class="en">Needed at every step</span></h3>
+ <div class="row"><div class="hd">จุดคุมกลาง →<span class="en">Control point</span></div>
+  <div>เจ้าของงาน<span class="en">An owner</span></div><div>วงเงิน<span class="en">A limit</span></div><div>เหตุผลจาก AI<span class="en">AI's reasons</span></div><div>คิวใบที่ไม่แน่ใจ<span class="en">A doubt queue</span></div><div>บันทึกตรวจย้อน<span class="en">An audit trail</span></div></div></div>
+
+<div class="close">ระวังลายเซ็นจะเหลือเป็นแค่ปุ่มกดผ่าน<span class="en">Don't let a signature become just an approve button</span></div>
+ <div class="th8cta"><div><b>ในบริษัทคุณ ขั้นไหนที่คนกำลังกดผ่านตาม AI โดยไม่ได้อ่าน?</b><small>เริ่มด้วยกัน: เลือกงานหนึ่งเรื่อง แล้วเช็ก 4 ด่านนี้ · Check one workflow against the four checkpoints</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">รวมแนวคิดจาก Gartner, Application-centric agentic architecture (2026) · The Year of the Graph, Autumn 2026 (The Evolution of Ontology) · Agentic AI Orchestration — What, Why, When, How… and When Not To (ผู้เขียนไม่ระบุ) · Excellog.Biz, GRC Standards &amp; Controls · จัดวางแบบภาพต้นฉบับ เคสใบเบิกเป็นตัวอย่างสมมติ<span class="en">Ideas combined from the four sources above, laid out in the style of the originals; the expense case is illustrative.</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับทั้ง 4 ภาพ</p>
+</main>
+
+</body>
+</html>

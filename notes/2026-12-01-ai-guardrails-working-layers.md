@@ -193,6 +193,11 @@ NeMo Guardrails (NVIDIA) · Guardrails AI · Llama Guard (Meta) · สถาน�
 - [[2026-12-02-agentic-harness-case-study]] — guardrails เป็นชิ้นหนึ่งใน harness
 - [[2026-12-02-judgement-work-agent-governance-controls]] — ด่านความปลอดภัยของ agent แบบละเอียด
 - [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] — guardrails ทำงานอย่างไรในแต่ละด่าน
+- [[2026-12-08-production-agentic-reference-architecture]] — ขยายด่าน input/output เป็นหกด่าน
+- [[2026-12-08-ai-security-eight-checkpoints]] — guardrail แต่ละชั้นทำงานอย่างไร
+- [[2026-12-08-pre-bill-readiness-six-dimensions]] — pre-bill validation คือด่านก่อนส่ง (output guardrail) ในงานบัญชี
+- [[2026-12-08-ontology-guardrails-agent-loop]] — ตัวตรวจ ontology อยู่ในด่าน "การกระทำ" ของ guardrails หกด่าน
+- [[2026-12-14-ai-security-seven-terms]] — guardrails เป็นชั้น
 
 ## ภาคผนวก
 

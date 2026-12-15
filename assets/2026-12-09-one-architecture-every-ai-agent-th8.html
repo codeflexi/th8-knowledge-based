@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แผนภาพเดียวที่อธิบาย AI agent ทุกตัว</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: title (underline red under last words) + author; intro text left; input icons top centre.
+   Grid 5 columns: [guardrail bar] [plan column] [centre: perception → reasoning → diamond → act] [goal diamond / output] [memory].
+   Left red vertical bar "Guardrails & Safety" spans rows 2–6 with two label lists. Planning (purple) left of centre row 4.
+   Goal-achieved diamond above planning, loops back into reasoning. Memory (teal) right of reasoning. Act (green) bottom centre
+   with six tool icons below; right goal diamond → Output. Bottom orange "Observability Layer" spans full width. */
+:root{--bg:#ffffff;--ink:#121212;--mut:#5b5b5b;--line:#e2e2e2;--red:#d7262e;--redf:#fdeced;
+--per:#55595f;--perf:#f4f4f5;--rea:#121212;--reaf:#efefef;--pla:#55595f;--plaf:#f4f4f5;--mem:#55595f;--memf:#f4f4f5;
+--act:#121212;--actf:#efefef;--dia:#d7262e;--diaf:#fdeced;--obs:#b26a00;--obsf:#fbf1e1;--gry:#efefef;}
+body{background:var(--bg);margin:0;color:var(--ink);font-family:"Google Sans","Prompt",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 40px;display:flex;flex-direction:column;gap:14px}
+.en{display:block;font-size:.8em;color:var(--mut);font-weight:400;line-height:1.3}
+.ag-top h1{margin:0;font-size:36px;line-height:1.15}
+.ag-top h1 u{text-decoration-color:var(--red);text-decoration-thickness:4px;text-underline-offset:6px}
+.ag-top p{margin:4px 0 0;font-weight:600}
+.ag-g{display:grid;grid-template-columns:150px 1fr 1.3fr 0.9fr 1.2fr;gap:14px 16px;align-items:center}
+.ag-in{grid-column:3;grid-row:1;text-align:center;font-size:13px}
+.ag-in .ms{font-size:34px}
+.ag-intro{grid-column:1/3;grid-row:1;font-size:13.5px}
+.ag-inx{grid-column:4/6;grid-row:1;font-size:13px;color:var(--mut)}
+.ag-gr{grid-column:1;grid-row:2/8;align-self:stretch;display:flex;gap:8px}
+.ag-gr b{writing-mode:vertical-rl;transform:rotate(180deg);background:var(--red);color:#ffffff;border-radius:12px;padding:12px 8px;text-align:center;font-size:15px}
+.ag-gr div{display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;padding:8px 0}
+.ag-bx{border:2px solid var(--ink);border-radius:10px;background:#ffffff;overflow:hidden;font-size:13.5px}
+.ag-bx h3{margin:0;font-size:16px;padding:8px 12px;display:flex;gap:8px;align-items:center}
+.ag-bx h3 .en{display:inline;font-size:12px}
+.ag-bx .s{padding:6px 12px 10px}
+.ag-bx .t{font-size:12px;font-weight:700;padding:3px 10px;color:#ffffff;display:inline-block;border-radius:0 0 8px 0}
+.per{border-color:var(--per)} .per .t{background:var(--per)} .per .s{background:var(--perf)}
+.rea{border-color:var(--rea)} .rea .t{background:var(--rea)} .rea .s{background:var(--reaf)}
+.pla{border-color:var(--pla)} .pla .t{background:var(--pla)} .pla .s{background:var(--plaf)}
+.mem{border-color:var(--mem)} .mem .t{background:var(--mem)} .mem .s{background:var(--memf)}
+.act{border-color:var(--act)} .act .t{background:var(--act)} .act .s{background:var(--actf)}
+.ag-dw{display:flex;flex-direction:column;align-items:center;gap:22px}
+.ag-dm{justify-self:center;width:112px;height:112px;flex:none;transform:rotate(45deg);background:var(--diaf);border:2px solid var(--dia);display:flex;align-items:center;justify-content:center}
+.ag-dm > span{transform:rotate(-45deg);text-align:center;font-size:11.5px;width:130px;font-weight:700;line-height:1.2}
+.ag-dm .en{font-weight:400}
+.ag-lb{font-size:12.5px;color:var(--mut);text-align:center}
+.ag-lb b{color:var(--ink)}
+.ag-out{display:flex;align-items:center;gap:6px;font-weight:700;justify-content:center}
+.ag-tools{grid-column:2/6;grid-row:8;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center;font-size:12px}
+.ag-tools span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ag-tools .ms{background:var(--actf);border-radius:8px;padding:6px;font-size:22px}
+.ag-obs{grid-column:1/6;grid-row:9;border:2px solid var(--obs);border-radius:12px;overflow:hidden;text-align:center}
+.ag-obs b{display:block;background:var(--obs);color:#ffffff;padding:6px}
+.ag-obs div{background:var(--obsf);padding:8px;font-weight:700}
+.ag-obs p{margin:0;padding:6px;font-size:13px;color:var(--mut)}
+.ag-ap{grid-column:5;grid-row:8;font-size:11.5px;background:var(--gry);border-radius:8px;padding:8px}
+.credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:1000px){.ag-g{grid-template-columns:1fr}.ag-g>*{grid-column:1!important;grid-row:auto!important}.ag-gr b{writing-mode:horizontal-tb;transform:none}.ag-gr{flex-direction:column}.ag-tools{grid-template-columns:repeat(3,1fr)}}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';vertical-align:middle}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="ag-top">
+  <h1>แผนภาพเดียวที่อธิบาย <u>AI agent ทุกตัว</u><span class="en">One Architecture Diagram That Explains Every AI Agent</span></h1>
+  <p>Brij Kishore Pandey</p>
+</header>
+<section class="ag-g">
+  <p class="ag-intro">กายวิภาคสากลของ AI agent ทุกตัว รูปแบบร่วมที่ทุก agent ใช้ ไม่ว่าเครื่องมือหรือ framework ไหน<span class="en">The universal anatomy of any AI agent, regardless of specific tools or frameworks.</span></p>
+  <div class="ag-in"><span class="ms" aria-hidden="true">person</span> … <span class="ms" aria-hidden="true">desktop_windows</span><br><b>Input ↓</b></div>
+  <p class="ag-inx">ข้อความผู้ใช้ เรียก API ข้อมูล sensor เหตุการณ์ ตัวกระตุ้น<span class="en">User text, API calls, sensor data, events, triggers</span></p>
+
+  <div class="ag-gr"><b>Guardrails &amp; Safety · ด่านคุมและความปลอดภัย</b><div><span>สิทธิ์ · Permissions<br>ด่านอนุมัติ · Approval gates<br>กรองเนื้อหา · Content filtering<br>จำกัดอัตรา · Rate limits<br>คนตรวจ · Human-in-the-loop</span><span>กรองเนื้อหา · Content filtering<br>จำกัดอัตรา · Rate limits<br>จุดตรวจโดยคน · Human-in-the-loop checkpoints</span></div></div>
+
+  <div class="ag-bx per" style="grid-column:3;grid-row:2"><span class="t">Input</span><h3><span class="ms" aria-hidden="true">visibility</span>ชั้นรับรู้ <span class="en">Perception Layer</span></h3><div class="s">รับรู้ · Perceive</div></div>
+
+  <div class="ag-dw" style="grid-column:2;grid-row:3"><div class="ag-dm"><span>บรรลุเป้า?<span class="en">Goal achieved?</span></span></div><div class="ag-lb"><b>YES →</b> กลับเข้าวงคิด · <b>NO ↓</b> วางแผน</div></div>
+  <div class="ag-bx rea" style="grid-column:3;grid-row:3"><span class="t">Think</span><h3><span class="ms" aria-hidden="true">psychology</span>เครื่องคิด / LLM <span class="en">Reasoning Engine / LLM</span></h3><div class="s">Chain-of-Thought / ReAct / Plan-and-Execute</div></div>
+  <div class="ag-bx mem" style="grid-column:5;grid-row:2/4"><span class="t">Remember</span><h3><span class="ms" aria-hidden="true">memory</span>ระบบความจำ <span class="en">Memory System</span></h3><div class="s"><b>ระยะสั้น · Short-term:</b> บริบทบทสนทนา สถานะงาน<span class="en">conversation context, working state</span><br><b>ระยะยาว · Long-term:</b> vector store ความจำเหตุการณ์ รูปแบบที่เรียนรู้<span class="en">vector store, episodic memory, learned patterns</span></div></div>
+  <div class="ag-lb" style="grid-column:4;grid-row:3">⇄ อ่าน/เขียนความจำ</div>
+
+  <div class="ag-bx pla" style="grid-column:2;grid-row:4/6"><span class="t">Plan</span><h3><span class="ms" aria-hidden="true">checklist</span>โมดูลวางแผน <span class="en">Planning Module</span></h3><div class="s">แตกเป้าหมายเป็นงานย่อย<span class="en">Breaks the goal into sub-tasks</span>Step 1 → Step 2 → Step 3</div></div>
+  <div class="ag-dw" style="grid-column:3;grid-row:4"><div class="ag-dm"><span>ตอบเลยได้ไหม?<span class="en">Can I answer directly?</span></span></div><div class="ag-lb"><b>← NO</b> ไปวางแผน · <b>YES →</b> Output</div></div>
+  <div class="ag-out" style="grid-column:4;grid-row:4"><span class="ms" aria-hidden="true">east</span>Output<span class="en">ตอบ</span></div>
+  <div class="ag-lb" style="grid-column:3;grid-row:5"><b>↕ Results</b> ผลจากเครื่องมือกลับเข้าวงคิด</div>
+  <div class="ag-dw" style="grid-column:4;grid-row:6/8"><div class="ag-dm"><span>บรรลุเป้า?<span class="en">Goal achieved?</span></span></div></div>
+  <div class="ag-out" style="grid-column:5;grid-row:6/8"><span class="ms" aria-hidden="true">chat</span>YES → Output<span class="en">NO → วนกลับคิด</span></div>
+
+  <div class="ag-bx act" style="grid-column:3;grid-row:6/8"><span class="t">Act</span><h3><span class="ms" aria-hidden="true">settings</span>ชั้นลงมือ <span class="en">Tool Execution / Action Layer</span></h3><div class="s">ลงมือ · Act</div></div>
+
+  <div class="ag-tools"><span><span class="ms" aria-hidden="true">hub</span>Model Context Protocol</span><span><span class="ms" aria-hidden="true">api</span>เรียก API<br>API calls</span><span><span class="ms" aria-hidden="true">code</span>รันโค้ด<br>Code execution</span><span><span class="ms" aria-hidden="true">database</span>ค้นฐานข้อมูล<br>Database queries</span><span><span class="ms" aria-hidden="true">folder</span>ระบบไฟล์<br>File system</span><span><span class="ms" aria-hidden="true">public</span>บริการภายนอก<br>External services</span></div>
+  <div class="ag-obs"><b><span class="ms" aria-hidden="true">visibility</span> Observe · สังเกต</b><div>ชั้นสังเกตการณ์ · Observability Layer</div><p>Traces · Logs · Metrics · ติดตามต้นทุน Cost tracking · เฝ้าเวลาตอบ Latency monitoring</p></div>
+</section>
+<p class="k-note" style="font-size:12.5px;color:var(--mut);margin:0">รูปแบบนี้ใช้ได้กับ (ตามผู้เขียน): ChatGPT, Claude, Copilot, Custom Agents, Multi-Agent Systems, Autonomous Workflows</p>
+ <div class="th8cta"><div><b>agent ของคุณ นิยามคำว่า "เสร็จ" ไว้ชัดแค่ไหน?</b><small>เริ่มด้วยกัน: เขียนเงื่อนไข ตอบเลยได้ · เสร็จแล้ว ให้ตรวจได้ · Specify the two decision checks</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทยตามโครงและเนื้อหาของ "One Architecture Diagram That Explains Every AI Agent" โดย Brij Kishore Pandey · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Brij Kishore Pandey</p>
+</main>
+
+</body>
+</html>

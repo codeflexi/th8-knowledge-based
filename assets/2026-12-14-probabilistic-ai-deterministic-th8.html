@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probabilistic AI in a Deterministic World</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: landscape. Title navy + subtitle. Grid: left column Enterprise Inputs (4 cards) → centre stack of three layers (yellow AI Intelligence | Probabilistic, grey Governance & Control, blue Deterministic Execution), each with 4 tiles → right column Business Outcomes (4 cards). Arrows between columns and down between layers. Bottom band THE RIGHT BALANCE with three parts. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px max(14px,env(safe-area-inset-right,0px)) 30px max(14px,env(safe-area-inset-left,0px)); }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:24px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:14px; max-width:1240px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.t1 { text-align:center; font-size:36px; font-weight:900; } .t1 .en { font-size:.45em; font-weight:700; }
+.t2 { text-align:center; font-size:17px; color:#5b5b5b; } .t2 .en { font-size:.75em; }
+.main { display:grid; grid-template-columns: 210px 30px minmax(0,1fr) 30px 210px; gap:8px; align-items:center; }
+.side { border:1.5px solid #e2e2e2; border-radius:12px; padding:10px; display:grid; gap:8px; background:#fafafa; }
+.side h2 { font-size:16px; text-align:center; } .side h2 .en { font-size:11.5px; font-weight:500; }
+.side p { display:grid; grid-template-columns:30px 1fr; gap:6px; align-items:center; background:#ffffff; border:1px solid #e2e2e2; border-radius:8px; padding:8px; font-weight:700; font-size:13.5px; } .side p .en { grid-column:2; font-size:11px; font-weight:500; } .side p .ms { color:#121212; }
+.side.o p .ms { color:#d7262e; }
+.ar { text-align:center; font-size:28px; font-weight:900; color:#5b5b5b; }
+.lys { display:grid; gap:6px; }
+.ly { border-radius:14px; padding:10px; display:grid; gap:8px; background:#fbf1e1; border:2px solid #b26a00; }
+.ly.g { background:#fdeced; border-color:#d7262e; } .ly.b { background:#f4f4f5; border-color:#121212; }
+.ly h3 { font-size:17px; text-align:center; } .ly h3 .en { font-size:11.5px; font-weight:600; }
+.tl { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:8px; }
+.tl p { background:#ffffff; border-radius:8px; padding:8px; text-align:center; font-weight:700; font-size:13.5px; border:1px solid #e2e2e2; } .tl p .ms { display:block; margin:0 auto 4px; color:#b26a00; } .tl p .en { font-size:11px; font-weight:500; }
+.ly.g .tl p .ms { color:#d7262e; } .ly.b .tl p .ms { color:#121212; }
+.dn { text-align:center; font-weight:900; color:#5b5b5b; }
+.bal { border-radius:14px; background:#121212; color:#ffffff; padding:12px; display:grid; gap:8px; }
+.bal h2 { text-align:center; font-size:18px; letter-spacing:.08em; } .bal h2 .en { font-size:11.5px; color:#e6e6e6; opacity:1; letter-spacing:0; }
+.bp { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:10px; }
+.bp p { border-radius:10px; padding:10px; text-align:center; font-weight:800; font-size:15px; background:#fbf1e1; color:#121212; } .bp p.g { background:#fdeced; } .bp p.b { background:#f4f4f5; } .bp p .en { font-size:11.5px; font-weight:500; }
+@media (max-width:1000px) { .main { grid-template-columns: minmax(0,1fr); } .ar { display:none; } .tl { grid-template-columns: repeat(2, minmax(0,1fr)); } .t1 { font-size:26px; } }
+@media (max-width:560px) { .bp { grid-template-columns: minmax(0,1fr); } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="t1">AI แบบความน่าจะเป็น ในโลกที่ต้องแน่นอน<span class="en">Probabilistic AI in a Deterministic World</span></h1>
+<p class="t2">สถาปัตยกรรมที่ใช้ได้จริง: AI ให้ความเข้าใจและข้อมูลเชิงลึก การลงมือต้องถูกกำกับและแม่นยำ<span class="en">A practical architecture to use AI for intelligence and insights, with governed and precise execution</span></p>
+<div class="main">
+<section class="side"><h2>Input ขององค์กร<span class="en">Enterprise Inputs</span></h2>
+<p><span class="ms" aria-hidden="true">description</span>เอกสาร / คำขอ<span class="en">Documents / Requests</span></p>
+<p><span class="ms" aria-hidden="true">receipt_long</span>ข้อมูลธุรกรรม<span class="en">Transaction Data</span></p>
+<p><span class="ms" aria-hidden="true">api</span>event จากระบบและ API<span class="en">System &amp; API Events</span></p>
+<p><span class="ms" aria-hidden="true">notifications</span>การแจ้งเตือนการปฏิบัติงาน<span class="en">Operational Alerts</span></p></section>
+<p class="ar">→</p>
+<div class="lys">
+<section class="ly"><h3>ชั้น AI Intelligence | Probabilistic<span class="en">AI Intelligence Layer | Probabilistic</span></h3><div class="tl">
+<p><span class="ms" aria-hidden="true">psychology</span>ตีความและเข้าใจ<span class="en">Interpret &amp; Understand</span></p>
+<p><span class="ms" aria-hidden="true">search</span>สืบหาและวินิจฉัย<span class="en">Investigate &amp; Diagnose</span></p>
+<p><span class="ms" aria-hidden="true">insights</span>ทำนายและแนะนำ<span class="en">Predict &amp; Recommend</span></p>
+<p><span class="ms" aria-hidden="true">account_tree</span>วางแผนและประสาน<span class="en">Plan &amp; Orchestrate</span></p></div></section>
+<p class="dn">↓</p>
+<section class="ly g"><h3>ชั้นกำกับและควบคุม<span class="en">Governance &amp; Control Layer</span></h3><div class="tl">
+<p><span class="ms" aria-hidden="true">gavel</span>นโยบายและกฎธุรกิจ<span class="en">Policy &amp; Business Rules</span></p>
+<p><span class="ms" aria-hidden="true">how_to_reg</span>อนุมัติ / human-in-the-loop<span class="en">Approval / Human-in-the-Loop</span></p>
+<p><span class="ms" aria-hidden="true">shield</span>ความเสี่ยงและ guardrails<span class="en">Risk &amp; Guardrails</span></p>
+<p><span class="ms" aria-hidden="true">history</span>audit และตรวจย้อน<span class="en">Audit &amp; Traceability</span></p></div></section>
+<p class="dn">↓</p>
+<section class="ly b"><h3>ชั้นลงมือแบบ deterministic<span class="en">Deterministic Execution Layer</span></h3><div class="tl">
+<p><span class="ms" aria-hidden="true">payments</span>ประมวลผลการชำระเงิน<span class="en">Payment Processing</span></p>
+<p><span class="ms" aria-hidden="true">account_balance</span>Core banking และ ledger<span class="en">Core Banking &amp; Ledger</span></p>
+<p><span class="ms" aria-hidden="true">hub</span>เชื่อมระบบ<span class="en">System Integration</span></p>
+<p><span class="ms" aria-hidden="true">dns</span>งานโครงสร้างพื้นฐาน<span class="en">Infrastructure Operations</span></p></div></section>
+</div>
+<p class="ar">→</p>
+<section class="side o"><h2>ผลลัพธ์ทางธุรกิจ<span class="en">Business Outcomes</span></h2>
+<p><span class="ms" aria-hidden="true">bolt</span>แก้ปัญหาเร็วขึ้น<span class="en">Faster Resolution</span></p>
+<p><span class="ms" aria-hidden="true">target</span>แม่นยำขึ้น<span class="en">Higher Accuracy</span></p>
+<p><span class="ms" aria-hidden="true">trending_down</span>ลดแรงงานปฏิบัติการ<span class="en">Lower Operational Effort</span></p>
+<p><span class="ms" aria-hidden="true">verified</span>เชื่อถือได้และควบคุมได้ดีขึ้น<span class="en">Improved Reliability &amp; Control</span></p></section>
+</div>
+<section class="bal"><h2>สมดุลที่ถูกต้อง<span class="en">THE RIGHT BALANCE</span></h2><div class="bp">
+<p>AI สำหรับการให้เหตุผล<span class="en">AI for reasoning</span></p><p class="g">Governance สำหรับการควบคุม<span class="en">Governance for control</span></p><p class="b">ระบบ deterministic สำหรับการลงมือที่แม่นยำ<span class="en">Deterministic systems for precise execution</span></p></div></section>
+ <div class="th8cta"><div><b>use case AI ของคุณ มีขั้นไหนที่ AI สั่งระบบเงินได้ตรงไหม?</b><small>เริ่มด้วยกัน: แยกขั้น AI · กติกา · ระบบเดิม ใน use case เดียว · Split one use case into AI, rules and core</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “Probabilistic AI in a Deterministic World” · ผู้เขียนไม่ระบุ · ใช้ไอคอนทั่วไป<span class="en">Thai version following the layout of “Probabilistic AI in a Deterministic World” · author not stated · generic icons</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

@@ -223,6 +223,8 @@ Agentic AI คืออะไร ทำงานอย่างไร ประ�
 - [[2026-11-23-zero-trust-ai-agents-reference]] — สิทธิ์และ identity ของ agent ซึ่งคลิปนี้ไม่ได้พูดถึง
 
 ---
+- [[2026-12-09-ai-engineer-roadmap-eight-layers]] — ชั้น 1–3 แบบละเอียดในคลิปเดียว
+- [[2026-12-09-python-ecosystem-ai-engineers]] — แนวคิดเบื้องหลังหมวด 6–7
 
 ## ภาคผนวก
 

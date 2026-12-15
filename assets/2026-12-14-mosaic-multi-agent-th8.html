@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOSAIC – Multi-Agent Clinical Trial Intelligence Engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: light sketch-style canvas, monospace labels, blue title top-left. Dashed rounded frames:
+Row1: Data Sources (green, 2 blue cards) → Ingestion Layer (orange, 3 amber cards) → GCP Storage Layer (green, 2 green cards); arrow "save raw".
+Row2: Processing Layer (purple, 3 lavender cards) → "embeddings" → Memory Layer – LangMem (red, 3 pink cards); "store chunks" back to storage.
+Row3: Agent Graph – LangGraph + GPT-4o (blue frame): dark Supervisor box centre, fan-out to 6 pink agent cards (name, purpose, signal, HITL threshold); "feed-back loop" dashed red on the left.
+Row4: Human-in-the-Loop Gate (orange: Review Queue amber card, Learning Loop pink card) ← "low confidence" | FastAPI + Cloud Run (teal: endpoint list cyan card, Cloud Run green card) ← "signals".
+Row5: Observability + External Intelligence (purple): LangSmith, OpenAI API, GCP Secret Manager, GCP Cloud Logging.
+Fan-out lines simplified to a branch bar; cross-row arrows simplified. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35;
+  padding:20px max(14px, env(safe-area-inset-right,0px)) 30px max(14px, env(safe-area-inset-left,0px)); }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:22px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:12px; max-width:1240px; min-width:0; }
+.wrap > * { min-width:0; }
+h1,h2,h3,p,ul { margin:0; }
+.en { display:block; font-style:normal; font-size:.82em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.mono { font-family: 'SF Mono', Menlo, 'Prompt', ui-monospace, monospace; }
+.ttl { font-size:30px; font-weight:800; color:#121212; } .ttl .en { font-size:.5em; font-weight:700; color:#121212; }
+.fr { border:2px dashed #55595f; border-radius:12px; padding:10px; display:grid; gap:8px; align-content:start; position:relative; }
+.fr.or { border-color:#b26a00; } .fr.pu { border-color:#55595f; } .fr.rd { border-color:#d7262e; } .fr.bl { border-color:#121212; } .fr.tl { border-color:#121212; }
+.fr > h2 { text-align:center; font-size:17px; font-weight:800; color:#55595f; } .fr > h2 .en { font-size:11.5px; font-weight:600; }
+.fr.or > h2 { color:#b26a00; } .fr.pu > h2 { color:#55595f; } .fr.rd > h2 { color:#d7262e; } .fr.bl > h2 { color:#121212; } .fr.tl > h2 { color:#121212; }
+.cd { border:1.5px solid #121212; background:#fafafa; border-radius:8px; padding:7px 8px; text-align:center; font-size:12px; }
+.cd b { display:block; font-size:13.5px; color:#121212; } .cd b .en { font-size:10.5px; font-weight:600; }
+.cd .en { font-size:10.5px; }
+.cd.am { border-color:#b26a00; background:#fbf1e1; } .cd.am b { color:#b26a00; }
+.cd.gr { border-color:#55595f; background:#f4f4f5; } .cd.gr b { color:#121212; }
+.cd.lv { border-color:#55595f; background:#f4f4f5; } .cd.lv b { color:#121212; }
+.cd.pk { border-color:#d7262e; background:#fdeced; } .cd.pk b { color:#d7262e; }
+.cd.cy { border-color:#121212; background:#fafafa; text-align:left; } .cd.cy b { color:#121212; }
+.row1 { display:grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap:30px; align-items:start; }
+.row1 > .fr:not(:last-child)::after, .row2 > .fr:first-child::after { content:"→"; position:absolute; right:-24px; top:45%; font-size:20px; font-weight:900; color:#121212; }
+.row2 { display:grid; grid-template-columns: 1fr 1fr; gap:30px; align-items:start; }
+.c3 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; }
+.lbl { font-size:11.5px; color:#55595f; text-align:center; } .lbl .en { font-size:10.5px; }
+.lbl.rd { color:#d7262e; } .lbl.bl { color:#121212; } .lbl.or { color:#b26a00; }
+.dn { text-align:center; font-size:18px; font-weight:900; line-height:1; }
+.sup { justify-self:center; background:#121212; color:#ffffff; border-radius:6px; padding:8px 22px; text-align:center; } .sup b { font-size:16px; } .sup b .en { font-size:11px; font-weight:600; }
+.sup span.en { font-size:11px; color:#e6e6e6; }
+.fan { height:14px; border:2px solid #9a9a9a; border-bottom:none; border-radius:6px 6px 0 0; margin:0 7%; }
+.c6 { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:8px; }
+.c6 .cd p.sg { margin-top:4px; font-weight:700; }
+.fb { position:absolute; left:12px; top:12px; border:1.5px dashed #d7262e; border-radius:6px; padding:2px 8px; font-size:11px; color:#d7262e; white-space:nowrap; } .fb .en { display:inline; margin-left:4px; }
+.row4 { display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:start; }
+.c2 { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+.c2b { display:grid; grid-template-columns: 1.7fr 1fr; gap:10px; }
+.eps { font-size:11.5px; display:grid; gap:2px; } .eps span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.c4 { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:10px; }
+.flow { display:flex; justify-content:space-around; gap:10px; flex-wrap:wrap; }
+@media (max-width: 1000px) {
+  .row1, .row2, .row4 { grid-template-columns: minmax(0,1fr); gap:14px; } .row1 > .fr::after, .row2 > .fr::after { display:none; }
+  .c6 { grid-template-columns: repeat(2, minmax(0,1fr)); } .c4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .fb { position:static; transform:none; } .fan { display:none; }
+  .ttl { font-size:24px; }
+}
+@media (max-width: 560px) { .c3, .c6, .c4, .c2, .c2b { grid-template-columns: minmax(0,1fr); } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap mono">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="ttl">MOSAIC – เครื่องวิเคราะห์ clinical trial แบบ multi-agent<span class="en">MOSAIC – Multi-Agent Clinical Trial Intelligence Engine</span></h1>
+
+<div class="row1">
+<section class="fr"><h2>แหล่งข้อมูล<span class="en">Data Sources</span></h2>
+<p class="cd"><b>ClinicalTrials.gov API v2<span class="en">ClinicalTrials.gov API v2</span></b>400K+ การศึกษา · ฟรี · ไม่ต้องยืนยันตัวตน<span class="en">400K+ studies · FREE · no auth</span></p>
+<p class="cd"><b>PubMed eUtils API<span class="en">PubMed eUtils API</span></b>บทความวิจัย · ฟรี · ไม่ต้องยืนยันตัวตน<span class="en">Research papers · FREE · no auth</span></p></section>
+<section class="fr or"><h2>ชั้นนำเข้า<span class="en">Ingestion Layer</span></h2>
+<p class="cd am"><b>clinical_trials_client.py</b>requests · asyncio.to_thread · retry · แบ่งหน้า<span class="en">requests · asyncio.to_thread · retry · pagination</span></p>
+<p class="cd am"><b>pubmed_client.py</b>esearch + efetch · อ่าน XML · batch · จำกัดอัตรา<span class="en">esearch + efetch · XML parse · batch · rate limit</span></p>
+<p class="cd am"><b>document_parser.py</b>JSON ดิบ → ParsedStudy · ParsedPaper<span class="en">Raw JSON → ParsedStudy · ParsedPaper (Pydantic)</span></p></section>
+<section class="fr"><h2>ชั้นจัดเก็บบน GCP<span class="en">GCP Storage Layer</span></h2>
+<p class="lbl">บันทึกข้อมูลดิบ<span class="en">save raw</span></p>
+<p class="cd gr"><b>Google Cloud Storage<span class="en">Google Cloud Storage</span></b>raw/studies/ · raw/papers/ · processed/studies/ · processed/papers/</p>
+<p class="cd gr"><b>Cloud SQL · PostgreSQL + pgvector<span class="en">Cloud SQL · PostgreSQL + pgvector</span></b>studies · chunks · signals · hitl_reviews · episodes · procedures · sponsor_knowledge</p></section>
+</div>
+<p class="dn" aria-hidden="true">↓</p>
+
+<div class="row2">
+<section class="fr pu"><h2>ชั้นประมวลผล<span class="en">Processing Layer</span></h2><div class="c3">
+<p class="cd lv"><b>chunker.py</b>500 คำ/ชิ้น · ซ้อน 50 คำ · ติดป้ายฟิลด์<span class="en">500 words/chunk · 50-word overlap · field-labelled TextChunk</span></p>
+<p class="cd lv"><b>embedder.py</b>OpenAI 3-small · 1536 มิติ · batch 50<span class="en">OpenAI embed · 3-small · 1536 dims · batch size 50</span></p>
+<p class="cd lv"><b>vector_store.py</b>asyncpg pool · cosine · กรองตามแหล่ง · เก็บ 144 ชิ้น<span class="en">asyncpg pool · cosine &lt;=&gt; op · filter by source · 144 chunks stored</span></p></div>
+<p class="lbl">เก็บชิ้นข้อมูล ↑ · ส่ง embedding →<span class="en">store chunks ↑ · embeddings →</span></p></section>
+<section class="fr rd"><h2>ชั้นความจำ – LangMem<span class="en">Memory Layer – LangMem</span></h2><div class="c3">
+<p class="cd pk"><b>ความจำเหตุการณ์<span class="en">Episodic Memory</span></b>เก็บ session ที่ผ่านมา · ค้นตามความหมาย · “เคยพบอะไร”<span class="en">Past sessions saved · semantic search · What did I find before? Never forgets</span></p>
+<p class="cd pk"><b>ความจำวิธีทำ<span class="en">Procedural Memory</span></b>วิธีคิด · ปรับจาก HITL · ปฏิเสธ → กฎใหม่ · ทุก session<span class="en">How to reason · updated by HITL · rejection → new rule · all future sessions</span></p>
+<p class="cd pk"><b>ความจำข้อเท็จจริง<span class="en">Semantic Memory</span></b>ความรู้เรื่อง sponsor · คะแนนความน่าเชื่อถือ · จำนวนสัญญาผิด · ล่าช้าเฉลี่ย<span class="en">Sponsor knowledge · credibility score · broken promises count · avg delay days</span></p></div></section>
+</div>
+<p class="dn" aria-hidden="true">↓</p>
+
+<section class="fr bl"><h2>กราฟ agent – LangGraph + GPT-4o (ทำงานขนาน)<span class="en">Agent Graph – LangGraph + GPT-4o (Parallel Execution)</span></h2>
+<p class="fb">วงป้อนกลับ<span class="en">feed-back loop</span></p>
+<div class="sup"><b>Supervisor agent<span class="en">Supervisor Agent</span></b><span class="en">แจกงาน · เรียกผู้เชี่ยวชาญ · รวมสรุป · Routes tasks · Activates specialists · Compiles final brief</span></div>
+<div class="fan" aria-hidden="true"></div>
+<div class="c6">
+<div class="cd pk"><b>สัญญาที่ผิด<span class="en">Broken Promises</span></b>ตรวจการเปลี่ยนตัวชี้วัด<span class="en">Outcome switching detection</span><p class="sg">broken_promise · 0.60<span class="en">Signal · HITL threshold</span></p></div>
+<div class="cd pk"><b>ผลที่หายไป<span class="en">Missing Results</span></b>เสร็จแล้วแต่ไม่รายงานผล<span class="en">Completed trials, no results posted</span><p class="sg">missing_results · 0.65<span class="en">Signal · HITL threshold</span></p></div>
+<div class="cd pk"><b>ประวัติผลงาน<span class="en">Track Record</span></b>คะแนนความน่าเชื่อถือตามเวลา<span class="en">Sponsor credibility scores over time</span><p class="sg">low_credibility · 0.70<span class="en">Signal · HITL threshold</span></p></div>
+<div class="cd pk"><b>หารูปแบบ<span class="en">Pattern Finder</span></b>รูปแบบข้ามการศึกษาที่คนมองไม่เห็น<span class="en">Cross-study patterns invisible to humans</span><p class="sg">cross_study · 0.65<span class="en">Signal · HITL threshold</span></p></div>
+<div class="cd pk"><b>ตรวจผลข้างเคียง<span class="en">Side Effect Checker</span></b>ทะเบียน vs บทความ หาช่องโหว่ความปลอดภัย<span class="en">Filing vs papers safety gap check</span><p class="sg">safety_gap · 0.55<span class="en">Signal · HITL threshold</span></p></div>
+<div class="cd pk"><b>วิเคราะห์เวลา<span class="en">Timeline Analyst</span></b>เทียบแผนตัวเอง · จับความล่าช้าเงียบ<span class="en">Study vs own schedule · silent delay detection</span><p class="sg">timeline_delay · 0.60<span class="en">Signal · HITL threshold</span></p></div>
+</div></section>
+<div class="flow"><p class="lbl or">↓ ความมั่นใจต่ำ<span class="en">low confidence</span></p><p class="lbl bl">↓ สัญญาณ<span class="en">signals</span></p></div>
+
+<div class="row4">
+<section class="fr or"><h2>ด่านคนอยู่ในวง<span class="en">Human-in-the-Loop Gate</span></h2><div class="c2">
+<p class="cd am"><b>คิวตรวจ<span class="en">Review Queue</span></b>สัญญาณความมั่นใจต่ำรอคนตัดสิน · อนุมัติ → ตาราง signals · ปฏิเสธ → อัปเดตความจำ · แก้สรุป<span class="en">Low-confidence signals wait for human decision · Approve → signals table · Reject → memory update · Edit + fix summary</span></p>
+<p class="cd pk"><b>วงการเรียนรู้<span class="en">The Learning Loop</span></b>เหตุผลที่ปฏิเสธ → อัปเดต ProceduralStore · เพิ่มกฎให้ agent · โหลดกฎทุก session ตลอดไป<span class="en">Rejection reason → ProceduralStore update · New rule added to agent · Agent loads rule EVERY future session permanently</span></p></div></section>
+<section class="fr tl"><h2>FastAPI + Cloud Run<span class="en">FastAPI + Cloud Run</span></h2><div class="c2b">
+<div class="cd cy"><b>endpoint ของ API<span class="en">API endpoints</span></b><p class="eps"><span>POST /api/v1/analyze</span><span>GET /api/v1/signals</span><span>GET /api/v1/review/queue</span><span>PATCH /api/v1/review/{id}</span><span>GET /api/v1/memory/episodes</span><span>GET /api/v1/memory/procedures/{agent}</span><span>GET /api/v1/sponsors/{name}</span><span>GET /api/v1/health</span></p></div>
+<p class="cd gr"><b>Google Cloud Run<span class="en">Google Cloud Run</span></b>serverless · ลดเหลือศูนย์ได้ · Docker AMD64 · RAM 2GB · 2vCPU · ~35–55 ดอลลาร์/เดือน<span class="en">Serverless · scales to zero · AMD64 Docker · 2GB RAM · 2vCPU · ~$35–55/month</span></p></div></section>
+</div>
+<p class="dn" aria-hidden="true">↓</p>
+
+<section class="fr pu"><h2>Observability + ข้อมูลภายนอก<span class="en">Observability + External Intelligence</span></h2><div class="c4">
+<p class="cd lv"><b>LangSmith<span class="en">LangSmith</span></b>trace ของ agent · การใช้ token · evals · เวอร์ชัน prompt<span class="en">Agent traces · token usage · evals · prompt versions</span></p>
+<p class="cd gr"><b>OpenAI API<span class="en">OpenAI API</span></b>GPT-4o (ใช้เหตุผล) · text-embedding-3-small<span class="en">GPT-4o (reasoning) · text-embedding-3-small</span></p>
+<p class="cd am"><b>GCP Secret Manager<span class="en">GCP Secret Manager</span></b>key ของ OpenAI · LangSmith · รหัสฐานข้อมูล<span class="en">OpenAI key · LangSmith key · DB creds</span></p>
+<p class="cd"><b>GCP Cloud Logging<span class="en">GCP Cloud Logging</span></b>log การเรียก agent · latency · สุขภาพ pipeline<span class="en">Agent activation logs · latency · pipeline health</span></p></div></section>
+ <div class="th8cta"><div><b>agent ของคุณ รู้ไหมว่าเมื่อไรควรส่งงานให้คนดู?</b><small>เริ่มด้วยกัน: ตั้งเกณฑ์ความมั่นใจแยกตามชนิดผลลัพธ์ แล้ววัดว่าตรงกับความถูกจริงไหม · Start by setting a confidence threshold per signal type</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “MOSAIC – Multi-Agent Clinical Trial Intelligence Engine” ผู้เขียนไม่ระบุ · เส้นกระจายงานและลูกศรข้ามแถวย่อลง<span class="en">Thai version following the layout of “MOSAIC – Multi-Agent Clinical Trial Intelligence Engine” (author not stated) · fan-out lines and cross-row arrows simplified</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

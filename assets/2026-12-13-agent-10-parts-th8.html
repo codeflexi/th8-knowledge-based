@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>กายวิภาค AI agent 10 ส่วน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Anatomy of an AI agent" by AI Coach John / PROITBRIDGE): white canvas 800x1000; title with "AI agent" blue; subtitle; big dashed frame holding 10 cards:
+   top row 01 (dark-blue outlined, highlighted) | 02 | Reply; left column 05, 06, 07; right column 08, 09, 04; centre big circle 03 Orchestrator (plan/act/observe around LLM); 10 Guardrails bottom centre with shield.
+   each card: number badge, title, subtitle, tool tags, monospace example, red ✗ failure line. Then "wrapped around all 10 parts" and 3 cards Observability / Evals / Runtime; pale-blue banner; sources line; author footer (photo and logo not reproduced). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --mut:#5b5b5b; --bl:#d7262e; --blt:#fdeced; --line:#e2e2e2; --red:#d7262e; --gr:#55595f; --code:#efefef; --dk:#121212; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1280px; gap: 14px; }
+.hd { text-align: center; } .hd h1 { font-size: clamp(30px,4.4vw,54px); font-weight: 900; line-height: 1.1; } .hd h1 em { font-style: normal; color: var(--bl); } .hd h1 .en { font-size: .42em; }
+.hd p { font-size: 18px; color: var(--mut); }
+.fr { border: 2px dashed var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 12px;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); grid-template-areas: "a b r" "e c h" "f c i" "g k j"; }
+.cd, .orc { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #ffffff; display: grid; gap: 4px; align-content: start; }
+.cd.hot { border: 2.5px solid var(--dk); }
+.cd h2, .orc h2 { font-size: 16px; font-weight: 800; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.cd h2 .en, .orc h2 .en { font-size: 11.5px; font-weight: 600; }
+.nb { background: var(--dk); color: #ffffff; border-radius: 4px; padding: 0 6px; font-size: 12px; }
+.sb { font-size: 13px; color: var(--mut); } .sb .en { font-size: 11px; }
+.tl { display: flex; flex-wrap: wrap; gap: 4px; } .tl span { border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: 11.5px; font-weight: 600; }
+.cdx { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; background: var(--code); border-radius: 4px; padding: 4px 6px; color: var(--gr); }
+.fl { color: var(--red); font-size: 12px; font-weight: 600; }
+.bub { border: 1.5px solid var(--dk); border-radius: 8px; padding: 6px 8px; font-weight: 700; font-size: 13px; } .bub .en { font-weight: 500; font-size: 11px; } .bub.ok { border-color: var(--bl); }
+.ap { background: var(--bl); color: #ffffff; border-radius: 999px; padding: 0 8px; font-family: inherit; }
+.orc { border: 0; justify-items: center; text-align: center; }
+.loop { position: relative; width: 230px; height: 230px; border: 3px solid var(--bl); border-radius: 50%; display: grid; place-content: center; margin: 52px 0 6px; }
+.loop b { background: var(--blt); border: 2px solid var(--bl); border-radius: 8px; padding: 10px 14px; font-size: 18px; color: var(--bl); }
+.loop span { position: absolute; background: #ffffff; border: 2px solid var(--bl); border-radius: 50%; width: 76px; height: 76px; display: grid; place-content: center; font-weight: 800; font-size: 13px; line-height: 1.1; }
+.loop small { display: block; font-weight: 500; font-size: 10.5px; color: var(--mut); }
+.lp1 { top: -38px; left: 50%; transform: translateX(-50%); background: var(--dk) !important; color: #ffffff; } .lp1 small { color: #ffffff; }
+.lp2 { bottom: -14px; right: -26px; } .lp3 { bottom: -14px; left: -26px; }
+.one { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--bl); }
+.wr { text-align: center; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--mut); }
+.bt { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.bn { background: var(--blt); border: 1.5px solid var(--line); border-radius: 10px; text-align: center; padding: 12px; font-size: 20px; font-weight: 800; } .bn em { font-style: normal; color: var(--bl); } .bn .en { font-size: 13px; }
+.srcs { font-size: 12px; color: var(--mut); text-align: center; }
+.au { border-top: 1.5px solid var(--line); padding-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 800; }
+.credit { color: var(--mut); text-align: center; }
+@media (max-width: 1000px) { .fr { grid-template-columns: minmax(0,1fr); grid-template-areas: "a" "b" "c" "e" "f" "g" "h" "i" "j" "k" "r"; } .bt { grid-template-columns: minmax(0,1fr); } .loop { width: 190px; height: 190px; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>กายวิภาคของ <em>AI agent</em><span class="en">Anatomy of an <em>AI agent</em></span></h1><p>คำขอเดียว วิ่งรอบวงผ่านครบ 10 ส่วน<span class="en">One request travels the loop through all 10 parts</span></p></header>
+<div class="fr"><section class="cd hot" style="grid-area:a"><h2><span class="nb">01</span>ช่องทาง<span class="en">Interface / channel</span></h2><p class="sb">รับคำขอ<span class="en">Receives the request</span></p><p class="bub">"จองตั๋วไปออสติน ศุกร์หน้า ไม่เกิน $400 แล้วใส่ปฏิทินให้"<span class="en">Book me a flight to Austin next Friday under $400 and put it in my calendar.</span></p><p class="tl"><span>chat UI</span> <span>Slack</span> <span>voice</span></p></section><section class="cd " style="grid-area:b"><h2><span class="nb">02</span>Gateway + ตัวตน<span class="en">Gateway + identity</span></h2><p class="sb">ยืนยันตัวตน จำกัดการใช้ สิทธิ์<span class="en">Auth, limits, permissions</span></p><p class="tl"><span>LiteLLM</span> <span>Kong AI Gateway</span></p><p class="cdx">auth ✓ can_book_travel · budget ✓</p><p class="fl">✗ ไม่มีการจำกัด: ใช้จ่ายบานปลาย · no limits: runaway spend</p></section><section class="cd " style="grid-area:r"><h2><span class="nb">↩</span>ตอบกลับ · ช่องทางเดิม<span class="en">Reply · same channel</span></h2><p class="sb"><span class="en"></span></p><p class="bub ok">"จอง AA 1123 · $362 ใส่ปฏิทินแล้ว" ✓<span class="en">Booked AA 1123 · $362 added to calendar</span></p><p class="cdx">via chat UI · sess s_42 · 7 steps · 6.2 s</p></section><section class="cd " style="grid-area:e"><h2><span class="nb">05</span>ประกอบ context<span class="en">Context assembly</span></h2><p class="sb">ใส่ทุกอย่างให้พอดีหน้าต่าง<span class="en">Fits it all in the window</span></p><p class="tl"><span>system prompt</span> <span>tool list</span></p><p class="cdx">prompt+tools+facts+hist · fits in 6.1K tokens</p><p class="fl">✗ ล้น: ข้อเท็จจริงหลุด · overflow: facts dropped</p></section><section class="cd " style="grid-area:f"><h2><span class="nb">06</span>ความจำ<span class="en">Memory</span></h2><p class="sb">ข้อเท็จจริงในเซสชัน + ระยะยาว<span class="en">Session + long-term facts</span></p><p class="tl"><span>Mem0</span> <span>Letta</span></p><p class="cdx">recall: aisle seat · home airport SFO</p><p class="fl">✗ ถามสนามบินบ้านซ้ำ · re-asks your home airport</p></section><section class="cd " style="grid-area:g"><h2><span class="nb">07</span>ความรู้ / RAG<span class="en">Knowledge / RAG</span></h2><p class="sb">ค้นเอกสาร แล้วจัดอันดับ<span class="en">Search docs, then rerank</span></p><p class="tl"><span>pgvector</span> <span>OpenSearch</span></p><p class="cdx">hit: travel_policy.pdf · "economy under $500"</p><p class="fl">✗ เดานโยบายการเดินทาง · guesses the travel policy</p></section><section class="cd " style="grid-area:h"><h2><span class="nb">08</span>เครื่องมือ + การกระทำ<span class="en">Tools + actions</span></h2><p class="sb">function call, MCP, API<span class="en">Function calls, MCP, APIs</span></p><p class="tl"><span>MCP</span> <span>REST APIs</span></p><p class="cdx">search_flights → 3 fares · book_flight · add_event</p><p class="fl">✗ คุยได้ แต่ทำไม่ได้ · can talk, can't act</p></section><section class="cd " style="grid-area:i"><h2><span class="nb">09</span>หลาย agent<span class="en">Multi-agent</span></h2><p class="sb">ส่งงานให้ผู้เชี่ยวชาญ<span class="en">Hand off to a specialist</span></p><p class="tl"><span>A2A protocol</span> <span>sub-agents</span></p><p class="cdx">handoff → payments agent · charge card · receipt</p><p class="fl">✗ prompt เดียวทำทุกงาน · one prompt does every job</p></section><section class="cd " style="grid-area:j"><h2><span class="nb">04</span>โมเดล<span class="en">Model(s)</span></h2><p class="sb">LLM ใหญ่ + โมเดลเล็กเร็ว · 1 ใน 10 ส่วน<span class="en">Big LLM + small fast model · 1 part of 10</span></p><p class="tl"><span>GPT</span> <span>Claude</span> <span>Gemini</span> <span>small fast model</span></p><p class="cdx">router: plan → big LLM · extract → small model</p><p class="fl">✗ ช้าและแพงทุกขั้น · slow + pricey every step</p></section><section class="cd " style="grid-area:k"><h2><span class="nb">10</span>Guardrails<span class="en">Guardrails</span></h2><p class="sb">ตรวจขาเข้า · เครื่องมือ · ขาออก<span class="en">in · tool · out checks</span></p><p class="tl"><span>NeMo Guardrails</span> <span>Llama Guard</span></p><p class="cdx">injection ✓ PII ✓ "$362?" <b class="ap">อนุมัติ · Approve</b></p><p class="fl">✗ จองชั้นธุรกิจ $2,000 · books $2,000 biz</p></section><section class="orc" style="grid-area:c"><h2><span class="nb">03</span>Orchestrator<span class="en">วง agent · the agent loop</span></h2><p class="sb">หยุดเมื่อเสร็จ หรือครบจำนวนขั้นสูงสุด<span class="en">stops when done or at max steps</span></p>
+<p class="tl"><span>LangGraph</span> <span>OpenAI Agents SDK</span></p><p class="cdx">plan: search → pick → book → calendar</p>
+<div class="loop"><span class="lp1">วางแผน<small>plan</small></span><span class="lp2">ลงมือ<small>act</small></span><span class="lp3">สังเกต<small>observe</small></span><b>LLM</b></div><p class="one">LLM: 1 ใน 10 ส่วน · the LLM: 1 part of 10</p></section></div>
+<p class="wr">↓ ครอบทั้ง 10 ส่วน · WRAPPED AROUND ALL 10 PARTS</p>
+<div class="bt">
+<section class="cd"><h2>Observability<span class="en">ตามทุกขั้น · Trace every step</span></h2><p class="tl"><span>Langfuse</span> <span>LangSmith</span> <span>Datadog</span> <span>OTel GenAI</span></p><p class="cdx">plan · memory · rag · flights · approve · book · calendar<br>7 steps · 4 tools · $0.04 · 6.2 s/run</p></section>
+<section class="cd"><h2>Evals<span class="en">ทดสอบก่อนและหลังปล่อย · Test before + after ship</span></h2><p class="tl"><span>Ragas</span> <span>DeepEval</span> <span>promptfoo</span> <span>Braintrust</span></p><p class="cdx">test set ✓✓✓✗✓ · LLM judge · online</p><p class="sb">ชุด offline + ให้คะแนนสด<span class="en">offline sets + live scoring</span></p></section>
+<section class="cd"><h2>Runtime / deploy<span class="en">ที่ agent ทำงาน · Where the agent runs</span></h2><p class="cdx">agent ×3 · sandbox · state</p><p class="tl"><span>AgentCore Runtime</span> <span>k8s</span> <span>Agent Runtime (Google)</span> <span>Foundry Agent Service</span></p></section>
+</div>
+<p class="bn">LLM เป็น <em>หนึ่งกล่องในสิบ</em> ที่เหลือคือท่อ<span class="en">The LLM is one box out of ten. The rest is plumbing.</span></p>
+<p class="srcs">ที่มาในภาพ: Anthropic "Building effective agents"; OpenAI Agents SDK, Google ADK, LangGraph docs; OpenTelemetry GenAI semantic conventions · เที่ยวบิน ราคา tokens trace และต้นทุนเป็นตัวอย่าง · เครื่องมือเป็นตัวอย่างต่อส่วน</p>
+<div class="au"><span>AI Coach John</span><span>PROITBRIDGE</span></div>
+ <div class="th8cta"><div><b>agent ของเรามีครบกี่ส่วนจากสิบ และส่วนที่ขาดเคยทำให้พังแบบไหน?</b><small>เริ่มด้วยกัน: ไล่เช็ก gateway, guardrails และ observability ก่อน · Check the three parts that cost most when missing</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "Anatomy of an AI agent" โดย AI Coach John (PROITBRIDGE) · ไม่ได้ทำซ้ำรูปถ่ายและโลโก้ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ AI Coach John (PROITBRIDGE)</p>
+</main>
+
+</body>
+</html>

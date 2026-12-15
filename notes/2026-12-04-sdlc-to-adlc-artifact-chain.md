@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-04
 type: infographic
 tags: [#agentic-SDLC, #AI-agent, #software-engineering, #governance]
-related: [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-23-ai-quality-engineering-lifecycle]]
+related: [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-12-08-ai-dlc-why-it-matters]]
 ---
 
 # จาก SDLC สู่ ADLC — งานส่งต่อกันด้วยไฟล์ ไม่ใช่ด้วยการประชุม
@@ -99,6 +99,7 @@ Tech lead เลือกงานแก้หนึ่งชิ้น เขี
 - [[2026-11-16-levi-strauss-17-agents-sdlc]] — กรณีจริงที่คนอนุมัติแค่ spec กับ merge ตรงกับขั้น Design และ Deploy ของภาพนี้
 - [[2026-11-17-traditional-vs-agentic-development]] — เทียบสองแบบเป็นสิบมิติ ภาพนี้เพิ่มสาย artifact เป็นแกน
 - [[2026-11-23-ai-quality-engineering-lifecycle]] — ขยายขั้น Test เป็นวงจรคุณภาพเต็ม
+- [[2026-12-08-ai-dlc-why-it-matters]] — ส่งงานผ่าน artifact ตั้งแต่เจตนาถึง spec ตรงกับ "context หายน้อยลง"
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

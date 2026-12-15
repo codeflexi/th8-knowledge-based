@@ -4,7 +4,7 @@ type: go-to-market-plan
 updated: 2026-12-01
 source: สังเคราะห์จากกรณีศึกษา sales-e2e, TH8 positioning และหน้า AI Workflow Pilot ในคลัง
 tags: [#TH8, #go-to-market, #client-acquisition, #AI-adoption, #service-design]
-related: [[2026-12-01-case-study-retail-sales-ai-value-realization]], [[hub-my-positioning]], [[hub-ai-adoption]]
+related: [[2026-12-01-case-study-retail-sales-ai-value-realization]], [[hub-my-positioning]], [[hub-ai-adoption]], [[2026-12-09-th8-customer-fit-guide-50-lessons]], [[2026-12-09-business-design-workshop-sketchnotes]], [[2026-12-09-th8-playbook-pad-jang-du-yaek-long-mong]]
 ---
 
 # TH8 จาก Demo สู่ลูกค้าจริง
@@ -122,3 +122,7 @@ related: [[2026-12-01-case-study-retail-sales-ai-value-realization]], [[hub-my-p
 - ราคาและระยะเวลาปัจจุบันตรงกับ willingness to pay และ capacity หรือไม่
 - ผู้ซื้ออยากซื้อ Diagnostic ก่อน หรือเลือก fixed-scope Pilot โดยตรง
 - ผลลัพธ์ใดทำให้เกิดการต่อสัญญาหรือ referral
+- [[2026-12-09-th8-customer-fit-guide-50-lessons]] — แผนหาลูกค้าแรก ใช้คู่มือนี้เป็นวิธีสัมภาษณ์
+- [[2026-12-09-business-design-workshop-sketchnotes]] — แผนหาลูกค้าแรก ใช้ OIC และ Test Card ได้ตรง
+- [[2026-12-09-th8-playbook-pad-jang-du-yaek-long-mong]] — แผน 30 วันหาลูกค้าแรก
+

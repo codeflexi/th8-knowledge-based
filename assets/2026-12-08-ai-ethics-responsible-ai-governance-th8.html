@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Governance vs Responsible AI vs AI Ethics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Series 39 – AI Governance in Practice", author not stated):
+   canvas white, portrait ~800x1050. header: navy series tag top-left, big navy title, grey subtitle; chip graphic top-right (not reproduced).
+   row 1: 3 cards with coloured header strips (purple Ethics · teal Responsible AI · blue Governance): icon, name, quoted subtitle, description, Focus line.
+   row 2 left: "At a Glance – Key Differences" table (Aspect col with icons + 3 coloured columns, rows Purpose · Scope · Key Focus · Typical Owners).
+   row 2 right: "How They Work Together" concentric circles (outer Governance blue, middle Responsible AI teal, inner Ethics purple) with 3 callout boxes on the right.
+   row 3: "Real-World Example – Automotive Manufacturing": photo left (not reproduced) + use case line + 3 perspective cards.
+   row 4: "Key Takeaways" 4 icon columns. */
+/* common base (expanded; base="no") */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+:root { --bg:#ffffff; --nv:#121212; --pu:#55595f; --pu-f:#f4f4f5; --tl:#b26a00; --tl-f:#fbf1e1; --bl:#d7262e; --bl-f:#fdeced; --line:#e2e2e2; --muted:#5b5b5b; --pl:#fafafa; }
+body { background: var(--bg); color: var(--nv); }
+.wrap { max-width: 1060px; gap: 16px; }
+.series { justify-self:start; background: var(--nv); color:#ffffff; font-weight:700; font-size: 14px; padding: 4px 14px; border-radius: 4px 14px 14px 4px; }
+.series .en { display:inline; color: rgba(255,255,255,.8); opacity:1; margin-left: 6px; font-size: 12px; }
+.t h1 { font-size: clamp(26px,4.2vw,42px); font-weight:800; line-height:1.15; }
+.t h1 .en { font-size: .42em; font-weight:600; }
+.t p { color: var(--muted); font-size: 17px; font-weight:600; } .t p .en { font-size: 13px; }
+.c3 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.cd { border: 1.5px solid var(--k); border-radius: 12px; overflow:hidden; display:grid; align-content:start; background:#ffffff; }
+.cd .h { background: var(--kf); padding: 10px 12px; display:grid; grid-template-columns: 46px minmax(0,1fr); gap: 10px; align-items:center; border-bottom: 1.5px solid var(--k); }
+.cd .h .ms { font-size: 40px; color: var(--k); }
+.cd .h b { font-size: 20px; color: var(--k); line-height:1.15; display:block; } .cd .h i { font-style: normal; font-weight:600; font-size: 14px; }
+.cd .h i .en { display:inline; font-size: 11.5px; margin-left: 4px; }
+.cd .b { padding: 10px 12px; font-size: 14px; line-height:1.4; display:grid; gap: 8px; } .cd .b .en { font-size: 12px; }
+.cd .f { border-top: 1px dashed var(--line); padding-top: 6px; } .cd .f b { color: var(--k); }
+.ce { --k: var(--pu); --kf: var(--pu-f); } .cr { --k: var(--tl); --kf: var(--tl-f); } .cg { --k: var(--bl); --kf: var(--bl-f); }
+.sh { display:flex; gap: 8px; align-items:center; background: var(--nv); color:#ffffff; border-radius: 6px 22px 22px 6px; padding: 5px 14px; font-weight:800; font-size: 16px; justify-self:start; }
+.sh .ms { font-size: 20px; color:#ffffff; } .sh .en { display:inline; color: rgba(255,255,255,.8); opacity:1; font-size: 12px; margin-left: 4px; }
+.r2 { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 18px; align-items:start; }
+.blk { display:grid; gap: 10px; }
+table { width:100%; border-collapse: separate; border-spacing: 0; font-size: 13px; line-height:1.3; border: 1.5px solid var(--line); border-radius: 10px; overflow:hidden; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; text-align:left; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+thead th { color:#ffffff; font-size: 13.5px; } thead th:nth-child(1) { background: var(--nv); } thead th:nth-child(2) { background: var(--pu); } thead th:nth-child(3) { background: var(--tl); } thead th:nth-child(4) { background: var(--bl); }
+tbody th { background: var(--pl); font-weight:700; white-space: nowrap; } tbody th .ms { font-size: 18px; color: var(--bl); margin-right: 4px; }
+td .en, th .en { font-size: 11px; }
+.circ { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items:center; }
+.rings { aspect-ratio: 1; border-radius: 50%; background: var(--bl-f); border: 3px solid var(--bl); display:grid; justify-items:center; align-content:start; padding-top: 7%; position:relative; }
+.rings > b, .rings .m > b, .rings .i > b { font-size: 13px; text-align:center; line-height:1.15; color: var(--k); } .rings b .en { font-size: 10px; font-weight:600; }
+.rings { --k: var(--bl); }
+.rings .m { --k: var(--tl); position:absolute; left: 15%; right: 15%; top: 22%; bottom: 3%; border-radius: 50%; background: var(--tl-f); border: 3px solid var(--tl); display:grid; justify-items:center; align-content:start; padding-top: 7%; }
+.rings .i { --k: var(--pu); position:absolute; left: 24%; right: 24%; top: 56%; bottom: 6%; border-radius: 50%; background: var(--pu-f); border: 3px solid var(--pu); display:grid; place-items:center; }
+.calls { display:grid; gap: 8px; }
+.calls p { border: 1.5px solid var(--k); border-left-width: 5px; border-radius: 8px; padding: 6px 8px; font-size: 12.5px; line-height:1.3; background:#ffffff; } .calls p .en { font-size: 11px; }
+.ex { display:grid; grid-template-columns: minmax(0,.8fr) minmax(0,2.4fr); gap: 14px; align-items:stretch; }
+.ph { border-radius: 10px; background: var(--pl); border: 1.5px solid var(--line); display:grid; place-items:center; text-align:center; padding: 14px; font-size: 13px; color: var(--muted); }
+.ph .ms { font-size: 64px; color: var(--nv); display:block; }
+.ex .uc { font-size: 15px; font-weight:700; margin-bottom: 8px; } .ex .uc .en { font-size: 12px; }
+.pv { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+.pv div { border: 1.5px solid var(--k); border-radius: 10px; overflow:hidden; background:#ffffff; }
+.pv h3 { background: var(--kf); color: var(--k); font-size: 14.5px; padding: 6px 8px; display:flex; gap: 6px; align-items:center; } .pv h3 .ms { font-size: 18px; }
+.pv h3 .en { display:inline; font-size: 10.5px; }
+.pv p { padding: 8px; font-size: 13px; line-height:1.35; } .pv p .en { font-size: 11.5px; }
+.kt { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 0; }
+.kt p { display:grid; grid-template-columns: 40px minmax(0,1fr); gap: 8px; padding: 4px 12px; font-size: 13.5px; line-height:1.35; border-left: 1.5px solid var(--line); }
+.kt p:first-child { border-left: 0; } .kt p .ms { font-size: 32px; color: var(--bl); } .kt p .en { font-size: 11.5px; }
+@media (max-width: 900px) {
+  .c3, .r2, .ex, .pv { grid-template-columns: minmax(0,1fr); }
+  .circ { grid-template-columns: minmax(0,1fr); } .rings { max-width: 300px; justify-self:center; width:100%; }
+  .kt { grid-template-columns: minmax(0,1fr); } .kt p { border-left: 0; }
+  table { font-size: 12px; } tbody th { white-space: normal; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<span class="series">ซีรีส์ 39 – AI Governance ในทางปฏิบัติ<span class="en">Series 39 – AI Governance in Practice</span></span>
+<header class="t"><h1>AI Governance vs Responsible AI vs AI Ethics<span class="en">ต่างกันอย่างไร และทำงานร่วมกันอย่างไร</span></h1>
+  <p>เข้าใจความต่าง และวิธีที่สามเรื่องทำงานร่วมกัน<span class="en">Understanding the differences and how they work together</span></p></header>
+
+<div class="c3">
+  <section class="cd ce"><div class="h"><span class="ms" aria-hidden="true">balance</span><div><b>AI Ethics</b><i>"สิ่งที่ถูกต้อง"<span class="en">The "Right Thing"</span></i></div></div>
+    <div class="b"><p>หลักศีลธรรมและคุณค่าของมนุษย์ ที่กำกับการพัฒนาและการใช้ AI<span class="en">The moral principles and human values that guide the development and use of AI.</span></p>
+      <p class="f"><b>โฟกัส:</b> อะไรเป็นธรรม ปลอดภัย และถูกต้อง<span class="en">Focus: What is fair, safe and right?</span></p></div></section>
+  <section class="cd cr"><div class="h"><span class="ms" aria-hidden="true">eco</span><div><b>Responsible AI</b><i>"การนำไปใช้จริง"<span class="en">The "Practical Application"</span></i></div></div>
+    <div class="b"><p>นำหลักจริยธรรมมาใช้จริง ในการสร้างและใช้ AI ที่เป็นธรรม ปลอดภัย โปร่งใส และครอบคลุมทุกคน<span class="en">Putting ethical principles into practice to build and use AI that is fair, safe, transparent and inclusive.</span></p>
+      <p class="f"><b>โฟกัส:</b> จะสร้างและใช้ AI อย่างรับผิดชอบได้อย่างไร<span class="en">Focus: How do we build and use AI responsibly?</span></p></div></section>
+  <section class="cd cg"><div class="h"><span class="ms" aria-hidden="true">account_balance</span><div><b>AI Governance</b><i>"กำกับและควบคุม"<span class="en">The "Oversight and Control"</span></i></div></div>
+    <div class="b"><p>โครงสร้างองค์กร นโยบาย การควบคุม และการรับรอง เพื่อจัดการความเสี่ยง AI ให้มีผู้รับผิดชอบ และเป็นไปตามความคาดหวังของผู้กำกับดูแล<span class="en">The organisational structures, policies, controls and assurance to manage AI risks, ensure accountability and meet regulatory expectations.</span></p>
+      <p class="f"><b>โฟกัส:</b> จะกำกับ จัดการ และรับรอง AI ได้อย่างไร<span class="en">Focus: How do we oversee, manage and assure AI?</span></p></div></section>
+</div>
+
+<div class="r2">
+  <div class="blk"><p class="sh"><span class="ms" aria-hidden="true">layers</span>ความต่างโดยสรุป<span class="en">At a Glance – Key Differences</span></p>
+    <table>
+      <thead><tr><th>ด้าน · Aspect</th><th>AI Ethics</th><th>Responsible AI</th><th>AI Governance</th></tr></thead>
+      <tbody>
+        <tr><th><span class="ms" aria-hidden="true">my_location</span>เป้าหมาย<span class="en">Purpose</span></th><td>ตั้งเข็มทิศทางศีลธรรม<span class="en">Sets the moral compass</span></td><td>แปลงจริยธรรมเป็นงานประจำวัน<span class="en">Turns ethics into day-to-day practice</span></td><td>วางการกำกับ การควบคุม และผู้รับผิด<span class="en">Establishes oversight, controls and accountability</span></td></tr>
+        <tr><th><span class="ms" aria-hidden="true">open_with</span>ขอบเขต<span class="en">Scope</span></th><td>คุณค่าและหลักการ<span class="en">Values and principles</span></td><td>การออกแบบ พัฒนา และใช้ AI<span class="en">Design, development and use of AI</span></td><td>การบริหาร AI ทั้งองค์กร<span class="en">Enterprise-wide management of AI</span></td></tr>
+        <tr><th><span class="ms" aria-hidden="true">search</span>จุดเน้น<span class="en">Key Focus</span></th><td>ความเป็นธรรม สิทธิ ความเป็นอยู่ที่ดี<span class="en">Fairness, rights, well-being</span></td><td>ความปลอดภัย ความโปร่งใส การมีส่วนร่วม คนกำกับ<span class="en">Safety, transparency, inclusion, human oversight</span></td><td>ความเสี่ยง การปฏิบัติตาม ผลงาน การรับรอง<span class="en">Risk, compliance, performance and assurance</span></td></tr>
+        <tr><th><span class="ms" aria-hidden="true">group</span>เจ้าของโดยทั่วไป<span class="en">Typical Owners</span></th><td>สังคม ผู้กำกับดูแล นักจริยธรรม<span class="en">Society, regulators, ethicists</span></td><td>ทีม AI/product ข้อมูล และธุรกิจ<span class="en">AI/product, data, and business teams</span></td><td>ผู้บริหารสนับสนุน คณะกรรมการ AI ความเสี่ยง/compliance ตรวจสอบ<span class="en">Executive sponsorship, AI governance council, Risk/Compliance, Audit</span></td></tr>
+      </tbody>
+    </table></div>
+  <div class="blk"><p class="sh"><span class="ms" aria-hidden="true">settings</span>ทำงานร่วมกันอย่างไร<span class="en">How They Work Together</span></p>
+    <div class="circ">
+      <div class="rings"><b>AI Governance<span class="en">กำกับ · ควบคุม · รับผิด</span></b>
+        <div class="m"><b>Responsible AI<span class="en">ใช้ได้จริง ปลอดภัย น่าเชื่อถือ</span></b>
+        </div><div class="i"><b>AI Ethics<span class="en">คุณค่าและหลักการ</span></b></div></div>
+      <div class="calls">
+        <p style="--k:#d7262e">ให้โครงสร้าง นโยบาย และการควบคุม เพื่อจัดการ AI อย่างรับผิดชอบและมีจริยธรรม<span class="en">Provides the structure, policies and controls to manage AI responsibly and ethically.</span></p>
+        <p style="--k:#b26a00">นำหลักจริยธรรมไปใช้ผ่านข้อกำหนด กระบวนการ และการออกแบบ<span class="en">Applies ethical principles through practical requirements, processes and design choices.</span></p>
+        <p style="--k:#55595f">นิยามคุณค่าพื้นฐานว่าอะไรเป็นธรรม ถูกต้อง และยอมรับได้ใน AI<span class="en">Defines the underlying values of what is fair, right and acceptable in AI.</span></p>
+      </div>
+    </div></div>
+</div>
+
+<p class="sh"><span class="ms" aria-hidden="true">settings</span>ตัวอย่างจริง: การผลิตรถยนต์<span class="en">Real-World Example – Automotive Manufacturing</span></p>
+<div class="ex">
+  <div class="ph"><span><span class="ms" aria-hidden="true">precision_manufacturing</span>สายการผลิต · production line</span></div>
+  <div><p class="uc">Use case: ใช้ AI ตรวจด้วยภาพ หาชิ้นงานบกพร่องบนสายการผลิต<span class="en">AI-based visual inspection to detect defects on the production line.</span></p>
+    <div class="pv">
+      <div style="--k:#55595f;--kf:#f4f4f5"><h3><span class="ms" aria-hidden="true">balance</span>มุม Ethics<span class="en">Perspective</span></h3><p>ใช้อย่างเป็นธรรม ปลอดภัย และรับผิดชอบ เช่น เลี่ยงอคติ ดูผลต่อพนักงาน และความเสี่ยงด้านความปลอดภัย<span class="en">Avoid bias, worker impact, and safety risks.</span></p></div>
+      <div style="--k:#b26a00;--kf:#fbf1e1"><h3><span class="ms" aria-hidden="true">eco</span>มุม Responsible AI<span class="en">Perspective</span></h3><p>สร้างและรันด้วยความโปร่งใส เชื่อถือได้ และมีคนกำกับ เช่น อธิบายการแจ้งเตือน ตรวจความแม่น ให้คนทบทวน<span class="en">Explain alerts, validate accuracy, allow review.</span></p></div>
+      <div style="--k:#d7262e;--kf:#fdeced"><h3><span class="ms" aria-hidden="true">account_balance</span>มุม Governance<span class="en">Perspective</span></h3><p>ใช้นโยบาย ประเมินความเสี่ยง ควบคุม ติดตาม และตรวจสอบ เช่น validate โมเดล ติดตามผลงาน หลักฐาน compliance<span class="en">Model validation, performance tracking, compliance evidence.</span></p></div>
+    </div></div>
+</div>
+
+<p class="sh"><span class="ms" aria-hidden="true">key</span>ข้อสรุปสำคัญ<span class="en">Key Takeaways</span></p>
+<div class="kt">
+  <p><span class="ms" aria-hidden="true">join_inner</span><span>ไม่ใช่เรื่องเดียวกัน แต่เสริมกันและทำงานร่วมกัน<span class="en">Not the same — they are complementary.</span></span></p>
+  <p><span class="ms" aria-hidden="true">stacks</span><span>Ethics ตั้งทิศ Responsible AI ลงมือทำ Governance ทำให้กำกับได้และเชื่อถือได้<span class="en">Ethics sets the direction, Responsible AI puts it into action, Governance ensures oversight and trust.</span></span></p>
+  <p><span class="ms" aria-hidden="true">call_split</span><span>ทั้งสามจำเป็นต่อ AI ที่น่าเชื่อถือ เป็นไปตามกติกา และยั่งยืน<span class="en">All three are essential for trustworthy, compliant and sustainable AI adoption.</span></span></p>
+  <p><span class="ms" aria-hidden="true">my_location</span><span>เป้าหมายคือ AI ที่สร้างคุณค่าทางธุรกิจ และปลอดภัย เป็นธรรม โปร่งใส รับผิดได้<span class="en">AI that creates business value while being safe, fair, transparent and accountable.</span></span></p>
+</div>
+ <div class="th8cta"><div><b>use case AI ตัวแรกของคุณ ตอบได้ครบไหม: หลักการคืออะไร ทำอะไรในระบบ และใครอนุมัติพร้อมหลักฐานอะไร?</b><small>เริ่มด้วยกัน: เขียนสามบรรทัดให้ use case หนึ่งตัว · Write the three lines for one AI use case</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "Series 39 – AI Governance in Practice: AI Governance vs Responsible AI vs AI Ethics" โดยผู้เขียนไม่ระบุ · ไม่ได้ทำซ้ำภาพถ่ายในต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

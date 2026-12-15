@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สถาปัตยกรรม Data Lakehouse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Data Lakehouse Architecture", author not named): pale grey grid canvas 2000x1125 landscape; heavy black title + subtitle + small pill;
+   4 columns: Data sources (4 white cards with icons) | Ingestion label + arrow | centre: Catalog & governance box (4 pills) above, "Medallion lakehouse pipeline" frame with Bronze (copper), Silver (grey), Gold (gold) cards and arrow labels,
+   blue-outlined Delta Lake transaction layer (6 pills) under the cards, Cloud object storage box at the bottom | Data consumers (4 cards) with arrows from Gold. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#efefef; --ink:#121212; --mut:#5b5b5b; --card:#ffffff; --line:#e2e2e2; --br:#a8693a; --brt:#f6ebe1; --sv:#7d8796; --svt:#eef0f3; --gd:#b8901f; --gdt:#fbf3dc; --dl:#d7262e; --dlt:#fdeced; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1360px; gap: 14px; }
+.hd h1 { font-size: clamp(28px,4vw,50px); font-weight: 900; letter-spacing: .01em; line-height: 1.1; } .hd h1 .en { font-size: .45em; }
+.hd p { font-size: 18px; color: var(--mut); } .hd p .en { font-size: 13px; }
+.tg { display: inline-block; border: 1px solid var(--line); background: #ffffff; border-radius: 6px; padding: 4px 10px; font-size: 13px; margin-top: 6px; }
+.ar { display: grid; grid-template-columns: minmax(0,.9fr) 90px minmax(0,3.2fr) minmax(0,1fr); gap: 12px; align-items: center; }
+.ct { text-align: center; font-weight: 800; font-size: 15px; letter-spacing: .04em; } .ct .en { font-size: 11.5px; letter-spacing: 0; }
+.col { display: grid; gap: 10px; }
+.sc, .cs { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; gap: 10px; align-items: center; }
+.sc .ms, .cs .ms { font-size: 30px; color: var(--mut); }
+.sc b, .cs b { font-size: 15px; } .sc .en, .cs .en { font-size: 11px; } small { display: block; font-size: 11.5px; color: var(--mut); }
+.ing { text-align: center; font-size: 12.5px; } .ing b { display: block; font-size: 15px; } .ing .arw { font-size: 26px; color: var(--mut); }
+.mid { display: grid; gap: 10px; }
+.box { background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; text-align: center; display: grid; gap: 8px; }
+.box > b { font-size: 15.5px; letter-spacing: .03em; } .box > b .en { font-size: 11.5px; letter-spacing: 0; }
+.pls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.pl { border: 1px solid var(--line); background: #f7f7f8; border-radius: 6px; padding: 3px 9px; font-size: 13px; display: inline-flex; gap: 5px; align-items: center; } .pl .ms { font-size: 16px; color: var(--mut); } .pl .en { font-size: 10.5px; margin-left: 2px; }
+.lh { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 10px; }
+.lh > b { text-align: center; font-size: 15.5px; }
+.pp { display: grid; grid-template-columns: minmax(0,1fr) 84px minmax(0,1fr) 84px minmax(0,1fr); gap: 4px; align-items: center; }
+.lb { text-align: center; font-size: 12px; color: var(--mut); } .lb::after { content: "→"; display: block; font-size: 22px; color: var(--ink); }
+.md { border: 2px solid; border-radius: 8px; overflow: hidden; background: #ffffff; }
+.mh { display: flex; gap: 8px; align-items: center; padding: 8px 10px; } .mh .ms { font-size: 30px; } .mh b { display: block; font-size: 18px; font-weight: 800; } .mh p span { font-size: 13px; }
+.mb { padding: 8px 10px; font-size: 12.5px; } .mb > b { font-size: 13.5px; display: block; margin-bottom: 4px; } .mb .en { font-size: 10.5px; }
+.mb ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.br { border-color: var(--br); } .br .mh { background: var(--brt); } .br .mh .ms { color: var(--br); }
+.sv { border-color: var(--sv); } .sv .mh { background: var(--svt); } .sv .mh .ms { color: var(--sv); }
+.gd { border-color: var(--gd); } .gd .mh { background: var(--gdt); } .gd .mh .ms { color: var(--gd); }
+.dl { border: 2.5px solid var(--dl); background: var(--dlt); border-radius: 10px; padding: 10px; display: grid; gap: 8px; text-align: center; }
+.dl > b { font-size: 16px; letter-spacing: .03em; } .dl .pl { background: #ffffff; } .dl .pl .ms { color: var(--dl); }
+.stg { text-align: center; } .stg .fmt { display: flex; gap: 8px; justify-content: center; } .stg .fmt span { border: 1.5px solid var(--mut); border-radius: 4px; padding: 2px 6px; font-size: 11px; font-weight: 700; }
+.ft { text-align: center; font-weight: 800; letter-spacing: .04em; font-size: 14px; }
+.cons .cs { position: relative; } .cons .cs::before { content: "→"; position: absolute; left: -18px; font-weight: 800; color: var(--ink); }
+.credit { color: var(--mut); }
+@media (max-width: 1100px) { .ar { grid-template-columns: minmax(0,1fr); } .ing .arw { display: inline-block; transform: rotate(90deg); } .pp { grid-template-columns: minmax(0,1fr); } .lb::after { content: "↓"; } .cons .cs::before { display: none; } .ar > p.ct:nth-child(4) { order: 9; } .cons { order: 10; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>สถาปัตยกรรม DATA LAKEHOUSE<span class="en">DATA LAKEHOUSE ARCHITECTURE</span></h1><p>Medallion (Bronze → Silver → Gold) ทำงานบนชั้น transaction ของ Delta Lake<span class="en">Medallion Architecture (Bronze → Silver → Gold) powered by Delta Lake Transaction Layer</span></p><span class="tg">ที่เก็บรวมและการกำกับแบบ transaction · Unified Storage &amp; Transactional Governance</span></header>
+<div class="ar">
+<p class="ct">แหล่งข้อมูล<span class="en">DATA SOURCES</span></p><span></span>
+<div class="box"><b>DATA GOVERNANCE &amp; CATALOG · ชั้น catalog และ governance (Unity Catalog / Metastore)</b><div class="pls"><span class="pl"><span class="ms" aria-hidden="true">shield</span>ความปลอดภัยและ ACL<span class="en">Security &amp; ACLs</span></span><span class="pl"><span class="ms" aria-hidden="true">account_tree</span>Lineage<span class="en">Data Lineage</span></span><span class="pl"><span class="ms" aria-hidden="true">fact_check</span>Audit<span class="en">Auditing</span></span><span class="pl"><span class="ms" aria-hidden="true">schema</span>ทะเบียน schema<span class="en">Schema Registry</span></span></div></div>
+<p class="ct">ผู้ใช้ข้อมูล / Serving<span class="en">DATA CONSUMERS / SERVING LAYER</span></p>
+<div class="col"><div class="sc"><span class="ms" aria-hidden="true">database</span><p><b>มีโครงสร้าง</b><span class="en">Structured</span><small>(Relational DBs, ERP, CRM)</small></p></div><div class="sc"><span class="ms" aria-hidden="true">data_object</span><p><b>กึ่งโครงสร้าง</b><span class="en">Semi-Structured</span><small>(JSON, Logs, IoT Events)</small></p></div><div class="sc"><span class="ms" aria-hidden="true">image</span><p><b>ไม่มีโครงสร้าง</b><span class="en">Unstructured</span><small>(ไฟล์ ภาพ สื่อ · Files, Images, Media)</small></p></div><div class="sc"><span class="ms" aria-hidden="true">stream</span><p><b>Streaming</b><span class="en">Streaming</span><small>(Kafka, Kinesis, Event Hubs)</small></p></div></div>
+<div class="ing"><b>Ingestion</b>(Batch / Streaming)<span class="arw">→</span><br>CDC, Spark, Kafka, Airflow</div>
+<div class="mid">
+<div class="lh"><b>MEDALLION LAKEHOUSE PIPELINE · LAKEHOUSE (Delta Lake Format)</b>
+<div class="pp">
+<div class="md br"><div class="mh"><span class="ms" aria-hidden="true">database</span><p><b>BRONZE</b><span>ข้อมูลดิบ · Raw Data</span></p></div><div class="mb"><b>รับเข้าดิบ / Landing<span class="en">Raw Ingestion / Landing</span></b><ul><li>append-only เก็บประวัติครบ<span class="en">Append-only, full history</span></li><li>event ดิบไม่แก้<span class="en">Immutable raw events</span></li><li>รูปแบบ Delta table<span class="en">Delta table format</span></li><li>คง schema ต้นทาง<span class="en">Retains source schema</span></li></ul></div></div>
+<p class="lb">ล้าง ตัดซ้ำ ตรวจ ปรับมาตรฐาน<span class="en">Cleanse, Deduplicate, Validate &amp; Conform</span></p>
+<div class="md sv"><div class="mh"><span class="ms" aria-hidden="true">filter_alt</span><p><b>SILVER</b><span>ล้างและเติมแล้ว · Cleansed &amp; Enriched</span></p></div><div class="mb"><b>ล้าง กรอง มาตรฐาน<span class="en">Cleaned, Filtered &amp; Standardized</span></b><ul><li>ตัดซ้ำและตรวจแล้ว<span class="en">De-duplicated &amp; validated</span></li><li>เติมและ join<span class="en">Enriched &amp; joined</span></li><li>schema มาตรฐาน<span class="en">Conformed schemas</span></li><li>ปิดบัง / ซ่อน PII<span class="en">Anonymized / masked PII</span></li></ul></div></div>
+<p class="lb">รวม จัด model ใส่ logic ธุรกิจ<span class="en">Aggregate, Model &amp; Business Logic</span></p>
+<div class="md gd"><div class="mh"><span class="ms" aria-hidden="true">workspace_premium</span><p><b>GOLD</b><span>คัดและรวมแล้ว · Curated &amp; Aggregated</span></p></div><div class="mb"><b>ระดับธุรกิจ / พร้อมวิเคราะห์<span class="en">Business-Level / Analytical Ready</span></b><ul><li>KPI และ metric ที่รวมแล้ว<span class="en">Aggregated KPIs &amp; metrics</span></li><li>dimensional model (Star Schema)<span class="en">Dimensional models</span></li><li>query เร็ว ปรับแต่งแล้ว<span class="en">Fast, optimized query performance</span></li><li>data product พร้อมใช้<span class="en">Production-ready data products</span></li></ul></div></div>
+</div>
+<div class="dl"><b>DELTA LAKE TRANSACTION LAYER · ชั้น transaction</b><div class="pls"><span class="pl"><span class="ms" aria-hidden="true">sync_alt</span>ACID Transactions<span class="en"></span></span><span class="pl"><span class="ms" aria-hidden="true">receipt_long</span>Delta Transaction Log<span class="en">JSON commits</span></span><span class="pl"><span class="ms" aria-hidden="true">history</span>Time Travel &amp; Versioning<span class="en"></span></span><span class="pl"><span class="ms" aria-hidden="true">rule</span>บังคับและปรับ schema<span class="en">Schema Enforcement &amp; Evolution</span></span><span class="pl"><span class="ms" aria-hidden="true">link</span>API เดียว batch + streaming<span class="en">Unified Batch &amp; Streaming API</span></span><span class="pl"><span class="ms" aria-hidden="true">swap_horiz</span>Data Skipping &amp; Z-Ordering<span class="en"></span></span></div></div>
+</div>
+<div class="box stg"><b>CLOUD OBJECT STORAGE<span class="en">Data Lake: S3 / ADLS / GCS</span></b><div class="fmt"><span>Parquet</span><span>CSV</span><span>JSON</span></div></div>
+<p class="ft">ฐานที่เก็บและชั้น transaction ของ Delta Lake · STORAGE FOUNDATION &amp; DELTA LAKE TRANSACTION LAYER</p>
+</div>
+<div class="col cons"><div class="cs"><span class="ms" aria-hidden="true">monitoring</span><p><b>BI และ dashboard</b><span class="en">BI &amp; Dashboards</span><small>Power BI, Tableau, Looker</small></p></div><div class="cs"><span class="ms" aria-hidden="true">science</span><p><b>Data Science และ ML</b><span class="en">Data Science &amp; ML</span><small>Notebooks, MLflow, Feature Store</small></p></div><div class="cs"><span class="ms" aria-hidden="true">query_stats</span><p><b>SQL และวิเคราะห์เฉพาะกิจ</b><span class="en">Ad-hoc SQL &amp; Analytics</span><small>Databricks SQL, Trino, Presto</small></p></div><div class="cs"><span class="ms" aria-hidden="true">code</span><p><b>แอปข้อมูลและ API</b><span class="en">Data Applications &amp; APIs</span><small></small></p></div></div>
+</div>
+ <div class="th8cta"><div><b>ถ้างานโหลดคืนนี้ล้มกลางทาง รายงานพรุ่งนี้ของเราจะเห็นอะไร?</b><small>เริ่มด้วยกัน: แยกให้ชัดว่าอะไรคือความสอดคล้องของการเขียน และอะไรคือความถูกต้องของข้อมูล · Consistency is not correctness</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "Data Lakehouse Architecture" (ผู้เขียนไม่ระบุในภาพ) · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนไม่ระบุในภาพ</p>
+</main>
+
+</body>
+</html>

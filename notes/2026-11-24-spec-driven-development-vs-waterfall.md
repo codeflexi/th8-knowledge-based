@@ -188,6 +188,8 @@ spec-driven development ที่นิยมในงาน AI coding ต่า
 - [[2026-11-16-levi-strauss-17-agents-sdlc]] — ตัวอย่างองค์กรจริงที่ใช้ spec-driven กับ agent หลายตัว
 
 ---
+- [[2026-12-08-ai-dlc-why-it-matters]] — spec สั้นวนเร็ว ไม่ใช่ waterfall
+- [[2026-12-13-ai-sdlc-15-concepts]] — spec ที่มีชีวิต
 
 ## ภาคผนวก
 

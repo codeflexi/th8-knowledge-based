@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#multi-agent, #AI-governance, #identity, #least-privilege, #CloudOps]
-related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-11-24-four-agentic-loops]], [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-ai-agent-security-control-map]]
+related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-11-24-four-agentic-loops]], [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-13-agent-reasoning-vs-privileged-execution]]
 ---
 
 # Agent Delegation Architecture — ส่งงาน ไม่ส่งกุญแจทั้งพวง
@@ -102,6 +102,7 @@ related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-rea
 - [[2026-11-24-four-agentic-loops]] — loop แบบ event-driven ต้องมีการส่งงานต่อที่คุมสิทธิ์
 - [[2026-12-03-digital-twin-simulation-agent]] — เมื่อ agent ส่งงานต่อให้ agent อื่น สิทธิ์ต้องแคบลง
 - [[2026-12-03-ai-agent-security-control-map]] — สิทธิ์ที่ส่งต่อกันต้องแคบลง กันการสืบทอดสิทธิ์เกิน
+- [[2026-12-13-agent-reasoning-vs-privileged-execution]] — สิทธิ์แคบลงทุกทอด แยกวินิจฉัย อนุมัติ แก้ ตรวจ (CloudOps เหมือนกัน)
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

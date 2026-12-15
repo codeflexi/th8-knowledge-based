@@ -5,7 +5,7 @@ source_date: unknown (โพสต์โปรโมตงาน 15 ธ.ค.)
 captured: 2026-12-04
 type: infographic
 tags: [#data-product, #data-contract, #data-quality, #data-governance, #AI-agent]
-related: [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-17-integration-to-autonomous-orchestration]]
+related: [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-12-07-ai-first-architecture-five-layers]], [[2026-12-13-life-sciences-reference-architecture-climb]], [[2026-12-13-active-metadata-control-plane]]
 ---
 
 # Anatomy of a data product — 7 คำที่ต้องตกลงกันก่อนปล่อย data product ตัวแรก
@@ -92,6 +92,9 @@ Quality status: Inputs 2/2 datasets passed · Outputs 1/1 dataset passed · on d
 - [[2026-11-17-self-service-data-platform-ai-agents]] — แพลตฟอร์มข้อมูลที่ agent ใช้เอง
 - [[2026-11-24-data-governance-14-topics-ai-era]] — governance ยุค AI
 - [[2026-11-17-integration-to-autonomous-orchestration]] — data contract เป็น "ราง" ก่อน agent
+- [[2026-12-07-ai-first-architecture-five-layers]] — ขยายชั้น 03 ว่า data product ที่ดีต้องมีเจ้าของ สัญญา และสถานะ
+- [[2026-12-13-life-sciences-reference-architecture-climb]] — data product มีเจ้าของและสัญญา (L2)
+- [[2026-12-13-active-metadata-control-plane]] — data product และสัญญาข้อมูล
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

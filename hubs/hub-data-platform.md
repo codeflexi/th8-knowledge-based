@@ -1,7 +1,7 @@
 ---
 title: Hub — Data Platform
 type: hub
-updated: 2026-12-04
+updated: 2026-12-15
 tags: [#hub, #data-architecture, #AI-ready-data]
 ---
 
@@ -70,6 +70,37 @@ tags: [#hub, #data-architecture, #AI-ready-data]
 - [[2026-12-04-anatomy-of-a-data-product]] — Anatomy of a data product — เจ้าของ คนใช้ สัญญา สถานะคุณภาพ
 - [[2026-12-04-genai-databases-nine-types]] — GenAI Databases — ฐานข้อมูล 9 แบบ เลือกตามงาน
 - [[2026-12-04-data-stack-one-order-journey]] — Modern data stack ผ่านออร์เดอร์เดียว — หกขั้นจาก app DB ถึง dashboard และโมเดล AI
+- [[2026-12-07-ai-first-architecture-five-layers]] — AI-First Architecture ห้าชั้น (LuMay AI): วางชั้นความหมาย data product และฐานรากกำกับไว้ใต้ AI
+- [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]] — จาก data model สู่ knowledge graph: ห้าชั้นที่ทำให้ agent เข้าใจความสัมพันธ์ของธุรกิจ (เคลมประกัน)
+- [[2026-12-08-six-data-pipeline-types]] — Data pipeline หกแบบ: เลือกตามว่าข้อมูลต้องสดแค่ไหน และผสมหลายแบบในแพลตฟอร์มเดียว
+- [[2026-12-08-ingestion-full-incremental-cdc-streaming]] — ต้นไม้ตัดสินใจ Full load / Incremental / CDC / Streaming: ถามเรื่องการลบก่อนความเร็ว
+- [[2026-12-08-data-governance-14-capabilities-connected]] — Data governance หนึ่งกรอบ: 14 ความสามารถใน 5 ขั้น และบทบาท AI ทุกขั้น
+- [[2026-12-08-data-to-ai-governance-five-upgrades]] — ต่อยอด data governance เป็น AI governance ห้าข้อ ไม่ต้องตั้งหน่วยงานใหม่
+- [[2026-12-08-data-modelling-18-patterns-six-families]] — Data modelling techniques: 18 แบบใน 6 ตระกูล เลือกตามคำถามที่ข้อมูลต้องตอบ
+- [[2026-12-08-data-cleaning-eight-steps]] — ล้างข้อมูลทีละขั้น: แปดขั้นก่อนทำ dashboard
+- [[2026-12-08-ontology-modeling-anti-patterns]] — ontology พลาดตรงไหนบ่อย: โลกเปิด · แยกให้ชัด · หยุดแล้วให้ reasoner ตรวจ
+- [[2026-12-08-statistics-number-pipeline-seven-ideas]] — ตัวเลขเชื่อได้แค่ไหน: สี่ขั้น เจ็ดความคิด สองคำถาม
+- [[2026-12-08-future-of-data-analytics]] — อนาคตงานนักวิเคราะห์: รู้เครื่องมือ ขายด้วยความรู้ธุรกิจ
+- [[2026-12-08-analytics-engineering-six-skills]] — Analytics engineering หกทักษะ: ตกลงนิยาม → model เดียว → ตรวจสี่ข้อ → ร่องรอย → pipeline รันเอง → ออกแบบจากการตัดสินใจ
+- [[2026-12-08-how-data-lineage-works-net-revenue]] — Data lineage ทำงานอย่างไร: ตาม KPI หนึ่งตัวห้าชั้น upstream/downstream ถึงระดับคอลัมน์
+  - แผนภาพกดดูได้ รวม lineage + cleaning: [Lineage + Cleaning Map](../assets/2026-12-08-lineage-cleaning-step-map.html) · [ลิงก์ artifact](https://claude.ai/artifact/7Zm4gtqLaKscxwqbkJJZvE) — ไล่ Net Revenue 95,000 บาท ผ่าน 8 ชั้น 8 ขั้น
+- [[2026-12-08-data-engineering-architecture-aws-azure-gcp]] — Data engineering บนสามคลาวด์: ห้าชั้นเหมือนกัน ชื่อบริการต่างกัน
+- [[2026-12-08-four-types-of-data-analytics]] — สี่แบบของการวิเคราะห์: เลือกจากคำถาม แต่ละแบบสิบขั้น
+- [[2026-12-08-twenty-statistics-terms]] — ศัพท์สถิติ 20 คำ จัดเป็นสี่กลุ่มตามคำถาม
+- [[2026-12-08-data-warehouse-vs-lakehouse]] — Warehouse vs Lakehouse: ล้างก่อนเก็บ หรือเก็บก่อนแล้วค่อยล้าง · เลือกตามงาน ไม่ใช่ตามชื่อ
+- [[2026-12-08-analytics-engineering-eleven-concepts]] — Analytics engineering 11 คำ — ที่เดียว-ดิบก่อน-เป็นชั้น · grain + test + lineage · incremental · orchestration · นิยามเลขครั้งเดียว
+- [[2026-12-09-nine-concepts-ai-ready-data]] — 9 แนวคิดข้อมูลพร้อมใช้กับ AI — ค้นได้ · ค้นถูกและสด · ตรวจได้และปลอดภัย (Abhisek Sahu)
+- [[2026-12-13-life-sciences-reference-architecture-climb]] — **Life Sciences Reference Architecture (Climb):** หกชั้นที่ทุกโครงการ AI ต่อยอดฐานเดียวกัน
+- [[2026-12-13-ai-driven-adaptive-backfill]] — Adaptive backfill — agent เลือกวิธีกู้ ด่าน policy คุม Dagster เฝ้าดู
+- [[2026-12-13-lakehouse-delta-lake-transaction-layer]] — Lakehouse + Delta Lake — ชั้น transaction ไม่ได้ทำให้ข้อมูลถูก
+- [[2026-12-13-active-metadata-control-plane]] — Active metadata — metadata ที่คุม production ไม่ใช่แค่จดบันทึก
+- [[2026-12-13-medallion-sales-pipeline]] — Medallion ใน pipeline ข้อมูลขาย — ทำไมต้องครบสามชั้น
+- [[2026-12-13-data-engineering-on-aws-core-services]] — Data Engineering บน AWS: 8 บริการหลักต่อกันเป็นห้างาน + ตัวเทียบ Azure/GCP
+- [[2026-12-13-gold-is-not-the-finish-line]] — Gold ไม่ใช่เส้นชัย: หกรูปแบบการใช้ข้อมูลหลัง Gold
+- [[2026-12-13-data-governance-whole-framework-rings]] — Data governance ห้าวง: decision authority คือแกน
+- [[2026-12-13-azure-aws-open-source-de-toolkit]] — Azure vs AWS vs Open Source — แปดงานเดียวกัน ต่างที่ชื่อและคนดูแล
+- [[2026-12-13-end-to-end-data-engineering-18-lessons]] — End-to-end data engineering 18 บท — วงจรห้าขั้นกับ undercurrents ตัวอย่าง FoodCo
+- [[2026-12-15-ontology-evolution-meaning-to-action]] — วิวัฒนาการ ontology: ความหมาย → เดินกราฟ → ตัดสิน → ลงมือ และคำถามว่าสร้างอะไรก่อน
 
 ## หลักการ ↔ ของจริง
 | หลักการ | เห็นตรงไหนในตัวอย่าง |

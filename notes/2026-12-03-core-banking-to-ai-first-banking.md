@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#core-banking, #event-driven, #agentic-AI, #banking, #modernization]
-related: [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-04-seven-cloud-native-patterns]]
+related: [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-04-seven-cloud-native-patterns]], [[2026-12-08-six-data-pipeline-types]], [[2026-12-15-core-banking-ea-strategy]], [[2026-12-15-banking-api-platform]]
 ---
 
 # จาก Core Banking สู่ AI-First Banking — ปรับทีละขั้น แกนบัญชียังเป็นตัวจริง
@@ -105,6 +105,9 @@ related: [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-02-agentic-ba
 - [[2026-12-03-enterprise-ready-ai-agent]] — policy and approval gate กับ scoped audited actions ในธนาคาร คือวง Tools + Human Oversight
 - [[2026-12-03-agent-delegation-architecture]] — scoped, audited actions ในธนาคารใช้หลักเดียวกัน
 - [[2026-12-04-seven-cloud-native-patterns]] — ห่อด้วย API แล้วแยกทีละส่วนคือ API gateway + strangler fig ในบริบทธนาคาร
+- [[2026-12-08-six-data-pipeline-types]] — outbox และ idempotent ซึ่งภาพนี้ขาด
+- [[2026-12-15-core-banking-ea-strategy]] — ห้าขั้นจาก core สู่ AI-first ใช้ API ก่อน event
+- [[2026-12-15-banking-api-platform]] — ห่อ core ด้วย API ก่อนแยก
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

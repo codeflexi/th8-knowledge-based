@@ -1,7 +1,7 @@
 ---
 title: Hub — ทำงานกับ AI agent ให้ไว้ใจได้
 type: hub
-updated: 2026-12-04
+updated: 2026-12-15
 tags: [#hub, #agentic-AI, #AI-coding, #AI-governance, #observability]
 ---
 
@@ -218,3 +218,57 @@ IBM Technology (YouTube, พ.ย. 2026)
 - [[2026-12-04-six-agent-design-patterns]] — 6 agent design patterns — เลือกแบบที่ง่ายที่สุดที่งานยังผ่าน
 - [[2026-12-04-sdlc-to-adlc-artifact-chain]] — From SDLC to ADLC — artifact chain เป็นหลักฐานตรวจสอบ
 - [[2026-12-04-context-engineering-one-page]] — Context engineering หน้าเดียว — หกช่องในหน้าต่าง และสี่วิธีคุม
+- [[2026-12-08-fde-eight-dimensions]] — แปดด้านของ Forward Deployed Engineer: ช่างครึ่ง คนครึ่ง ตายที่รอยต่อ จบที่คนใช้
+- [[2026-12-08-agentic-loop-architecture-nine-parts]] — Agentic loop architecture เก้าหน้าที่: วงที่มีกรรมการ ลงมือผ่านด่าน เงินกับร่องรอยอยู่ในแบบ
+- [[2026-12-08-production-agentic-reference-architecture]] — สถาปัตยกรรม agent พร้อมขึ้นจริง: สี่ด่านก่อนคิด หลายมือในกรอบเดียว ตรวจขาออก
+- [[2026-12-08-agent-harness-model-brain-body]] — Agent harness: โมเดลคือสมอง harness คือร่างกาย · หกส่วน · สิทธิ์สี่แบบ
+- [[2026-12-08-ai-security-eight-checkpoints]] — Guide to AI Security: guardrail ที่ prompt คือด่านเดียว ต้องครบก่อน รอบ และหลังโมเดล
+- [[2026-12-08-agent-devops-eight-stages]] — DevOps ของ agentic AI: หนึ่ง release ผ่าน 8 ขั้น ช่องว่าง observability vs evals
+- [[2026-12-08-where-agent-memory-lives]] — Where AI agent memory lives: หกที่เก็บ แลกความเร็ว อายุ และขอบเขต
+- [[2026-12-08-context-graph-what-how-why]] — Context Graph: บันทึก 'ทำไม' ของการตัดสินใจ เชื่อมข้อมูลกับงาน
+- [[2026-12-08-nine-ways-grade-ai-agent]] — ให้คะแนน agent ทั้ง run ไม่ใช่แค่คำตอบ: 9 ข้อ 4 กลุ่ม
+- [[2026-12-08-self-verifying-agent-anatomy]] — Self-verifying agent: เครื่องมือตัดสิน โมเดลซ่อม คนชี้ขาด
+- [[2026-12-08-ontology-guardrails-agent-loop]] — ontology เป็นตัวตรวจในวง tool use: Pydantic ที่ประตู ontology ที่บัญชี
+- [[2026-12-08-agents-and-skills-desk-shelf]] — agent กับ skill ฉบับปูพื้น: คนที่โต๊ะ · คู่มือบนชั้น · ผู้ช่วยโต๊ะข้าง ๆ
+- [[2026-12-08-ai-security-operating-flow]] — AI Security Operating Flow: ความปลอดภัย AI เป็นวงจรงานประจำ ปิดเคสเมื่อเล่นซ้ำแล้วไม่หลุด
+- [[2026-12-08-debug-ai-agent-ten-logs]] — Debug AI agent: สิบอย่างที่ต้อง log เพื่อย้อนรอยว่าพลาดตรงไหน และ log เองต้องปลอดภัย
+- หน้า TH8 "ให้ LLM เสนอ ให้ Engine ตัดสิน" (สามโซน + ประตูตรวจ · ส่วนลด 50% → 15% · EA เจ็ดชั้น · System Architecture · TH8 Engine + PO เหล็กเส้น 11,200 บาท) · [ไฟล์](../assets/2026-12-08-llm-proposes-engine-decides-th8.html) · [ลิงก์ artifact](https://claude.ai/artifact/2dMw2Nra8PwtfzmHFwcYcu) — ต่อกับ [[2026-12-08-ontology-guardrails-agent-loop]] และ [[2026-12-08-self-verifying-agent-anatomy]]
+
+- [[2026-12-08-own-your-ontology]] — Own Your Ontology: ถาม vendor สามเรื่อง กติกา · เจ้าของ · พาไปได้ + demo test สี่ขั้น
+- [[2026-12-08-agenticrag-multi-tenant-support-platform]] — AgenticRAG แพลตฟอร์มตอบลูกค้าหลายองค์กร — อัปโหลด→Docling→chunk→index · ถาม→hybrid+RRF→ตอบ/ถาม/ไม่ตอบ
+- [[2026-12-08-anatomy-of-an-ai-agent]] — กายวิภาค AI agent — loop + memory + tools + policy gate, ต้องมีเงื่อนไขหยุด
+- [[2026-12-08-ai-dlc-why-it-matters]] — AI-DLC ทำไมสำคัญ (Jason Moccia) — ออกแบบวงจรใหม่รอบ AI, bolt ชั่วโมงถึงวัน, Mob Elaboration
+- [[2026-12-08-ai-agent-eight-layer-stack]] — AI agent แปดชั้น — 01 ได้ demo, 02–08 พาไป production
+- หน้ารวม 4 ภาพ "AI agent จาก demo ถึง production" (AI-DLC → กายวิภาค → แปดชั้น → AgenticRAG + ตารางเชื่อมแปดชั้น) · [ไฟล์](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) · [ลิงก์ artifact](https://claude.ai/artifact/4SymEEzzLLyh8SUVdDs1MU) — ต่อกับ [[2026-12-08-ai-dlc-why-it-matters]] [[2026-12-08-anatomy-of-an-ai-agent]] [[2026-12-08-ai-agent-eight-layer-stack]] [[2026-12-08-agenticrag-multi-tenant-support-platform]]
+
+- [[2026-12-09-agent-durability-eleven-concepts]] — 11 แนวคิดความทนทานของ agent — ฟื้น · รอ · คุม
+- [[2026-12-09-ai-engineer-roadmap-eight-layers]] — AI Engineer Roadmap แปดชั้น — ชั้น 4–8 คือสิ่งที่เปลี่ยน demo เป็นผลิตภัณฑ์
+- [[2026-12-09-one-architecture-every-ai-agent]] — แผนภาพเดียวอธิบาย agent ทุกตัว — สองจุดตัดสินใจ ตอบเลยได้ไหม · เสร็จหรือยัง
+- [[2026-12-09-agentic-ai-security-enterprise-map]] — Agentic AI Security แปดกลุ่ม — ใคร-สั่ง · ทำ-ข้อมูล · เห็น-ทดสอบ-แยก
+- [[2026-12-09-python-ecosystem-ai-engineers]] — Python Ecosystem Mind Map — แปดหมวดเครื่องมือ เลือกตามโจทย์
+- [[2026-12-13-agent-reasoning-vs-privileged-execution]] — **แยกการคิดของ agent ออกจากสิทธิ์ลงมือ:** Intelligence ≠ Authority ตาม NIST SP 800-207
+- [[2026-12-13-defense-in-depth-autonomous-agents]] — **Defense-in-depth สำหรับ autonomous agent:** แปดชั้นที่ไม่ต้องพึ่งกันและกัน
+- [[2026-12-13-governed-autonomy-agent-orchestration-manager]] — **Governed autonomy (AOM):** ทำได้ ไม่ได้แปลว่าได้รับอนุญาต
+- [[2026-12-13-should-this-task-be-an-ai-agent]] — **งานนี้ควรเป็น AI agent ไหม (Anthropic):** ตรวจก่อนสร้าง แล้วสร้างเป็นวง
+- [[2026-12-13-ai-sdlc-15-concepts]] — 15 แนวคิด AI SDLC — ข้อมูลเข้า ด่านตรวจ วัดผลและกติกา
+- [[2026-12-13-anatomy-of-an-ai-agent-ten-parts]] — กายวิภาค agent 10 ส่วน — LLM เป็นหนึ่งกล่อง ที่เหลือคือท่อ
+- [[2026-12-13-eval-engineering-101]] — Eval engineering 101 — เทสต์สำหรับคำสั่งที่ให้ agent
+- [[2026-12-13-openai-azure-agentic-architecture]] — OpenAI × Azure — สถาปัตยกรรม agent ระดับองค์กร
+- [[2026-12-13-agent-control-plane-seven-capabilities]] — Control plane เจ็ดความสามารถของ agent (Suhruth Dantu)
+- [[2026-12-13-agent-instructions-protocol-aip]] — AIP — คำสั่งชี้นำการคิด policy อิสระอนุญาตการกระทำ (ข้อเสนอ)
+- [[2026-12-13-ai-architectural-obsolescence-caer]] — AI Architectural Obsolescence: ทบทวนว่าส่วนประกอบ AI ยังคุ้มไหม (CAER)
+- [[2026-12-13-fde-vs-frontier-engineer]] — FDE vs Frontier Engineer — ฝังกับลูกค้า vs สร้างด้วย AI ใหม่ และจุดที่รวมกัน
+- [[2026-12-13-nine-agentic-concepts-leaders]] — 9 แนวคิด agentic AI สำหรับผู้นำ — เก้าคำถามก่อนไว้ใจ agent เน้น evals และ guardrails
+- [[2026-12-13-nvidia-auto-ontology-hands-on]] — NVIDIA Auto Ontology ลองจริง — AI ร่างแผนที่ คนรับรอง query ตัวอย่างหนึ่งข้อทำให้ตอบถูกทุกครั้ง
+- [[2026-12-14-enterprise-semantic-architecture]] — Enterprise Semantic Architecture — ontology เป็นแกนกลางระหว่างข้อมูลกับ AI เชื่อมความหมาย ไม่ใช่แค่เชื่อมระบบ
+- [[2026-12-14-enterprise-agent-workspaces]] — Enterprise Agent Workspaces — ตัวตนไม่ใช่อำนาจ สิทธิ์ชั่วคราวต่องาน กำกับทั้งระบบนิเวศ ไม่ใช่แค่ agent
+- [[2026-12-14-ai-pilot-vs-actual-implementation]] — AI Pilot vs Actual AI Implementation — demo หกกล่อง กับสิ่งที่ต้องเพิ่มก่อนเปิดให้ทั้งองค์กรใช้
+- [[2026-12-14-atlas-ai-fde-architecture]] — Atlas AI FDE — สถาปัตยกรรมจริงที่ agent ลงมือได้แต่ต้องผ่านสองด่านและคนอนุมัติ
+- [[2026-12-14-mosaic-multi-agent-clinical-trial]] — MOSAIC — multi-agent ที่ส่งงานไม่มั่นใจให้คน และเปลี่ยนการปฏิเสธเป็นกฎในความจำ
+- [[2026-12-14-ontologies-graphs-semantic-spine]] — Ontology และกราฟให้ agent: Meaning (NVIDIA) · Facts (AWS) · Action (Google) · Context ยังไม่มีใครครอบ
+- [[2026-12-14-ai-security-seven-terms]] — AI security เจ็ดคำ: injection · jailbreak · guardrails · red team · PII · gateway · model card
+- [[2026-12-14-persistent-agent-loop]] — Persistent agent loop: หกขั้น · durable run · การอนุมัติรอได้หลายวัน
+- [[2026-12-15-gartner-application-centric-agentic-crm]] — Application-centric agentic architecture (Gartner): ใส่ agent ในแอปเดิม ต่อผ่านประตูกลาง คุมด้วย control plane
+- [[2026-12-15-agentic-orchestration-when-not-to]] — Agentic orchestration: สี่ตัวขับ และสามข้อแยกก่อนให้ agent ทำธุรกรรม
+- [[2026-12-15-ai-mastery-cheatsheet]] — AI Mastery Cheatsheet — แผนที่ความรู้ ML ถึง GenAI สำหรับสัมภาษณ์
+- [[2026-12-15-agent-harness-twelve-terms]] — Agent harness 12 คำ — สิ่งที่สร้างรอบโมเดลให้ agent ทำงานจริง

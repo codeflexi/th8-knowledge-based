@@ -5,7 +5,7 @@ captured: 2026-12-01
 source: ภาพ "A Knowledge Graph Connects Data. An Ontology Gives It Meaning." และโพสต์ประกอบ โดย Thirupathi Raja Alagarsamy
 type: framework
 tags: [#ontology, #knowledge-graph, #semantic-layer, #data-architecture, #agentic-AI]
-related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-etl-elt-dbt-what-changed]]
+related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-14-enterprise-semantic-architecture]]
 ---
 
 # Semantic Model · Ontology · Knowledge Graph — ตัวเลขที่เชื่อได้ ความหมายร่วม และบริบทที่เชื่อมกัน
@@ -182,6 +182,8 @@ related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026
 - [[2026-12-03-ontology-connective-tissue-agentic-ai]] — สามชั้นความหมาย: ตัวเลข ความหมาย ความสัมพันธ์
 - [[2026-12-03-shared-enterprise-ontology-agents]] — ความต่างของ semantic model, ontology, knowledge graph
 - [[2026-12-03-etl-elt-dbt-what-changed]] — โมเดลที่เชื่อได้ต่อยอดเป็น semantic model
+- [[2026-12-08-ontology-modeling-anti-patterns]] — "คำถามหนึ่งข้อต่อความสามารถ" ในโน้ตนั้นคือ competency question ที่ใช้หยุด creeping conceptualization
+- [[2026-12-14-enterprise-semantic-architecture]] — semantic model · ontology · knowledge graph ต่างกันอย่างไร
 
 ## ภาคผนวก
 

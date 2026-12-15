@@ -302,6 +302,7 @@ tags: [#AI-adoption, #leadership, #AI-native, #change-management, #organization-
 - [[2026-12-01-nine-ai-pilot-debts-fde]] — AI theater คืออาการของหนี้ demo-driven scope
 - [[2026-12-01-accountability-without-authority-ai-handoff]] — DRI และ AI theater: เจ้าของที่ไม่มีอำนาจคือการแสดง
 - [[2026-12-04-ai-shaped-organization-roles-merge]] — องค์กร AI-native และสัดส่วนคน กระบวนการ เทคโนโลยี
+- [[2026-12-08-enterprise-ai-cheat-sheet-six-frameworks]] — ขยาย 10-20-70 และ Use → Reshape → Invent ที่ใช้ในขั้น 2 และ 5
 
 ## ภาคผนวก
 

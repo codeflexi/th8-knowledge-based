@@ -382,6 +382,9 @@ tags: [#data-governance, #AI-ready-data, #data-mesh, #semantic-layer, #AI-govern
 - [[2026-12-03-data-governance-to-ai-governance]] — data governance ฐานเดิมรองรับชั้น AI แนวคิดเดียวกัน
 - [[2026-12-03-five-pillars-modern-data-career]] — เสา Governance ละเอียดขึ้น
 - [[2026-12-04-anatomy-of-a-data-product]] — governance ยุค AI
+- [[2026-12-07-ai-first-architecture-five-layers]] — ขยายชั้น 04 ว่า governance ฐานเดิมรองรับชั้น AI อย่างไร
+- [[2026-12-08-data-governance-14-capabilities-connected]] — 14 หัวข้อเหมือนกันแต่จัดกลุ่มต่าง ใช้เทียบกัน
+- [[2026-12-13-data-governance-whole-framework-rings]] — governance 14 เรื่องในยุค AI
 
 ## ภาคผนวก
 

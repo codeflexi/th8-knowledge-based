@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-12
 type: infographic
 tags: [#enterprise-architecture, #architecture-governance, #ARB, #lifecycle, #technical-debt]
-related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-03-ea-value-realization-governance]]
+related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-12-01-enterprise-agile-delivery-model]], [[2026-12-03-ea-value-realization-governance]], [[2026-12-08-architecting-artefact-to-capability]]
 ---
 
 # Architecture Lifecycle Management — governance ไม่จบที่การอนุมัติ
@@ -184,6 +184,7 @@ related: [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-eea-pa
 - [[2026-11-23-ea-vs-sa-direction-and-design]] — ข้อยกเว้นพร้อมวันหมดอายุคือ dispensation ในวงจร governance และ RACI ของ EA/SA
 - [[2026-12-01-enterprise-agile-delivery-model]] — Arch. Review Board และ Solution Architecture อยู่ในวงจรเดียวกัน
 - [[2026-12-03-ea-value-realization-governance]] — governance ไม่จบที่อนุมัติ ตรงกับขั้น Realize และ Monitored
+- [[2026-12-08-architecting-artefact-to-capability]] — การดูแล artefact ตลอดวงจร ไม่ใช่ทำครั้งเดียว
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

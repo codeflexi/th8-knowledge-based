@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thought Machine Vault · EA และ System Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* route */
+.route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; position: relative; }
+.route::before { content: ""; position: absolute; left: 6%; right: 6%; top: 22px; border-top: 3px dashed var(--b); }
+.route .stop { position: relative; display: grid; gap: 6px; justify-items: start; }
+.route .pin { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 3px solid var(--b); display: grid; place-items: center; color: var(--b); }
+.route b { font-size: 18px; }
+.route span.d { font-size: 15px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 640px) {
+  .route { grid-template-columns: minmax(0,1fr); }
+  .route::before { left: 22px; right: auto; top: 10px; bottom: 10px; border-top: 0; border-left: 3px dashed var(--b); }
+  .route .stop { grid-template-columns: 46px minmax(0,1fr); column-gap: 14px; }
+  .route .pin { grid-row: 1 / 3; }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = EA layer stack around the Vault platform (value streams on top, five surrounding domains, Vault Core internals, technology base), then Vault Core internals, one PromptPay transfer walked through, deployment options, Thai bank context, sourced facts table, cautions */
+:root { --bg:#f4f6f9; --paper:#ffffff; --ink:#101a2e; --muted:#56617a; --rule:#d8dee8;
+  --led:#0f7f86; --led-soft:#dff2f3; --upe:#b4690e; --upe-soft:#fbefdc; --api:#2f5fc4; --api-soft:#e3ebfa; --pay:#6a43c2; --pay-soft:#eee8fa; --tech:#3b4458; --tech-soft:#e8ebf1;
+  --a:var(--led); --a-soft:var(--led-soft); --b:var(--upe); --b-soft:var(--upe-soft); --c:var(--api); --c-soft:var(--api-soft); --alert:#c43d2f; --alert-soft:#fbe4e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d1119; --paper:#161c27; --ink:#e7ebf3; --muted:#9ca6b9; --rule:#2a3243;
+  --led:#5fcfd5; --led-soft:#103a3c; --upe:#efb062; --upe-soft:#3d2a10; --api:#86a9f0; --api-soft:#18284a; --pay:#b79af2; --pay-soft:#2a2047; --tech:#b6bfd2; --tech-soft:#232a38;
+  --a:var(--led); --a-soft:var(--led-soft); --b:var(--upe); --b-soft:var(--upe-soft); --c:var(--api); --c-soft:var(--api-soft); --alert:#f08479; --alert-soft:#3d1c19; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0d1119; --paper:#161c27; --ink:#e7ebf3; --muted:#9ca6b9; --rule:#2a3243;
+  --led:#5fcfd5; --led-soft:#103a3c; --upe:#efb062; --upe-soft:#3d2a10; --api:#86a9f0; --api-soft:#18284a; --pay:#b79af2; --pay-soft:#2a2047; --tech:#b6bfd2; --tech-soft:#232a38;
+  --a:var(--led); --a-soft:var(--led-soft); --b:var(--upe); --b-soft:var(--upe-soft); --c:var(--api); --c-soft:var(--api-soft); --alert:#f08479; --alert-soft:#3d1c19; color-scheme: dark; }
+.en { display:block; font-size:.86em; color:var(--muted); font-weight:400 }
+.hero h1 .en { font-size:.5em; margin-top:6px }
+.src-k { font-size:11.5px; font-weight:700; border-radius:999px; padding:1px 8px; margin-left:6px; white-space:nowrap; vertical-align:2px }
+.k-tm { background:var(--led-soft); color:var(--led) } .k-3p { background:var(--tech-soft); color:var(--tech) } .k-ex { background:var(--upe-soft); color:var(--upe) }
+/* EA stack */
+.ea { display:grid; gap:10px }
+.lyr { display:grid; grid-template-columns:150px minmax(0,1fr); gap:14px; align-items:stretch }
+.lyr > .lb { border-right:3px solid var(--k); padding:6px 10px 6px 0; display:grid; align-content:center; gap:2px }
+.lyr > .lb b { font-size:16px; color:var(--k) } .lyr > .lb small { font-size:12.5px; color:var(--muted) }
+.vs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px }
+.vs > span, .dom > span { border:1.5px solid var(--rule); background:var(--paper); border-radius:10px; padding:8px 10px; font-weight:600; font-size:14px }
+.vs > span .en, .dom > span .en { font-size:.82em }
+.appg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr); grid-template-rows:auto auto auto; gap:8px }
+.dom { display:grid; gap:8px; align-content:stretch }
+.dom > span { display:grid; gap:2px; align-content:center }
+.dom > span > .ms { color:var(--muted) }
+.vault { border:2.5px solid var(--ink); border-radius:16px; background:var(--paper); padding:12px; display:grid; gap:8px }
+.vault > .t { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-weight:700 }
+.vault > .t small { color:var(--muted); font-weight:400 }
+.vrow { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:8px }
+.blk { border:1.5px solid var(--k); background:var(--k-soft); border-radius:10px; padding:8px 10px; display:grid; gap:3px; font-size:13.5px }
+.blk b { color:var(--k); font-size:14.5px; display:flex; gap:6px; align-items:center }
+.blk .en { font-size:.86em }
+.core { display:grid; gap:6px }
+.tbar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; align-content:center }
+.tbar > span { border:1.5px solid var(--tech); background:var(--tech-soft); border-radius:999px; padding:3px 12px; font-size:13.5px; font-weight:600 }
+.datab { border:1.5px dashed var(--led); border-radius:10px; padding:8px 12px; font-size:14px; background:var(--paper) }
+/* internals */
+.int { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.int .blk { padding:12px 14px; font-size:14.5px; align-content:start }
+.int .blk ul { margin:4px 0 0; padding-left:18px; display:grid; gap:4px }
+.dep { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.dep div { border-top:3px solid var(--tech); padding-top:10px; display:grid; gap:4px; font-size:14.5px }
+.dep b { font-size:16px }
+.route { grid-template-columns:repeat(6,minmax(0,1fr)) }
+td .en { font-size:.86em }
+@media (max-width:900px) { .appg { grid-template-columns:minmax(0,1fr) } .vs { grid-template-columns:repeat(2,minmax(0,1fr)) } .int, .dep { grid-template-columns:minmax(0,1fr) } .route { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:640px) { .lyr { grid-template-columns:minmax(0,1fr) } .lyr > .lb { border-right:0; border-bottom:3px solid var(--k); padding:0 0 6px } .vrow { grid-template-columns:minmax(0,1fr) } .route { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">Thought Machine · Vault platform · EA &amp; System Architecture</p>
+ <h1>Vault: ledger กลางเล่มเดียว กติกาผลิตภัณฑ์เป็นโค้ด ทุกอย่างผ่าน API<span class="en">One real-time ledger, products as code, everything through APIs.</span></h1>
+ <p class="lead">ภาพสถาปัตยกรรมองค์กร (EA) และสถาปัตยกรรมระบบของ Thought Machine Vault สรุปจากเอกสารสาธารณะ พร้อมตัวอย่างการวางในธนาคารไทย<span class="en">An enterprise and system architecture view of Thought Machine Vault, from public material, with an illustrative Thai bank placement.</span></p>
+ <p class="cap">ป้ายแหล่ง: <span class="src-k k-tm">TM</span> เอกสาร Thought Machine เอง · <span class="src-k k-3p">3P</span> partner หรือบุคคลที่สาม · <span class="src-k k-ex">ตัวอย่าง</span> การวางของเรา ไม่ใช่ข้อมูลบริษัท</p>
+
+ <div class="ea" role="img" aria-label="ภาพ EA สี่ชั้นรอบ Vault platform">
+  <div class="lyr" style="--k:var(--pay)"><div class="lb"><b>ธุรกิจ<span class="en">Business</span></b><small>Customer propositions · value streams <span class="src-k k-tm">TM</span></small></div>
+   <div class="vs"><span>เปิดบัญชีและเงินฝาก<span class="en">Accounts &amp; deposits</span></span><span>สินเชื่อและบ้าน<span class="en">Loans &amp; mortgages</span></span><span>บัตรและ BNPL<span class="en">Cards &amp; BNPL</span></span><span>ชำระเงินและโอน<span class="en">Payments &amp; transfers</span></span></div></div>
+
+  <div class="lyr" style="--k:var(--api)"><div class="lb"><b>แอปพลิเคชัน<span class="en">Application</span></b><small>Vault + ห้าโดเมนรอบตัว <span class="src-k k-tm">TM</span></small></div>
+   <div class="appg">
+    <div class="dom"><span><span class="ms" aria-hidden="true">smartphone</span>ช่องทางลูกค้า<span class="en">Customer channels</span></span><span><span class="ms" aria-hidden="true">badge</span>ข้อมูลลูกค้า<span class="en">Customer knowledge (CRM, KYC)</span></span></div>
+    <div class="vault">
+     <div class="t"><span>Vault platform</span><small>API-first · real-time</small></div>
+     <div class="vrow">
+      <div class="core">
+       <div class="blk" style="--k:var(--upe);--k-soft:var(--upe-soft)"><b><span class="ms" aria-hidden="true">code</span>Universal Product Engine</b><span>ผลิตภัณฑ์เป็น smart contract (Python) แก้เองได้ไม่ต้องแตะโค้ดแพลตฟอร์ม<span class="en">Products as smart contracts; no platform code changed</span></span></div>
+       <div class="blk" style="--k:var(--led);--k-soft:var(--led-soft)"><b><span class="ms" aria-hidden="true">account_balance</span>Real-time Ledger</b><span>ทะเบียนกลางเล่มเดียว ทุกสินทรัพย์ทุกหน่วย ไม่มี batch สิ้นวัน<span class="en">Centralised single source of truth, any asset, no batch</span></span></div>
+       <div class="blk" style="--k:var(--api);--k-soft:var(--api-soft)"><b><span class="ms" aria-hidden="true">api</span>APIs</b><span>Core (REST) · Postings · Streaming (Kafka) · Contracts · Migration <span class="src-k k-3p">3P</span></span></div>
+      </div>
+      <div class="blk" style="--k:var(--pay);--k-soft:var(--pay-soft)"><b><span class="ms" aria-hidden="true">sync_alt</span>Vault Payments</b><span>ประมวลผลชำระเงินแบบ ISO 20022 ตั้งแต่ต้น REST/Streaming API<span class="en">Native ISO 20022 payment processing</span></span></div>
+     </div>
+     <div class="datab"><b>Vault Core</b> + <b>Vault Payments</b> = Vault platform · ไลบรารีผลิตภัณฑ์ 200+ smart contract และ Integration Library <span class="src-k k-tm">TM</span></div>
+    </div>
+    <div class="dom"><span><span class="ms" aria-hidden="true">receipt_long</span>ระบบหลังบ้าน<span class="en">Back-office systems (GL, ops)</span></span><span><span class="ms" aria-hidden="true">payments</span>การเคลื่อนเงิน<span class="en">Moving money (schemes)</span></span><span><span class="ms" aria-hidden="true">monitoring</span>ข้อมูลและความเสี่ยง<span class="en">Data &amp; risk</span></span></div>
+   </div></div>
+
+  <div class="lyr" style="--k:var(--led)"><div class="lb"><b>ข้อมูล<span class="en">Data</span></b><small>ledger + stream</small></div>
+   <div class="datab">ทุกการเคลื่อนไหวเข้าและออกจาก ledger แบบ real-time แล้วสตรีมออกไปให้ AI รายงาน และระบบปลายทาง <span class="src-k k-tm">TM</span><span class="en">All data moves in and out of the ledger in real time and streams to AI, reporting and downstream systems.</span></div></div>
+
+  <div class="lyr" style="--k:var(--tech)"><div class="lb"><b>เทคโนโลยี<span class="en">Technology</span></b><small>cloud-native · cloud-agnostic</small></div>
+   <div class="tbar"><span>Microservices</span><span>Kubernetes</span><span>Istio</span><span>Kafka</span><span>SaaS · self-host · hybrid</span><span>AWS · Azure · GCP · OpenShift <span class="src-k k-3p">3P</span></span></div></div>
+ </div>
+ <p class="cap">ห้าโดเมนรอบ Vault และแถบ value streams มาจากภาพสถาปัตยกรรมในโบรชัวร์ Thought Machine (2023) ชื่อผลิตภัณฑ์ในแถบธุรกิจเรียบเรียงจาก Product Library ในเอกสารเดียวกัน</p>
+</section>
+
+<section>
+ <h2>ข้างใน Vault Core<span class="en">Inside Vault Core</span></h2>
+ <div class="int">
+  <div class="blk" style="--k:var(--upe);--k-soft:var(--upe-soft)"><b><span class="ms" aria-hidden="true">code</span>Product Engine</b>
+   <ul><li>smart contract เขียนด้วย Python ชุดย่อย <span class="src-k k-3p">3P</span></li><li>ทำงานที่ hook เช่น ตอนรับ posting ตอนอนุมัติ และตามรอบเวลา <span class="src-k k-3p">3P</span></li><li>หลายเวอร์ชันรันคู่กันได้ ย้อนกลับได้ <span class="src-k k-3p">3P</span></li><li>ปรับ parameter ผ่าน API ไม่ต้อง deploy ใหม่ <span class="src-k k-3p">3P</span></li><li>Product Library มากกว่า 200 base contract <span class="src-k k-tm">TM</span></li></ul></div>
+  <div class="blk" style="--k:var(--led);--k-soft:var(--led-soft)"><b><span class="ms" aria-hidden="true">account_balance</span>Ledger</b>
+   <ul><li>ศูนย์กลางเล่มเดียว เป็นความจริงหนึ่งเดียว <span class="src-k k-tm">TM</span></li><li>ถือได้ทุกสินทรัพย์และหน่วย: สกุลเงิน คริปโต แต้มสะสม <span class="src-k k-tm">TM</span></li><li>ทำงาน real-time ไม่มี batch <span class="src-k k-tm">TM</span></li><li>เปิดตลอด สตรีมข้อมูลออกผ่าน API <span class="src-k k-tm">TM</span></li></ul></div>
+  <div class="blk" style="--k:var(--api);--k-soft:var(--api-soft)"><b><span class="ms" aria-hidden="true">api</span>APIs &amp; integration</b>
+   <ul><li>ทุกฟังก์ชันเปิดผ่าน API ทั้งแบบ sync และ async <span class="src-k k-tm">TM</span></li><li>Core API (REST) · Postings API · Streaming API บน Kafka · Contracts API · Migration API <span class="src-k k-3p">3P</span></li><li>Integration Library: ชุดเชื่อมต่อกับผู้ขายอื่นที่ทดสอบแล้ว <span class="src-k k-tm">TM</span></li></ul></div>
+ </div>
+</section>
+
+<section>
+ <h2>ตามหนึ่งรายการ: โอนพร้อมเพย์ 500 บาท<span class="en">One transaction, end to end</span></h2>
+ <p class="sub">การวางในธนาคารไทยเป็นตัวอย่างของเรา Vault ไม่ได้ระบุว่าต่อ PromptPay/ITMX โดยตรง สมมติว่าธนาคารมี connector ของตัวเอง <span class="tag">ตัวอย่างสมมติ</span><span class="en">Illustrative Thai placement; a direct PromptPay/ITMX connector is assumed, not confirmed.</span></p>
+ <div class="route">
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">smartphone</span></span><b>1 แอปธนาคาร<span class="en">Mobile app</span></b><span class="d">ลูกค้ากดโอน ผ่าน API gateway ของธนาคาร<span class="en">Via the bank's gateway</span></span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">sync_alt</span></span><b>2 Vault Payments</b><span class="d">สร้างข้อความ ISO 20022 ส่งผ่าน connector ไป scheme<span class="en">ISO 20022 to the scheme</span></span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">api</span></span><b>3 Postings API</b><span class="d">ส่งรายการเดบิตเข้า Vault Core<span class="en">Debit posting into the core</span></span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">code</span></span><b>4 Smart contract</b><span class="d">ตรวจยอดคงเหลือ วงเงินต่อวัน ค่าธรรมเนียม<span class="en">Balance, daily limit, fees</span></span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">account_balance</span></span><b>5 Ledger</b><span class="d">บันทึกและปรับยอดทันที<span class="en">Booked, balance updated</span></span></div>
+  <div class="stop"><span class="pin"><span class="ms" aria-hidden="true">sensors</span></span><b>6 Streaming</b><span class="d">event ไป fraud, แจ้งเตือน, GL, data platform<span class="en">Events to fraud, alerts, GL, data</span></span></div>
+ </div>
+</section>
+
+<section>
+ <h2>วางในธนาคารไทยอย่างไร<span class="en">Where it sits in a Thai bank</span> <span class="tag">ตัวอย่าง</span></h2>
+ <div class="panel scroll"><table class="t">
+  <thead><tr><th>โดเมนรอบ Vault · Domain</th><th>ระบบที่มักอยู่ตรงนั้น · Typical systems</th><th>คุยกับ Vault ผ่าน · Interface</th></tr></thead>
+  <tbody>
+   <tr><td>ช่องทางลูกค้า<span class="en">Customer channels</span></td><td>mobile banking, internet banking, สาขา, call center</td><td>Core API ผ่าน API gateway</td></tr>
+   <tr><td>ข้อมูลลูกค้า<span class="en">Customer knowledge</span></td><td>CRM, CIF, e-KYC (เช่น NDID), AML screening</td><td>Core API (สร้างลูกค้า/บัญชี)</td></tr>
+   <tr><td>การเคลื่อนเงิน<span class="en">Moving money</span></td><td>PromptPay/ITMX, BAHTNET, บัตร (card processor)</td><td>Vault Payments + connector</td></tr>
+   <tr><td>ระบบหลังบ้าน<span class="en">Back-office</span></td><td>GL (เช่น SAP/Oracle), ระบบงานปฏิบัติการ, เอกสาร</td><td>Streaming API → GL posting</td></tr>
+   <tr><td>ข้อมูลและความเสี่ยง<span class="en">Data &amp; risk</span></td><td>data platform, fraud, รายงาน ธปท. (RDT), credit risk, ALM</td><td>Streaming API (Kafka)</td></tr>
+  </tbody></table></div>
+ <p class="cap">ชื่อระบบเป็นตัวอย่างของเรา ไม่ใช่ข้อมูลของธนาคารใด สอดคล้องกับแผนที่ capability ธนาคารเอเชียในคลังที่ติดป้าย TM ไว้แล้ว</p>
+</section>
+
+<section>
+ <h2>ทางเลือกการติดตั้ง<span class="en">Deployment options</span></h2>
+ <div class="dep">
+  <div><b>Managed SaaS</b><span>Thought Machine ดูแลโครงสร้างพื้นฐานให้ <span class="src-k k-tm">TM</span></span><span class="en">Removes cloud-ops overhead</span></div>
+  <div><b>Self-host บน cloud ของธนาคาร</b><span>รันบน cloud ไหนก็ได้ <span class="src-k k-tm">TM</span> (AWS, Azure, GCP, OpenShift <span class="src-k k-3p">3P</span>)</span><span class="en">Any cloud provider</span></div>
+  <div><b>Hybrid</b><span>ข้อมูลอ่อนไหวอยู่ private cloud ที่เหลืออยู่ public cloud <span class="src-k k-tm">TM</span></span><span class="en">Sensitive data stays private</span></div>
+ </div>
+ <p class="sub">การนำ Vault Payments มาใช้มีสามแบบ: unified stack, coexistence กับระบบเดิม, greenfield <span class="src-k k-tm">TM</span><span class="en">Adoption patterns for Vault Payments.</span></p>
+</section>
+
+<section>
+ <h2>ข้อเท็จจริงและแหล่ง<span class="en">Facts and sources</span></h2>
+ <div class="panel scroll"><table class="t">
+  <thead><tr><th>เรื่อง · Topic</th><th>สรุป · Summary</th><th>แหล่ง · Source</th></tr></thead>
+  <tbody>
+   <tr><td>บริษัท</td><td>ก่อตั้ง 2014 โดย Paul Taylor สำนักงานใหญ่ลอนดอน</td><td><a href="https://en.wikipedia.org/wiki/Thought_Machine">Wikipedia</a></td></tr>
+   <tr><td>ผลิตภัณฑ์</td><td>Vault Core และ Vault Payments รวมเป็น Vault platform</td><td><a href="https://info.thoughtmachine.net/hubfs/Vault_Pre_NDA_RGB_2023.pdf?hsLang=en">TM brochure 2023</a> · <a href="https://www.thoughtmachine.net/vaultpayments">TM Vault Payments</a></td></tr>
+   <tr><td>Ledger, UPE, 200+ contracts, Kubernetes/Istio/Kafka, SaaS/hybrid</td><td>ตามที่สรุปในหน้านี้</td><td><a href="https://info.thoughtmachine.net/hubfs/Vault_Pre_NDA_RGB_2023.pdf?hsLang=en">TM brochure 2023</a></td></tr>
+   <tr><td>ISO 20022 แบบ native</td><td>ประมวลผลเป็นข้อความ ISO 20022 ตั้งแต่ต้น</td><td><a href="https://www.thoughtmachine.net/blog/the-modern-payments-platform-engineered-for-efficiency">TM blog</a></td></tr>
+   <tr><td>Python, hooks, versions, parameters, cloud list</td><td>จาก implementation partner</td><td><a href="https://vacuumlabs.com/articles/vault-core-banking/">Vacuumlabs</a> <span class="src-k k-3p">3P</span></td></tr>
+   <tr><td>ชื่อ API ห้าตัว</td><td>จากโปรไฟล์ API อิสระ</td><td><a href="https://github.com/api-evangelist/thought-machine">API Evangelist</a> <span class="src-k k-3p">3P</span></td></tr>
+   <tr><td>ลูกค้าที่มีชื่อ</td><td>เช่น Lloyds, Standard Chartered, Intesa Sanpaolo, SEB, Arvest, Atom, JPMorgan Chase (ประกาศแผนใช้ 2021)</td><td><a href="https://en.wikipedia.org/wiki/Thought_Machine">Wikipedia</a> · TM logo wall <span class="src-k k-3p">3P</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+ <h2>ต้องระวัง<span class="en">Caveats</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lock</span>เอกสารเทคนิคเปิดเฉพาะ partner<span class="en">Docs are gated</span></span><p>ชื่อ API และกลไก hook มาจากแหล่งรอง ต้องยืนยันกับ Thought Machine ก่อนออกแบบจริง<span class="en">Confirm API names and hooks with the vendor.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">public</span>การต่อกับระบบไทย<span class="en">Thai schemes</span></span><p>ไม่พบข้อมูลสาธารณะว่าต่อ PromptPay/ITMX หรือรายงาน ธปท. สำเร็จรูป ต้องวางแผน connector เอง<span class="en">No public PromptPay/ITMX connector found.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">receipt_long</span>Vault ไม่ใช่ทั้งธนาคาร<span class="en">Not the whole bank</span></span><p>CRM, GL, fraud, ช่องทาง ยังเป็นระบบอื่น Vault เป็นแกน ledger และผลิตภัณฑ์<span class="en">Vault is the ledger and product core; the rest is integrated.</span></p></div>
+ </div>
+</section>
+
+<section class="close">
+ <p class="q">ถ้าธนาคารของคุณเปลี่ยน core วันนี้ กติกาผลิตภัณฑ์ข้อไหนจะย้ายไปเป็น smart contract ก่อน<span class="en">If you changed core today, which product rules would become smart contracts first?</span></p>
+ <p class="src">ที่มา · Sources: Thought Machine "The foundations of modern banking: Vault Core" (pre-NDA brochure, 2023) · thoughtmachine.net/vaultpayments · Vacuumlabs · API Evangelist · Wikipedia (อ่านเมื่อ 8 ธ.ค. 2026) · เรียบเรียงโดย TH8 ซึ่งไม่มีความเกี่ยวข้องกับ Thought Machine · การวางในธนาคารไทยเป็นตัวอย่างสมมติ</p>
+</section>
+</main>
+
+</body>
+</html>

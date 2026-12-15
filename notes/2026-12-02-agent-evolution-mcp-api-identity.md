@@ -5,7 +5,7 @@ source_date: unknown (ราวปลายปี 2026)
 captured: 2026-12-02
 type: infographic
 tags: [#agentic-AI, #MCP, #API, #agent-identity, #agent-harness, #BFSI, #IAM]
-related: [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-24-four-agentic-loops]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-agent-policy-decision-point]]
+related: [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agentic-memory-short-long-term]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-24-four-agentic-loops]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-08-agent-harness-model-brain-body]], [[2026-12-15-banking-api-platform]]
 ---
 
 # จาก chatbot สู่ agent ที่ทำงานกับระบบหลักได้ — harness, MCP บน API และตัวตนของ agent
@@ -112,6 +112,8 @@ related: [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agentic-memory-
 - [[2026-12-03-enterprise-ready-ai-agent]] — Identity → Policy → Tool → Action → Audit คือเส้นเดียวกับวง Security และ Tools
 - [[2026-12-03-agent-delegation-architecture]] — Identity → Policy → Tool → Action → Audit ขยายเป็นหลายทอด
 - [[2026-12-03-agent-policy-decision-point]] — Identity → Policy → Tool: PDP คือขั้น Policy
+- [[2026-12-08-agent-harness-model-brain-body]] — harness ทำให้เป็น agent (ACT · CONNECT · RUN) ตรงกับ tools และ environment ในภาพนี้
+- [[2026-12-15-banking-api-platform]] — MCP บน API และ agent มีตัวตนของตัวเอง
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

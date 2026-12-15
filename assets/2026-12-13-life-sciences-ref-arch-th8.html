@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สถาปัตยกรรมอ้างอิงสำหรับ Life Sciences</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Life Sciences Reference Architecture" by Climb Group, Inc.):
+   canvas cream, landscape ~1280x710. header: logo (not reproduced) | big title black; buttons top-right (not reproduced).
+   top band (cols 2-4): BUSINESS DOMAINS in mono caps; four groups each with a coloured top rule: R&D blue (4 boxes), Operations grey (2), Medical & safety rust (2), Commercial black (3); small arrow up from L6.
+   left: Sources box (white, ink border): internal 7 chips, external 4 chips; "write-back" dashed rust arrow into box from L6; "data in" dashed teal arrow from box to L1.
+   centre: vertical labels INTELLIGENCE (L6, L5 dark teal bands), KNOWLEDGE (L4 blue-grey band), DATA FOUNDATION (L3, L2, L1 white boxes); dotted connectors "business-ready" L4→L5 and "linked" L3→L4.
+   right: Orchestration panel (light blue fill) with 3 white cards; Trust & governance panel (peach fill, rust title) with 5 white cards.
+   bottom: dark bar Databricks platform name + 4 columns (data & orchestration · governance · knowledge · AI & apps). footer "CLIMB GROUP, INC." mono right. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+:root { --bg:#ffffff; --ink:#121212; --dk:#121212; --sem:#fdeced; --rd:#55595f; --op:#5b5b5b; --ms:#b26a00; --orf:#f4f4f5; --orb:#e2e2e2; --trf:#fbf1e1; --trb:#e6c890; --line:#e2e2e2; --muted:#5b5b5b; --card:#ffffff; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1320px; gap: 18px; }
+.mono { font-family: ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+.hd { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.hd .org { font-weight: 800; font-size: 20px; letter-spacing: .04em; border-right: 1px solid var(--line); padding-right: 18px; }
+.hd h1 { font-size: clamp(30px,4.4vw,48px); font-weight: 600; line-height: 1.05; letter-spacing: -.01em; }
+.hd h1 .en { font-size: .4em; font-weight: 500; margin-top: 4px; }
+.arch { display: grid; grid-template-columns: 190px minmax(0,1fr) 190px 200px; gap: 14px; align-items: stretch; }
+.dom { grid-column: 1 / 5; background: var(--card); border: 1px solid var(--line); padding: 12px 14px; }
+.dom > .mono { color: var(--muted); }
+.dg { display: grid; grid-template-columns: 4fr 2.2fr 2.3fr 3fr; gap: 12px; margin-top: 8px; }
+.dg > div > .mono { display: block; padding-bottom: 6px; border-bottom: 3px solid var(--rd); margin-bottom: 8px; color: var(--ink); }
+.dg > div.op > .mono { border-color: var(--op); } .dg > div.sf > .mono { border-color: var(--ms); } .dg > div.cm > .mono { border-color: var(--ink); }
+.dg .bx { display: grid; grid-template-columns: repeat(auto-fit,minmax(80px,1fr)); gap: 6px; }
+.dg .bx span { overflow-wrap: anywhere; border: 1px solid var(--ink); padding: 5px 7px; font-size: 13px; font-weight: 600; line-height: 1.25; background: var(--card); }
+.dg .bx span .en { font-size: 10.5px; font-weight: 500; overflow-wrap: normal; }
+.src { background: var(--card); border: 1px solid var(--ink); padding: 12px; display: grid; gap: 6px; align-content: start; position: relative; }
+.src h2, .pn h2 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.src h2 .en, .pn h2 .en { font-size: 12px; font-weight: 500; }
+.src > p, .pn > p { font-size: 12.5px; color: var(--muted); }
+.src .mono { color: var(--muted); margin-top: 6px; }
+.src .ch { border: 1px solid var(--line); background: #efefef; padding: 4px 7px; font-size: 12.5px; line-height: 1.25; }
+.src .ch .en { font-size: 10.5px; }
+.flow { font-size: 11px; font-family: ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; padding: 4px 0; border-top: 2px dashed var(--ms); color: var(--ms); text-align: right; }
+.flow.in { border-color: var(--dk); color: var(--dk); margin-top: auto; }
+.mid { display: grid; gap: 8px; align-content: start; }
+.grp { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; }
+.grp > .vl { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-left: 1px solid var(--line); }
+.grp > div { display: grid; gap: 8px; }
+.ly { border: 1px solid var(--ink); background: var(--card); padding: 10px 14px; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 4px 10px; }
+.ly .n { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--muted); padding-top: 4px; }
+.ly h3 { font-size: 17px; font-weight: 700; line-height: 1.25; }
+.ly h3 .en { display: inline; font-size: 13px; font-weight: 500; margin-left: 6px; }
+.ly p { grid-column: 2; font-size: 13.5px; line-height: 1.4; }
+.ly p .en { font-size: 11.5px; }
+.ly.dk { background: var(--dk); border-color: var(--dk); color: #ffffff; }
+.ly.dk .n { color: rgba(255,255,255,.75); }
+.ly.sm { background: var(--sem); border: 2px solid #d7262e; } .ly.sm .n { color: #d7262e; font-weight: 700; }
+.cn { text-align: center; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #d7262e; }
+.cn::before { content: "↑ "; }
+.pn { padding: 12px; display: grid; gap: 8px; align-content: start; border: 1px solid var(--orb); background: var(--orf); }
+.pn.tr { background: var(--trf); border-color: var(--trb); }
+.pn.tr h2 { color: var(--ms); }
+.pn .c { background: var(--card); border: 1px solid var(--orb); padding: 8px 10px; }
+.pn.tr .c { border-color: var(--trb); }
+.pn .c b { display: block; font-size: 13.5px; line-height: 1.25; }
+.pn .c b .en { font-size: 11px; font-weight: 500; }
+.pn.tr .c b { color: var(--ms); }
+.pn .c span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.plat { background: var(--ink); color: #ffffff; display: grid; grid-template-columns: 210px repeat(4,minmax(0,1fr)); gap: 18px; padding: 16px 18px; align-items: start; }
+.plat .nm b { display: block; font-size: 22px; font-weight: 700; }
+.plat .nm span { font-size: 13px; color: rgba(255,255,255,.8); }
+.plat .mono { color: rgba(255,255,255,.75); display: block; margin-bottom: 4px; }
+.plat p { font-size: 13px; line-height: 1.4; }
+.plat p .en { font-size: 11px; color: rgba(255,255,255,.8); opacity: 1; }
+.ft { text-align: right; color: var(--muted); border-top: 1px solid var(--ink); padding-top: 8px; }
+.credit { color: var(--muted); }
+@media (max-width: 1100px) {
+  .arch { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .dom { grid-column: 1 / -1; }
+  .mid { grid-column: 1 / -1; order: -1; }
+  .dom { order: -2; }
+  .plat { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .plat .nm { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .arch, .plat { grid-template-columns: minmax(0,1fr); }
+  .dg { grid-template-columns: minmax(0,1fr); } .dg .bx { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .grp { grid-template-columns: minmax(0,1fr); }
+  .grp > .vl { writing-mode: horizontal-tb; transform: none; text-align: left; border-left: 0; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .ly { grid-template-columns: minmax(0,1fr); }
+  .ly p { grid-column: 1; }
+  .ly h3 .en { display: block; margin-left: 0; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><span class="org">CLIMB</span><h1>สถาปัตยกรรมอ้างอิงสำหรับ Life Sciences<span class="en">Life Sciences Reference Architecture</span></h1></header>
+
+<section class="arch">
+  <div class="dom"><span class="mono">โดเมนธุรกิจ · Business domains</span>
+    <div class="dg">
+      <div class="rd"><span class="mono">วิจัยและพัฒนา · R&amp;D</span><div class="bx">
+        <span>วิจัยและค้นหายา<span class="en">Research &amp; discovery</span></span><span>พัฒนาทางคลินิก<span class="en">Clinical development</span></span><span>CMC และพัฒนาตำรับ<span class="en">CMC &amp; pharmaceutical development</span></span><span>งานทะเบียน<span class="en">Regulatory affairs</span></span></div></div>
+      <div class="op"><span class="mono">ปฏิบัติการ · Operations</span><div class="bx">
+        <span>ผลิตและซัพพลาย<span class="en">Manufacturing &amp; supply</span></span><span>คุณภาพ<span class="en">Quality</span></span></div></div>
+      <div class="sf"><span class="mono">การแพทย์และความปลอดภัย · Medical &amp; safety</span><div class="bx">
+        <span>เฝ้าระวังความปลอดภัยยา<span class="en">Pharmacovigilance &amp; safety</span></span><span>ฝ่ายการแพทย์<span class="en">Medical affairs</span></span></div></div>
+      <div class="cm"><span class="mono">การค้า · Commercial</span><div class="bx">
+        <span>เข้าถึงตลาดและ HEOR<span class="en">Market access &amp; HEOR</span></span><span>ขายและการตลาด<span class="en">Sales &amp; marketing</span></span><span>บริการผู้ป่วย<span class="en">Patient services</span></span></div></div>
+    </div>
+  </div>
+
+  <aside class="src">
+    <p class="flow">← เขียนกลับ · write-back</p>
+    <h2>แหล่งข้อมูล<span class="en">Sources</span></h2>
+    <p>ระบบบันทึกหลักและแหล่งข้อมูลภายนอก<span class="en">Systems of record and external data sources.</span></p>
+    <span class="mono">ภายใน · Internal</span>
+    <span class="ch">ระบบ R&amp;D และคลินิก<span class="en">R&amp;D and clinical systems</span></span>
+    <span class="ch">ความปลอดภัยและทะเบียน<span class="en">Safety &amp; regulatory</span></span>
+    <span class="ch">ผลิตและคุณภาพ<span class="en">Manufacturing &amp; quality</span></span>
+    <span class="ch">ERP และซัพพลายเชน<span class="en">ERP &amp; supply chain</span></span>
+    <span class="ch">CRM ฝ่ายการค้า<span class="en">Commercial CRM</span></span>
+    <span class="ch">ข้อมูลทางการแพทย์<span class="en">Medical information</span></span>
+    <span class="ch">เอกสารและคอนเทนต์<span class="en">Documents &amp; content</span></span>
+    <span class="mono">ภายนอก · External</span>
+    <span class="ch">CRO, CMO และพันธมิตร<span class="en">CROs, CMOs &amp; partners</span></span>
+    <span class="ch">ข้อมูลโลกจริง<span class="en">Real-world data</span></span>
+    <span class="ch">ข้อมูลตลาดและช่องทาง<span class="en">Syndicated &amp; channel data</span></span>
+    <span class="ch">ผู้จ่ายเงินและหน่วยงานรัฐ<span class="en">Payers &amp; health authorities</span></span>
+    <p class="flow in">ข้อมูลเข้า · data in →</p>
+  </aside>
+
+  <div class="mid">
+    <div class="grp"><span class="vl">Intelligence · ปัญญา</span><div>
+      <div class="ly dk"><span class="n">L6</span><h3>แอปและเวิร์กโฟลว์<span class="en">Applications &amp; workflows</span></h3><p>เวิร์กโฟลว์ copilot และแอปตรวจทานที่พนักงานใช้ ผลที่อนุมัติแล้วเขียนกลับระบบต้นทาง<span class="en">Workflows, copilots, and review applications used by staff. Approved outcomes are written back to source systems.</span></p></div>
+      <div class="ly dk"><span class="n">L5</span><h3>AI และ agent<span class="en">AI &amp; agents</span></h3><p>agent มีคำสั่งชัด ใช้โมเดลและเครื่องมือภายใต้การกำกับ ค้นคืนข้อมูล และผ่านการประเมินก่อนปล่อย<span class="en">Agents with defined instructions, governed model and tool access, retrieval, and pre-release evaluation.</span></p></div>
+    </div></div>
+    <p class="cn">พร้อมใช้ทางธุรกิจ · business-ready</p>
+    <div class="grp"><span class="vl">Knowledge · ความรู้</span><div>
+      <div class="ly sm"><span class="n">L4</span><h3>ชั้นความหมาย<span class="en">Semantic layer</span></h3><p>glossary ธุรกิจ ontology ตัวชี้วัดที่กำกับ กฎธุรกิจ และ query ที่รับรอง โดยธุรกิจเป็นเจ้าของ<span class="en">Business glossary, ontology, governed metrics, business rules, and certified queries, owned by the business.</span></p></div>
+    </div></div>
+    <p class="cn">เชื่อมโยง · linked</p>
+    <div class="grp"><span class="vl">Data foundation · ฐานข้อมูล</span><div>
+      <div class="ly"><span class="n">L3</span><h3>ข้อมูลหลักและข้อมูลอ้างอิง<span class="en">Master &amp; reference data</span></h3><p>รหัสกลางของผลิตภัณฑ์ การศึกษา ไซต์ วัตถุดิบ ผู้ขาย ลูกค้า ผู้ป่วย และชุดคำมาตรฐาน<span class="en">Shared identifiers for products, studies, sites, materials, suppliers, customers, and patients, plus controlled terminologies.</span></p></div>
+      <div class="ly"><span class="n">L2</span><h3>Data product รายโดเมน<span class="en">Domain data products</span></h3><p>ชุดข้อมูลที่คัดและตรวจคุณภาพแล้ว จัดตามโดเมนธุรกิจ แต่ละชุดมีเจ้าของระบุชื่อ<span class="en">Curated, quality-checked datasets organized by business domain, each with a named owner.</span></p></div>
+      <div class="ly"><span class="n">L1</span><h3>นำเข้าและเชื่อม<span class="en">Ingest &amp; integrate</span></h3><p>ข้อมูล batch, streaming, เอกสาร, มาตรฐาน และพันธมิตร โหลดเข้า lakehouse พร้อม lineage<span class="en">Batch, streaming, document, standards-based, and partner data loaded into the lakehouse with lineage.</span></p></div>
+    </div></div>
+  </div>
+
+  <aside class="pn"><h2>จัดลำดับงาน<span class="en">Orchestration</span></h2><p>ตั้งเวลาและประสาน pipeline, event, การเชื่อมระบบ งานของคน และการส่งต่อระหว่าง agent<span class="en">Schedules and coordinates data pipelines, event triggers, system integrations, human tasks, and agent handoffs.</span></p>
+    <div class="c"><b>กระบวนการและ agent<span class="en">Processes &amp; agents</span></b><span>เวิร์กโฟลว์ธุรกิจ · ส่งงานและอนุมัติ · ประสานหลาย agent</span></div>
+    <div class="c"><b>Event และ API<span class="en">Events &amp; APIs</span></b><span>ตัวกระตุ้น · เชื่อมระบบ (อ่านและเขียนกลับ) · แจ้งเตือน</span></div>
+    <div class="c"><b>Data pipeline<span class="en">Data pipelines</span></b><span>job และตารางเวลา · ลำดับพึ่งพา · รีเฟรชข้อมูล</span></div>
+  </aside>
+
+  <aside class="pn tr"><h2>ความน่าเชื่อถือและการกำกับ<span class="en">Trust &amp; governance</span></h2><p>สิทธิ์เข้าถึง คุณภาพข้อมูล lineage guardrail ของ agent audit trail และ GxP validation ครอบทุกชั้น<span class="en">Access control, data quality, lineage, agent guardrails, audit trails, and GxP validation across all layers.</span></p>
+    <div class="c"><b>กำกับข้อมูล<span class="en">Data governance</span></b><span>Stewardship · คุณภาพข้อมูล · Lineage · การจัดชั้นข้อมูล</span></div>
+    <div class="c"><b>กำกับ AI และ agent<span class="en">AI &amp; agent governance</span></b><span>ตัวตน agent · Guardrails · นโยบายกำกับตามระดับความเสี่ยง · Audit trail</span></div>
+    <div class="c"><b>GxP และคุณภาพ<span class="en">GxP &amp; quality</span></b><span>Risk-based validation · CSA · GAMP 5 · 21 CFR Part 11 · EU Annex 11 · ICH E6(R3)</span></div>
+    <div class="c"><b>ความเป็นส่วนตัวและกฎ AI<span class="en">Privacy &amp; AI regulation</span></b><span>GDPR · HIPAA · EU AI Act</span></div>
+    <div class="c"><b>ความปลอดภัยและปฏิบัติการ<span class="en">Security &amp; operations</span></b><span>สิทธิ์ตามบทบาทและวัตถุประสงค์ · Monitoring · FinOps</span></div>
+  </aside>
+</section>
+
+<section class="plat">
+  <div class="nm"><b>Databricks</b><span>Data Intelligence Platform</span></div>
+  <div><span class="mono">ข้อมูลและ orchestration</span><p>Lakeflow · Delta Lake · Delta Sharing<span class="en">Data &amp; orchestration</span></p></div>
+  <div><span class="mono">การกำกับ</span><p>Unity Catalog · ABAC · Lineage · Unity Gateway<span class="en">Governance</span></p></div>
+  <div><span class="mono">ความรู้</span><p>Genie Ontology · OntoBricks (Labs) · Metric Views · Unity Catalog Pages<span class="en">Knowledge</span></p></div>
+  <div><span class="mono">AI และแอป</span><p>Genie Agents · Agent Bricks · Databricks Apps<span class="en">AI &amp; apps</span></p></div>
+</section>
+<p class="mono ft">Climb Group, Inc.</p>
+
+ <div class="th8cta"><div><b>โครงการ AI สามตัวล่าสุดขององค์กรเรา ใช้ข้อมูลและนิยามชุดเดียวกันไหม หรือต่างคนต่างสร้าง?</b><small>เริ่มด้วยกัน: ไล่กระบวนการข้ามฝ่ายหนึ่งเส้น ดูว่าชั้นไหนใช้ร่วมได้ · Trace one cross-team process and find the shared layers</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ "Life Sciences Reference Architecture" โดย Climb Group, Inc. · ไม่ได้ทำซ้ำโลโก้ Climb และ Databricks · ชื่อผลิตภัณฑ์เป็นเครื่องหมายการค้าของเจ้าของ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Climb Group, Inc.</p>
+</main>
+
+</body>
+</html>

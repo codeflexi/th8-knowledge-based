@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#enterprise-architecture, #executive-communication, #architect-roles]
-related: [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-information-architecture]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-board-questions-architecture-spectrum]]
+related: [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-18-field-cto-operating-model]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-strategic-information-architecture]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-12-08-ea-capability-orbit]], [[2026-12-08-architecting-artefact-to-capability]]
 ---
 
 # ผู้บริหารไม่ได้เกลียดรายละเอียด แต่เกลียดรายละเอียดที่ไม่มีบริบท — คำแนะนำแบบพร้อมตัดสินใจ
@@ -113,6 +113,8 @@ related: [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-16-transition-to
 - [[2026-11-19-strategic-information-architecture]] — decision support จาก EA
 - [[2026-11-20-making-ea-happen-political-architecture]] — วิธีพูดกับผู้บริหาร ตรงกับ 10 คำถามที่ผู้บริหารต้องเห็น
 - [[2026-11-23-board-questions-architecture-spectrum]] — ตอบคำถามบอร์ดเป็นทางเลือกพร้อมผลกระทบ
+- [[2026-12-08-ea-capability-orbit]] — รูปแบบคำแนะนำที่ผู้บริหารตัดสินใจได้ทันที
+- [[2026-12-08-architecting-artefact-to-capability]] — งาน EA ต้องออกมาเป็นคำแนะนำที่พร้อมให้ตัดสินใจ
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

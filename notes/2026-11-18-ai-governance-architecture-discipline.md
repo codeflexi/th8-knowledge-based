@@ -5,14 +5,18 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#AI-governance, #enterprise-architecture, #decision-architecture, #decision-rights, #human-oversight]
-related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-03-agent-policy-decision-point]]
+related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-17-eaga-constitutional-governance-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-17-decision-models-plus-llms]], [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-strategic-information-architecture]], [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-government-intelligence-value-chain]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-08-ai-ethics-responsible-ai-governance]], [[2026-12-13-architecture-governance-folklore-to-living-map]], [[2026-12-13-aieaf-six-layer-framework]]
 ---
 
 # AI governance เป็นงานสถาปัตยกรรม ไม่ใช่งานเอกสาร — ออกแบบความไว้ใจเข้าไปในองค์กร
 
-**Infographic:** [ai-governance-architecture-discipline.html](../assets/ai-governance-architecture-discipline.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic (ฉบับเดิม ไทยล้วน):** [ai-governance-architecture-discipline.html](../assets/ai-governance-architecture-discipline.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica:** [ai-governance-architecture-discipline-replica.html](../assets/ai-governance-architecture-discipline-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica (ฉบับเดิม ไทยล้วน):** [ai-governance-architecture-discipline-replica.html](../assets/ai-governance-architecture-discipline-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Replica TH8 theme:** [2026-12-13-ai-gov-architecture-th8.html](../assets/2026-12-13-ai-gov-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KMFYNXJVkvgtGA2rZiDsgB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Infographic:** [2026-12-13-ai-gov-architecture-infographic.html](../assets/2026-12-13-ai-gov-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/EP1WSYLMVErz4FYCmMWJuN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว
@@ -165,6 +169,9 @@ related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operatin
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — governance เป็นงานสถาปัตยกรรม ตรงกับ governance by design และ EA enablers
 - [[2026-11-23-ai-governance-target-operating-model]] — AI governance เป็นงานออกแบบ ไม่ใช่งานเอกสาร
 - [[2026-12-03-agent-policy-decision-point]] — governance ต้องฝังในสถาปัตยกรรม PDP คือรูปธรรมหนึ่ง
+- [[2026-12-08-ai-ethics-responsible-ai-governance]] — governance ต้องฝังในสถาปัตยกรรม ตรงกับข้อ "ไม่ใช่งานเอกสาร"
+- [[2026-12-13-architecture-governance-folklore-to-living-map]] — governance เป็นงานสถาปัตยกรรม
+- [[2026-12-13-aieaf-six-layer-framework]] — AIEAF Part 06: AI governance
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

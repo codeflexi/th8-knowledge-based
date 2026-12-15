@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>API Management, Integration and Orchestration</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: white page. Header navy bar: title + subtitle left, badge "ENTERPRISE ARCHITECTURE / Banking platform reference view" right. Body: grid with left label column (vertical tier names) and content column. Tiers: API consumers (6 cards) · API management (WAF band, API gateway bar, 6 capability cards, "Authenticated, policy-checked calls" arrow) · Platform capabilities (5 coloured columns: red Identity, purple Orchestration, blue Integration, orange Event streaming, green Observability) · Service mesh (Istio + 5) · Domain services (8 cards, "Owns its data"). Bottom: maturity 5 stages coloured red→blue, then "THE REAL QUESTION" navy bar. */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:13.5px; line-height:1.3; padding:20px 14px 30px; }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:10px; max-width:1300px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p,ul { margin:0; } .en { display:block; font-style:normal; font-size:.82em; font-weight:400; opacity:.75; line-height:1.2; }
+.credit { text-align:center; font-size:12.5px; opacity:.7; }
+.hd { background:#121212; color:#ffffff; border-radius:10px; padding:14px 18px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; }
+.hd h1 { font-size:26px; font-weight:900; } .hd h1 .en { font-size:.55em; font-weight:600; } .hd p { font-size:14px; } .hd p .en { font-size:12px; }
+.bdg { border:1px solid #8a8a8a; border-radius:6px; padding:6px 10px; font-size:11.5px; font-weight:800; letter-spacing:.06em; text-align:right; } .bdg .en { letter-spacing:0; }
+.tier { display:grid; grid-template-columns:120px minmax(0,1fr); gap:10px; }
+.tl { background:#f4f4f5; border-radius:8px; display:grid; place-content:center; text-align:center; font-weight:900; font-size:13px; padding:6px; } .tl .en { font-size:10.5px; }
+.row { display:grid; gap:8px; }
+.g6 { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; } .g8 { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:8px; } .g5 { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; } .g6m { display:grid; grid-template-columns:1.4fr repeat(5,minmax(0,1fr)); gap:8px; }
+.c { border:1px solid #e2e2e2; border-radius:8px; padding:7px 8px; background:#ffffff; display:grid; gap:2px; font-weight:800; font-size:13px; } .c .ms { color:#121212; } .c small { font-weight:500; font-size:11.5px; } .c small .en { font-size:10.5px; } .c .en { font-size:10.5px; font-weight:500; }
+.c.ag { border:2px solid #d7262e; background:#fdeced; }
+.band { border-radius:8px; padding:6px 10px; font-weight:800; text-align:center; font-size:13px; } .band .en { font-size:10.5px; font-weight:500; }
+.waf { background:#f4f4f5; color:#121212; border:1px solid #e2e2e2; }
+.gw { background:#121212; color:#ffffff; } .gw small { font-weight:500; }
+.arr { text-align:center; font-size:12px; font-weight:700; color:#5b5b5b; } .arr .en { font-size:10.5px; }
+.col { border-radius:8px; padding:8px; display:grid; gap:5px; align-content:start; }
+.col h3 { font-size:13px; font-weight:900; letter-spacing:.03em; color:#ffffff; border-radius:6px; padding:5px 6px; text-align:center; } .col h3 .en { font-size:10px; letter-spacing:0; }
+.col p { background:#ffffff; border-radius:6px; padding:5px 7px; font-size:12.5px; font-weight:700; } .col p .en { font-size:10.5px; font-weight:500; }
+.c1 { background:#f4f4f5; } .c1 h3 { background:#121212; } .c2 { background:#fdeced; } .c2 h3 { background:#3a3a3a; } .c3 { background:#f4f4f5; } .c3 h3 { background:#121212; } .c4 { background:#fbf1e1; } .c4 h3 { background:#b26a00; } .c5 { background:#f4f4f5; } .c5 h3 { background:#5b5b5b; }
+.chips { display:flex; flex-wrap:wrap; gap:4px; } .chips span { background:#ffffff; border:1px solid #e2e2e2; border-radius:999px; padding:2px 7px; font-size:11px; font-weight:800; }
+.tel { border:1.5px dashed #5b5b5b; border-radius:8px; padding:4px; text-align:center; font-size:11.5px; color:#5b5b5b; font-weight:700; } .tel .en { font-size:10.5px; }
+.mesh { background:#f4f4f5; }
+.own { text-align:right; font-size:12px; font-weight:800; color:#5b5b5b; } .own .en { font-size:10.5px; }
+.mat h2 { font-size:15px; font-weight:900; letter-spacing:.05em; text-align:center; } .mat h2 .en { font-size:11px; letter-spacing:0; }
+.mt { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.mt div { border-radius:8px; padding:10px; color:#ffffff; display:grid; gap:3px; } .mt b { font-size:14px; } .mt b .en { font-size:11px; } .mt small { font-size:12px; } .mt small .en { font-size:10.5px; } .mt i { font-style:normal; font-weight:900; font-size:18px; }
+.mt div:nth-child(1){background:#8a8a8a}.mt div:nth-child(2){background:#5b5b5b}.mt div:nth-child(3){background:#3a3a3a}.mt div:nth-child(4){background:#121212}.mt div:nth-child(5){background:#d7262e}
+.rq { background:#121212; color:#ffffff; border-radius:10px; padding:12px 16px; text-align:center; font-size:18px; font-weight:800; } .rq small { display:block; font-size:12px; letter-spacing:.1em; color:#bdbdbd; } .rq .en { font-size:13px; }
+@media (max-width:1000px) { .tier { grid-template-columns:minmax(0,1fr); } .g6, .g8, .g5, .g6m, .mt { grid-template-columns:repeat(2,minmax(0,1fr)); } .hd h1 { font-size:21px; } }
+@media (max-width:520px) { .g6, .g8, .g5, .g6m, .mt { grid-template-columns:minmax(0,1fr); } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><div><h1>การจัดการ API การเชื่อมระบบ และการประสานงาน<span class="en">API Management, Integration and Orchestration</span></h1><p>ทำไมแพลตฟอร์ม API ของธนาคารยุคใหม่ ต้องมีมากกว่า API gateway<span class="en">Why a modern banking API platform is far more than an API gateway</span></p></div><p class="bdg">สถาปัตยกรรมองค์กร<span class="en">ENTERPRISE ARCHITECTURE · Banking platform reference view</span></p></header>
+
+<div class="tier"><p class="tl">ผู้ใช้ API<span class="en">API consumers</span></p><div class="g6">
+  <p class="c"><span class="ms" aria-hidden="true">smartphone</span>แอปมือถือ<span class="en">Mobile apps</span><small>iOS และ Android<span class="en">Native iOS and Android</span></small></p>
+  <p class="c"><span class="ms" aria-hidden="true">language</span>ช่องทางเว็บ<span class="en">Web channels</span><small>Internet banking, BFF<span class="en">Internet banking, BFF</span></small></p>
+  <p class="c"><span class="ms" aria-hidden="true">handshake</span>พันธมิตร open banking<span class="en">Open banking partners</span><small>TPP, PSD2 และ FAPI<span class="en">TPPs, PSD2 and FAPI</span></small></p>
+  <p class="c"><span class="ms" aria-hidden="true">rocket_launch</span>ระบบนิเวศ fintech<span class="en">Fintech ecosystem</span><small>การเงินฝังตัว, BaaS<span class="en">Embedded finance, BaaS</span></small></p>
+  <p class="c"><span class="ms" aria-hidden="true">corporate_fare</span>แอปภายใน<span class="en">Internal applications</span><small>สาขา ปฏิบัติการ CRM<span class="en">Branch, operations, CRM</span></small></p>
+  <p class="c ag"><span class="ms" aria-hidden="true">smart_toy</span>ผู้ช่วย AI และ agent<span class="en">AI assistants and agents</span><small>เรียกเครื่องมือผ่าน API ที่กำกับ<span class="en">Tool calls via governed APIs</span></small></p>
+</div></div>
+
+<div class="tier"><p class="tl">การจัดการ API<span class="en">API management</span></p><div class="row">
+  <p class="band waf">ป้องกัน WAF และ DDoS<span class="en">WAF and DDoS protection</span></p>
+  <p class="band gw">API GATEWAY · กำหนดเส้นทาง • จำกัดอัตรา • ตรวจ token • แปลงข้อมูล • แคช<span class="en">Routing • Throttling • Token validation • Transformation • Caching</span></p>
+  <div class="g6">
+    <p class="c">พอร์ทัลนักพัฒนา<span class="en">Developer portal</span><small>เอกสาร sandbox API key<span class="en">Docs, sandbox, API keys</span></small></p>
+    <p class="c">แคตตาล็อก API<span class="en">API catalogue</span><small>ค้นหา เวอร์ชัน เลิกใช้<span class="en">Discover, version, retire</span></small></p>
+    <p class="c">สร้างรายได้จาก API<span class="en">API monetisation</span><small>แผน วัดการใช้ คิดเงิน<span class="en">Plans, metering, billing</span></small></p>
+    <p class="c">รวม API หลายที่<span class="en">API federation</span><small>หลาย gateway หลาย cloud<span class="en">Multi-gateway, multi-cloud</span></small></p>
+    <p class="c">จัดการนโยบาย<span class="en">Policy manager</span><small>ความปลอดภัย quota mediation<span class="en">Security, quota, mediation</span></small></p>
+    <p class="c">วิเคราะห์ API<span class="en">API analytics</span><small>การใช้ ความหน่วง ข้อผิดพลาด<span class="en">Usage, latency, errors</span></small></p>
+  </div>
+  <p class="arr">↓ การเรียกที่ยืนยันตัวตนและผ่านนโยบายแล้ว ↓<span class="en">Authenticated, policy-checked calls</span></p>
+</div></div>
+
+<div class="tier"><p class="tl">ความสามารถของแพลตฟอร์ม<span class="en">Platform capabilities</span></p><div class="row"><div class="g5">
+  <section class="col c1"><h3>ตัวตนและความปลอดภัย<span class="en">IDENTITY AND SECURITY</span></h3><p>ผู้ให้บริการตัวตน (IdP)<span class="en">Identity provider (IdP)</span></p><p>OAuth 2.0 / OIDC<span class="en">OAuth 2.0 / OIDC</span></p><p>ตรวจ JWT<span class="en">JWT validation</span></p><p>mTLS ผูกใบรับรอง<span class="en">mTLS, certificate-bound</span></p><p>จัดการความยินยอม<span class="en">Consent management</span></p><p>ตู้เก็บความลับและ HSM<span class="en">Secrets vault and HSM</span></p></section>
+  <section class="col c2"><h3>ประสานงานและกระบวนการ<span class="en">ORCHESTRATION AND PROCESS</span></h3><p>ประสาน workflow<span class="en">Workflow orchestration</span></p><p>เครื่องกระบวนการ (BPMN)<span class="en">Business process engine (BPMN)</span></p><p>เครื่องกติกา (DMN)<span class="en">Business rules engine (DMN)</span></p><p>จัดการเคส<span class="en">Case management</span></p><p>ตัวคุม saga<span class="en">Saga coordinator</span></p><p>กล่องงานคนและ SLA<span class="en">Human task inbox and SLAs</span></p></section>
+  <section class="col c3"><h3>ชั้นเชื่อมระบบ<span class="en">INTEGRATION LAYER</span></h3><p>บริการเชื่อมระบบองค์กร<span class="en">Enterprise integration services</span></p><p>แปลงข้อมูล<span class="en">Data transformation</span></p><p>ตัวกลางข้อความ<span class="en">Message mediation</span></p><p>ส่งต่ออัจฉริยะ<span class="en">Intelligent routing</span></p><p>ตัวแปลงโปรโตคอล<span class="en">Protocol adapters</span></p><div class="chips"><span>ISO 20022</span><span>ISO 8583</span><span>SOAP</span><span>MQ</span><span>SFTP</span></div></section>
+  <section class="col c4"><h3>แพลตฟอร์มส่ง event<span class="en">EVENT STREAMING PLATFORM</span></h3><p>Kafka cluster<span class="en">brokers, partitions, replication</span></p><p>Event bus<span class="en">domain topics, publish / subscribe</span></p><div class="chips"><span>CASA</span><span>Loans</span><span>Payments</span><span>Cards</span><span>Trade</span></div><p>CDC จาก core<span class="en">Change data capture (CDC) from core</span></p><p>ประมวลผล stream<span class="en">Stream processing (fraud, limits, alerts)</span></p><p>ทะเบียน schema<span class="en">Schema registry (contracts, versioning)</span></p></section>
+  <section class="col c5"><h3>การตรวจดูและกำกับ<span class="en">OBSERVABILITY &amp; GOVERNANCE</span></h3><p>OpenTelemetry collector<span class="en">OpenTelemetry collector</span></p><p>AIOps (จับความผิดปกติ)<span class="en">AIOps (anomaly detection)</span></p><p>Grafana dashboard<span class="en">Grafana dashboards</span></p><p>SIEM (เหตุความปลอดภัย)<span class="en">SIEM (security events)</span></p><p>SLO และการแจ้งเตือน<span class="en">SLOs and alerting</span></p><p>ตรวจสอบและกำกับ API<span class="en">API audit and governance</span></p></section>
+</div><p class="tel">telemetry จากทุกบริการ<span class="en">Telemetry from every service</span></p></div></div>
+
+<div class="tier"><p class="tl">Service mesh<span class="en">Service mesh</span></p><div class="g6m">
+  <p class="c mesh">Istio service mesh<span class="en">Sidecar proxies, control plane</span></p>
+  <p class="c">ค้นหาบริการ<span class="en">Service discovery</span><small>endpoint แบบพลวัต<span class="en">Dynamic endpoints</span></small></p>
+  <p class="c">นโยบายจราจร<span class="en">Traffic policies</span><small>Canary ลองซ้ำ timeout<span class="en">Canary, retries, timeouts</span></small></p>
+  <p class="c">mTLS ระหว่างบริการ<span class="en">mTLS east-west</span><small>zero-trust ระหว่างบริการ<span class="en">Zero-trust between services</span></small></p>
+  <p class="c">tracing แบบกระจาย<span class="en">Distributed tracing</span><small>เห็นคำขอตลอดเส้น<span class="en">End-to-end request view</span></small></p>
+  <p class="c">ตัดวงจร<span class="en">Circuit breaking</span><small>กันความเสียหายแต่เนิ่น<span class="en">Contain failures early</span></small></p>
+</div></div>
+
+<div class="tier"><p class="tl">บริการโดเมน<span class="en">Domain services</span></p><div class="row"><div class="g8">
+  <p class="c">CASA<span class="en">Accounts, balances</span></p><p class="c">สินเชื่อ<span class="en">Loans: Origination, servicing</span></p><p class="c">ชำระเงิน<span class="en">Payments: ISO 20022, real-time</span></p><p class="c">บัตร<span class="en">Cards: Issuing, authorisation</span></p><p class="c">Trade finance<span class="en">LCs, guarantees</span></p><p class="c">CRM<span class="en">Customer 360, leads</span></p><p class="c">AML<span class="en">Monitoring, screening</span></p><p class="c">KYC<span class="en">Onboarding, refresh</span></p>
+</div><p class="own">แต่ละบริการเป็นเจ้าของข้อมูลตัวเอง<span class="en">Owns its data</span></p></div></div>
+
+<section class="mat"><h2>จาก GATEWAY สู่แพลตฟอร์ม: ห้าขั้นความพร้อม<span class="en">FROM GATEWAY TO PLATFORM: FIVE STAGES OF MATURITY</span></h2></section>
+<div class="mt">
+  <div><i>1</i><b>ต่อตรงทีละคู่<span class="en">Point-to-point</span></b><small>ทุกเส้นสร้างด้วยมือ<span class="en">Every link hand-built</span></small></div>
+  <div><i>2</i><b>API gateway<span class="en">API gateway</span></b><small>ความปลอดภัยและเส้นทางที่ขอบ<span class="en">Security and routing at the edge</span></small></div>
+  <div><i>3</i><b>API ที่จัดการ<span class="en">Managed APIs</span></b><small>แคตตาล็อก พอร์ทัล นโยบาย analytics<span class="en">Catalogue, portal, policies, analytics</span></small></div>
+  <div><i>4</i><b>แพลตฟอร์มที่รวมกัน<span class="en">Integrated platform</span></b><small>orchestration, integration, event<span class="en">Orchestration, integration, events</span></small></div>
+  <div><i>5</i><b>แพลตฟอร์มพร้อม AI<span class="en">AI-ready platform</span></b><small>agent ใช้ API ที่กำกับอย่างปลอดภัย<span class="en">Agents use governed APIs safely</span></small></div>
+</div>
+<p class="rq"><small>คำถามจริง · THE REAL QUESTION</small>ไม่ใช่ "มี API ไหม" แต่ "สถาปัตยกรรมทำงานเป็นแพลตฟอร์มได้ไหม"<span class="en">Not "Do you have APIs?" but "Can your architecture operate as a platform?"</span></p>
+ <div class="th8cta"><div><b>ข้างหลัง API gateway ของคุณ ยังมีการต่อตรงระบบต่อระบบกี่เส้น?</b><small>เริ่มด้วยกัน: นับว่าหนึ่ง journey ถูกเขียนซ้ำกี่ช่องทาง · Count how many channels rebuild one journey</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “API Management, Integration and Orchestration” · ผู้เขียนไม่ระบุ · โลโก้ผลิตภัณฑ์เปลี่ยนเป็นข้อความ<span class="en">Thai version following the layout of “API Management, Integration and Orchestration” · author not stated · product logos as text</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

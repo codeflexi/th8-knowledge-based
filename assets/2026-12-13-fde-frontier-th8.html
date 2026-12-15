@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FDE vs Frontier Engineer · TH8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: portrait 800x1000 hand-drawn sketch style; title; FDE band (blue header, laptop with meeting, 4 boxes on rail with callouts, 3 pills); Frontier band (pink header, AI laptop, 4 boxes, 5 pills); bottom: key difference, Venn convergence, emerging role; author tag. Sketch art redrawn as flat icons */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+.wrap { max-width: 1100px; gap: 16px; }
+h1.tt { text-align:center; font-size:40px; font-weight:900; line-height:1.15; } h1.tt .en { display:block; font-size:.5em; color:var(--muted); font-weight:700; } h1.tt i { font-style:normal; color:var(--red); }
+.ln { border:1.5px solid var(--rule); border-radius:18px; padding:16px; display:grid; gap:12px; }
+.ln header { text-align:center; padding:10px 14px; border-radius:14px; background:var(--tint); } .ln h2 { font-size:28px; font-weight:900; } .ln h2 .en { display:block; font-size:.55em; color:var(--muted); } .ln header p { font-size:15px; } .ln header p .en { display:block; font-size:13px; color:var(--muted); }
+.fde { --tint:#eef1f4; --acc:#121212; } .fro { --tint:#fdeced; --acc:#d7262e; }
+.row { display:grid; grid-template-columns: 210px minmax(0,1fr); gap:16px; align-items:end; }
+.co { font-size:13.5px; font-weight:700; line-height:1.3; } .co .en { display:block; font-weight:500; color:var(--muted); font-size:12px; }
+.lap { display:grid; gap:8px; } .scr { height:110px; border:3px solid var(--acc); border-radius:12px; display:grid; place-items:center; background:#fff; } .scr .ms { font-size:54px; color:var(--acc); } .base { height:14px; border-radius:0 0 12px 12px; background:var(--acc); transform:scaleX(1.06); margin:0 6px; }
+.rail { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; position:relative; padding-bottom:10px; } .rail::after { content:""; position:absolute; left:0; right:0; bottom:46px; height:6px; background:var(--acc); opacity:.25; z-index:0; }
+.bx { display:grid; gap:8px; align-content:end; position:relative; z-index:1; } .bk { border:2px solid var(--acc); border-radius:14px; background:#fff; padding:12px 8px; text-align:center; display:grid; gap:4px; justify-items:center; min-height:150px; align-content:center; } .bk .ms { font-size:32px; color:var(--acc); } .bk b { font-size:16px; line-height:1.25; } .bk b .en { display:block; font-size:13px; color:var(--muted); } .bk small { font-size:12px; color:var(--muted); } .bk small .en { display:block; }
+.fro .bx:last-child .bk, .fde .bx:last-child .bk { background:var(--acc); color:#fff; } .bx:last-child .bk .ms, .bx:last-child .bk b .en, .bx:last-child .bk small { color:#fff; } .fde .bx:last-child .bk { background:#121212; } .fro .bx:last-child .bk { background:#d7262e; }
+.pl { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; border:1.5px solid var(--rule); border-radius:12px; padding:8px; } .pl > span { display:flex; gap:6px; align-items:center; font-size:14px; padding:4px 10px; border-right:1px solid var(--rule); } .pl > span:last-child { border-right:0; } .pl .ms { font-size:20px; color:var(--acc); } .pl .en { margin-left:4px; color:var(--muted); font-size:12px; }
+.bot { display:grid; grid-template-columns: 1fr 1.5fr 1fr; gap:14px; align-items:center; border:1.5px solid var(--rule); border-radius:18px; padding:16px; }
+.bot h3 { display:inline-block; background:#fbf1e1; padding:4px 12px; border-radius:8px; font-size:20px; font-weight:900; } .bot h3 .en { font-size:.7em; color:var(--muted); margin-left:6px; }
+.kd { display:grid; gap:10px; } .kd p { display:grid; grid-template-columns: 34px 1fr; gap:8px; align-items:center; border-radius:10px; padding:8px 10px; font-size:14px; } .kd p:nth-of-type(1) { background:#eef1f4; } .kd p:nth-of-type(2) { background:#fdeced; } .kd .ms { font-size:26px; } .kd .en { display:block; color:var(--muted); font-size:12px; }
+.vn { position:relative; height:230px; } .vn div { position:absolute; top:10px; width:58%; height:210px; border-radius:50%; display:grid; place-content:center; text-align:center; font-size:14px; padding:0 18px; } .vn .a { left:0; background:#eef1f4; border:2px solid #121212; justify-items:start; text-align:left; padding:0 25% 0 16px; } .vn .b { right:0; background:#fdeced; border:2px solid #d7262e; justify-items:end; text-align:right; padding:0 16px 0 25%; } .vn b { font-size:14px; line-height:1.2; } .vn b .en { display:block; font-size:11px; color:var(--muted); } .vn small { color:var(--muted); font-size:11.5px; display:block; } .vn small .en { display:block; }
+.vn .c { left:35%; width:30%; height:130px; top:50px; background:#121212; color:#fff; border-radius:50%; z-index:2; justify-items:center; } .vn .c .ms { font-size:28px; color:#fff; } .vn .c b { font-size:14px; } .vn .c .en { display:block; color:#ccc; font-size:11px; }
+.er { display:grid; gap:10px; } .er p { display:grid; grid-template-columns: 44px 1fr; gap:10px; align-items:center; font-size:15px; } .er .ms { font-size:36px; color:var(--red); } .er .en { display:block; color:var(--muted); font-size:13px; }
+.au { justify-self:end; background:#121212; color:#fff; padding:6px 14px; border-radius:10px 0 0 10px; font-weight:700; font-size:14px; }
+@media (max-width:820px) { .row { grid-template-columns: minmax(0,1fr); } .lap { max-width:220px; } .rail { grid-template-columns: repeat(2, minmax(0,1fr)); } .rail::after { display:none; } .bot { grid-template-columns: minmax(0,1fr); } .vn { height:auto; display:grid; gap:8px; } .vn div { position:static; width:auto; height:auto; border-radius:14px; padding:10px !important; text-align:center !important; justify-items:center !important; } .vn small { max-width:none; } .vn .c { border-radius:14px; } h1.tt { font-size:30px; } }
+@media (max-width:440px) { .rail { grid-template-columns: minmax(0,1fr); } .bk { min-height:0; } }
+
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="tt">วิศวกรฝังตัวกับลูกค้า <i>vs</i> วิศวกรแนวหน้า AI<span class="en">Forward Deployed Engineer vs Frontier Engineer</span></h1><section class="ln fde"><header><h2>วิศวกรฝังตัวกับลูกค้า (FDE)<span class="en">Forward Deployed Engineer (FDE)</span></h2><p>ฝังตัวกับลูกค้า เพื่อเปลี่ยนปัญหาธุรกิจให้เป็นทางแก้ที่ใช้งานได้<span class="en">Embedded with the customer to turn business problems into working solutions</span></p></header>
+<div class="row"><div class="lap"><p class="co">ทำงานใกล้ธุรกิจและผู้ใช้<span class="en">Works close to the business and users</span></p><div class="scr"><span class="ms" aria-hidden="true">groups</span></div><div class="base"></div></div><div class="rail"><div class="bx"><p class="co">เข้าใจปัญหาและ workflow<span class="en">Understand the problem and workflows</span></p><div class="bk"><span class="ms" aria-hidden="true">search</span><b>ค้นหาและนิยามปัญหา<span class="en">Discover &amp; Define</span></b></div></div><div class="bx"><p class="co">&nbsp;</p><div class="bk"><span class="ms" aria-hidden="true">code</span><b>ทำต้นแบบและสร้าง<span class="en">Prototype &amp; Build</span></b></div></div><div class="bx"><p class="co">สร้าง เชื่อมระบบ และนำขึ้น production<span class="en">Build, integrate and get it into production</span></p><div class="bk"><span class="ms" aria-hidden="true">rocket_launch</span><b>เชื่อมระบบและ deploy<span class="en">Integrate &amp; Deploy</span></b></div></div><div class="bx"><p class="co">วัดผลกระทบและปรับต่อ<span class="en">Measure impact and iterate</span></p><div class="bk"><span class="ms" aria-hidden="true">trending_up</span><b>ผลักดันผลลัพธ์<span class="en">Drive Outcomes</span></b></div></div></div></div>
+<div class="pl"><span><span class="ms" aria-hidden="true">groups</span>บริบทธุรกิจ<span class="en">Business Context</span></span><span><span class="ms" aria-hidden="true">settings</span>ลงมือด้านเทคนิค<span class="en">Tech Execution</span></span><span><span class="ms" aria-hidden="true">target</span>ผลกระทบที่วัดได้<span class="en">Measurable Impact</span></span></div></section><section class="ln fro"><header><h2>วิศวกรแนวหน้า AI<span class="en">Frontier Engineer</span></h2><p>สร้างด้วย AI รุ่นถัดไปและเทคโนโลยีเกิดใหม่ เพื่อแก้ปัญหาจริงในระดับใหญ่<span class="en">Builds with the next wave of AI and emerging technologies to solve real-world problems at scale</span></p></header>
+<div class="row"><div class="lap"><p class="co">ทำงานที่แนวหน้าของ AI และเทคโนโลยีเกิดใหม่<span class="en">Works at the frontier of AI and emerging tech</span></p><div class="scr"><span class="ms" aria-hidden="true">memory</span></div><div class="base"></div></div><div class="rail"><div class="bx"><p class="co">วางสถาปัตยกรรมและสร้างระบบอัจฉริยะ<span class="en">Architect and build intelligent systems</span></p><div class="bk"><span class="ms" aria-hidden="true">layers</span><b>ออกแบบทางแก้แบบ AI-native<span class="en">Design AI-Native Solutions</span></b></div></div><div class="bx"><p class="co">&nbsp;</p><div class="bk"><span class="ms" aria-hidden="true">smart_toy</span><b>สร้าง agent และ AI app<span class="en">Build Agents &amp; AI Apps</span></b></div></div><div class="bx"><p class="co">เชื่อมข้อมูล โมเดล และเครื่องมือต้นจนจบ<span class="en">Connect data, models and tools end-to-end</span></p><div class="bk"><span class="ms" aria-hidden="true">hub</span><b>ประสานงานระบบ<span class="en">Orchestrate</span></b><small>ข้อมูล เครื่องมือ MCP<span class="en">(Data, Tools, MCP)</span></small></div></div><div class="bx"><p class="co">ให้ AI รับผิดชอบได้และพร้อมระดับองค์กร<span class="en">Ensure responsible and enterprise-grade AI</span></p><div class="bk"><span class="ms" aria-hidden="true">verified_user</span><b>ทำให้พร้อมใช้จริง<span class="en">Make it Production-Ready</span></b><small>ปลอดภัย เสถียร ขยายได้<span class="en">(Secure, Reliable, Scalable)</span></small></div></div></div></div>
+<div class="pl"><span><span class="ms" aria-hidden="true">database</span>Agents</span><span><span class="ms" aria-hidden="true">code</span>RAG</span><span><span class="ms" aria-hidden="true">layers</span>MCP</span><span><span class="ms" aria-hidden="true">cloud</span>AI Apps</span><span><span class="ms" aria-hidden="true">verified_user</span>AI ที่รับผิดชอบได้<span class="en">Responsible AI</span></span></div></section><section class="bot"><div class="kd"><h3>ความต่างหลัก<span class="en">Key Difference</span></h3>
+<p><span class="ms" aria-hidden="true">location_on</span><span>FDE → ทำงานที่ไหน (ฝังตัว เน้นลูกค้า)<span class="en">FDE → Where you work (embedded, customer focused)</span></span></p>
+<p><span class="ms" aria-hidden="true">layers</span><span>Frontier Engineer → สร้างอะไร (AI แนวหน้าและเทคโนโลยีเกิดใหม่)<span class="en">Frontier Engineer → What you build (frontier AI &amp; emerging tech)</span></span></p></div>
+<div class="vn"><div class="a"><b>FDE</b><small>เน้นลูกค้าและผลลัพธ์<span class="en">(Customer &amp; Outcome Focus)</span></small></div><div class="b"><b>วิศวกรแนวหน้า<span class="en">Frontier Engineer</span></b><small>AI และเทคโนโลยีแนวหน้า<span class="en">(AI &amp; Technology Frontier)</span></small></div><div class="c"><span class="ms" aria-hidden="true">handshake</span><b>จุดที่รวมกัน<span class="en">The Convergence</span></b></div></div>
+<div class="er"><h3>บทบาทที่กำลังเกิด<span class="en">The Emerging Role</span></h3><p><span class="ms" aria-hidden="true">rocket_launch</span><span>วิศวกรที่นำ AI แนวหน้ามาแก้ปัญหาธุรกิจจริง และส่งมอบผลกระทบ<span class="en">An engineer who brings frontier AI to real business problems and delivers impact.</span></span></p></div></section>
+<p class="au">Riya Khandelwal</p>
+ <div class="th8cta"><div><b>POC ที่ค้างอยู่ ขาดคนฝั่งไหน คนนั่งกับงาน หรือคนพาขึ้น production?</b><small>เริ่มด้วยกัน: ไล่ POC หนึ่งโครง แล้วดูว่าใครเป็นเจ้าของตัวเลขผลลัพธ์</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “Forward Deployed Engineer vs Frontier Engineer” โดย Riya Khandelwal · ไม่ได้นำภาพวาดและโลโก้มาใช้<span class="en">Thai version following the layout of “Forward Deployed Engineer vs Frontier Engineer” by Riya Khandelwal · drawings and logo not reproduced</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Riya Khandelwal</p>
+</main>
+
+</body>
+</html>

@@ -5,7 +5,7 @@ source_date: 2026 (ตามบรรทัดลิขสิทธิ์ใน�
 captured: 2026-12-04
 type: article + infographic
 tags: [#business-architecture, #capability-based-planning, #budgeting, #investment-portfolio, #enterprise-architecture]
-related: [[2026-11-20-capability-based-initiative-roadmap]], [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-business-capability-value-stream-architecture]]
+related: [[2026-11-20-capability-based-initiative-roadmap]], [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-12-08-how-to-explain-it-five-domains]]
 ---
 
 # Capability-Based Budgeting — เชื่อมกลยุทธ์กับงบประมาณด้วย business capability
@@ -94,6 +94,7 @@ related: [[2026-11-20-capability-based-initiative-roadmap]], [[2026-12-01-strate
 - [[2026-12-01-strategy-to-pilots-capabilities-value-streams]] — จาก heat map ไปถึง pilot
 - [[2026-11-13-strategy-to-capability-map]] — สร้าง capability map จากกลยุทธ์
 - [[2026-11-13-business-capability-value-stream-architecture]] — capability คู่กับ value stream
+- [[2026-12-08-how-to-explain-it-five-domains]] — ตั้งงบตาม capability แทนตามอุปกรณ์ ช่วยตอบคำถาม "ได้อะไร"
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

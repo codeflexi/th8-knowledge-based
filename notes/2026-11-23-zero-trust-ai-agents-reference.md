@@ -5,7 +5,7 @@ source_date: unknown (หลัง 27 พ.ค. 2026 ซึ่งเป็นว�
 captured: 2026-11-23
 type: infographic
 tags: [#ai-security, #zero-trust, #ai-agents, #governance, #identity]
-related: [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-judgement-work-agent-governance-controls]]
+related: [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-governance-stack-reliable-ai-agents]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-board-questions-architecture-spectrum]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-09-agentic-ai-security-enterprise-map]], [[2026-12-13-agent-reasoning-vs-privileged-execution]]
 ---
 
 # Zero Trust สำหรับ AI Agent — agent คือผู้ใช้รายใหม่ ต้องตรวจทุกการกระทำ
@@ -141,6 +141,8 @@ agent อ่าน PO ทางอีเมลแล้วร่าง SO ใน
 - [[2026-12-01-agentic-sandbox-pattern]] — least privilege และ token อายุสั้นคือหลัก zero trust ที่ใช้กับ agent
 - [[2026-12-02-agent-evolution-mcp-api-identity]] — control ของ zero trust ตรงกับ Key Identity Controls ในภาพ 3
 - [[2026-12-02-judgement-work-agent-governance-controls]] — ด่านความปลอดภัยของ agent แบบละเอียด
+- [[2026-12-09-agentic-ai-security-enterprise-map]] — ขยายกลุ่ม Infrastructure
+- [[2026-12-13-agent-reasoning-vs-privileged-execution]] — Zero Trust สำหรับ agent หกตัวควบคุม
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

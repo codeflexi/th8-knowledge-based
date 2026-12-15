@@ -160,6 +160,9 @@ Governance กับ Control Plane ต่างกันอย่างไร �
 - [[2026-12-01-agentic-sandbox-pattern]] — sandbox คือส่วน runtime control ของ control plane
 - [[2026-12-01-accountability-without-authority-ai-handoff]] — governance อยู่ส่วนกลาง การดำเนินงานกระจายได้
 - [[2026-12-02-ai-governance-risk-assurance-compliance-audit]] — governance กำหนด control plane บังคับใช้ ส่วน assurance พิสูจน์ว่าได้ผล
+- [[2026-12-13-agent-control-plane-seven-capabilities]] — governance กับ control plane
+- [[2026-12-13-agent-instructions-protocol-aip]] — governance กับ control plane
+- [[2026-12-14-enterprise-agent-workspaces]] — governance กำหนด control plane บังคับใช้
 
 ## ภาคผนวก
 

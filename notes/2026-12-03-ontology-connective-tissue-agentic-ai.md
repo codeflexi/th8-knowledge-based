@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#ontology, #agentic-ai, #knowledge-graph, #mcp, #enterprise-ai]
-related: [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-03-ea-value-realization-governance]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-04-agent-wrong-answers-three-context-gaps]]
+related: [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-03-ea-value-realization-governance]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-04-agent-wrong-answers-three-context-gaps]], [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-13-life-sciences-reference-architecture-climb]]
 ---
 
 # Ontology เนื้อเยื่อที่เชื่อมชิ้นส่วนของ Agentic AI
@@ -96,6 +96,8 @@ related: [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-11-24-ontology
 - [[2026-12-03-shared-enterprise-ontology-agents]] — ontology เป็นตัวเชื่อมของ agentic AI มองเรื่องเดียวกันจากชิ้นส่วนเก้าอย่าง
 - [[2026-12-03-ontology-knowledge-layer-answer-path]] — ontology เป็นตัวเชื่อมของ agentic AI
 - [[2026-12-04-agent-wrong-answers-three-context-gaps]] — ontology ตอบสี่คำถาม มีอะไร หมายถึงอะไร ต่อกันอย่างไร ทำอะไรได้ ภาพนี้ใช้สามข้อหลังเป็นสามชั้น
+- [[2026-12-08-ontology-guardrails-agent-loop]] — โน้ตนั้นใช้ ontology ให้ agent เข้าใจตรงกัน โน้ตนี้ใช้ ontology เป็นกฎห้าม
+- [[2026-12-13-life-sciences-reference-architecture-climb]] — Genie Ontology ในชั้น knowledge
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<title>10 กรอบคิด AI product</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="การ์ดสิบใบ ไทย–อังกฤษ ของกรอบคิด AI product เช่น Jobs To Be Done, RICE, DVF, precision vs recall, Wizard of Oz และ data flywheel พร้อมภาพประกอบเส้นเล็ก">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "10 Frameworks AI Product Leaders Use to Decide What to Build", Shania):
+   canvas warm off-white; big italic serif title (2 lines), bold subtitle "Frame The Problem. Price The Risk. Ship With Confidence", author chip.
+   2 rows × 5 cards. card: pale grey-blue body, rounded; header band light blue with navy number circle + bold title;
+   author/source line centred under header; a small line diagram (icons + dashed arrows, blue dots); description box at bottom with grey border.
+   accents: navy #121212, light blue #f4f4f5, orange #b26a00 (RAG/Fine-tune "Both"), green check, red-orange "Miss", sand "False alarm". */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --ink:#121212; --navy:#121212; --head:#f4f4f5; --card:#fafafa; --line:#e2e2e2; --mut:#5b5b5b; --dot:#55595f; --orange:#b26a00; --green:#121212; --miss:#d7262e; --sand:#fbf1e1; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1180px; gap: 20px; }
+.hero { text-align: center; display: grid; gap: 6px; justify-items: center; }
+.hero h1 {  font-style: italic; font-weight: 700; font-size: clamp(28px, 4.6vw, 50px); line-height: 1.1; color: var(--ink); }
+.hero h1 .l2 { display: block; color: var(--navy); }
+.hero h1 .en { font-family: 'Google Sans', sans-serif; font-style: normal; font-size: .38em; color: var(--mut); margin-top: 6px; }
+.hero .tag-line { font-weight: 700; font-size: 18px; }
+.hero .tag-line .en { font-size: 13.5px; }
+.hero .au { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--mut); }
+.hero .au .ms { font-size: 26px; color: var(--navy); }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.c { background: var(--card); border: 1px solid var(--line); border-radius: 10px; display: grid; grid-template-rows: auto auto 1fr auto; overflow: hidden; }
+.c .h { background: var(--head); padding: 10px 12px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: center; min-height: 72px; }
+.c .n { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #ffffff; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+.c h2 { font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--navy); }
+.c h2 .en { font-size: 12.5px; color: var(--mut); }
+.c .by { text-align: center; font-weight: 700; font-size: 14px; padding: 10px 8px 0; color: var(--ink); }
+.c .viz { padding: 12px 10px; display: grid; place-items: center; min-height: 190px; font-size: 12px; color: var(--ink); text-align: center; }
+.c .d { margin: 0 10px 10px; background: #ffffff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13.5px; line-height: 1.4; text-align: center; min-height: 118px; }
+.c .d .en { font-size: 12px; color: var(--mut); margin-top: 4px; }
+.node { border: 1.5px solid var(--navy); background: #ffffff; border-radius: 6px; padding: 3px 8px; font-size: 12px; display: inline-block; }
+.node.o { background: var(--orange); border-color: var(--orange); color: #ffffff; font-weight: 700; }
+.icn { width: 46px; height: 46px; border-radius: 10px; border: 1.5px solid var(--navy); background: #ffffff; display: grid; place-items: center; }
+.icn .ms { color: var(--navy); font-size: 26px; }
+.dash { color: var(--dot); font-size: 14px; line-height: 1; }
+.stack { display: grid; gap: 4px; justify-items: center; }
+.rowx { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+/* 4 DVF */
+.venn { position: relative; width: 150px; height: 140px; }
+.venn span { position: absolute; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; border: 1.5px solid var(--navy); }
+.venn .a { left: 0; top: 0; background: rgba(213,106,76,.18); } .venn .b { right: 0; top: 0; background: rgba(58,120,201,.15); } .venn .v { left: 32px; top: 52px; background: rgba(242,162,58,.35); }
+.venn .a { place-items: start center; padding-top: 22px; } .venn .b { place-items: start center; padding-top: 22px; } .venn .v { place-items: end center; padding-bottom: 18px; }
+/* 5 RICE */
+.rice { display: grid; gap: 6px; justify-items: center; }
+.rice .top { display: flex; gap: 4px; align-items: center; font-size: 11px; }
+.rice .node { font-size: 10.5px; padding: 2px 4px; }
+.rice hr { width: 100%; border: 0; border-top: 2px solid var(--ink); margin: 2px 0; }
+/* 6 axis */
+.axis { position: relative; width: 160px; height: 150px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-left: 14px; }
+.axis .yl { position: absolute; left: -20px; top: 50%; transform: rotate(-90deg) translateX(50%); transform-origin: left; font-size: 11px; }
+.axis .xl { position: absolute; bottom: -20px; left: 0; right: 0; font-size: 11px; }
+.axis .node { position: absolute; font-size: 11px; }
+/* 7 confusion */
+.cm { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 4px; font-size: 11px; align-items: center; width: 100%; max-width: 190px; }
+.cm .cell { border-radius: 6px; height: 40px; display: grid; place-items: center; font-weight: 700; border: 1px solid var(--line); background: #ffffff; }
+.cm .ok .ms { color: var(--green); }
+.cm .miss { background: var(--miss); color: #ffffff; }
+.cm .fa { background: var(--sand); }
+/* 8 loop */
+.ring { position: relative; width: 150px; height: 150px; border: 2px dashed var(--dot); border-radius: 50%; }
+.ring b { position: absolute; font-size: 11px; display: grid; justify-items: center; gap: 2px; }
+.ring .ms { font-size: 22px; color: var(--navy); background: #ffffff; border: 1.5px solid var(--navy); border-radius: 50%; padding: 4px; }
+.ring .t { top: -18px; left: 50%; transform: translateX(-50%); } .ring .l { left: -18px; top: 50%; transform: translateY(-50%); } .ring .r { right: -18px; bottom: 8px; }
+.ring .mid { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.quote { text-align: center; font-size: 16px; font-weight: 600; }
+.quote .en { font-size: 13px; font-weight: 400; color: var(--mut); }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } .c .viz { min-height: 0; } .c .d { min-height: 0; } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.venn .a { background: rgba(215,38,46,.12) } .venn .b { background: rgba(85,89,95,.12) } .venn .v { background: rgba(178,106,0,.22) } .hero h1 .l2 { color:#d7262e }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+  <header class="hero">
+    <h1>10 กรอบคิดที่ผู้นำ AI Product ใช้<span class="l2">ตัดสินว่าจะสร้างอะไร</span><span class="en">10 Frameworks AI Product Leaders Use to Decide What to Build</span></h1>
+    <p class="tag-line">ตั้งโจทย์ให้ถูก · ตีราคาความเสี่ยง · ปล่อยอย่างมั่นใจ<span class="en">Frame The Problem. Price The Risk. Ship With Confidence</span></p>
+    <p class="au"><span class="ms" aria-hidden="true">account_circle</span>Shania</p>
+  </header>
+
+  <div class="grid">
+    <article class="c"><div class="h"><span class="n">1</span><h2>งานที่ลูกค้าต้องทำให้สำเร็จ<span class="en">Jobs To Be Done</span></h2></div><p class="by">Clayton Christensen</p>
+      <div class="viz"><div class="stack"><span class="node">Functional · ใช้งาน</span><span class="dash">┆</span><span class="icn"><span class="ms" aria-hidden="true">person_check</span></span><div class="rowx"><span class="node">Emotional · อารมณ์</span><span class="node">Social · สังคม</span></div></div></div>
+      <p class="d">หาความก้าวหน้าที่ผู้ใช้ "จ้าง" สินค้าของคุณให้ช่วยทำ<span class="en">Find the progress users "hire" your product to make.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">2</span><h2>ต้นไม้โอกาสและทางแก้<span class="en">Opportunity Solution Tree</span></h2></div><p class="by">Teresa Torres</p>
+      <div class="viz"><div class="stack"><span class="node">Outcome · ผลลัพธ์</span><span class="dash">┆</span><div class="rowx"><span class="node">Need</span><span class="node">Need</span></div><div class="rowx"><span class="ms" aria-hidden="true" style="color:#b26a00">lightbulb</span><span class="ms" aria-hidden="true" style="color:#b26a00">lightbulb</span><span class="ms" aria-hidden="true" style="color:#b26a00">lightbulb</span><span class="ms" aria-hidden="true" style="color:#b26a00">lightbulb</span></div><div class="rowx"><span class="ms" aria-hidden="true" style="color:#55595f">science</span><span class="ms" aria-hidden="true" style="color:#55595f">science</span><span class="ms" aria-hidden="true" style="color:#55595f">science</span><span class="ms" aria-hidden="true" style="color:#55595f">science</span></div><span style="font-size:11px;color:#5b5b5b">ไอเดีย · ideas → ทดสอบ · tests</span></div></div>
+      <p class="d">โยงผลลัพธ์หนึ่งข้อ ไปยังความต้องการ ไอเดีย และการทดสอบเบื้องหลัง<span class="en">Map one outcome to the needs, ideas and tests behind it.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">3</span><h2>AI เพิ่มคุณค่าไหม?<span class="en">Does AI Add Value?</span></h2></div><p class="by">Google PAIR</p>
+      <div class="viz"><div class="stack"><span class="ms" aria-hidden="true" style="font-size:54px;color:#121212">balance</span><div class="rowx" style="gap:22px"><span><b>AI</b><br>ปรับให้เฉพาะคน<br><i class="en-i">Personalizes</i></span><span><b>Rules · กฎ</b><br>คาดเดาได้<br><i class="en-i">Predictable</i></span></div></div></div>
+      <p class="d">ใช้ AI ตรงที่ให้คุณค่าเฉพาะตัว กฎชนะเมื่อต้องคาดเดาได้<span class="en">Use AI where it adds unique value. Rules win on predictability.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">4</span><h2>จุดลงตัว DVF<span class="en">DVF Sweet Spot</span></h2></div><p class="by">IDEO</p>
+      <div class="viz"><div class="venn" role="img" aria-label="Desirable, Feasible, Viable"><span class="a">Desirable<br>อยากได้</span><span class="b">Feasible<br>ทำได้</span><span class="v">Viable · คุ้ม</span></div></div>
+      <p class="d">สร้างสิ่งที่คนอยากได้ เทคโนโลยีทำได้ และธุรกิจไปต่อได้<span class="en">Build what people want, tech can deliver and the business can sustain.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">5</span><h2>ให้คะแนน RICE<span class="en">RICE Scoring</span></h2></div><p class="by">Intercom</p>
+      <div class="viz"><div class="rice"><div class="top"><span class="node">Reach<br>เข้าถึง</span>×<span class="node">Impact<br>ผลกระทบ</span>×<span class="node">Confidence<br>ความมั่นใจ</span></div><hr><span class="node">Effort · แรงที่ใช้</span></div></div>
+      <p class="d">ให้คะแนนไอเดียด้วยการเข้าถึง ผลกระทบ และความมั่นใจ หารด้วยแรงที่ใช้<span class="en">Score ideas by reach, impact and confidence, divided by effort.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">6</span><h2>Prompt, RAG หรือ Fine-Tune<span class="en">Prompt, RAG or Fine-Tune</span></h2></div><p class="by">OpenAI</p>
+      <div class="viz"><div class="axis" role="img" aria-label="แกนตั้ง Content แกนนอน Model Behavior"><span class="yl">Content · ความรู้</span><span class="xl">Model Behavior · พฤติกรรม</span>
+        <span class="node" style="left:6px;bottom:8px">Prompt</span><span class="node" style="left:6px;top:22px">RAG</span><span class="node" style="right:-8px;bottom:8px">Fine-Tune</span><span class="node o" style="right:-4px;top:8px">Both</span></div></div>
+      <p class="d">เริ่มจาก prompt · RAG เพิ่มความรู้ · fine-tune เพิ่มความสม่ำเสมอ<span class="en">Start with prompts. RAG adds knowledge; fine-tuning adds consistency.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">7</span><h2>Precision กับ Recall<span class="en">Precision VS Recall</span></h2></div><p class="by">Google PAIR</p>
+      <div class="viz"><div class="stack" style="width:100%"><div class="cm"><span></span><b>AI: ใช่<br><i class="en-i">says Yes</i></b><b>AI: ไม่<br><i class="en-i">says No</i></b><b>จริง: ใช่<br><i class="en-i">Real Yes</i></b><span class="cell ok"><span class="ms" aria-hidden="true">check_circle</span></span><span class="cell miss">พลาด · Miss</span><b>จริง: ไม่<br><i class="en-i">Real No</i></b><span class="cell fa">เตือนผิด<br>False Alarm</span><span class="cell ok"><span class="ms" aria-hidden="true">check_circle</span></span></div><div class="rowx"><span class="node" style="background:#fbf1e1;border-color:#fbf1e1">Precision</span><span class="node" style="background:#d7262e;border-color:#d7262e;color:#ffffff">Recall</span></div></div></div>
+      <p class="d">ตัดสินว่าผิดแบบไหนแพงกว่า: เตือนผิด หรือ ตกหล่น<span class="en">Decide which mistake costs more: false alarms or misses.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">8</span><h2>คนอยู่ในวง<span class="en">Human In The Loop</span></h2></div><p class="by">AI oversight · การกำกับ AI</p>
+      <div class="viz"><div class="ring" role="img" aria-label="ON, IN, OUT"><b class="t"><span class="ms" aria-hidden="true">visibility</span>ON</b><b class="l"><span class="ms" aria-hidden="true">person</span>IN</b><b class="r"><span class="ms" aria-hidden="true">person_off</span>OUT</b><b class="mid"><span class="ms" aria-hidden="true">smart_toy</span></b></div></div>
+      <p class="d">ให้ระดับการกำกับตรงกับความเสี่ยง: อนุมัติ ดูแล หรือปล่อยให้ทำ<span class="en">Match oversight to risk: approve, supervise or let it run.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">9</span><h2>ทดสอบแบบพ่อมดออซ<span class="en">Wizard Of OZ Test</span></h2></div><p class="by">J.F. Kelley</p>
+      <div class="viz"><div class="rowx"><span class="stack"><span class="icn"><span class="ms" aria-hidden="true">person</span></span>User<br>ผู้ใช้</span><span class="dash">→</span><span class="stack"><span class="icn"><span class="ms" aria-hidden="true">smart_toy</span></span>"AI"</span><span class="dash">←</span><span class="stack"><span class="icn" style="background:#121212"><span class="ms" aria-hidden="true" style="color:#ffffff">person</span></span>Human<br>คนหลังม่าน</span></div></div>
+      <p class="d">ให้คนแอบเล่นเป็น AI เพื่อทดสอบคุณค่าก่อนลงมือสร้าง<span class="en">A hidden human plays the AI to test value before you build.</span></p></article>
+
+    <article class="c"><div class="h"><span class="n">10</span><h2>วงล้อข้อมูล<span class="en">Data Flywheel</span></h2></div><p class="by">AI strategy · กลยุทธ์ AI</p>
+      <div class="viz"><div class="stack"><div class="rowx"><span class="node">Product · สินค้า</span><span class="dash">→</span><span class="node">Users · ผู้ใช้</span></div><div class="rowx" style="gap:90px"><span class="dash">↑</span><span class="dash">↓</span></div><div class="rowx"><span class="node">Model · โมเดล</span><span class="dash">←</span><span class="node">Data · ข้อมูล</span></div></div></div>
+      <p class="d">เลือกสินค้าที่การใช้งานสร้างข้อมูล ซึ่งทำให้โมเดลดีขึ้น<span class="en">Favour products where usage creates data that improves the model.</span></p></article>
+  </div>
+
+  <p class="quote">ผู้นำ AI product ที่ดีไม่ได้สร้างฟีเจอร์ AI มากขึ้น แต่ตัดสินใจเรื่องสินค้าได้ดีขึ้น<span class="en">It's about making better product decisions. (จากโพสต์ · from the post)</span></p>
+   <div class="th8cta"><div><b>ฟีเจอร์ AI ที่กำลังจะสร้าง ตอบได้ไหมว่าลูกค้าจ้างมันทำงานอะไร และกฎธรรมดาทำได้หรือเปล่า?</b><small>เริ่มด้วยกัน: เขียน job หนึ่งประโยค แล้วทดสอบแบบ Wizard of Oz ก่อนสร้าง · Write the job, then test before you build</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "10 Frameworks AI Product Leaders Use to Decide What to Build" โดย Shania · ไม่ได้เพิ่มเนื้อหาจากต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Shania</p>
+</main>

@@ -197,6 +197,10 @@ tags: [#ontology, #knowledge-graph, #semantic-layer, #AI-ready-data, #data-gover
 - [[2026-12-01-semantic-model-ontology-knowledge-graph]] — แยก taxonomy, ontology, knowledge graph, semantic layer ภาพนี้เพิ่มตัวอย่างและคำถามต่อความสามารถ
 - [[2026-12-03-ontology-connective-tissue-agentic-ai]] — แยกนิยาม ontology, taxonomy, knowledge graph, semantic layer ใช้ตอบคำถามคนฟัง
 - [[2026-12-03-shared-enterprise-ontology-agents]] — นิยามพื้นฐานของ ontology
+- [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]] — แยก ontology (กติกา) กับ knowledge graph (ข้อเท็จจริง) ให้ชัด
+- [[2026-12-08-ontology-modeling-anti-patterns]] — โน้ตนั้นแยก ontology, taxonomy และ KG โน้ตนี้บอกว่าตอนลงมือออกแบบพลาดตรงไหน
+- [[2026-12-08-own-your-ontology]] — แยก ontology · taxonomy · knowledge graph · semantic layer
+- [[2026-12-14-enterprise-semantic-architecture]] — ontology vs taxonomy vs KG vs semantic layer
 
 ## ภาคผนวก
 

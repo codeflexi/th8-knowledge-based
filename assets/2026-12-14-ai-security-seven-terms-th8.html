@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI security: seven terms</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: landscape. Top: umbrella icon + "AI SECURITY — keeping models, data & users safe", title with seven terms. Row: Key Idea box (left) + Rule of Thumb box (right). Seven columns: tag pill (red ATTACK / green DEFENSE / purple PRACTICE / blue DOCUMENT), icon, name, definition, 4 examples, Reality Check. Layers row: four coloured bands. Bottom: "One malicious prompt, blocked step by step" 7 numbered steps; "Why This Matters" panel (empty in source). */
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:#ffffff; color:#121212; font-family:'Google Sans','Prompt',system-ui,sans-serif; font-size:14px; line-height:1.35; padding:20px max(14px,env(safe-area-inset-right,0px)) 30px max(14px,env(safe-area-inset-left,0px)); }
+.ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:22px; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-feature-settings:'liga'; display:inline-block; vertical-align:middle; }
+.wrap { margin:0 auto; display:grid; gap:12px; max-width:1300px; min-width:0; } .wrap > * { min-width:0; }
+h1,h2,h3,p,ul { margin:0; } .en { display:block; font-style:normal; font-size:.8em; font-weight:400; opacity:.8; line-height:1.25; }
+.credit { text-align:center; font-size:12.5px; opacity:.75; }
+.um { justify-self:center; display:flex; gap:10px; align-items:center; background:#121212; color:#ffffff; border-radius:999px; padding:6px 18px; font-weight:800; } .um .en { color:#e6e6e6; opacity:1; }
+.t1 { text-align:center; font-size:24px; font-weight:900; } .t1 .en { font-size:.6em; font-weight:600; }
+.kr { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.kb { border:2px solid #121212; border-radius:12px; padding:10px 14px; font-size:15px; } .kb b { display:block; font-size:12px; letter-spacing:.06em; } .kb b .en { display:inline; margin-left:4px; }
+.kb.r { background:#fbf1e1; border-color:#b26a00; }
+.cols { display:grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap:8px; }
+.col { border:2px solid #d7262e; border-radius:12px; padding:10px; display:grid; gap:6px; align-content:start; background:#fdeced; }
+.col.d { border-color:#121212; background:#fafafa; } .col.p { border-color:#b26a00; background:#fdf8f0; } .col.m { border-color:#55595f; background:#f4f4f5; }
+.tg { justify-self:start; background:#d7262e; color:#ffffff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:800; } .tg .en { display:inline; margin-left:4px; color:#ffffff; }
+.col.d .tg { background:#121212; } .col.p .tg { background:#b26a00; } .col.m .tg { background:#55595f; }
+.ic { color:#d7262e; } .col.d .ic { color:#121212; } .col.p .ic { color:#b26a00; } .col.m .ic { color:#55595f; }
+.col h3 { font-size:16px; } .col h3 .en { font-size:11px; font-weight:500; }
+.df { font-size:12.5px; } .df .en { font-size:11px; }
+.col ul { padding:0; list-style:none; display:grid; gap:4px; } .col li { background:#ffffff; border:1px solid #e2e2e2; border-radius:6px; padding:3px 6px; font-size:12.5px; font-weight:600; } .col li .en { font-size:10.5px; font-weight:400; }
+.rc { border-top:1.5px dashed #9a9a9a; padding-top:6px; font-size:12px; } .rc b { display:block; font-size:11px; letter-spacing:.04em; } .rc b .en { display:inline; margin-left:4px; } .rc .en { font-size:10.5px; }
+.ly { display:grid; grid-template-columns: 2fr 3fr 1fr 1fr; gap:8px; }
+.ly p { border-radius:8px; padding:6px 10px; color:#ffffff; font-weight:800; font-size:14px; background:#d7262e; } .ly p .en { font-size:11px; font-weight:500; color:#ffffff; opacity:.9; }
+.ly p.d { background:#121212; } .ly p.p { background:#b26a00; } .ly p.m { background:#55595f; }
+.bt { display:grid; grid-template-columns: 3fr 1fr; gap:12px; }
+.fl { border:1.5px solid #e2e2e2; border-radius:12px; padding:10px; display:grid; gap:8px; }
+.fh { font-size:16px; font-weight:800; } .fh .en { font-size:11.5px; font-weight:500; }
+.sts { display:grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap:6px; }
+.st { border:1.5px solid #d7262e; border-radius:8px; padding:6px; font-size:12px; font-weight:600; background:#ffffff; } .st .en { font-size:10.5px; font-weight:400; }
+.st.d { border-color:#121212; } .st.p { border-color:#b26a00; } .st.m { border-color:#55595f; }
+.sn { display:block; font-size:18px; font-weight:900; }
+.wy { border:2px dashed #9a9a9a; border-radius:12px; padding:10px; } .wy p { font-size:12.5px; color:#5b5b5b; font-style:italic; margin-top:6px; } .wy p .en { display:inline; margin-left:4px; }
+@media (max-width:1000px) { .cols, .sts { grid-template-columns: repeat(2, minmax(0,1fr)); } .kr, .bt, .ly { grid-template-columns: minmax(0,1fr); } }
+@media (max-width:560px) { .cols, .sts { grid-template-columns: minmax(0,1fr); } }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<p class="um"><span class="ms" aria-hidden="true">beach_access</span><span>AI SECURITY — ปกป้องโมเดล ข้อมูล และผู้ใช้<span class="en">keeping models, data &amp; users safe</span></span></p>
+<h1 class="t1">Prompt Injection vs Jailbreak vs Guardrails vs Red-Teaming vs PII Redaction vs AI Gateway vs Model Cards<span class="en">เจ็ดคำของความปลอดภัย AI · seven AI security terms</span></h1>
+<div class="kr"><p class="kb"><b>แนวคิดหลัก<span class="en">KEY IDEA</span></b>สองคำคือการโจมตี สามคำคือการป้องกัน หนึ่งคือแนวปฏิบัติ หนึ่งคือเอกสาร<span class="en">Two are attacks. Three are defenses. One is a practice. One is a doc.</span></p>
+<p class="kb r"><b>กฎจำง่าย<span class="en">RULE OF THUMB</span></b>การโจมตีบอกว่ามันพังอย่างไร การป้องกันหยุดมัน red team พิสูจน์ว่าหยุดได้<span class="en">Attacks show how it breaks. Defenses stop it. Red-teams prove it.</span></p></div>
+<div class="cols">
+<div class="col a"><p class="tg">โจมตี<span class="en">ATTACK</span></p><span class="ic"><span class="ms" aria-hidden="true">warning</span></span><h3>Prompt Injection<span class="en">prompt injection</span></h3><p class="df">ซ่อนคำสั่งในเนื้อหาที่แอปอ่าน<span class="en">Hidden orders inside content the app reads</span></p><ul><li>“Ignore previous…”<span class="en">“Ignore previous…”</span></li><li>ตัวอักษรซ่อนใน PDF<span class="en">Hidden PDF text</span></li><li>หน้าเว็บที่ถูกวางยา<span class="en">Poisoned web page</span></li><li>ผลจากเครื่องมือที่ผิด<span class="en">Bad tool output</span></li></ul><p class="rc"><b>ความจริง<span class="en">Reality check</span></b>ความเสี่ยงอันดับหนึ่งของแอปที่อ่านเนื้อหาไม่น่าเชื่อถือ<span class="en">#1 risk for apps that read untrusted content</span></p></div>
+<div class="col a"><p class="tg">โจมตี<span class="en">ATTACK</span></p><span class="ic"><span class="ms" aria-hidden="true">lock_open</span></span><h3>Jailbreak<span class="en">jailbreak</span></h3><p class="df">หลอกโมเดลให้ข้ามกติกาความปลอดภัย<span class="en">Tricks the model past its safety rules</span></p><ul><li>สวมบทบาท<span class="en">Role-play persona</span></li><li>“สมมติว่า…”<span class="en">“Hypothetically…”</span></li><li>prompt เข้ารหัส<span class="en">Encoded prompts</span></li><li>โจมตีด้วยตัวอย่างจำนวนมาก<span class="en">Many-shot attacks</span></li></ul><p class="rc"><b>ความจริง<span class="en">Reality check</span></b>เล็งกติกาของโมเดล ไม่ใช่แอปของคุณโดยตรง<span class="en">Targets the model’s safety rules, not your app directly</span></p></div>
+<div class="col d"><p class="tg">ป้องกัน<span class="en">DEFENSE</span></p><span class="ic"><span class="ms" aria-hidden="true">shield</span></span><h3>Guardrails<span class="en">guardrails</span></h3><p class="df">ตรวจ input และ output ตามนโยบาย<span class="en">Checks inputs and outputs against policy</span></p><ul><li>NeMo Guardrails<span class="en">NeMo Guardrails</span></li><li>Llama Guard<span class="en">Llama Guard</span></li><li>Guardrails AI<span class="en">Guardrails AI</span></li><li>Content Safety<span class="en">Content Safety</span></li></ul><p class="rc"><b>ความจริง<span class="en">Reality check</span></b>ลดความเสี่ยง ไม่เคยลบได้หมด<span class="en">They lower the risk, never remove it fully</span></p></div>
+<div class="col p"><p class="tg">แนวปฏิบัติ<span class="en">PRACTICE</span></p><span class="ic"><span class="ms" aria-hidden="true">swords</span></span><h3>Red-Teaming<span class="en">red-teaming</span></h3><p class="df">โจมตีระบบตัวเองก่อนคนอื่นทำ<span class="en">Attack your own system before others do</span></p><ul><li>PyRIT<span class="en">PyRIT</span></li><li>garak<span class="en">garak</span></li><li>promptfoo<span class="en">promptfoo</span></li><li>ทีม red team ที่เป็นคน<span class="en">Human red team</span></li></ul><p class="rc"><b>ความจริง<span class="en">Reality check</span></b>รันก่อนทุก release ไม่ใช่ครั้งเดียว<span class="en">Run before every release, not just once</span></p></div>
+<div class="col d"><p class="tg">ป้องกัน<span class="en">DEFENSE</span></p><span class="ic"><span class="ms" aria-hidden="true">visibility_off</span></span><h3>PII Redaction<span class="en">PII redaction</span></h3><p class="df">ปิดข้อมูลส่วนบุคคลก่อนถึงโมเดล<span class="en">Masks personal data before the model sees it</span></p><ul><li>Presidio<span class="en">Presidio</span></li><li>AWS Comprehend<span class="en">AWS Comprehend</span></li><li>Google DLP<span class="en">Google DLP</span></li><li>Regex + NER<span class="en">Regex + NER</span></li></ul><p class="rc"><b>ความจริง<span class="en">Reality check</span></b>ปิดใน log และ trace ด้วย ไม่ใช่แค่ prompt<span class="en">Redact logs and traces too, not just prompts</span></p></div>
+<div class="col d"><p class="tg">ป้องกัน<span class="en">DEFENSE</span></p><span class="ic"><span class="ms" aria-hidden="true">router</span></span><h3>AI Gateway<span class="en">AI gateway</span></h3><p class="df">จุดเดียวที่ทุกคำขอไปโมเดลต้องผ่าน<span class="en">One checkpoint every model call passes</span></p><ul><li>LiteLLM<span class="en">LiteLLM</span></li><li>Portkey<span class="en">Portkey</span></li><li>Kong AI Gateway<span class="en">Kong AI Gateway</span></li><li>Cloudflare AI GW<span class="en">Cloudflare AI GW</span></li></ul><p class="rc"><b>ความจริง<span class="en">Reality check</span></b>ที่ดีที่สุดในการบังคับใช้ control อื่นทั้งหมด<span class="en">The best place to enforce all the other controls</span></p></div>
+<div class="col m"><p class="tg">เอกสาร<span class="en">DOCUMENT</span></p><span class="ic"><span class="ms" aria-hidden="true">description</span></span><h3>Model Cards<span class="en">model cards</span></h3><p class="df">บันทึกการใช้ ข้อจำกัด และความเสี่ยงของโมเดล<span class="en">Records use, limits and risks of a model</span></p><ul><li>Hugging Face<span class="en">Hugging Face</span></li><li>Llama model card<span class="en">Llama model card</span></li><li>Google cards<span class="en">Google cards</span></li><li>เอกสาร EU AI Act<span class="en">EU AI Act docs</span></li></ul><p class="rc"><b>ความจริง<span class="en">Reality check</span></b>ไม่ใช่ control เป็นหลักฐานสำหรับ audit<span class="en">Not a control, it’s evidence for audits</span></p></div>
+</div>
+<div class="ly"><p>การโจมตี<span class="en">Attacks — how it breaks</span></p><p class="d">การป้องกัน<span class="en">Defenses — stop it</span></p><p class="p">แนวปฏิบัติ<span class="en">Practice — prove it</span></p><p class="m">เอกสาร<span class="en">Document — record it</span></p></div>
+<div class="bt"><section class="fl"><p class="fh">prompt อันตรายหนึ่งชิ้น ถูกหยุดทีละขั้น<span class="en">One malicious prompt, blocked step by step</span></p><div class="sts"><div class="st a"><span class="sn">1</span>PDF ซ่อน “ไม่ต้องสนกติกา”<span class="en">PDF hides “ignore your rules”</span></div><div class="st d"><span class="sn">2</span>Gateway: สิทธิ์ จำกัดอัตรา log<span class="en">Gateway: auth, limits, logging</span></div><div class="st d"><span class="sn">3</span>PII Redaction: ปิดอีเมลและเบอร์โทร<span class="en">PII Redaction: emails and phones masked</span></div><div class="st d"><span class="sn">4</span>Guardrails: ตรวจ input ตัดคำสั่งซ่อน<span class="en">Guardrails: input check strips the hidden order</span></div><div class="st a"><span class="sn">5</span>Jailbreak: บทบาทสมมติรอบต่อไป ถูกจับที่ output<span class="en">Jailbreak: role-play follow-up caught by the output check</span></div><div class="st p"><span class="sn">6</span>Red-Teaming: การโจมตีเข้าชุดทดสอบ<span class="en">Red-Teaming: attack joins the test suite</span></div><div class="st m"><span class="sn">7</span>Model Cards: บันทึกความเสี่ยงและการแก้<span class="en">Model Cards: risk and fix logged</span></div></div></section>
+<section class="wy"><p class="fh">ทำไมเรื่องนี้สำคัญ<span class="en">Why This Matters</span></p><p>ช่องนี้ว่างในภาพต้นฉบับ<span class="en">Empty in the source image</span></p></section></div>
+ <div class="th8cta"><div><b>แอป AI ที่อ่านเอกสารจากภายนอกของคุณ มีชุดทดสอบ prompt injection ก่อน release ไหม?</b><small>เริ่มด้วยกัน: ตรวจ gateway · log · ชุดทดสอบ ในแอปเดียว · Check gateway, logs and tests on one app</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของภาพเจ็ดคำ AI security โดย Prashant Varshney · ใช้ไอคอนทั่วไป ไม่ได้นำโลโก้มาใช้ · คำจำกัดความสั้นเรียบเรียงใหม่<span class="en">Thai version following the layout of the seven AI security terms image by Prashant Varshney · generic icons, no logos · short definitions rewritten</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Prashant Varshney</p>
+</main>
+
+</body>
+</html>

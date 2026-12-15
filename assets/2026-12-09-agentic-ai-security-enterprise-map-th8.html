@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic AI Security — แผนที่ความปลอดภัยของ agent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: dark navy canvas; shield icon + title + subtitle; request node at top splitting into two columns.
+   Row A: Governance & Risk (teal) | Prompt & Guardrails (pink) — 3 items each.
+   Row B: Agent Orchestration Security (purple) | Data Security & Privacy RAG (teal) — 3 items each.
+   Centre: Business Security Applications (orange) — 5 items. Threat Detection & AI Red Teaming (red) — 4 items.
+   Row C: Observability & Evals (orange) | Infrastructure & Deployment (blue) — 3 items each. Yellow dots at joints. */
+:root{--bg:#ffffff;--ink:#121212;--mut:#5b5b5b;--line:#e2e2e2;--card:#fafafa;--dot:#d7262e;
+--g1:#121212;--g2:#55595f;--g3:#55595f;--g4:#55595f;--g5:#d7262e;--g6:#121212;}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';vertical-align:middle}
+body{background:var(--bg);margin:0;color:var(--ink);font-family:"Google Sans","Prompt",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:30px 22px 40px;display:flex;flex-direction:column;gap:18px}
+.en{display:block;font-size:.8em;color:var(--mut);font-weight:400;line-height:1.3}
+.sc-top{text-align:center}
+.sc-top .ms{font-size:52px;color:var(--g1)}
+.sc-top h1{margin:6px 0 0;font-size:40px;letter-spacing:.5px}
+.sc-top p{margin:4px 0 0;font-size:18px;color:var(--mut);letter-spacing:1px}
+.sc-req{align-self:center;display:flex;gap:8px;align-items:center;font-size:18px;border-bottom:2px solid var(--line);padding:0 30px 10px;position:relative}
+.sc-req::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.sc-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sc-g{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sc-g h2{margin:0;font-size:17px;letter-spacing:.6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sc-g h2 .ms{font-size:34px}
+.sc-g h2 .en{letter-spacing:0}
+.sc-it{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px;width:100%;border-top:2px solid var(--line);padding-top:12px;position:relative}
+.sc-it::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--dot);transform:translateX(-50%)}
+.sc-it span{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;gap:4px}
+.sc-it .ms{font-size:30px}
+.c1 h2,.c1 .ms{color:var(--g1)} .c2 h2,.c2 .ms{color:var(--g2)} .c3 h2,.c3 .ms{color:var(--g3)}
+.c4 h2,.c4 .ms{color:var(--g4)} .c5 h2,.c5 .ms{color:var(--g5)} .c6 h2,.c6 .ms{color:var(--g6)}
+.sc-it span{color:var(--ink)}
+.credit{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:1000px){.sc-two{grid-template-columns:1fr}.sc-it{grid-template-columns:repeat(2,1fr)!important}.sc-top h1{font-size:28px}}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="sc-top"><span class="ms" aria-hidden="true">shield</span>
+  <h1>ความปลอดภัยของ Agentic AI<span class="en">AGENTIC AI SECURITY</span></h1>
+  <p>การใช้งานและสถาปัตยกรรมในองค์กร · ENTERPRISE APPLICATIONS &amp; ARCHITECTURE</p></header>
+<div class="sc-req"><span class="ms" aria-hidden="true">person</span>คำขอจากคนและ agent อัตโนมัติ<span class="en" style="display:inline">· User &amp; Autonomous Agent Request</span></div>
+
+<div class="sc-two">
+ <section class="sc-g c1"><h2><span class="ms" aria-hidden="true">gavel</span>ธรรมาภิบาลและความเสี่ยง<span class="en">GOVERNANCE &amp; RISK PLATFORMS</span></h2>
+  <div class="sc-it"><span><span class="ms" aria-hidden="true">assignment</span>ธรรมาภิบาล AI<span class="en">AI Governance</span></span><span><span class="ms" aria-hidden="true">badge</span>IAM และสิทธิ์ agent<span class="en">IAM &amp; Agent RBAC</span></span><span><span class="ms" aria-hidden="true">fact_check</span>กฎและการตรวจสอบ<span class="en">Compliance &amp; Auditing</span></span></div></section>
+ <section class="sc-g c2"><h2><span class="ms" aria-hidden="true">fence</span>ชั้น prompt และ guardrails<span class="en">PROMPT &amp; GUARDRAILS LAYER</span></h2>
+  <div class="sc-it"><span><span class="ms" aria-hidden="true">local_fire_department</span>ความปลอดภัย prompt<span class="en">Prompt Security</span></span><span><span class="ms" aria-hidden="true">shield</span>กัน jailbreak<span class="en">Jailbreak Defense</span></span><span><span class="ms" aria-hidden="true">filter_alt</span>กรองข้อมูลเข้า<span class="en">Input Guardrails</span></span></div></section>
+ <section class="sc-g c3"><h2><span class="ms" aria-hidden="true">hub</span>ความปลอดภัยการประสานงาน agent<span class="en">AGENT ORCHESTRATION SECURITY</span></h2>
+  <div class="sc-it"><span><span class="ms" aria-hidden="true">touch_app</span>ตรวจการกระทำ<span class="en">Action Verification</span></span><span><span class="ms" aria-hidden="true">deployed_code</span>sandbox ของ agent<span class="en">Agent Sandboxing</span></span><span><span class="ms" aria-hidden="true">memory</span>ปกป้องความจำและสถานะ<span class="en">Memory &amp; State Protection</span></span></div></section>
+ <section class="sc-g c1"><h2><span class="ms" aria-hidden="true">database</span>ความปลอดภัยข้อมูล (RAG)<span class="en">DATA SECURITY &amp; PRIVACY (RAG)</span></h2>
+  <div class="sc-it"><span><span class="ms" aria-hidden="true">lock</span>vector DB ปลอดภัย<span class="en">Secure Vector DB</span></span><span><span class="ms" aria-hidden="true">visibility_off</span>ปิดข้อมูลส่วนบุคคล<span class="en">PII &amp; DLP Masking</span></span><span><span class="ms" aria-hidden="true">science</span>กันข้อมูลถูกวางยา<span class="en">Poisoning Defense</span></span></div></section>
+</div>
+
+<section class="sc-g c4"><h2><span class="ms" aria-hidden="true">work</span>การใช้งานด้านความปลอดภัยตามธุรกิจ<span class="en">BUSINESS SECURITY APPLICATIONS</span></h2>
+ <div class="sc-it" style="--n:5"><span><span class="ms" aria-hidden="true">account_balance</span>การเงินและจับทุจริต<span class="en">BFSI &amp; Fraud Detection</span></span><span><span class="ms" aria-hidden="true">terminal</span>SecOps และล่าภัย<span class="en">Cyber SecOps &amp; Threat Hunting</span></span><span><span class="ms" aria-hidden="true">medical_services</span>สุขภาพและชีววิทยา<span class="en">Healthcare &amp; Life Sciences</span></span><span><span class="ms" aria-hidden="true">shopping_cart</span>ค้าปลีกและอีคอมเมิร์ซ<span class="en">Retail &amp; E-Commerce</span></span><span><span class="ms" aria-hidden="true">military_tech</span>กลาโหมและรัฐ<span class="en">Defense &amp; Government</span></span></div></section>
+
+<section class="sc-g c5"><h2><span class="ms" aria-hidden="true">target</span>ตรวจจับภัยและ AI red team<span class="en">THREAT DETECTION &amp; AI RED TEAMING</span></h2>
+ <div class="sc-it" style="--n:4"><span><span class="ms" aria-hidden="true">bug_report</span>เจาะทดสอบ AI<span class="en">AI Pen Testing</span></span><span><span class="ms" aria-hidden="true">flag</span>เครื่องมือ red team<span class="en">Red Teaming Tools</span></span><span><span class="ms" aria-hidden="true">monitoring</span>พฤติกรรมผิดปกติ<span class="en">Behavioral Anomaly</span></span><span><span class="ms" aria-hidden="true">notifications_active</span>AI SOC และรับมือเหตุ<span class="en">AI SOC &amp; Incident Response</span></span></div></section>
+
+<div class="sc-two">
+ <section class="sc-g c4"><h2><span class="ms" aria-hidden="true">query_stats</span>Observability และ evals<span class="en">OBSERVABILITY &amp; EVALS</span></h2>
+  <div class="sc-it"><span><span class="ms" aria-hidden="true">speed</span>ประเมิน guardrail<span class="en">Guardrail Evals</span></span><span><span class="ms" aria-hidden="true">show_chart</span>จับ drift ระหว่างใช้<span class="en">Runtime Drift Detection</span></span><span><span class="ms" aria-hidden="true">receipt_long</span>บันทึกตรวจสอบ<span class="en">Audit Logging</span></span></div></section>
+ <section class="sc-g c6"><h2><span class="ms" aria-hidden="true">dns</span>โครงสร้างพื้นฐานและการ deploy<span class="en">INFRASTRUCTURE &amp; DEPLOYMENT</span></h2>
+  <div class="sc-it"><span><span class="ms" aria-hidden="true">api</span>API gateway<span class="en">API Gateways</span></span><span><span class="ms" aria-hidden="true">lock_person</span>เครือข่าย zero trust<span class="en">Zero Trust Network</span></span><span><span class="ms" aria-hidden="true">view_in_ar</span>แยก workload<span class="en">Workload Isolation</span></span></div></section>
+</div>
+ <div class="th8cta"><div><b>agent ขององค์กรคุณ มีด่านตรวจก่อนลงมือหรือยัง?</b><small>เริ่มด้วยกัน: ไล่แปดกลุ่มกับ agent ตัวแรก · Map one agent against all eight groups</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทยตามโครงและเนื้อหาของ "Agentic AI Security — Enterprise Applications &amp; Architecture" (ป้ายชื่อในภาพ: Nitin) · ไม่ทำซ้ำภาพบุคคลในต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Nitin (ผู้เขียนต้นฉบับ)</p>
+</main>
+
+</body>
+</html>

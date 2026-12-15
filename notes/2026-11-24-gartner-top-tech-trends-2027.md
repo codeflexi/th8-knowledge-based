@@ -207,6 +207,8 @@ tags: [#ai-adoption, #agentic-AI, #AI-governance, #enterprise-architecture, #tec
 ---
 - [[2026-12-03-human-ai-organization-capability-not-value]] — AI ลดต้นทุนการสร้าง ไม่ลดต้นทุนการตัดสินใจผิด
 - [[2026-12-03-gcc-tech-opportunities-2027]] — แนวโน้ม sovereignty และ AI ในปีเดียวกัน
+- [[2026-12-08-three-levels-of-change]] — AI ลดต้นทุนการสร้าง จึงผลักให้คำถามย้ายไปที่ระดับ 2 และ 3
+- [[2026-12-08-enterprise-ai-cheat-sheet-six-frameworks]] — มุม Gartner อีกด้าน ใช้คู่กับ Radar ตอนตั้งเป้า
 
 ## ภาคผนวก
 

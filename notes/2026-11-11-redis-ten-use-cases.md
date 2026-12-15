@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: infographic
 tags: [#system-design, #redis, #caching, #architecture, #AI-engineering]
-related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-event-driven-architecture-tech-lead]]
+related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-how-a-bank-works-interview]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-12-14-eight-caching-strategies]]
 ---
 
 # Redis 10 งาน — เลือกโครงสร้างข้อมูลจากวิธีอ่านเขียน
@@ -168,6 +168,7 @@ related: [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-1
 - **[[2026-11-11-multi-agent-orchestration-vs-swarm]]:** blackboard / shared context ของ agent ต้องคิดเรื่องความสดและการเขียนทับแบบเดียวกับ Redis
 - **[[2026-11-12-ai-agent-context-types]]:** AI chat memory และ session คือ historical/dynamic context ที่ต้องมี TTL
 - [[2026-11-17-event-driven-architecture-tech-lead]] — Redis Streams / pub-sub เป็นทางเลือก broker ขนาดเล็ก
+- [[2026-12-14-eight-caching-strategies]] — สิบวิธีใช้ Redis
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

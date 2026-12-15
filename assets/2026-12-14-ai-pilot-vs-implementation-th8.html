@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Pilot vs Actual AI Implementation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec: landscape 800x600 light; "AI Pilot" title + six boxes with arrows (User → App/UI → Prompt → Knowledge Retrieval → LLM → Answer) + tag "Simple demo flow"; "Actual AI Implementation" title + subtitle; 12-col grid: row1 Channels (blue frame, 6 items, cols 1–8) | Authentication/SSO (orange, 3 items, cols 9–12); row2 API Gateway → Rate Limits → Input/Output Guardrails; row3 left stack (Prompt Management, Memory) | Orchestrator/Agent Runtime (green core: Plan/Reason/Act/Reflect + Tools, Workflow Engine, HITL) | right: Model Router → Semantic Cache → LLMs, then RAG Retrieval (purple, 4 items); row4 Business Systems/APIs, Feedback Loop → Ingestion Pipeline (orange, 4 items) ← SQL/NoSQL, Document Store; bottom purple band Operations, Observability & Governance with 11 chips. Connector lines simplified to arrows; product logos replaced by generic icons */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background:#ffffff; color:#121212; font-family: 'Google Sans', 'Prompt', system-ui, sans-serif; font-size: 15px; line-height: 1.4;
+  padding: 24px max(14px, env(safe-area-inset-right, 0px)) 34px max(14px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 12px; max-width: 1240px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .8; line-height: 1.25; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+
+.t1 { text-align:center; font-size:40px; font-weight:900; color:#121212; } .t1 .en { font-size:.36em; font-weight:700; letter-spacing:.04em; }
+.demo { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:26px; position:relative; }
+.db { background:#ffffff; border:1.5px solid #e2e2e2; border-radius:12px; padding:8px; text-align:center; font-weight:800; font-size:14px; position:relative; }
+.db .ms { display:block; font-size:38px; color:#121212; margin:4px auto; } .db .en { font-size:11px; font-weight:600; }
+.db:not(:last-child)::after { content:"→"; position:absolute; right:-22px; top:45%; font-size:20px; color:#121212; }
+.tag { justify-self:center; background:#efefef; border-radius:8px; padding:3px 12px; font-size:13px; font-weight:700; } .tag .en { display:inline; margin-left:6px; }
+.t2 { text-align:center; font-size:36px; font-weight:900; } .t2 b { color:#55595f; } .t2 .en { font-size:.4em; font-weight:700; }
+.sub { text-align:center; font-size:16px; font-weight:700; } .sub .en { font-size:13px; }
+.g { display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap:10px; align-items:start; }
+.fr { border:2px solid #121212; border-radius:14px; background:#ffffff; overflow:hidden; }
+.fr h2 { background:#121212; color:#ffffff; text-align:center; font-size:16px; padding:5px 8px; } .fr h2 .en { font-size:11px; font-weight:600; }
+.fr.or { border-color:#b26a00; } .fr.or h2 { background:#b26a00; }
+.fr.pu { border-color:#55595f; } .fr.pu h2 { background:#55595f; }
+.fr.gr { border-color:#d7262e; background:#fdeced; } .fr.gr h2 { background:#d7262e; }
+.its { display:grid; gap:6px; padding:8px; } .its.c6 { grid-template-columns: repeat(6, minmax(0,1fr)); } .its.c3 { grid-template-columns: repeat(3, minmax(0,1fr)); } .its.c4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.it { text-align:center; font-size:12.5px; font-weight:700; line-height:1.2; } .it .ms { display:block; font-size:28px; margin:0 auto 3px; color:#121212; } .it .en { font-size:10.5px; font-weight:500; }
+.or .it .ms { color:#b26a00; } .pu .it .ms { color:#55595f; }
+.ch { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.cp { background:#ffffff; border:1.5px solid #e2e2e2; border-radius:10px; padding:6px 10px; display:inline-grid; grid-template-columns: 28px auto; gap:6px; align-items:center; font-size:13px; font-weight:700; } .cp .ms { color:#121212; font-size:24px; } .cp .en { font-size:10.5px; font-weight:500; }
+.cp.gd .ms { color:#d7262e; }
+.ar { color:#121212; font-size:18px; }
+.stack { display:grid; gap:10px; }
+.orc { padding:10px; display:grid; gap:10px; }
+.core { display:grid; grid-template-columns: 1fr 1fr; gap:10px; align-items:center; }
+.chip { background:#d7262e; color:#ffffff; border-radius:12px; padding:12px; text-align:center; font-weight:900; font-size:22px; } .chip .en { font-size:11px; font-weight:600; }
+.prra { display:grid; gap:4px; font-size:13px; font-weight:700; } .prra span { display:grid; grid-template-columns: 22px 1fr; } .prra .ms { color:#d7262e; font-size:18px; } .prra .en { display:inline; font-size:11px; font-weight:500; margin-left:4px; }
+.sub3 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; }
+.sb { background:#ffffff; border:1.5px solid #d7262e; border-radius:10px; padding:6px; text-align:center; font-size:12.5px; font-weight:700; } .sb .ms { display:block; color:#d7262e; font-size:24px; margin:0 auto 2px; } .sb .en { font-size:10.5px; font-weight:500; }
+.band { border:2px solid #55595f; border-radius:14px; background:#ffffff; overflow:hidden; }
+.band h2 { background:#55595f; color:#ffffff; text-align:center; font-size:17px; padding:6px; } .band h2 .en { font-size:11.5px; font-weight:600; }
+.ops { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:8px; padding:10px; }
+.op { border:1.5px solid #e2e2e2; border-radius:10px; padding:6px 8px; display:grid; grid-template-columns: 28px 1fr; gap:6px; align-items:center; font-size:12.5px; font-weight:700; line-height:1.2; } .op .ms { font-size:24px; color:#55595f; } .op .en { font-size:10.5px; font-weight:500; }
+@media (max-width: 1000px) {
+  .demo { grid-template-columns: repeat(3, minmax(0,1fr)); } .db::after { display:none; }
+  .g { grid-template-columns: minmax(0,1fr); } .g > * { grid-column: auto !important; grid-row: auto !important; }
+  .its.c6 { grid-template-columns: repeat(3, minmax(0,1fr)); } .ops { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .t1 { font-size:30px; } .t2 { font-size:26px; }
+}
+@media (max-width: 560px) {
+  .demo { grid-template-columns: repeat(2, minmax(0,1fr)); } .its.c4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .core, .sub3 { grid-template-columns: minmax(0,1fr); } .ops { grid-template-columns: minmax(0,1fr); }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="t1">AI Pilot<span class="en">AI PILOT</span></h1>
+<div class="demo">
+<p class="db">ผู้ใช้<span class="ms" aria-hidden="true">person</span><span class="en">User</span></p>
+<p class="db">แอป / UI<span class="ms" aria-hidden="true">devices</span><span class="en">App / UI</span></p>
+<p class="db">Prompt<span class="ms" aria-hidden="true">edit_note</span><span class="en">Prompt</span></p>
+<p class="db">ค้นความรู้<span class="ms" aria-hidden="true">database</span><span class="en">Knowledge Retrieval</span></p>
+<p class="db">LLM<span class="ms" aria-hidden="true">memory</span><span class="en">LLM</span></p>
+<p class="db">คำตอบ<span class="ms" aria-hidden="true">task</span><span class="en">Answer</span></p>
+</div>
+<p class="tag">flow สำหรับ demo<span class="en">Simple demo flow</span></p>
+
+<h1 class="t2">การใช้ AI <b>จริง</b><span class="en">Actual AI Implementation</span></h1>
+<p class="sub">สถาปัตยกรรมใน production หน้าตาเป็นแบบนี้<span class="en">What real production architecture looks like</span></p>
+
+<div class="g">
+<section class="fr" style="grid-column:1 / 9"><h2>ช่องทาง / อินเทอร์เฟซ<span class="en">Channels / Interfaces</span></h2><div class="its c6">
+<p class="it"><span class="ms" aria-hidden="true">language</span>เว็บแอป<span class="en">Web App</span></p><p class="it"><span class="ms" aria-hidden="true">smartphone</span>แอปมือถือ<span class="en">Mobile App</span></p><p class="it"><span class="ms" aria-hidden="true">tag</span>Slack<span class="en">Slack</span></p><p class="it"><span class="ms" aria-hidden="true">groups</span>Teams<span class="en">Teams</span></p><p class="it"><span class="ms" aria-hidden="true">mail</span>อีเมล<span class="en">Email</span></p><p class="it"><span class="ms" aria-hidden="true">code</span>API client<span class="en">API Clients</span></p></div></section>
+<section class="fr or" style="grid-column:9 / 13"><h2>ยืนยันตัวตน / SSO<span class="en">Authentication / SSO</span></h2><div class="its c3">
+<p class="it"><span class="ms" aria-hidden="true">lock</span>SSO<span class="en">SSO</span></p><p class="it"><span class="ms" aria-hidden="true">key</span>OIDC / OAuth<span class="en">OIDC / OAuth</span></p><p class="it"><span class="ms" aria-hidden="true">group</span>RBAC / ABAC<span class="en">RBAC / ABAC</span></p></div></section>
+
+<div class="ch" style="grid-column:1 / 13"><span class="cp"><span class="ms" aria-hidden="true">dns</span><span>API Gateway<span class="en">API Gateway</span></span></span><span class="ar" aria-hidden="true">→</span><span class="cp"><span class="ms" aria-hidden="true">speed</span><span>จำกัดอัตรา<span class="en">Rate Limits</span></span></span><span class="ar" aria-hidden="true">→</span><span class="cp gd"><span class="ms" aria-hidden="true">verified_user</span><span>guardrail ขาเข้า/ขาออก<span class="en">Input / Output Guardrails (Handles Both)</span></span></span></div>
+
+<div class="stack" style="grid-column:1 / 4"><span class="cp"><span class="ms" aria-hidden="true">tune</span><span>จัดการ prompt<span class="en">Prompt Management</span></span></span><span class="cp"><span class="ms" aria-hidden="true">memory</span><span>หน่วยความจำ / session<span class="en">Memory / Session State</span></span></span><span class="cp"><span class="ms" aria-hidden="true">apartment</span><span>ระบบธุรกิจ / API<span class="en">Business Systems / APIs</span></span></span><span class="cp"><span class="ms" aria-hidden="true">forum</span><span>วงป้อนกลับ<span class="en">Feedback Loop</span></span></span></div>
+
+<section class="fr gr" style="grid-column:4 / 9"><h2>Orchestrator / Agent Runtime<span class="en">Orchestrator / Agent Runtime</span></h2><div class="orc">
+<div class="core"><p class="chip">AI<span class="en">Agent runtime</span></p><p class="prra"><span><span class="ms" aria-hidden="true">check_box</span>วางแผน<span class="en">Plan</span></span><span><span class="ms" aria-hidden="true">check_box</span>ใช้เหตุผล<span class="en">Reason</span></span><span><span class="ms" aria-hidden="true">check_box</span>ลงมือ<span class="en">Act</span></span><span><span class="ms" aria-hidden="true">check_box</span>ทบทวน<span class="en">Reflect</span></span></p></div>
+<div class="sub3"><p class="sb"><span class="ms" aria-hidden="true">build</span>เครื่องมือ / function calling<span class="en">Tools / Function Calling</span></p><p class="sb"><span class="ms" aria-hidden="true">account_tree</span>workflow engine<span class="en">Workflow Engine</span></p><p class="sb"><span class="ms" aria-hidden="true">how_to_reg</span>คนอนุมัติ<span class="en">Human-in-the-Loop Approval</span></p></div>
+</div></section>
+
+<div class="stack" style="grid-column:9 / 13">
+<div class="ch"><span class="cp"><span class="ms" aria-hidden="true">alt_route</span><span>Model Router<span class="en">Model Router</span></span></span><span class="ar" aria-hidden="true">→</span><span class="cp"><span class="ms" aria-hidden="true">layers</span><span>Semantic Cache<span class="en">Semantic Cache</span></span></span><span class="ar" aria-hidden="true">→</span><span class="cp"><span class="ms" aria-hidden="true">deployed_code</span><span>LLM<span class="en">LLMs</span></span></span></div>
+<section class="fr pu"><h2>RAG Retrieval<span class="en">RAG Retrieval</span></h2><div class="its c4">
+<p class="it"><span class="ms" aria-hidden="true">search</span>query embedding<span class="en">Query Embedding</span></p><p class="it"><span class="ms" aria-hidden="true">database</span>vector DB<span class="en">Vector Database</span></p><p class="it"><span class="ms" aria-hidden="true">sort</span>reranker<span class="en">Reranker</span></p><p class="it"><span class="ms" aria-hidden="true">description</span>context ที่ค้นได้<span class="en">Retrieved Context</span></p></div></section>
+</div>
+
+<section class="fr or" style="grid-column:4 / 10"><h2>Ingestion Pipeline<span class="en">Ingestion Pipeline</span></h2><div class="its c4">
+<p class="it"><span class="ms" aria-hidden="true">download</span>ดึงข้อมูล<span class="en">Data Ingestion</span></p><p class="it"><span class="ms" aria-hidden="true">view_agenda</span>ตัดเป็นชิ้น<span class="en">Chunking</span></p><p class="it"><span class="ms" aria-hidden="true">format_list_numbered</span>ทำ index<span class="en">Indexing</span></p><p class="it"><span class="ms" aria-hidden="true">code</span>embedding<span class="en">Embedding</span></p></div></section>
+<div class="stack" style="grid-column:10 / 13"><span class="cp"><span class="ms" aria-hidden="true">storage</span><span>ข้อมูล SQL / NoSQL<span class="en">SQL / NoSQL Data</span></span></span><span class="cp"><span class="ms" aria-hidden="true">folder</span><span>คลังเอกสาร<span class="en">Document Store</span></span></span></div>
+</div>
+
+<section class="band"><h2>ปฏิบัติการ การสังเกต และการกำกับ<span class="en">Operations, Observability &amp; Governance</span></h2><div class="ops">
+<p class="op"><span class="ms" aria-hidden="true">bar_chart</span><span>observability log / trace<span class="en">Observability Logs / Traces</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">notifications</span><span>เฝ้าดู / แจ้งเตือน<span class="en">Monitoring / Alerts</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">fact_check</span><span>ประเมิน / ทดสอบ<span class="en">Evaluation / Testing</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">shield</span><span>ตรวจความปลอดภัย<span class="en">Security Review</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">all_inclusive</span><span>CI/CD<span class="en">CI/CD</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">savings</span><span>คุมต้นทุน<span class="en">Cost Controls</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">gavel</span><span>audit / compliance<span class="en">Audit / Compliance</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">lock</span><span>ความเป็นส่วนตัวของข้อมูล<span class="en">Data Privacy</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">policy</span><span>นโยบาย / การกำกับ<span class="en">Policies / Governance</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">schedule</span><span>จัดการ SLA<span class="en">SLA Management</span></span></p>
+<p class="op"><span class="ms" aria-hidden="true">stacked_bar_chart</span><span>วางแผนความจุ<span class="en">Capacity Planning</span></span></p>
+</div></section>
+ <div class="th8cta"><div><b>pilot AI ของคุณ ขาดกล่องไหนก่อนจะเปิดให้ทั้งองค์กรใช้?</b><small>เริ่มด้วยกัน: วาง pilot คู่กับภาพนี้ แล้วเลือกสามกล่องที่ขาดและเสี่ยงที่สุด · Start by mapping your pilot against this picture</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์ของ “AI Pilot / Actual AI Implementation” ผู้เขียนไม่ระบุ · เส้นเชื่อมย่อเป็นลูกศร · ไม่ได้นำโลโก้ผลิตภัณฑ์มาใช้<span class="en">Thai version following the layout of “AI Pilot / Actual AI Implementation” (author not stated) · connector lines simplified to arrows · product logos not reproduced</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

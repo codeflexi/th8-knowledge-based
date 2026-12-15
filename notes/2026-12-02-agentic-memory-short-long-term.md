@@ -6,7 +6,7 @@ source: ภาพ "Agentic Memory" และโพสต์ประกอบ �
 source_date: unknown
 type: infographic
 tags: [#agent-memory, #context-engineering, #agent-harness, #RAG, #agentic-AI]
-related: [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-12-ai-agent-context-types]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-11-17-enterprise-context-fabric]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-03-second-brain-para-code-ai-era]]
+related: [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-12-ai-agent-context-types]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-11-17-enterprise-context-fabric]], [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-03-second-brain-para-code-ai-era]], [[2026-12-08-agent-harness-model-brain-body]], [[2026-12-08-where-agent-memory-lives]], [[2026-12-08-agents-and-skills-desk-shelf]], [[2026-12-09-one-architecture-every-ai-agent]], [[2026-12-15-agent-harness-twelve-terms]]
 ---
 
 # Agentic Memory — ความจำระยะสั้นกับระยะยาว ภายใน agent harness
@@ -111,6 +111,11 @@ Request → Assemble context → **Retrieve memory** → Load on demand → Reas
 - [[2026-12-02-ai-skills-context-engineering-data-architecture]] — ช่อง Memory และท่า Write/Compress เมื่อ agent ทำงานยาว
 - [[2026-12-03-systematic-ai-backend-solo-work]] — โต๊ะกับตู้: Second brain คือตู้ที่จัดลิ้นชักด้วย ROUTING
 - [[2026-12-03-second-brain-para-code-ai-era]] — Second brain คือตู้เอกสาร และป้ายหมดอายุคือ "ตู้ต้องล้าง"
+- [[2026-12-08-agent-harness-model-brain-body]] — ขยายกล่อง Context: memory และ compaction
+- [[2026-12-08-where-agent-memory-lives]] — โต๊ะทำงานกับตู้เอกสาร ภาพนี้แตกตู้เป็นห้าบ้าน
+- [[2026-12-08-agents-and-skills-desk-shelf]] — ใช้ภาพโต๊ะกับตู้เหมือนกัน โน้ตนั้นลงลึกเรื่องต้นทุน context และ memory สี่แบบ โน้ตนี้เป็นฉบับปูพื้นสำหรับคนทั่วไป
+- [[2026-12-09-one-architecture-every-ai-agent]] — ขยายกล่อง Memory
+- [[2026-12-15-agent-harness-twelve-terms]] — context กับ memory, compaction และ subagent ละเอียดขึ้น
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

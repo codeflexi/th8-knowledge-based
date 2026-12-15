@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สถาปัตยกรรม agentic ที่ยึดแอปเป็นศูนย์กลาง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+:root { color-scheme: light; }
+
+/* Layout spec (replica of Gartner "Application-centric agentic architecture"):
+   canvas: light-blue ground, 1240px. grid 3 cols [actors 1fr | platform 3fr | enterprise platforms 1fr].
+   row1: legend. row2: experience layer (spans col2). row3: actors (col1) · platform group (purple dashed; Core CRM + Agentic CRM framework) (col2) · enterprise platforms (col3).
+   row4: automation services (col2). row5: integration services + vertical API/MCP gateway (col2). row6: enterprise data sources (col2).
+   row7: agentic governance band (teal, spans all) with control plane → five boxes. grey arrows = transactional flow. */
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#ffffff;--navy:#121212;--frame:#d7262e;--purple:#55595f;--teal:#55595f;--arrow:#5b5b5b;--card:#ffffff;--muted:#5b5b5b}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 18px;background:var(--bg);font-family:'Google Sans',Prompt,sans-serif;color:#121212}
+h1{font-size:34px;line-height:1.1;color:var(--navy);margin:0 0 4px}
+.en{display:block;font-size:.78em;color:var(--muted);font-weight:400}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;margin:8px 0 18px}
+.legend i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:middle}
+.g{display:grid;grid-template-columns:1fr 3fr 1fr;gap:14px;align-items:stretch}
+.box{background:var(--card);border-top:6px solid var(--navy);padding:10px 12px;font-size:14px}
+.box h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.items>span{background:#fafafa;border:1px solid #e2e2e2;padding:4px 8px;font-size:13px}
+.grp{border:2px dashed var(--purple);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grp>p{grid-column:1/-1;margin:0;font-weight:700;color:var(--purple)}
+.fw{border-top-color:var(--frame)} .fw h3{color:var(--frame)}
+.down{text-align:center;color:var(--arrow);font-size:22px;line-height:1}
+.int{display:grid;grid-template-columns:1fr 150px;gap:10px}
+.gate{background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;padding:8px}
+.gate .en{color:rgba(255,255,255,.8)}
+.gov{grid-column:1/-1;border:2px solid var(--teal);background:#fff;padding:12px;margin-top:6px}
+.gov h3{color:var(--teal);margin:0 0 8px}
+.gov .row{display:grid;grid-template-columns:180px repeat(5,1fr);gap:8px;align-items:stretch}
+.gov .row>div{border:1px solid var(--teal);padding:8px;font-size:13px}
+.gov .cp{background:var(--teal);color:#fff;font-weight:700}
+.gov .cp .en{color:rgba(255,255,255,.8)}
+.side{display:flex;flex-direction:column;gap:10px}
+.credit{font-size:12px;color:var(--muted);margin-top:16px}
+@media(max-width:900px){.g,.grp,.int,.gov .row{grid-template-columns:1fr}.down{display:none}}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1>สถาปัตยกรรม agentic ที่ยึดแอปเป็นศูนย์กลาง<span class="en">Application-centric agentic architecture</span></h1>
+<div class="legend"><span><i style="background:#121212"></i>ส่วนประกอบ<span class="en">Components</span></span><span><i style="border:2px dashed #55595f"></i>กลุ่มเชิงตรรกะ<span class="en">Logical grouping</span></span><span><i style="background:#5b5b5b;height:3px"></i>การไหลของธุรกรรม<span class="en">Transactional flow</span></span><span><i style="background:#55595f"></i>ส่วนที่อ้างอิง<span class="en">Referenced components</span></span></div>
+
+<div class="g">
+  <div></div>
+  <div class="box"><h3>ชั้นประสบการณ์ Agentic CRM<span class="en">Agentic CRM experience layer</span></h3>
+    <div class="items"><span>แอปธุรกิจ<span class="en">Business applications</span></span><span>พื้นที่ทำงานร่วมกัน<span class="en">Collaboration experiences</span></span><span>Copilot ในแอป<span class="en">Embedded copilots</span></span><span>หน้าสนทนา<span class="en">Conversational interfaces</span></span></div></div>
+  <div></div>
+
+  <div class="side"><div class="box"><h3>ผู้ใช้งาน CRM<span class="en">CRM actors</span></h3>
+    <div class="items"><span>ผู้ใช้<span class="en">Users</span></span><span>ลูกค้า<span class="en">Customers</span></span><span>AI agent ภายนอก<span class="en">External AI agents</span></span></div></div>
+    <div class="gate">ตัวเชื่อม API/MCP<span class="en">API/MCP connector</span></div></div>
+
+  <div class="grp"><p>แพลตฟอร์ม Agentic CRM<span class="en">Agentic CRM platform</span></p>
+    <div class="box"><h3>Core CRM<span class="en">Core CRM</span></h3>
+      <div class="items"><span>กระบวนการ CRM<span class="en">CRM processes</span></span><span>การค้าดิจิทัล<span class="en">Digital commerce</span></span><span>ข้อมูล CRM<span class="en">CRM data</span></span><span>การขาย<span class="en">Sales</span></span><span>บริการลูกค้า<span class="en">Customer service</span></span><span>การตลาด<span class="en">Marketing</span></span></div></div>
+    <div class="box fw"><h3>เฟรมเวิร์ก Agentic CRM<span class="en">Agentic CRM framework</span></h3>
+      <div class="items"><span>agent ในแอป<span class="en">Embedded agents</span></span><span>จัดลำดับงาน<span class="en">Task orchestration</span></span><span>อ้างอิงบริบท<span class="en">Context grounding</span></span><span>เรียกเครื่องมือ<span class="en">Tool invocation</span></span><span>รันไทม์และสถานะ<span class="en">Agent runtime and state</span></span><span>ส่งต่อให้คน<span class="en">Human handoff</span></span></div></div>
+  </div>
+
+  <div class="box"><h3>แพลตฟอร์มองค์กร<span class="en">Enterprise platforms</span></h3>
+    <div class="items"><span>ERP<span class="en">ERP</span></span><span>การเงิน<span class="en">Finance</span></span><span>ซัพพลายเชน<span class="en">Supply chain</span></span><span>บุคคล<span class="en">HR</span></span><span>บริหารสินทรัพย์<span class="en">Asset management</span></span><span>BI และวิเคราะห์<span class="en">BI and analytics</span></span><span>แอปอุตสาหกรรม<span class="en">Industry applications</span></span></div></div>
+
+  <div></div><p class="down">↕</p><div></div>
+  <div></div>
+  <div class="box"><h3>บริการอัตโนมัติ<span class="en">Automation services</span></h3>
+    <div class="items"><span>Workflow<span class="en">Workflows</span></span><span>BPA<span class="en">BPA</span></span><span>RPA<span class="en">RPA</span></span><span>BOAT<span class="en">BOAT</span></span><span>Low-code<span class="en">Low code automation</span></span></div></div>
+  <div></div>
+
+  <div></div>
+  <div class="int"><div class="box"><h3>บริการเชื่อมต่อ<span class="en">Integration services</span></h3>
+    <div class="items"><span>API<span class="en">APIs</span></span><span>อีเวนต์<span class="en">Events</span></span><span>ตัวเชื่อม<span class="en">Connectors</span></span><span>แคตตาล็อกเครื่องมือ<span class="en">Tool catalogs</span></span><span>MCP<span class="en">MCP</span></span><span>iPaaS<span class="en">iPaaS</span></span></div></div>
+    <div class="gate">เกตเวย์ API/MCP<span class="en">API/MCP gateway</span></div></div>
+  <div></div>
+
+  <div></div>
+  <div class="box"><h3>แหล่งข้อมูลองค์กร<span class="en">Enterprise data sources</span></h3>
+    <div class="items"><span>Data lake / คลังข้อมูล<span class="en">Data lakes/data warehouses</span></span><span>CDP<span class="en">CDP</span></span><span>MDM<span class="en">MDM</span></span><span>ฐานความรู้<span class="en">Knowledge</span></span></div></div>
+  <div></div>
+
+  <div class="gov"><h3>ธรรมาภิบาล agent<span class="en">Agentic governance</span></h3>
+    <div class="row"><div class="cp">ศูนย์ควบคุม agent →<span class="en">Agent control plane</span></div>
+      <div>โครงสร้างตัวตนและสิทธิ์ agent<span class="en">Agent IAM infrastructure</span></div><div>ทะเบียนสินทรัพย์ AI<span class="en">AI asset registries</span></div><div>การสังเกตการทำงาน agent<span class="en">Agent observability</span></div><div>การประเมิน agent<span class="en">Agent evaluations</span></div><div>รั้วกั้น agent<span class="en">Agent guardrails</span></div></div></div>
+</div>
+ <div class="th8cta"><div><b>agent ตัวแรกขององค์กรคุณ อยู่ในแอปไหน และผ่านประตูไหนออกไป?</b><small>เริ่มด้วยกัน: วาดงานหนึ่งเส้นบนผังนี้ · Map one workflow on this picture</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทยตามโครงและสีของ "Application-centric agentic architecture" โดย Gartner (2026) · Source: Gartner · © 2026 Gartner, Inc.<span class="en">Thai version following the layout of Gartner's original. All rights remain with Gartner.</span> · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Gartner</p>
+</main>
+
+</body>
+</html>

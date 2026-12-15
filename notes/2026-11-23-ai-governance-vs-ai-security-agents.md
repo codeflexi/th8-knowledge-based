@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#AI-governance, #AI-security, #AI-agent]
-related: [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-03-ai-agent-security-control-map]]
+related: [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-08-ai-security-operating-flow]], [[2026-12-08-ai-ethics-responsible-ai-governance]], [[2026-12-09-agentic-ai-security-enterprise-map]]
 ---
 
 # AI governance vs AI security — สองคำถามที่ต่างกัน แต่มาบรรจบตอน agent ลงมือ
@@ -253,6 +253,9 @@ related: [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-20-enterprise-a
 - [[2026-12-02-eight-ai-risks-cto-owners]] — แยกเรื่องที่ governance ดูแลกับที่ security ดูแล
 - [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — governance เป็นชั้น และ assurance คือการพิสูจน์
 - [[2026-12-03-ai-agent-security-control-map]] — governance ตัดสินว่าควรทำ security ทำให้เป็นจริง
+- [[2026-12-08-ai-security-operating-flow]] — แยกบทบาท governance กับ security ที่ภาพนี้รวมไว้ที่ CISO และบอร์ด
+- [[2026-12-08-ai-ethics-responsible-ai-governance]] — เติมส่วนที่ภาพนี้ไม่มี: security
+- [[2026-12-09-agentic-ai-security-enterprise-map]] — แยกกลุ่ม Governance ออกจาก Security
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

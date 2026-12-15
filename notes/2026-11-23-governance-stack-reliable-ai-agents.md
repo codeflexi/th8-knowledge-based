@@ -5,14 +5,18 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#AI-governance, #AI-agent, #data-governance]
-related: [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-ai-governance-target-operating-model]]
+related: [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-07-ai-first-architecture-five-layers]], [[2026-12-08-ai-security-eight-checkpoints]], [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]]
 ---
 
 # Governance stack ของ AI agent — คุมขาเข้า คุมขาออก และคุมตอนกำลังทำงาน
 
-**Infographic:** [governance-stack-ai-agents.html](../assets/governance-stack-ai-agents.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic (เวอร์ชันเก่า 2026-11-23):** [governance-stack-ai-agents.html](../assets/governance-stack-ai-agents.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica:** [governance-stack-ai-agents-replica.html](../assets/governance-stack-ai-agents-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica (เวอร์ชันเก่า สีต้นฉบับ):** [governance-stack-ai-agents-replica.html](../assets/governance-stack-ai-agents-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Replica TH8 theme:** [2026-12-13-governance-stack-th8.html](../assets/2026-12-13-governance-stack-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CHipXft4VkHYs54gxHchc4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+
+**Infographic:** [2026-12-13-governance-stack-infographic.html](../assets/2026-12-13-governance-stack-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QPbZDHiMkgRYiaCKksuuaM) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว
@@ -229,6 +233,7 @@ Input side (data sources, ingestion, quality checks, metadata & lineage, access,
 5. ชั้นที่ภาพบอกว่าคนมักลืม → runtime governance: ตรวจนโยบาย จัดการข้อยกเว้น ส่งให้คนตัดสิน และย้อนกลับ ขณะ agent ทำงาน
 
 ## เชื่อมโยง
+- [[2026-12-13-defense-in-depth-autonomous-agents]] — อัปเดต 2026-12-13: แปดชั้นป้องกันของ agent ขยาย runtime governance เป็น PE/PEP/sandbox/kill switch
 - [[2026-11-23-ai-governance-vs-ai-security-agents]]: แบ่งตามคำถาม (ควรทำ / ถูกทำให้ทำ) ส่วนโน้ตนี้แบ่งตามทิศทาง (ขาเข้า / ขาออก / ตอนรัน) ใช้คู่กันได้
 - [[2026-11-23-ai-red-teaming-quick-guide]]: การทดสอบก่อนปล่อย ซึ่งโน้ตนี้บอกว่าไม่พอถ้าไม่มี runtime governance
 - [[2026-11-18-ai-agent-operating-foundation]]: สิทธิ์น้อยสุด ด่านนโยบาย คนอนุมัติ และร่องรอยการตัดสินใจ ตรงกับ 5 control
@@ -237,6 +242,9 @@ Input side (data sources, ingestion, quality checks, metadata & lineage, access,
 - [[2026-11-23-nine-ai-concepts-before-buying]] — guardrails และสิทธิ์ของ agent ในกรอบกำกับดูแล
 - [[2026-11-23-zero-trust-ai-agents-reference]] — สิทธิ์และ guardrail ของ agent ในกรอบกำกับดูแล
 - [[2026-11-23-ai-governance-target-operating-model]] — governance stack ระดับ agent อยู่ใน Operating Layer ของ TOM
+- [[2026-12-07-ai-first-architecture-five-layers]] — เติมสิ่งที่ภาพขาด คือคุมขาออกตอน agent ลงมือ (ภาพจาก LuMay AI เหมือนกัน)
+- [[2026-12-08-ai-security-eight-checkpoints]] — คุมขาเข้า ขาออก และระหว่างทำงาน มุม governance
+- [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]] — governance stack ของ agent (ภาพ LuMay AI อีกชิ้น)
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

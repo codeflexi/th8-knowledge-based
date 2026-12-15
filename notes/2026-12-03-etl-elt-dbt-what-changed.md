@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#ETL, #ELT, #dbt, #analytics-engineering, #modern-data-stack, #data-quality]
-related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-12-03-kafka-consumption-patterns]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-descriptive-predictive-prescriptive]], [[2026-12-03-five-pillars-modern-data-career]]
+related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-12-03-kafka-consumption-patterns]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-descriptive-predictive-prescriptive]], [[2026-12-03-five-pillars-modern-data-career]], [[2026-12-08-analytics-engineering-six-skills]], [[2026-12-08-how-data-lineage-works-net-revenue]], [[2026-12-08-analytics-engineering-eleven-concepts]]
 ---
 
 # ETL vs ELT vs dbt — What Actually Changed? จากย้ายข้อมูล สู่ขยาย สู่ข้อมูลที่เชื่อได้
@@ -99,6 +99,9 @@ related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-me
 - [[2026-12-03-kafka-consumption-patterns]] — ผู้เขียนคนเดียวกัน ฝั่ง streaming
 - [[2026-12-03-descriptive-predictive-prescriptive]] — ข้อมูลที่เชื่อได้เป็นฐานของทั้งสามแบบ
 - [[2026-12-03-five-pillars-modern-data-career]] — ทักษะในเสา Data Engineering และ Analytics
+- [[2026-12-08-analytics-engineering-six-skills]] — dbt เปลี่ยนเจ้าของการแปลงข้อมูล และวัดกันที่ความเชื่อถือ ตรงกับทักษะ 2–4
+- [[2026-12-08-how-data-lineage-works-net-revenue]] — dbt สร้าง lineage จากโค้ดให้อัตโนมัติ
+- [[2026-12-08-analytics-engineering-eleven-concepts]] — ขยายคำที่ 2–3 ETL vs ELT และ dbt
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

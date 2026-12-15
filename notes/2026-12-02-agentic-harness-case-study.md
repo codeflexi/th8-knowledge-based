@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-02
 type: infographic
 tags: [#agent-harness, #agentic-AI, #validation, #self-correction, #reliability]
-related: [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-12-02-data-analyst-portfolio-retail-data-science]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-03-systematic-ai-backend-solo-work]]
+related: [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-12-02-data-analyst-portfolio-retail-data-science]], [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-08-agentic-loop-architecture-nine-parts]], [[2026-12-13-ai-architectural-obsolescence-caer]]
 ---
 
 # Agentic Harness — จากเรียก LLM ครั้งเดียว สู่วงทำงานที่ตรวจและแก้ตัวเองได้
@@ -105,6 +105,8 @@ Client → API Server (Backend) → **[Agentic Harness:** Executor → LLM Call 
 - [[2026-12-02-agent-evolution-mcp-api-identity]] — harness ด้านวงตรวจและลองใหม่ ภาพ 2 ขยายเป็นงบ sandbox สิทธิ์ ตัวตน และ audit
 - [[2026-12-02-as-is-to-be-ai-harness-secure-rag]] — harness และสถาปัตยกรรม agent องค์กร
 - [[2026-12-03-systematic-ai-backend-solo-work]] — กติกา ความจำ และจุดตรวจอยู่นอกโมเดล คือ harness ระดับคนเดียว
+- [[2026-12-08-agentic-loop-architecture-nine-parts]] — ตัวตรวจภายนอกเชื่อได้กว่าให้โมเดลตรวจตัวเอง ตรงกับ Goal achieved? ในภาพนี้
+- [[2026-12-13-ai-architectural-obsolescence-caer]] — ชั้นคุมระหว่างแอปกับ LLM
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

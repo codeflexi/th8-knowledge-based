@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#AI-security, #red-teaming, #AI-agent]
-related: [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]]
+related: [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-quality-engineering-lifecycle]], [[2026-11-23-cybersecurity-trends-2026-cheatsheet]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-08-ai-security-operating-flow]]
 ---
 
 # AI red teaming — โจมตีระบบตัวเองก่อนคนอื่นทำ และทำซ้ำทุก release
@@ -233,6 +233,7 @@ PROCESS
 - [[2026-11-23-cybersecurity-trends-2026-cheatsheet]] — ทดสอบระบบ AI ของเราเองก่อนผู้โจมตีทำ
 - [[2026-12-02-judgement-work-agent-governance-controls]] — ข้อ red teaming ในภาพสาม
 - [[2026-12-02-eight-ai-risks-cto-owners]] — ทดสอบ prompt injection และข้อมูลรั่ว
+- [[2026-12-08-ai-security-operating-flow]] — ขยายกล่อง Red Team: วิธีทดสอบและรายงาน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

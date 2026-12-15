@@ -5,7 +5,7 @@ captured: 2026-12-01
 source: ภาพ "9 Debts That Kill AI Pilots, and How an FDE Pays Each One Down" และโพสต์ประกอบ โดย Prem Natarajan
 type: framework
 tags: [#AI-adoption, #pilot, #FDE, #evals, #change-management]
-related: [[2026-11-30-fde-decision-making-framework]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-03-internal-fde-team-six-layers]], [[2026-12-03-fde-vs-engineer-consultant]]
+related: [[2026-11-30-fde-decision-making-framework]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-03-internal-fde-team-six-layers]], [[2026-12-03-fde-vs-engineer-consultant]], [[2026-12-08-technical-cognitive-org-debt]], [[2026-12-15-fde-launch-sequence]]
 ---
 
 # 9 หนี้ที่ฆ่า AI pilot และ FDE ใช้หนี้แต่ละก้อนอย่างไร
@@ -187,6 +187,8 @@ related: [[2026-11-30-fde-decision-making-framework]], [[2026-11-11-ai-enterpris
 - [[2026-12-01-accountability-without-authority-ai-handoff]] — หนี้ "ไม่มีเจ้าของหลังส่งมอบ" แก้ด้วยเงื่อนไขส่งต่อ
 - [[2026-12-03-internal-fde-team-six-layers]] — หนี้ adoption และ ownership ตรงกับชั้น 5–6
 - [[2026-12-03-fde-vs-engineer-consultant]] — ผู้เขียนคนเดียวกัน หนี้ 9 ข้อที่ FDE ช่วยกัน
+- [[2026-12-08-technical-cognitive-org-debt]] — เกี่ยวข้องกัน
+- [[2026-12-15-fde-launch-sequence]] — หนี้ที่ทำให้ pilot ตาย ตรงกับด่านขั้น 3–4
 
 ## ภาคผนวก
 

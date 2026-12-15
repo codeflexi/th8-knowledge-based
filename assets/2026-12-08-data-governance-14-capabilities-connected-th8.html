@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<title>Data governance หนึ่งกรอบ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="กรอบ data governance 14 ความสามารถใน 5 ขั้น Direct Understand Assess Protect Enable ไทย–อังกฤษ แถบดำการ์ดขาว ลูกศรแดงต่อกันและวนกลับ พร้อมบทบาท AI ในทุกช่อง">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Data governance: one connected framework", Sanjot Shah):
+   canvas deep navy; title white top-left; two legend chips (orange mail = example customer email, teal AI chip = role of AI).
+   five horizontal bands (slightly lighter navy, radius 6): left label column (stage name big white, sub line, orange mail note),
+   right 2 or 3 white cards (outline icon, "N. Title" bold navy, question, teal AI chip).
+   orange connectors: arrows between cards inside a band, and an elbow from the last card of one band down to the first card of the next.
+   orange loop: from the last card (14) right side, up the right gutter (vertical text "Demand and AI risk inform council priorities") to above card 1, arrow down.
+   footer: bold white line + regular line, author bottom right. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#ffffff; --band:#121212; --card:#ffffff; --navy:#121212; --mut:#5b5b5b; --orange:#d7262e; --teal:#fbf1e1; --teal-ink:#b26a00; --title:#121212; --lt:#5b5b5b; }
+body { background: var(--bg); color: var(--title); }
+.wrap { max-width: 1040px; gap: 18px; }
+.hero h1 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; color: var(--title); line-height: 1.15; }
+.hero h1 .en { font-size: .5em; color: var(--lt); margin-top: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 10px; font-size: 15px; color: var(--lt); }
+.legend span { display: inline-flex; gap: 8px; align-items: center; }
+.legend .ms { color: var(--orange); font-size: 20px; }
+.ai { display: inline-block; background: var(--teal); color: var(--teal-ink); font-size: 11.5px; font-weight: 700; border-radius: 3px; padding: 0 5px; line-height: 18px; }
+.frame { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
+.bands { display: grid; gap: 0; }
+.band { background: var(--band); border-radius: 6px; padding: 16px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 14px; align-items: center; }
+.lab h2 { font-size: 26px; font-weight: 700; color: #ffffff; line-height: 1.1; }
+.lab h2 .en { font-size: 14px; color: var(--lt); margin-top: 3px; }
+.lab .sub { color: var(--lt); font-size: 14px; margin-top: 2px; }
+.lab .mail { margin-top: 12px; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px; color: var(--orange); font-weight: 600; font-size: 13.5px; line-height: 1.35; }
+.lab .mail .ms { font-size: 18px; }
+.lab .mail .en { font-weight: 400; }
+.cards { display: grid; gap: 0; align-items: stretch; }
+.cards.n2 { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); }
+.cards.n3 { grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr); }
+.card { background: var(--card); color: var(--navy); border-radius: 6px; padding: 14px; display: grid; gap: 4px; align-content: start; min-height: 126px; }
+.card .ms { font-size: 26px; color: var(--navy); }
+.card h3 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.card h3 .en { font-size: 12.5px; color: var(--mut); }
+.card .q { font-size: 14.5px; color: var(--navy); line-height: 1.3; }
+.card .q .en { font-size: 12px; color: var(--mut); }
+.card .r { font-size: 13px; color: var(--teal-ink); font-weight: 600; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.card .r .en-i { font-weight: 400; color: var(--mut); }
+.arr { align-self: center; justify-self: center; color: var(--orange); }
+.arr .ms { font-size: 24px; }
+.drop { height: 30px; position: relative; }
+.drop::before { content: ""; position: absolute; top: 0; height: 15px; right: calc(var(--from) ); border-right: 2px solid var(--orange); }
+.drop::after { content: ""; position: absolute; top: 14px; left: calc(200px + 32px + 8%); right: var(--from); border-top: 2px solid var(--orange); }
+.drop i { position: absolute; top: 14px; bottom: 0; left: calc(200px + 32px + 8%); border-left: 2px solid var(--orange); }
+.drop i::after { content: ""; position: absolute; left: -7px; bottom: -2px; border: 6px solid transparent; border-top-color: var(--orange); }
+.loop { position: relative; }
+.loop .v { position: absolute; left: 50%; top: 0; bottom: 70px; border-left: 2px solid var(--orange); }
+.loop .top { position: absolute; top: 10px; left: -760px; width: 760px; border-top: 2px solid var(--orange); margin-left: 22px; }
+.loop .bot { position: absolute; bottom: 70px; right: 50%; width: 30px; border-top: 2px solid var(--orange); }
+.loop .bot::before { content: ""; position: absolute; left: -12px; top: -8px; border: 7px solid transparent; border-right-color: var(--orange); }
+.loop .txt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); white-space: nowrap; color: var(--orange); font-weight: 700; font-size: 14px; background: var(--bg); padding: 0 8px; }
+.loopdown { position: relative; height: 22px; }
+.loopdown i { position: absolute; top: 0; bottom: 0; left: calc(200px + 32px + 8%); border-left: 2px solid var(--orange); }
+.loopdown i::after { content: ""; position: absolute; left: -7px; bottom: -2px; border: 6px solid transparent; border-top-color: var(--orange); }
+.loopdown b { position: absolute; top: 0; left: calc(200px + 32px + 8%); right: -22px; border-top: 2px solid var(--orange); }
+.foot { display: flex; justify-content: space-between; gap: 16px; align-items: end; flex-wrap: wrap; }
+.foot p { font-size: 17px; color: var(--title); }
+.foot p b { display: block; }
+.foot p .en { font-size: 13.5px; color: var(--lt); }
+.foot .au { color: var(--lt); font-size: 14px; }
+.loop-m { display: none; color: var(--orange); font-weight: 600; font-size: 14px; text-align: center; }
+@media (max-width: 900px) {
+  .frame { grid-template-columns: minmax(0, 1fr); }
+  .loop, .drop, .loopdown { display: none; }
+  .bands { gap: 14px; }
+  .band { grid-template-columns: minmax(0, 1fr); }
+  .cards.n2, .cards.n3 { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .arr { transform: rotate(90deg); }
+  .loop-m { display: block; }
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.lab .sub, .lab h2 .en { color: rgba(255,255,255,.78) } .lab .mail { color: rgba(255,255,255,.92) } .lab .mail .ms { color:#ff6b72 } .lab .mail .en { color: rgba(255,255,255,.75) }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+  <header class="hero">
+    <h1>Data governance: หนึ่งกรอบที่เชื่อมกัน<span class="en">Data governance: one connected framework</span></h1>
+    <div class="legend">
+      <span><span class="ms" aria-hidden="true">mail</span>ตัวอย่าง: อีเมลลูกค้าหนึ่งรายการ · Example: a customer email address</span>
+      <span><span class="ai">AI</span>บทบาทของ AI ในแต่ละความสามารถ · The role of AI in each capability</span>
+    </div>
+  </header>
+
+  <div class="frame">
+    <div class="bands">
+      <div class="loopdown" aria-hidden="true"><b></b><i></i></div>
+      <section class="band">
+        <div class="lab"><h2>Direct<span class="en">กำหนดทิศ</span></h2><p class="sub">ตั้งลำดับความสำคัญ · Set priorities</p>
+          <p class="mail"><span class="ms" aria-hidden="true">mail</span><span>ประกาศเป็นข้อมูลสำคัญ มีเจ้าของ<span class="en">Designated critical, owner assigned</span></span></p></div>
+        <div class="cards n2">
+          <div class="card"><span class="ms" aria-hidden="true">groups</span><h3>1. Governance Council<span class="en">คณะกำกับข้อมูล</span></h3><p class="q">ใครเป็นคนตัดสิน?<span class="en">Who decides?</span></p><p class="r"><span class="ai">AI</span>จัดลำดับ use case <span class="en-i">· Sets use-case priorities</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">star</span><h3>2. Critical Data Elements<span class="en">ข้อมูลสำคัญ</span></h3><p class="q">อะไรสำคัญที่สุด?<span class="en">What matters most?</span></p><p class="r"><span class="ai">AI</span>ความหมายตรงกัน <span class="en-i">· Consistent meaning</span></p></div>
+        </div>
+      </section>
+      <div class="drop" style="--from: 25%" aria-hidden="true"><i></i></div>
+      <section class="band">
+        <div class="lab"><h2>Understand<span class="en">ทำความเข้าใจ</span></h2><p class="sub">หา ไล่ที่มา รวมเป็นหนึ่ง · Locate, trace, unify</p>
+          <p class="mail"><span class="ms" aria-hidden="true">mail</span><span>ทุกสำเนาโยงเข้าระเบียนหลักเดียว<span class="en">Copies mapped to one master record</span></span></p></div>
+        <div class="cards n3">
+          <div class="card"><span class="ms" aria-hidden="true">menu_book</span><h3>3. Data Catalog<span class="en">แคตตาล็อกข้อมูล</span></h3><p class="q">อยู่ที่ไหน?<span class="en">Where is it?</span></p><p class="r"><span class="ai">AI</span>ร่างคำนิยาม <span class="en-i">· Drafts definitions</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">share</span><h3>4. Data Lineage<span class="en">เส้นทางข้อมูล</span></h3><p class="q">มาจากไหน?<span class="en">Where did it come from?</span></p><p class="r"><span class="ai">AI</span>ข้อมูลเข้าโมเดล <span class="en-i">· Model inputs</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">database</span><h3>5. Master Data Management<span class="en">ข้อมูลหลัก</span></h3><p class="q">ตัวไหนถูก?<span class="en">Which is correct?</span></p><p class="r"><span class="ai">AI</span>จับคู่ระเบียน <span class="en-i">· Matches records</span></p></div>
+        </div>
+      </section>
+      <div class="drop" style="--from: 13%" aria-hidden="true"><i></i></div>
+      <section class="band">
+        <div class="lab"><h2>Assess<span class="en">ประเมิน</span></h2><p class="sub">ประเมินสภาพ · Evaluate condition</p>
+          <p class="mail"><span class="ms" aria-hidden="true">mail</span><span>ให้คะแนน จัดชั้น และเฝ้าดู<span class="en">Scored, classified and monitored</span></span></p></div>
+        <div class="cards n3">
+          <div class="card"><span class="ms" aria-hidden="true">task_alt</span><h3>6. Data Quality<span class="en">คุณภาพข้อมูล</span></h3><p class="q">เชื่อได้ไหม?<span class="en">Can we trust it?</span></p><p class="r"><span class="ai">AI</span>เสนอกติกาคุณภาพ <span class="en-i">· Suggests rules</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">sell</span><h3>7. Discovery &amp; Classification<span class="en">ค้นพบและจัดชั้น</span></h3><p class="q">อ่อนไหวแค่ไหน?<span class="en">How sensitive is it?</span></p><p class="r"><span class="ai">AI</span>ติดป้ายแอตทริบิวต์ <span class="en-i">· Tags attributes</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">monitoring</span><h3>8. Data Observability<span class="en">เฝ้าดูข้อมูล</span></h3><p class="q">เปลี่ยนไปไหม?<span class="en">Has it changed?</span></p><p class="r"><span class="ai">AI</span>จับความผิดปกติ <span class="en-i">· Detects anomalies</span></p></div>
+        </div>
+      </section>
+      <div class="drop" style="--from: 13%" aria-hidden="true"><i></i></div>
+      <section class="band">
+        <div class="lab"><h2>Protect<span class="en">ปกป้อง</span></h2><p class="sub">ปลอดภัยและถูกกฎ · Secure and comply</p>
+          <p class="mail"><span class="ms" aria-hidden="true">mail</span><span>เข้าถึงตามบทบาท ตอบคำขอลูกค้าได้<span class="en">Access by persona, requests fulfilled</span></span></p></div>
+        <div class="cards n3">
+          <div class="card"><span class="ms" aria-hidden="true">lock</span><h3>9. Fine-Grained Access Controls<span class="en">สิทธิ์แบบละเอียด</span></h3><p class="q">ใครเห็นได้?<span class="en">Who can see it?</span></p><p class="r"><span class="ai">AI</span>กำกับ agent <span class="en-i">· Governs agents</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">schedule</span><h3>10. Data Retention<span class="en">ระยะเก็บข้อมูล</span></h3><p class="q">เก็บนานเท่าไร?<span class="en">How long do we keep it?</span></p><p class="r"><span class="ai">AI</span>ชุดข้อมูลฝึก <span class="en-i">· Training datasets</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">shield_person</span><h3>11. Data Privacy<span class="en">ความเป็นส่วนตัว</span></h3><p class="q">ลูกค้าขออะไรไว้?<span class="en">What has the customer asked?</span></p><p class="r"><span class="ai">AI</span>ส่งต่อคำขอ <span class="en-i">· Routes requests</span></p></div>
+        </div>
+      </section>
+      <div class="drop" style="--from: 13%" aria-hidden="true"><i></i></div>
+      <section class="band">
+        <div class="lab"><h2>Enable<span class="en">เปิดให้ใช้</span></h2><p class="sub">ให้ความรู้และส่งมอบ · Educate and deliver</p>
+          <p class="mail"><span class="ms" aria-hidden="true">mail</span><span>พร้อมใช้ตามที่อนุมัติ<span class="en">Available for approved use</span></span></p></div>
+        <div class="cards n3">
+          <div class="card"><span class="ms" aria-hidden="true">school</span><h3>12. Data Literacy<span class="en">ความรู้ข้อมูล</span></h3><p class="q">คนรู้วิธีใช้ไหม?<span class="en">Do people know how to use it?</span></p><p class="r"><span class="ai">AI</span>ใช้อย่างรับผิดชอบ <span class="en-i">· Responsible use</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">storefront</span><h3>13. Data Marketplace<span class="en">ตลาดข้อมูล</span></h3><p class="q">ขอได้ที่ไหน?<span class="en">Where do I get it?</span></p><p class="r"><span class="ai">AI</span>ช่วยค้นหา <span class="en-i">· Assisted search</span></p></div>
+          <span class="arr" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+          <div class="card"><span class="ms" aria-hidden="true">memory</span><h3>14. AI Governance<span class="en">กำกับดูแล AI</span></h3><p class="q">ใช้ AI อย่างรับผิดชอบไหม?<span class="en">Is AI used responsibly?</span></p><p class="r"><span class="ai">AI</span>ทะเบียนและความเสี่ยง <span class="en-i">· Inventory and risk</span></p></div>
+        </div>
+      </section>
+    </div>
+    <div class="loop" aria-hidden="true"><span class="v"></span><span class="bot"></span><span class="txt">ความต้องการและความเสี่ยง AI ป้อนกลับให้ council · Demand and AI risk inform council priorities</span></div>
+  </div>
+  <p class="loop-m"><span class="ms" aria-hidden="true">undo</span> ความต้องการและความเสี่ยง AI ป้อนกลับให้ council จัดลำดับ · Demand and AI risk inform council priorities</p>
+
+  <div class="foot">
+    <p><b>คน กระบวนการ และเทคโนโลยี เชื่อมกัน:</b>ข้อมูลที่ธุรกิจและ AI ไว้ใจได้<span class="en">People, process and technology, connected: data that the business and AI can trust.</span></p>
+    <span class="au">Sanjot Shah</span>
+  </div>
+   <div class="th8cta"><div><b>ข้อมูลสำคัญ 3–5 ตัวที่เป้าธุรกิจปีนี้พึ่ง มีเจ้าของแล้วหรือยัง?</b><small>เริ่มด้วยกัน: ตั้ง council เล็ก ๆ ผูกกับเป้าธุรกิจเดียว · Start with one council and a few critical data elements</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit" style="color:#5b5b5b">ฉบับไทย–อังกฤษ ตามโครงและสีของภาพ "Data governance: one connected framework" โดย Sanjot Shah · ไม่ได้เพิ่มเนื้อหาจากต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Sanjot Shah</p>
+</main>

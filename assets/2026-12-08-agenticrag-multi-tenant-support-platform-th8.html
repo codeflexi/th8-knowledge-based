@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgenticRAG แพลตฟอร์มตอบลูกค้าด้วย AI หลายองค์กร</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "AgenticRAG: Multi-Tenant AI Customer Support Platform", author not named):
+   canvas white, landscape ~1400x800, grey/blue line art. title row centred.
+   5 columns with numbered headers + sub caption: 1 USERS & FRONTEND · 2 API & CORE SERVICES · 3 DOCUMENT INGESTION PIPELINE (dashed) · 4 RETRIEVAL & GENERATION (dashed) · 5 DATA & PLATFORM SERVICES (dashed).
+   col1: Staff + Customers → Next.js Web App. col2: FastAPI (Auth & access control · JWT·RBAC · Tenant isolation).
+   col3: 6 stacked steps with down arrows. col4: LangGraph box → context → hybrid search → RRF → unified decision → 3 outcomes (green/amber/grey) → validate citations & save.
+   col5: PostgreSQL+pgvector, local file storage, OpenAI.
+   edges: col1→col2 solid, col2→col3 (staff upload), top arrow col2→col4 (customer question), col4↔col5 "Read evidence · Save chat history", bottom arc col3→col5 "Ingestion writes PDFs, chunks and vectors · Calls embedding model".
+   footer bar: AI Safety, Security & Guardrails | Evaluation & LLMOps | Docker Compose. Product logos not reproduced (icons instead). */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --ink:#121212; --bl:#d7262e; --blt:#fdeced; --sl:#5b5b5b; --ln:#e2e2e2; --bg:#ffffff; --pa:#fafafa; --gr:#121212; --grt:#efefef; --am:#b26a00; --amt:#fbf1e1; --gy:#55595f; --gyt:#f4f4f5; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1400px; gap: 18px; }
+.top { text-align: center; }
+.top h1 { font-size: 34px; font-weight: 700; letter-spacing: -.01em; }
+.top h1 b { color: var(--bl); }
+.top p { color: var(--sl); font-size: 15px; margin-top: 4px; }
+.arch { display: grid; grid-template-columns: 1fr 30px 1.05fr 30px 1.35fr 30px 1.55fr 30px 1.25fr; column-gap: 0; row-gap: 10px; align-items: stretch; }
+.hd { grid-row: 2; display: flex; gap: 8px; align-items: flex-start; padding: 0 4px 6px; border-bottom: 2px solid var(--ink); }
+.hd .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #ffffff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.hd h2 { font-size: 13.5px; font-weight: 700; letter-spacing: .04em; line-height: 1.25; }
+.hd h2 .en { font-size: 11.5px; letter-spacing: .06em; color: var(--sl); opacity: 1; }
+.hd p { font-size: 12px; color: var(--sl); font-style: italic; }
+.c1 { grid-column: 1; } .c2 { grid-column: 3; } .c3 { grid-column: 5; } .c4 { grid-column: 7; } .c5 { grid-column: 9; }
+.k1 { grid-column: 2; } .k2 { grid-column: 4; } .k3 { grid-column: 6; } .k4 { grid-column: 8; }
+.col { grid-row: 3; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.box { border: 1.5px dashed var(--ln); border-radius: 14px; padding: 12px 10px; background: var(--pa); }
+.nd { border: 1.5px solid var(--ln); border-radius: 10px; background: #ffffff; padding: 9px 10px; display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; line-height: 1.3; }
+.nd .ms { color: var(--bl); font-size: 22px; flex: none; margin-top: 1px; }
+.nd b { font-weight: 600; display: block; }
+.nd small { display: block; font-size: 11.5px; color: var(--sl); margin-top: 2px; }
+.nd .en { font-size: 11.5px; color: var(--sl); opacity: 1; }
+.nd.big { border-color: var(--bl); border-width: 2px; }
+.dn { text-align: center; color: var(--sl); font-size: 18px; line-height: 1; height: 14px; }
+.dn .ms { font-size: 18px; }
+.who { display: grid; gap: 8px; }
+.kn { grid-row: 3; display: flex; align-items: center; justify-content: center; color: var(--sl); }
+.kn .ms { font-size: 24px; }
+.kn.dual { flex-direction: column; gap: 2px; }
+.lg { border: 2px solid var(--bl); border-radius: 12px; padding: 8px; background: #ffffff; display: flex; flex-direction: column; gap: 6px; }
+.lg > .ttl { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; color: var(--bl); }
+.lg > .ttl .en { display: inline; font-size: 11.5px; color: var(--sl); opacity: 1; margin-left: 4px; font-weight: 400; }
+.out { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.out > span { border-radius: 8px; padding: 6px 4px; text-align: center; font-size: 12.5px; font-weight: 600; border: 1.5px solid; }
+.out > span .en { font-weight: 400; font-size: 10.5px; }
+.out .a { color: var(--gr); background: var(--grt); border-color: var(--gr); }
+.out .c { color: var(--am); background: var(--amt); border-color: var(--am); }
+.out .x { color: var(--gy); background: var(--gyt); border-color: var(--gy); }
+.topline { grid-row: 1; grid-column: 3 / 8; display: flex; align-items: center; gap: 8px; color: var(--bl); font-size: 12.5px; font-weight: 600; }
+.topline::before { content: ""; flex: 1; border-top: 2px solid var(--bl); }
+.topline::after { content: ""; flex: 1; border-top: 2px solid var(--bl); }
+.topline .ms { font-size: 18px; }
+.topline .en { display: inline; color: var(--sl); font-weight: 400; margin-left: 4px; }
+.mid { writing-mode: vertical-rl; font-size: 11px; color: var(--sl); text-align: center; }
+.arc { grid-row: 4; grid-column: 5 / 10; border: 2px dashed var(--sl); border-top: none; border-radius: 0 0 18px 18px; height: 40px; position: relative; display: flex; justify-content: center; align-items: flex-end; }
+.arc span { background: var(--bg); padding: 0 10px; transform: translateY(50%); font-size: 12.5px; color: var(--ink); text-align: center; }
+.arc span .en { color: var(--sl); opacity: 1; }
+.foot { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; margin-top: 12px; }
+.foot div { display: flex; gap: 10px; align-items: center; padding: 12px 16px; font-weight: 600; font-size: 14px; }
+.foot div + div { border-left: 1.5px solid var(--ink); }
+.foot .ms { color: var(--bl); }
+.foot .en { font-weight: 400; color: var(--sl); opacity: 1; }
+.lessons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; border-top: 1px solid var(--ln); padding-top: 14px; }
+.lessons h3 { grid-column: 1 / -1; font-size: 15px; margin-bottom: 6px; }
+.lessons h3 .en { display: inline; margin-left: 6px; color: var(--sl); opacity: 1; }
+.lessons p { font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid var(--ln); }
+.lessons p .en { color: var(--sl); opacity: 1; }
+.credit { color: var(--sl); }
+@media (max-width: 1000px) {
+  .arch { grid-template-columns: 1fr; }
+  .hd, .col { grid-row: auto; grid-column: 1; }
+  .hd { margin-top: 10px; }
+  .hd.c1{order:1}.col.c1{order:2}.hd.c2{order:3}.col.c2{order:4}.hd.c3{order:5}.col.c3{order:6}.hd.c4{order:7}.col.c4{order:8}.hd.c5{order:9}.col.c5{order:10}
+  .kn, .topline, .arc { display: none; }
+  .cue { display: block !important; }
+  .foot, .lessons { grid-template-columns: 1fr; }
+  .foot div + div { border-left: none; border-top: 1.5px solid var(--ink); }
+  .top h1 { font-size: 26px; }
+}
+.cue { display: none; font-size: 12px; color: var(--sl); text-align: center; }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.nd .ms{color:#55595f}.nd.big .ms,.lg>.ttl .ms{color:#d7262e}.foot .ms{color:#121212}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="top">
+  <h1><b>AgenticRAG</b> · แพลตฟอร์มตอบลูกค้าด้วย AI หลายองค์กรในระบบเดียว</h1>
+  <p>Multi-Tenant AI Customer Support Platform · จากอัปโหลดเอกสาร ถึงคำตอบที่มีอ้างอิง</p>
+</header>
+
+<div class="arch">
+  <div class="topline"><span class="ms" aria-hidden="true">arrow_forward</span>คำถามลูกค้าส่งเข้าวง LangGraph<span class="en">customer question path</span></div>
+
+  <div class="hd c1"><span class="n">1</span><div><h2>ผู้ใช้และหน้าเว็บ<span class="en">USERS &amp; FRONTEND</span></h2><p>ใครใช้ระบบ · who uses it</p></div></div>
+  <div class="hd c2"><span class="n">2</span><div><h2>API และบริการหลัก<span class="en">API &amp; CORE SERVICES</span></h2><p>ประตูทางเข้าที่ปลอดภัย · secure entry point</p></div></div>
+  <div class="hd c3"><span class="n">3</span><div><h2>สายนำเข้าเอกสาร<span class="en">DOCUMENT INGESTION PIPELINE</span></h2><p>เส้นทางเจ้าหน้าที่อัปโหลด · staff upload path</p></div></div>
+  <div class="hd c4"><span class="n">4</span><div><h2>ค้นและสร้างคำตอบ<span class="en">RETRIEVAL &amp; GENERATION</span></h2><p>เส้นทางลูกค้าถาม · customer question path</p></div></div>
+  <div class="hd c5"><span class="n">5</span><div><h2>ข้อมูลและแพลตฟอร์ม<span class="en">DATA &amp; PLATFORM SERVICES</span></h2><p>ที่เก็บและผู้ให้บริการโมเดล · stores and model provider</p></div></div>
+
+  <div class="col c1">
+    <div class="who">
+      <div class="nd"><span class="ms" aria-hidden="true">badge</span><div><b>เจ้าหน้าที่</b><span class="en">Staff</span><small>อัปโหลดและจัดการเอกสาร · Upload &amp; manage documents</small></div></div>
+      <div class="nd"><span class="ms" aria-hidden="true">group</span><div><b>ลูกค้า</b><span class="en">Customers</span><small>ถามผ่านแชตบอต · Chatbot</small></div></div>
+    </div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd big"><span class="ms" aria-hidden="true">web</span><div><b>Next.js Web App</b><small>หน้าเว็บเดียว ทั้งเจ้าหน้าที่และลูกค้า</small></div></div>
+  </div>
+  <div class="kn k1"><span class="ms" aria-hidden="true">sync_alt</span></div>
+
+  <div class="col c2">
+    <div class="nd big"><span class="ms" aria-hidden="true">api</span><div><b>FastAPI</b><small>Backend ทุกคำขอผ่านที่นี่</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">lock_person</span><div><b>ยืนยันตัวตนและคุมสิทธิ์</b><span class="en">Authentication &amp; Access Control</span></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">key</span><div><b>JWT · RBAC</b><small>บัตรผ่าน + สิทธิ์ตามบทบาท</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">apartment</span><div><b>แยกข้อมูลตามองค์กร</b><span class="en">Tenant Isolation</span></div></div>
+  </div>
+  <div class="kn k2"><span class="ms" aria-hidden="true">arrow_forward</span></div>
+
+  <div class="col c3 box">
+    <div class="nd"><span class="ms" aria-hidden="true">upload_file</span><div><b>อัปโหลดและตรวจ PDF</b><span class="en">Upload &amp; Validate PDF</span></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">queue</span><div><b>คิวงานถาวร</b><span class="en">Persistent Job Queue</span><small>Leases · Heartbeats · Retries</small></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">document_scanner</span><div><b>Docling อ่านเอกสาร</b><small>OCR · ผังหน้า · ตาราง · ONNX Runtime</small></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">segment</span><div><b>ตัดชิ้นตามโครงเอกสาร</b><span class="en">Structure-aware Chunking</span></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">scatter_plot</span><div><b>ทำ Embeddings</b><small>แปลงข้อความเป็นเวกเตอร์</small></div></div>
+    <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+    <div class="nd"><span class="ms" aria-hidden="true">dataset</span><div><b>ทำดัชนีเวกเตอร์</b><span class="en">Vector Indexing</span></div></div>
+  </div>
+  <div class="kn k3"><span class="mid">ลูกค้าถาม</span></div>
+
+  <div class="col c4 box">
+    <div class="lg">
+      <div class="ttl"><span class="ms" aria-hidden="true">account_tree</span>LangGraph<span class="en">Orchestration</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">forum</span><div><b>จำบทสนทนาหลายรอบ</b><span class="en">Conversational Context (Multi-turn)</span></div></div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">manage_search</span><div><b>ค้นแบบผสม</b><span class="en">Hybrid Search</span><small>Vector + Full-text · กรอง Metadata</small></div></div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">format_list_numbered</span><div><b>RRF รวมอันดับ</b><small>เหลือหลักฐาน 5 ชิ้นบนสุด · Top 5 Evidence Chunks</small></div></div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd big"><span class="ms" aria-hidden="true">psychology</span><div><b>LLM ตัดสินใจครั้งเดียว</b><span class="en">Unified LLM Decision</span></div></div>
+      <div class="out">
+        <span class="a">ตอบ<span class="en">Answer</span></span>
+        <span class="c">ถามกลับ<span class="en">Clarify</span></span>
+        <span class="x">ไม่ตอบ<span class="en">Abstain</span></span>
+      </div>
+      <div class="dn"><span class="ms" aria-hidden="true">south</span></div>
+      <div class="nd"><span class="ms" aria-hidden="true">fact_check</span><div><b>ตรวจอ้างอิงแล้วบันทึก</b><span class="en">Validate Citations &amp; Save</span></div></div>
+    </div>
+  </div>
+  <div class="kn k4 dual"><span class="ms" aria-hidden="true">sync_alt</span><span class="mid">อ่านหลักฐาน · บันทึกแชต</span></div>
+
+  <div class="col c5 box">
+    <div class="nd big"><span class="ms" aria-hidden="true">database</span><div><b>PostgreSQL + pgvector</b><small>เอกสาร · ชิ้น · Embeddings · Metadata</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">folder_open</span><div><b>ที่เก็บไฟล์ในเครื่อง</b><span class="en">Local File Storage</span><small>PDFs · ผลการแยกเอกสาร</small></div></div>
+    <div class="nd"><span class="ms" aria-hidden="true">neurology</span><div><b>OpenAI</b><small>โมเดล Embeddings และโมเดลภาษา</small></div></div>
+    <p class="cue">ซ้าย ↔ ขวา: อ่านหลักฐาน · บันทึกประวัติแชต (Read evidence · Save chat history)</p>
+  </div>
+
+  <div class="arc"><span>สายนำเข้าเขียน PDF ชิ้นข้อความ และเวกเตอร์ · เรียกโมเดล embedding<span class="en">Ingestion writes PDFs, chunks and vectors · Calls embedding model</span></span></div>
+</div>
+
+<div class="foot">
+  <div><span class="ms" aria-hidden="true">shield</span><span>ความปลอดภัย AI และ Guardrails<span class="en">AI Safety, Security &amp; Guardrails</span></span></div>
+  <div><span class="ms" aria-hidden="true">monitoring</span><span>ประเมินผลและ LLMOps<span class="en">Evaluation &amp; LLMOps</span></span></div>
+  <div><span class="ms" aria-hidden="true">deployed_code</span><span>รันด้วย Docker Compose<span class="en">Docker Compose</span></span></div>
+</div>
+
+<section class="lessons">
+  <h3>สิ่งที่ผู้เขียนได้เรียนรู้<span class="en">What the author learned</span></h3>
+  <p>คุณภาพการค้นขึ้นกับโครงเอกสาร การตัดชิ้น และการจัดอันดับ มากกว่า prompt<span class="en">Retrieval quality depends on structure, chunking and ranking — not just prompts</span></p>
+  <p>วัดการค้น (Recall@K · MRR · nDCG) แยกจากการตอบ เพื่อรู้ว่าพลาดตรงไหน<span class="en">Separate retrieval and generation evaluation</span></p>
+  <p>คิวงานที่ทำซ้ำได้ไม่ซ้อน ทำให้ไฟล์ใหญ่ไม่ทำระบบพัง<span class="en">Leases, heartbeats, retries and idempotency</span></p>
+  <p>บอตต้องเลือกไม่ตอบได้ ทุกคำตอบมีอ้างอิงที่ตรวจแล้ว<span class="en">Abstain when evidence is thin; validate every citation</span></p>
+</section>
+
+ <div class="th8cta"><div><b>ถ้าลูกค้าถามเรื่องที่ไม่มีในเอกสาร แชตบอตของเราจะตอบว่าไม่ทราบไหม?</b><small>เริ่มด้วยกัน: ทำคำถามทดสอบ 30 ข้อพร้อมหน้าที่ถูกต้อง แล้ววัดการค้นแยกจากการตอบ · Build a 30-question test set and score retrieval apart from answers</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "AgenticRAG: Multi-Tenant AI Customer Support Platform" โดยผู้เขียนไม่ระบุในภาพ (โปรเจกต์เพื่อการเรียนรู้) · ใช้ไอคอนแทนโลโก้ผลิตภัณฑ์ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

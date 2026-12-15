@@ -5,7 +5,7 @@ source_date: ราว 2026-12-03 (อนุมาน: โพสต์หลั�
 captured: 2026-12-04
 type: post
 tags: [#ai-adoption, #operating-model, #future-of-work, #workslop]
-related: [[2026-11-30-cheap-software-app-sprawl-and-pm-role]], [[2026-12-03-human-ai-organization-capability-not-value]]
+related: [[2026-11-30-cheap-software-app-sprawl-and-pm-role]], [[2026-12-03-human-ai-organization-capability-not-value]], [[2026-12-08-agile-or-a-jail-ai]], [[2026-12-08-ai-transformation-vs-digital-transformation]], [[2026-12-08-technical-cognitive-org-debt]]
 ---
 
 # De-Re-Organization — 6 การเปลี่ยนแปลงของโลกการทำงานจากปี 2570
@@ -85,6 +85,9 @@ related: [[2026-11-30-cheap-software-app-sprawl-and-pm-role]], [[2026-12-03-huma
 ## เชื่อมโยง
 - [[2026-11-30-cheap-software-app-sprawl-and-pm-role]] — ต่อจากข้อ 1 และ 5: สร้างถูกแต่ดูแลไม่ถูก และ cognitive debt คือราคาของการสร้างเร็วกว่าเข้าใจ
 - [[2026-12-03-human-ai-organization-capability-not-value]] — ต่อจากข้อ 3: ความสามารถของ AI ไม่กลายเป็นคุณค่าถ้าไม่ออกแบบองค์กรใหม่
+- [[2026-12-08-agile-or-a-jail-ai]] — เกี่ยวข้องกัน
+- [[2026-12-08-ai-transformation-vs-digital-transformation]] — เกี่ยวข้องกัน
+- [[2026-12-08-technical-cognitive-org-debt]] — เกี่ยวข้องกัน
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

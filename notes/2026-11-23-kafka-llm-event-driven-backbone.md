@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-23
 type: infographic
 tags: [#system-design, #kafka, #event-driven, #llm, #rag, #ai-architecture]
-related: [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-gartner-boat-orchestration]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-03-kafka-consumption-patterns]], [[2026-12-04-genai-databases-nine-types]]
+related: [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-11-23-gartner-boat-orchestration]], [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-03-kafka-consumption-patterns]], [[2026-12-04-genai-databases-nine-types]], [[2026-12-08-six-data-pipeline-types]]
 ---
 
 # Kafka + LLM — แกนหลักแบบ event-driven สำหรับ AI ระดับองค์กร
@@ -128,6 +128,7 @@ related: [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-11-integr
 - [[2026-12-03-core-banking-to-ai-first-banking]] — Kafka เป็น event bus ให้งาน AI ต่อจากขั้น 04
 - [[2026-12-03-kafka-consumption-patterns]] — Kafka กับงาน AI ใช้ consumer group และ fan-out แบบเดียวกัน
 - [[2026-12-04-genai-databases-nine-types]] — Kafka และข้อมูลไหลให้ LLM
+- [[2026-12-08-six-data-pipeline-types]] — Kafka เป็นแกนของ streaming และ CDC
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

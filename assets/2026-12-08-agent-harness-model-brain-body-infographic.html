@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent harness คืออะไร · Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = three side-by-side panels "who is the loop?" — model alone (nobody), chat UI (you, with a 6-round copy/paste counter), harness (the harness, with think-act-observe ring) — same failing-test task; then permissions as four doors with bank-team examples; then six parts as a ruled list */
+:root { --bg:#f6f2ea; --paper:#fffaf2; --ink:#2a2620; --muted:#6c6457; --rule:#e2d8c6;
+  --olive:#5d7a3a; --brick:#c4673f;
+  --a:#5d7a3a; --a-soft:#e6eed9; --b:#3f7d52; --b-soft:#e0f0e5; --c:#b98b2e; --c-soft:#f5ead2; --alert:#c4473a; --alert-soft:#f8e0db }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15130f; --paper:#1e1b16; --ink:#efe8dc; --muted:#b3a995; --rule:#3a342b;
+  --olive:#a8c97e; --brick:#ef9d78;
+  --a:#a8c97e; --a-soft:#26321a; --b:#7fd09a; --b-soft:#173a23; --c:#e7c26e; --c-soft:#3a2f14; --alert:#f08a7c; --alert-soft:#3d1c19; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#15130f; --paper:#1e1b16; --ink:#efe8dc; --muted:#b3a995; --rule:#3a342b;
+  --olive:#a8c97e; --brick:#ef9d78;
+  --a:#a8c97e; --a-soft:#26321a; --b:#7fd09a; --b-soft:#173a23; --c:#e7c26e; --c-soft:#3a2f14; --alert:#f08a7c; --alert-soft:#3d1c19; color-scheme: dark; }
+.en { display:block; font-size:.86em; color:var(--muted); font-weight:400 }
+.hero h1 .en { font-size:.5em; margin-top:6px }
+.task { justify-self:start; border:2px solid var(--brick); color:var(--brick); border-radius:10px; padding:6px 14px; font-weight:700; background:var(--paper) }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.pn { border:2px solid var(--k); border-radius:14px; background:var(--paper); padding:12px; display:grid; gap:8px; align-content:start }
+.pn h3 { margin:0; font-size:16px; color:var(--k) } .pn h3 .en { font-size:.8em }
+.pn .who { font-size:13px; font-weight:700; border-radius:999px; padding:3px 10px; justify-self:start; background:var(--k); color:var(--paper) }
+.pn ul { margin:0; padding-left:18px; font-size:14px; display:grid; gap:3px }
+.pn .x { color:var(--alert) }
+.ring { width:150px; height:150px; justify-self:center; border-radius:50%; border:10px solid var(--a-soft); position:relative; display:grid; place-items:center; font-weight:700; font-size:13px }
+.ring span { position:absolute; background:var(--olive); color:var(--paper); border-radius:999px; padding:2px 9px; font-size:12px }
+.ring .t1 { top:-12px; left:50%; transform:translateX(-50%) } .ring .t2 { right:-30px; top:50%; transform:translateY(-50%) } .ring .t3 { bottom:-12px; left:50%; transform:translateX(-50%) } .ring .t4 { left:-30px; top:50%; transform:translateY(-50%); background:var(--brick) }
+.doors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px }
+.dr { border-top:5px solid var(--k); background:var(--paper); border-radius:0 0 12px 12px; padding:10px; display:grid; gap:4px }
+.dr b { color:var(--k); font-size:16px } .dr span { font-size:14px }
+.six { display:grid; gap:0 }
+.six div { display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px; padding:9px 0; border-top:1px solid var(--rule); font-size:15px }
+.six b { color:var(--olive) }
+@media (max-width:760px) { .three, .doors { grid-template-columns:minmax(0,1fr) } .six div { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">What is Actually an Agent Harness? · Prasad Rao · ถอดบทเรียน</p>
+ <h1>โมเดลคือสมอง harness คือร่างกาย<span class="en">The model is the brain. The harness is the body.</span></h1>
+ <p class="lead">คำถามเดียวที่แยกสามแบบออกจากกัน: ใครเป็นคนวนทำงาน<span class="en">One question separates them: who runs the loop?</span></p>
+ <span class="task">งาน: "แก้ test ที่พัง" · Fix the failing test <span class="tag">ตัวอย่างสมมติ</span></span>
+ <div class="three" role="img" aria-label="งานเดียวกันในสามแบบ: โมเดลเปล่า หน้าแชท และ harness">
+  <div class="pn" style="--k:var(--muted)"><h3>โมเดลเปล่า<span class="en">The model alone</span></h3><span class="who">ไม่มีใครวน</span><ul><li>ทำนายคำถัดไปแล้วลืม</li><li class="x">ไม่มีความจำ ไฟล์ shell API</li></ul></div>
+  <div class="pn" style="--k:var(--brick)"><h3>หน้าแชท<span class="en">A chat UI</span></h3><span class="who">คุณคือวง · You are the loop</span><ul><li>คัดลอกโค้ด → รันใน IDE → วาง error กลับ</li><li>วนหกรอบกว่าจะผ่าน</li><li class="x">มองไม่เห็น repo และ test</li></ul></div>
+  <div class="pn" style="--k:var(--olive)"><h3>Agent harness<span class="en">e.g. Claude Code, Codex CLI</span></h3><span class="who">harness วนเอง</span><div class="ring"><span class="t1">Think</span><span class="t2">Act</span><span class="t3">Observe</span><span class="t4">Done?</span>Model</div><ul><li>อ่าน repo แก้ไฟล์ รัน test เอง</li><li>ขออนุญาตก่อนคำสั่งใหม่</li></ul></div>
+ </div>
+</section>
+
+<section>
+ <h2>สิทธิ์สี่แบบ คือสิ่งที่องค์กรต้องตั้งเอง<span class="en">Permissions are your decision</span></h2>
+ <div class="doors">
+  <div class="dr" style="--k:var(--b)"><b>Allow</b><span>อ่านและแก้ไฟล์ในโปรเจกต์<span class="en">Edit files in the repo</span></span></div>
+  <div class="dr" style="--k:var(--c)"><b>Ask</b><span>รันคำสั่งที่ไม่เคยรัน ลบไฟล์<span class="en">New commands, deletes</span></span></div>
+  <div class="dr" style="--k:var(--alert)"><b>Deny</b><span>ส่งขึ้น production อ่านความลับ<span class="en">Deploy, read secrets</span></span></div>
+  <div class="dr" style="--k:var(--olive)"><b>Sandbox</b><span>รันโค้ดที่ไม่รู้ที่มาในห้องปิด<span class="en">Run untrusted code isolated</span></span></div>
+ </div>
+ <p class="cap">ตัวอย่างการตั้งของทีมพัฒนาในธนาคาร <span class="tag">ตัวอย่างสมมติ</span></p>
+</section>
+
+<section>
+ <h2>ข้างใน harness มีหกส่วน<span class="en">Inside the harness</span></h2>
+ <div class="six">
+  <div><b>Context</b><span>system prompt · memory · compaction (ย่อเมื่อยาวเกิน)</span></div>
+  <div><b>Tools</b><span>Bash · Edit · Web · MCP servers</span></div>
+  <div><b>Execution loop</b><span>Think → Act → Observe วนจนเสร็จหรือถึงเงื่อนไขหยุด</span></div>
+  <div><b>Permissions</b><span>Allow · Ask · Deny · Sandbox</span></div>
+  <div><b>Sub-agents</b><span>แบ่งงาน · ทำขนาน · context ของตัวเอง</span></div>
+  <div><b>Environment</b><span>repo · shell · browser · API</span></div>
+ </div>
+</section>
+
+<section>
+ <h2>ต้องระวัง<span class="en">Watch out</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">psychology</span>ไม่ได้ทำให้โมเดลฉลาดขึ้น<span class="en">Not smarter</span></span><p>harness จำกัดความเสียหายและตรวจย้อนได้ แต่ตัดสินผิดก็ยังผิด<span class="en">It limits damage, not errors.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">fact_check</span>ใครตอบว่า Done?<span class="en">Who decides done</span></span><p>ใช้ test เป็นตัวตัดสิน เชื่อได้กว่าให้โมเดลบอกเอง <span class="tag">ความเห็น</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">monitoring</span>ภาพไม่มี evals และ log<span class="en">No evals, no traces</span></span><p>ใช้ในองค์กรต้องเพิ่มสองส่วนนี้</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้ · Agree team permissions</h3><div class="fields">
+  <div class="fd"><span>Allow</span>[คำสั่ง]</div>
+  <div class="fd"><span>Ask</span>[คำสั่ง]</div>
+  <div class="fd"><span>Deny / Sandbox</span>[คำสั่ง]</div>
+ </div></div>
+</section>
+
+<section class="close">
+ <p class="q">ทีมของคุณยังเป็น "วง" เองอยู่กี่งาน คัดลอกจากแชทไปวาง แล้ววาง error กลับ<span class="en">How much of your team's AI work still has a person acting as the loop?</span></p>
+ <p class="src">ที่มา · Source: ภาพและโพสต์ "What is Actually an Agent Harness?" โดย Prasad Rao (@kprasadrao) · ถอดความภาษาไทยโดย TH8 · ฉากทีมพัฒนาในธนาคารเป็นตัวอย่างสมมติ</p>
+</section>
+</main>
+
+</body>
+</html>

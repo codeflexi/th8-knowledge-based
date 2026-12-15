@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#AI-governance, #AI-agent, #enterprise-architecture, #AI-architecture]
-related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-ai-governance-map-6-layers]]
+related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-ai-agent-context-types]], [[2026-11-17-integration-to-autonomous-orchestration]], [[2026-11-17-traditional-vs-agentic-development]], [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-17-ai-replayability]], [[2026-11-17-digital-workforce-system-challenges]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-13-architecture-governance-folklore-to-living-map]]
 ---
 
 # EAGA — ให้ agent แตะข้อมูลองค์กรได้เฉพาะทางที่มีด่านและหลักฐาน
@@ -115,6 +115,7 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-12-ai-governa
 - [[2026-11-18-ai-agent-operating-foundation]] — governance gate ในรูปด่านที่ต้องมีหลักฐาน
 - [[2026-11-18-ai-governance-architecture-discipline]] — governance ที่ฝังในสถาปัตยกรรมเป็นด่านและหลักฐาน
 - [[2026-11-19-ai-governance-map-6-layers]] — ด่านที่ agent ต้องผ่านพร้อมหลักฐาน
+- [[2026-12-13-architecture-governance-folklore-to-living-map]] — governance ที่ฝังในสถาปัตยกรรม
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

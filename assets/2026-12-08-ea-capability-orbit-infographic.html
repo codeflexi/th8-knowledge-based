@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EA Capability Orbit · Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* ledger */
+.ledger { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.ledger .r { display: grid; grid-template-columns: minmax(0,150px) minmax(0,1fr) 36px minmax(0,1fr); align-items: center; border-top: 1px solid var(--rule); }
+.ledger .r:first-child { border-top: 0; }
+.ledger .r > * { padding: 11px 14px; }
+.ledger .dim { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ledger .from { color: var(--b); }
+.ledger .to { color: var(--a); font-weight: 500; }
+.ledger .ar { padding: 0; text-align: center; color: var(--muted); }
+/* phone rules carry an extra `html` so a page that re-sets `.ledger .r` columns cannot override the stack */
+@media (max-width: 640px) {
+  html .ledger .r { grid-template-columns: minmax(0,1fr); }
+  html .ledger .r > * { padding: 3px 14px; }
+  html .ledger .dim { padding-top: 12px; }
+  html .ledger .to { padding-bottom: 12px; }
+  html .ledger .ar { display: none; }
+  html .ledger .from::after { content: " →"; color: var(--muted); }
+}
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = the decision chain from the post (AI → data → governance → investment → operating model → CX) with the bank chatbot scene under each link, ending in "projects succeed, enterprise more complex"; then the two rings as a ruled table, old→new ledger, cautions, form */
+:root { --bg:#f4f6fb; --paper:#ffffff; --ink:#0f1d45; --muted:#56617e; --rule:#d7dded;
+  --nv:#14287a; --nv-soft:#e4e9f8; --or:#e06a12; --or-soft:#fdeee0; --gr:#17865a; --gr-soft:#e1f3ea;
+  --a:var(--nv); --a-soft:var(--nv-soft); --b:var(--or); --b-soft:var(--or-soft); --c:var(--gr); --c-soft:var(--gr-soft); --alert:#c43d2f; --alert-soft:#fbe4e1 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0d1221; --paper:#161c2f; --ink:#e7ebf7; --muted:#9ea7c0; --rule:#2a3249;
+  --nv:#9fb2f2; --nv-soft:#1c2650; --or:#f3a160; --or-soft:#40250f; --gr:#64d1a2; --gr-soft:#133a2a;
+  --a:var(--nv); --a-soft:var(--nv-soft); --b:var(--or); --b-soft:var(--or-soft); --c:var(--gr); --c-soft:var(--gr-soft); --alert:#f08479; --alert-soft:#3d1c19; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0d1221; --paper:#161c2f; --ink:#e7ebf7; --muted:#9ea7c0; --rule:#2a3249;
+  --nv:#9fb2f2; --nv-soft:#1c2650; --or:#f3a160; --or-soft:#40250f; --gr:#64d1a2; --gr-soft:#133a2a;
+  --a:var(--nv); --a-soft:var(--nv-soft); --b:var(--or); --b-soft:var(--or-soft); --c:var(--gr); --c-soft:var(--gr-soft); --alert:#f08479; --alert-soft:#3d1c19; color-scheme: dark; }
+.en { display:block; font-size:.86em; color:var(--muted); font-weight:400 }
+.hero h1 .en { font-size:.5em; margin-top:6px }
+.chain { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; background:var(--paper); border:1.5px solid var(--rule); border-radius:16px; padding:16px 10px }
+.lk { display:grid; gap:8px; align-content:start; padding:0 8px; position:relative }
+.lk + .lk::before { content:"arrow_forward"; font-family:'Material Symbols Rounded'; position:absolute; left:-12px; top:6px; font-size:22px; color:var(--or) }
+.lk .h { display:flex; gap:6px; align-items:center; font-weight:700; font-size:16px; color:var(--nv) }
+.lk .h .en { font-size:.78em }
+.lk .s { font-size:14px; border-top:2px solid var(--nv-soft); padding-top:8px }
+.lk .s .en { font-size:.86em }
+.res { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.res div { border-radius:12px; padding:12px 14px; display:flex; gap:10px; align-items:center; font-weight:600 }
+.res .ok { background:var(--gr-soft); border:1.5px solid var(--gr) } .res .ok .ms { color:var(--gr) }
+.res .bad { background:var(--alert-soft); border:1.5px solid var(--alert) } .res .bad .ms { color:var(--alert) }
+.ring td:first-child { white-space:nowrap; font-weight:600 }
+@media (max-width:900px) { .chain { grid-template-columns:minmax(0,1fr) minmax(0,1fr) } .lk { padding:8px } .lk + .lk::before { display:none } .res { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:480px) { .chain { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">The EA Capability Orbit · ถอดบทเรียน</p>
+ <h1>EA ไม่ใช่วินัยเทคโนโลยีแล้ว แต่เป็นวินัยการตัดสินใจ<span class="en">EA is no longer a technology discipline — it is an enterprise decision discipline.</span></h1>
+ <p class="lead">การตัดสินใจเรื่องหนึ่งกระทบอีกเรื่องเป็นทอด ประเมินแยกทีละโครงการไม่ได้อีกต่อไป<span class="en">Decisions now chain into each other; they can't be judged one project at a time.</span></p>
+ <div class="chain" role="img" aria-label="ลูกโซ่ผลกระทบหกทอด จาก AI ถึงประสบการณ์ลูกค้า">
+  <div class="lk"><span class="h"><span class="ms" aria-hidden="true">smart_toy</span><span>AI<span class="en">AI</span></span></span><span class="s">ธนาคารอนุมัติ chatbot ฝ่ายบริการลูกค้า<span class="en">A bank approves a service chatbot</span></span></div>
+  <div class="lk"><span class="h"><span class="ms" aria-hidden="true">database</span><span>ข้อมูล<span class="en">Data</span></span></span><span class="s">chatbot ใช้ข้อมูลลูกค้าคนละชุดกับ CRM<span class="en">It uses a customer set that differs from CRM</span></span></div>
+  <div class="lk"><span class="h"><span class="ms" aria-hidden="true">shield</span><span>กำกับดูแล<span class="en">Governance</span></span></span><span class="s">ฝ่าย risk รู้ตอนจะเปิดใช้<span class="en">Risk hears of it at go-live</span></span></div>
+  <div class="lk"><span class="h"><span class="ms" aria-hidden="true">payments</span><span>การลงทุน<span class="en">Investment</span></span></span><span class="s">งบซ้อนกับโครงการ CRM ที่อนุมัติแล้ว<span class="en">Budget overlaps the approved CRM project</span></span></div>
+  <div class="lk"><span class="h"><span class="ms" aria-hidden="true">groups</span><span>วิธีทำงาน<span class="en">Operating model</span></span></span><span class="s">สาขายังทำงานแบบเดิม<span class="en">Branches keep the old way of working</span></span></div>
+  <div class="lk"><span class="h"><span class="ms" aria-hidden="true">person</span><span>ลูกค้า<span class="en">Customer experience</span></span></span><span class="s">ลูกค้าได้คำตอบไม่ตรงกันสองช่องทาง<span class="en">Customers get two different answers</span></span></div>
+ </div>
+ <div class="res">
+  <div class="ok"><span class="ms" aria-hidden="true">task_alt</span><span>โครงการสำเร็จ<span class="en">Projects succeed.</span></span></div>
+  <div class="bad"><span class="ms" aria-hidden="true">warning</span><span>องค์กรซับซ้อนขึ้น<span class="en">The enterprise becomes more complex.</span></span></div>
+ </div>
+ <p class="cap">ลูกโซ่หกทอดและสองประโยคล่างมาจากโพสต์ต้นฉบับ · ฉากธนาคารเป็นตัวอย่างสมมติ <span class="tag">ตัวอย่าง</span></p>
+</section>
+
+<section>
+ <h2>EA อยู่กลาง สองวงรอบตัวมีเจ้าของเอง<span class="en">EA at the centre; each ring has its own owners</span></h2>
+ <p class="sub">EA ไม่ได้เป็นเจ้าของเรื่องเหล่านี้ แต่ทำให้มันวิวัฒน์ไปด้วยกัน<span class="en">Not by owning them, but by keeping them evolving together.</span></p>
+ <div class="panel scroll"><table class="t ring">
+  <thead><tr><th>วง · Ring</th><th>ความสามารถ · Capabilities</th><th>บทบาท EA · EA's role</th></tr></thead>
+  <tbody>
+   <tr><td>แกนกลาง<span class="en">Centre</span></td><td>Enterprise Architecture</td><td>โยงกลยุทธ์ ธุรกิจ เทคโนโลยี เพื่อสร้างคุณค่า<span class="en">Align strategy, business and technology</span></td></tr>
+   <tr><td>วงใน 10<span class="en">Inner ring</span></td><td>Strategy · Business Capabilities · Data &amp; Information · AI &amp; Analytics · Cloud &amp; Platforms · Technology Architecture · Cyber Resilience · Operating Model · People &amp; Culture · Customer Experience</td><td>งานแกนที่ EA เชื่อมเข้าหากันโดยตรง<span class="en">Core areas EA connects directly</span></td></tr>
+   <tr><td>วงนอก 8<span class="en">Emerging</span></td><td>Governance &amp; Ethics · Ecosystem &amp; Partnerships · Innovation · Change &amp; Adoption · Finance &amp; Investment · Risk &amp; Compliance · Sustainability · Digital Twin</td><td>หน้าที่ใหม่ที่ต้องใช้มุมสถาปัตยกรรมช่วยตัดสินใจ<span class="en">New responsibilities that need architectural thinking</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+ <h2>คำถามของผู้บริหารเปลี่ยนไป<span class="en">The leadership question has changed</span></h2>
+ <div class="ledger">
+  <div class="r"><span class="dim">คำถาม<span class="en">Question</span></span><span class="from">EA ได้นั่งในห้องไหม<span class="en">Does EA have a seat at the table?</span></span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">ตัดสินใจทั้งองค์กรได้มั่นใจไหมถ้าไม่มี EA<span class="en">Can we decide enterprise-wide without it?</span></span></div>
+  <div class="r"><span class="dim">วัดผล<span class="en">Measure</span></span><span class="from">จำนวน diagram<span class="en">Diagrams produced</span></span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">คุณภาพการตัดสินใจ<span class="en">Quality of decisions enabled</span></span></div>
+  <div class="r"><span class="dim">บทบาท<span class="en">Role</span></span><span class="from">เจ้าของเทคโนโลยี<span class="en">Technology owner</span></span><span class="ar ms" aria-hidden="true">arrow_forward</span><span class="to">มุมมองทั้งองค์กร<span class="en">Enterprise-wide perspective</span></span></div>
+ </div>
+</section>
+
+<section>
+ <h2>ต้องระวัง<span class="en">Watch out</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">filter_alt</span>18 เรื่อง ไม่มีลำดับ<span class="en">No priorities</span></span><p>ทีม EA เล็กทำทุกวงไม่ได้ เลือกสองสามเรื่องที่องค์กรเจ็บที่สุด<span class="en">Pick the two or three that hurt most.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">route</span>บอกอะไร ไม่บอกอย่างไร<span class="en">What, not how</span></span><p>ต้องกำหนดเองว่า EA เข้าไปในการอนุมัติงบจุดไหน <span class="tag">ความเห็น</span><span class="en">Define where EA enters investment decisions.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">query_stats</span>ผลไม่มีตัวเลข<span class="en">No numbers</span></span><p>นับสิ่งที่วัดได้ เช่น งบซ้อน ระบบซ้ำ งานที่ต้องรื้อ<span class="en">Count overlaps, duplicates and rework.</span></p></div>
+ </div>
+</section>
+
+<section>
+ <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้ · Start tomorrow</h3><div class="fields">
+  <div class="fd"><span>สามโครงการที่จะเข้าบอร์ด · Three projects going to the board</span>[ชื่อโครงการ]</div>
+  <div class="fd"><span>กระทบข้อมูล งบ กระบวนการของใคร · Cross-impact</span>[ฝ่าย · ระบบ · งบ]</div>
+  <div class="fd"><span>ตัววัดที่นับได้ · Countable measure</span>[เช่น โครงการซ้อนที่จับได้ก่อนอนุมัติ]</div>
+ </div></div>
+</section>
+
+<section class="close">
+ <p class="q">องค์กรของคุณยังตัดสินใจเรื่องใหญ่แบบแยกห้องอยู่ไหม<span class="en">Are big decisions in your organisation still made in separate rooms?</span></p>
+ <p class="src">ที่มา · Source: ภาพ "The EA Capability Orbit" © Transform Partner และโพสต์ที่ผู้ใช้แนบ · ถอดความเป็นภาษาไทยโดย TH8 · ฉากธนาคารเป็นตัวอย่างสมมติ</p>
+</section>
+</main>
+
+</body>
+</html>

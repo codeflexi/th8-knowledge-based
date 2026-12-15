@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic loop เก้าหน้าที่ · Infographic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* caution */
+.cautions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.caution { border: 1.5px solid var(--alert); border-radius: 12px; padding: 14px 16px; background: var(--paper); display: grid; gap: 6px; align-content: start; }
+.caution .h { display: flex; gap: 8px; align-items: center; color: var(--alert); font-weight: 600; }
+.caution p { margin: 0; font-size: 15px; color: var(--muted); }
+@media (max-width: 640px) {
+  .cautions { grid-template-columns: minmax(0,1fr); }
+}
+/* form */
+.form { background: var(--paper); border: 2px dashed var(--a); border-radius: 14px; padding: 18px 20px; display: grid; gap: 12px; }
+.form h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-size: 18px; }
+.form h3 .ms { color: var(--a); }
+.form .fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px 16px; }
+.form .fd { border-bottom: 1px solid var(--rule); padding: 6px 0; font-size: 15px; }
+.form .fd span { display: block; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+@media (max-width: 640px) {
+  .form .fields { grid-template-columns: minmax(0,1fr); }
+}
+/* Layout: signature = one PO request walked down a lane: harness loop (plan → agents → action layer → verifier) with the verifier gate drawn as a fork (fail → back, pass → approval → output); side rail shows gateway cost and trace per step; then the nine responsibilities grouped into three bands */
+:root { --bg:#f3f7fc; --paper:#ffffff; --ink:#0f1d33; --muted:#53627a; --rule:#d9e2ef;
+  --nav:#14336b; --blue:#2463c7; --red:#d1352b; --gold:#c98a00; --grn:#2b8a4a;
+  --a:#2463c7; --a-soft:#e2ebfa; --b:#2b8a4a; --b-soft:#e1f2e7; --c:#c98a00; --c-soft:#f8eed2; --alert:#d1352b; --alert-soft:#fbe3e0 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0c121c; --paper:#151d2b; --ink:#e6edf7; --muted:#9dabc2; --rule:#28344a;
+  --nav:#9db8ec; --blue:#7fa6ef; --red:#f0847a; --gold:#f0c45a; --grn:#6ccb8c;
+  --a:#7fa6ef; --a-soft:#17294a; --b:#6ccb8c; --b-soft:#143a22; --c:#f0c45a; --c-soft:#3a2e10; --alert:#f0847a; --alert-soft:#3d1c19; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg:#0c121c; --paper:#151d2b; --ink:#e6edf7; --muted:#9dabc2; --rule:#28344a;
+  --nav:#9db8ec; --blue:#7fa6ef; --red:#f0847a; --gold:#f0c45a; --grn:#6ccb8c;
+  --a:#7fa6ef; --a-soft:#17294a; --b:#6ccb8c; --b-soft:#143a22; --c:#f0c45a; --c-soft:#3a2e10; --alert:#f0847a; --alert-soft:#3d1c19; color-scheme: dark; }
+.en { display:block; font-size:.86em; color:var(--muted); font-weight:400 }
+.hero h1 .en { font-size:.5em; margin-top:6px }
+.walk { display:grid; grid-template-columns:minmax(0,1fr) 210px; gap:14px }
+.lane { border:2px solid var(--nav); border-radius:14px; padding:12px; display:grid; gap:8px; background:var(--paper) }
+.lane > .lb { font-size:12.5px; font-weight:700; letter-spacing:.05em; color:var(--nav); text-transform:uppercase }
+.stp { display:grid; grid-template-columns:28px minmax(0,1fr) auto; gap:10px; align-items:center; border:1px solid var(--rule); border-radius:10px; padding:8px 10px }
+.stp i { font-style:normal; width:24px; height:24px; border-radius:50%; background:var(--k); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:700 }
+.stp b { font-size:15px } .stp .en { font-size:.84em }
+.stp em { font-style:normal; font-size:12px; font-weight:700; color:var(--k); border:1px solid var(--k); border-radius:999px; padding:1px 8px }
+.gate { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.gate div { border-radius:10px; padding:8px 10px; font-size:14px; border:1.5px solid var(--k); color:var(--k); font-weight:600 }
+.gate .en { color:var(--muted); font-weight:400 }
+.rail { display:grid; gap:8px; align-content:start }
+.rail div { border-left:3px solid var(--k); background:var(--paper); padding:8px 10px; border-radius:0 10px 10px 0; font-size:13.5px }
+.rail b { display:block; font-size:14px; color:var(--k) }
+.bands { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.bd { border-top:4px solid var(--k); padding-top:10px; display:grid; gap:6px; align-content:start }
+.bd h3 { margin:0; font-size:16px } .bd h3 .en { font-size:.8em }
+.bd p { margin:0; font-size:14.5px; border-top:1px solid var(--rule); padding-top:6px }
+.bd p b { color:var(--k) }
+@media (max-width:760px) { .walk, .bands, .gate { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+<section class="hero">
+ <p class="eyebrow">AI Agentic Loop Architecture · Mihir Jha · ถอดบทเรียน</p>
+ <h1>agent ไม่ได้พังเพราะโมเดล แต่พังเพราะระบบรอบโมเดล<span class="en">Agents fail because the system around the model isn't engineered well enough.</span></h1>
+ <p class="lead">เก้าหน้าที่ทำงานเป็นเครื่องเดียว โดยมี harness เป็นเจ้าของวง<span class="en">Nine responsibilities, one machine — and you own the loop.</span></p>
+ <div class="walk" role="img" aria-label="คำขอเทียบใบเสนอราคาและร่างใบสั่งซื้อ เดินผ่านวงของ harness ตัวตรวจ และการอนุมัติ">
+  <div class="lane"><span class="lb">Agent harness · เทียบใบเสนอราคา 3 ราย แล้วร่าง PO</span>
+   <div class="stp" style="--k:var(--red)"><i>1</i><span><b>Plan: แตกงานเป็นขั้น<span class="en">Goal into sub-tasks</span></b></span><em>Plan</em></div>
+   <div class="stp" style="--k:var(--blue)"><i>2</i><span><b>Research · Analysis · Reviewer<span class="en">Supervisor delegates, merges results</span></b></span><em>Reflect</em></div>
+   <div class="stp" style="--k:var(--nav)"><i>3</i><span><b>Action layer: อ่านใบเสนอราคาผ่าน MCP<span class="en">Policy checks every call</span></b></span><em>Act</em></div>
+   <div class="stp" style="--k:var(--grn)"><i>4</i><span><b>ตัวตรวจ: PO ตรงใบเสนอราคาไหม<span class="en">Verifier: tests, schemas, criteria</span></b></span><em>Observe</em></div>
+   <div class="gate"><div style="--k:var(--alert)">ไม่ผ่าน → วนกลับ<span class="en">No: loop back (within budget)</span></div><div style="--k:var(--grn)">ผ่าน → คนอนุมัติส่ง PO<span class="en">Yes: irreversible write needs approval</span></div></div>
+  </div>
+  <div class="rail">
+   <div style="--k:var(--gold)"><b>AI gateway</b>งานเทียบราคาใช้โมเดลถูก ตรวจสัญญาใช้โมเดลแพง</div>
+   <div style="--k:var(--gold)"><b>Inference economics</b>งบ token ต่อ PO หยุดเมื่อหมด</div>
+   <div style="--k:var(--nav)"><b>Observability</b>trace ต้นทุน เวลา ทุกขั้น</div>
+   <div style="--k:var(--grn)"><b>Evals</b>ชุดเคส PO ต้องผ่านก่อนปล่อยรุ่นใหม่</div>
+  </div>
+ </div>
+ <p class="cap">ฝ่ายจัดซื้อ <span class="tag">ตัวอย่างสมมติ</span></p>
+</section>
+
+<section>
+ <h2>เก้าหน้าที่ จัดเป็นสามกลุ่ม<span class="en">Nine responsibilities in three bands</span></h2>
+ <div class="bands">
+  <div class="bd" style="--k:var(--red)"><h3>วงและการคิด<span class="en">The loop</span></h3><p><b>1 Agentic loop</b> วนจนตัวตรวจผ่านหรืองบหมด</p><p><b>3 Multi-agent</b> supervisor แจกงานให้ agent เฉพาะทาง</p><p><b>9 Harness</b> รวม instructions memory planning</p></div>
+  <div class="bd" style="--k:var(--blue)"><h3>การลงมือและความปลอดภัย<span class="en">Acting safely</span></h3><p><b>2 Action layer & MCP</b> ตรวจสิทธิ์ทุกคำสั่ง MCP เป็นแค่ช่องทาง</p><p><b>7 Guardrails</b> สิทธิ์ ตัวกรอง จำกัดอัตรา คนในวง</p><p><b>4 AI gateway</b> ยืนยันตัวตน เลือกโมเดล cache log</p></div>
+  <div class="bd" style="--k:var(--gold)"><h3>เงิน คุณภาพ ร่องรอย<span class="en">Cost, quality, trace</span></h3><p><b>5 Inference economics</b> token cache โมเดล งบ</p><p><b>6 Evals</b> ด่านก่อนปล่อยทุกรุ่น</p><p><b>8 Observability</b> trace log metric ป้อน evals และ audit</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>ต้องระวัง<span class="en">Watch out</span></h2>
+ <div class="cautions">
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">sync_alt</span>ชื่อเครื่องมือเปลี่ยนเจ้าของเร็ว<span class="en">Tools change hands</span></span><p>OpenAI ประกาศซื้อ promptfoo (มี.ค. 2026) · ClickHouse ซื้อ Langfuse (ม.ค. 2026)<span class="en">Check vendor status before choosing.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">lock</span>MCP ไม่ได้ให้สิทธิ์แทนเรา<span class="en">MCP ≠ authorization</span></span><p>สเปกใช้ OAuth 2.1 แต่สิทธิ์ต่อการกระทำต้องออกแบบเอง<span class="en">Per-action permissions are yours.</span></p></div>
+  <div class="caution"><span class="h"><span class="ms" aria-hidden="true">account_tree</span>ไม่ทุกงานต้องหลาย agent<span class="en">Simpler first</span></span><p>ขั้นตอนตายตัวใช้ workflow ถูกและเชื่อได้กว่า <span class="tag">ความเห็น</span></p></div>
+ </div>
+</section>
+
+<section>
+ <div class="form"><h3><span class="ms" aria-hidden="true">assignment</span>ทำพรุ่งนี้: สามคำถามกับ agent ที่มีอยู่</h3><div class="fields">
+  <div class="fd"><span>อะไรตัดสินว่างานจบ · Who says done?</span>[test · schema · คน]</div>
+  <div class="fd"><span>การกระทำที่ย้อนไม่ได้ · Irreversible actions</span>[รายการ · ผู้อนุมัติ]</div>
+  <div class="fd"><span>ต้นทุนต่องาน · Cost per task</span>[บาท]</div>
+ </div></div>
+</section>
+
+<section class="close">
+ <p class="q">agent ของคุณ ใครตัดสินว่างานเสร็จ: โมเดลเอง หรือตัวตรวจที่คุณเขียน<span class="en">In your agents, who decides the task is done — the model, or a verifier you wrote?</span></p>
+ <p class="src">ที่มา · Source: ภาพ "AI Agentic Loop Architecture" และโพสต์ "Inside a Production-Grade Agentic AI System" โดย Mihir Jha · ถอดความภาษาไทยโดย TH8 · ฉากจัดซื้อเป็นตัวอย่างสมมติ · สถานะเครื่องมือตรวจ 8 ธ.ค. 2026</p>
+</section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<title>ล้างข้อมูลทีละขั้น</title>
+<meta name="claude:search" content="analytics engineering dbt definition check test before trust แปดขั้นล้างข้อมูล ไทย–อังกฤษ พร้อมผัง Bronze, Silver, Gold ตัวอย่างบันทึกการล้าง และ 11 สิ่งที่ต้องเพิ่มให้ข้อมูลพร้อมสำหรับ AI agent">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source "Data Cleaning, Step by Step", Sohan Sethi):
+   canvas pale blue-grey, portrait-square. Title: "Data Cleaning," navy + "Step by Step" black; author chip under title.
+   row 1: four cards 01 Profile · 03 Standardize · 05 Duplicates · 07 Validate. row 3: 02 Fix Data Types · 04 Missing · 06 Outliers · 08 Document.
+   card: navy header (big number left, title right, white), light body with white chips, italic captions, grey code chip.
+   row 2 pipeline: CSV/Excel/DB bracket → Raw Data icon → eight navy circles 01–08 on an arrow line → Clean Data icon;
+     labels alternate: above for 02 04 06 08 (Data Types, Missing, Outliers, Document), below for 01 03 05 07.
+     elbow connectors: top cards' bottom-centre → down/right → circle (odd); circle (even) → down/left → bottom card top-centre.
+   Phone: pipeline hidden, cards stacked 01→08. */
+/* common base (expanded; base="no") */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.5;
+  padding: 32px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: middle; }
+.wrap { margin: 0 auto; display: grid; gap: 22px; min-width: 0; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4, p { margin: 0; }
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 400; opacity: .78; line-height: 1.35; }
+.en-i { font-style: normal; font-weight: 400; opacity: .78; }
+.credit { text-align: center; font-size: 12.5px; opacity: .75; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; vertical-align: middle; }
+ul.b { margin: 6px 0 0; padding-left: 18px; }
+ul.b li { margin: 2px 0; }
+
+:root { --bg:#fafafa; --ink:#121212; --navy:#121212; --card:#ffffff; --edge:#e2e2e2; --chip:#ffffff; --chip2:#efefef; --muted:#5b5b5b; --ok:#121212; --ok-f:#f4f4f5; --bad:#d7262e; --bad-f:#fdeced; --line:#121212; }
+body { background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1180px; gap: 12px; }
+.hero { text-align:center; display:grid; justify-items:center; gap: 6px; }
+.hero h1 { font-size: clamp(30px,5.4vw,66px); font-weight: 800; line-height: 1.05; letter-spacing:-.02em; }
+.hero h1 b { color: var(--navy); }
+.hero h1 .en { font-size:.36em; letter-spacing:0; margin-top:4px; }
+.hero .au { background: var(--navy); color:#ffffff; border-radius: 10px; padding: 3px 12px; font-size: 13px; font-weight:600; display:flex; gap:6px; align-items:center; }
+.hero .au .ms { font-size: 20px; }
+.board { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); column-gap: 22px; }
+.card { background: var(--card); border: 1.5px solid var(--edge); border-radius: 10px; overflow:hidden; display:flex; flex-direction:column; }
+.card .hd { background: var(--navy); color:#ffffff; display:grid; grid-template-columns: auto 1fr; gap: 10px; align-items:center; padding: 10px 14px; border-radius: 8px; margin: 0 0 4px; }
+.card .hd .n { font-size: 22px; font-weight:800; }
+.card .hd h2 { text-align:right; font-size: 18px; font-weight:800; line-height:1.15; }
+.card .hd h2 .en { color:#ffffff; font-size: 13px; font-weight:600; }
+.bd { padding: 10px 12px 14px; display:grid; gap: 8px; align-content:start; flex:1; }
+.cap { text-align:center; font-style: italic; font-size: 13.5px; color: var(--ink); line-height:1.3; }
+.cap .en { font-size: 12px; }
+.lead { text-align:center; font-size: 15px; line-height:1.3; }
+.lead .en { font-size: 12.5px; }
+.chip { background: var(--chip); border: 1.2px solid var(--edge); border-radius: 6px; padding: 5px 9px; font-size: 13.5px; line-height:1.25; }
+.chip.g { background: var(--chip2); border-color: var(--chip2); }
+.code { background: var(--chip2); border-radius: 8px; padding: 9px; text-align:center; font-family: ui-monospace, Menlo, monospace; font-size: 14px; font-weight:600; }
+.icons { display:flex; justify-content:center; align-items:center; gap: 6px; color: var(--navy); padding: 6px 0; }
+.icons .ms { font-size: 40px; color: var(--navy); }
+.icons .ms.s { font-size: 20px; color: var(--muted); }
+.bl { display:grid; gap: 6px; }
+.bl .chip::before { content:"•"; margin-right: 8px; }
+.bl .chip .en-i, .ck .chip .en-i { font-size: 12px; }
+.tf { display:grid; grid-template-columns: minmax(0,1fr) 30px minmax(0,auto); align-items:center; gap: 0; }
+.tf .stk { display:grid; gap: 6px; }
+.tf .br { align-self: stretch; margin: 12px 0; border: 1.6px solid var(--line); border-left: 0; border-radius: 0 6px 6px 0; width: 12px; position:relative; }
+.tf .br::after { content:""; position:absolute; left: 12px; top: calc(50% - 1px); width: 16px; border-top: 1.6px solid var(--line); }
+.tf .ar { text-align:center; color: var(--line); font-size: 18px; }
+.tf .res { background: var(--chip2); border-radius: 6px; padding: 6px 9px; font-size: 14px; font-weight:600; }
+.ck { display:grid; gap: 6px; }
+.ck .chip { display:flex; gap: 8px; align-items:center; }
+.ck .chip .ms { color: var(--ok); font-size: 20px; }
+.pf { display:grid; grid-template-columns: auto 24px 1fr; gap: 6px 4px; align-items:center; }
+.pf .p { background: var(--ok-f); border-radius: 6px; padding: 6px 12px; font-weight:600; text-align:center; }
+.pf .f { background: var(--bad-f); border-radius: 6px; padding: 6px 12px; font-weight:600; text-align:center; }
+.pf .ar { text-align:center; }
+.opt { display:grid; grid-template-columns: 64px 1fr; gap: 10px; align-items:center; background: var(--chip); border:1.2px solid var(--edge); border-radius: 8px; padding: 8px; }
+.opt h4 { font-size: 15px; font-weight:700; } .opt h4 .en { display:inline; font-size: 12.5px; margin-left: 4px; }
+.opt p { font-size: 13px; line-height:1.25; } .opt p .en { font-size: 11.5px; }
+.mini { border:1.2px solid var(--edge); border-radius: 4px; background: #ffffff; min-height: 40px; display:grid; place-items:center; font-size: 12px; font-weight:600; }
+.mini.strike { background: linear-gradient(transparent 46%, var(--line) 46%, var(--line) 50%, transparent 50%), #e9edf3; }
+.ffill { display:grid; grid-template-columns: 1fr 1fr; gap: 2px; font-size: 12px; text-align:center; }
+.ffill span { border:1px solid var(--edge); background:#ffffff; }
+.ffill span.e { color: var(--muted); }
+.box { background: #ffffff; border: 1.2px solid var(--edge); border-radius: 8px; padding: 8px; display:grid; gap: 4px; justify-items:center; text-align:center; font-size: 13px; }
+.box b { font-size: 14px; }
+.box svg { width: 100%; height: 70px; }
+.split { display:flex; justify-content:center; gap: 6px; flex-wrap:wrap; }
+.split .chip { background: var(--chip2); border-color: var(--chip2); font-size: 12.5px; }
+.log { display:grid; grid-template-columns: 44px 1fr; gap: 8px; align-items:center; background:#ffffff; border:1.2px solid var(--edge); border-radius:8px; padding: 10px; }
+.log .ms { font-size: 38px; color: var(--navy); }
+.log b { display:block; text-align:center; font-size: 14.5px; margin-bottom: 4px; }
+.log ul.b { font-size: 13.5px; margin: 0; }
+.log ul.b .en-i { font-size: 12px; }
+.pill2 { background: var(--chip2); border-radius: 8px; padding: 7px; text-align:center; font-weight:700; font-size: 14.5px; }
+.pill2 .en-i { font-weight: 500; font-size: 12.5px; }
+.top { grid-row: 1; } .bot { grid-row: 3; }
+.pipe { grid-row: 2; grid-column: 1 / -1; position:relative; aspect-ratio: 1080 / 190; }
+.pipe svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.pipe .c { position:absolute; transform: translate(-50%,-50%); width: 6%; aspect-ratio:1; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: clamp(12px,1.8vw,21px); }
+.pipe .lb { position:absolute; transform: translateX(-50%); font-size: clamp(10px,1.35vw,16px); text-align:center; line-height:1.15; white-space:nowrap; }
+.pipe .lb .en { font-size: .78em; }
+.pipe .src { position:absolute; font-size: clamp(9px,1.15vw,13.5px); font-weight:600; transform: translateY(-50%); }
+.pipe .ic { position:absolute; transform: translate(-50%,-50%); width: 6.6%; aspect-ratio:1; border-radius:50%; background:#ffffff; border: 2px solid var(--line); display:grid; place-items:center; }
+.pipe .ic .ms { font-size: clamp(18px,2.4vw,30px); color: var(--navy); }
+.credit { margin-top: 6px; }
+/* Medallion add-on (our interpretation, not in the source): three layer zones left→right,
+   Bronze (raw) → transform band (steps 01–06) → gate 07 → Silver (clean) → Gold (business), 08 Document spans all. */
+.med { display:grid; gap: 12px; margin-top: 10px; }
+.med h2 { text-align:center; font-size: 26px; font-weight:800; color: var(--navy); line-height:1.2; }
+.med h2 .en { color: var(--ink); font-size: 15px; font-weight:600; }
+.med .note { text-align:center; font-size: 13.5px; color: var(--muted); }
+.lanes { display:grid; grid-template-columns: minmax(0,1fr) 26px minmax(0,2.3fr) 26px minmax(0,1fr) 26px minmax(0,1fr); align-items:stretch; }
+.zone { border: 2px solid var(--z); background: var(--zf); border-radius: 10px; padding: 10px 12px 12px; display:grid; gap: 7px; align-content:start; }
+.zone .zh { background: var(--z); color:#ffffff; border-radius: 7px; padding: 5px 10px; font-weight:800; font-size: 17px; text-align:center; line-height:1.15; }
+.zone .zh .en { color:#ffffff; font-size: 12px; font-weight:600; }
+.zone p { font-size: 13.5px; line-height:1.35; }
+.zone p .en { font-size: 12px; }
+.zone .ex { background:#ffffff; border:1.2px dashed var(--z); border-radius: 7px; padding: 6px 8px; font-size: 12.5px; }
+.zone .ex b { color: var(--z); }
+.kbz { --z:#b26a00; --zf:#fbf1e1; } .ksv { --z:#55595f; --zf:#f4f4f5; } .kgd { --z:#121212; --zf:#efefef; } .ktr { --z:#121212; --zf:#ffffff; }
+.zone.ktr { border-style: dashed; }
+.steps6 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.st { display:grid; grid-template-columns: 30px 1fr; gap: 6px; align-items:center; background:#ffffff; border:1.2px solid var(--edge); border-radius: 7px; padding: 5px 6px; font-size: 13px; line-height:1.2; }
+.st .en { font-size: 11px; }
+.st i { font-style:normal; width: 28px; height: 28px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 12.5px; }
+.gate { display:flex; gap: 8px; align-items:center; justify-content:center; background:#ffffff; border: 2px solid var(--navy); border-radius: 8px; padding: 6px 8px; font-size: 13.5px; font-weight:700; }
+.gate i { font-style:normal; width: 28px; height: 28px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 12.5px; }
+.gate .en-i { font-weight:500; font-size: 12px; }
+.arw { display:grid; place-items:center; color: var(--line); font-size: 22px; font-weight:700; }
+.docbar { display:grid; grid-template-columns: auto 1fr; gap: 12px; align-items:center; background: var(--navy); color:#ffffff; border-radius: 10px; padding: 10px 14px; }
+.docbar i { font-style:normal; width: 34px; height: 34px; border-radius:50%; background:#ffffff; color: var(--navy); display:grid; place-items:center; font-weight:800; }
+.docbar p { font-size: 14px; line-height:1.35; } .docbar p .en { color:#ffffff; font-size: 12.5px; }
+.docbar b { font-size: 15.5px; }
+@media (max-width: 900px) {
+  .lanes { grid-template-columns: minmax(0,1fr); }
+  .arw { font-size: 0; height: 28px; } .arw::after { content:"↓"; font-size: 22px; }
+  .steps6 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+/* Step-08 sample: run record + cleaning log table + lineage line (illustrative data). */
+.s8 { display:grid; gap: 10px; background:#ffffff; border: 1.5px solid var(--edge); border-radius: 10px; padding: 14px; }
+.s8 h3 { font-size: 20px; font-weight:800; color: var(--navy); }
+.s8 h3 .en { font-size: 13px; color: var(--muted); font-weight:600; }
+.s8 .run { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.s8 .run div { background: var(--chip2); border-radius: 7px; padding: 6px 8px; font-size: 13px; line-height:1.25; }
+.s8 .run b { display:block; font-size: 15px; }
+.s8 .run .en { font-size: 11px; }
+.tbw { overflow-x: auto; }
+.s8 table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 760px; }
+.s8 th { background: var(--navy); color:#ffffff; text-align:left; padding: 6px 8px; font-weight:700; line-height:1.2; }
+.s8 th .en { color:#ffffff; font-size: 11px; }
+.s8 td { border-bottom: 1px solid var(--edge); padding: 6px 8px; vertical-align: top; line-height:1.3; }
+.s8 td i { font-style:normal; display:inline-grid; place-items:center; width: 24px; height: 24px; border-radius:50%; background: var(--navy); color:#ffffff; font-weight:800; font-size: 11.5px; }
+.s8 code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--chip2); border-radius: 4px; padding: 0 4px; }
+.s8 td.n { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; }
+.s8 .pass { color: var(--ok); font-weight:700; }
+.lin { display:flex; flex-wrap:wrap; gap: 6px; align-items:center; font-size: 13px; }
+.lin span.nd { border: 1.5px solid var(--navy); border-radius: 7px; padding: 4px 8px; background:#ffffff; }
+.lin span.nd b { display:block; font-size: 11px; color: var(--muted); }
+.lin .ar { color: var(--line); font-weight:700; }
+@media (max-width: 900px) { .s8 .run { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+/* AI-agent-ready add-on (our interpretation): three groups, 11 items, each with layer badge and failure line; start-here strip. */
+.rdy { display:grid; gap: 12px; margin-top: 6px; }
+.rdy h2 { text-align:center; font-size: 26px; font-weight:800; color: var(--navy); line-height:1.2; }
+.rdy h2 .en { color: var(--ink); font-size: 15px; font-weight:600; }
+.rdy .note { text-align:center; font-size: 13.5px; color: var(--muted); }
+.grp3 { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.grp { background: var(--card); border:1.5px solid var(--edge); border-radius: 10px; overflow:hidden; display:flex; flex-direction:column; }
+.grp .gh { background: var(--navy); color:#ffffff; padding: 8px 12px; display:flex; gap: 8px; align-items:center; }
+.grp .gh .ms { font-size: 26px; color:#ffffff; }
+.grp .gh b { font-size: 17px; line-height:1.15; } .grp .gh .en { color:#ffffff; font-size: 12px; }
+.grp ol { list-style:none; margin:0; padding: 10px; display:grid; gap: 8px; }
+.grp li { background:#ffffff; border:1.2px solid var(--edge); border-radius: 8px; padding: 7px 9px; display:grid; gap: 3px; }
+.grp li .t { display:flex; gap: 7px; align-items:center; font-weight:700; font-size: 14px; line-height:1.2; }
+.grp li .t i { font-style:normal; flex:none; width: 24px; height: 24px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-size: 11.5px; font-weight:800; }
+.grp li .t .en-i { font-weight:500; font-size: 12px; }
+.grp li .ly { margin-left:auto; flex:none; font-size: 11px; font-weight:700; border-radius: 999px; padding: 1px 8px; background: var(--chip2); color: var(--ink); white-space:nowrap; }
+.grp li .x { font-size: 12.5px; color: var(--muted); line-height:1.3; }
+.grp li .x b { color: var(--bad); font-weight:700; }
+.grp li.go { border: 2px solid var(--navy); }
+.start { display:grid; grid-template-columns: auto 1fr; gap: 12px; align-items:center; background: var(--navy); color:#ffffff; border-radius: 10px; padding: 10px 14px; }
+.start .ms { font-size: 30px; color:#ffffff; }
+.start p { font-size: 14px; line-height:1.4; } .start p .en { color:#ffffff; font-size: 12.5px; }
+.start b { font-size: 15.5px; }
+@media (max-width: 900px) { .grp3 { grid-template-columns: minmax(0,1fr); } }
+/* Analytics-engineering add-on (from a second source, Lorenzo Rosa): six skills as a ledger, each tied to the cleaning steps it extends; four-question strip; start strip. */
+.ae { display:grid; gap: 12px; margin-top: 6px; }
+.ae h2 { text-align:center; font-size: 26px; font-weight:800; color: var(--navy); line-height:1.2; }
+.ae h2 .en { color: var(--ink); font-size: 15px; font-weight:600; }
+.ae .note { text-align:center; font-size: 13.5px; color: var(--muted); }
+.aeled { background: var(--card); border:1.5px solid var(--edge); border-radius: 10px; overflow:hidden; }
+.aerow { display:grid; grid-template-columns: 44px minmax(0,1.25fr) minmax(0,.8fr) minmax(0,2fr); gap: 12px; align-items:start; padding: 10px 14px; border-top: 1px solid var(--edge); background:#ffffff; }
+.aerow.hd { background: var(--navy); color:#ffffff; border-top:0; font-weight:700; font-size: 13px; padding: 8px 14px; }
+.aerow.hd .en { color:#ffffff; font-size: 11px; }
+.aerow .k { font-style:normal; width: 32px; height: 32px; border-radius:50%; background: var(--navy); color:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 14px; }
+.aerow .sk b { font-size: 15.5px; line-height:1.2; display:block; } .aerow .sk .en { font-size: 12px; }
+.aerow .sk p { font-size: 13px; color: var(--muted); line-height:1.3; margin-top: 3px; }
+.aerow .from { display:flex; flex-wrap:wrap; gap: 4px; }
+.aerow .from i { font-style:normal; width: 26px; height: 26px; border-radius:50%; border: 1.5px solid var(--navy); color: var(--navy); background:#ffffff; display:grid; place-items:center; font-weight:800; font-size: 11.5px; }
+.aerow .from span { font-size: 11.5px; font-weight:700; border-radius:999px; padding: 3px 8px; background: var(--chip2); }
+.aerow .ex { font-size: 13.5px; line-height:1.35; } .aerow .ex b { color: var(--navy); }
+.aerow .ex code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--chip2); border-radius: 4px; padding: 0 4px; }
+.aerow.go { box-shadow: inset 4px 0 0 var(--bad); }
+.q4 { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.q4 div { background:#ffffff; border:1.5px solid var(--edge); border-radius: 10px; padding: 9px 11px; display:grid; gap: 3px; }
+.q4 .qq { font-weight:800; font-size: 15px; color: var(--navy); } .q4 .qq .en { font-size: 11.5px; color: var(--muted); font-weight:600; }
+.q4 p { font-size: 13px; line-height:1.3; }
+@media (max-width: 900px) {
+  .aerow { grid-template-columns: 36px minmax(0,1fr); }
+  .aerow.hd { display:none; }
+  .aerow .from, .aerow .ex { grid-column: 2; }
+  .q4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 520px) { .q4 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 900px) {
+  .board { grid-template-columns: minmax(0,1fr); row-gap: 16px; }
+  .pipe { display:none; }
+  .top, .bot { grid-row: auto; }
+  .o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}.o8{order:8}
+}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.pipe .c { background:#d7262e } .card .hd .n { color:#ffffff } .st i, .gate i { background:#d7262e } .docbar i { color:#d7262e } .s8 td i { background:#d7262e } .s8 .pass { color:#121212 } .grp li.go { border-color:#d7262e } .grp li.go .t i { background:#d7262e } .grp li .x b { color:#d7262e } .aerow .k { background:#d7262e } .aerow .from i { border-color:#d7262e; color:#d7262e }
+</style>
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hero">
+  <h1><b>ล้างข้อมูล,</b> ทีละขั้น<span class="en">Data Cleaning, Step by Step</span></h1>
+  <span class="au"><span class="ms" aria-hidden="true">account_circle</span>Sohan Sethi · @sohansethi</span>
+</header>
+
+<div class="board">
+  <!-- 01 -->
+  <section class="card top o1">
+    <div class="hd"><span class="n">01</span><h2>สำรวจข้อมูล<span class="en">Profile the Data</span></h2></div>
+    <div class="bd">
+      <div class="icons" aria-hidden="true"><span class="ms">database</span><span class="ms s">arrow_forward</span><span class="ms">frame_inspect</span><span class="ms s">arrow_forward</span><span class="ms">bar_chart</span></div>
+      <p class="lead">สแกนก่อนแตะ<span class="en">Scan it before you touch it</span></p>
+      <div class="bl">
+        <p class="chip">แถว × คอลัมน์ <span class="en-i">· Rows × Columns</span></p>
+        <p class="chip">ชนิดข้อมูลแต่ละคอลัมน์ <span class="en-i">· Data type of each column</span></p>
+        <p class="chip">% ค่าว่างต่อคอลัมน์ <span class="en-i">· Missing % per column</span></p>
+        <p class="chip">ค่าที่ไม่ซ้ำ <span class="en-i">· Unique values</span></p>
+        <p class="chip">ช่วงต่ำสุด / สูงสุด <span class="en-i">· Min / Max ranges</span></p>
+      </div>
+      <p class="code">df.info() · df.describe()</p>
+    </div>
+  </section>
+  <!-- 03 -->
+  <section class="card top o3">
+    <div class="hd"><span class="n">03</span><h2>ทำให้เป็นมาตรฐาน<span class="en">Standardize</span></h2></div>
+    <div class="bd">
+      <div class="tf"><p class="chip">" new YORK "</p><span class="ar">→</span><p class="res">New York</p></div>
+      <p class="cap">ตัดช่องว่าง + แก้ตัวพิมพ์<span class="en">Trim spaces + fix case</span></p>
+      <div class="tf"><div class="stk"><p class="chip">NY</p><p class="chip">N.Y.</p><p class="chip">new york</p></div><span class="br" aria-hidden="true"></span><p class="res">New York</p></div>
+      <p class="cap">หนึ่งชื่อต่อหนึ่งหมวด<span class="en">One label per category</span></p>
+      <div class="tf"><div class="stk"><p class="chip">4-Mar-25</p><p class="chip">March 4 2025</p></div><span class="br" aria-hidden="true"></span><p class="res">2025-03-04</p></div>
+      <p class="cap">รูปแบบวันที่เดียว<span class="en">One date format</span></p>
+      <div class="tf"><p class="chip">5 lbs</p><span class="ar">→</span><p class="res">2.27 kg</p></div>
+      <p class="cap">หน่วยเดียวทุกที่<span class="en">One unit everywhere</span></p>
+    </div>
+  </section>
+  <!-- 05 -->
+  <section class="card top o5">
+    <div class="hd"><span class="n">05</span><h2>ข้อมูลซ้ำ<span class="en">Duplicates</span></h2></div>
+    <div class="bd">
+      <p class="lead">ตกลงก่อนว่าอะไรทำให้แถวไม่ซ้ำ<span class="en">Decide what makes a row unique</span></p>
+      <div class="tf"><div class="stk"><p class="chip">101 · Ana · 50</p><p class="chip">101 · Ana · 50</p></div><span class="br" aria-hidden="true"></span><p class="res">101 · Ana · 50</p></div>
+      <p class="cap">ซ้ำตรงตัว → เก็บหนึ่ง<span class="en">Exact copies → Keep one</span></p>
+      <div class="tf"><div class="stk"><p class="chip">Jon Smith</p><p class="chip">John Smith</p></div><span class="br" aria-hidden="true"></span><p class="res">John Smith</p></div>
+      <p class="cap">ซ้ำแบบใกล้เคียง (fuzzy match)<span class="en">Near-duplicates (fuzzy match)</span></p>
+      <div class="tf"><div class="stk"><p class="chip">ID 7 · Jan</p><p class="chip">ID 7 · Mar</p></div><span class="br" aria-hidden="true"></span><p class="res">ID 7 · Mar</p></div>
+      <p class="cap">ID เดียวกัน? เก็บล่าสุด<span class="en">Same ID? Keep the latest</span></p>
+      <p class="code">df.duplicated().sum()</p>
+    </div>
+  </section>
+  <!-- 07 -->
+  <section class="card top o7">
+    <div class="hd"><span class="n">07</span><h2>ตรวจสอบ<span class="en">Validate</span></h2></div>
+    <div class="bd">
+      <div class="icons" aria-hidden="true"><span class="ms">verified_user</span></div>
+      <div class="ck">
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>จำนวนแถวตรงต้นทาง <span class="en-i">· Row count matches source</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>คอลัมน์คีย์ไม่มีค่าว่าง <span class="en-i">· No nulls in key columns</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>ID ไม่ซ้ำ <span class="en-i">· IDs are unique</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>ค่าอยู่ในช่วงที่ถูก <span class="en-i">· Values in a valid range</span></span></p>
+        <p class="chip"><span class="ms" aria-hidden="true">check_circle</span><span>ยอดรวมตรงต้นทาง <span class="en-i">· Totals match the source</span></span></p>
+      </div>
+      <div class="pf"><span class="p">ผ่าน · Pass</span><span class="ar">→</span><span class="chip">บันทึกข้อมูลสะอาด <span class="en-i">· Save clean data</span></span><span class="f">ไม่ผ่าน · Fail</span><span class="ar">→</span><span class="chip">แก้แล้วตรวจใหม่ <span class="en-i">· Fix &amp; re-check</span></span></div>
+    </div>
+  </section>
+
+  <div class="pipe" aria-hidden="true">
+    <svg viewBox="0 0 1080 190" preserveAspectRatio="none">
+      <path d="M62 30 L70 30 L70 160 L62 160 M62 95 L80 95" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M150 95 L1000 95" style="stroke:#121212;stroke-width:2.4;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M140 0 L140 30 L236 30 L236 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M407 0 L407 30 L430 30 L430 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M673 0 L673 30 L623 30 L623 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M938 0 L938 30 L817 30 L817 62" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M333 128 L333 165 L140 165 L140 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M527 128 L527 165 L407 165 L407 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M720 128 L720 165 L673 165 L673 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M914 128 L914 165 L938 165 L938 190" style="stroke:#121212;stroke-width:1.8;fill:none" vector-effect="non-scaling-stroke"/>
+      <path d="M990 89 L1002 95 L990 101 Z" style="fill:#121212"/>
+    </svg>
+    <span class="src" style="left:0.5%;top:15.8%">CSV</span><span class="src" style="left:0.5%;top:50%">Excel</span><span class="src" style="left:0.5%;top:84.2%">DB</span>
+    <span class="ic" style="left:10.6%;top:50%"><span class="ms">database</span></span>
+    <span class="lb" style="left:10.6%;top:72%">ข้อมูลดิบ<span class="en">Raw Data</span></span>
+    <span class="c" style="left:21.85%;top:50%">01</span><span class="c" style="left:30.83%;top:50%">02</span><span class="c" style="left:39.81%;top:50%">03</span><span class="c" style="left:48.80%;top:50%">04</span>
+    <span class="c" style="left:57.69%;top:50%">05</span><span class="c" style="left:66.67%;top:50%">06</span><span class="c" style="left:75.65%;top:50%">07</span><span class="c" style="left:84.63%;top:50%">08</span>
+    <span class="lb" style="left:30.83%;top:2%">ชนิดข้อมูล<span class="en">Data Types</span></span><span class="lb" style="left:48.80%;top:2%">ค่าว่าง<span class="en">Missing</span></span><span class="lb" style="left:66.67%;top:2%">ค่าผิดปกติ<span class="en">Outliers</span></span><span class="lb" style="left:84.63%;top:2%">บันทึก<span class="en">Document</span></span>
+    <span class="lb" style="left:21.85%;top:72%">สำรวจ<span class="en">Profile</span></span><span class="lb" style="left:39.81%;top:72%">มาตรฐาน<span class="en">Standardize</span></span><span class="lb" style="left:57.69%;top:72%">ข้อมูลซ้ำ<span class="en">Duplicates</span></span><span class="lb" style="left:75.65%;top:72%">ตรวจสอบ<span class="en">Validate</span></span>
+    <span class="ic" style="left:95.6%;top:50%"><span class="ms">verified</span></span>
+    <span class="lb" style="left:95.6%;top:72%">ข้อมูลสะอาด<span class="en">Clean Data</span></span>
+  </div>
+
+  <!-- 02 -->
+  <section class="card bot o2">
+    <div class="hd"><span class="n">02</span><h2>แก้ชนิดข้อมูล<span class="en">Fix Data Types</span></h2></div>
+    <div class="bd">
+      <div class="tf"><p class="chip">"1,200"</p><span class="ar">→</span><p class="res">1200</p></div>
+      <p class="cap">ข้อความ → ตัวเลข<span class="en">Text → Number</span></p>
+      <div class="tf"><p class="chip">"2025-03-04"</p><span class="ar">→</span><p class="res"><span class="ms" aria-hidden="true" style="font-size:22px">calendar_month</span> Date</p></div>
+      <p class="cap">ข้อความ → วันที่จริง<span class="en">Text → Real date</span></p>
+      <div class="tf"><p class="chip">Full Name</p><span class="ar">→</span><p class="res">First · Last</p></div>
+      <p class="cap">แยกหนึ่งคอลัมน์เป็นสอง<span class="en">Split one column into two</span></p>
+      <div class="tf"><p class="chip">"Cust ID "</p><span class="ar">→</span><p class="res">customer_id</p></div>
+      <p class="cap">ทำชื่อคอลัมน์ให้สะอาด<span class="en">Clean column names</span></p>
+    </div>
+  </section>
+  <!-- 04 -->
+  <section class="card bot o4">
+    <div class="hd"><span class="n">04</span><h2>ค่าว่าง<span class="en">Missing Values</span></h2></div>
+    <div class="bd">
+      <p class="lead">ถามก่อน: ทำไมมันว่าง?<span class="en">First ask: why is it missing?</span></p>
+      <div class="opt"><span class="mini strike"></span><div><h4>ลบแถว<span class="en">Drop the row</span></h4><p>แถวน้อย ช่องว่างแบบสุ่ม<span class="en">Few rows, random gaps</span></p></div></div>
+      <div class="opt"><span class="mini">? → 42</span><div><h4>เติมค่า<span class="en">Fill a value</span></h4><p>ค่าเฉลี่ย / มัธยฐาน / ฐานนิยม<span class="en">Mean / median / mode</span></p></div></div>
+      <div class="opt"><span class="ffill"><span>10</span><span>10</span><span class="e">·</span><span>10</span><span class="e">·</span><span>10</span></span><div><h4>เติมจากค่าก่อนหน้า<span class="en">Forward-fill</span></h4><p>ช่องว่างในอนุกรมเวลา<span class="en">Time-series gaps</span></p></div></div>
+      <div class="opt"><span class="mini">is_missing = 1</span><div><h4>ติดธง<span class="en">Flag it</span></h4><p>เพิ่มคอลัมน์ is_missing<span class="en">Add an is_missing column</span></p></div></div>
+    </div>
+  </section>
+  <!-- 06 -->
+  <section class="card bot o6">
+    <div class="hd"><span class="n">06</span><h2>ค่าผิดปกติ<span class="en">Outliers</span></h2></div>
+    <div class="bd">
+      <div class="box">
+        <svg viewBox="0 0 200 40" aria-hidden="true"><path d="M10 20 L50 20 M10 12 L10 28 M150 20 L180 20 M180 12 L180 28" style="stroke:#121212;stroke-width:2;fill:none"/><rect x="50" y="8" width="100" height="24" rx="4" style="fill:#efefef;stroke:#121212;stroke-width:1.5"/><path d="M95 8 L95 32" style="stroke:#121212;stroke-width:1.5"/><circle cx="190" cy="20" r="3.5" style="fill:#d7262e"/><circle cx="197" cy="20" r="3.5" style="fill:#d7262e"/></svg>
+        <b>กฎ IQR · IQR rule:</b>
+        <span>ต่ำกว่า Q1 − 1.5 × IQR หรือสูงกว่า Q3 + 1.5 × IQR<br><span class="en-i">Below Q1 − 1.5 × IQR · Or above Q3 + 1.5 × IQR</span></span>
+      </div>
+      <div class="box">
+        <svg viewBox="0 0 200 60" aria-hidden="true"><path d="M10 54 C60 54 70 6 100 6 C130 6 140 54 190 54" style="stroke:#121212;stroke-width:2;fill:none"/><path d="M6 55 L194 55" style="stroke:#121212;stroke-width:1.5"/><circle cx="14" cy="54" r="4" style="fill:#d7262e"/><circle cx="186" cy="54" r="4" style="fill:#d7262e"/></svg>
+        <b>Z-score: |z| &gt; 3</b>
+      </div>
+      <div class="box"><b>ผิดจริง หรือเกิดจริง?<span class="en-i"> · Error or real?</span></b>
+        <div class="split"><span class="chip">แก้ · Fix it</span><span class="chip">ตัดเพดาน · Cap it</span><span class="chip">เก็บ + หมายเหตุ · Keep + note</span></div></div>
+      <p class="cap" style="font-style:normal;font-weight:600">อย่าลบโดยไม่ดู<span class="en">Never delete blindly.</span></p>
+    </div>
+  </section>
+  <!-- 08 -->
+  <section class="card bot o8">
+    <div class="hd"><span class="n">08</span><h2>บันทึกทุกอย่าง<span class="en">Document It</span></h2></div>
+    <div class="bd">
+      <div class="icons" aria-hidden="true"><span class="ms">description</span><span class="ms s">arrow_forward</span><span class="ms">manage_accounts</span><span class="ms s">arrow_forward</span><span class="ms">database</span></div>
+      <p class="lead">ห้ามแก้ไฟล์ดิบ<span class="en">Never edit the raw file.</span></p>
+      <div class="log"><span class="ms" aria-hidden="true">checklist</span><div><b>บันทึกการล้าง · Cleaning log</b><ul class="b"><li>เปลี่ยนอะไร <span class="en-i">· What changed</span></li><li>เปลี่ยนเพราะอะไร <span class="en-i">· Why it changed</span></li><li>กระทบกี่แถว <span class="en-i">· Rows affected</span></li></ul></div></div>
+      <p class="pill2">เก็บเป็นสคริปต์ <span class="en-i">· Save it as a script</span></p>
+      <p class="lead" style="font-size:14px">รันซ้ำกับข้อมูลเดือนหน้าได้ในไม่กี่วินาที ไม่ใช่หลายชั่วโมง<span class="en">Re-run it on next month's data in seconds, not hours.</span></p>
+    </div>
+  </section>
+</div>
+<section class="med">
+  <h2>แปดขั้นนี้อยู่ตรงไหนใน Bronze · Silver · Gold<span class="en">Where the eight steps sit in a medallion architecture</span></h2>
+  <p class="note"><span class="tag">ตีความเพิ่ม</span> ส่วนนี้ไม่อยู่ในภาพต้นฉบับ · ตัวอย่างร้านยาเป็นตัวอย่างสมมติ</p>
+  <div class="lanes">
+    <div class="zone kbz">
+      <p class="zh">Bronze<span class="en">ข้อมูลดิบ · Raw</span></p>
+      <p>เก็บตามที่ได้มาจาก CSV · Excel · DB ไม่แก้อะไร<span class="en">Land data as it arrives; never edit it.</span></p>
+      <p><b>ห้ามแก้ไฟล์ดิบ</b> เพื่อย้อนกลับมารันใหม่ได้เมื่อกฎการล้างผิด<span class="en">Raw stays raw so you can re-run.</span></p>
+      <p class="ex"><b>ร้านยา:</b> "กทม." "Bangkok" และ "1,200" ยังปนกันอยู่</p>
+    </div>
+    <span class="arw" aria-hidden="true">→</span>
+    <div class="zone ktr">
+      <p class="zh">ล้างจาก Bronze ไป Silver<span class="en">Bronze → Silver: clean and conform</span></p>
+      <div class="steps6">
+        <p class="st"><i>01</i><span>สำรวจ<span class="en">Profile</span></span></p>
+        <p class="st"><i>02</i><span>แก้ชนิดข้อมูล<span class="en">Data Types</span></span></p>
+        <p class="st"><i>03</i><span>ทำให้เป็นมาตรฐาน<span class="en">Standardize</span></span></p>
+        <p class="st"><i>04</i><span>ค่าว่าง<span class="en">Missing</span></span></p>
+        <p class="st"><i>05</i><span>ข้อมูลซ้ำ<span class="en">Duplicates</span></span></p>
+        <p class="st"><i>06</i><span>ค่าผิดปกติ<span class="en">Outliers</span></span></p>
+      </div>
+      <p class="gate"><i>07</i><span>ประตูคุณภาพ: ไม่ผ่าน ไม่เข้า Silver <span class="en-i">· Validate is the gate</span></span></p>
+      <p class="ex"><b>ร้านยา:</b> รวมชื่อจังหวัด แปลงยอดเป็นตัวเลข รวมรหัสลูกค้าซ้ำ ติดธงบิล 9 ล้าน และยอดรวมต้องตรงระบบบัญชี</p>
+    </div>
+    <span class="arw" aria-hidden="true">→</span>
+    <div class="zone ksv">
+      <p class="zh">Silver<span class="en">ข้อมูลสะอาด · Clean Data</span></p>
+      <p>ชุดเดียวที่ทุกทีมใช้ร่วมกัน ล้างครั้งเดียว ตัวเลขตรงกัน<span class="en">One trusted, shared version.</span></p>
+      <p class="ex"><b>ร้านยา:</b> ตารางขายรายบิลที่ชื่อ หน่วย และรหัสลูกค้าเป็นแบบเดียว</p>
+    </div>
+    <span class="arw" aria-hidden="true">→</span>
+    <div class="zone kgd">
+      <p class="zh">Gold<span class="en">พร้อมใช้ทางธุรกิจ · Business-ready</span></p>
+      <p>รวมยอดตามคำถามธุรกิจ ส่งให้ dashboard และโมเดล<span class="en">Aggregates for dashboards and ML.</span></p>
+      <p class="ex"><b>ร้านยา:</b> ยอดขายรายสาขารายเดือน</p>
+      <p style="font-size:12px"><span class="tag">ไม่อยู่ในภาพต้นฉบับ</span></p>
+    </div>
+  </div>
+  <div class="docbar"><i>08</i><p><b>บันทึกทุกอย่าง คลุมทุกชั้น</b> · สคริปต์กลายเป็น pipeline ที่รันซ้ำได้ บันทึกการล้างกลายเป็น lineage ที่บอกว่าข้อมูลมาจากไหน ถูกแก้อะไร<span class="en">Document spans every layer: the script becomes the pipeline, the cleaning log becomes lineage.</span></p></div>
+</section>
+<section class="s8">
+  <h3>ตัวอย่างข้อ 08: บันทึกการล้างของร้านยา <span class="tag">ตัวอย่างสมมติ</span><span class="en">Step 08 example: one month's cleaning log (illustrative data)</span></h3>
+  <div class="run">
+    <div>รอบที่รัน<span class="en">Run</span><b>2026-11-01</b></div>
+    <div>ต้นทาง (Bronze)<span class="en">Source</span><b>pos_sales_2026-10.csv</b></div>
+    <div>สคริปต์<span class="en">Script</span><b>clean_sales.py v1.3</b></div>
+    <div>แถวเข้า → ออก<span class="en">Rows in → out</span><b>120,540 → 120,454</b></div>
+    <div>ผลตรวจข้อ 07<span class="en">Validation</span><b class="pass">ผ่าน · Pass</b></div>
+  </div>
+  <div class="tbw"><table>
+    <thead><tr><th>ขั้น<span class="en">Step</span></th><th>คอลัมน์<span class="en">Column</span></th><th>เปลี่ยนอะไร<span class="en">What changed</span></th><th>เปลี่ยนเพราะอะไร<span class="en">Why it changed</span></th><th>แถวที่กระทบ<span class="en">Rows affected</span></th></tr></thead>
+    <tbody>
+      <tr><td><i>02</i></td><td><code>amount</code></td><td>"1,200" → 1200</td><td>ยอดเป็นข้อความ จึงไม่ถูกบวก</td><td class="n">1,248</td></tr>
+      <tr><td><i>03</i></td><td><code>province</code></td><td>กทม. · Bangkok · กรุงเทพ → กรุงเทพมหานคร</td><td>ใช้รายชื่อจังหวัดมาตรฐานชุดเดียว</td><td class="n">312</td></tr>
+      <tr><td><i>04</i></td><td><code>member_id</code></td><td>ค่าว่าง → <code>is_missing = 1</code></td><td>ผู้ซื้อไม่ใช่สมาชิก ไม่ควรเดารหัส</td><td class="n">5,402</td></tr>
+      <tr><td><i>05</i></td><td><code>customer_id</code></td><td>ลบแถวซ้ำตรงตัว · รวม C-1023 กับ C-8871</td><td>ส่งไฟล์ซ้ำจากสาขา · เบอร์โทรและวันเกิดตรงกัน</td><td class="n">86</td></tr>
+      <tr><td><i>06</i></td><td><code>amount</code></td><td>บิล B-55120 ยอด 9,000,000 → ติดธงรอตรวจ ไม่ลบ</td><td>เกินเกณฑ์ IQR ให้ฝ่ายขายยืนยันว่าพิมพ์ผิดหรือขายจริง</td><td class="n">1</td></tr>
+      <tr><td><i>07</i></td><td>ยอดรวม</td><td>18,452,300 บาท ตรงระบบบัญชี</td><td>ตรวจยอดรวมกับต้นทาง</td><td class="n">—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="lin"><span class="nd"><b>Bronze</b>pos_sales_2026-10.csv</span><span class="ar">→</span><span class="nd"><b>สคริปต์ · Script</b>clean_sales.py v1.3</span><span class="ar">→</span><span class="nd"><b>Silver</b>silver.sales</span><span class="ar">→</span><span class="nd"><b>Gold</b>gold.sales_branch_month</span><span style="color:var(--muted)">· lineage: ย้อนดูได้ว่าตัวเลขใน dashboard มาจากไฟล์ไหนและผ่านการแก้อะไร</span></div>
+</section>
+<section class="rdy">
+  <h2>สะอาดแล้ว ต้องมีอะไรเพิ่ม ให้พร้อมสำหรับ AI agent<span class="en">Clean is not enough: what makes data ready for an AI agent</span></h2>
+  <p class="note"><span class="tag">ตีความเพิ่ม</span> ไม่อยู่ในภาพต้นฉบับ · agent อ่านชื่อตามตัวอักษรและไม่ถามกลับ จึงต้องรู้ความหมาย เข้าถึงอย่างปลอดภัย และพิสูจน์ได้ · ตัวอย่างร้านยาเป็นตัวอย่างสมมติ</p>
+  <div class="grp3">
+    <div class="grp"><p class="gh"><span class="ms" aria-hidden="true">menu_book</span><span><b>รู้ความหมาย</b><span class="en">Understand it</span></span></p><ol><li class="go"><p class="t"><i>1</i><span>นิยามธุรกิจ <span class="en-i">· Business definitions</span></span><span class="ly">Gold</span></p><p class="x"><b>ถ้าไม่มี:</b> นับยอดคืนสินค้าและ VAT รวมใน "ยอดขาย"</p></li><li><p class="t"><i>2</i><span>คำอธิบายที่เครื่องอ่านได้ <span class="en-i">· Metadata</span></span><span class="ly">Gold</span></p><p class="x"><b>ถ้าไม่มี:</b> ไม่รู้ว่าหนึ่งแถวคือหนึ่งบิลหรือหนึ่งรายการ จึงนับบิลเกิน</p></li><li><p class="t"><i>3</i><span>รหัสกลางตรงกันทุกระบบ <span class="en-i">· Master data IDs</span></span><span class="ly">Silver</span></p><p class="x"><b>ถ้าไม่มี:</b> สาขาเดียวถูกนับเป็นสองสาขา</p></li><li><p class="t"><i>9</i><span>เอกสารประกอบ <span class="en-i">· Documents for RAG</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> ตอบนโยบายคืนยาไม่ได้ หรือเดาเอง</p></li><li><p class="t"><i>10</i><span>เหตุผลของข้อยกเว้น <span class="en-i">· Decision traces</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> เห็นส่วนลด 30% แต่ไม่รู้ว่าอนุมัติเพราะอะไร</p></li></ol></div>
+    <div class="grp"><p class="gh"><span class="ms" aria-hidden="true">shield_person</span><span><b>เข้าถึงอย่างปลอดภัย</b><span class="en">Reach it safely</span></span></p><ol><li class="go"><p class="t"><i>5</i><span>สิทธิ์และข้อมูลส่วนบุคคล <span class="en-i">· Access + PII</span></span><span class="ly">Gold → agent</span></p><p class="x"><b>ถ้าไม่มี:</b> ผู้จัดการสาขา A เห็นยอดสาขา B หรือเห็นเบอร์โทรลูกค้า</p></li><li><p class="t"><i>6</i><span>ช่องทางเข้าถึงที่คุมได้ <span class="en-i">· Governed tools (API / MCP)</span></span><span class="ly">Gold → agent</span></p><p class="x"><b>ถ้าไม่มี:</b> ยิง SQL ใส่ตารางดิบ ช้า แพง หรือแก้ข้อมูลโดยไม่ตั้งใจ</p></li></ol></div>
+    <div class="grp"><p class="gh"><span class="ms" aria-hidden="true">fact_check</span><span><b>พิสูจน์ได้</b><span class="en">Trust and prove it</span></span></p><ol><li><p class="t"><i>4</i><span>ความสดของข้อมูล <span class="en-i">· Freshness + SLA</span></span><span class="ly">Gold</span></p><p class="x"><b>ถ้าไม่มี:</b> ตอบจากข้อมูลเมื่อวานซืนโดยไม่บอก</p></li><li><p class="t"><i>7</i><span>ธงคุณภาพที่มองเห็นได้ <span class="en-i">· Visible quality flags</span></span><span class="ly">Silver</span></p><p class="x"><b>ถ้าไม่มี:</b> ตัดหรือรวมบิลที่ติดธงเงียบ ๆ</p></li><li><p class="t"><i>8</i><span>ที่มาของทุกคำตอบ <span class="en-i">· Lineage per answer</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> ไม่มีใครตอบได้ว่าตัวเลขนี้มาจากไหน</p></li><li class="go"><p class="t"><i>11</i><span>ชุดคำถามทดสอบ <span class="en-i">· Golden questions</span></span><span class="ly">ทุกชั้น</span></p><p class="x"><b>ถ้าไม่มี:</b> ไม่รู้ว่า agent ตอบถูกกี่เปอร์เซ็นต์</p></li></ol></div>
+  </div>
+  <div class="start"><span class="ms" aria-hidden="true">flag</span><p><b>เริ่มสามข้อ: 1 นิยามธุรกิจ · 5 สิทธิ์และข้อมูลส่วนบุคคล · 11 ชุดคำถามทดสอบ</b> — ข้อ 1 ตัดคำตอบผิดที่พบบ่อยที่สุด ข้อ 5 ตัดความเสี่ยงที่แพงที่สุด ข้อ 11 ทำให้วัดได้ว่าดีขึ้นจริง<span class="en">Start with definitions, access, and a golden question set.</span></p></div>
+</section>
+<section class="ae">
+  <h2>ล้างครั้งเดียวยังไม่พอ ต้องให้ทุกคนเชื่อตัวเลขเดียวกันทุกเดือน<span class="en">From one-off cleaning to analytics engineering: six skills</span></h2>
+  <p class="note"><span class="tag">ต่อยอดจากอีกแหล่ง</span> หกทักษะจากคลิปของ Lorenzo Rosa (Lore So What) ไม่อยู่ในภาพต้นฉบับ · AI เขียน query ได้ในไม่กี่วินาที งานที่ยังต้องใช้คนคือทำให้ทั้งบริษัทเชื่อตัวเลขเดียว · ตัวอย่างร้านยาเป็นตัวอย่างสมมติ</p>
+  <div class="aeled">
+    <div class="aerow hd"><span></span><span>ทักษะ<span class="en">Skill</span></span><span>ต่อยอดจากขั้น<span class="en">Builds on</span></span><span>ในร้านยา<span class="en">In the pharmacy chain</span></span></div>
+    <div class="aerow go"><i class="k">1</i><div class="sk"><b>ตกลงความหมาย</b><span class="en">Agreed definition</span><p>คำเดียว ความหมายเดียว ทั้งบริษัท</p></div><div class="from"><i>03</i><span>มาตรฐานของ "ความหมาย"</span></div><p class="ex"><b>ร้านยา:</b> "ยอดขาย" รวม VAT ไหม หักคืนสินค้าไหม ใช้วันที่บิลหรือวันที่รับเงิน และใครรับรอง (definition check สี่ข้อ)</p></div>
+    <div class="aerow"><i class="k">2</i><div class="sk"><b>เขียนตรรกะไว้ที่เดียว</b><span class="en">Single model</span><p>ตรรกะของตัวเลขเขียนครั้งเดียว ทุก dashboard อ่านตารางเดียว</p></div><div class="from"><span>Silver → Gold</span></div><p class="ex"><b>ร้านยา:</b> ยอดขายรายสาขาเขียนครั้งเดียวใน <code>gold.sales_branch_month</code> ฝ่ายขาย บัญชี และผู้บริหารเห็นเลขเดียวกัน</p></div>
+    <div class="aerow"><i class="k">3</i><div class="sk"><b>ตรวจก่อนเชื่อ</b><span class="en">Test before trust</span><p>สี่การตรวจที่รันทุกครั้งที่สร้างตาราง</p></div><div class="from"><i>04</i><i>05</i><i>03</i><i>07</i></div><p class="ex"><b>ร้านยา:</b> ไม่ว่าง (<code>not_null</code>) · ไม่ซ้ำ (<code>unique</code>) · ค่าอยู่ในชุดที่คาด (<code>accepted_values</code>) · บิลทุกใบมีสาขาที่มีอยู่จริง (<code>relationships</code>)</p></div>
+    <div class="aerow"><i class="k">4</i><div class="sk"><b>ทิ้งร่องรอย</b><span class="en">Paper trail</span><p>ใครแก้อะไร · คอลัมน์หมายถึงอะไร · ตัวเลขมาจากไหน</p></div><div class="from"><i>08</i><span>Git + lineage</span></div><p class="ex"><b>ร้านยา:</b> AI ร่างคำอธิบายว่า "amount = ยอดขาย" คนแก้ให้ถูก: "ก่อนหักคืนสินค้า รวม VAT"</p></div>
+    <div class="aerow"><i class="k">5</i><div class="sk"><b>ให้ระบบรันเอง</b><span class="en">Pipeline that runs itself</span><p>โหลด → สร้าง model → ทดสอบ → อัปเดต dashboard ตามเวลา</p></div><div class="from"><i>08</i><span>สคริปต์ → ตั้งเวลา</span></div><p class="ex"><b>ร้านยา:</b> ทุกคืน <code>clean_sales.py</code> รันเอง ถ้าการตรวจไม่ผ่าน ตัวเลขจะไม่ขึ้น dashboard และมีแจ้งเตือน</p></div>
+    <div class="aerow go"><i class="k">6</i><div class="sk"><b>ออกแบบจากการตัดสินใจ</b><span class="en">Business layer</span><p>ตารางชั้นบนออกแบบด้วยสี่คำถามด้านล่าง</p></div><div class="from"><span>Gold</span></div><p class="ex"><b>ร้านยา:</b> ผู้จัดการเขตใช้ตัดสินใจโยกสต๊อกระหว่างสาขา จึงต้องแยกตามสาขา สัปดาห์ และกลุ่มสินค้า</p></div>
+  </div>
+  <div class="q4">
+    <div><p class="qq">ใคร<span class="en"> · Who</span></p><p>คนคนเดียวที่ใช้ตารางนี้ เช่น ผู้จัดการเขต</p></div>
+    <div><p class="qq">ตัดสินใจอะไร<span class="en"> · What decision</span></p><p>โยกสต๊อกสาขาไหนสัปดาห์หน้า</p></div>
+    <div><p class="qq">หนึ่งแถวคืออะไร<span class="en"> · One row</span></p><p>หนึ่งสาขา × หนึ่งสัปดาห์ × หนึ่งกลุ่มสินค้า</p></div>
+    <div><p class="qq">ใครเถียง<span class="en"> · Who argues</span></p><p>ฝ่ายขายกับบัญชีนับยาคืนต่างกัน ต้องตกลงก่อนสร้าง</p></div>
+  </div>
+  <div class="start"><span class="ms" aria-hidden="true">flag</span><p><b>เริ่มสัปดาห์นี้: definition check กับ "ยอดขาย"</b> — นับอะไร ไม่นับอะไร ใช้วันที่ไหน ใครรับรอง แล้วถามฝ่ายขายและบัญชีด้วยสี่ข้อเดียวกัน<span class="en">Run a four-question definition check on one metric you already report.</span></p></div>
+</section>
+ <div class="th8cta"><div><b>ตารางที่ใช้ทำ dashboard ของคุณ ยอดรวมหลังล้างตรงกับระบบต้นทางหรือยัง?</b><small>เริ่มด้วยกัน: profiling ตารางหนึ่ง แล้วเขียนการล้างเป็นสคริปต์ที่รันซ้ำได้ · Profile one table, then script the cleaning</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย ทำตามเลย์เอาต์และสีของ "Data Cleaning, Step by Step" โดย Sohan Sethi · ส่วน Bronze · Silver · Gold ตัวอย่างข้อ 08 และส่วนพร้อมสำหรับ AI agent เป็นการตีความเพิ่ม · ส่วนหกทักษะ analytics engineering ต่อยอดจาก "I Am (Politely) Begging You To Learn Analytics Engineering" โดย Lorenzo Rosa (Lore So What, YouTube) · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Sohan Sethi</p>
+</main>
