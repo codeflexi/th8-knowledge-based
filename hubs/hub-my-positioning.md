@@ -1,7 +1,7 @@
 ---
 title: Hub — จุดขายของผม (ลูกค้า · สัมภาษณ์งาน)
 type: hub
-updated: 2026-12-09
+updated: 2026-12-15
 tags: [#hub, #career, #positioning, #consulting]
 ---
 
@@ -94,6 +94,29 @@ tags: [#hub, #career, #positioning, #consulting]
 - [ ] **ความปลอดภัยของ AI:** prompt injection, data leakage, AI red teaming
 - [ ] **การเปลี่ยนแปลงในคน:** adoption, workflow redesign, 10-20-70 (คลังยังบางกว่าฝั่งเทคนิค) — ต่อจาก [[hub-leadership-mindset]]
 - [ ] **ความลึกอีกหนึ่งอุตสาหกรรม** นอกจากธนาคาร (ค้าปลีกหรือการผลิต)
+
+## Authenticity check — ท่าไม้ตายของ TH8 (ความเห็น · 2026-12-15)
+**หน้า HTML:** [2026-12-15-th8-authenticity-check.html](../assets/2026-12-15-th8-authenticity-check.html) · [เปิดบน GitHub Pages](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-th8-authenticity-check.html)
+
+กรอบ 7 ข้อจากเรื่องของคุณท้อฟฟี่ แบรดชอว์ (โพสต์แนะนำหนังสือ *I Love My Job.*) เรียบเรียงเอง ใช้เช็กว่า TH8 เป็นตัวจริงในงานที่ทำหรือยัง
+
+**ท่าไม้ตายที่เสนอ:** นั่งกับทีมลูกค้า 90 นาที วาดวงจรตัดสินใจหนึ่งเรื่องจนทุกฝ่ายชี้กล่องเดียวกัน แล้วเขียนกติกาการตัดสินใจออกมาให้ชัด (สิ่งที่ทำ = กติกาการตัดสินใจ · วิธีทำ = ภาพเดียวที่ทุกฝ่ายเห็นตรงกัน) ยังต้องยืนยันด้วยข้อ 7
+
+| ข้อ | TH8 วันนี้ | ยังขาด | โน้ตที่ช่วย |
+|---|---|---|---|
+| 1. อะไรที่ต้องเป็นเราเท่านั้น | EA (capability · value stream · BPMN) + AI + บริบทองค์กรไทย | ประโยคเปิดตัว 7 วินาที | [[2026-11-11-ea-15-second-pitch-boardroom]] · [[2026-11-16-transition-to-ea-executive-operating-tools]] |
+| 2.1 วินัย | โน้ต 339 เรื่องใน 5 สัปดาห์ (11 พ.ย.–15 ธ.ค.) · โพสต์ต่อเนื่อง | คนภายนอกยังไม่เห็น เช่น นับต่อสาธารณะ หรือสรุปรายเดือน | — |
+| 2.2 ส่วนผสมแปลก | EA + กระบวนการ + AI + ภาพอธิบายไทยคู่อังกฤษ | ยังไม่ได้เล่าเป็นเรื่องเดียว | [[2026-11-30-when-everyone-knows-the-same-ai-differentiation]] · [[2026-11-23-ea-transition-domain-to-enterprise-leadership]] · [[2026-12-02-ai-skills-context-engineering-data-architecture]] |
+| 2.3 สิ่งที่คิดต่อจาก AI | กติกาการตัดสินใจ · ระบบหลักเป็นแกน · วัดก่อน | เรื่องจากหน้างานจริง | [[2026-11-16-value-stream-mapping-thai-organizations]] · [[2026-11-13-first-30-days-diagnose-organisation]] · [[2026-11-19-decision-architecture-strategic-capability]] |
+| 3. ทำต่างจากคนอื่น | ไม่ขายเครื่องมือ ไม่อ้างผลที่ยังไม่มี | "7 วินาที" ของ TH8 | [[2026-11-18-field-cto-operating-model]] · [[2026-12-14-ai-pilot-vs-actual-implementation]] · [[2026-11-11-ea-stop-enforcing-start-influencing]] |
+| 4. ไม่ใช่ one-man show | งานของคนเดียวเป็นหลัก | ให้ทีมลูกค้าเป็นคนนำเสนอผล · คลังยังบาง | [[2026-12-03-internal-fde-team-six-layers]] · [[2026-12-01-accountability-without-authority-ai-handoff]] · [[2026-11-30-ea-team-50-operational-mechanisms]] |
+| 5–6. ไม่หนีเรื่องยาก | เลือกเรื่องยาก (ERP · การอนุมัติ · ความเสี่ยง) | เคสที่ทำจนจบ | [[2026-11-23-project-risk-five-questions-act-deadline]] · [[2026-11-11-unbeatable-krathing-mission-to-the-moon]] · [[2026-12-01-case-study-retail-sales-ai-value-realization]] (ข้อมูลสมมติ) |
+| 7. คนเลือกเราเพราะอะไร | ยังไม่รู้ | **สำคัญที่สุด** ถามคนที่เคยร่วมงาน 3–5 คน: "เวลาเจอเรื่องแบบไหน ถึงนึกถึงผมเป็นคนแรก" | วิธีถาม: [[2026-12-09-th8-playbook-pad-jang-du-yaek-long-mong]] · [[2026-12-09-th8-customer-fit-guide-50-lessons]] · [[2026-12-01-th8-from-demo-to-first-client]] |
+
+**เติมหลักฐานจริงที่นี่**
+- คำตอบข้อ 7 (ใคร · บทบาท · คำตอบ): [ใส่เรื่องจริงของคุณ]
+- ประโยคเปิดตัว 7 วินาที: [ใส่เมื่อได้คำตอบข้อ 7]
+- เคสที่ทำจนจบ (สถานการณ์ → สิ่งที่ตัดสินใจ → ตัวเลขก่อน/หลัง → บทเรียน): [ใส่เรื่องจริงของคุณ]
 
 ## คำถามที่มักโดนถาม + แนวตอบ
 - **"คุณต่างจากที่ปรึกษาทั่วไปยังไง"** → ผมพิสูจน์ด้วยของที่รันได้และตัวเลขที่ตรวจแล้ว ไม่ใช่สไลด์ 10 โดเมน

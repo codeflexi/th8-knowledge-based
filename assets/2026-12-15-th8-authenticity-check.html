@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TH8 Authenticity Check · ท่าไม้ตายของ TH8</title>
+<meta name="description" content="เช็ก 7 ข้อว่า TH8 เป็นตัวจริงในงานที่ทำหรือยัง พร้อมลิงก์โน้ตในคลังที่ช่วยปิดแต่ละช่องว่าง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--red:#d7262e;--rt:#fdeced;--ok:#1f7a4d;--okt:#e8f4ee;--amb:#b26a00;--ambt:#fbf1e1;--rule:#e4e4e4;--soft:#f5f5f6;--muted:#5b5b5b;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:16px;line-height:1.6}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:22px;line-height:1;display:inline-block;vertical-align:middle;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 40px}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.35}
+a{color:var(--ink)}
+.eyebrow{color:var(--red);font-weight:600;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+h1{font-size:44px;line-height:1.2;margin:8px 0 6px;font-weight:600}
+h1 .en{font-size:22px;margin-top:6px}
+.lead{color:var(--muted);max-width:780px;margin:10px 0 0}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--muted);margin-left:6px;vertical-align:middle;font-weight:500}
+section{margin-top:40px}
+.h2{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px}
+.h2 .ms{color:var(--red);font-size:28px;margin-top:2px}
+.h2 h2{font-size:26px;line-height:1.3;margin:0;font-weight:600}
+.h2 h2 .en{font-size:15px;margin-top:2px}
+/* killer move */
+.km{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.km .c{border:1px solid var(--rule);border-radius:14px;padding:18px;background:#fff}
+.km .c.core{border:2px solid var(--red);background:var(--rt)}
+.km .k{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.km .t{font-size:19px;font-weight:600;margin:6px 0}
+.km p{margin:0;color:var(--muted);font-size:15px}
+.km-line{margin-top:14px;padding:14px 18px;border-left:4px solid var(--red);background:var(--soft);border-radius:0 10px 10px 0;font-size:17px}
+/* legend */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st .ms{font-size:16px}
+.st.g{background:var(--okt);color:var(--ok)} .st.a{background:var(--ambt);color:var(--amb)} .st.r{background:var(--rt);color:var(--red)}
+/* checks */
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ck{border:1px solid var(--rule);border-radius:14px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.ck.key{border:2px solid var(--red)}
+.ck .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ck .num{font-size:13px;font-weight:700;color:var(--red)}
+.ck h3{font-size:18px;margin:2px 0 0;line-height:1.35;font-weight:600}
+.ck h3 .en{font-size:14px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;font-size:15px}
+.row .l{color:var(--muted);font-size:13px;font-weight:600;padding-top:2px}
+.notes{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.notes a{display:flex;gap:8px;align-items:flex-start;text-decoration:none;padding:8px 10px;border-radius:9px;background:var(--soft);font-size:14px;line-height:1.4}
+.notes a:hover{background:var(--rt)}
+.notes a .ms{font-size:18px;color:var(--red)}
+.notes .none{font-size:14px;color:var(--muted);padding:8px 10px;border:1px dashed var(--rule);border-radius:9px}
+/* evidence */
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ev .c{border:1px dashed var(--muted);border-radius:14px;padding:18px}
+.ev .t{font-weight:600;font-size:17px}
+.ev .slot{margin-top:10px;padding:10px;border-radius:9px;background:var(--ambt);color:var(--amb);font-size:14px}
+.q{margin-top:14px;padding:16px 18px;border-radius:12px;background:var(--ink);color:#fff;font-size:18px}
+.q .en{color:#ddd}
+.credit{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+.brand{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:14px;background:var(--ink);color:#fff}
+.brand b{font-size:18px} .brand a{color:#fff}
+@media (max-width:1000px){.km,.ev{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){h1{font-size:32px}h1 .en{font-size:18px}.row{grid-template-columns:minmax(0,1fr);gap:2px}.wrap{padding:20px 16px 32px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<div class="eyebrow">TH8 · Authenticity Check</div>
+<h1>ท่าไม้ตายของ TH8 คืออะไร<span class="en">What is TH8's signature move?</span></h1>
+<p class="lead">เช็ก 7 ข้อว่า TH8 เป็นตัวจริงในงานที่ทำหรือยัง พร้อมโน้ตในคลังที่ช่วยปิดแต่ละช่องว่าง<span class="en">Seven checks on whether TH8 is the real thing in its work, with the library notes that help close each gap.</span></p>
+<p><span class="tag">ความเห็น · Opinion</span><span class="tag">อัปเดต 15 ธ.ค. 2026 · Updated</span></p>
+
+<section>
+<div class="h2"><span class="ms" aria-hidden="true">target</span><h2>ท่าไม้ตายที่เสนอ<span class="en">The proposed signature move</span></h2></div>
+<div class="km">
+  <div class="c">
+    <div class="k">ทำอะไร · What</div>
+    <div class="t">กติกาการตัดสินใจ<span class="en">Decision rules</span></div>
+    <p>ดึงกติกาที่อยู่ในหัวคน ออกมาเป็นตารางว่าใครตัดสิน วงเงินเท่าไร อะไรให้ระบบทำเองได้<span class="en">Turn rules that live in people's heads into a table: who decides, up to what limit, what the system may do alone.</span></p>
+  </div>
+  <div class="c core">
+    <div class="k">ทำอย่างไร · How</div>
+    <div class="t">ภาพเดียวที่ทุกฝ่ายเห็นตรงกัน<span class="en">One picture every team agrees on</span></div>
+    <p>นั่งกับทีม 90 นาที วาดวงจรตัดสินใจหนึ่งเรื่อง จนทุกฝ่ายชี้กล่องเดียวกัน<span class="en">Sit with the team for 90 minutes and draw one decision loop until everyone points at the same box.</span></p>
+  </div>
+  <div class="c">
+    <div class="k">พิสูจน์อย่างไร · Proof</div>
+    <div class="t">วัดก่อน ค่อยขยาย<span class="en">Measure first, then scale</span></div>
+    <p>จด baseline ก่อนเริ่ม ตกลงเกณฑ์ไปต่อหรือหยุดไว้ล่วงหน้า<span class="en">Record the baseline first and agree go/stop criteria up front.</span></p>
+  </div>
+</div>
+<div class="km-line">AI ทำแทนไม่ได้ เพราะต้องฟังในห้อง ต้องใช้กรอบสถาปัตยกรรมองค์กร และทำได้โดยไม่ต้องมีสไลด์<span class="en">AI can't do this for us: it needs listening in the room, an enterprise-architecture frame, and works without slides.</span></div>
+</section>
+
+<section>
+<div class="h2"><span class="ms" aria-hidden="true">checklist</span><h2>เช็ก 7 ข้อ<span class="en">The seven checks</span></h2></div>
+<div class="legend">
+  <span class="st g"><span class="ms" aria-hidden="true">check_circle</span>มีหลักฐานหนุน · Supported</span>
+  <span class="st a"><span class="ms" aria-hidden="true">pending</span>มีบางส่วน · Partial</span>
+  <span class="st r"><span class="ms" aria-hidden="true">error</span>ยังไม่มี · Missing</span>
+</div>
+<div class="checks">
+
+  <article class="ck">
+    <div class="top"><div><div class="num">01</div><h3>มีอะไรที่ต้องเป็นเราเท่านั้น<span class="en">What only we can do</span></h3></div><span class="st a"><span class="ms" aria-hidden="true">pending</span>บางส่วน</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>EA (capability · value stream · BPMN) + AI + บริบทองค์กรไทย<span class="en">EA plus AI plus Thai organisational context</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div>ประโยคเปิดตัว 7 วินาที<span class="en">A 7-second introduction</span></div></div>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-11-ea-15-second-pitch-boardroom"><span class="ms" aria-hidden="true">description</span><span>พูดคุณค่าของงานให้จบใน 15 วินาที<span class="en">EA 15-second boardroom pitch</span></span></a></li>
+      <li><a href="../notes/2026-11-16-transition-to-ea-executive-operating-tools"><span class="ms" aria-hidden="true">description</span><span>ผลงานวัดจากการตัดสินใจของคนอื่น<span class="en">Transition to EA: executive operating tools</span></span></a></li>
+      <li><a href="../hubs/hub-my-positioning"><span class="ms" aria-hidden="true">hub</span><span>Hub จุดขาย · ประโยคเดียว · pitch 60 วินาที<span class="en">Positioning hub</span></span></a></li>
+    </ul>
+  </article>
+
+  <article class="ck">
+    <div class="top"><div><div class="num">2.1</div><h3>วินัย<span class="en">Discipline</span></h3></div><span class="st a"><span class="ms" aria-hidden="true">pending</span>บางส่วน</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>โน้ต 339 เรื่องใน 5 สัปดาห์ (11 พ.ย.–15 ธ.ค.) และโพสต์ต่อเนื่อง<span class="en">339 notes in five weeks, plus regular posts</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div>คนภายนอกยังไม่เห็น เช่น นับต่อสาธารณะ หรือสรุปรายเดือน<span class="en">Not yet visible outside: count publicly or recap monthly</span></div></div>
+    <ul class="notes">
+      <li><a href="../index"><span class="ms" aria-hidden="true">library_books</span><span>ดัชนีคลังความรู้ทั้งหมด<span class="en">Full library index</span></span></a></li>
+    </ul>
+  </article>
+
+  <article class="ck">
+    <div class="top"><div><div class="num">2.2</div><h3>ส่วนผสมแปลก<span class="en">An unusual mix</span></h3></div><span class="st g"><span class="ms" aria-hidden="true">check_circle</span>มีหลักฐาน</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>EA + กระบวนการ + AI + ภาพอธิบายไทยคู่อังกฤษ<span class="en">EA, process, AI and Thai–English visual explainers</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div>ยังไม่ได้เล่าเป็นเรื่องเดียวกัน<span class="en">Not yet told as one story</span></div></div>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-30-when-everyone-knows-the-same-ai-differentiation"><span class="ms" aria-hidden="true">description</span><span>เมื่อคู่แข่งรู้เท่ากัน ความต่างมาจากส่วนผสม<span class="en">When everyone knows the same</span></span></a></li>
+      <li><a href="../notes/2026-11-23-ea-transition-domain-to-enterprise-leadership"><span class="ms" aria-hidden="true">description</span><span>EA คือการเชื่อมทุกชั้นเข้าด้วยกัน<span class="en">EA transition to enterprise leadership</span></span></a></li>
+      <li><a href="../notes/2026-12-02-ai-skills-context-engineering-data-architecture"><span class="ms" aria-hidden="true">description</span><span>AI ทำงานได้ต้องดีสามชั้น<span class="en">Skills, context and data architecture</span></span></a></li>
+    </ul>
+  </article>
+
+  <article class="ck">
+    <div class="top"><div><div class="num">2.3</div><h3>สิ่งที่คิดต่อจาก AI<span class="en">What we think beyond AI</span></h3></div><span class="st a"><span class="ms" aria-hidden="true">pending</span>บางส่วน</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>กติกาการตัดสินใจ · ระบบหลักเป็นแกน · วัดก่อน<span class="en">Decision rules, core system as anchor, measure first</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div>เรื่องจากหน้างานจริง<span class="en">Real field stories</span></div></div>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-16-value-stream-mapping-thai-organizations"><span class="ms" aria-hidden="true">description</span><span>ทำให้คนกล้าพูดในวัฒนธรรมเกรงใจ<span class="en">Value stream mapping in Thai organisations</span></span></a></li>
+      <li><a href="../notes/2026-11-13-first-30-days-diagnose-organisation"><span class="ms" aria-hidden="true">description</span><span>ฟังก่อน เดินดู วัด แล้วค่อยเปลี่ยน<span class="en">First 30 days: diagnose the organisation</span></span></a></li>
+      <li><a href="../notes/2026-11-19-decision-architecture-strategic-capability"><span class="ms" aria-hidden="true">description</span><span>มูลค่าเกิดที่การตัดสินใจ<span class="en">Decision architecture</span></span></a></li>
+    </ul>
+  </article>
+
+  <article class="ck">
+    <div class="top"><div><div class="num">03</div><h3>ทำต่างจากคนอื่น<span class="en">Doing it differently</span></h3></div><span class="st a"><span class="ms" aria-hidden="true">pending</span>บางส่วน</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>ไม่ขายเครื่องมือ และไม่อ้างผลที่ยังไม่มี<span class="en">We don't sell tools or claim results we don't have</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div>"7 วินาที" ของ TH8<span class="en">TH8's "7 seconds"</span></div></div>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-18-field-cto-operating-model"><span class="ms" aria-hidden="true">description</span><span>ปัญหาก่อน ตัวเลขยืนได้ ขายเท่าที่ส่งได้<span class="en">Field CTO operating model</span></span></a></li>
+      <li><a href="../notes/2026-12-14-ai-pilot-vs-actual-implementation"><span class="ms" aria-hidden="true">description</span><span>ช่องว่างระหว่าง demo กับระบบจริง<span class="en">AI pilot vs actual implementation</span></span></a></li>
+      <li><a href="../notes/2026-11-11-ea-stop-enforcing-start-influencing"><span class="ms" aria-hidden="true">description</span><span>เป็นคนที่ทีมอยากมาหา<span class="en">Stop enforcing, start influencing</span></span></a></li>
+    </ul>
+  </article>
+
+  <article class="ck">
+    <div class="top"><div><div class="num">04</div><h3>ไม่ใช่ one-man show<span class="en">Not a one-man show</span></h3></div><span class="st r"><span class="ms" aria-hidden="true">error</span>ยังบาง</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>งานของคนเดียวเป็นหลัก<span class="en">Mostly one person's work</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div>ให้ทีมลูกค้าเป็นคนนำเสนอผลเอง<span class="en">Let the client team present the results</span></div></div>
+    <ul class="notes">
+      <li><a href="../notes/2026-12-03-internal-fde-team-six-layers"><span class="ms" aria-hidden="true">description</span><span>ใช้จริงแล้วต้องมีเจ้าของฝั่งลูกค้า<span class="en">Internal FDE team, six layers</span></span></a></li>
+      <li><a href="../notes/2026-12-01-accountability-without-authority-ai-handoff"><span class="ms" aria-hidden="true">description</span><span>วันส่งมอบงานให้ทีมลูกค้าดูแลต่อ<span class="en">AI Handoff Date</span></span></a></li>
+      <li><a href="../notes/2026-11-30-ea-team-50-operational-mechanisms"><span class="ms" aria-hidden="true">description</span><span>ทีมเก่งต่างกันที่กลไกการทำงาน<span class="en">EA team: 50 operating mechanisms</span></span></a></li>
+    </ul>
+  </article>
+
+  <article class="ck">
+    <div class="top"><div><div class="num">5–6</div><h3>ไม่หนีเรื่องยาก<span class="en">Not running from hard problems</span></h3></div><span class="st a"><span class="ms" aria-hidden="true">pending</span>บางส่วน</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>เลือกเรื่องยาก เช่น ERP การอนุมัติ ความเสี่ยง<span class="en">Hard topics: ERP, approvals, risk</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div>เคสที่ทำจนจบ<span class="en">A case finished end to end</span></div></div>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-23-project-risk-five-questions-act-deadline"><span class="ms" aria-hidden="true">description</span><span>5 คำถามความเสี่ยง และเส้นตายที่ยังเลือกได้<span class="en">Project risk: five questions</span></span></a></li>
+      <li><a href="../notes/2026-11-11-unbeatable-krathing-mission-to-the-moon"><span class="ms" aria-hidden="true">description</span><span>จัดการใจตัวเองให้ไม่แพ้<span class="en">Unbeatable</span></span></a></li>
+      <li><a href="../notes/2026-12-01-case-study-retail-sales-ai-value-realization"><span class="ms" aria-hidden="true">description</span><span>โครงกรณีศึกษา (ข้อมูลสมมติ)<span class="en">Case study template (illustrative data)</span></span></a></li>
+    </ul>
+  </article>
+
+  <article class="ck key">
+    <div class="top"><div><div class="num">07</div><h3>คนเลือกเราเพราะอะไร<span class="en">Why people choose us</span></h3></div><span class="st r"><span class="ms" aria-hidden="true">error</span>ยังไม่มี</span></div>
+    <div class="row"><div class="l">วันนี้ · Today</div><div>ยังไม่รู้ เพราะยังไม่ได้ถามคนที่เคยร่วมงาน<span class="en">Unknown: we haven't asked past colleagues yet</span></div></div>
+    <div class="row"><div class="l">ยังขาด · Gap</div><div><b>สำคัญที่สุด</b> ถามคนที่เคยร่วมงาน 3–5 คน<span class="en">Most important: ask 3–5 people we've worked with</span></div></div>
+    <ul class="notes">
+      <li><a href="../notes/2026-12-09-th8-playbook-pad-jang-du-yaek-long-mong"><span class="ms" aria-hidden="true">description</span><span>ถามว่า "จ้างเราไปทำงานอะไร"<span class="en">TH8 playbook: the "hire" question</span></span></a></li>
+      <li><a href="../notes/2026-12-09-th8-customer-fit-guide-50-lessons"><span class="ms" aria-hidden="true">description</span><span>JTBD และสามด่าน Fit<span class="en">TH8 customer-fit guide</span></span></a></li>
+      <li><a href="../notes/2026-12-01-th8-from-demo-to-first-client"><span class="ms" aria-hidden="true">description</span><span>สมมติฐานผู้ซื้อต้องยืนยันกับผู้ซื้อจริง<span class="en">From demo to first client</span></span></a></li>
+    </ul>
+  </article>
+
+</div>
+</section>
+
+<section>
+<div class="h2"><span class="ms" aria-hidden="true">edit_note</span><h2>หลักฐานจริงที่ต้องเติม<span class="en">Real evidence still to add</span></h2></div>
+<div class="ev">
+  <div class="c"><div class="t">คำตอบข้อ 7<span class="en">Answers to check 7</span></div><div>ใคร · บทบาท · คำตอบ<span class="en">Who, role, answer</span></div><div class="slot">รอเติม<span class="en">To be added</span></div></div>
+  <div class="c"><div class="t">ประโยคเปิดตัว 7 วินาที<span class="en">7-second introduction</span></div><div>เขียนหลังได้คำตอบข้อ 7<span class="en">Written after check 7 answers</span></div><div class="slot">รอเติม<span class="en">To be added</span></div></div>
+  <div class="c"><div class="t">เคสที่ทำจนจบ<span class="en">A finished case</span></div><div>สถานการณ์ → สิ่งที่ตัดสินใจ → ตัวเลขก่อน/หลัง → บทเรียน<span class="en">Situation → decision → before/after numbers → lesson</span></div><div class="slot">รอเติม<span class="en">To be added</span></div></div>
+</div>
+<div class="q">"เวลาเจอเรื่องแบบไหน ถึงนึกถึงผมเป็นคนแรก"<span class="en">"What kind of problem makes you think of me first?"</span></div>
+</section>
+
+<p class="credit">กรอบ 7 ข้อเรียบเรียงจากเรื่องของคุณท้อฟฟี่ แบรดชอว์ ในโพสต์แนะนำหนังสือ <i>I Love My Job.</i> การนำมาใช้กับ TH8 เป็นความเห็นของผู้เขียน<span class="en">The seven checks are paraphrased from Toffy Bradshaw's story in a post introducing the book "I Love My Job." Applying them to TH8 is the author's opinion.</span></p>
+
+<div class="brand"><div><b>TH8 · AI ที่วัดผลได้ สำหรับองค์กรไทย</b><span class="en">Measurable AI for Thai organisations</span></div><div>วัดก่อน ค่อยขยาย · <a href="https://th8.ai">th8.ai</a> · <a href="../hubs/hub-my-positioning">Hub จุดขาย</a></div></div>
+
+</main>
+</body>
+</html>
