@@ -65,6 +65,12 @@ section{margin-top:40px}
 .credit{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
 .brand{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;border-radius:14px;background:var(--ink);color:#fff}
 .brand b{font-size:18px} .brand a{color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.toc a{font-size:14px;text-decoration:none;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;background:#fff}
+.toc a:hover{border-color:var(--red);color:var(--red)}
+.ck .cbody{margin:0;font-size:15px;color:var(--muted)}
+.st .en{display:inline;font-size:11px;margin-left:4px}
+html{scroll-behavior:smooth}
 @media (max-width:1000px){.km,.ev{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){h1{font-size:32px}h1 .en{font-size:18px}.row{grid-template-columns:minmax(0,1fr);gap:2px}.wrap{padding:20px 16px 32px}}
 </style>
@@ -75,9 +81,10 @@ section{margin-top:40px}
 <div class="eyebrow">TH8 · Authenticity Check</div>
 <h1>ท่าไม้ตายของ TH8 คืออะไร<span class="en">What is TH8's signature move?</span></h1>
 <p class="lead">เช็ก 7 ข้อว่า TH8 เป็นตัวจริงในงานที่ทำหรือยัง พร้อมโน้ตในคลังที่ช่วยปิดแต่ละช่องว่าง<span class="en">Seven checks on whether TH8 is the real thing in its work, with the library notes that help close each gap.</span></p>
+<nav class="toc"><a href="#move">ท่าไม้ตาย · Move</a><a href="#library">เรื่องในคลัง · Library</a><a href="#checks">เช็ก 7 ข้อ · Checks</a><a href="#evidence">หลักฐาน · Evidence</a><a href="../hubs/hub-my-positioning">Hub จุดขาย</a><a href="../index">ดัชนีคลัง · Index</a></nav>
 <p><span class="tag">ความเห็น · Opinion</span><span class="tag">อัปเดต 15 ธ.ค. 2026 · Updated</span></p>
 
-<section>
+<section id="move">
 <div class="h2"><span class="ms" aria-hidden="true">target</span><h2>ท่าไม้ตายที่เสนอ<span class="en">The proposed signature move</span></h2></div>
 <div class="km">
   <div class="c">
@@ -99,7 +106,57 @@ section{margin-top:40px}
 <div class="km-line">AI ทำแทนไม่ได้ เพราะต้องฟังในห้อง ต้องใช้กรอบสถาปัตยกรรมองค์กร และทำได้โดยไม่ต้องมีสไลด์<span class="en">AI can't do this for us: it needs listening in the room, an enterprise-architecture frame, and works without slides.</span></div>
 </section>
 
-<section>
+<section id="library">
+<div class="h2"><span class="ms" aria-hidden="true">library_books</span><h2>เรื่องในคลังที่ควรเป็นท่าไม้ตาย<span class="en">Library topics ranked as the signature move</span></h2></div>
+<p class="lead" style="margin:0 0 14px">เกณฑ์: AI ทำแทนไม่ได้ · คลังมีโน้ตลึกหลายชิ้น · ยังใช้ได้อีก 5–10 ปี<span class="en">Criteria: AI can't replace it · deep coverage in the library · still useful in 5–10 years</span></p>
+<div class="checks">
+  <article class="ck key">
+    <div class="top"><div><div class="num">01</div><h3>ดึงกติกาการตัดสินใจออกจากหัวคน<span class="en">Get decision rules out of people's heads</span></h3></div><span class="st r">ท่าไม้ตาย<span class="en">Signature</span></span></div>
+    <p class="cbody">เรื่องที่ "แล้วแต่หัวหน้า" ทำให้เป็นกติกาที่ชัด ใครตัดสิน วงเงินเท่าไร อะไรให้ระบบทำเองได้ โน้ตกลุ่มนี้หนาที่สุดในคลัง<span class="en">"Up to the boss" becomes clear rules: who decides, what limit, what the system may do alone. The deepest cluster in the library.</span></p>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-18-retail-decision-authority-engineering"><span class="ms" aria-hidden="true">description</span><span>ค้าปลีกเสีย margin เพราะไม่รู้ใครตัดสิน<span class="en">Retail decision authority</span></span></a></li><li><a href="../notes/2026-12-14-probabilistic-ai-deterministic-world"><span class="ms" aria-hidden="true">description</span><span>AI ให้เหตุผล กติกาควบคุม ระบบลงมือ<span class="en">Probabilistic AI, deterministic world</span></span></a></li><li><a href="../notes/2026-12-13-agent-reasoning-vs-privileged-execution"><span class="ms" aria-hidden="true">description</span><span>agent คิดและเสนอ แต่ไม่ถือสิทธิ์<span class="en">Reasoning vs privileged execution</span></span></a></li><li><a href="../notes/2026-12-13-data-governance-whole-framework-rings"><span class="ms" aria-hidden="true">description</span><span>decision rights และ decision log<span class="en">Data governance rings</span></span></a></li><li><a href="../notes/2026-12-01-accountability-without-authority-ai-handoff"><span class="ms" aria-hidden="true">description</span><span>รับผิดชอบโดยไม่มีอำนาจ · AI Handoff<span class="en">Accountability without authority</span></span></a></li><li><a href="../notes/2026-11-12-ai-governance-raci-who-owns-ai"><span class="ms" aria-hidden="true">description</span><span>ใครเป็นเจ้าของ AI · RACI<span class="en">AI governance RACI</span></span></a></li>
+    </ul>
+  </article>
+  <article class="ck key">
+    <div class="top"><div><div class="num">02</div><h3>ภาพเดียวที่ทุกฝ่ายในห้องเห็นตรงกัน<span class="en">One picture the whole room agrees on</span></h3></div><span class="st r">ท่าไม้ตาย<span class="en">Signature</span></span></div>
+    <p class="cbody">พูดภาษาของคนฟังแต่ละคน CEO ฟังเรื่องการโต CFO ฟังเรื่องต้นทุน คนหน้างานฟังเรื่องงานของเขา<span class="en">Speak each listener's language: growth for the CEO, cost and payback for the CFO, daily work for the front line.</span></p>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-23-ea-function-influences-ceo-cio-cfo"><span class="ms" aria-hidden="true">description</span><span>พูดภาษา CEO · CIO · CFO<span class="en">EA influences CEO, CIO, CFO</span></span></a></li><li><a href="../notes/2026-11-11-ea-stop-enforcing-start-influencing"><span class="ms" aria-hidden="true">description</span><span>เป็นคนที่ทีมอยากมาหา<span class="en">Stop enforcing, start influencing</span></span></a></li><li><a href="../notes/2026-11-11-ea-15-second-pitch-boardroom"><span class="ms" aria-hidden="true">description</span><span>พูดคุณค่าให้จบใน 15 วินาที<span class="en">15-second boardroom pitch</span></span></a></li><li><a href="../notes/2026-12-13-technical-leadership-to-enterprise-influence"><span class="ms" aria-hidden="true">description</span><span>จากผู้นำเทคนิคสู่อิทธิพลระดับองค์กร<span class="en">Technical leadership to influence</span></span></a></li>
+    </ul>
+  </article>
+  <article class="ck">
+    <div class="top"><div><div class="num">03</div><h3>ตัวเลขชุดเดียว นิยามที่องค์กรเป็นเจ้าของ<span class="en">One set of numbers, owned definitions</span></h3></div><span class="st g">หลักฐานหนุน<span class="en">Supporting</span></span></div>
+    <p class="cbody">ตอบว่าทำไม AI ตอบตัวเลขไม่ตรง และเป็นเรื่องเดียวที่มี demo รันได้จริง (ข้อมูลสมมติ)<span class="en">Why AI gets numbers wrong; the only topic with a runnable demo (illustrative data).</span></p>
+    <ul class="notes">
+      <li><a href="../notes/2026-12-08-own-your-ontology"><span class="ms" aria-hidden="true">description</span><span>Own Your Ontology<span class="en">Own your ontology</span></span></a></li><li><a href="../notes/2026-12-04-agent-wrong-answers-three-context-gaps"><span class="ms" aria-hidden="true">description</span><span>agent ตอบผิดเพราะขาด context สามชั้น<span class="en">Three context gaps</span></span></a></li><li><a href="../notes/2026-11-12-sales-e2e-readiness-example"><span class="ms" aria-hidden="true">description</span><span>ตัวอย่างการขาย end-to-end ที่รันได้<span class="en">Sales end-to-end demo</span></span></a></li>
+    </ul>
+  </article>
+  <article class="ck">
+    <div class="top"><div><div class="num">04</div><h3>จากกลยุทธ์ไปถึงเงิน<span class="en">From strategy to money</span></h3></div><span class="st g">หลักฐานหนุน<span class="en">Supporting</span></span></div>
+    <p class="cbody">เลือก 3–5 capability แล้วพิสูจน์ผลใน 90 วัน ช่วยตอบผู้อนุมัติงบ<span class="en">Pick 3–5 capabilities and prove results in 90 days, for whoever signs the budget.</span></p>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-13-strategy-to-capability-map"><span class="ms" aria-hidden="true">description</span><span>กลยุทธ์ → capability map<span class="en">Strategy to capability map</span></span></a></li><li><a href="../notes/2026-11-17-ea-investments-to-ebitda"><span class="ms" aria-hidden="true">description</span><span>EA → EBITDA<span class="en">EA investments to EBITDA</span></span></a></li><li><a href="../notes/2026-11-13-cio-10-questions-before-transformation"><span class="ms" aria-hidden="true">description</span><span>10 คำถามก่อนอนุมัติ<span class="en">CIO 10 questions</span></span></a></li><li><a href="../notes/2026-12-14-total-cost-of-ai-ownership"><span class="ms" aria-hidden="true">description</span><span>ต้นทุน AI ทั้งเหนือและใต้น้ำ<span class="en">Total cost of AI ownership</span></span></a></li>
+    </ul>
+  </article>
+  <article class="ck">
+    <div class="top"><div><div class="num">05</div><h3>ตรวจตัวเลขก่อนเชื่อ<span class="en">Check numbers before trusting them</span></h3></div><span class="st g">หลักฐานหนุน<span class="en">Supporting</span></span></div>
+    <p class="cbody">นิสัยการทำงานที่ทำให้คนเชื่อถือ ลูกค้าระดับบอร์ดจะไม่ต้องอ้างตัวเลขผิด<span class="en">A working habit that builds trust: board-level clients never quote a wrong number.</span></p>
+    <ul class="notes">
+      <li><a href="../notes/2026-11-13-finops-financial-value-realization"><span class="ms" aria-hidden="true">description</span><span>เจอตัวเลขในภาพไม่ลงกัน<span class="en">FinOps: numbers that didn't add up</span></span></a></li>
+    </ul>
+  </article>
+  <article class="ck">
+    <div class="top"><div><div class="num">06</div><h3>ความรู้เทคนิคของ agent<span class="en">Agent technical know-how</span></h3></div><span class="st a">ไม่ใช่ท่าไม้ตาย<span class="en">Not the signature</span></span></div>
+    <p class="cbody">harness, security, eval, RAG ราว 40% ของคลัง ใช้เป็นพื้นฐาน แต่เครื่องมือมีอายุ 1–3 ปี และใครก็ prompt หาได้<span class="en">About 40% of the library. A foundation, but tools last 1–3 years and anyone can prompt for them.</span></p>
+    <ul class="notes">
+      <li><a href="../hubs/hub-ai-agent-engineering"><span class="ms" aria-hidden="true">hub</span><span>Hub AI agent engineering<span class="en">AI agent engineering hub</span></span></a></li>
+    </ul>
+  </article>
+</div>
+<div class="km-line">ส่วนผสมมีแล้ว: สถาปัตยกรรมองค์กร + กติกาการตัดสินใจ + ภาพไทยคู่อังกฤษ ที่ยังขาดคือกรณีศึกษาจริง 2–3 เรื่องที่มีตัวเลขก่อนและหลัง <a href="../notes/2026-11-30-when-everyone-knows-the-same-ai-differentiation">อ่านโน้ตเรื่องส่วนผสม</a><span class="en">The mix exists: EA + decision rules + Thai–English visuals. Missing: 2–3 real cases with before/after numbers.</span></div>
+</section>
+
+<section id="checks">
 <div class="h2"><span class="ms" aria-hidden="true">checklist</span><h2>เช็ก 7 ข้อ<span class="en">The seven checks</span></h2></div>
 <div class="legend">
   <span class="st g"><span class="ms" aria-hidden="true">check_circle</span>มีหลักฐานหนุน · Supported</span>
@@ -197,7 +254,7 @@ section{margin-top:40px}
 </div>
 </section>
 
-<section>
+<section id="evidence">
 <div class="h2"><span class="ms" aria-hidden="true">edit_note</span><h2>หลักฐานจริงที่ต้องเติม<span class="en">Real evidence still to add</span></h2></div>
 <div class="ev">
   <div class="c"><div class="t">คำตอบข้อ 7<span class="en">Answers to check 7</span></div><div>ใคร · บทบาท · คำตอบ<span class="en">Who, role, answer</span></div><div class="slot">รอเติม<span class="en">To be added</span></div></div>
