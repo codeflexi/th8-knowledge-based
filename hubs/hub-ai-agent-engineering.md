@@ -1,7 +1,7 @@
 ---
 title: Hub — ทำงานกับ AI agent ให้ไว้ใจได้
 type: hub
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [#hub, #agentic-AI, #AI-coding, #AI-governance, #observability]
 ---
 
@@ -272,3 +272,8 @@ IBM Technology (YouTube, พ.ย. 2026)
 - [[2026-12-15-agentic-orchestration-when-not-to]] — Agentic orchestration: สี่ตัวขับ และสามข้อแยกก่อนให้ agent ทำธุรกรรม
 - [[2026-12-15-ai-mastery-cheatsheet]] — AI Mastery Cheatsheet — แผนที่ความรู้ ML ถึง GenAI สำหรับสัมภาษณ์
 - [[2026-12-15-agent-harness-twelve-terms]] — Agent harness 12 คำ — สิ่งที่สร้างรอบโมเดลให้ agent ทำงานจริง
+- [[2026-12-16-agentic-ai-workflow-verified-result]] — Agentic AI workflow: คำขอ → ผลที่ตรวจแล้ว (วงห้าจังหวะ + ชิ้นรอบโมเดล)
+- [[2026-12-16-agentic-ai-governance-quick-guide]] — Agentic AI governance หน้าเดียว: กฎหมายบอกว่าอะไร มาตรฐานบอกว่าอย่างไร control ทำให้เกิดจริง
+- [[2026-12-16-shadow-agents-to-governed-agents]] — Shadow agents → governed agents: รู้จัก · ตัวตน · กติกา · บันทึก ก่อนขึ้น production
+- [[2026-12-16-enterprise-context-architecture-buy-vs-own]] — Enterprise context architecture: ซื้อเครื่องมือได้ ความรู้องค์กรต้องเป็นของเรา
+- [[2026-12-16-seven-layers-of-agentic-ai]] — เจ็ดชั้นของ agentic AI: รับ รู้ แบ่ง คิด ทำ จำ บนฐานที่กำกับได้

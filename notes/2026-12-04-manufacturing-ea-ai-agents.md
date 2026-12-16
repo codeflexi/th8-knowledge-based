@@ -5,7 +5,7 @@ source_date: 2025–2026 (ตามป้ายในสไลด์)
 captured: 2026-12-04
 type: infographic
 tags: [#enterprise-architecture, #manufacturing, #capability-map, #agentic-AI]
-related: [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-11-13-strategy-to-capability-map]], [[2026-12-01-strategy-to-pilots-capabilities-value-streams]]
+related: [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-11-13-strategy-to-capability-map]], [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-12-16-enterprise-plm-8-building-blocks]]
 ---
 
 # EA สำหรับโรงงานผลิตด้วย AI agent — แผนที่ capability ของอุตสาหกรรม · สายโซ่ Why-What-How · แมปแอปก่อนซื้อ
@@ -96,6 +96,7 @@ related: [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-02-ea-reference-model-
 - [[2026-12-02-ea-reference-model-smart-manufacturing]] — โมเดลอ้างอิงโรงงานอัจฉริยะเป็นมุมชั้นสถาปัตยกรรม ส่วนที่นี่เป็นมุม capability
 - [[2026-11-13-strategy-to-capability-map]] — วิธีทำ capability map จากกลยุทธ์แบบเดียวกับ Why-What-How
 - [[2026-12-01-strategy-to-pilots-capabilities-value-streams]] — ต่อจาก capability ไปหา pilot
+- [[2026-12-16-enterprise-plm-8-building-blocks]] — แผนที่ capability ของโรงงาน PLM อยู่ในกลุ่ม product engineering
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

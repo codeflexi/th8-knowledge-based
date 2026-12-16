@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#lakehouse, #medallion, #data-architecture, #google-cloud]
-related: [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-04-genai-databases-nine-types]], [[2026-12-08-data-engineering-architecture-aws-azure-gcp]], [[2026-12-08-data-warehouse-vs-lakehouse]]
+related: [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-02-ai-skills-context-engineering-data-architecture]], [[2026-12-04-genai-databases-nine-types]], [[2026-12-08-data-engineering-architecture-aws-azure-gcp]], [[2026-12-08-data-warehouse-vs-lakehouse]], [[2026-12-16-twelve-data-architectures-where-context-lives]]
 ---
 
 # Enterprise lakehouse บน Google Cloud — Bronze เก็บความจริง Silver รวมองค์กร Gold ส่งให้ธุรกิจ
@@ -112,6 +112,7 @@ related: [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-12-
 - [[2026-12-04-genai-databases-nine-types]] — lakehouse อ้างอิง
 - [[2026-12-08-data-engineering-architecture-aws-azure-gcp]] — แถว GCP แบบละเอียด
 - [[2026-12-08-data-warehouse-vs-lakehouse]] — lakehouse บน Google Cloud ด้วย Iceberg
+- [[2026-12-16-twelve-data-architectures-where-context-lives]] — ตัวอย่าง lakehouse
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

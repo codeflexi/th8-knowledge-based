@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-17
 type: infographic
 tags: [#medallion, #data-architecture, #lakehouse, #databricks, #data-quality, #interview]
-related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-data-stack-one-order-journey]], [[2026-12-08-data-warehouse-vs-lakehouse]], [[2026-12-13-lakehouse-delta-lake-transaction-layer]], [[2026-12-13-medallion-sales-pipeline]], [[2026-12-13-end-to-end-data-engineering-18-lessons]]
+related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-12-sales-e2e-readiness-example]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-17-gcp-lakehouse-reference-architecture]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-04-data-stack-one-order-journey]], [[2026-12-08-data-warehouse-vs-lakehouse]], [[2026-12-13-lakehouse-delta-lake-transaction-layer]], [[2026-12-13-medallion-sales-pipeline]], [[2026-12-13-end-to-end-data-engineering-18-lessons]], [[2026-12-16-ot-security-ai-without-replacing-equipment]]
 ---
 
 # Medallion architecture จากสามภาพ — กติกาแต่ละชั้น ความผิดพลาดที่พบบ่อย และวิวัฒนาการ
@@ -104,6 +104,7 @@ Sources → Ingestion → Bronze (raw, immutable) → Silver (cleansed, conforme
 - [[2026-12-13-lakehouse-delta-lake-transaction-layer]] — medallion และความผิดพลาดที่พบบ่อย
 - [[2026-12-13-medallion-sales-pipeline]] — medallion สามภาพ
 - [[2026-12-13-end-to-end-data-engineering-18-lessons]] — medallion (บทที่ 13)
+- [[2026-12-16-ot-security-ai-without-replacing-equipment]] — medallion architecture
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -4,7 +4,7 @@ source: "Defense-in-Depth Architecture for Autonomous Agents" — Enterprise Arc
 captured: 2026-12-13
 type: infographic
 tags: [#AI-security, #AI-agent, #zero-trust, #defense-in-depth]
-related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]], [[2026-12-13-governed-autonomy-agent-orchestration-manager]], [[2026-12-13-ai-driven-adaptive-backfill]], [[2026-12-13-anatomy-of-an-ai-agent-ten-parts]]
+related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-11-20-enterprise-agentops-security-observability-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]], [[2026-12-13-governed-autonomy-agent-orchestration-manager]], [[2026-12-13-ai-driven-adaptive-backfill]], [[2026-12-13-anatomy-of-an-ai-agent-ten-parts]], [[2026-12-16-agentic-ai-governance-quick-guide]], [[2026-12-16-shadow-agents-to-governed-agents]]
 ---
 
 # Defense-in-depth สำหรับ agent — ถ้าชั้นหนึ่งพัง ชั้นอื่นต้องยังกันได้
@@ -103,6 +103,8 @@ related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-11-20-en
 - [[2026-12-13-governed-autonomy-agent-orchestration-manager]] — แปดชั้นป้องกันรอบ agent
 - [[2026-12-13-ai-driven-adaptive-backfill]] — ด่านซ้อนชั้นสำหรับ agent
 - [[2026-12-13-anatomy-of-an-ai-agent-ten-parts]] — ด่านหลายชั้น
+- [[2026-12-16-agentic-ai-governance-quick-guide]] — ชั้นป้องกันหลายชั้นของ agent
+- [[2026-12-16-shadow-agents-to-governed-agents]] — ชั้นป้องกันหลายชั้นของ agent
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

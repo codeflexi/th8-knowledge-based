@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#enterprise-architecture, #transformation, #governance, #value-realization, #kpi]
-related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-12-architecture-lifecycle-management]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-human-ai-organization-capability-not-value]], [[2026-12-08-ea-capability-orbit]], [[2026-12-13-architecture-governance-folklore-to-living-map]]
+related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-13-finops-financial-value-realization]], [[2026-11-12-architecture-lifecycle-management]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-human-ai-organization-capability-not-value]], [[2026-12-08-ea-capability-orbit]], [[2026-12-13-architecture-governance-folklore-to-living-map]], [[2026-12-16-ai-value-operating-scorecard]]
 ---
 
 # EA ต้องวัดด้วยมูลค่าธุรกิจ ไม่ใช่แค่ตรวจมาตรฐาน
@@ -99,6 +99,7 @@ related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-13-cio-10-
 - [[2026-12-03-human-ai-organization-capability-not-value]] — benefits realization และเจ้าของผลลัพธ์ฝั่ง EA ตอบข้อ 3 และ 4 ของโพสต์
 - [[2026-12-08-ea-capability-orbit]] — ตัววัดคุณค่า EA ที่ภาพนี้ยังไม่มี
 - [[2026-12-13-architecture-governance-folklore-to-living-map]] — EA ต้องพิสูจน์คุณค่า
+- [[2026-12-16-ai-value-operating-scorecard]] — การกำกับการรับรู้คุณค่า
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

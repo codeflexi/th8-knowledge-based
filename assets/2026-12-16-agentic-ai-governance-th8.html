@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic AI Governance คู่มือย่อ (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 800x1460 portrait, white): navy top bar "+ AI Pulse Daily" left, outlined pill right "Quick guide · Agentic AI · Dec 2026 (v2)";
+   title navy "Agentic AI Governance" + gold "Quick Guide"; grey subtitle; gold full-width rule; legend chips (Law red, Standard navy, Guidance teal, Security reference green, Early/draft gold, Control/tool/role purple);
+   7 bands: "N Title" bold + grey "what…" note, gold underline, wrapped chips; band 7 = 3 numbered gold circles;
+   light blue-grey box with gold left border "What changed since v1" (3 dash lines); gold tagline; small grey disclaimer; navy footer bar with author and gold hashtags. */
+:root{--bg:#ffffff;--navy:#121212;--ink:#121212;--muted:#5b5b5b;--gold:#d7262e;--law:#d7262e;--std:#121212;--gd:#4f6d7a;--sec:#3f6b4f;--dr:#b26a00;--ctl:#5b4a7a;--box:#f4f4f5;--white:#ffffff;--font:'Google Sans','Prompt',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.35}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.wrap{max-width:1000px;margin:0 auto;padding:0 0 0}
+.tb{background:var(--navy);color:#ffffff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 28px;flex-wrap:wrap}
+.tb b{font-size:20px} .tb>span{border:1.5px solid #d0d0d0;border-radius:999px;padding:4px 16px;font-size:14px;text-align:center} .tb .en{color:#ffffff}
+.hd{padding:24px 28px 14px;border-bottom:3px solid var(--gold)}
+.hd h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.1;color:var(--navy)} .hd h1 em{font-style:normal;color:var(--gold)} .hd h1 .en{font-size:.38em;color:var(--muted)}
+.hd p{margin:10px 0 0;color:var(--muted);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 28px}
+.chips.lg{padding:16px 28px 6px}
+.ch{background:var(--c);color:#ffffff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;line-height:1.25}
+.ch .en{color:#ffffff;opacity:.85;font-weight:500}
+.law{--c:var(--law)} .std{--c:var(--std)} .gd{--c:var(--gd)} .sec{--c:var(--sec)} .dr{--c:var(--dr)} .ctl{--c:var(--ctl)}
+.bd{margin-top:16px} .bd h2{margin:0 28px 12px;padding-bottom:8px;border-bottom:2px solid var(--gold);font-size:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;color:var(--navy)}
+.bd h2 .en{display:inline;font-size:.72em} .bd h2 small{font-weight:400;font-size:15px;color:var(--muted)} .bd h2 small .en{display:inline;margin-left:4px}
+.st{list-style:none;margin:0;padding:0 28px;display:grid;gap:10px}
+.st li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start} .st b{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#ffffff;display:grid;place-items:center} .st p{margin:2px 0 0}
+.cg{margin:18px 28px 0;background:var(--box);border-left:6px solid var(--gold);padding:12px 18px}
+.cg h3{margin:0 0 6px;font-size:18px;color:var(--navy)} .cg h3 .en{display:inline;margin-left:6px;font-size:.8em} .cg ul{margin:0;padding-left:16px;display:grid;gap:6px}
+.tag{margin:18px 28px 6px;color:var(--gold);font-weight:700;font-size:20px}
+.dis{margin:0 28px 16px;color:var(--muted);font-size:12.5px}
+.fb{background:var(--navy);color:#d0d0d0;padding:10px 28px;display:grid;gap:2px;font-size:14px} .fb b{color:var(--gold)}
+.credit{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0}
+@media (max-width:760px){.tb,.hd,.chips,.chips.lg,.st{padding-left:14px;padding-right:14px} .bd h2,.cg,.tag,.dis{margin-left:14px;margin-right:14px} .fb{padding:10px 14px}}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+html,body{overflow-x:clip} .fb b{color:#ffffff}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="tb"><b>+ AI Pulse Daily</b><span>คู่มือย่อ · Agentic AI · ธ.ค. 2026 (v2)<span class="en">Quick guide · Agentic AI · Dec 2026 (v2)</span></span></header>
+<section class="hd"><h1>Agentic AI Governance<br><em>คู่มือย่อ</em><span class="en">Agentic AI Governance Quick Guide</span></h1>
+<p>กฎหมาย มาตรฐาน control เครื่องมือ และบทบาท ในหน้าเดียว อัปเดต ธ.ค. 2026 เก็บไว้ใช้<span class="en">The laws, standards, controls, tools and roles on one page. Updated Dec 2026. Save this.</span></p></section>
+<div class="chips lg"><span class="ch law">กฎหมาย<span class="en">Law</span></span><span class="ch std">มาตรฐาน<span class="en">Standard</span></span><span class="ch gd">แนวทาง<span class="en">Guidance</span></span><span class="ch sec">อ้างอิงความปลอดภัย<span class="en">Security reference</span></span><span class="ch dr">ช่วงต้น / ร่าง<span class="en">Early / draft</span></span><span class="ch ctl">Control / เครื่องมือ / บทบาท<span class="en">Control / tool / role</span></span></div>
+<section class="bd"><h2><b>1</b> กฎหมาย<span class="en">Laws</span><small>ต้องทำอะไร<span class="en">what you must do</span></small></h2><div class="chips"><span class="ch law">EU AI Act (ความเสี่ยงสูง: ธ.ค. 2027 / ส.ค. 2028)<span class="en">EU AI Act (high-risk: Dec 2027 / Aug 2028)</span></span><span class="ch law">GDPR</span><span class="ch law">DORA / NIS2</span><span class="ch law">กฎหมาย AI พื้นฐานของเกาหลีใต้<span class="en">South Korea AI Basic Act</span></span><span class="ch law">California SB 53</span><span class="ch law">Texas TRAIGA</span><span class="ch law">กฎ AI ของจีน<span class="en">China AI rules</span></span><span class="ch gd">กฎหมายส่งเสริม AI ของญี่ปุ่น (soft law)<span class="en">Japan AI Promotion Act (soft law)</span></span></div></section>
+<section class="bd"><h2><b>2</b> มาตรฐานและแนวทาง<span class="en">Standards and guidance</span><small>ทำอย่างไร<span class="en">how to run it</span></small></h2><div class="chips"><span class="ch std">ISO/IEC 42001</span><span class="ch std">ISO/IEC 23894 (ความเสี่ยง)<span class="en">ISO/IEC 23894 (risk)</span></span><span class="ch std">ISO/IEC 27090 (ความปลอดภัย AI ตีพิมพ์ ต.ค. 2026)<span class="en">ISO/IEC 27090 (AI security, published Oct 2026)</span></span><span class="ch dr">ISO/IEC 42007 (ร่าง)<span class="en">ISO/IEC 42007 (draft)</span></span><span class="ch gd">NIST AI RMF</span><span class="ch dr">NIST AI Agent Standards Initiative (กำลังทำ)<span class="en">NIST AI Agent Standards Initiative (in progress)</span></span><span class="ch gd">Singapore MGF agentic v1.5</span><span class="ch gd">ความเสี่ยงโมเดลธนาคารสหรัฐ: SR 26-2 (แทน SR 11-7)<span class="en">US bank model risk: SR 26-2 (replaced SR 11-7)</span></span><span class="ch gd">OCC Bulletin 2026-54 (สำหรับผู้ตรวจ พ.ย. 2026)<span class="en">OCC Bulletin 2026-54 (examiners, Nov 2026)</span></span><span class="ch gd">แนวทางความเสี่ยง AI ของ MAS (ต.ค. 2026 ทยอยใช้)<span class="en">MAS AI risk guidelines (Oct 2026, phased)</span></span></div></section>
+<section class="bd"><h2><b>3</b> อ้างอิงด้านความปลอดภัย<span class="en">Security references</span><small>อะไรพังได้<span class="en">what can go wrong</span></small></h2><div class="chips"><span class="ch sec">OWASP LLM Top 10 (2026)</span><span class="ch sec">OWASP Agentic Top 10</span><span class="ch sec">MITRE ATLAS</span><span class="ch sec">CSA MAESTRO</span><span class="ch dr">OWASP Agent Control Standard (ช่วงต้น)<span class="en">OWASP Agent Control Standard (early)</span></span><span class="ch sec">CSA AI Controls Matrix</span></div></section>
+<section class="bd"><h2><b>4</b> Controls<small>สิ่งที่ต้องสร้าง<span class="en">what you build</span></small></h2><div class="chips"><span class="ch ctl">ทะเบียน AI และ agent<span class="en">AI and agent inventory</span></span><span class="ch ctl">บันทึกตัวตนและอำนาจของ agent<span class="en">Agent identity and authority record</span></span><span class="ch ctl">สิทธิ์แคบ อายุสั้น<span class="en">Scoped, short-lived permissions</span></span><span class="ch ctl">อนุมัติผูกกับการกระทำนั้นพอดี<span class="en">Approval bound to the exact action</span></span><span class="ch ctl">ตรวจซ้ำตอนลงมือ<span class="en">Revalidate at execution</span></span><span class="ch ctl">ลดและปิดบังข้อมูล<span class="en">Data minimisation and masking</span></span><span class="ch ctl">หลักฐานระดับการกระทำที่เป็นอิสระ<span class="en">Independent, action-level evidence</span></span><span class="ch ctl">เฝ้าดูและปุ่มหยุด<span class="en">Monitoring and kill switch</span></span><span class="ch ctl">ตรวจ third-party และ plug-in<span class="en">Third-party and plug-in review</span></span></div></section>
+<section class="bd"><h2><b>5</b> ประเภทเครื่องมือ<span class="en">Tool types</span><small>อะไรช่วยได้<span class="en">what supports it</span></small></h2><div class="chips"><span class="ch ctl">AI gateway / proxy</span><span class="ch ctl">จัดการตัวตนและความลับ<span class="en">Identity and secrets management</span></span><span class="ch ctl">Policy engine</span><span class="ch ctl">Tracing และ observability<span class="en">Tracing and observability</span></span><span class="ch ctl">ค้นหา AI ที่ใช้อยู่ (เครือข่าย SaaS)<span class="en">Discovery (network, SaaS)</span></span><span class="ch ctl">ชุดทดสอบ red-team<span class="en">Red-team harness</span></span><span class="ch ctl">ตัวกรองผลลัพธ์และกันข้อมูลรั่ว<span class="en">Output and data-loss filters</span></span></div></section>
+<section class="bd"><h2><b>6</b> บทบาท<span class="en">Roles</span><small>ใครเป็นเจ้าของ<span class="en">who owns it</span></small></h2><div class="chips"><span class="ch ctl">ผู้สนับสนุนระดับบริหาร / บอร์ด<span class="en">Executive sponsor / board</span></span><span class="ch ctl">ผู้นำ AI governance<span class="en">AI governance lead</span></span><span class="ch ctl">เจ้าของระบบ<span class="en">System owner</span></span><span class="ch ctl">สถาปนิกความปลอดภัย<span class="en">Security architect</span></span><span class="ch ctl">ความเป็นส่วนตัว / DPO<span class="en">Privacy / DPO</span></span><span class="ch ctl">ความเสี่ยงโมเดล<span class="en">Model risk</span></span><span class="ch ctl">เจ้าของผลิตภัณฑ์<span class="en">Product owner</span></span><span class="ch ctl">ตรวจสอบภายใน (assurance)<span class="en">Internal audit (assurance)</span></span></div></section>
+<section class="bd"><h2><b>7</b> เริ่มตรงนี้<span class="en">Start here</span></h2><ol class="st"><li><b>1</b><p>ทำทะเบียนทุกระบบ AI และ agent พร้อมเจ้าของ และสิ่งที่มันทำได้<span class="en">Inventory every AI system and agent, with an owner and what it can do.</span></p></li><li><b>2</b><p>เลือกกรอบเดียวเป็น baseline และติดป้ายทุกแหล่งว่าเป็นกฎหมาย มาตรฐาน แนวทาง หรือร่าง<span class="en">Pick one framework as your baseline, and label each source as law, standard, guidance or draft.</span></p></li><li><b>3</b><p>กั้นการกระทำที่ย้อนไม่ได้ก่อน เก็บหลักฐานที่ให้ผู้ตรวจสอบดูได้<span class="en">Gate irreversible actions first. Keep evidence you could show an auditor.</span></p></li></ol></section>
+<aside class="cg"><h3>เปลี่ยนอะไรจาก v1<span class="en">What changed since v1</span></h3><ul><li>SR 11-7 ถูกแทนด้วย SR 26-2 (เม.ย. 2026) แก้ป้ายแล้ว<span class="en">SR 11-7 was replaced by SR 26-2 (Apr 2026). Chip corrected.</span></li><li>เพิ่ม: แนวทางความเสี่ยง AI ของ MAS และกรอบผู้ตรวจของ OCC สำหรับ agentic AI<span class="en">Added: MAS AI risk guidelines and the OCC examiner framework for agentic AI.</span></li><li>ISO/IEC 27090 ตีพิมพ์แล้ว (ต.ค. 2026 เป็นแนวทาง) ISO/IEC 42007 ยังเป็นร่าง<span class="en">ISO/IEC 27090 is now published (Oct 2026, guidance). ISO/IEC 42007 is still a draft.</span></li></ul></aside>
+<p class="tag">กฎหมายบอกว่าอะไร มาตรฐานบอกว่าอย่างไร control ทำให้เกิดจริง<span class="en">Laws say what. Standards say how. Controls make it real.</span></p>
+<p class="dis">อ้างอิงจากแหล่งสาธารณะที่ทบทวน ต.ค.–ธ.ค. 2026 บางรายการยังไม่ได้ตรวจอิสระ ตรวจก่อนใช้อ้างอิง ประเภทเครื่องมือไม่ใช่การรับรอง ไม่ใช่คำแนะนำทางกฎหมาย<span class="en">Based on public sources reviewed Oct-Dec 2026; some items not independently verified. Verify before relying. Tool types are not endorsements. Not legal advice.</span></p>
+<footer class="fb"><span>Srinivas Pradeep | AI Pulse Daily</span><b>#AIGovernance #AISecurity #AgenticAI #AICompliance</b></footer>
+ <div class="th8cta"><div><b>ในองค์กรของคุณ แถบไหนอ่อนที่สุด</b><small>ทำทะเบียน agent และการกระทำที่ย้อนไม่ได้ด้วยกัน · List agents and their irreversible actions together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "Agentic AI Governance Quick Guide" (v2) โดย Srinivas Pradeep (AI Pulse Daily) · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Srinivas Pradeep (AI Pulse Daily)</p>
+</main>
+
+</body>
+</html>

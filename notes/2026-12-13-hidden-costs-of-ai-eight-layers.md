@@ -4,7 +4,7 @@ source: "The Hidden Costs of AI" — oolooroo (oolooroo.io / oolooroo.substack.c
 captured: 2026-12-13
 type: infographic
 tags: [#AI-cost, #TCO, #agentic-AI, #evals, #observability, #ai-adoption]
-related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-12-08-agent-devops-eight-stages]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-13-right-ai-for-the-right-problem]], [[2026-12-14-atlas-ai-fde-architecture]], [[2026-12-14-total-cost-of-ai-ownership]]
+related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-12-08-agent-devops-eight-stages]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-13-right-ai-for-the-right-problem]], [[2026-12-14-atlas-ai-fde-architecture]], [[2026-12-14-total-cost-of-ai-ownership]], [[2026-12-16-agentic-ai-workflow-verified-result]]
 ---
 
 # ต้นทุนซ่อนของ AI แปดชั้น — งบ AI ที่ตั้งจากบิล token จะขาดเสมอ
@@ -106,6 +106,7 @@ related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-23-nine
 - [[2026-12-13-right-ai-for-the-right-problem]] — ต้นทุนที่ทำให้ "ใช้กฎก่อน" สมเหตุสมผล
 - [[2026-12-14-atlas-ai-fde-architecture]] — ต้นทุนของ guardrail, human review และ observability
 - [[2026-12-14-total-cost-of-ai-ownership]] — ต้นทุนแฝงของ AI แปดชั้น
+- [[2026-12-16-agentic-ai-workflow-verified-result]] — ต้นทุนของชิ้นรอบโมเดล
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

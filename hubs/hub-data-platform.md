@@ -1,7 +1,7 @@
 ---
 title: Hub — Data Platform
 type: hub
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [#hub, #data-architecture, #AI-ready-data]
 ---
 
@@ -101,6 +101,11 @@ tags: [#hub, #data-architecture, #AI-ready-data]
 - [[2026-12-13-azure-aws-open-source-de-toolkit]] — Azure vs AWS vs Open Source — แปดงานเดียวกัน ต่างที่ชื่อและคนดูแล
 - [[2026-12-13-end-to-end-data-engineering-18-lessons]] — End-to-end data engineering 18 บท — วงจรห้าขั้นกับ undercurrents ตัวอย่าง FoodCo
 - [[2026-12-15-ontology-evolution-meaning-to-action]] — วิวัฒนาการ ontology: ความหมาย → เดินกราฟ → ตัดสิน → ลงมือ และคำถามว่าสร้างอะไรก่อน
+- [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]] — Ontology agentic RAG: ผูกความหมายก่อนค้น ตรวจ query ก่อนรัน
+- [[2026-12-16-ontology-grows-from-data-model-narrow-waist]] — Ontology งอกจากเอวคอดของ data model: grain · keys · cardinality · lineage ก่อนชั้นความหมาย
+- [[2026-12-16-testing-data-pipelines-seven-layers]] — ทดสอบ data pipeline 7 ชั้น: รันได้ · เชื่อได้ · กู้ได้
+- [[2026-12-16-twelve-data-architectures-where-context-lives]] — 12 สถาปัตยกรรมข้อมูลสำหรับ AI: แต่ละแบบทำให้ context บางชนิดหยิบง่าย
+- [[2026-12-16-fractal-business-ontology-okr-to-operations]] — Fractal Business Ontology: event จากงานประจำวันไหลกลับไปที่ OKR
 
 ## หลักการ ↔ ของจริง
 | หลักการ | เห็นตรงไหนในตัวอย่าง |

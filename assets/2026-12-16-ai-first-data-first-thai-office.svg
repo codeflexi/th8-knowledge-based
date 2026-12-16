@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">AI-first กับ Data-first ในบริบทองค์กรไทย</title>
+<desc id="desc">ภาพเปรียบเทียบตึกสำนักงานในกรุงเทพฯ ที่ตั้งบนข้อมูลกระจัดกระจาย กับตึกที่มีฐานข้อมูลเป็นระบบและมีทีมรับผิดชอบ</desc>
+<defs>
+ <linearGradient id="skyL" x2="0" y2="1"><stop stop-color="#66879a"/><stop offset="1" stop-color="#d4e0df"/></linearGradient>
+ <linearGradient id="skyR" x2="0" y2="1"><stop stop-color="#8fc6d0"/><stop offset="1" stop-color="#f6e6bd"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#163b54"/><stop offset=".55" stop-color="#267b91"/><stop offset="1" stop-color="#8fd2cc"/></linearGradient>
+ <linearGradient id="solid" x2="0" y2="1"><stop stop-color="#1e4655"/><stop offset="1" stop-color="#132d3b"/></linearGradient>
+ <pattern id="windows" width="42" height="39" patternUnits="userSpaceOnUse"><rect x="8" y="7" width="23" height="19" rx="2" fill="#b9e9e4" opacity=".88"/><path d="M19.5 7v19" stroke="#28758a" stroke-width="2" opacity=".5"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#132d3b" flood-opacity=".22"/></filter>
+ <clipPath id="left"><rect width="800" height="900" rx="26"/></clipPath>
+ <clipPath id="right"><rect x="800" width="800" height="900" rx="26"/></clipPath>
+</defs>
+<!-- split city scene -->
+<g clip-path="url(#left)"><rect width="800" height="900" fill="url(#skyL)"/><path d="M0 470h800v240H0z" fill="#617e83"/>
+ <!-- Bangkok skyline + elevated rail -->
+ <g fill="#445c68" opacity=".55"><path d="M0 437h75v210H0zm82-52h82v262H82zm91 86h66v176h-66zm455-45h87v222h-87zm96 37h86v185h-86z"/><path d="M640 420v-35l42-36 42 36v35z"/></g>
+ <path d="M0 523h800" stroke="#d9e8e4" stroke-width="12" opacity=".8"/><path d="M0 536h800" stroke="#344c59" stroke-width="10"/><g fill="#ecf2e9"><rect x="60" y="499" width="54" height="26" rx="5"/><rect x="119" y="499" width="54" height="26" rx="5"/><rect x="178" y="499" width="54" height="26" rx="5"/></g>
+ <path d="M0 636q65-38 130 0t130 0 130 0 130 0 130 0 150 0v264H0z" fill="#244c5b"/><path d="M0 668q64-38 128 0t128 0 128 0 128 0 128 0 160 0" fill="none" stroke="#a7d8d1" stroke-width="11"/>
+ <!-- leaning office tower -->
+ <g transform="rotate(-7 400 480)" filter="url(#shadow)"><path d="M284 246h243l36 384H247z" fill="url(#glass)" stroke="#102f42" stroke-width="10"/><path d="M284 246h243l36 384H247z" fill="url(#windows)" opacity=".75"/><path d="M272 322h267M263 420h277M254 520h286" stroke="#132f42" stroke-width="10"/><path d="M334 245v-51h116v51" fill="#d7b36d" stroke="#102f42" stroke-width="8"/><rect x="377" y="156" width="42" height="42" rx="8" fill="#efbd55" stroke="#102f42" stroke-width="6"/><path d="M398 164v26m-12-13h24" stroke="#102f42" stroke-width="5"/></g>
+ <!-- fragmented paper/data foundation -->
+ <path d="M254 632l130 20-39 74-129-18zm177 12 133-19 26 73-141 22zm-74 90 137-15 28 67-154 13z" fill="#e6d7b6" stroke="#9e4c39" stroke-width="7"/>
+ <g fill="#fff7e7" stroke="#b66a4d" stroke-width="4" transform="rotate(-8 370 690)"><rect x="75" y="686" width="104" height="62" rx="7"/><path d="M91 704h70m-70 14h54m-54 14h62"/><rect x="592" y="688" width="112" height="65" rx="7" transform="rotate(13 648 720)"/><path d="M610 711h68m-64 13h53"/></g>
+ <path d="M290 640l-24 56 51 22m193-76 39 65-53 30m-99-5-23 58" fill="none" stroke="#e95749" stroke-width="9" stroke-linecap="round"/>
+ <rect x="36" y="48" width="268" height="80" rx="18" fill="#122b37"/><text x="170" y="102" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="800">AI-FIRST</text>
+ <rect x="36" y="790" width="350" height="64" rx="14" fill="#fff" opacity=".94"/><text x="211" y="832" text-anchor="middle" fill="#8c392f" font-family="Arial,sans-serif" font-size="25" font-weight="700">ข้อมูลกระจัดกระจาย · ไร้เจ้าของ</text>
+</g>
+<g clip-path="url(#right)"><rect x="800" width="800" height="900" fill="url(#skyR)"/><path d="M800 475h800v235H800z" fill="#b5d3c6"/>
+ <!-- Bangkok skyline -->
+ <g fill="#668d8d" opacity=".7"><path d="M820 435h78v219h-78zm91-66h72v284h-72zm516 37h75v247h-75zm86-10h69v257h-69z"/><path d="M1488 399v-29l34-31 33 31v29z"/></g>
+ <!-- BTS line and train -->
+ <path d="M800 516h800" stroke="#415f68" stroke-width="13"/><path d="M800 528h800" stroke="#f8f0d9" stroke-width="5"/><g transform="translate(1320 471)"><rect width="198" height="48" rx="14" fill="#f5f4e9" stroke="#285766" stroke-width="6"/><path d="M20 11h54v23H20zm69 0h48v23h-48zm63 0h25v23h-25z" fill="#56a5a5"/><circle cx="36" cy="50" r="9" fill="#243c48"/><circle cx="156" cy="50" r="9" fill="#243c48"/></g>
+ <path d="M800 678h800v222H800z" fill="#d8c7a0"/>
+ <!-- firm office tower -->
+ <g filter="url(#shadow)"><path d="M1038 180h294v458h-294z" fill="url(#glass)" stroke="#15384a" stroke-width="10"/><path d="M1038 180h294v458h-294z" fill="url(#windows)"/><path d="M1038 264h294M1038 355h294M1038 446h294M1038 537h294" stroke="#163c4c" stroke-width="9"/><path d="M1112 180v-50h146v50" fill="#e4bd67" stroke="#15384a" stroke-width="8"/><path d="M1185 130V94" stroke="#15384a" stroke-width="8"/><circle cx="1185" cy="82" r="14" fill="#e9bd61"/></g>
+ <!-- named, organized data foundation -->
+ <g filter="url(#shadow)"><path d="M944 640h484l-30 60H974z" fill="#1d6674" stroke="#143b4a" stroke-width="7"/><path d="M974 701h424l-30 57h-365z" fill="#174e62" stroke="#143b4a" stroke-width="7"/><path d="M1004 759h364l-27 51h-310z" fill="#123b50" stroke="#143b4a" stroke-width="7"/>
+ <g fill="#f3d47c"><circle cx="1003" cy="669" r="9"/><circle cx="1040" cy="669" r="9"/><circle cx="1077" cy="669" r="9"/><circle cx="1127" cy="728" r="8"/><circle cx="1161" cy="728" r="8"/><circle cx="1195" cy="728" r="8"/></g><path d="M1224 669h158m-154 59h120m-176 59h170" stroke="#b4e7dd" stroke-width="7" stroke-linecap="round"/></g>
+ <!-- Thai data owner/team -->
+ <g><circle cx="1481" cy="660" r="25" fill="#b97550"/><path d="M1443 739q6-55 38-55t39 55z" fill="#e4b44f" stroke="#244756" stroke-width="5"/><circle cx="1535" cy="669" r="22" fill="#e7b98e"/><path d="M1502 739q4-47 33-47t33 47z" fill="#2d8090" stroke="#244756" stroke-width="5"/><path d="M1458 637q22-34 46 0" fill="#243849"/><path d="M1517 648q17-27 36-2" fill="#243849"/></g>
+ <rect x="836" y="48" width="300" height="80" rx="18" fill="#123844"/><text x="986" y="102" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="43" font-weight="800">DATA-FIRST</text>
+ <rect x="1190" y="790" width="370" height="64" rx="14" fill="#fff" opacity=".96"/><text x="1375" y="832" text-anchor="middle" fill="#155d68" font-family="Arial,sans-serif" font-size="25" font-weight="700">มีเจ้าของข้อมูล · มีฐานที่มั่นคง</text>
+</g>
+<path d="M800 22v856" stroke="#fff" stroke-width="12"/><rect x="2" y="2" width="1596" height="896" rx="26" fill="none" stroke="#203b47" stroke-width="5"/>
+</svg>

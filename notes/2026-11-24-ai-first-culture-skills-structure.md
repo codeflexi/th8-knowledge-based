@@ -214,6 +214,7 @@ tags: [#ai-adoption, #organisation-culture, #people, #change-management, #leader
 
 ---
 - [[2026-12-02-ai-skills-context-engineering-data-architecture]] — ทักษะและโครงสร้างคนก่อนลงทุนเครื่องมือ
+- [[2026-12-16-great-compression-mechanical-work]] — วัฒนธรรมและทักษะยุค AI
 
 ## ภาคผนวก
 

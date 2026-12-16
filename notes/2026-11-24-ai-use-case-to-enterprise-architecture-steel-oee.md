@@ -233,6 +233,8 @@ tags: [#enterprise-architecture, #ai-adoption, #manufacturing, #OT-IT, #AI-gover
 
 ---
 - [[2026-12-02-ea-reference-model-smart-manufacturing]] — ตัวอย่างโรงเหล็ก OEE ที่เดินจากผลลัพธ์ลงถึง OT, Purdue และ decision gate
+- [[2026-12-16-industrial-ai-four-levels-build-from-bottom]] — ตัวอย่างโรงงานเหล็กและ OEE
+- [[2026-12-16-ot-security-ai-without-replacing-equipment]] — use case AI โรงงานเหล็ก
 
 ## ภาคผนวก
 

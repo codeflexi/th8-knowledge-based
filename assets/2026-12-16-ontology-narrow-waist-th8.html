@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ontology งอกจากเอวคอดของ data model (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 1080x1080, warm off-white): top-left orange caps "DataOS Architecture", top-right "Animesh Kumar · /anismiles";
+   2-line title dark grey. Diagram = tree on a narrow waist: 6 white pill nodes with ring dot (Product, Supplier top; Order, Shipment mid; Customer, Invoice low), each with grey twigs ending in dots;
+   node edges Product–Supplier, Product–Order–Customer, Supplier–Shipment–Invoice; every node curves down into the waist top (orange dot in dark ring);
+   centre column: orange-outline pill ONTOLOGY, then grey-outline GLOSSARY, SEMANTIC, GOVERNANCE on 3 dotted concentric arcs;
+   dark rounded waist bar with 4 brown slots, side labels Grain/Keys (left, right-aligned) and Cardinality/Lineage (right) each with a grey sub-line;
+   orange-outline pill "Data model · built on DataOS"; fan of 7 curved lines to 7 bucket icons; caption "Physical data: warehouse, lakehouse, catalog". */
+:root{--bg:#ffffff;--ink:#121212;--muted:#5b5b5b;--or:#d7262e;--line:#121212;--twig:#9a9a9a;--arc:#bdbdbd;--brown:#d7262e;--pill:#ffffff;--white:#ffffff;--font:'Google Sans','Prompt',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);padding:26px max(14px,env(safe-area-inset-left,0px)) 30px}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.kick{color:var(--or);font-weight:600;letter-spacing:.06em;font-size:20px;margin:0} .who{font-weight:600;font-size:20px;margin:0}
+.who .en,.kick .en{display:inline;margin-left:6px;font-size:.7em}
+h1{margin:0 0 10px;font-size:clamp(30px,4.6vw,52px);font-weight:500;line-height:1.15} h1 .en{font-size:.42em}
+.cv{position:relative;width:100%;aspect-ratio:1080/800}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.e{fill:none;stroke:var(--line);stroke-width:2.4} .tw{stroke:var(--twig);stroke-width:2} .td{fill:var(--twig)}
+.arc{fill:none;stroke:var(--arc);stroke-width:1.8;stroke-dasharray:3 6}
+.ws{fill:var(--ink)} .wb{fill:var(--brown)} .dot{fill:var(--or)}
+.bk rect{fill:none;stroke:var(--line);stroke-width:2.2} .bk line{stroke:var(--line);stroke-width:2}
+.cv p,.cv div{position:absolute;transform:translate(-50%,-50%);margin:0}
+.nd{display:flex;align-items:center;gap:7px;background:var(--pill);border:2.4px solid var(--line);border-radius:999px;padding:5px 16px;font-weight:600;font-size:clamp(11px,1.6vw,18px);white-space:nowrap;line-height:1.15}
+.nd i{width:10px;height:10px;border:2.4px solid var(--line);border-radius:50%;flex:none} .nd .en{font-size:.72em}
+.lo{background:var(--bg);border:1.6px solid #bdbdbd;border-radius:999px;padding:3px 18px;font-size:clamp(9px,1.2vw,13px);font-weight:600;letter-spacing:.06em;color:var(--muted);text-align:center;white-space:nowrap;line-height:1.15}
+.lo.on{border:2.4px solid var(--or);color:var(--or);background:var(--pill)}
+.wl{width:max-content;line-height:1.2} .wl.r{transform:translate(-100%,-30%);text-align:right} .wl.l{transform:translate(0,-30%)}
+.wl b{display:block;font-size:clamp(13px,2vw,23px);font-weight:500} .wl small{display:block;color:var(--muted);font-size:clamp(9px,1.25vw,14px)}
+.dm{border:2.4px solid var(--or);background:var(--pill);border-radius:999px;padding:5px 30px;color:var(--brown);font-weight:600;font-size:clamp(10px,1.4vw,16px);white-space:nowrap;text-align:center;line-height:1.2}
+.ph{color:var(--muted);font-size:clamp(10px,1.4vw,16px);white-space:nowrap;text-align:center}
+.phone{display:none}
+.credit{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
+@media (max-width:760px){
+ .cv{display:none} .phone{display:grid;gap:8px;justify-items:center}
+ .pnr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .pn{margin:0;border:2px solid var(--line);background:var(--pill);border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px;text-align:center}
+ .pl{margin:0;border:1.6px solid #bdbdbd;border-radius:999px;padding:3px 14px;font-size:13px;color:var(--muted);text-align:center} .pl.on{border-color:var(--or);color:var(--or)}
+ .pw{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--ink);color:#ffffff;border-radius:16px;padding:12px;width:100%} .pw b{display:block} .pw small{font-size:12px;opacity:.85}
+ .dm.s,.ph.s{position:static;transform:none;white-space:normal;margin:0}
+}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<div class="top"><p class="kick">สถาปัตยกรรม DataOS<span class="en">DataOS Architecture</span></p><p class="who">Animesh Kumar · /anismiles</p></div>
+<h1>Ontology งอกจากเอวคอดของ data model อย่างไร<span class="en">How Ontology Grows from the Data Model's Narrow Waist</span></h1>
+<div class="cv"><svg viewBox="0 230 1080 800" aria-hidden="true"><line x1="395" y1="351" x2="685" y2="351" class="e"/><line x1="395" y1="351" x2="290" y2="436" class="e"/><line x1="290" y1="436" x2="230" y2="557" class="e"/><line x1="685" y1="351" x2="790" y2="436" class="e"/><line x1="790" y1="436" x2="848" y2="557" class="e"/><path d="M395,369 C395,560 518.25,625 540,638" class="e"/><path d="M685,369 C685,560 561.75,625 540,638" class="e"/><path d="M290,454 C290,560 502.5,625 540,638" class="e"/><path d="M790,454 C790,560 577.5,625 540,638" class="e"/><path d="M230,575 C230,610 493.5,625 540,638" class="e"/><path d="M848,575 C848,610 586.2,625 540,638" class="e"/><line x1="230" y1="557" x2="145" y2="483" class="tw"/><circle cx="145" cy="483" r="4" class="td"/><line x1="230" y1="557" x2="120" y2="578" class="tw"/><circle cx="120" cy="578" r="4" class="td"/><line x1="290" y1="436" x2="250" y2="350" class="tw"/><circle cx="250" cy="350" r="4" class="td"/><line x1="290" y1="436" x2="198" y2="413" class="tw"/><circle cx="198" cy="413" r="4" class="td"/><line x1="395" y1="351" x2="312" y2="288" class="tw"/><circle cx="312" cy="288" r="4" class="td"/><line x1="395" y1="351" x2="393" y2="246" class="tw"/><circle cx="393" cy="246" r="4" class="td"/><line x1="685" y1="351" x2="687" y2="242" class="tw"/><circle cx="687" cy="242" r="4" class="td"/><line x1="685" y1="351" x2="770" y2="285" class="tw"/><circle cx="770" cy="285" r="4" class="td"/><line x1="790" y1="436" x2="838" y2="332" class="tw"/><circle cx="838" cy="332" r="4" class="td"/><line x1="790" y1="436" x2="902" y2="409" class="tw"/><circle cx="902" cy="409" r="4" class="td"/><line x1="848" y1="557" x2="928" y2="489" class="tw"/><circle cx="928" cy="489" r="4" class="td"/><line x1="848" y1="557" x2="950" y2="577" class="tw"/><circle cx="950" cy="577" r="4" class="td"/><path d="M290,630 A250,237.5 0 0 1 790,630" class="arc"/><path d="M360,630 A180,171.0 0 0 1 720,630" class="arc"/><path d="M428,630 A112,106.39999999999999 0 0 1 652,630" class="arc"/><rect x="512" y="646" width="56" height="190" rx="28" class="ws"/><rect x="527" y="669" width="26" height="13" rx="3" class="wb"/><rect x="527" y="704" width="26" height="13" rx="3" class="wb"/><rect x="527" y="739" width="26" height="13" rx="3" class="wb"/><rect x="527" y="774" width="26" height="13" rx="3" class="wb"/><line x1="494" y1="676" x2="512" y2="676" class="e"/><line x1="568" y1="676" x2="586" y2="676" class="e"/><line x1="494" y1="756" x2="512" y2="756" class="e"/><line x1="568" y1="756" x2="586" y2="756" class="e"/><circle cx="540" cy="638" r="14" class="ws"/><circle cx="540" cy="638" r="7" class="dot"/><path d="M540,872 C540,915 120,905 120,940" class="e"/><g class="bk" transform="translate(96,942)"><rect width="48" height="30" rx="5"/><line x1="12" y1="13" x2="36" y2="13"/><line x1="12" y1="20" x2="36" y2="20"/></g><path d="M540,872 C540,915 255,905 255,940" class="e"/><g class="bk" transform="translate(231,942)"><rect width="48" height="30" rx="5"/><line x1="12" y1="13" x2="36" y2="13"/><line x1="12" y1="20" x2="36" y2="20"/></g><path d="M540,872 C540,915 395,905 395,940" class="e"/><g class="bk" transform="translate(371,942)"><rect width="48" height="30" rx="5"/><line x1="12" y1="13" x2="36" y2="13"/><line x1="12" y1="20" x2="36" y2="20"/></g><path d="M540,872 C540,915 540,905 540,940" class="e"/><g class="bk" transform="translate(516,942)"><rect width="48" height="30" rx="5"/><line x1="12" y1="13" x2="36" y2="13"/><line x1="12" y1="20" x2="36" y2="20"/></g><path d="M540,872 C540,915 685,905 685,940" class="e"/><g class="bk" transform="translate(661,942)"><rect width="48" height="30" rx="5"/><line x1="12" y1="13" x2="36" y2="13"/><line x1="12" y1="20" x2="36" y2="20"/></g><path d="M540,872 C540,915 825,905 825,940" class="e"/><g class="bk" transform="translate(801,942)"><rect width="48" height="30" rx="5"/><line x1="12" y1="13" x2="36" y2="13"/><line x1="12" y1="20" x2="36" y2="20"/></g><path d="M540,872 C540,915 960,905 960,940" class="e"/><g class="bk" transform="translate(936,942)"><rect width="48" height="30" rx="5"/><line x1="12" y1="13" x2="36" y2="13"/><line x1="12" y1="20" x2="36" y2="20"/></g></svg><p class="nd" style="left:36.57%;top:15.12%"><i></i><span>สินค้า<span class="en">Product</span></span></p><p class="nd" style="left:63.43%;top:15.12%"><i></i><span>ผู้ขาย<span class="en">Supplier</span></span></p><p class="nd" style="left:26.85%;top:25.75%"><i></i><span>ใบสั่งซื้อ<span class="en">Order</span></span></p><p class="nd" style="left:73.15%;top:25.75%"><i></i><span>การจัดส่ง<span class="en">Shipment</span></span></p><p class="nd" style="left:21.30%;top:40.88%"><i></i><span>ลูกค้า<span class="en">Customer</span></span></p><p class="nd" style="left:78.52%;top:40.88%"><i></i><span>ใบแจ้งหนี้<span class="en">Invoice</span></span></p><p class="lo on" style="left:50.00%;top:8.62%">ออนโทโลยี<span class="en">ONTOLOGY</span></p><p class="lo" style="left:50.00%;top:19.88%">อภิธานศัพท์<span class="en">GLOSSARY</span></p><p class="lo" style="left:50.00%;top:28.62%">ความหมายเชิงคำนวณ<span class="en">SEMANTIC</span></p><p class="lo" style="left:50.00%;top:37.38%">ธรรมาภิบาลข้อมูล<span class="en">GOVERNANCE</span></p><div class="wl r" style="left:45.19%;top:55.75%"><b>Grain</b><small>หนึ่งแถวคืออะไร<span class="en">declared, validated</span></small></div><div class="wl l" style="left:54.81%;top:55.75%"><b>Cardinality</b><small>การจับคู่<span class="en">typed joins</span></small></div><div class="wl r" style="left:45.19%;top:65.75%"><b>Keys</b><small>รหัสไม่ซ้ำ<span class="en">uniqueness asserted</span></small></div><div class="wl l" style="left:54.81%;top:65.75%"><b>Lineage</b><small>ที่มา<span class="en">traced to the column</span></small></div><p class="dm" style="left:50.00%;top:77.62%">Data model · สร้างบน DataOS<span class="en">Data model · built on DataOS</span></p><p class="ph" style="left:50.00%;top:96.50%">ข้อมูลจริง: warehouse, lakehouse, catalog<span class="en">Physical data: warehouse, lakehouse, catalog</span></p></div>
+<div class="phone">
+<p class="pl on">ออนโทโลยี<span class="en">ONTOLOGY</span></p><div class="pnr"><p class="pn">สินค้า<span class="en">Product</span></p><p class="pn">ผู้ขาย<span class="en">Supplier</span></p><p class="pn">ใบสั่งซื้อ<span class="en">Order</span></p><p class="pn">การจัดส่ง<span class="en">Shipment</span></p><p class="pn">ลูกค้า<span class="en">Customer</span></p><p class="pn">ใบแจ้งหนี้<span class="en">Invoice</span></p>
+</div>
+<p class="pl">อภิธานศัพท์<span class="en">GLOSSARY</span></p><p class="pl">ความหมายเชิงคำนวณ<span class="en">SEMANTIC</span></p><p class="pl">ธรรมาภิบาลข้อมูล<span class="en">GOVERNANCE</span></p>
+<div class="pw"><div><b>Grain</b><small>หนึ่งแถวคืออะไร<span class="en">declared, validated</span></small></div><div><b>Cardinality</b><small>การจับคู่<span class="en">typed joins</span></small></div><div><b>Keys</b><small>รหัสไม่ซ้ำ<span class="en">uniqueness asserted</span></small></div><div><b>Lineage</b><small>ที่มา<span class="en">traced to the column</span></small></div></div>
+<p class="dm s">Data model · สร้างบน DataOS<span class="en">Data model · built on DataOS</span></p>
+<p class="ph s">ข้อมูลจริง: warehouse, lakehouse, catalog<span class="en">Physical data: warehouse, lakehouse, catalog</span></p></div>
+ <div class="th8cta"><div><b>KPI ตัวแรกที่จะให้ agent ตอบ ทุกตารางประกาศแล้วหรือยังว่าหนึ่งแถวคืออะไร</b><small>เขียน grain และ key ของ KPI หนึ่งตัวด้วยกัน · Declare grain and keys for one KPI together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "How Ontology Grows from the Data Model's Narrow Waist" โดย Animesh Kumar · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Animesh Kumar</p>
+</main>
+
+</body>
+</html>

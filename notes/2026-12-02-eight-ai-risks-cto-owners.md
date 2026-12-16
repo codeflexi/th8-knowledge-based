@@ -5,7 +5,7 @@ source_date: unknown (ราวปลายปี 2026)
 captured: 2026-12-02
 type: infographic
 tags: [#AI-risk, #AI-security, #CTO, #ownership, #RAG, #FinOps]
-related: [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
+related: [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-16-shadow-agents-to-governed-agents]]
 ---
 
 # 8 ความเสี่ยง AI ที่ CTO ต้องมีเจ้าของ
@@ -99,6 +99,7 @@ related: [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-a
 - [[2026-11-20-ai-agent-cost-context-engineering]] — ข้อ 06 ต้นทุน agent
 - [[2026-11-23-ai-governance-vs-ai-security-agents]] — แยกเรื่องที่ governance ดูแลกับที่ security ดูแล
 - [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — gateway, log และเจ้าของความเสี่ยง
+- [[2026-12-16-shadow-agents-to-governed-agents]] — ความเสี่ยงที่ต้องมีเจ้าของ
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

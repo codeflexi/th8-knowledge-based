@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-08
 type: infographic
 tags: [#ontology, #vendor-lock-in, #agentic-AI, #semantic-layer]
-related: [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-14-enterprise-semantic-architecture]], [[2026-12-14-ontologies-graphs-semantic-spine]], [[2026-12-15-ontology-evolution-meaning-to-action]]
+related: [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-14-enterprise-semantic-architecture]], [[2026-12-14-ontologies-graphs-semantic-spine]], [[2026-12-15-ontology-evolution-meaning-to-action]], [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]], [[2026-12-16-enterprise-context-architecture-buy-vs-own]]
 ---
 
 # Own Your Ontology — กติกาที่ใช้ได้จริง · นิยามที่เป็นของเรา · ความหมายที่ย้ายไปได้
@@ -90,6 +90,8 @@ related: [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-03-shared-ente
 - [[2026-12-14-enterprise-semantic-architecture]] — นิยามต้องเป็นของเรา
 - [[2026-12-14-ontologies-graphs-semantic-spine]] — เป็นเจ้าของ ontology เอง (ผู้เขียนคนเดียวกัน)
 - [[2026-12-15-ontology-evolution-meaning-to-action]] — นิยามต้องเป็นของเรา export ได้ ไม่ผูกแพลตฟอร์ม
+- [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]] — นิยามต้องเป็นของเราและมีเจ้าของ
+- [[2026-12-16-enterprise-context-architecture-buy-vs-own]] — เป็นเจ้าของ ontology
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-07
 type: infographic
 tags: [#knowledge-graph, #ontology, #data-vault, #agentic-AI, #data-architecture]
-related: [[2026-12-07-ai-first-architecture-five-layers]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-08-ingestion-full-incremental-cdc-streaming]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-08-context-graph-what-how-why]], [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-14-enterprise-semantic-architecture]], [[2026-12-15-ontology-evolution-meaning-to-action]]
+related: [[2026-12-07-ai-first-architecture-five-layers]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-23-data-modelling-architecture-wheel]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-08-ingestion-full-incremental-cdc-streaming]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-08-context-graph-what-how-why]], [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-14-enterprise-semantic-architecture]], [[2026-12-15-ontology-evolution-meaning-to-action]], [[2026-12-16-ontology-grows-from-data-model-narrow-waist]]
 ---
 
 # จาก Enterprise Data Model สู่ Knowledge Graph — ชิ้นที่ขาดของ Agentic AI
@@ -97,6 +97,7 @@ related: [[2026-12-07-ai-first-architecture-five-layers]], [[2026-11-24-ontology
 - [[2026-12-08-ontology-modeling-anti-patterns]] — KG ไม่เกิดเองจาก Data Vault ต้อง map และ govern ส่วนโน้ตนี้เป็นรายการสิ่งที่ต้องคุมตอน map
 - [[2026-12-14-enterprise-semantic-architecture]] — ห้าชั้นจาก data model ถึง agentic AI
 - [[2026-12-15-ontology-evolution-meaning-to-action]] — ค้นเจอ ≠ เข้าใจ ห้าชั้นจากข้อมูลถึง agent
+- [[2026-12-16-ontology-grows-from-data-model-narrow-waist]] — ห้าชั้นจาก data model ถึง knowledge graph
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

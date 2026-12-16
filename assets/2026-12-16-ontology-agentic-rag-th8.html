@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ontology Agentic RAG vs Agentic RAG (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source: square poster, warm off-white, two stacked panels split by a navy "VS" disc):
+   top panel: title "Ontology Agentic RAG" (RAG on yellow) + green pill; purple Ontology band with mini graph; row Question → Ground(purple) → Agent → dashed purple query-gate capsule with shield → 4 source cards → Verify(green) → Answer; note cards under Question/Ground/Answer; dashed orange loop "not enough? repeat" under Agent→Verify
+   bottom panel: title "Agentic RAG" + red pill; row Question → Agent → Vector DB / Graph(faded) / Web/API / SQL → Verify → Answer; dashed loops "verify" above and "not enough? repeat" below */
+:root{--paper:#ffffff;--ink:#121212;--muted:#5b5b5b;--or:#121212;--or-t:#efefef;--pu:#d7262e;--pu-t:#fdeced;--gr:#55595f;--gr-t:#f4f4f5;--bad:#d7262e;--bad-t:#fdeced;--yl:#fbf1e1;--loop:#b26a00;--white:#ffffff;--font:'Google Sans','Prompt',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.35;padding:24px max(12px,env(safe-area-inset-left,0px)) 34px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:10px}
+.pn{display:grid;gap:14px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(32px,5vw,56px);font-weight:800;line-height:1.05}
+h1 mark{background:var(--yl);color:var(--ink);padding:0 8px;border-radius:4px}
+h1 .en{font-size:.32em;font-weight:500}
+.sub{margin:6px 0 0;font-size:22px;color:var(--muted)}
+.pill{margin:6px 0 0;display:flex;align-items:center;gap:10px;border:2.5px solid;border-radius:999px;padding:8px 22px;font-weight:700;font-size:18px}
+.pill.ok{border-color:var(--gr);background:var(--gr-t);color:var(--gr)} .pill.bad{border-color:var(--bad);background:var(--bad-t);color:var(--bad)}
+.ont{border:2.5px solid var(--pu);background:var(--pu-t);border-radius:16px;padding:12px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 24px;align-items:center;margin:0 7%}
+.oh{display:flex;gap:10px;align-items:center;color:var(--pu)} .oh .ms{font-size:40px} .oh b{font-size:22px;display:block} .oh small{color:var(--muted);font-size:13px}
+.og{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.np{background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.np i{font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:5px}
+.og em{font-style:normal;font-size:12px;color:var(--muted)}
+.brk{flex-basis:100%;height:0}
+.os{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.flow{display:grid;align-items:start;gap:0}
+.f1{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1.25fr) 46px minmax(0,1.2fr) 22px minmax(0,1.3fr) 22px minmax(0,1fr)}
+.f2{grid-template-columns:minmax(0,1.1fr) 26px minmax(0,1.3fr) 46px minmax(0,1.2fr) 26px minmax(0,1.3fr) 26px minmax(0,1.1fr)}
+.ar{align-self:center;height:0;border-top:2.5px dashed var(--loop);position:relative;margin-top:-60px}
+.ar::after{content:"";position:absolute;right:-2px;top:-7px;border:6px solid transparent;border-left:9px solid var(--loop)}
+.ar.fan{border-top-color:var(--pu)} .ar.fan::after{border-left-color:var(--pu)}
+.bx{background:var(--white);border:2.5px solid var(--c);border-radius:12px;padding:14px 12px;text-align:center}
+.bx .bi{color:var(--c);font-size:40px}
+.bx>b{display:block;font-size:20px;margin-top:4px}
+.bx small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.chk{list-style:none;margin:10px 0 0;padding:0;text-align:left;display:grid;gap:6px;color:var(--muted)}
+.chk li{position:relative;padding-left:24px}
+.chk li::before{content:"";position:absolute;left:0;top:2px;width:14px;height:14px;border:1.5px solid #b9bcc5;border-radius:50%}
+.k-or{--c:var(--or)} .k-pu{--c:var(--pu)} .k-gr{--c:var(--gr)}
+.nc{background:var(--white);border-radius:10px;padding:10px 12px;margin-top:12px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nc small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.nc b{font-size:15px} .nc.tall{min-height:92px}
+.gt{margin:0;color:var(--pu);font-size:13px;line-height:1.6}
+.gate{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--pu);background:var(--pu-t);border-radius:22px;margin:0 6px;position:relative;color:var(--pu);min-height:320px}
+.gate .gl{position:absolute;top:-30px;white-space:nowrap;background:var(--pu-t);border:1.5px solid var(--pu);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700}
+.gate .gl .en{display:inline;margin-left:4px}
+.srcs{display:grid;gap:12px}
+.sr{display:flex;gap:10px;align-items:center;background:var(--white);border:2.5px solid var(--c);border-radius:10px;padding:8px 12px}
+.sr .ms{color:var(--c);font-size:28px} .sr b{font-size:16px;display:block} .sr small{color:var(--pu);font-size:12px;display:block}
+.sr.k-fd{--c:#cfcfcf;opacity:.55}
+.loop{justify-self:center;margin:0;border:1.5px solid #c9c6c0;background:var(--white);border-radius:999px;padding:3px 18px;font-size:13px;font-weight:700;color:var(--muted);text-align:center;position:relative}
+.loop::before{content:"";position:absolute;left:-260px;right:-260px;top:50%;border-top:2px dashed var(--loop);z-index:-1}
+.loop .en{display:inline;margin-left:6px}
+.vs{justify-self:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#ffffff;display:grid;place-items:center;font-weight:800;font-size:18px;position:relative;margin:14px 0}
+.vs::before{content:"";position:absolute;left:-560px;right:-560px;top:50%;border-top:1.5px solid #d6d2ca;z-index:-1}
+.credit{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+@media (max-width:1000px){
+ .f1,.f2{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ar{display:none} .gate{min-height:0;flex-direction:row;gap:8px;padding:10px;margin:18px 0 0} .gate .gl{position:static;border:0;padding:0}
+ .ont{margin:0;grid-template-columns:minmax(0,1fr)} .loop::before,.vs::before{display:none}
+}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<section class="pn">
+ <div class="hd"><div><h1>Ontology Agentic <mark>RAG</mark><span class="en">Ontology Agentic RAG</span></h1><p class="sub">ผูกความหมาย วางแผน ตรวจ query ยืนยันผล<span class="en">Ground meaning, plan, validate, verify</span></p></div>
+ <p class="pill ok"><span class="ms" aria-hidden="true">check_circle</span><span>ตรวจความหมายก่อนตอบ<span class="en">Meaning-checked before answering</span></span></p></div>
+ <div class="ont"><div class="oh"><span class="ms" aria-hidden="true">hub</span><div><b>Ontology</b><small>ชนิด · ความสัมพันธ์ · กฎ<span class="en">classes · relations · rules</span></small></div></div>
+  <div class="og"><span class="np">ลูกค้า<i>Customer</i></span><em>ของ · of</em><span class="np">Churn</span><em>ใน · in</em><span class="np">Q3</span><span class="brk"></span><span class="np">สาเหตุ<i>Reason</i></span><em>← เกิดจาก · drivenBy</em><span class="np">Churn</span><em>เทียบ · vs</em><span class="np">คู่แข่ง<i>Competitor</i></span><em>ขาย · sells</em><span class="np">สินค้า<i>Product</i></span></div>
+  <p class="os">ความหมายร่วมของทุกขั้น<span class="en">shared meaning for every step</span></p></div>
+ <div class="flow f1">
+  <div class="c-q"><div class="bx k-or"><span class="ms bi" aria-hidden="true">help</span><b>คำถาม<span class="en">Question</span></b></div><div class="nc"><small>คำถามผู้ใช้ · user query</small><b>ไตรมาส 3 churn ของเราเทียบคู่แข่งเป็นอย่างไร และเพราะอะไร<span class="en">How did our Q3 churn compare to competitors, and why?</span></b></div></div><span class="ar"></span>
+  <div class="c-g"><div class="bx k-pu"><span class="ms bi" aria-hidden="true">my_location</span><b>ผูกความหมาย<span class="en">Ground</span></b><small>คำ → แนวคิด<span class="en">terms → concepts</span></small></div><div class="nc"><small>คำที่ผูกแล้ว · grounded terms</small><p class="gt">churn → Metric<br>Q3 → Period<br>คู่แข่ง → Competitor<span class="en">rivals → Competitor</span></p></div></div><span class="ar"></span>
+  <div class="c-a"><div class="bx k-or"><span class="ms bi" aria-hidden="true">smart_toy</span><b>Agent</b><small>วางแผน · เลือกทาง · ลองใหม่<span class="en">plans · routes · retries</span></small><ul class="chk"><li>ตัวเลข churn<span class="en">Churn numbers</span></li><li>ทำไมเปลี่ยน<span class="en">Why it changed</span></li><li>ข้อมูลคู่แข่ง<span class="en">Competitor data</span></li></ul></div></div>
+  <div class="gate"><span class="gl">ด่านตรวจ query<span class="en">query gate</span></span><span class="ms" aria-hidden="true">shield</span></div>
+  <div class="srcs"><div class="sr k-or"><span class="ms" aria-hidden="true">account_tree</span><div><b>Graph</b><small>SPARQL · มีชนิด<span class="en">SPARQL · typed</span></small></div></div><div class="sr k-or"><span class="ms" aria-hidden="true">database</span><div><b>SQL</b><small>ตารางที่ผูกไว้<span class="en">mapped tables</span></small></div></div><div class="sr k-or"><span class="ms" aria-hidden="true">description</span><div><b>เอกสาร<span class="en">Docs</span></b><small>ค้นตามแนวคิด<span class="en">by concept</span></small></div></div><div class="sr k-or"><span class="ms" aria-hidden="true">language</span><div><b>เว็บ / API<span class="en">Web / API</span></b><small>จำกัดตามคลาส<span class="en">scoped by class</span></small></div></div></div><span class="ar"></span>
+  <div class="c-v"><div class="bx k-gr"><span class="ms bi" aria-hidden="true">task_alt</span><b>ตรวจผล<span class="en">Verify</span></b><small>ความหมาย + กฎผ่านไหม<span class="en">meaning + rules ok?</span></small><ul class="chk"><li>ครอบคลุมแนวคิด<span class="en">Concepts covered</span></li><li>ผ่านกฎ<span class="en">Rules satisfied</span></li><li>อ้างแหล่ง<span class="en">Sources cited</span></li></ul></div></div><span class="ar"></span>
+  <div class="c-x"><div class="bx k-or"><span class="ms bi" aria-hidden="true">rate_review</span><b>คำตอบ<span class="en">Answer</span></b></div><div class="nc tall"><small>คำตอบที่ผูกความหมายแล้ว · grounded answer</small></div></div>
+ </div>
+ <p class="loop">ยังไม่พอ? ทำซ้ำ<span class="en">not enough? repeat</span></p>
+</section>
+<div class="vs">VS</div>
+<section class="pn">
+ <div class="hd"><div><h1>Agentic <mark>RAG</mark><span class="en">Agentic RAG</span></h1><p class="sub">คิด ค้น ตรวจ ทำซ้ำ<span class="en">Think, search, check, repeat</span></p></div>
+ <p class="pill bad"><span class="ms" aria-hidden="true">cancel</span><span>เดาความหมายคำ ไม่เคยผูกกับนิยาม<span class="en">Terms guessed, never grounded</span></span></p></div>
+ <p class="loop top">ตรวจ<span class="en">verify</span></p>
+ <div class="flow f2">
+  <div class="c-q"><div class="bx k-or"><span class="ms bi" aria-hidden="true">help</span><b>คำถาม<span class="en">Question</span></b></div><div class="nc"><small>คำถามผู้ใช้ · user query</small><b>ไตรมาส 3 churn ของเราเทียบคู่แข่งเป็นอย่างไร และเพราะอะไร<span class="en">How did our Q3 churn compare to competitors, and why?</span></b></div></div><span class="ar"></span>
+  <div class="c-a"><div class="bx k-or"><span class="ms bi" aria-hidden="true">smart_toy</span><b>Agent</b><small>วางแผน · เลือกทาง · ลองใหม่<span class="en">plans · routes · retries</span></small><ul class="chk"><li>ตัวเลข churn<span class="en">Churn numbers</span></li><li>ทำไมเปลี่ยน<span class="en">Why it changed</span></li><li>ข้อมูลคู่แข่ง<span class="en">Competitor data</span></li></ul></div></div><span class="ar fan"></span>
+  <div class="srcs"><div class="sr k-or"><span class="ms" aria-hidden="true">database</span><div><b>ฐานข้อมูลเวกเตอร์<span class="en">Vector DB</span></b></div></div><div class="sr k-fd"><span class="ms" aria-hidden="true">account_tree</span><div><b>Graph</b></div></div><div class="sr k-or"><span class="ms" aria-hidden="true">language</span><div><b>เว็บ / API<span class="en">Web / API</span></b></div></div><div class="sr k-or"><span class="ms" aria-hidden="true">database</span><div><b>SQL</b></div></div></div><span class="ar"></span>
+  <div class="c-v"><div class="bx k-gr"><span class="ms bi" aria-hidden="true">task_alt</span><b>ตรวจผล<span class="en">Verify</span></b><small>context พอไหม<span class="en">enough context?</span></small><ul class="chk"><li>ตัวเลข churn<span class="en">Churn numbers</span></li><li>ทำไมเปลี่ยน<span class="en">Why it changed</span></li><li>ข้อมูลคู่แข่ง<span class="en">Competitor data</span></li></ul></div></div><span class="ar"></span>
+  <div class="c-x"><div class="bx k-or"><span class="ms bi" aria-hidden="true">rate_review</span><b>คำตอบ<span class="en">Answer</span></b></div><div class="nc tall"><small>คำตอบ · answer</small></div></div>
+ </div>
+ <p class="loop">ยังไม่พอ? ทำซ้ำ<span class="en">not enough? repeat</span></p>
+</section>
+ <div class="th8cta"><div><b>KPI ตัวไหนในองค์กรของคุณ ที่ AI ควรเปิดคู่มือความหมายก่อนตอบ</b><small>เขียนนิยาม KPI หนึ่งตัวพร้อมตารางต้นทางด้วยกัน · Define one KPI and its source table together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "Ontology Agentic RAG vs Agentic RAG" โดยผู้เขียนไม่ระบุ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนต้นฉบับ</p>
+</main>
+
+</body>
+</html>

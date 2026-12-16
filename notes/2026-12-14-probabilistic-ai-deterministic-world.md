@@ -5,7 +5,7 @@ source_date: 2026-12
 captured: 2026-12-14
 type: image + post
 tags: [#AI-architecture, #banking, #governance, #deterministic]
-related: [[2026-12-06-th8-sme-core-reference-architecture]], [[2026-11-17-decision-models-plus-llms]], [[2026-12-13-openai-azure-agentic-architecture]], [[2026-11-17-ai-replayability]], [[2026-12-15-erp-to-erx]], [[2026-12-15-core-banking-ea-strategy]]
+related: [[2026-12-06-th8-sme-core-reference-architecture]], [[2026-11-17-decision-models-plus-llms]], [[2026-12-13-openai-azure-agentic-architecture]], [[2026-11-17-ai-replayability]], [[2026-12-15-erp-to-erx]], [[2026-12-15-core-banking-ea-strategy]], [[2026-12-16-agentic-ai-governance-quick-guide]], [[2026-12-16-shadow-agents-to-governed-agents]], [[2026-12-16-erp-to-erx-five-questions-ladder]], [[2026-12-16-great-compression-mechanical-work]]
 ---
 
 # Probabilistic AI in a Deterministic World — AI คิด กติกาคุม ระบบเดิมทำ
@@ -91,6 +91,10 @@ AI คิดแบบความน่าจะเป็น ตอบต่า�
 - [[2026-11-17-ai-replayability]] — replay เพื่อตรวจย้อน
 - [[2026-12-15-erp-to-erx]] — ERX ต้องแยก AI คิด กติกาตัดสิน ระบบเดิมลงมือ
 - [[2026-12-15-core-banking-ea-strategy]] — AI ช่วยคิด core ลงมือ
+- [[2026-12-16-agentic-ai-governance-quick-guide]] — ให้ LLM เสนอ ให้กติกาตัดสิน
+- [[2026-12-16-shadow-agents-to-governed-agents]] — กติกาอยู่ในโค้ด ให้ LLM เสนอ ให้ระบบตัดสิน
+- [[2026-12-16-erp-to-erx-five-questions-ladder]] — ให้ AI เสนอ ให้กติกาตัดสิน
+- [[2026-12-16-great-compression-mechanical-work]] — ให้ AI เสนอ ให้กติกาตัดสิน
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

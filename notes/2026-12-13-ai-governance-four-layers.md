@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#AI-governance, #responsible-AI, #AI-risk]
-related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-08-ai-ethics-responsible-ai-governance]], [[2026-12-03-data-governance-to-ai-governance]], [[2026-12-13-active-metadata-control-plane]], [[2026-12-13-openai-azure-agentic-architecture]], [[2026-12-13-agent-control-plane-seven-capabilities]], [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-15-grc-standards-and-controls]]
+related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-08-ai-ethics-responsible-ai-governance]], [[2026-12-03-data-governance-to-ai-governance]], [[2026-12-13-active-metadata-control-plane]], [[2026-12-13-openai-azure-agentic-architecture]], [[2026-12-13-agent-control-plane-seven-capabilities]], [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-15-grc-standards-and-controls]], [[2026-12-16-agentic-ai-governance-quick-guide]]
 ---
 
 # AI governance สี่ชั้น — กฎหมาย คน วงจรชีวิต และเครื่องมือ ต้องทำงานด้วยกัน
@@ -91,6 +91,7 @@ related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-08-ai-et
 - [[2026-12-13-agent-control-plane-seven-capabilities]] — สี่ชั้นของ AI governance
 - [[2026-12-13-it-grc-governance-risk-compliance]] — governance ด้าน AI
 - [[2026-12-15-grc-standards-and-controls]] — เติมมาตรฐานเฉพาะ AI ที่ภาพนี้ไม่มี
+- [[2026-12-16-agentic-ai-governance-quick-guide]] — กฎ มาตรฐาน control แบบสี่ชั้น
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#medallion, #databricks, #data-engineering, #sales]
-related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-12-13-lakehouse-delta-lake-transaction-layer]], [[2026-12-13-data-engineering-on-aws-core-services]], [[2026-12-13-gold-is-not-the-finish-line]]
+related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-medallion-architecture-three-infographics]], [[2026-12-13-lakehouse-delta-lake-transaction-layer]], [[2026-12-13-data-engineering-on-aws-core-services]], [[2026-12-13-gold-is-not-the-finish-line]], [[2026-12-16-testing-data-pipelines-seven-layers]]
 ---
 
 # Medallion ใน pipeline ข้อมูลขาย — ทำไมต้องมีทั้ง Bronze, Silver และ Gold
@@ -88,6 +88,7 @@ data engineer ส่วนใหญ่รู้ชื่อ Bronze, Silver, Gold
 - [[2026-12-13-lakehouse-delta-lake-transaction-layer]] — ชั้น transaction ของ Delta
 - [[2026-12-13-data-engineering-on-aws-core-services]] — bronze/silver/gold ที่เป็น raw/clean/gold ในภาพนี้
 - [[2026-12-13-gold-is-not-the-finish-line]] — Bronze/Silver/Gold ในข้อมูลขาย
+- [[2026-12-16-testing-data-pipelines-seven-layers]] — pipeline ยอดขายแบบ medallion ที่ชั้นทดสอบเหล่านี้ไปวางได้
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#TOGAF, #enterprise-architecture, #EA-method]
-related: [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-architecture-governance-folklore-to-living-map]], [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-12-13-business-service-design-methodologies]], [[2026-12-13-value-stream-in-enterprise-architecture]], [[2026-12-13-five-common-ea-mistakes]], [[2026-12-13-technical-leadership-to-enterprise-influence]]
+related: [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-architecture-governance-folklore-to-living-map]], [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-12-13-business-service-design-methodologies]], [[2026-12-13-value-stream-in-enterprise-architecture]], [[2026-12-13-five-common-ea-mistakes]], [[2026-12-13-technical-leadership-to-enterprise-influence]], [[2026-12-16-business-technology-integrated-discipline-map]]
 ---
 
 # TOGAF ADM — วงจรสถาปัตยกรรมองค์กรที่ไม่มีวันจบ มี requirements อยู่ตรงกลาง
@@ -95,6 +95,7 @@ TOGAF ADM มีสิบเฟส แต่ละเฟสทำอะไร �
 - [[2026-12-13-value-stream-in-enterprise-architecture]] — value stream ในเฟส B
 - [[2026-12-13-five-common-ea-mistakes]] — วงจร ADM
 - [[2026-12-13-technical-leadership-to-enterprise-influence]] — วงจร ADM ที่คุณค่าเกิดตอนลงมือ
+- [[2026-12-16-business-technology-integrated-discipline-map]] — TOGAF ADM
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

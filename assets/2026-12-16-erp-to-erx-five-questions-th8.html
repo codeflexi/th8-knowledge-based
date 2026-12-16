@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จาก ERP สู่ ERX (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+/* Layout spec (source 1122x1402, dark navy #ffffff): huge title "From ERP to ERX" (ERX cyan), subtitle line.
+ Middle: photo of a supermarket shelf with teal milk cartons and one glowing empty slot (photo NOT reproduced → drawn as CSS cartons on a shelf);
+ callout top-centre "⚠ Stockout predicted" (amber border) with a line down to the gap; callout right "✓ Reorder placed within approved limits" (cyan border).
+ Bottom: 2-column table, left labels cyan bold, right white, cyan rules between rows. Footer small "Inspired by Gartner's ERX research, May 2026". */
+:root{--bg:#ffffff;--ink:#121212;--cyan:#d7262e;--amber:#b26a00;--teal:#4f6d7a;--shelf:#bdbdbd;--panel:#f4f4f5;--white:#ffffff}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:15px;padding:24px 14px 30px}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";display:inline-block}
+*{box-sizing:border-box}
+.wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.hd h1{margin:0;font-size:clamp(40px,8vw,96px);font-weight:900;line-height:1;letter-spacing:-.02em}.hd h1 b{color:var(--cyan)}.hd h1 .en{font-size:.3em;letter-spacing:0}
+.hd p{margin:12px 0 0;font-size:clamp(15px,2vw,22px);font-weight:600}
+.shelf{position:relative;background:var(--panel);border-radius:4px;padding:120px 20px 0;overflow:hidden}
+.row{display:flex;gap:6px;align-items:flex-end;border-bottom:14px solid var(--shelf);padding:0 6px}
+.ct{flex:1;height:170px;background:var(--teal);border-radius:4px 4px 0 0;position:relative}.ct::before{content:"";position:absolute;top:10px;left:35%;width:30%;height:12px;border-radius:50%;background:#eef}
+.ct.gap{background:transparent;border:2px solid var(--cyan);box-shadow:0 0 18px var(--cyan)}.ct.gap::before{display:none}
+.co{position:absolute;z-index:2;margin:0;background:rgba(5,11,30,.92);border:2px solid;border-radius:10px;padding:8px 14px;font-weight:700;display:flex;gap:10px;align-items:center}
+.co1{left:28%;top:24px;border-color:var(--amber)}.co1 .ms{color:var(--amber)}
+.co2{right:20px;top:150px;border-color:var(--cyan)}.co2 .ms{color:var(--cyan)}
+.tb{width:100%;border-collapse:collapse}.tb th,.tb td{text-align:left;padding:14px 8px;border-bottom:2px solid var(--cyan);font-size:clamp(17px,2.6vw,30px)}.tb tr:last-child th,.tb tr:last-child td{border-bottom:0}
+.tb th{color:var(--cyan);font-weight:800;width:45%}.tb td{font-weight:600}
+.src{margin:0;font-size:15px}
+.credit{font-size:12.5px;opacity:.8;text-align:center;margin:0}
+@media (max-width:760px){.shelf{padding-top:20px}.co{position:static;margin:0 0 10px}.ct{height:110px}.tb th,.tb td{display:block;width:auto;border-bottom:0;padding:4px 0}.tb tr{display:block;border-bottom:2px solid var(--cyan);padding:8px 0}}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+html,body{overflow-x:clip} .co{background:#ffffff!important} .ct.gap{box-shadow:none}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>จาก ERP สู่ <b>ERX</b><span class="en">From ERP to ERX</span></h1><p>วางแผนทรัพยากรองค์กร → ลงมือด้วยทรัพยากรองค์กร<span class="en">Enterprise Resource Planning → Enterprise Resource Execution</span></p></header>
+<figure class="shelf" style="margin:0" aria-label="ชั้นวางนมที่มีช่องว่าง · shelf with an empty slot">
+<p class="co co1"><span class="ms" aria-hidden="true">warning</span>คาดว่าของจะหมดชั้น<span class="en">Stockout predicted</span></p>
+<p class="co co2"><span class="ms" aria-hidden="true">check_circle</span>สั่งเติมแล้ว ภายในเพดานที่อนุมัติ<span class="en">Reorder placed within approved limits</span></p>
+<div class="row"><i class="ct"></i><i class="ct"></i><i class="ct"></i><i class="ct"></i><i class="ct gap"></i><i class="ct"></i><i class="ct"></i><i class="ct"></i><i class="ct"></i><i class="ct"></i><i class="ct"></i><i class="ct"></i></div></figure>
+<table class="tb"><tbody><tr><th>ERP</th><td>เกิดอะไรขึ้น<span class="en">What happened?</span></td></tr><tr><th>Business intelligence</th><td>ทำไมถึงเกิด<span class="en">Why did it happen?</span></td></tr><tr><th>Predictive AI</th><td>อะไรอาจเกิด<span class="en">What could happen?</span></td></tr><tr><th>Prescriptive AI</th><td>เราควรทำอะไร<span class="en">What should we do?</span></td></tr><tr><th>ERX + Agentic AI</th><td>ลงมือภายในกติกาที่อนุมัติ<span class="en">Act within approved rules.</span></td></tr></tbody></table>
+<p class="src">ได้แรงบันดาลใจจากงานวิจัย ERX ของ Gartner พฤษภาคม 2026<span class="en">Inspired by Gartner's ERX research, May 2026</span></p>
+ <div class="th8cta"><div><b>การตัดสินใจซ้ำ ๆ เรื่องไหนที่ระบบควรทำเองได้ ภายในเพดานที่ตั้งไว้</b><small>เขียนกติกาการตัดสินใจเรื่องแรกด้วยกัน · Write your first decision rule together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงของภาพ "From ERP to ERX" (ผู้เขียนไม่ระบุ) · ภาพถ่ายชั้นวางวาดใหม่เป็นภาพลายเส้น · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับผู้เขียนไม่ระบุ</p>
+</main>
+
+</body>
+</html>

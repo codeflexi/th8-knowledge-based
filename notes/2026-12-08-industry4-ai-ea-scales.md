@@ -5,7 +5,7 @@ source_date: unknown (เห็น 2026-12-08)
 captured: 2026-12-08
 type: infographic
 tags: [#enterprise-architecture, #industry-4-0, #manufacturing, #IT-OT, #agentic-AI]
-related: [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-08-ea-capability-orbit]], [[2026-12-03-digital-twin-simulation-agent]]
+related: [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-08-ea-capability-orbit]], [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-16-enterprise-plm-8-building-blocks]]
 ---
 
 # AI ไม่ได้แก้ Industry 4.0 ที่แตกเป็นชิ้น — EA ตัดสินว่าขยายได้ไหม
@@ -105,6 +105,7 @@ Industry 4.0 Foundation (Machines · IoT · OT · MES · ERP · Edge · Cloud) �
 - [[2026-12-02-ea-reference-model-smart-manufacturing]] — ภาพก่อนหน้าของ Transform Partner: หกชั้นโรงงานอัจฉริยะ ภาพนี้ย่อเหลือสี่ชั้นและเพิ่มวง AI
 - [[2026-12-08-ea-capability-orbit]] — ผู้เขียนเดียวกัน: EA วัดที่คุณภาพการตัดสินใจ ตรงกับคำถามข้อ 4
 - [[2026-12-03-digital-twin-simulation-agent]] — twin เห็น simulation ลอง agent ลงมือ ตรงกับ Understand → Decide → Act
+- [[2026-12-16-enterprise-plm-8-building-blocks]] — ระบบที่แตกเป็นชิ้นต้องต่อกันก่อน AI จะช่วยได้
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

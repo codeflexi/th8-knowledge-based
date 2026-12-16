@@ -5,7 +5,7 @@ source_date: 2026
 captured: 2026-12-15
 type: infographic
 tags: [#GRC, #risk-management, #compliance, #internal-control, #COSO, #NIST-CSF]
-related: [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]], [[2026-12-15-agentic-orchestration-when-not-to]], [[2026-12-15-gartner-application-centric-agentic-crm]], [[2026-12-15-core-banking-ea-strategy]]
+related: [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-data-governance-evolves-into-ai-governance-lumay]], [[2026-12-15-agentic-orchestration-when-not-to]], [[2026-12-15-gartner-application-centric-agentic-crm]], [[2026-12-15-core-banking-ea-strategy]], [[2026-12-16-grc-seven-layer-model]]
 ---
 
 # GRC standards & controls — มาตรฐานหลักใช้คู่กันยังไง
@@ -94,6 +94,7 @@ How this GRC view is grounded → Authoritative GRC foundations (37000 · 31000 
 - [[2026-12-15-agentic-orchestration-when-not-to]] — จุดตรวจที่ transaction boundary คือ control activity
 - [[2026-12-15-gartner-application-centric-agentic-crm]] — ชั้น agentic governance ต้องต่อเข้ากรอบ GRC ขององค์กร
 - [[2026-12-15-core-banking-ea-strategy]] — มาตรฐานอย่าง COBIT และ NIST CSF ในแถบล่าง
+- [[2026-12-16-grc-seven-layer-model]] — มาตรฐานและ control ของ GRC
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

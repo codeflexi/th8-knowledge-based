@@ -5,7 +5,7 @@ source_date: 2026
 captured: 2026-12-15
 type: infographic
 tags: [#agentic-AI, #orchestration, #enterprise-architecture, #transaction-integrity]
-related: [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-09-agent-durability-eleven-concepts]], [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-governed-autonomy-agent-orchestration-manager]], [[2026-12-13-right-ai-for-the-right-problem]], [[2026-12-15-gartner-application-centric-agentic-crm]], [[2026-12-15-grc-standards-and-controls]], [[2026-12-15-ontology-evolution-meaning-to-action]], [[2026-12-15-fde-launch-sequence]], [[2026-12-15-erp-to-erx]]
+related: [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-09-agent-durability-eleven-concepts]], [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-governed-autonomy-agent-orchestration-manager]], [[2026-12-13-right-ai-for-the-right-problem]], [[2026-12-15-gartner-application-centric-agentic-crm]], [[2026-12-15-grc-standards-and-controls]], [[2026-12-15-ontology-evolution-meaning-to-action]], [[2026-12-15-fde-launch-sequence]], [[2026-12-15-erp-to-erx]], [[2026-12-16-seven-layers-of-agentic-ai]]
 ---
 
 # Agentic AI orchestration — ต้องประสาน agent แค่ไหน และเมื่อไรไม่ควรมี
@@ -97,6 +97,7 @@ related: [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-09-agent-dura
 - [[2026-12-15-ontology-evolution-meaning-to-action]] — ขั้น Action ต้องตรวจสิทธิ์ที่จุดทำธุรกรรม
 - [[2026-12-15-fde-launch-sequence]] — ขั้น 5 "ทางที่เบาที่สุด" ตรงกับ "เมื่อไรไม่ควรมี orchestration"
 - [[2026-12-15-erp-to-erx]] — ลงมือข้ามระบบต้องตรวจสิทธิ์ที่จุดทำธุรกรรม
+- [[2026-12-16-seven-layers-of-agentic-ai]] — เมื่อไม่ควรใช้ orchestration
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

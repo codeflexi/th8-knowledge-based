@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เจ็ดชั้นของ Agentic AI (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+/* Layout spec (source 1150x1350, white): title "7 LAYERS OF" black + "AGENTIC AI" red. Left: half globe cut into coloured strata (yellow core, cream, orange, red, tan, brown, earth) with black dashed leader lines to 7 boxes staggered on the right. Boxes: dashed outer border + solid right/bottom edge in the layer colour, title in layer colour, 3 bullets. Colours: l1 gold #b26a00, l2 rust #a8552a, l3 orange #d7262e, l4 red #9c1f26, l5 brown #5b5b5b, l6 dark brown #121212, l7 steel blue #3a4a5c. Brand badge top-right (QuantumEdgeX) NOT reproduced; credit line instead. */
+:root{--bg:#ffffff;--ink:#121212;--red:#d7262e;--l1:#b26a00;--l2:#a8552a;--l3:#d7262e;--l4:#9c1f26;--l5:#5b5b5b;--l6:#121212;--l7:#3a4a5c;--white:#ffffff}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Google Sans","Prompt",system-ui,sans-serif;font-size:14px;padding:18px 12px 26px}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";display:inline-block}
+*{box-sizing:border-box}
+.wrap{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.hd h1{margin:0;text-align:center;font-size:clamp(28px,5vw,58px);font-weight:900}.hd h1 b{color:var(--red)}.hd h1 .en{font-size:.4em;color:var(--ink)}
+.body{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.globe{display:grid;gap:0;position:sticky;top:10px}.globe i{display:block;height:44px;border-radius:0 0 50% 50%/0 0 30% 30%;margin:0 auto}
+.b1{background:#f2cf3a;width:34%;border-radius:50% 50% 0 0!important;height:60px!important}.b2{background:#f1d9a3;width:46%}.b3{background:#f08a2e;width:58%}.b4{background:#e05a3a;width:68%}.b5{background:#c9a070;width:78%}.b6{background:#7a4d2a;width:88%}.b7{background:#4f9ad1;width:100%;height:120px!important;border-radius:0 0 50% 50%!important}
+.lys{display:grid;gap:12px}
+.ly{border:2px dashed;border-right-style:solid;border-bottom-style:solid;border-right-width:4px;border-bottom-width:4px;padding:10px 14px;background:#ffffff}
+.ly h2{margin:0 0 6px;font-size:20px;font-weight:800}.ly h2 .en{font-size:.72em}.ly ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.l1{border-color:var(--l1)}.l1 h2{color:var(--l1)}.l2{border-color:var(--l2)}.l2 h2{color:var(--l2)}.l3{border-color:var(--l3)}.l3 h2{color:var(--l3)}.l4{border-color:var(--l4)}.l4 h2{color:var(--l4)}.l5{border-color:var(--l5)}.l5 h2{color:var(--l5)}.l6{border-color:var(--l6)}.l6 h2{color:var(--l6)}.l7{border-color:var(--l7)}.l7 h2{color:var(--l7)}
+.l2{margin-left:6%}.l3{margin-left:12%}.l4{margin-left:16%}.l5{margin-left:12%}.l6{margin-left:6%}
+.credit{font-size:12px;color:#5b5b5b;text-align:center;margin:0}
+@media (max-width:860px){.body{grid-template-columns:minmax(0,1fr)}.globe{display:none}.ly{margin-left:0!important}}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>เจ็ดชั้นของ <b>Agentic AI</b><span class="en">7 LAYERS OF AGENTIC AI</span></h1></header>
+<section class="body"><div class="globe" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i><i class="b6"></i><i class="b7"></i></div><div class="lys"><section class="ly l1"><h2>ชั้นปฏิสัมพันธ์และการรับรู้<span class="en">Interaction & Perception Layer</span></h2><ul><li>เข้าใจหลายรูปแบบ (เสียง ข้อความ ภาพ วิดีโอ)<span class="en">Multimodal understanding (voice, text, image, video)</span></li><li>หน้าจอที่ปรับตามพฤติกรรมผู้ใช้<span class="en">Adaptive interfaces based on user behavior</span></li><li>จับเจตนาและลำดับบทสนทนาแบบทันที<span class="en">Real-time intent detection and dialogue flow</span></li></ul></section><section class="ly l2"><h2>ชั้นการได้มาซึ่งความรู้<span class="en">Knowledge Acquisition Layer</span></h2><ul><li>ดึงข้อมูลข้ามระบบได้เอง<span class="en">Autonomous data retrieval across systems</span></li><li>ค้นและสังเคราะห์ตาม context<span class="en">Context-aware search and synthesis</span></li><li>ตรวจและยืนยันข้อเท็จจริงทันที<span class="en">Instant fact-checking and validation</span></li></ul></section><section class="ly l3"><h2>ชั้นการประสาน agent<span class="en">Agent Orchestration Layer</span></h2><ul><li>agent หลายตัวทำงานร่วมกันตามบทบาท<span class="en">Multi-agent collaboration with defined roles</span></li><li>มอบหมายและประสานงานแบบไดนามิก<span class="en">Dynamic delegation and coordination</span></li><li>workflow ตามเป้าหมายที่ปรับได้ทันที<span class="en">Goal-driven workflows that adapt in real time</span></li></ul></section><section class="ly l4"><h2>ชั้นการให้เหตุผล<span class="en">Cognitive Reasoning Layer</span></h2><ul><li>วางแผนหลายขั้นและคิดอย่างมีโครงสร้าง<span class="en">Multi-step planning and structured thinking</span></li><li>ทบทวนตัวเองและแก้ข้อผิดพลาด<span class="en">Self-reflection and error correction</span></li><li>ผสมการให้เหตุผลของ LLM กับตรรกะเชิงสัญลักษณ์<span class="en">Combination of LLM reasoning + symbolic logic</span></li></ul></section><section class="ly l5"><h2>ชั้นการลงมือและการเชื่อมระบบ<span class="en">Execution & Integration Layer</span></h2><ul><li>ลงมือผ่านเครื่องมือและ API<span class="en">Tool and API action execution</span></li><li>ทำ workflow อัตโนมัติอย่างปลอดภัย<span class="en">Secure workflow automation</span></li><li>ติดตามผลการกระทำแบบทันที<span class="en">Real-time monitoring of action outcomes</span></li></ul></section><section class="ly l6"><h2>ชั้นความจำ การเรียนรู้ และ context<span class="en">Memory, Learning & Context Layer</span></h2><ul><li>ความจำระยะสั้นและระยะยาว<span class="en">Short-term and long-term memory</span></li><li>เก็บความชอบและประวัติของผู้ใช้<span class="en">User preference and history retention</span></li><li>ปรับปรุงต่อเนื่องจากการใช้งาน<span class="en">Continuous improvement from interactions</span></li></ul></section><section class="ly l7"><h2>ชั้นการ deploy การกำกับ และโครงสร้างพื้นฐาน<span class="en">Deployment, Governance & Infrastructure Layer</span></h2><ul><li>โฮสต์ agent ที่ขยายได้และปลอดภัย<span class="en">Scalable and secure agent hosting</span></li><li>บังคับนโยบายและ safety control<span class="en">Policy enforcement and safety controls</span></li><li>มองเห็นการทำงานและติดตามสมรรถนะครบ<span class="en">Full observability and performance tracking</span></li></ul></section></div></section>
+ <div class="th8cta"><div><b>agent ของคุณ ชั้นไหนยังไม่มีเจ้าของ</b><small>เช็กเจ็ดชั้นของ agent ด้วยกัน · Check the seven layers together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "7 Layers of Agentic AI" โดย QuantumEdgeX · ไม่ได้นำโลโก้มาใช้ · ภาพลูกโลกวาดใหม่เป็นแถบสีเรียงชั้น · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ QuantumEdgeX</p>
+</main>
+
+</body>
+</html>

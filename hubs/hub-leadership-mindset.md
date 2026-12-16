@@ -1,7 +1,7 @@
 ---
 title: Hub — ผู้นำและวิธีคิด
 type: hub
-updated: 2026-11-30
+updated: 2026-12-16
 tags: [#hub, #leadership]
 ---
 
@@ -26,6 +26,7 @@ tags: [#hub, #leadership]
 6. [[2026-11-16-value-stream-mapping-thai-organizations]] — ทำให้คนกล้าพูดในวัฒนธรรมเกรงใจ: คุยรายคนก่อน ใช้ข้อมูลแทนความเห็น ผู้ใหญ่พูดคนสุดท้าย
 - [[2026-11-23-project-risk-five-questions-act-deadline]] — บริหารความเสี่ยงด้วย 5 คำถาม และตั้งเส้นตายที่ยังเลือกได้
 - [[2026-11-30-when-everyone-knows-the-same-ai-differentiation]] — ในวันที่คู่แข่งรู้เท่ากัน — ความต่างมาจากส่วนผสมที่ AI ให้ไม่ได้
+- [[2026-12-16-great-compression-mechanical-work]] — The Great Compression: งานกลไกถูกบีบ วิจารณญาณเป็นสกุลเงิน
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Unbeatable]] · [[glossary#หลัก 90 วินาที]] · [[glossary#ธนาคารอารมณ์ (Emotional NPL)]] · [[glossary#Foresight / Courage / Conviction / Taste]] · [[glossary#Healing / Recovery]] · [[glossary#DRI]] · [[glossary#Founder mode]] · [[glossary#Micro loop]] · [[glossary#Co-creation]]

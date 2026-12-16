@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#business-architecture, #enterprise-architecture, #business-analysis, #BIZBOK, #TOGAF]
-related: [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-12-08-architecting-artefact-to-capability]], [[2026-12-13-architecture-governance-folklore-to-living-map]], [[2026-12-13-togaf-adm-cycle]], [[2026-12-13-business-service-design-methodologies]], [[2026-12-13-value-stream-in-enterprise-architecture]]
+related: [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-11-13-business-capability-value-stream-architecture]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-12-08-architecting-artefact-to-capability]], [[2026-12-13-architecture-governance-folklore-to-living-map]], [[2026-12-13-togaf-adm-cycle]], [[2026-12-13-business-service-design-methodologies]], [[2026-12-13-value-stream-in-enterprise-architecture]], [[2026-12-16-business-technology-integrated-discipline-map]]
 ---
 
 # BIZBOK vs TOGAF — BA ต้องรู้ทั้ง "ธุรกิจคืออะไร" และ "คำตอบจะไปอยู่ตรงไหนขององค์กร"
@@ -102,6 +102,7 @@ BA รับ requirement มาเป็นข้อ ๆ แล้วทำไ�
 - [[2026-12-13-togaf-adm-cycle]] — BIZBOK กับ TOGAF
 - [[2026-12-13-business-service-design-methodologies]] — มุม business architecture
 - [[2026-12-13-value-stream-in-enterprise-architecture]] — BIZBOK
+- [[2026-12-16-business-technology-integrated-discipline-map]] — BA ใช้ BIZBOK กับ TOGAF คู่กัน
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

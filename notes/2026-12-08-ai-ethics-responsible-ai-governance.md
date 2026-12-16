@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-08
 type: infographic
 tags: [#AI-governance, #responsible-AI, #AI-ethics, #manufacturing]
-related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-12-08-ai-security-operating-flow]], [[2026-12-08-three-levels-of-change]], [[2026-12-13-ai-governance-four-layers]]
+related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-12-08-ai-security-operating-flow]], [[2026-12-08-three-levels-of-change]], [[2026-12-13-ai-governance-four-layers]], [[2026-12-16-ai-adoption-strategy-framework-six-columns]]
 ---
 
 # AI Ethics vs Responsible AI vs AI Governance — ทิศทาง · ลงมือทำ · กำกับและพิสูจน์
@@ -89,6 +89,7 @@ related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-12-ai-go
 - [[2026-12-08-ai-security-operating-flow]] — risk pack และ CISO review คือหลักฐานฝั่ง security ที่ governance ใช้
 - [[2026-12-08-three-levels-of-change]] — ยิ่งใช้ AI ในระดับการเปลี่ยนที่กว้าง governance ยิ่งต้องกว้างตาม
 - [[2026-12-13-ai-governance-four-layers]] — ethics vs responsible AI vs governance
+- [[2026-12-16-ai-adoption-strategy-framework-six-columns]] — responsible AI
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

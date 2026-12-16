@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-18
 type: infographic
 tags: [#enterprise-AI, #AI-platform, #platform-engineering, #AI-governance, #LLMOps]
-related: [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]]
+related: [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-16-ai-agent-reference-architecture]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-enterprise-ai-data-leak-points]], [[2026-11-18-retail-decision-authority-engineering]], [[2026-11-18-supply-chain-platform-integration]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operating-foundation]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-11-23-aws-enterprise-multimodal-ai-architecture]], [[2026-12-16-industrial-ai-four-levels-build-from-bottom]]
 ---
 
 # Enterprise AI ต้องมี platform ก่อนเพิ่ม use case — สร้างครั้งเดียว กำกับแบบเดียว ใช้ซ้ำได้
@@ -127,6 +127,7 @@ related: [[2026-11-17-enterprise-ai-orchestration-engine]], [[2026-11-16-ai-agen
 - [[2026-11-19-capability-centric-enterprise]] — ลงทุน AI เป็นความสามารถกลาง ไม่ใช่รายโครงการ
 - [[2026-11-20-enterprise-ai-gateway-architecture]] — gateway เป็นของกลางใน platform
 - [[2026-11-23-aws-enterprise-multimodal-ai-architecture]] — แนวคิดสร้างแพลตฟอร์มกลางก่อน use case ภาพนี้คือตัวอย่างแพลตฟอร์มกลางบน AWS
+- [[2026-12-16-industrial-ai-four-levels-build-from-bottom]] — แพลตฟอร์มก่อน use case
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

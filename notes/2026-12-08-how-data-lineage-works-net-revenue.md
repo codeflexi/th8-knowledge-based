@@ -5,7 +5,7 @@ source_date: unknown (ตัวอย่างในภาพคือเดื�
 captured: 2026-12-08
 type: infographic
 tags: [#data-lineage, #data-governance, #analytics-engineering, #semantic-layer]
-related: [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-08-analytics-engineering-six-skills]], [[2026-12-08-data-cleaning-eight-steps]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-08-data-engineering-architecture-aws-azure-gcp]], [[2026-12-08-four-types-of-data-analytics]], [[2026-12-08-analytics-engineering-eleven-concepts]], [[2026-12-09-nine-concepts-ai-ready-data]], [[2026-12-13-active-metadata-control-plane]]
+related: [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-08-analytics-engineering-six-skills]], [[2026-12-08-data-cleaning-eight-steps]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-03-etl-elt-dbt-what-changed]], [[2026-12-08-data-engineering-architecture-aws-azure-gcp]], [[2026-12-08-four-types-of-data-analytics]], [[2026-12-08-analytics-engineering-eleven-concepts]], [[2026-12-09-nine-concepts-ai-ready-data]], [[2026-12-13-active-metadata-control-plane]], [[2026-12-16-enterprise-plm-8-building-blocks]], [[2026-12-16-ontology-grows-from-data-model-narrow-waist]], [[2026-12-16-testing-data-pipelines-seven-layers]]
 ---
 
 # Data lineage ทำงานอย่างไร — ตาม KPI หนึ่งตัวจากช่องข้อมูลต้นทางไปถึงรายงานปลายทาง
@@ -105,6 +105,9 @@ related: [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-08-analytics
 - [[2026-12-08-analytics-engineering-eleven-concepts]] — ขยายคำที่ 8 lineage ด้วยตัวอย่าง Net Revenue
 - [[2026-12-09-nine-concepts-ai-ready-data]] — lineage ของตัวเลข ต่อกับข้อ 7 lineage ของคำตอบ
 - [[2026-12-13-active-metadata-control-plane]] — lineage ทำงานอย่างไร
+- [[2026-12-16-enterprise-plm-8-building-blocks]] — ตามรอยข้อมูลย้อนกลับ แบบเดียวกับ traceability ของชิ้นส่วน
+- [[2026-12-16-ontology-grows-from-data-model-narrow-waist]] — lineage ระดับคอลัมน์
+- [[2026-12-16-testing-data-pipelines-seven-layers]] — lineage ช่วยอธิบายแถวที่ขาดหรือเกิน
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

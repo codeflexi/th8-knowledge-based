@@ -180,6 +180,7 @@ tags: [#agentic-AI, #AI-governance, #automation, #human-in-the-loop]
 - [[2026-12-03-agent-delegation-architecture]] — loop แบบ event-driven ต้องมีการส่งงานต่อที่คุมสิทธิ์
 - [[2026-12-04-six-agent-design-patterns]] — รูปแบบที่ 5 และ 6 คือวงรอบตรวจ-แก้ และวงรอบวางแผน-ทำ-ดูผล
 - [[2026-12-08-anatomy-of-an-ai-agent]] — วง agent สี่แบบตามระดับที่คนคุม
+- [[2026-12-16-agentic-ai-workflow-verified-result]] — ใครเริ่มวงและคนอยู่ตรงไหนในวง
 
 ## ภาคผนวก
 

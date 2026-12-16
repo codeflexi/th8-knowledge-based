@@ -225,6 +225,7 @@ Agentic AI คืออะไร ทำงานอย่างไร ประ�
 ---
 - [[2026-12-09-ai-engineer-roadmap-eight-layers]] — ชั้น 1–3 แบบละเอียดในคลิปเดียว
 - [[2026-12-09-python-ecosystem-ai-engineers]] — แนวคิดเบื้องหลังหมวด 6–7
+- [[2026-12-16-agentic-ai-workflow-verified-result]] — วง perceive→think→act→observe (ReAct) ที่ภาพนี้เติม Reflect
 
 ## ภาคผนวก
 

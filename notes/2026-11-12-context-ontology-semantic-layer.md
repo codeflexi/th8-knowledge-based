@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-12
 type: infographic
 tags: [#semantic-layer, #ontology, #data-governance, #AI-ready-data, #databricks, #context-engineering]
-related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-ai-agent-context-types]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-08-data-cleaning-eight-steps]], [[2026-12-08-analytics-engineering-six-skills]], [[2026-12-08-how-data-lineage-works-net-revenue]], [[2026-12-08-own-your-ontology]], [[2026-12-13-life-sciences-reference-architecture-climb]], [[2026-12-13-gold-is-not-the-finish-line]]
+related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-ai-agent-context-types]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-12-modern-data-platform-meaning-layers]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-enterprise-context-fabric]], [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-08-data-cleaning-eight-steps]], [[2026-12-08-analytics-engineering-six-skills]], [[2026-12-08-how-data-lineage-works-net-revenue]], [[2026-12-08-own-your-ontology]], [[2026-12-13-life-sciences-reference-architecture-climb]], [[2026-12-13-gold-is-not-the-finish-line]], [[2026-12-16-twelve-data-architectures-where-context-lives]]
 ---
 
 # Context + Ontology + Semantic Layer — ให้ AI เข้าใจข้อมูลแบบนักวิเคราะห์
@@ -179,6 +179,7 @@ related: [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-ai-agent-con
 - [[2026-12-08-own-your-ontology]] — สามชั้นความหมาย: context · ontology · semantic layer
 - [[2026-12-13-life-sciences-reference-architecture-climb]] — สามชั้นความหมายที่ L4 รวมไว้
 - [[2026-12-13-gold-is-not-the-finish-line]] — สามชั้นความหมายของ AI
+- [[2026-12-16-twelve-data-architectures-where-context-lives]] — context และ semantic layer
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

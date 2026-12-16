@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testing Data Pipelines (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source ~810x1012 portrait, off-white): title card "Testing" teal + "Data Pipelines" indigo; subtitle.
+   hub-and-spoke: dark navy circle centre "Pipeline Testing Framework · 7 essential test layers"; 7 icon tiles on a ring with numbered coloured badges 1–7 (1 top, clockwise; 7 top-left);
+   7 cards around: Recovery (pink, top-left), Unit (purple, top-centre), Schema & Contract (teal, top-right), End-to-End (sky, mid-left), Integration (orange, mid-right), Reconciliation (teal, bottom-left), Data Quality (indigo, bottom-right);
+   each card: coloured header bar + 3 check bullets; coloured curved connector to its tile.
+   bottom: amber-bordered "Testing Order" panel; author chip "Pooja Jain · Data Architect" (photo not reproduced). */
+:root{--bg:#ffffff;--ink:#121212;--muted:#5b5b5b;--white:#ffffff;--navy:#121212;--amber:#b26a00;--amber-t:#fbf1e1;--font:'Google Sans','Prompt',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.3;padding:22px max(12px,env(safe-area-inset-left,0px)) 30px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:16px 22px;align-items:start}
+.ttl{grid-column:1/-1;justify-self:center;text-align:center;background:var(--white);border-radius:16px;padding:14px 40px;box-shadow:0 2px 0 rgba(0,0,0,.05);margin:0}
+.ttl h1{margin:0;font-size:clamp(30px,5vw,54px);font-weight:800;line-height:1.1} .ttl .a{color:#d7262e} .ttl .b{color:#121212}
+.ttl h1 .en{font-size:.36em;color:var(--muted)} .ttl p{margin:6px 0 0;font-size:17px} .ttl p .en{font-size:.85em}
+.cd{background:var(--white);border:2px solid var(--c);border-radius:12px;overflow:hidden}
+.cd h2{margin:0;background:var(--c);color:#ffffff;font-size:18px;padding:8px 12px;text-align:center} .cd h2 .en{color:#ffffff;opacity:.9}
+.cd ul{list-style:none;margin:0;padding:10px 12px;display:grid;gap:7px}
+.cd li{position:relative;padding-left:26px;font-size:14px} .cd li::before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--c);color:#ffffff;font-size:11px;display:grid;place-items:center;font-weight:700}
+.c-rcv{grid-column:1;grid-row:2} .c-unit{grid-column:2;grid-row:2;justify-self:center;width:88%} .c-sch{grid-column:3;grid-row:2}
+.c-e2e{grid-column:1;grid-row:3;align-self:center} .hubw{grid-column:2;grid-row:3/5} .c-int{grid-column:3;grid-row:3;align-self:center}
+.c-rec{grid-column:1;grid-row:4;align-self:end} .c-dq{grid-column:3;grid-row:4;align-self:end}
+.hubw{position:relative;aspect-ratio:1;width:100%}
+.hubw svg{position:absolute;inset:0;width:100%;height:100%} .sp{stroke-width:.8}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;aspect-ratio:1;border-radius:50%;background:var(--navy);color:#ffffff;display:grid;place-content:center;text-align:center;padding:10px;border:5px solid #e2e2e2}
+.hub .ms{font-size:36px;color:#ffffff;justify-self:center} .hub b{font-size:clamp(14px,1.8vw,21px);line-height:1.15} .hub b .en{color:#ffffff} .hub small{display:block;margin-top:6px;font-size:12px;border-top:2px solid #d7262e;padding-top:4px} .hub small .en{color:#ffffff}
+.tl{position:absolute;transform:translate(-50%,-50%);width:22%;background:var(--white);border:1.5px solid #e2e2e2;border-radius:10px;padding:6px 4px;text-align:center;font-size:11.5px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.tl .ms{color:var(--c);font-size:26px} .tl b{display:block;font-size:11.5px;line-height:1.15}
+.tl i{position:absolute;right:-9px;top:-9px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#ffffff;font-style:normal;font-weight:700;font-size:12px;display:grid;place-items:center}
+.ord{grid-column:1/-1;border:2.5px solid var(--amber);border-radius:12px;overflow:hidden;background:var(--white);margin-top:6px}
+.ord h2{margin:0;background:var(--amber);text-align:center;font-size:22px;padding:6px} .ord p{margin:0;padding:12px 16px;text-align:center;font-weight:700;font-size:16px;line-height:1.5} .ord p .en{font-weight:500}
+.au{grid-column:1/-1;justify-self:center;margin:0;border:1.5px solid #e2e2e2;background:var(--white);border-radius:10px;padding:6px 18px;text-align:center} .au b{display:block}
+.credit{grid-column:1/-1;font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:1000px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .cd,.hubw,.c-unit{grid-column:1!important;grid-row:auto!important;width:100%}
+ .hubw{order:-1;aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .hubw svg{display:none}
+ .hub{position:static;transform:none;grid-column:1/-1;width:100%;aspect-ratio:auto;border-radius:16px}
+ .tl{position:static;transform:none;width:auto}
+ .ttl{order:-2}
+}.c-unit{--c:#121212} .t-unit{--c:#121212} .s-unit{stroke:#121212}.c-sch{--c:#d7262e} .t-sch{--c:#d7262e} .s-sch{stroke:#d7262e}.c-int{--c:#b26a00} .t-int{--c:#b26a00} .s-int{stroke:#b26a00}.c-dq{--c:#121212} .t-dq{--c:#121212} .s-dq{stroke:#121212}.c-rec{--c:#d7262e} .t-rec{--c:#d7262e} .s-rec{stroke:#d7262e}.c-e2e{--c:#5b5b5b} .t-e2e{--c:#5b5b5b} .s-e2e{stroke:#5b5b5b}.c-rcv{--c:#5b5b5b} .t-rcv{--c:#5b5b5b} .s-rcv{stroke:#5b5b5b}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.wrap>.th8b,.wrap>*:not(.cd):not(.hubw){grid-column:1/-1} .wrap>.th8b{grid-row:1} .ttl{grid-row:2} .c-rcv,.c-sch{grid-row:3} .c-unit{grid-row:3} .c-e2e,.c-int{grid-row:4} .hubw{grid-row:4/6} .c-rec,.c-dq{grid-row:5} html,body{overflow-x:clip} @media (max-width:1000px){.wrap>*{grid-row:auto!important} .wrap>.th8b{order:-3} .tl{position:relative;left:auto!important;top:auto!important}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="ttl"><h1><span class="a">ทดสอบ</span> <span class="b">Data Pipeline</span><span class="en">Testing Data Pipelines</span></h1><p>กรอบปฏิบัติจริง เพื่อพิสูจน์ว่า pipeline ทำงานได้จริง<span class="en">A practical framework for proving your pipeline actually works</span></p></header>
+<section class="cd c-rcv"><h2>ทดสอบการกู้คืน<span class="en">Recovery Tests</span></h2><ul><li>ลองงานที่ล้มใหม่ และรันชุดเดิมซ้ำอย่างปลอดภัย<span class="en">Retry failures and rerun batches safely</span></li><li>ทดสอบ backfill และข้อมูลที่มาช้า<span class="en">Test backfills and late-arriving data</span></li><li>ยืนยันว่ากู้คืนถูกหลังล้มเหลว<span class="en">Confirm correct recovery after failure</span></li></ul></section><section class="cd c-unit"><h2>การทดสอบระดับหน่วย<span class="en">Unit Tests</span></h2><ul><li>ทดสอบตรรกะการแปลงข้อมูลทีละชิ้น<span class="en">Test individual transformation logic</span></li><li>ตรวจค่าว่าง ชนิด วันที่ กรณีขอบ<span class="en">Check nulls, types, dates, edge cases</span></li><li>พิสูจน์ว่าตรรกะทำงานเมื่อแยกเดี่ยว<span class="en">Prove logic works in isolation</span></li></ul></section><section class="cd c-sch"><h2>ทดสอบโครงสร้างและข้อตกลง<span class="en">Schema & Contract Tests</span></h2><ul><li>ตรวจคอลัมน์ ชนิด ค่าว่าง<span class="en">Validate columns, types, nullability</span></li><li>ตรวจค่าที่อนุญาตและความเข้ากันได้<span class="en">Check allowed values and compatibility</span></li><li>จับการเปลี่ยนโครงสร้างต้นทางแต่เนิ่น ๆ<span class="en">Catch upstream structural changes early</span></li></ul></section><section class="cd c-e2e"><h2>ทดสอบตลอดเส้นทาง<span class="en">End-to-End Tests</span></h2><ul><li>รันทั้ง pipeline ด้วยข้อมูลเหมือนจริง<span class="en">Run full pipeline with realistic data</span></li><li>ตรวจผลลัพธ์สุดท้ายและ alert<span class="en">Validate final outputs and alerts</span></li><li>พิสูจน์เส้นทางข้อมูลทั้งหมด<span class="en">Prove the complete data journey</span></li></ul></section><div class="hubw"><svg viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="50" x2="50.0" y2="10.0" class="sp s-unit"/><line x1="50" y1="50" x2="78.3" y2="21.7" class="sp s-sch"/><line x1="50" y1="50" x2="90.0" y2="50.0" class="sp s-int"/><line x1="50" y1="50" x2="75.7" y2="80.6" class="sp s-dq"/><line x1="50" y1="50" x2="24.3" y2="80.6" class="sp s-rec"/><line x1="50" y1="50" x2="10.0" y2="50.0" class="sp s-e2e"/><line x1="50" y1="50" x2="21.7" y2="21.7" class="sp s-rcv"/></svg><div class="hub"><span class="ms" aria-hidden="true">database</span><b>กรอบทดสอบ Pipeline<span class="en">Pipeline Testing Framework</span></b><small>7 ชั้นที่จำเป็น<span class="en">7 essential test layers</span></small></div><div class="tl t-unit" style="left:50.0%;top:10.0%"><span class="ms" aria-hidden="true">code</span><b>หน่วย<span class="en">Unit Tests</span></b><i>1</i></div><div class="tl t-sch" style="left:78.3%;top:21.7%"><span class="ms" aria-hidden="true">assignment_turned_in</span><b>โครงสร้างและข้อตกลง<span class="en">Schema & Contract Tests</span></b><i>2</i></div><div class="tl t-int" style="left:90.0%;top:50.0%"><span class="ms" aria-hidden="true">link</span><b>ทำงานร่วมกัน<span class="en">Integration Tests</span></b><i>3</i></div><div class="tl t-dq" style="left:75.7%;top:80.6%"><span class="ms" aria-hidden="true">database</span><b>คุณภาพข้อมูล<span class="en">Data Quality Tests</span></b><i>4</i></div><div class="tl t-rec" style="left:24.3%;top:80.6%"><span class="ms" aria-hidden="true">balance</span><b>กระทบยอด<span class="en">Reconciliation Tests</span></b><i>5</i></div><div class="tl t-e2e" style="left:10.0%;top:50.0%"><span class="ms" aria-hidden="true">route</span><b>ตลอดเส้นทาง<span class="en">End-to-End Tests</span></b><i>6</i></div><div class="tl t-rcv" style="left:21.7%;top:21.7%"><span class="ms" aria-hidden="true">sync</span><b>กู้คืน<span class="en">Recovery Tests</span></b><i>7</i></div></div><section class="cd c-int"><h2>ทดสอบการทำงานร่วมกัน<span class="en">Integration Tests</span></h2><ul><li>ตรวจต้นทาง ปลายทาง และสิทธิ์เข้าถึง<span class="en">Verify source, destination, and credentials</span></li><li>ยืนยันว่างานที่ขึ้นต่อกันถูกสั่งถูกต้อง<span class="en">Confirm dependencies trigger correctly</span></li><li>ให้ชิ้นส่วนทำงานด้วยกันได้<span class="en">Ensure components work together</span></li></ul></section><section class="cd c-rec"><h2>ทดสอบกระทบยอด<span class="en">Reconciliation Tests</span></h2><ul><li>เทียบต้นทางกับแถวที่โหลดเข้า<span class="en">Compare source vs loaded records</span></li><li>ตรวจยอดรวมและการเปลี่ยนแบบ CDC<span class="en">Validate totals and CDC changes</span></li><li>อธิบายทุกแถวที่ขาดหรือเกิน<span class="en">Explain every missing or extra row</span></li></ul></section><section class="cd c-dq"><h2>ทดสอบคุณภาพข้อมูล<span class="en">Data Quality Tests</span></h2><ul><li>ตรวจความครบ ไม่ซ้ำ ถูกกติกา<span class="en">Check completeness, uniqueness, validity</span></li><li>วัดความสด ความแม่นยำ ความถูกต้องของการอ้างอิง<span class="en">Measure freshness, accuracy, integrity</span></li><li>เชื่อผลลัพธ์ ไม่ใช่แค่สถานะการรัน<span class="en">Trust the output, not just the run status</span></li></ul></section>
+<section class="ord"><h2>ลำดับการทดสอบ<span class="en">Testing Order</span></h2><p>ความถูกของโค้ด → ความปลอดภัยของข้อตกลง → การต่อกันของชิ้นส่วน → คุณภาพข้อมูล → กระทบยอด → ทั้ง pipeline → การกู้คืน<span class="en">Code correctness → Contract safety → Component integration → Data quality → Reconciliation → Full pipeline → Recovery</span></p></section>
+<p class="au"><b>Pooja Jain</b>สถาปนิกข้อมูล<span class="en">Data Architect</span></p>
+ <div class="th8cta"><div><b>ทีมของคุณข้ามการทดสอบชั้นไหนบ่อยที่สุด</b><small>เพิ่ม reconciliation ให้ pipeline หนึ่งเส้นด้วยกัน · Add reconciliation to one pipeline together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "Testing Data Pipelines" โดย Pooja Jain · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Pooja Jain</p>
+</main>
+
+</body>
+</html>

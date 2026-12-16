@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#AI-ROI, #operating-model, #ai-adoption, #value-realization, #human-in-the-loop]
-related: [[2026-12-03-ea-value-realization-governance]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-01-gears-of-business-value]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-24-gartner-top-tech-trends-2027]], [[2026-12-04-de-re-organization-six-shifts-2570]]
+related: [[2026-12-03-ea-value-realization-governance]], [[2026-12-03-enterprise-ready-ai-agent]], [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-01-gears-of-business-value]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-24-gartner-top-tech-trends-2027]], [[2026-12-04-de-re-organization-six-shifts-2570]], [[2026-12-16-great-compression-mechanical-work]]
 ---
 
 # AI เก่งขึ้น แต่ผลธุรกิจไม่ขยับ — องค์กรที่คนกับ AI ทำงานร่วมกัน
@@ -103,6 +103,7 @@ related: [[2026-12-03-ea-value-realization-governance]], [[2026-12-03-enterprise
 - [[2026-11-17-ea-operating-model-transformation]] — operating model บอกว่าใครทำ คนหรือ agent ตรงกับ "operating system" ที่โพสต์ว่าขาด
 - [[2026-11-24-gartner-top-tech-trends-2027]] — AI ลดต้นทุนการสร้าง ไม่ลดต้นทุนการตัดสินใจผิด
 - [[2026-12-04-de-re-organization-six-shifts-2570]] — ต่อจากข้อ 3: ความสามารถของ AI ไม่กลายเป็นคุณค่าถ้าไม่ออกแบบองค์กรใหม่
+- [[2026-12-16-great-compression-mechanical-work]] — องค์กรคนกับ AI
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

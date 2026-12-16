@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#AI-agent, #control-plane, #agent-governance, #pharma]
-related: [[2026-11-30-ai-governance-vs-ai-control-plane]], [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-openai-azure-agentic-architecture]], [[2026-12-13-agent-instructions-protocol-aip]], [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-13-ai-architectural-obsolescence-caer]], [[2026-12-14-enterprise-agent-workspaces]], [[2026-12-15-gartner-application-centric-agentic-crm]]
+related: [[2026-11-30-ai-governance-vs-ai-control-plane]], [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-openai-azure-agentic-architecture]], [[2026-12-13-agent-instructions-protocol-aip]], [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-13-ai-architectural-obsolescence-caer]], [[2026-12-14-enterprise-agent-workspaces]], [[2026-12-15-gartner-application-centric-agentic-crm]], [[2026-12-16-agentic-ai-governance-quick-guide]], [[2026-12-16-shadow-agents-to-governed-agents]]
 ---
 
 # AI agent ไม่ได้ autonomous แต่ไม่มีใครคุม — control plane เจ็ดความสามารถ
@@ -93,6 +93,8 @@ related: [[2026-11-30-ai-governance-vs-ai-control-plane]], [[2026-12-13-ai-gover
 - [[2026-12-13-ai-architectural-obsolescence-caer]] — control plane ที่ควรอยู่ในกลุ่ม Retain
 - [[2026-12-14-enterprise-agent-workspaces]] — control plane เจ็ดความสามารถ
 - [[2026-12-15-gartner-application-centric-agentic-crm]] — ขยายชั้น agent control plane เป็นเจ็ดความสามารถ
+- [[2026-12-16-agentic-ai-governance-quick-guide]] — control plane ที่รวม control หลายข้อนี้ไว้
+- [[2026-12-16-shadow-agents-to-governed-agents]] — control plane ที่รวมสี่เสานี้ไว้
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

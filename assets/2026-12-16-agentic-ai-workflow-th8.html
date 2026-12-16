@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentic AI Workflow (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source: portrait poster, white ground):
+   header: 2-line condensed title (line 1 orange, line 2 black) + author + tagline pill (yellow)
+   row A: left Environment → Context & Memory (orange bar, 4 items) | right User Request → Goal Understanding (blue bar, 4 items)
+   row B: Agent Loop ring, 5 nodes (Perceive blue TL, Plan orange TR, Act green R, Observe blue B, Reflect orange L), clockwise arrows
+   row C: fork → Action Layer (green, 4) | Safety Controls (blue, 4)
+   row D: Supervisor Agent → Specialist Team (orange, 5)
+   row E: Monitor & Evaluate (green, 4) | Frameworks & Protocols (blue, 4)
+   row F: VERIFIED RESULT (orange pill)
+   rails: left "If the task is not done, iterate again" from loop down to result; right vertical "Deliver result to user" from request down to result */
+:root {
+  --bg:#ffffff; --ink:#121212; --muted:#5b5b5b; --line:#3c3c3c;
+  --or:#d7262e; --or-t:#fdeced; --bl:#121212; --bl-t:#efefef; --gr:#55595f; --gr-t:#f4f4f5; --yl:#fbf1e1;
+  --font:'Google Sans','Prompt',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;padding:28px max(14px,env(safe-area-inset-left,0px)) 36px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.35}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:150px minmax(0,1fr) 56px;column-gap:14px}
+.full{grid-column:1/4} .mid{grid-column:2}
+h1{margin:0;font-size:clamp(30px,5.2vw,62px);font-weight:700;line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
+h1 .l1{color:var(--or);display:block} h1 .l2{display:block}
+h1 .en{font-size:.42em;text-transform:none;opacity:.7;margin:2px 0 6px}
+.by{display:flex;align-items:flex-end;gap:12px;margin-top:10px}
+.by .who{font-size:22px} .by small{display:block;font-size:13px;color:var(--muted)}
+.by::after{content:"";flex:1;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.tag{justify-self:center;background:var(--yl);padding:8px 18px;font-size:18px;text-align:center;margin:18px 0 10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.src{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;margin-bottom:6px}
+.src .lc{position:static;transform:none}
+.src b{font-weight:700} .src small{color:var(--muted);font-size:15px}
+.stem{width:0;height:14px;border-left:2px solid var(--line);margin:0 auto}
+.grp{display:flex;flex-direction:column;align-items:center}
+.bar{background:var(--c);color:#ffffff;font-weight:700;font-size:19px;padding:5px 22px;text-align:center;border-radius:3px;position:relative;z-index:1}
+.bar .en{color:rgba(255,255,255,.88)}
+.tree{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;padding-top:22px;margin-top:-14px}
+.tree::before{content:"";position:absolute;top:0;left:calc(50%/var(--n));right:calc(50%/var(--n));height:22px;border:2px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}
+.it{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 4px}
+.ib{width:56px;height:56px;border-radius:12px;border:1.5px solid var(--c);background:var(--t);display:grid;place-items:center;color:var(--c)}
+.it b{font-weight:500;font-size:16px}
+.k-or{--c:var(--or);--t:var(--or-t)} .k-bl{--c:var(--bl);--t:var(--bl-t)} .k-gr{--c:var(--gr);--t:var(--gr-t)}
+.join{height:26px;margin:4px 18% 0;border:2px solid var(--line);border-top:0;border-radius:0 0 14px 14px;position:relative}
+.join::after{content:"";position:absolute;left:50%;bottom:-22px;height:20px;border-left:2px solid var(--line)}
+.loopw{position:relative;height:620px;margin-top:26px}
+.ring{position:absolute;left:50%;top:0;width:520px;height:520px;transform:translateX(-50%)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring path{fill:none;stroke:var(--line);stroke-width:.45}
+.ln{position:absolute;width:0;height:0}
+.lc{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;border:2px solid var(--c);background:var(--t);color:var(--c);display:grid;place-items:center;box-shadow:0 0 0 5px var(--bg)}
+.lt{position:absolute;top:0;transform:translateY(-50%);width:230px;font-size:16px}
+.lt b{display:block;font-size:19px}
+.s-l .lt{right:46px;text-align:right} .s-r .lt{left:46px}
+.s-b .lt{top:44px;left:-115px;transform:none;text-align:center}
+.ctr{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center}
+.ctr b{font-size:21px;display:block} .ctr small{display:block;color:var(--muted);font-size:16px;margin-top:10px}
+.rail-l{grid-column:1;grid-row:6/10;border:2px solid var(--gr);border-right:0;border-radius:18px 0 0 18px;border-top-width:2px;margin-top:350px;margin-bottom:22px;padding:16px 10px 0 16px;font-size:16px}
+.rail-l .en{margin-top:2px}
+.rail-r{grid-column:3;grid-row:5/10;border:2px solid var(--line);border-left:0;border-radius:0 18px 18px 0;margin-top:10px;margin-bottom:22px;position:relative}
+.rail-r span.vt{position:absolute;right:-14px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;rotate:180deg;background:var(--bg);padding:10px 2px;font-size:17px;white-space:nowrap}
+.rail-r .vt i{font-style:normal;opacity:.75;font-size:.85em}
+.gap{height:22px}
+.vr{grid-column:1/4;display:flex;justify-content:center;margin-top:-2px}
+.vr div{background:var(--or);color:#ffffff;font-weight:700;font-size:22px;padding:6px 34px;border-radius:3px;text-align:center;letter-spacing:.04em}
+.vr .en{color:rgba(255,255,255,.88);letter-spacing:.06em}
+.credit{grid-column:1/4;margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:1000px){
+ .wrap{grid-template-columns:minmax(0,1fr)} .full,.mid,.vr,.credit{grid-column:1}
+ .rail-l,.rail-r{display:none}
+ .two{grid-template-columns:minmax(0,1fr)}
+ .loopw{height:auto} .ring{position:static;transform:none;width:auto;height:auto;display:grid;gap:10px}
+ .ring svg{display:none} .ln{position:static!important;width:auto;height:auto;display:flex;gap:12px;align-items:center}
+ .lc{position:static;transform:none;flex:0 0 52px;width:52px;height:52px;box-shadow:none}
+ .lt,.s-b .lt,.s-l .lt{position:static;transform:none;width:auto;text-align:left}
+ .ctr{position:static;transform:none;order:-1;margin-bottom:6px}
+ .ring .loopnote{display:block}
+}
+.loopnote{display:none;font-size:14px;color:var(--muted)}
+@media (max-width:600px){.tree{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.tree::before{display:none}.ib{width:48px;height:48px}}
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.rail-l{border-color:#b26a00;color:#7a4a00} .wrap>.th8b{grid-column:1/-1;grid-row:1;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="full" style="grid-row:2"><span class="l1">Agentic AI workflow ที่ AI engineer</span><span class="l2">ทุกคนควรรู้</span><span class="en">Agentic AI Workflow Every AI Engineer Should Know</span></h1>
+<div class="by full" style="grid-row:3"><div><span class="who">Sivasankar Natarajan</span><small>ขับเคลื่อนผลลัพธ์ที่ฉลาดขึ้นด้วย AI, Cloud และ Data · Driving Smarter Outcomes with AI, Cloud &amp; Data</small></div></div>
+<div class="tag full" style="grid-row:4">AI agent เปลี่ยนคำขอให้เป็นผลที่ตรวจแล้วอย่างไร<span class="en">How an AI agent turns a request into a verified result</span></div>
+
+<div class="mid two" style="grid-row:5">
+  <div class="grp k-or"><div class="src"><span class="lc"><span class="ms" aria-hidden="true">language</span></span><div><b>สภาพแวดล้อม</b> <small>แอป ข้อมูล API</small><span class="en">Environment · Apps · Data · APIs</span></div></div><div class="stem"></div><div class="grp k-or" style="--n:4"><div class="bar">บริบทและความจำ<span class="en">Context &amp; Memory</span></div><div class="tree"><div class="it"><span class="ib"><span class="ms" aria-hidden="true">schedule</span></span><b>เซสชันนี้<span class="en">Session</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">inventory_2</span></span><b>ความจำระยะยาว<span class="en">Long-term</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">deployed_code</span></span><b>ฐานข้อมูลเวกเตอร์<span class="en">Vector DB</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">account_tree</span></span><b>กราฟความรู้<span class="en">Graph</span></b></div></div></div></div>
+  <div class="grp k-bl"><div class="src"><span class="lc"><span class="ms" aria-hidden="true">chat_bubble</span></span><div><b>คำขอของผู้ใช้</b> <small>งาน เจตนา</small><span class="en">User Request · task · intent</span></div></div><div class="stem"></div><div class="grp k-bl" style="--n:4"><div class="bar">เข้าใจเป้าหมาย<span class="en">Goal Understanding</span></div><div class="tree"><div class="it"><span class="ib"><span class="ms" aria-hidden="true">track_changes</span></span><b>เจตนา<span class="en">Intent</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">description</span></span><b>คำสั่ง<span class="en">Instructions</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">balance</span></span><b>ข้อจำกัด<span class="en">Constraints</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">image</span></span><b>ข้อมูลเข้า<span class="en">Inputs</span></b></div></div></div></div>
+</div>
+<div class="mid" style="grid-row:6"><div class="join"></div>
+  <div class="loopw"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--line);stroke:none"/></marker></defs><path d="M35.15 15.02 A38 38 0 0 1 64.85 15.02" marker-end="url(#ah)"/><path d="M78.68 25.07 A38 38 0 0 1 87.86 53.31" marker-end="url(#ah)"/><path d="M82.57 69.57 A38 38 0 0 1 58.55 87.03" marker-end="url(#ah)"/><path d="M41.45 87.03 A38 38 0 0 1 17.43 69.57" marker-end="url(#ah)"/><path d="M12.14 53.31 A38 38 0 0 1 21.32 25.07" marker-end="url(#ah)"/></svg>
+  <div class="ctr"><b>วงทำงานของ agent<span class="en">Agent Loop</span></b><small>สังเกต<span class="en">Observe</span></small></div>
+  <div class="ln k-bl s-l" style="left:27.7%;top:19.3%"><span class="lc"><span class="ms" aria-hidden="true">visibility</span></span><div class="lt"><b>รับรู้<span class="en">Perceive</span></b>อ่านเป้าและบริบท<span class="en">Read goal + context</span></div></div><div class="ln k-or s-r" style="left:72.3%;top:19.3%"><span class="lc"><span class="ms" aria-hidden="true">alt_route</span></span><div class="lt"><b>วางแผน<span class="en">Plan</span></b>ตัดสินใจขั้นถัดไป<span class="en">Decide next step</span></div></div><div class="ln k-gr s-r" style="left:86.1%;top:61.7%"><span class="lc"><span class="ms" aria-hidden="true">bolt</span></span><div class="lt"><b>ลงมือ<span class="en">Act</span></b>เรียกใช้เครื่องมือ<span class="en">Call a tool</span></div></div><div class="ln k-bl s-b" style="left:50%;top:88%"><span class="lc"><span class="ms" aria-hidden="true">zoom_in</span></span><div class="lt"><b>สังเกต<span class="en">Observe</span></b>อ่านผลลัพธ์<span class="en">Read the result</span></div></div><div class="ln k-or s-l" style="left:13.9%;top:61.7%"><span class="lc"><span class="ms" aria-hidden="true">sync</span></span><div class="lt"><b>ทบทวน<span class="en">Reflect</span></b>เทียบกับเป้า<span class="en">Check vs. goal</span></div></div>
+  <p class="loopnote">ถ้างานยังไม่เสร็จ วนใหม่อีกรอบ<span class="en">If the task is not done, iterate again</span></p>
+  </div></div>
+</div>
+<div class="mid" style="grid-row:7"><div class="stem" style="height:8px"></div>
+  <div class="tree" style="--n:2;padding-top:20px;margin-top:0"><div></div><div></div></div>
+  <div class="two" style="margin-top:-4px"><div class="grp k-gr" style="--n:4"><div class="bar">ชั้นลงมือทำ<span class="en">Action Layer</span></div><div class="tree"><div class="it"><span class="ib"><span class="ms" aria-hidden="true">language</span></span><b>ค้นเว็บ<span class="en">Web search</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">terminal</span></span><b>รันโค้ด<span class="en">Run code</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">web</span></span><b>เบราว์เซอร์<span class="en">Browser</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">electrical_services</span></span><b>API · MCP<span class="en">APIs · MCP</span></b></div></div></div><div class="grp k-bl" style="--n:4"><div class="bar">ชั้นควบคุมความปลอดภัย<span class="en">Safety Controls</span></div><div class="tree"><div class="it"><span class="ib"><span class="ms" aria-hidden="true">key</span></span><b>สิทธิ์<span class="en">Permissions</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">deployed_code</span></span><b>แซนด์บ็อกซ์<span class="en">Sandbox</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">how_to_reg</span></span><b>คนอนุมัติ<span class="en">Approval</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">filter_alt</span></span><b>กรองคำตอบ<span class="en">Output filter</span></b></div></div></div></div>
+  <div class="join"></div><div class="gap"></div>
+  <div class="grp k-or" style="--n:5"><div class="bar">Agent หัวหน้า → ทีมผู้เชี่ยวชาญ<span class="en">Supervisor Agent → Specialist Team</span></div><div class="tree"><div class="it"><span class="ib"><span class="ms" aria-hidden="true">checklist</span></span><b>วางแผน<span class="en">Planner</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">menu_book</span></span><b>ค้นคว้า<span class="en">Researcher</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">code</span></span><b>เขียนโค้ด<span class="en">Coder</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">center_focus_strong</span></span><b>ตรวจทาน<span class="en">Reviewer</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">rocket_launch</span></span><b>ลงมือ<span class="en">Executor</span></b></div></div></div>
+  <div class="join"></div><div class="gap"></div>
+  <div class="two"><div class="grp k-gr" style="--n:4"><div class="bar">ติดตามและประเมิน<span class="en">Monitor &amp; Evaluate</span></div><div class="tree"><div class="it"><span class="ib"><span class="ms" aria-hidden="true">monitor_heart</span></span><b>รอยการทำงาน<span class="en">Tracing</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">verified</span></span><b>อัตราสำเร็จ<span class="en">Success</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">speed</span></span><b>ต้นทุน · เวลา<span class="en">Cost · latency</span></b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">history</span></span><b>ของเดิมยังผ่าน<span class="en">Regression</span></b></div></div></div><div class="grp k-bl" style="--n:4"><div class="bar">Framework และ Protocol<span class="en">Frameworks &amp; Protocols</span></div><div class="tree"><div class="it"><span class="ib"><span class="ms" aria-hidden="true">account_tree</span></span><b>LangGraph</b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">groups</span></span><b>CrewAI</b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">code_blocks</span></span><b>Agents SDK</b></div><div class="it"><span class="ib"><span class="ms" aria-hidden="true">cable</span></span><b>MCP · A2A</b></div></div></div></div>
+  <div class="join"></div><div class="gap"></div>
+</div>
+<div class="rail-l">ถ้างานยังไม่เสร็จ วนใหม่อีกรอบ<span class="en">If the task is not done, iterate again</span></div>
+<div class="rail-r"><span class="vt">ส่งผลให้ผู้ใช้ · <i>Deliver result to user</i></span></div>
+<div class="vr" style="grid-row:10"><div>ผลที่ตรวจแล้ว<span class="en">VERIFIED RESULT</span></div></div>
+ <div class="th8cta"><div><b>agent ตัวไหนในองค์กรของคุณ ที่รู้ว่าเมื่อไร 'งานเสร็จ' และตรวจผลกับของจริงก่อนส่ง</b><small>เขียนเงื่อนไข 'เสร็จ' ของงานหนึ่งงานด้วยกัน แล้ววัดก่อนขยาย · Define 'done' for one task together, then measure</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "Agentic AI Workflow Every AI Engineer Should Know" โดย Sivasankar Natarajan · ไม่ได้ใช้โลโก้ของ framework ในต้นฉบับ · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Sivasankar Natarajan</p>
+</main>
+
+</body>
+</html>

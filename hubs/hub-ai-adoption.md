@@ -1,7 +1,7 @@
 ---
 title: Hub — AI ในองค์กร
 type: hub
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [#hub, #AI-adoption]
 ---
 
@@ -117,6 +117,9 @@ tags: [#hub, #AI-adoption]
 - [[2026-12-14-agile-vs-ai-dlc]] — Agile vs AI-DLC: ห้าการเปลี่ยน sprint→bolt, mob, บริบทต่อเนื่อง
 - [[2026-12-14-total-cost-of-ai-ownership]] — TCO ของ AI: ภูเขาน้ำแข็ง 4 รายการที่อนุมัติ vs 8 รายการที่จ่ายจริง
 - [[2026-12-15-fde-launch-sequence]] — FDE launch sequence — แปดขั้น ASK/TRADE/SHIP จากปัญหาถึง production
+- [[2026-12-16-industrial-ai-four-levels-build-from-bottom]] — Industrial AI สี่ระดับ: ผู้ชนะสร้างจากฐานขึ้นไป
+- [[2026-12-16-ai-value-operating-scorecard]] — AI value scorecard: pilot สำเร็จไม่ใช่หลักฐานคุณค่า วัดต้นทุนต่องานที่สำเร็จ
+- [[2026-12-16-ai-adoption-strategy-framework-six-columns]] — AI adoption หกเสา: วางทิศ เตรียมฐานคู่ทดลอง กำกับก่อนขยาย
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Deployment gap / Value-realization gap]] · [[glossary#High performer (McKinsey)]] · [[glossary#Shadow AI]] · [[glossary#Workflow redesign]] · [[glossary#10-20-70]] · [[glossary#Productivity J-curve]] · [[glossary#Baseline]] · [[glossary#Stage-gate]] · [[glossary#Agent washing / Error compounding]] · [[glossary#Decision intelligence]]

@@ -5,7 +5,7 @@ source_date: unknown (ราวปลายปี 2026)
 captured: 2026-12-02
 type: infographic
 tags: [#AI-agent, #process-redesign, #data-governance, #AI-security, #logging, #ITGC, #audit]
-related: [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]]
+related: [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-agentic-sandbox-pattern]], [[2026-11-23-ai-red-teaming-quick-guide]], [[2026-12-01-accountability-without-authority-ai-handoff]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]], [[2026-12-16-great-compression-mechanical-work]]
 ---
 
 # ให้ agent ทำงานตัดสินใจ แล้วคุมให้ตรวจได้
@@ -103,6 +103,7 @@ related: [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11
 - [[2026-12-01-accountability-without-authority-ai-handoff]] — ใครรับผิดชอบเมื่อ agent ช่วยตัดสินใจ
 - [[2026-12-02-eight-ai-risks-cto-owners]] — ด่าน gateway สิทธิ์น้อยที่สุด และหลักฐาน log ที่รองรับข้อ 01 และ 08
 - [[2026-12-02-agentic-banking-8-layers-skills-vs-mcp]] — gateway, log และเจ้าของความเสี่ยง
+- [[2026-12-16-great-compression-mechanical-work]] — งานที่ต้องใช้วิจารณญาณกับการกำกับ agent
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

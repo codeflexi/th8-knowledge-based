@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job เขียว ยอดขายยังไม่ตรง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+/* thai-infographic base — build_page.py inlines this into every page. Pages define the tokens:
+   --bg --paper --ink --muted --rule (+ --a --b --c --alert and their -soft pairs when components are used). */
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: 'Google Sans', 'Prompt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 48px; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; letter-spacing: normal;
+  text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: 'liga'; display: inline-block; vertical-align: -5px; }
+.wrap { max-width: 1060px; margin: 0 auto; display: grid; gap: 56px; }
+section { display: grid; gap: 18px; min-width: 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: 40px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+.hero { display: grid; gap: 14px; }
+.hero h1 { font-size: clamp(32px, 5.2vw, 50px); line-height: 1.15; font-weight: 600; }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 64ch; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+.sub { margin-top: -8px; color: var(--muted); max-width: 68ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cap { font-size: 13px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 9px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; font-weight: 400; vertical-align: 2px; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.rules > * { padding-block: 10px; border-top: 1px solid var(--rule); } .rules > *:first-child { border-top: 0; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th, table.t td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+table.t thead th { font-size: 13px; color: var(--muted); font-weight: 500; }
+table.t tr:last-child td { border-bottom: 0; }
+.g2, .g3, .g4, .g5 { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); } .g5 { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.close { border-top: 1px solid var(--rule); padding-top: 22px; display: grid; gap: 8px; }
+.close .q { font-size: 22px; font-weight: 500; max-width: 46ch; text-wrap: balance; }
+.credit, .close .src { font-size: 13px; color: var(--muted); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .g4, .g5 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 440px) { .g4, .g5 { grid-template-columns: minmax(0,1fr); } }
+/* th8kit */
+.en { display: block; font-style: normal; font-size: .8em; font-weight: 500; color: var(--muted); line-height: 1.35; }
+.k-hero { display: grid; gap: 10px; }
+.k-hero .k-eye { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--red); text-transform: uppercase; }
+.k-hero h1 { font-size: clamp(30px,4.6vw,54px); font-weight: 800; line-height: 1.08; letter-spacing: -.015em; }
+.k-hero h1 b { color: var(--red); }
+.k-hero h1 .en { font-size: .36em; font-weight: 600; letter-spacing: 0; margin-top: 6px; }
+.k-hero .lead { font-size: 18px; color: var(--muted); max-width: 70ch; } .k-hero .lead .en { font-size: 14px; }
+.k-sec { border: 1.5px solid var(--rule); border-radius: 14px; padding: 18px; display: grid; gap: 14px; min-width: 0; background: var(--paper); }
+.k-sec.k-strong { border: 2px solid var(--ink); }
+.k-h { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px; align-items: start; }
+.k-h > .ms { font-size: 34px; color: var(--red); grid-row: span 2; margin-top: 2px; }
+.k-h h2 { font-size: clamp(22px,2.8vw,32px); font-weight: 800; line-height: 1.15; }
+.k-h h2 b { color: var(--red); } .k-h h2 .en { font-size: .46em; font-weight: 600; margin-top: 3px; }
+.k-h .tag { margin-left: 8px; font-size: 11.5px; vertical-align: middle; }
+.k-h p { color: var(--muted); font-size: 15px; max-width: 980px; } .k-h p .en { font-size: 12.5px; }
+.k-k { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+/* numbered step cards */
+.k-steps { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); gap: 8px; }
+.k-st { display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 10px; font-size: 13px; line-height: 1.4; background: var(--paper); }
+.k-st .k-n { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+.k-st > b { display: block; font-size: 15px; line-height: 1.2; margin-bottom: 3px; } .k-st > b .en { font-size: 11px; font-weight: 600; }
+.k-st .k-ex { display: block; background: var(--soft); border-radius: 6px; padding: 5px 7px; font-size: 12px; margin-top: 6px; }
+.k-st.k-on { border: 2px solid var(--red); } .k-st.k-on .k-n { background: var(--red); }
+/* flow columns with arrows */
+.k-flow { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); gap: 14px 30px; }
+.k-col { position: relative; display: grid; gap: 8px; align-content: start; }
+.k-col:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--ink); font-weight: 700; }
+.k-ch { display: flex; gap: 8px; align-items: center; font-weight: 800; font-size: 16px; line-height: 1.15; }
+.k-ch .en { font-size: 11.5px; font-weight: 600; }
+.k-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+.k-num .ms { font-size: 18px; color: #fff; }
+.k-card { display: block; border: 1.5px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--paper); font-size: 13px; line-height: 1.4; }
+.k-card > .k-ct { display: flex; gap: 8px; align-items: center; padding: 7px 10px; font-weight: 800; font-size: 14.5px; background: var(--soft); }
+.k-card > .k-ct .ms { font-size: 21px; color: var(--ink); } .k-card > .k-ct .en { font-size: 11px; }
+.k-card > p:not(.k-ct) { padding: 0 10px; margin: 6px 0; }
+.k-card.k-hot { border: 2px solid var(--red); } .k-card.k-hot > .k-ct { background: var(--red); color: #fff; } .k-card.k-hot > .k-ct .ms, .k-card.k-hot > .k-ct .en { color: #fff; }
+.k-v { font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--red); }
+.k-big { font-size: 24px; font-weight: 800; }
+/* trace chain */
+.k-chain { display: flex; flex-wrap: wrap; gap: 10px 30px; align-items: stretch; }
+.k-nd { position: relative; display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 8px 10px; background: var(--paper); font-size: 12.5px; line-height: 1.35; min-width: 120px; flex: 1; text-align: center; }
+.k-nd b { display: block; font-size: 14px; }
+.k-nd:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 20px; font-weight: 700; color: var(--red); }
+.k-nd.k-hot { border: 2px solid var(--red); background: var(--red-f); }
+/* spanning bar with pins over columns */
+.k-span { display: grid; grid-template-columns: repeat(var(--n,5), minmax(0,1fr)); gap: 0 10px; }
+.k-bar { grid-column: var(--from,1) / -1; grid-row: 1; border: 2px dashed var(--red); background: var(--red-f); border-radius: 12px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-weight: 800; font-size: 17px; line-height: 1.2; }
+.k-bar .ms { font-size: 30px; color: var(--red); } .k-bar .en { font-size: 12.5px; font-weight: 600; }
+.k-span > .k-card { grid-row: 2; margin-top: 30px; position: relative; overflow: visible; }
+.k-span > .k-card.k-pin::before { content: ""; position: absolute; left: 50%; top: -30px; width: 2px; height: 24px; background: var(--red); }
+.k-span > .k-card.k-pin::after { content: ""; position: absolute; left: calc(50% - 5px); top: -10px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.k-span > .k-card.k-off { border-style: dashed; } .k-span > .k-card.k-off > .k-ct { background: transparent; }
+/* node graph: rows of node · edge · node */
+.k-graph { border: 1.5px solid var(--rule); border-radius: 12px; padding: 14px; display: grid; gap: 12px; background: var(--paper); }
+.k-row { display: grid; grid-template-columns: repeat(var(--n,3), minmax(0,1fr)); column-gap: 74px; row-gap: 10px; }
+.k-node { position: relative; display: block; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; background: var(--paper); font-size: 12.5px; line-height: 1.35; }
+.k-node > b { display: flex; gap: 6px; align-items: center; font-size: 15px; } .k-node > b .ms { font-size: 20px; }
+.k-node .k-up { display: block; font-size: 12px; font-weight: 700; color: var(--red); }
+.k-node[data-e]::after { content: attr(data-e) "\A⟶"; white-space: pre; position: absolute; right: -72px; width: 68px; top: 50%; transform: translateY(-50%); text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--muted); }
+.k-node.k-gap { visibility: hidden; }
+/* metadata layer above tiers */
+.k-layers { display: grid; grid-template-columns: repeat(var(--n,5), minmax(0,1fr)); gap: 8px 10px; }
+.k-meta { grid-column: 1 / -1; border: 2px dashed var(--red); background: var(--red-f); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; }
+.k-meta > b { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; font-size: 15px; } .k-meta > b .ms { font-size: 24px; color: var(--red); }
+.k-meta > b .en { display: inline; margin-left: 4px; }
+.k-box { display: block; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; }
+.k-box > b { display: block; font-size: 14px; margin-bottom: 3px; }
+.k-link { display: grid; justify-items: center; text-align: center; font-size: 11.5px; line-height: 1.25; font-weight: 700; color: var(--red); }
+.k-link::before { content: "↓"; font-size: 20px; line-height: 1; } .k-link:empty { visibility: hidden; }
+.k-tier { display: block; border: 1.5px solid var(--rule); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; line-height: 1.35; background: var(--paper); }
+.k-tier > b { display: block; font-size: 14px; margin-bottom: 2px; }
+.k-tier.t1 { border-color: var(--s1); background: var(--s1-f); } .k-tier.t2 { border-color: var(--s2); background: var(--s2-f); } .k-tier.t3 { border-color: var(--s3); background: var(--s3-f); }
+.k-tier.k-gate { border: 2px solid var(--red); } .k-tier.k-use { border: 2px solid var(--ink); }
+/* callouts */
+.k-rule { display: block; border-left: 4px solid var(--red); background: var(--red-f); border-radius: 0 10px 10px 0; padding: 9px 12px; font-size: 13.5px; line-height: 1.45; }
+.k-rule > b { display: block; font-size: 14.5px; }
+.k-metric { display: block; background: var(--ink); color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+.k-metric .en { color: rgba(255,255,255,.75); }
+.k-metric code { display: block; font-size: 13px; line-height: 1.5; background: rgba(255,255,255,.12); border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
+.k-metric .k-big { display: block; color: #fff; }
+.k-ask { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 10px; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; }
+.k-ask > .ms { font-size: 30px; grid-row: span 3; }
+.k-ask .k-q { font-weight: 700; } .k-ask .k-a { color: var(--muted); }
+/* comparison table */
+.k-tbl { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+.k-tbl th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 700; padding: 6px 8px; border-bottom: 2px solid var(--ink); }
+.k-tbl td { padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.k-tbl td:first-child { font-weight: 800; }
+.k-tbl tr.k-me td { background: var(--red-f); } .k-tbl tr.k-me td:first-child { color: var(--red); }
+/* warnings, phases, band */
+.k-warn { display: grid; grid-template-columns: repeat(var(--n,3), minmax(0,1fr)); gap: 8px; }
+.k-warn p { border-left: 3px solid var(--red); padding: 4px 10px; font-size: 13px; line-height: 1.4; } .k-warn b { display: block; font-size: 14px; }
+.k-phase { display: grid; grid-template-columns: repeat(var(--n,4), minmax(0,1fr)); }
+.k-phase > div { padding: 10px 20px 10px 24px; background: var(--soft); font-size: 13px; line-height: 1.35; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+.k-phase > div:first-child { background: var(--red-f); padding-left: 12px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+.k-phase b { display: block; font-size: 14px; }
+.k-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.k-chips > span { border: 1.5px solid var(--rule); border-radius: 999px; padding: 3px 10px; background: var(--paper); }
+.k-chips > span .ms { font-size: 18px; vertical-align: -4px; }
+.k-band { background: var(--red-f); border-radius: 12px; padding: 16px; text-align: center; display: grid; gap: 4px; }
+.k-band h2 { font-size: clamp(22px,3vw,34px); font-weight: 800; line-height: 1.2; } .k-band h2 b { color: var(--red); } .k-band h2 .en { font-size: .45em; font-weight: 600; margin-top: 4px; }
+.k-band p { color: var(--muted); }
+.k-note { font-size: 13.5px; color: var(--muted); line-height: 1.45; } .k-note b { color: var(--ink); }
+@media (max-width: 1000px) {
+  .k-steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .k-flow, .k-span, .k-layers, .k-warn, .k-phase { grid-template-columns: minmax(0,1fr); }
+  .k-col:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -22px; transform: none; }
+  .k-flow { row-gap: 30px; }
+  .k-bar, .k-span > .k-card, .k-meta { grid-column: 1 !important; grid-row: auto !important; }
+  .k-span { row-gap: 8px; } .k-span > .k-card { margin-top: 0; } .k-span > .k-card.k-pin { border-left: 4px solid var(--red); }
+  .k-span > .k-card.k-pin::before, .k-span > .k-card.k-pin::after { display: none; }
+  .k-chain { flex-direction: column; gap: 26px; } .k-nd:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -24px; transform: none; }
+  .k-row { grid-template-columns: minmax(0,1fr); row-gap: 34px; }
+  .k-node[data-e]::after { content: "↓ " attr(data-e); right: auto; left: 14px; top: auto; bottom: -26px; width: auto; transform: none; white-space: nowrap; }
+  .k-node.k-gap { display: none; }
+  .k-link { display: none; }
+  .k-phase > div, .k-phase > div:first-child { clip-path: none; padding-left: 12px; border-left: 4px solid var(--red); margin-bottom: 4px; }
+  .k-tbl thead { display: none; } .k-tbl tr { display: grid; border-bottom: 1px solid var(--rule); padding: 6px 0; } .k-tbl td { border: 0; padding: 2px 6px; }
+}
+@media (max-width: 640px) { .k-steps { grid-template-columns: minmax(0,1fr); } }
+:root { color-scheme: light; }
+
+/* Layout: running example — retailer 120 branches, nightly sales pipeline; source 48,200 rows / 12.4 M baht, loaded 46,900 / 12.0 M (3 late branches, 1,300 rows); rerun appends → 24.4 M (ตัวอย่างสมมติ). 3 tiers flow → reconciliation bars → recovery bars → quality table → order chain → start steps */
+:root { --bg:#ffffff; --paper:#ffffff; --soft:#f1f1f2; --ink:#121212; --muted:#5b5b5b; --rule:#e2e2e2;
+  --red:#d7262e; --red-f:#fdeced; --amber:#b26a00; --amber-f:#fbf1e1;
+  --s1:#2f5bd3; --s1-f:#ebf0fc; --s2:#13917e; --s2-f:#e5f4f1; --s3:#e39b16; --s3-f:#fdf3e0;
+  --a:var(--red); --a-soft:var(--red-f); --b:var(--ink); --b-soft:var(--soft); --c:var(--amber); --c-soft:var(--amber-f); --alert:var(--red); --alert-soft:var(--red-f); }
+.wrap { max-width: 1240px; gap: 18px; }
+.tp-bars { display:grid; gap:10px; margin-top:12px }
+.tp-bar { display:grid; grid-template-columns:minmax(160px,240px) minmax(0,1fr) auto; gap:12px; align-items:center }
+.tp-bar i { display:block; height:22px; border-radius:4px; background:var(--ink) }
+.tp-bar.gap i { background:var(--muted) } .tp-bar.bad i { background:var(--red) }
+.tp-bar b { font-variant-numeric:tabular-nums }
+.tp-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+@media (max-width:1000px){ .tp-two{grid-template-columns:minmax(0,1fr)} .tp-bar{grid-template-columns:minmax(0,1fr) auto} .tp-bar span{grid-column:1/-1} }
+
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="k-hero">
+  <p class="k-eye">Testing data pipelines · ตัวอย่างสมมติ</p>
+  <h1>Job ขึ้นเขียวตีห้า แต่ยอดขาย <b style="white-space:nowrap">12.0 ≠ 12.4</b> ล้าน<span class="en">The job went green at 5 a.m., but sales show 12.0 vs 12.4 million</span></h1>
+  <p class="lead">pipeline ที่รันจบ ยังไม่ใช่ pipeline ที่ใช้ได้ การทดสอบต้องพิสูจน์ว่าผลเชื่อได้ และพังแล้วกู้ได้ถูก<span class="en">A pipeline that runs is not necessarily one that works. Tests must prove the result can be trusted and recovered.</span></p>
+</header>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">stacks</span><h2>7 ชั้น จัดเป็น 3 กลุ่ม<span class="tag">ความเห็น</span><span class="en">Seven layers in three groups (our grouping)</span></h2><p>รันได้ · เชื่อได้ · กู้ได้<span class="en">Runs · trusted · recoverable</span></p></div>
+  <div class="k-flow" style="--n:3">
+    <div class="k-col"><p class="k-ch"><span class="k-num">1</span><span>รันได้<span class="en">It runs</span></span></p>
+      <div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">code</span>1 · Unit<span class="en">ตรรกะทีละชิ้น · logic in isolation</span></p><p>null ชนิดข้อมูล วันที่ กรณีขอบ<span class="en">nulls, types, dates, edge cases</span></p></div>
+      <div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">assignment</span>2 · Schema &amp; contract<span class="en">ข้อตกลงโครงข้อมูล · producer–consumer agreement</span></p><p>คอลัมน์ ชนิด ค่าว่าง ค่าที่อนุญาต<span class="en">columns, types, nullability, allowed values</span></p></div>
+      <div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">link</span>3 · Integration<span class="en">ชิ้นส่วนทำงานด้วยกัน · components together</span></p><p>อ่านต้นทาง สิทธิ์ เขียนปลายทาง<span class="en">source, credentials, destination</span></p></div></div>
+    <div class="k-col"><p class="k-ch"><span class="k-num">2</span><span>เชื่อได้<span class="en">It can be trusted</span></span></p>
+      <div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">verified</span>4 · Data quality<span class="en">ผลลัพธ์เชื่อได้ไหม · is the output trustworthy</span></p><p>ครบ ไม่ซ้ำ สด แม่นยำ<span class="en">complete, unique, fresh, accurate</span></p></div>
+      <div class="k-card k-hot"><p class="k-ct"><span class="ms" aria-hidden="true">balance</span>5 · Reconciliation<span class="en">เทียบต้นทางกับปลายทาง · source vs loaded</span></p><p>ทุกแถวที่ขาดหรือเกินต้องอธิบายได้<span class="en">every missing or extra row explained</span></p></div></div>
+    <div class="k-col"><p class="k-ch"><span class="k-num">3</span><span>กู้ได้<span class="en">It recovers</span></span></p>
+      <div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">route</span>6 · End-to-end<span class="en">ทั้งเส้นด้วยข้อมูลเหมือนจริง · full run, realistic data</span></p><p>รวม alert และการจัดการเมื่อพัง<span class="en">including alerts and failure handling</span></p></div>
+      <div class="k-card"><p class="k-ct"><span class="ms" aria-hidden="true">sync</span>7 · Recovery<span class="en">พังแล้วได้ผลเดิม · same result after failure</span></p><p>retry · rerun · backfill · ข้อมูลมาช้า<span class="en">retry, rerun, backfill, late data</span></p></div></div>
+  </div>
+</section>
+
+<section class="k-sec k-strong">
+  <div class="k-h"><span class="ms" aria-hidden="true">balance</span><h2>Reconciliation จับยอดที่หาย<span class="tag">ตัวอย่างสมมติ</span><span class="en">Reconciliation catches the missing sales</span></h2><p>3 สาขาส่งไฟล์ช้า ขาด 1,300 แถว<span class="en">3 branches sent files late: 1,300 rows missing</span></p></div>
+  <div class="tp-bars">
+    <div class="tp-bar"><span>ระบบหน้าร้าน 48,200 แถว<span class="en">POS source · 48,200 rows</span></span><i style="width:100%"></i><b>12.4 ล้าน · M</b></div>
+    <div class="tp-bar gap"><span>คลังข้อมูล 46,900 แถว<span class="en">Warehouse · 46,900 rows</span></span><i style="width:96.8%"></i><b>12.0 ล้าน · M</b></div>
+  </div>
+  <p class="k-rule"><b>เกณฑ์<span class="en">Rule</span></b>ส่วนต่างต้องอธิบายได้ ถ้าอธิบายไม่ได้ ให้ alert ก่อน dashboard เปิด<span class="en">The difference must be explained; if not, alert before the dashboard opens.</span></p>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">sync_problem</span><h2>Recovery test จับยอดซ้ำตอน rerun<span class="tag">ตัวอย่างสมมติ</span><span class="en">A recovery test catches the double count on rerun</span></h2><p>ไฟล์มาครบ ทีมกด rerun ทั้งวัน pipeline เขียนต่อท้ายแทนเขียนทับ<span class="en">Files arrive, the team reruns the day; the pipeline appends instead of overwriting.</span></p></div>
+  <div class="tp-bars">
+    <div class="tp-bar"><span>ควรเป็น<span class="en">Should be</span></span><i style="width:50.8%"></i><b>12.4 ล้าน · M</b></div>
+    <div class="tp-bar bad"><span>หลัง rerun แบบต่อท้าย<span class="en">After append rerun</span></span><i style="width:100%"></i><b>24.4 ล้าน · M</b></div>
+  </div>
+  <p class="k-rule"><b>Idempotent<span class="en">Idempotent</span></b>รันซ้ำกี่รอบก็ได้ผลเดิม เช่น เขียนทับทีละวัน <span class="tag">อนุมาน</span><span class="en">Rerun any number of times, same result, e.g. overwrite by day (inferred).</span></p>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">fact_check</span><h2>Data quality ตรวจอะไร<span class="en">What data quality checks</span></h2></div>
+  <table class="k-tbl"><thead><tr><th>มิติ · Dimension</th><th>ถามว่า · Asks</th><th>ในตัวอย่าง · In our example</th></tr></thead><tbody>
+    <tr class="k-me"><td>Completeness</td><td>มาครบไหม<span class="en">Is it all there?</span></td><td>ครบ 120 สาขา<span class="en">All 120 branches</span></td></tr>
+    <tr><td>Uniqueness</td><td>ซ้ำไหม<span class="en">Any duplicates?</span></td><td>receipt_id ไม่ซ้ำ<span class="en">receipt_id unique</span></td></tr>
+    <tr><td>Validity</td><td>ตามกติกาไหม<span class="en">Follows the rules?</span></td><td>ยอดขายไม่ติดลบ<span class="en">No negative sales</span></td></tr>
+    <tr><td>Freshness</td><td>ทันเวลาไหม<span class="en">On time?</span></td><td>ข้อมูลเมื่อวานพร้อม 06:00<span class="en">Yesterday ready by 06:00</span></td></tr>
+    <tr><td>Accuracy</td><td>ตรงความจริงไหม<span class="en">Matches reality?</span></td><td>สุ่มเทียบใบเสร็จ<span class="en">Sample receipts checked</span></td></tr>
+    <tr><td>Referential integrity</td><td>อ้างถึงกันได้ไหม<span class="en">References resolve?</span></td><td>branch_code มีในตารางสาขา<span class="en">branch_code exists in branch table</span></td></tr>
+  </tbody></table>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">format_list_numbered</span><h2>ลำดับการทดสอบ<span class="en">The testing order</span></h2></div>
+  <div class="k-chain"><p class="k-nd"><b>โค้ดถูก</b><span class="en">Code correctness</span></p><p class="k-nd"><b>contract ปลอดภัย</b><span class="en">Contract safety</span></p><p class="k-nd"><b>ชิ้นส่วนต่อกัน</b><span class="en">Component integration</span></p><p class="k-nd"><b>คุณภาพข้อมูล</b><span class="en">Data quality</span></p><p class="k-nd k-hot"><b>กระทบยอด</b><span class="en">Reconciliation</span></p><p class="k-nd"><b>ทั้งเส้น</b><span class="en">Full pipeline</span></p><p class="k-nd"><b>กู้คืน</b><span class="en">Recovery</span></p></div>
+</section>
+
+<section class="k-sec">
+  <div class="k-h"><span class="ms" aria-hidden="true">checklist</span><h2>เริ่มอย่างไร<span class="tag">ความเห็น</span><span class="en">How to start (opinion)</span></h2></div>
+  <div class="k-steps" style="--n:3">
+    <div class="k-st k-on"><span class="k-n">1</span><b>pipeline ที่มีอยู่<span class="en">Existing pipelines</span></b>เพิ่ม reconciliation ก่อน<span class="en">Add reconciliation first</span><span class="k-ex">แถว + ยอดรวม · rows + totals</span></div>
+    <div class="k-st"><span class="k-n">2</span><b>pipeline ใหม่<span class="en">New pipelines</span></b>เริ่มที่ unit และ contract<span class="en">Start with unit and contract</span><span class="k-ex">ตอนเขียนโค้ด · while building</span></div>
+    <div class="k-st"><span class="k-n">3</span><b>ซ้อมพัง<span class="en">Rehearse failure</span></b>rerun หนึ่งวันบน staging<span class="en">Rerun one day on staging</span><span class="k-ex">ยอดต้องเท่าเดิม · same total</span></div>
+  </div>
+  <div class="k-warn" style="--n:2"><p><b>job เขียวไม่พอ<span class="en">Green is not enough</span></b>ไม่ได้บอกว่าข้อมูลถูก<span class="en">It says nothing about correctness</span></p><p><b>ให้ฝ่ายธุรกิจร่วมตั้งเกณฑ์<span class="en">Business sets thresholds too</span></b>ส่วนต่างที่ยอมรับได้<span class="en">Acceptable differences</span></p></div>
+</section>
+
+<section class="k-band"><h2>ไม่ใช่แค่ "รันผ่านไหม" · <b>เชื่อผลได้ไหม และพังแล้วกู้ได้ไหม</b><span class="en">Not only "did it run?" but "can we trust it, and recover when it breaks?"</span></h2></section>
+ <div class="th8cta"><div><b>ทีมของคุณข้ามการทดสอบชั้นไหนบ่อยที่สุด</b><small>เริ่มด้วยกัน: เพิ่ม reconciliation ให้ pipeline หนึ่งเส้น · Add reconciliation to one pipeline</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">เรียบเรียงจากภาพและโพสต์ "Testing Data Pipelines" โดย Pooja Jain (Data Architect) · ตัวเลขยอดขายเป็นตัวอย่างสมมติ</p>
+</main>
+
+</body>
+</html>

@@ -5,7 +5,7 @@ source_date: unknown (เห็น 2026-12-08)
 captured: 2026-12-08
 type: infographic
 tags: [#data-modelling, #data-warehouse, #data-vault, #SCD, #semantic-layer]
-related: [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-12-08-context-graph-what-how-why]], [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-08-analytics-engineering-eleven-concepts]]
+related: [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-12-08-context-graph-what-how-why]], [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-08-analytics-engineering-eleven-concepts]], [[2026-12-16-ontology-grows-from-data-model-narrow-waist]]
 ---
 
 # Data Modelling Techniques — 18 แบบ ใน 6 ตระกูล เลือกตามคำถามที่ข้อมูลต้องตอบ
@@ -91,6 +91,7 @@ Dimensional (Star · Snowflake · Galaxy/Constellation) → Normalized (3NF · E
 - [[2026-12-08-context-graph-what-how-why]] — temporal modelling ของข้อมูล ใช้แนวเดียวกับการเก็บร่องรอยตามเวลา
 - [[2026-12-08-ontology-modeling-anti-patterns]] — rampant classism คล้ายการทำ dimension ทุกค่าเป็นตารางใหม่ เป็นกับดักการแยกชนิดกับค่าเหมือนกัน
 - [[2026-12-08-analytics-engineering-eleven-concepts]] — star schema เป็นหนึ่งในหกตระกูล data modelling
+- [[2026-12-16-ontology-grows-from-data-model-narrow-waist]] — วิธีทำ data model ที่ต้องประกาศ grain และ key
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

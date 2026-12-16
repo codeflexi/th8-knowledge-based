@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-08
 type: infographic
 tags: [#data-engineering, #data-pipeline, #CDC, #streaming, #reverse-ETL]
-related: [[2026-12-04-data-stack-one-order-journey]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-08-ingestion-full-incremental-cdc-streaming]], [[2026-12-08-data-engineering-architecture-aws-azure-gcp]]
+related: [[2026-12-04-data-stack-one-order-journey]], [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-08-ingestion-full-incremental-cdc-streaming]], [[2026-12-08-data-engineering-architecture-aws-azure-gcp]], [[2026-12-16-testing-data-pipelines-seven-layers]]
 ---
 
 # Data pipeline หกแบบ — เลือกตามว่าข้อมูลต้องสดแค่ไหน
@@ -91,6 +91,7 @@ related: [[2026-12-04-data-stack-one-order-journey]], [[2026-11-17-event-driven-
 - [[2026-12-03-core-banking-to-ai-first-banking]] — outbox และ idempotent ซึ่งภาพนี้ขาด
 - [[2026-12-08-ingestion-full-incremental-cdc-streaming]] — ภาพหกแบบตอบ "มีแบบไหนบ้าง" ภาพนี้ตอบ "เลือกแบบไหน" สำหรับขาดึงข้อมูล
 - [[2026-12-08-data-engineering-architecture-aws-azure-gcp]] — batch กับ streaming ในภาพ คือสองในหกแบบของ pipeline
+- [[2026-12-16-testing-data-pipelines-seven-layers]] — batch, streaming, CDC ทดสอบต่างกันตรง reconciliation
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

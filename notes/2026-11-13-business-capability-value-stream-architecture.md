@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-13
 type: infographic
 tags: [#enterprise-architecture, #business-architecture, #capability-map, #value-stream, #modernization]
-related: [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-12-04-capability-based-budgeting]], [[2026-12-13-bizbok-vs-togaf-for-business-analyst]]
+related: [[2026-11-13-strategy-to-capability-map]], [[2026-11-13-enterprise-app-modernization-blueprint]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-app-modernization-executive-operating-model]], [[2026-11-16-value-stream-mapping-thai-organizations]], [[2026-11-17-ea-investments-to-ebitda]], [[2026-11-17-ea-operating-model-transformation]], [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-11-19-capability-centric-enterprise]], [[2026-11-20-capability-based-initiative-roadmap]], [[2026-12-04-capability-based-budgeting]], [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-16-21-end-to-end-business-processes]]
 ---
 
 # Business Capability & Value Stream Architecture — modernize จาก capability ไม่ใช่จากแอป
@@ -225,6 +225,7 @@ Process layers · operating model · business rules · information flows · KPI 
 - [[2026-11-20-capability-based-initiative-roadmap]] — capability คู่กับ value stream และ maturity
 - [[2026-12-04-capability-based-budgeting]] — capability คู่กับ value stream
 - [[2026-12-13-bizbok-vs-togaf-for-business-analyst]] — capability และ value stream ที่เป็นแกนของ BIZBOK
+- [[2026-12-16-21-end-to-end-business-processes]] — heat map ของ capability ใช้คู่กับคะแนน 5 มิติของกระบวนการ
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -5,7 +5,7 @@ source_date: unknown (ราวปลายปี 2026)
 captured: 2026-12-02
 type: infographic
 tags: [#AI-governance, #risk-management, #AI-assurance, #compliance, #audit, #GRC]
-related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-30-ai-governance-vs-ai-control-plane]], [[2026-11-17-ai-replayability]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]]
+related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-18-six-layers-ai-governance]], [[2026-11-19-ai-governance-map-6-layers]], [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-30-ai-governance-vs-ai-control-plane]], [[2026-11-17-ai-replayability]], [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-eight-ai-risks-cto-owners]], [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]], [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [[2026-12-16-grc-seven-layer-model]]
 ---
 
 # Governance · Risk · Compliance · Assurance · Audit — ห้าคำที่ตอบคนละคำถาม
@@ -105,6 +105,7 @@ related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-18-six-l
 - [[2026-12-02-eight-ai-risks-cto-owners]] — risk owner และหลักฐานการทดสอบคือ assurance
 - [[2026-12-02-ai-governance-policy-to-implementation-decision-architecture]] — governance เป็นชั้น และ assurance คือการพิสูจน์
 - [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]] — ชั้นละการควบคุมและหลักฐาน
+- [[2026-12-16-grc-seven-layer-model]] — governance, risk, assurance, compliance, audit ของ AI
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

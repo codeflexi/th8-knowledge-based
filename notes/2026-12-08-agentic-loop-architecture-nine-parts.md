@@ -5,7 +5,7 @@ source_date: unknown (เห็น 2026-12-08)
 captured: 2026-12-08
 type: infographic
 tags: [#agentic-AI, #agent-harness, #MCP, #AI-gateway, #evals]
-related: [[2026-12-02-agentic-harness-case-study]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-08-agent-harness-model-brain-body]], [[2026-12-08-production-agentic-reference-architecture]], [[2026-12-08-self-verifying-agent-anatomy]], [[2026-12-08-anatomy-of-an-ai-agent]], [[2026-12-09-one-architecture-every-ai-agent]], [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-15-agent-harness-twelve-terms]]
+related: [[2026-12-02-agentic-harness-case-study]], [[2026-11-20-enterprise-ai-gateway-architecture]], [[2026-12-01-what-is-agentic-ai-loop]], [[2026-12-08-agent-harness-model-brain-body]], [[2026-12-08-production-agentic-reference-architecture]], [[2026-12-08-self-verifying-agent-anatomy]], [[2026-12-08-anatomy-of-an-ai-agent]], [[2026-12-09-one-architecture-every-ai-agent]], [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-15-agent-harness-twelve-terms]], [[2026-12-16-agentic-ai-workflow-verified-result]]
 ---
 
 # AI Agentic Loop Architecture — เก้าหน้าที่ที่ทำงานเป็นเครื่องเดียว
@@ -98,6 +98,7 @@ Input (user text, API calls, sensor data, events, triggers) → **9 Agent Harnes
 - [[2026-12-09-one-architecture-every-ai-agent]] — วงเก้าหน้าที่ ละเอียดกว่าเรื่อง reflect และ improve
 - [[2026-12-13-agent-reasoning-vs-privileged-execution]] — ตัวตรวจภายนอกตัดสินว่าจบ และอนุมัติการเขียนที่ย้อนไม่ได้
 - [[2026-12-15-agent-harness-twelve-terms]] — ตัวตรวจภายนอกตัดสินว่าจบ
+- [[2026-12-16-agentic-ai-workflow-verified-result]] — วงเดียวกัน แต่ย้ำว่าตัวตรวจภายนอกเป็นคนตัดสินว่าจบ
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

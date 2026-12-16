@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#data-governance, #decision-rights, #ai-readiness, #operating-model]
-related: [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-12-13-gold-is-not-the-finish-line]], [[2026-12-13-office-of-ceo-management-system]]
+related: [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-12-13-gold-is-not-the-finish-line]], [[2026-12-13-office-of-ceo-management-system]], [[2026-12-16-grc-seven-layer-model]]
 ---
 
 # Data governance ทั้งกรอบ ห้าวง — decision authority คือวงที่หลายองค์กรขาด
@@ -92,6 +92,7 @@ related: [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-11-24-
 - [[2026-11-24-data-governance-14-topics-ai-era]] — governance 14 เรื่องในยุค AI
 - [[2026-12-13-gold-is-not-the-finish-line]] — governance ครอบทุกรูปแบบการใช้ข้อมูล
 - [[2026-12-13-office-of-ceo-management-system]] — decision rights ในงานข้อมูล
+- [[2026-12-16-grc-seven-layer-model]] — กรอบ data governance
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

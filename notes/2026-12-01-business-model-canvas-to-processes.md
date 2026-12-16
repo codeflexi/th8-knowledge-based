@@ -167,6 +167,7 @@ tags: [#BPM, #business-model-canvas, #process-architecture, #business-architectu
 ---
 - [[2026-12-09-th8-customer-fit-guide-50-lessons]] — วิธีอ่าน BMC ไปสู่กระบวนการ
 - [[2026-12-09-business-design-workshop-sketchnotes]] — ต่อ BMC ไปสู่กระบวนการ
+- [[2026-12-16-21-end-to-end-business-processes]] — 9 ช่องของ BMC ชี้กลุ่มกระบวนการ เทียบกับ 6 ตระกูลในภาพนี้
 
 ## ภาคผนวก
 

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-16
 type: infographic
 tags: [#enterprise-architecture, #EA-history, #TOGAF, #Zachman, #EA-frameworks, #career]
-related: [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-12-context-ontology-semantic-layer]], [[hub-my-positioning]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-togaf-adm-cycle]]
+related: [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-13-target-enterprise-architecture-layers]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-strategy-to-capability-map]], [[2026-11-12-context-ontology-semantic-layer]], [[hub-my-positioning]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-togaf-adm-cycle]], [[2026-12-16-business-technology-integrated-discipline-map]]
 ---
 
 # วิวัฒนาการของ Enterprise Architecture — สี่สายที่มาบรรจบกัน
@@ -170,6 +170,7 @@ related: [[2026-11-16-transition-to-ea-executive-operating-tools]], [[2026-11-13
 - [[2026-11-20-ea-enabled-ai-architecture-overview]] — ผู้เขียนเดียวกัน (Transform Partner) ภาพนั้นคือที่มาของวิชา EA ภาพนี้คือ EA ในยุค AI
 - [[2026-12-13-bizbok-vs-togaf-for-business-analyst]] — TOGAF มาจากสาย TAFIM
 - [[2026-12-13-togaf-adm-cycle]] — ที่มาของ EA
+- [[2026-12-16-business-technology-integrated-discipline-map]] — ที่มาของ EA
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

@@ -198,6 +198,8 @@ tags: [#ai-adoption, #AI-platform, #semantic-layer, #evals, #AI-cost]
 - [[2026-12-13-eight-key-roles-ai-transformation]] — ลำดับการสร้าง AI
 - [[2026-12-14-rip-saas-agentic-as-a-service]] — ลำดับจาก pilot ถึง scale
 - [[2026-12-14-ai-pilot-vs-actual-implementation]] — ลำดับการสร้างจาก pilot สู่ production และ scale (ตอบช่องว่างเรื่องลำดับของภาพนี้)
+- [[2026-12-16-industrial-ai-four-levels-build-from-bottom]] — ลำดับการสร้าง AI จาก pilot สู่ production
+- [[2026-12-16-ai-adoption-strategy-framework-six-columns]] — ลำดับสร้าง AI จาก pilot ถึง scale
 
 ## ภาคผนวก
 

@@ -5,7 +5,7 @@ source_date: 2026-12
 captured: 2026-12-14
 type: image + post
 tags: [#ontology, #enterprise-architecture, #semantic-layer, #knowledge-graph, #governance]
-related: [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-12-08-own-your-ontology]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-12-14-enterprise-agent-workspaces]], [[2026-12-14-ontologies-graphs-semantic-spine]], [[2026-12-14-growth-without-architecture]], [[2026-12-15-ontology-evolution-meaning-to-action]]
+related: [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-12-08-own-your-ontology]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-12-14-enterprise-agent-workspaces]], [[2026-12-14-ontologies-graphs-semantic-spine]], [[2026-12-14-growth-without-architecture]], [[2026-12-15-ontology-evolution-meaning-to-action]], [[2026-12-16-ontology-grows-from-data-model-narrow-waist]], [[2026-12-16-fractal-business-ontology-okr-to-operations]]
 ---
 
 # Enterprise Semantic Architecture — ออกแบบ "ความหมาย" ขององค์กรให้ AI ใช้ได้
@@ -105,6 +105,8 @@ agent ตอบตัวเลขใดก็ได้อย่างมั่�
 - [[2026-12-14-ontologies-graphs-semantic-spine]] — สถาปัตยกรรมความหมายระดับองค์กร
 - [[2026-12-14-growth-without-architecture]] — ชั้นความหมายของข้อมูลองค์กร
 - [[2026-12-15-ontology-evolution-meaning-to-action]] — ontology ในกองหกชั้นของความหมายองค์กร
+- [[2026-12-16-ontology-grows-from-data-model-narrow-waist]] — ชั้นความหมายขององค์กร ซึ่งต้องยืนบนเอวนี้
+- [[2026-12-16-fractal-business-ontology-okr-to-operations]] — สถาปัตยกรรมความหมายขององค์กร
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

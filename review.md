@@ -341,6 +341,26 @@ tags: [#review]
 | [[2026-12-15-banking-api-platform]] | [ ] 2026-12-15 | [ ] 2026-12-17 | [ ] 2026-12-21 | [ ] 2027-01-13 |
 | [[2026-12-15-agent-harness-twelve-terms]] | [ ] 2026-12-15 | [ ] 2026-12-17 | [ ] 2026-12-21 | [ ] 2027-01-13 |
 | [[2026-12-16-enterprise-influence-seven-principles]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-agentic-ai-workflow-verified-result]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-21-end-to-end-business-processes]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-enterprise-plm-8-building-blocks]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-ontology-grows-from-data-model-narrow-waist]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-testing-data-pipelines-seven-layers]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-agentic-ai-governance-quick-guide]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-shadow-agents-to-governed-agents]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-industrial-ai-four-levels-build-from-bottom]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-twelve-data-architectures-where-context-lives]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-erp-to-erx-five-questions-ladder]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-ai-value-operating-scorecard]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-great-compression-mechanical-work]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-grc-seven-layer-model]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-business-technology-integrated-discipline-map]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-enterprise-context-architecture-buy-vs-own]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-ai-adoption-strategy-framework-six-columns]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-ot-security-ai-without-replacing-equipment]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-fractal-business-ontology-okr-to-operations]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
+| [[2026-12-16-seven-layers-of-agentic-ai]] | [ ] 2026-12-16 | [ ] 2026-12-18 | [ ] 2026-12-22 | [ ] 2027-01-14 |
 
 ## คำถามทบทวน
 
@@ -5782,3 +5802,343 @@ tags: [#review]
 
 > [!question]- กับดักของ compaction
 > lossy รายละเอียดที่ตัดทิ้งอาจสำคัญทีหลัง
+
+### Agentic AI workflow — agent เปลี่ยนคำขอให้เป็น "ผลที่ตรวจแล้ว" อย่างไร
+
+> [!question]- agent loop ในภาพมีกี่จังหวะ อะไรบ้าง
+> ห้า: Perceive → Plan → Act → Observe → Reflect
+
+> [!question]- Reflect ต่างจาก Observe อย่างไร
+> Observe อ่านผลเครื่องมือ Reflect เทียบผลกับเป้าแล้วตัดสินว่าจบหรือวน
+
+> [!question]- Safety Controls สี่อย่างในภาพคือ
+> Permissions · Sandbox · Approval · Output filter
+
+> [!question]- Monitor & Evaluate วัดอะไร
+> Tracing · Success · Cost·latency · Regression
+
+> [!question]- กับดักของการให้ agent ตรวจตัวเองคือ
+> ผ่านง่ายเกินไป ต้องใช้ตัวตรวจภายนอก
+
+### 21 กระบวนการ end-to-end ที่ผู้นำการเปลี่ยนแปลงควรเข้าใจ — องค์กรแบ่งแนวตั้ง คุณค่าไหลแนวนอน
+
+> [!question]- ทำไมทุกฝ่ายทำ KPI ครบ แต่กระบวนการยังช้า
+> ปัญหาอยู่ที่รอยต่อระหว่างฝ่าย ซึ่งไม่มีใครเป็นเจ้าของ
+
+> [!question]- 6 ตระกูลกระบวนการคือ
+> Direction · Commercial · Operations · Supply · Enablement · Assurance
+
+> [!question]- 5 มิติที่ใช้เลือกกระบวนการคือ
+> ความสำคัญเชิงกลยุทธ์ · ช่องว่างผลงาน · ผลต่อลูกค้า · ความเสี่ยง · มูลค่าที่ปลดล็อกได้
+
+> [!question]- Order to Cash ผ่านฝ่ายไหนบ้าง
+> ขายรับออเดอร์ · ปฏิบัติการส่งของ · การเงินเก็บเงิน
+
+> [!question]- กับดักของการตั้ง process owner คือ
+> ไม่ให้สิทธิ์ตัดสินและไม่ปรับ KPI ร่วม
+
+### Ontology Agentic RAG vs Agentic RAG — ตรวจว่าเข้าใจคำถามถูก ก่อนไปค้น
+
+> [!question]- agentic RAG ทั่วไปตรวจอะไร และพลาดอะไร
+> ตรวจว่า context พอไหม แต่ไม่ตรวจว่าเข้าใจคำตรงกับนิยามองค์กร
+
+> [!question]- Ground ทำอะไร
+> แปลงคำในคำถามเป็นแนวคิดที่อนุมัติ เช่น churn → Metric, Q3 → Period
+
+> [!question]- query gate ตรวจอะไร
+> ความสัมพันธ์และทิศทางของ query เทียบกับ schema ก่อนรัน
+
+> [!question]- Verify แบบ ontology ถามอะไรสามข้อ
+> แนวคิดครบไหม · ผ่านกฎไหม · อ้างแหล่งได้ไหม
+
+> [!question]- ข้อเสียของ ontology agentic RAG คือ
+> ต้องลงแรงสร้างและดูแล ontology และตอบช้าลง
+
+### 8 building blocks ของ Enterprise PLM — ตามรถหนึ่งคันจากไอเดียถึงงานบริการ
+
+> [!question]- 8 building blocks ของ PLM คืออะไร
+> Product Data · BOM & Structure · Change & Release · Configuration · Workflow · Quality & Compliance · Integration · Analytics & Traceability
+
+> [!question]- วงการเปลี่ยนแบบในภาพมีกี่ขั้น
+> ECR → Review → ECO → Release แล้ว Rev A → Rev B
+
+> [!question]- PLM ต่อกับระบบอะไรบ้าง
+> ERP · MES · QMS · SCM/Service
+
+> [!question]- วงชีวิตสินค้าในแถบล่างคือ
+> Concept → Design → Build → Validate → Release → Service
+
+> [!question]- กับดักใหญ่ของการทำ PLM คือ
+> ไม่ตกลงว่าข้อมูลไหนเป็นของระบบไหน จนมีข้อมูลซ้ำสองความจริง
+
+### Ontology งอกจากเอวคอดของ data model — ความหมายใช้ได้เมื่อผูกกับแถวข้อมูล
+
+> [!question]- ทำไม data model ถึงเป็น "เอวคอด"
+> เป็นชั้นเดียวที่แตะทั้งความหมายและที่เก็บข้อมูล ทุกชั้นข้างบนต้องผ่าน
+
+> [!question]- เอวคอดมีสี่เรื่องอะไร
+> grain · keys · cardinality · lineage
+
+> [!question]- metric ที่ไม่ประกาศ grain เสี่ยงอะไร
+> นับซ้ำอย่างมั่นใจ
+
+> [!question]- ทำไม agent ทำให้เรื่องนี้สำคัญขึ้น
+> คนอาจสังเกตตัวเลขแปลก agent มักไม่สังเกต
+
+> [!question]- ความเห็นแย้งเสนออะไร
+> เริ่มจาก conceptual model ของโดเมนที่ไม่ผูกกับระบบ แล้ว map แหล่งข้อมูลเข้าไป
+
+### ทดสอบ data pipeline 7 ชั้น — รันผ่าน ไม่ได้แปลว่าข้อมูลถูก
+
+> [!question]- 7 ชั้นของการทดสอบ pipeline
+> unit · schema & contract · integration · data quality · reconciliation · end-to-end · recovery
+
+> [!question]- ทำไม job สีเขียวไม่พอ
+> บอกแค่ว่ารันจบ ไม่ได้บอกว่าข้อมูลครบหรือถูก
+
+> [!question]- reconciliation test เทียบอะไร
+> แถวต้นทาง vs แถวที่โหลด · ยอดรวมเข้า vs ออก · CDC events vs การเปลี่ยนที่ใช้จริง · raw vs rejected
+
+> [!question]- recovery test ทดสอบอะไรบ้าง
+> retry · rerun batch เดิม · backfill · กู้จากการเขียนไม่ครบ · ข้อมูลมาช้า
+
+> [!question]- คำถามสองข้อที่การทดสอบที่ดีถาม
+> เชื่อผลได้ไหม และพังแล้วกู้ได้ไหม
+
+### Agentic AI governance ในหน้าเดียว — กฎหมายบอกว่าอะไร มาตรฐานบอกว่าอย่างไร control ทำให้เกิดจริง
+
+> [!question]- 7 แถบในภาพคืออะไร
+> laws · standards & guidance · security references · controls · tool types · roles · start here
+
+> [!question]- ประโยคปิดของภาพ
+> กฎหมายบอกว่าอะไร มาตรฐานบอกว่าอย่างไร control ทำให้เกิดจริง
+
+> [!question]- อะไรมาแทน SR 11-7
+> SR 26-2 (เมษายน 2026)
+
+> [!question]- สามขั้นเริ่มต้น
+> ทะเบียนทุก AI/agent พร้อมเจ้าของ · baseline เดียวและติดป้ายแหล่ง · กั้นการกระทำที่ย้อนไม่ได้และเก็บหลักฐาน
+
+> [!question]- อนุมัติแบบ action-bound ต่างจากอนุมัติทั่วไปอย่างไร
+> ผูกกับการกระทำครั้งเดียวและค่าที่แน่นอน
+
+### จาก shadow agent สู่ agent ที่มีคนดูแล — ไม่ห้ามสร้าง แต่ต้องรู้จัก มีตัวตน มีกติกา และมีบันทึก
+
+> [!question]- สี่เสาของ governed agent
+> ทะเบียน · ตัวตนและสิทธิ์ · policy engine · audit trail
+
+> [!question]- ด่านอนุมัติก่อน production มีอะไรบ้าง
+> มีเจ้าของ · สิทธิ์น้อยที่สุด · ผ่าน eval · เปิด logging
+
+> [!question]- วงการดูแลมีกี่ขั้น
+> ค้นหา → ลงทะเบียน → กำหนดขอบเขต → เฝ้าดู แล้ววนซ้ำ
+
+> [!question]- ทำไมห้ามใช้ key ร่วม
+> log บอกไม่ได้ว่า agent ตัวไหนทำ และสิทธิ์กว้างเกินงาน
+
+> [!question]- ตัวเลข 90% และ 52% มาจากไหน
+> รายงาน AI Agents at Work 2026 ของ Okta (ผู้บริหารมั่นใจว่าเห็น AI ทั้งหมด · พนักงานยอมรับว่าใช้ AI ที่ไม่ได้อนุมัติ)
+
+### จัดลำดับการลงทุน Industrial AI ปี 2027 — สี่ระดับ คนส่วนใหญ่เริ่มจากบน ผู้ชนะสร้างจากล่าง
+
+> [!question]- สี่ระดับของ industrial AI คืออะไร
+> L1 demo · L2 proof of value · L3 scale & impact · L4 strategy & vision (ฐาน)
+
+> [!question]- ทำไม L2 ขยายยาก
+> use case แยกกัน และทุกโครงการสร้างข้อมูลของตัวเองใหม่
+
+> [!question]- L3 มีอะไรบ้าง
+> แพลตฟอร์มข้อมูลกลาง · twin สด · agent ผูกใบสั่งงาน · คนอนุมัติงานเสี่ยง · วัดคุณค่า
+
+> [!question]- ลำดับลงทุนที่ผู้เขียนแนะนำ
+> L4 ก่อน · L3 ต่อ · L2 ให้น้อยแต่ชัด · L1 อย่างมีเป้า
+
+> [!question]- ประโยคปิดของภาพ
+> บริษัทส่วนใหญ่เริ่มจากบน ผู้ชนะสร้างจากล่าง
+
+### 12 สถาปัตยกรรมข้อมูลสำหรับ AI — context อยู่ที่ไหน แต่ละแบบทำให้บาง context หยิบง่าย บางอย่างหยิบยาก
+
+> [!question]- แก่นของภาพนี้
+> ทุกสถาปัตยกรรมทำให้ context บางชนิดหยิบง่าย บางชนิดหยิบยาก
+
+> [!question]- vector store ไม่เก่งอะไร
+> join และการนับที่แม่นยำ
+
+> [!question]- knowledge graph เก่งอะไร และแลกกับอะไร
+> คิดข้ามหลายต่อ แลกกับต้นทุนสร้างโมเดลสูง
+
+> [!question]- feature store แก้ปัญหาอะไร
+> train/serve skew ด้วยนิยาม feature เดียว
+
+> [!question]- ข้อจำกัดของ agent memory
+> ความเป็นส่วนตัว และการถูกวางยา
+
+### จาก ERP สู่ ERX ห้าคำถาม — เกิดอะไรขึ้น ทำไม จะเกิดอะไร ควรทำอะไร และลงมือภายในกติกาที่อนุมัติ
+
+> [!question]- ห้าคำถามบนบันได
+> เกิดอะไรขึ้น · ทำไม · จะเกิดอะไร · ควรทำอะไร · ลงมือในกติกาที่อนุมัติ
+
+> [!question]- ERX ย่อมาจากอะไร
+> Enterprise Resource Execution
+
+> [!question]- Gartner ออกงานวิจัยแนะนำ ERX เมื่อไร
+> 7 พฤษภาคม 2026
+
+> [!question]- prescriptive AI ต่างจาก ERX อย่างไร
+> prescriptive แนะนำ ERX ลงมือเองในกรอบ
+
+> [!question]- คำถามปิดของโพสต์
+> ERP ของคุณยังแค่บันทึกกิจกรรม หรือพร้อมจะขับงานแล้ว
+
+### Scorecard คุณค่า AI ขององค์กร — เจ็ดมิติ ตัวชี้นำแยกจากผลจริง มีเจ้าของ และวัดต้นทุนต่องานที่ทำสำเร็จ
+
+> [!question]- สมการคุณค่า AI สุทธิ
+> ต้นทุนที่ลด + กำไรขั้นต้นเพิ่ม + ผลิตภาพที่แปลงเป็นเงิน + ความสูญเสียที่เลี่ยงได้ − ค่าดำเนินการ AI − เงินลงทุนเปลี่ยนแปลง
+
+> [!question]- หลักบริหารสามข้อ
+> แยกตัวชี้นำจากผลจริง · ความรับผิดชอบกระจาย · วัดเศรษฐศาสตร์ระดับงาน
+
+> [!question]- ใครยืนยัน baseline และคุณค่า
+> ฝ่ายการเงิน
+
+> [!question]- สามตัวชี้วัดของผู้บริหาร
+> คุณค่าสุทธิที่การเงินยืนยัน · ต้นทุนเต็มต่องานที่สำเร็จ · เวลาจากอนุมัติถึงเห็นผล
+
+> [!question]- มิติที่ 7 วัดอะไร
+> การใช้ซ้ำและต้นทุนส่วนเพิ่มที่ลดลงของ use case ถัดไป
+
+### The Great Compression — AI บีบงานเชิงกลไก แล้วยกค่าของวิจารณญาณและสถาปัตยกรรมขึ้น
+
+> [!question]- ประโยคสามท่อนของบทความ
+> การลงมือทำมีล้นเหลือ · สถาปัตยกรรมเป็นคานงัด · วิจารณญาณเป็นสกุลเงิน
+
+> [!question]- งานแบบไหนถูกบีบ
+> มีกติกาชัด ซ้ำ ข้อมูลมีโครงสร้าง ความคลุมเครือต่ำ
+
+> [!question]- สามอย่างที่ต้านทาน
+> ความคลุมเครือเชิงกลยุทธ์ · การเจรจาผลประโยชน์ · ความรับผิดชอบภายใต้ความไม่แน่นอน
+
+> [!question]- acceleration paradox คืออะไร
+> ความเร็วเพิ่มความซับซ้อน และความซับซ้อนต้องการการกำกับ
+
+> [!question]- เส้นแบ่งจริงคืออะไร
+> งานเป็นการคิดเชิงกลไก หรือการตัดสินเชิงโครงสร้าง ไม่ใช่ว่าทำบนจอหรือไม่
+
+### GRC เจ็ดชั้น — ทิศทางไหลลง ข้อมูลไหลขึ้น และทดสอบด้วยการตามปัญหาหนึ่งเรื่องให้สุดทาง
+
+> [!question]- เจ็ดชั้นเรียงจากบนลงล่าง
+> Governance · Strategy & Culture · Obligations · Risk & Resilience · Policies & Controls · Monitoring & Assurance · Data & Technology
+
+> [!question]- control สามแบบ
+> ป้องกัน · ตรวจจับ · แก้ไข
+
+> [!question]- ใครให้ความเชื่อมั่นอิสระ
+> ตรวจสอบภายใน
+
+> [!question]- อะไรไหลลง อะไรไหลขึ้น
+> ทิศทางและความรับผิดชอบไหลลง ข้อมูลความเสี่ยง compliance ผลงาน และการตรวจไหลขึ้นและข้าม
+
+> [!question]- คำถามทดสอบสี่ข้อ
+> ใครเป็นเจ้าของ · กระทบเป้าหมายไหน · control ไหนควรกัน · ใครยืนยันว่าแก้แล้ว
+
+### แผนที่ศาสตร์ธุรกิจกับเทคโนโลยี — AI ทำต้นแบบได้เร็ว แต่การเชื่อมสองโลกยังเป็นงานของ product · architecture · P3M
+
+> [!question]- สามบทบาทเชื่อมและคำถามของแต่ละบทบาท
+> product (What) · architecture (How) · P3M (Execution)
+
+> [!question]- ทำไมการเชื่อมล้ม
+> คนในบทบาทเชื่อมไม่เข้าใจสองฝั่งเท่ากัน บวกช่องว่างทักษะและไม่รู้มาตรฐาน
+
+> [!question]- ศาสตร์ฝั่งเทคโนโลยีในภาพ
+> Solution Delivery · Data & AI · Technology Operations · Security
+
+> [!question]- Enabler สี่อย่าง
+> Change Management · Organisation Design · Continuous Improvement · People
+
+> [!question]- โอกาสของ AI ตามผู้เขียน
+> เข้าถึงความรู้ของอีกฝั่งและกรอบมาตรฐานได้ง่ายขึ้น
+
+### ปัญหามักอยู่ที่ context ไม่ใช่โมเดล — ซื้อ AI และเครื่องมือ context ได้ แต่สถาปัตยกรรมความรู้องค์กรต้องเป็นของเรา
+
+> [!question]- context สามแบบ
+> software engineering · vertical business · enterprise business
+
+> [!question]- ห้าส่วนของ ECA ในภาพ
+> systems of record · semantics & ontology · institutional knowledge · knowledge & tool connectivity · identity & entitlements
+
+> [!question]- สี่กริยาของ context engineering
+> discover · correlate · filter · assemble
+
+> [!question]- ซื้ออะไรได้ ต้องเป็นเจ้าของอะไร
+> ซื้อผลิตภัณฑ์ AI และเทคโนโลยี context ได้ · เป็นเจ้าของสถาปัตยกรรมความรู้องค์กร
+
+> [!question]- ความยากของ context องค์กรอยู่ที่อะไร
+> กระจาย เชื่อมกัน เปลี่ยนตลอด และเฉพาะองค์กร มากกว่าปริมาณ
+
+### กรอบการนำ AI มาใช้ทั้งองค์กร — หกเสา Strategy · Plan · Ready · Govern · Secure · Manage จาก Envision สู่ Launch & Scale
+
+> [!question]- หกเสาเรียงลำดับ
+> Strategy · Plan · Ready · Govern · Secure · Manage
+
+> [!question]- สามข้อของ Strategy
+> ทิศทางธุรกิจ · เจ้าของกลาง · การเข้าถึงและความเข้าใจ AI
+
+> [!question]- Experiment อยู่ตรงไหน
+> ทำคู่กับ Plan และ Ready
+
+> [!question]- สามส่วนของ Secure AI
+> ค้นหาความเสี่ยง · รักษาทรัพยากร · ตรวจจับและตอบสนอง
+
+> [!question]- ขยายข้ามองค์กรอย่างไร
+> ใช้แบบแผนมาตรฐานและชิ้นส่วนที่ใช้ซ้ำ
+
+### ใช้ AI เฝ้าความปลอดภัย OT โดยไม่ต้องเปลี่ยนเครื่องจักร — ฟังแบบ passive ห้าชั้น และสถาปัตยกรรมอ้างอิง Industrial AI
+
+> [!question]- ห้าชั้นของ OT Guardian AI
+> OT เดิม · ฟังแบบ passive · รวมข้อมูล · AI วิเคราะห์ · ข้อมูลระดับองค์กร
+
+> [!question]- AI จัดลำดับความเสี่ยงจากอะไร
+> ช่องโหว่ · การเปิดเผย · ความสำคัญต่อการผลิต
+
+> [!question]- สี่ด้านของ IEC 62443 ในภาพ
+> segmentation · access control · zero trust monitoring · lifecycle governance
+
+> [!question]- ข้อมูลไหลขึ้นในภาพอย่างไร
+> แหล่งข้อมูลโรงงาน → UNS/data contract → raw · silver · gold → แอปและ AI
+
+> [!question]- เริ่มอย่างไร
+> โรงงานเดียว ตรวจผล แล้วขยาย
+
+### Fractal Business Ontology — กราฟความรู้เล็กที่สุดที่ผูกเป้าหมาย งาน และตัวชี้วัดให้ตรงกันตลอดเวลา ใช้ซ้ำได้ทุกระดับ
+
+> [!question]- โหนดกลางของกราฟ
+> Execution Strategy
+
+> [!question]- KPI ประเมินอะไรสองอย่าง
+> คุณภาพของผลลัพธ์ · การใช้ทรัพยากร
+
+> [!question]- ทำไมเรียกว่า fractal
+> โครงเดียวใช้ซ้ำทุกระดับ ตั้งแต่บริษัทถึงทีมเดียว
+
+> [!question]- event บอกอะไรสามอย่าง
+> การทำตามกติกา · คุณภาพ · ต้นทุนและความสูญเสีย
+
+> [!question]- อะไรกำหนด Execution Strategy
+> ทีมที่รับผิดชอบ · คู่ค้าและเครื่องมือ · นโยบายและกติกา
+
+### เจ็ดชั้นของ Agentic AI — รับรู้ · ความรู้ · ประสาน · คิด · ลงมือ · จำ · โครงสร้างและการกำกับ
+
+> [!question]- เจ็ดชั้นเรียง
+> Interaction · Knowledge · Orchestration · Reasoning · Execution · Memory · Infrastructure
+
+> [!question]- ชั้นไหนบังคับนโยบายและ safety
+> Deployment, Governance & Infrastructure
+
+> [!question]- Reasoning ผสมอะไรสองอย่าง
+> LLM reasoning กับ symbolic logic
+
+> [!question]- Execution ทำอะไรสามอย่าง
+> เรียกเครื่องมือและ API · workflow ที่ปลอดภัย · ติดตามผลการกระทำ
+
+> [!question]- ข้อวิพากษ์หลักของภาพ
+> ไม่มีชั้นความหมายธุรกิจ การประเมินผล และต้นทุน

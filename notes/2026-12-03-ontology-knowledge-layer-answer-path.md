@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#ontology, #knowledge-graph, #RAG, #query-router, #human-in-the-loop]
-related: [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-04-agent-wrong-answers-three-context-gaps]], [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-13-nvidia-auto-ontology-hands-on]]
+related: [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-04-agent-wrong-answers-three-context-gaps]], [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]]
 ---
 
 # The right answer path for every question — ชั้นความรู้ ontology + knowledge base ที่สร้างครั้งเดียวแล้วมีเจ้าของ
@@ -99,6 +99,7 @@ related: [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology
 - [[2026-12-04-agent-wrong-answers-three-context-gaps]] — แยกทางตอบตามชนิดคำถาม ชั้น meaning ในภาพนี้คือทางของคำถามตัวเลข
 - [[2026-12-08-ontology-modeling-anti-patterns]] — ชั้นความรู้ที่ agent ใช้ตอบ จะตอบผิดถ้า ontology ปนหมวดหรือคำมีหลายความหมาย
 - [[2026-12-13-nvidia-auto-ontology-hands-on]] — ชั้นความรู้ ontology + KB
+- [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]] — router แยกทางตอบระหว่างกราฟกับเอกสาร คล้ายแหล่งสี่แบบในภาพ
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

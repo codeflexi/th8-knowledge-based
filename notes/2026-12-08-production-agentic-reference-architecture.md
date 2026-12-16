@@ -5,7 +5,7 @@ source_date: unknown (เห็น 2026-12-08)
 captured: 2026-12-08
 type: infographic
 tags: [#agentic-AI, #AI-security, #guardrails, #LangGraph, #AI-architecture]
-related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-04-six-agent-design-patterns]], [[2026-12-08-agentic-loop-architecture-nine-parts]], [[2026-12-08-agent-devops-eight-stages]], [[2026-12-08-agenticrag-multi-tenant-support-platform]], [[2026-12-08-ai-agent-eight-layer-stack]]
+related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-04-six-agent-design-patterns]], [[2026-12-08-agentic-loop-architecture-nine-parts]], [[2026-12-08-agent-devops-eight-stages]], [[2026-12-08-agenticrag-multi-tenant-support-platform]], [[2026-12-08-ai-agent-eight-layer-stack]], [[2026-12-16-agentic-ai-workflow-verified-result]]
 ---
 
 # สถาปัตยกรรม agent ที่พร้อมขึ้นระบบจริง — คำขอเดียวผ่านสิบด่าน
@@ -94,6 +94,7 @@ User / Frontend → WAF + API Gateway → Authentication & Authorization → Inp
 - [[2026-12-08-agent-devops-eight-stages]] — ขั้น 6 runtime ตรงกับสถาปัตยกรรมอ้างอิง
 - [[2026-12-08-agenticrag-multi-tenant-support-platform]] — สถาปัตยกรรม agent ระดับ production ที่ครอบระบบแบบนี้
 - [[2026-12-08-ai-agent-eight-layer-stack]] — สถาปัตยกรรม agent ระดับ production แบบไล่คำขอ
+- [[2026-12-16-agentic-ai-workflow-verified-result]] — Planner/Research/Validator ใต้ guardrails แบบเดียวกับทีม specialist
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

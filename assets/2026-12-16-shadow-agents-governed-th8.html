@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จาก Shadow Agent สู่ Agent ที่มีการกำกับ (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source 1080x1350, pale blue-white): big black title 2 lines "From Shadow Agents / to Governed Agents" with orange underline under line 2; author chip top-right (photo not reproduced).
+   Row A: "The Problem" panel (left) with 2 stat boxes + bots with ? around "Your org systems"; "The Solution" panel (right) with shield linking Inventory/Identity/Policy/Audit.
+   Row B/C: Agent Inventory (left-top), Policy Engine (left-bottom), centre stack of 4 cylinders (Agent Inventory blue, Identity & Access teal, Policy Engine blue, Audit Trail cyan), Identity & Access (right-top), Audit Trail (right-bottom). Panels: white title tab with black border + offset shadow, light-blue body, bold footer line.
+   Row D: Control Layer panel: 3 sources → Approval Gate (4 green checks) → Production / Back to team; dashed return line.
+   Row E: loop of 4 pills Register (top) → Scope (right) → Monitor (bottom) → Discover (left), centre "How to run it". */
+:root{--bg:#ffffff;--ink:#121212;--muted:#5b5b5b;--blue:#121212;--teal:#d7262e;--cyan:#5b5b5b;--pale:#f4f4f5;--line:#cfcfcf;--orange:#d7262e;--green:#d7262e;--tblue:#d7262e;--white:#ffffff;--font:'Google Sans','Prompt',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.3;padding:22px max(12px,env(safe-area-inset-left,0px)) 30px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.hd{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.hd h1{margin:0;text-align:center;font-size:clamp(32px,5.4vw,64px);line-height:1.08;font-weight:800}
+.hd h1 u{text-decoration:none;background:linear-gradient(transparent 70%,var(--orange) 70%)} .hd h1 .en{font-size:.32em;color:var(--muted)}
+.au{margin:0;background:var(--white);border:1.5px solid #e2e2e2;border-radius:12px;padding:6px 14px;color:var(--tblue);font-weight:700}
+.au .en{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.pn{background:var(--pale);border:2px solid var(--line);border-radius:6px;display:flex;flex-direction:column}
+.pn h2{margin:-2px -2px 0;background:var(--white);border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);text-align:center;font-size:24px;padding:4px 8px} .pn h2 .en{font-size:.55em}
+.pb{padding:10px 12px;flex:1;display:grid;gap:10px;align-content:start}
+.lead{margin:0;font-size:14.5px}
+.pf{margin:0;border-top:2px solid var(--line);background:var(--white);text-align:center;font-weight:700;padding:6px} .pf .en{font-weight:500}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px} .stats div{background:#ffffff;border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px} .stats b{display:block;font-size:20px}
+.org{position:relative;height:150px} .org p{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:#ffffff;border:2px solid var(--ink);border-radius:10px;padding:4px 12px;font-weight:700;text-align:center}
+.org span{position:absolute;color:var(--blue);font-weight:800;color:var(--orange)} .org .bot{color:var(--blue);font-size:28px}
+.b1{left:8%;top:10%} .b2{left:45%;top:0} .b3{right:8%;top:10%} .b4{left:8%;bottom:8%} .b5{right:8%;bottom:8%}
+.shield{display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto;gap:10px 18px;align-items:center;justify-items:center}
+.shield span:not(.ms){background:#ffffff;border:1.5px solid var(--line);border-radius:6px;padding:4px 14px;font-weight:600;text-align:center;width:100%}
+.q1{grid-column:1;grid-row:1} .q2{grid-column:3;grid-row:1} .q3{grid-column:1;grid-row:2} .q4{grid-column:3;grid-row:2} .sh{grid-column:2;grid-row:1/3;font-size:56px;color:var(--tblue)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.srcl{display:grid;gap:6px} .srcl span{background:#ffffff;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;text-align:center;font-size:13.5px}
+.arr{font-size:22px;color:var(--ink)} .arr.big{font-size:30px;color:var(--tblue)}
+.mt{border-collapse:collapse;background:#ffffff;font-size:13px;flex:1;min-width:0} .mt th{background:var(--tblue);color:#ffffff;text-align:left;padding:4px 8px} .mt th .en{color:#ffffff} .mt td{border:1.5px solid var(--line);padding:3px 8px}
+.mt .it{font-style:italic;color:var(--muted)}
+.aid{background:#ffffff;border:1.5px solid var(--line);border-radius:6px;padding:0 0 6px;text-align:center;min-width:150px} .aid b{display:block} .aid .h{background:var(--tblue);color:#ffffff;padding:3px;margin-bottom:4px}
+.pill{background:#ffffff;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;text-align:center}
+.stack{display:grid;align-content:center;gap:0;padding:10px 0}
+.cy{position:relative;border-radius:50%/34px;padding:44px 10px 36px;text-align:center;color:#ffffff;margin-top:-20px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)} .cy:first-child{margin-top:0}
+.cy b{font-size:clamp(14px,1.7vw,20px);display:block} .cy .en{color:#ffffff}
+.c1,.c3{background:var(--blue)} .c2{background:var(--teal)} .c4{background:var(--cyan)}
+.cl{background:var(--pale);border:2px solid var(--line);border-radius:6px;padding:0 14px 12px}
+.cl>h2{margin:-14px auto 12px;width:max-content;max-width:100%;background:#ffffff;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:21px;padding:4px 18px;text-align:center} .cl>h2 .en{font-size:.6em}
+.clg{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.4fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.srcs{display:grid;gap:10px} .srcs p{margin:0;background:#ffffff;border:1.5px solid var(--line);padding:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap} .srcs .bot{color:var(--blue)} .srcs .en{flex-basis:100%;margin-left:30px}
+.gt{background:#ffffff;border:1.5px solid var(--line);padding:10px} .gt h3{margin:0 0 8px;font-size:19px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap} .gt h3 .en{display:inline;margin-left:6px;font-size:.7em} .gt small{font-style:italic;font-weight:400;font-size:13px} .gt small .en{display:inline}
+.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px} .g4 p{margin:0;background:var(--pale);border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;font-weight:600} .g4 p::first-letter{color:var(--green)}
+.out{display:grid;gap:10px} .out p{margin:0;background:#ffffff;border:1.5px solid var(--line);padding:8px 10px} .out b{display:block;color:var(--tblue);font-size:16px}
+.back{margin:8px 0 0;border-top:2px dashed var(--tblue);padding-top:4px;text-align:center;color:var(--muted);font-size:12px}
+.lp{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:6px 14px;align-items:center;border:2px dashed var(--tblue);border-radius:16px;padding:16px}
+.lp>div{display:flex;gap:10px;align-items:center;background:var(--pale);border:1.5px solid var(--line);border-radius:999px;padding:8px 18px} .lp>div p{margin:0} .lp>div b{display:block} .lp .ms{color:var(--tblue);background:#ffffff;border-radius:50%;padding:6px}
+.l-reg{grid-column:2;grid-row:1} .l-dis{grid-column:1;grid-row:2} .l-mid{grid-column:2;grid-row:2;text-align:center;margin:0} .l-sco{grid-column:3;grid-row:2} .l-mon{grid-column:2;grid-row:3}
+.l-mid b{display:block;color:var(--tblue);font-size:17px} .l-mid i{font-size:14px}
+.credit{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+@media (max-width:1000px){.cl>h2{width:auto} .org{height:170px} .hd,.two,.mid,.clg,.lp{grid-template-columns:minmax(0,1fr)} .lp>*{grid-column:1!important;grid-row:auto!important} .arr.big{transform:rotate(90deg);justify-self:center} .stack{order:-1} .hd h1{text-align:left}}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+html,body{overflow-x:clip} .hd h1 u{background:linear-gradient(transparent 72%,#fdeced 72%)}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<header class="hd"><h1>จาก Shadow Agent<br>สู่ <u>Agent ที่มีการกำกับ</u><span class="en">From Shadow Agents to Governed Agents</span></h1><p class="au">Raju Dandigam<span class="en">@raju-dandigam</span></p></header>
+<div class="two"><section class="pn "><h2>ปัญหา<span class="en">The Problem</span></h2><div class="pb"><p class=lead>ทีมสร้าง agent ใน script เครื่องมือ SaaS และแพลตฟอร์ม LLM ไม่มีเจ้าของ ไม่มีทะเบียน ไม่รู้ว่าเข้าถึงอะไร<span class="en">Teams build agents in scripts, SaaS tools and LLM platforms. No owner, no inventory, unknown access.</span></p>
+<div class="stats"><div><b>90%</b>ของผู้บริหารเชื่อว่ามองเห็นการใช้ AI<span class="en">of execs trust their AI visibility</span></div><div><b>52%</b>ของพนักงานใช้ AI ที่ไม่ได้อนุมัติ<span class="en">of workers use unsanctioned AI</span></div></div>
+<div class="org"><span class="b1"><span class="ms bot" aria-hidden="true">smart_toy</span>?</span><span class="b2"><span class="ms bot" aria-hidden="true">smart_toy</span>?</span><span class="b3"><span class="ms bot" aria-hidden="true">smart_toy</span>?</span><span class="b4"><span class="ms bot" aria-hidden="true">smart_toy</span>?</span><span class="b5"><span class="ms bot" aria-hidden="true">smart_toy</span>?</span><p>ระบบขององค์กร<span class="en">Your org systems</span></p></div></div></section><section class="pn "><h2>ทางแก้<span class="en">The Solution</span></h2><div class="pb"><p class=lead>อย่าห้าม ให้ดูแลแบบบริการ production: ทุก agent ต้อง<b>มีตัวตนที่รู้จัก ระบุได้ ผูกกติกา</b> และ<b>มีบันทึก</b> พร้อมด่านอนุมัติก่อนขึ้น production<span class="en">Don't ban them. Govern them like production services: every agent is known, identified, policy-bound and logged, with an approval gate before it reaches production</span></p>
+<div class="shield"><span class="q1">ทะเบียน<span class="en">Inventory</span></span><span class="q2">ตัวตน<span class="en">Identity</span></span><span class="ms sh" aria-hidden="true">verified_user</span><span class="q3">กติกา<span class="en">Policy</span></span><span class="q4">ตรวจสอบ<span class="en">Audit</span></span></div></div></section></div>
+<div class="mid"><div style="display:grid;gap:14px"><section class="pn "><h2>ทะเบียน agent<span class="en">Agent Inventory</span></h2><div class="pb"><p class=lead>ทะเบียนเดียวของทุก agent ทั้งที่สร้างเอง ซื้อมา หรือเจอใน script และ SaaS<span class="en">One registry of every agent: built in-house, bought, or found in scripts and SaaS.</span></p>
+<div class="row"><div class="srcl"><span>Scripts</span><span>LLM platforms</span><span>SaaS bots</span></div><span class="arr">→</span>
+<table class="mt"><tr><th>Agent</th><th>เจ้าของ<span class="en">Owner</span></th><th>ความเสี่ยง<span class="en">Risk</span></th></tr><tr><td>invoice-bot</td><td>การเงิน<span class="en">Finance</span></td><td>สูง<span class="en">High</span></td></tr><tr><td>faq-helper</td><td>บริการลูกค้า<span class="en">Support</span></td><td>ต่ำ<span class="en">Low</span></td></tr><tr><td>pr-reviewer</td><td>?</td><td>?</td></tr></table></div></div><p class="pf">สิ่งที่มองไม่เห็น ดูแลไม่ได้<span class="en">You can't govern what you can't see.</span></p></section><section class="pn "><h2>Policy Engine</h2><div class="pb"><p class=lead>กติกาต่อเครื่องมือ (ขอบเขต ขีดจำกัดความถี่ ปลายทางที่ส่งออกได้) ตรวจทุกครั้งที่เรียก นอก prompt<span class="en">Per-tool rules (scope, rate limits, egress allowlists) checked on every call, outside the prompt.</span></p>
+<div class="row"><span class="pill">เรียกเครื่องมือ<span class="en">tool call</span></span><span class="arr">→</span>
+<table class="mt"><tr><th colspan="2">issue_refund</th></tr><tr><td>ขอบเขต<span class="en">scope</span></td><td>orders:write</td></tr><tr><td>ความถี่<span class="en">rate</span></td><td>สูงสุด 5 / ชม.<span class="en">max 5 / hour</span></td></tr><tr><td>ส่งออก<span class="en">egress</span></td><td>เฉพาะที่อนุญาต<span class="en">allowlist only</span></td></tr></table>
+<div class="srcl"><span>อนุญาต<span class="en">Allow</span></span><span>ปฏิเสธ<span class="en">Deny</span></span></div></div></div><p class="pf">กติกาอยู่ในโค้ด ไม่ได้อยู่ใน prompt<span class="en">Rules live in code, not in prompts.</span></p></section></div>
+<div class="stack"><div class="cy c1"><b>ทะเบียน agent<span class="en">Agent Inventory</span></b></div><div class="cy c2"><b>ตัวตนและสิทธิ์<span class="en">Identity & Access</span></b></div><div class="cy c3"><b>Policy Engine</b></div><div class="cy c4"><b>บันทึกตรวจสอบ<span class="en">Audit Trail</span></b></div></div>
+<div style="display:grid;gap:14px"><section class="pn "><h2>ตัวตนและสิทธิ์<span class="en">Identity & Access</span></h2><div class="pb"><p class=lead>แต่ละ agent มีตัวตนของตัวเอง และสิทธิ์อายุสั้นที่จำกัดขอบเขต ไม่ใช้ API key ร่วม<span class="en">Each agent gets its own identity and short-lived, scoped credentials. No shared API keys.</span></p>
+<div class="row"><div class="aid"><b class="h">Agent Id</b><b>invoice-bot</b>เจ้าของ: การเงิน<span class="en">owner: Finance</span>token: อายุสั้น<span class="en">token: short-lived</span></div><span class="arr">⇉</span>
+<div class="srcl"><span>CRM · อ่าน<span class="en">CRM · read</span></span><span>อีเมล · ร่าง<span class="en">Email · draft</span></span><span>จ่ายเงิน<span class="en">Payments</span></span></div></div></div><p class="pf">ทุก agent มีชื่อและเจ้าของ<span class="en">Every agent has a name and an owner.</span></p></section><section class="pn "><h2>บันทึกตรวจสอบ<span class="en">Audit Trail</span></h2><div class="pb"><p class=lead>ทุกการกระทำถูกบันทึก: agent ไหน เครื่องมืออะไร ทำให้ใคร และใครอนุมัติ<span class="en">Every action logged: which agent, which tool for whom, and who approved it.</span></p>
+<div class="row"><div class="srcl"><span>agent</span><span>เครื่องมือ<span class="en">tool</span></span><span>ผู้ใช้<span class="en">user</span></span><span>ผู้อนุมัติ<span class="en">approver</span></span></div><span class="arr">→</span>
+<table class="mt log"><tr><th colspan="4">บันทึกแบบเขียนเพิ่มอย่างเดียว<span class="en">append-only log</span></th></tr><tr><td>10:42</td><td>invoice-bot</td><td>คืนเงิน<span class="en">refund</span></td><td>✓K.S.</td></tr><tr><td>10:44</td><td>faq-helper</td><td>ตอบ<span class="en">reply</span></td><td>อัตโนมัติ<span class="en">auto</span></td></tr><tr><td colspan="4" class="it">ใคร · ทำอะไร · ให้ใคร · ใครอนุมัติ<span class="en">who · what · for whom · approved by</span></td></tr></table></div></div><p class="pf">ตอบ "ใครทำ" ได้ในไม่กี่นาที<span class="en">Answer "who did this?" in minutes.</span></p></section></div></div>
+<section class="cl"><h2>ชั้นควบคุม: ไม่มีอะไรขึ้น production โดยไม่ลงทะเบียน<span class="en">The Control Layer: Nothing Reaches Production Unregistered</span></h2>
+<div class="clg"><div class="srcs"><p><span class="ms bot" aria-hidden="true">smart_toy</span>agent ที่ทีมสร้าง<span class="en">Team-built agent</span></p><p><span class="ms bot" aria-hidden="true">smart_toy</span>agent บน SaaS<span class="en">SaaS agent</span></p><p><span class="ms bot" aria-hidden="true">smart_toy</span>Script / งานอัตโนมัติ<span class="en">Script / automation</span></p></div>
+<span class="arr big">⇢</span>
+<div class="gt"><h3>ด่านอนุมัติ<span class="en">Approval Gate</span><small>ก่อนขึ้น production<span class="en">before production</span></small></h3><div class="g4"><p>✔ มีเจ้าของ<span class="en">Owner named</span></p><p>✔ สิทธิ์น้อยที่สุด<span class="en">Least-agency scopes</span></p><p>✔ ผ่าน eval<span class="en">Evals passed</span></p><p>✔ เปิด logging<span class="en">Logging on</span></p></div></div>
+<span class="arr big">⇢</span>
+<div class="out"><p><b>Production</b>อยู่ในทะเบียน · มีตัวตน · ผูกกติกา · มีบันทึก<span class="en">in registry · own identity · policy-bound · logged</span></p><p><b>ส่งกลับให้ทีม<span class="en">Back to team</span></b>แก้เจ้าของ ขอบเขต หรือ eval แล้วยื่นใหม่<span class="en">fix owner, scopes or evals then resubmit</span></p></div></div>
+<p class="back">↺ วนกลับ · resubmit</p></section>
+<section class="lp"><div class="l-reg"><span class="ms" aria-hidden="true">app_registration</span><p><b>ลงทะเบียน<span class="en">Register</span></b>เจ้าของ + ระดับความเสี่ยง<span class="en">owner + risk tier</span></p></div>
+<div class="l-dis"><span class="ms" aria-hidden="true">search</span><p><b>ค้นหา<span class="en">Discover</span></b>สแกน script SaaS เครื่องมือ LLM<span class="en">scan scripts, SaaS, LLM tools</span></p></div>
+<p class="l-mid"><b>ทำอย่างไร<span class="en">How to run it</span></b><i>เป็นวง ไม่ใช่ตรวจครั้งเดียว<span class="en">a loop, not a one-off audit</span></i></p>
+<div class="l-sco"><span class="ms" aria-hidden="true">my_location</span><p><b>กำหนดขอบเขต<span class="en">Scope</span></b>ตัวตน + กติกา<span class="en">Identity + policies</span></p></div>
+<div class="l-mon"><span class="ms" aria-hidden="true">monitor</span><p><b>เฝ้าดู<span class="en">Monitor</span></b>ตรวจ ทบทวน ปลดระวาง<span class="en">audit, review, retire</span></p></div></section>
+ <div class="th8cta"><div><b>ตอนนี้องค์กรของคุณมี agent กี่ตัว และแต่ละตัวใช้สิทธิ์ของใคร</b><small>ทำทะเบียน agent ชุดแรกด้วยกัน · Build your first agent registry together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "From Shadow Agents to Governed Agents" โดย Raju Dandigam · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Raju Dandigam</p>
+</main>
+
+</body>
+</html>

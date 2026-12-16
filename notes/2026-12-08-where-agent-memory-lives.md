@@ -5,7 +5,7 @@ source_date: November 2026 (ตามหัวภาพ)
 captured: 2026-12-08
 type: infographic
 tags: [#agent-memory, #context-engineering, #agentic-AI, #RAG]
-related: [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-08-agent-harness-model-brain-body]], [[2026-11-12-ai-agent-context-types]], [[2026-12-08-agent-devops-eight-stages]], [[2026-12-08-ai-security-eight-checkpoints]], [[2026-12-08-context-graph-what-how-why]], [[2026-12-08-anatomy-of-an-ai-agent]], [[2026-12-14-mosaic-multi-agent-clinical-trial]], [[2026-12-14-persistent-agent-loop]]
+related: [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-08-agent-harness-model-brain-body]], [[2026-11-12-ai-agent-context-types]], [[2026-12-08-agent-devops-eight-stages]], [[2026-12-08-ai-security-eight-checkpoints]], [[2026-12-08-context-graph-what-how-why]], [[2026-12-08-anatomy-of-an-ai-agent]], [[2026-12-14-mosaic-multi-agent-clinical-trial]], [[2026-12-14-persistent-agent-loop]], [[2026-12-16-twelve-data-architectures-where-context-lives]]
 ---
 
 # Where AI Agent Memory Lives — ความจำของ agent มีหกบ้าน
@@ -91,6 +91,7 @@ related: [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-08-agent-harne
 - [[2026-12-08-anatomy-of-an-ai-agent]] — ความจำ agent หกที่เก็บ ขยายส่วน Memory
 - [[2026-12-14-mosaic-multi-agent-clinical-trial]] — ความจำของ agent อยู่ที่ไหน
 - [[2026-12-14-persistent-agent-loop]] — memory ของ agent อยู่ที่ไหน
+- [[2026-12-16-twelve-data-architectures-where-context-lives]] — agent memory อยู่ที่ไหน
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

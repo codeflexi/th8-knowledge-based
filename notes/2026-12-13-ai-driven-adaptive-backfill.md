@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#data-engineering, #data-quality, #agentic-AI, #guardrails]
-related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-right-ai-for-the-right-problem]], [[2026-12-04-data-stack-one-order-journey]], [[2026-12-13-defense-in-depth-autonomous-agents]], [[2026-12-13-lakehouse-delta-lake-transaction-layer]]
+related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-right-ai-for-the-right-problem]], [[2026-12-04-data-stack-one-order-journey]], [[2026-12-13-defense-in-depth-autonomous-agents]], [[2026-12-13-lakehouse-delta-lake-transaction-layer]], [[2026-12-16-testing-data-pipelines-seven-layers]]
 ---
 
 # Adaptive backfill — กู้เฉพาะข้อมูลที่หาย โดยให้ agent เลือกวิธี แต่ให้ด่านและระบบอื่นคุม
@@ -89,6 +89,7 @@ pipeline ส่งข้อมูลไปไม่ครบ ควรรัน�
 - [[2026-12-04-data-stack-one-order-journey]] — orchestration และ data stack
 - [[2026-12-13-defense-in-depth-autonomous-agents]] — ด่านซ้อนชั้นสำหรับ agent
 - [[2026-12-13-lakehouse-delta-lake-transaction-layer]] — เมื่อข้อมูลหาย กู้อย่างไร
+- [[2026-12-16-testing-data-pipelines-seven-layers]] — กระทบยอดก่อนแล้วกู้เฉพาะที่หาย ตรงกับชั้น 5 และ 7
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

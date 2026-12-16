@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-03
 type: infographic
 tags: [#ontology, #agentic-AI, #multi-agent, #A2A, #MCP, #semantic-layer]
-related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-04-agent-wrong-answers-three-context-gaps]], [[2026-12-08-own-your-ontology]], [[2026-12-13-nine-agentic-concepts-leaders]], [[2026-12-14-enterprise-agent-workspaces]]
+related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-11-12-context-ontology-semantic-layer]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-ai-agent-security-control-map]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-04-agent-wrong-answers-three-context-gaps]], [[2026-12-08-own-your-ontology]], [[2026-12-13-nine-agentic-concepts-leaders]], [[2026-12-14-enterprise-agent-workspaces]], [[2026-12-16-enterprise-context-architecture-buy-vs-own]], [[2026-12-16-fractal-business-ontology-okr-to-operations]]
 ---
 
 # Why AI Agents Need a Shared Enterprise Ontology — protocol เชื่อม agent แต่ ontology ทำให้เข้าใจตรงกัน
@@ -113,6 +113,8 @@ related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-ai-n
 - [[2026-12-08-own-your-ontology]] — shared ontology ทำให้ agent หลายตัวเข้าใจตรงกัน ความหมายมีเจ้าของและเวอร์ชัน
 - [[2026-12-13-nine-agentic-concepts-leaders]] — MCP/A2A เชื่อม แต่ ontology ทำให้เข้าใจตรงกัน
 - [[2026-12-14-enterprise-agent-workspaces]] — protocol เชื่อม agent แต่ ontology ทำให้เข้าใจตรงกัน (ตรงกับ knowledge fabric)
+- [[2026-12-16-enterprise-context-architecture-buy-vs-own]] — ontology ร่วมของ agent
+- [[2026-12-16-fractal-business-ontology-okr-to-operations]] — ontology ร่วมของ agent
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

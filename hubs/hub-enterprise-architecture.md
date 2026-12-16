@@ -1,7 +1,7 @@
 ---
 title: Hub — Enterprise Architecture
 type: hub
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [#hub, #enterprise-architecture]
 ---
 
@@ -112,6 +112,11 @@ EA ที่ได้ผลมี 4 ชิ้นต่อกัน (ความ
 - [[2026-12-14-growth-without-architecture]] — EA เป็นผังเมือง: 7 แรงผลัก · 6 บล็อก · ออกแบบเพื่อการเปลี่ยนแปลง
 - [[2026-12-15-grc-standards-and-controls]] — GRC standards & controls: หกมาตรฐานตอบหกคำถาม และวิธีร้อยเข้ากับการตัดสินใจประจำวัน
 - [[2026-12-15-erp-to-erx]] — From ERP to ERX — จากระบบที่บันทึกสู่ระบบที่ลงมือ (Gartner ERX)
+- [[2026-12-16-21-end-to-end-business-processes]] — 21 กระบวนการ end-to-end: แผนที่กระบวนการข้ามฝ่าย + 5 มิติเลือกตัวที่จะเปลี่ยน
+- [[2026-12-16-enterprise-plm-8-building-blocks]] — Enterprise PLM 8 building blocks: ข้อมูลสินค้าที่เดียว วงแก้แบบเดียว ตามรอยถึงชิ้นส่วน
+- [[2026-12-16-erp-to-erx-five-questions-ladder]] — ERP → ERX ห้าคำถาม: ลงมือเองภายในกติกาที่อนุมัติ
+- [[2026-12-16-grc-seven-layer-model]] — GRC เจ็ดชั้น: ข้อตรวจพบต้องถึงคนที่ตัดสินใจได้
+- [[2026-12-16-business-technology-integrated-discipline-map]] — แผนที่ศาสตร์ธุรกิจกับเทคโนโลยี: ต้นแบบ AI ยังต้องผ่านศาสตร์ทั้งสองฝั่ง
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Business capability]] · [[glossary#Technical maturity]] · [[glossary#Enterprise coherence]] · [[glossary#Shared enterprise foundations]] · [[glossary#Local vs enterprise optimization]] · [[glossary#KPI evidence]] · [[glossary#Business capability architecture]] · [[glossary#Capability heatmap]] · [[glossary#Economics of transformation]] · [[glossary#Enterprise Architect vs Solution Architect]] · [[glossary#Governance as a Service / Shift-left]] · [[glossary#Gold layer]] · [[glossary#Semantic model]] · [[glossary#Data mesh]] · [[glossary#Federated governance]] · [[glossary#Architecture Review Board (ARB)]] · [[glossary#Architecture Decision Record (ADR)]] · [[glossary#Idempotency]] · [[glossary#Saga / Compensating transaction]]

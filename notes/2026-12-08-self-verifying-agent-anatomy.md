@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-08
 type: infographic
 tags: [#agentic-AI, #evals, #human-in-the-loop, #LangGraph]
-related: [[2026-12-08-nine-ways-grade-ai-agent]], [[2026-12-04-six-agent-design-patterns]], [[2026-12-08-agentic-loop-architecture-nine-parts]], [[2026-12-08-ai-security-eight-checkpoints]], [[2026-12-08-agents-and-skills-desk-shelf]], [[2026-12-13-eval-engineering-101]]
+related: [[2026-12-08-nine-ways-grade-ai-agent]], [[2026-12-04-six-agent-design-patterns]], [[2026-12-08-agentic-loop-architecture-nine-parts]], [[2026-12-08-ai-security-eight-checkpoints]], [[2026-12-08-agents-and-skills-desk-shelf]], [[2026-12-13-eval-engineering-101]], [[2026-12-16-agentic-ai-workflow-verified-result]]
 ---
 
 # กายวิภาค agent ที่ตรวจงานตัวเอง — เครื่องมือตัดสิน โมเดลซ่อม คนชี้ขาด
@@ -91,6 +91,7 @@ Task description → Input guard → Contract extraction → Memory recall (MCP)
 - [[2026-12-08-ai-security-eight-checkpoints]] — Input guard คือด่านก่อนโมเดลในเรื่องนั้น
 - [[2026-12-08-agents-and-skills-desk-shelf]] — กรณี "ต้องการคนตรวจที่ไม่ได้ทำเอง" คือ verifier แยกจากผู้ทำในโน้ตนั้น
 - [[2026-12-13-eval-engineering-101]] — agent ที่ตรวจงานตัวเอง
+- [[2026-12-16-agentic-ai-workflow-verified-result]] — เติมส่วนที่ภาพไม่บอก: หยุดเมื่อไร ส่งคนเมื่อไร
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

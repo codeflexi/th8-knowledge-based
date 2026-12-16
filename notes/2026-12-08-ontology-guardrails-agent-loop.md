@@ -5,7 +5,7 @@ source_date: 2026-07-23
 captured: 2026-12-08
 type: video
 tags: [#ontology, #agentic-AI, #guardrails, #neurosymbolic]
-related: [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-08-own-your-ontology]], [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-14-ontologies-graphs-semantic-spine]], [[2026-12-15-ontology-evolution-meaning-to-action]]
+related: [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-03-agent-policy-decision-point]], [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-12-08-own-your-ontology]], [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-14-ontologies-graphs-semantic-spine]], [[2026-12-15-ontology-evolution-meaning-to-action]], [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]]
 ---
 
 # ทำไม agent ต้องมี ontology — กติกาตรรกะรอบวง tool use
@@ -103,6 +103,7 @@ related: [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-03-agent-poli
 - [[2026-12-13-nvidia-auto-ontology-hands-on]] — ontology แบบ OWL/SHACL ในวง agent
 - [[2026-12-14-ontologies-graphs-semantic-spine]] — ontology เป็นด่านตรวจของ agent
 - [[2026-12-15-ontology-evolution-meaning-to-action]] — ontology เป็นรั้วของ agent ในวงเรียกเครื่องมือ
+- [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]] — กฎต้องอยู่นอกโมเดล query gate คือกฎแบบนั้น
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

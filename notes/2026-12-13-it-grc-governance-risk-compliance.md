@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#GRC, #IT-governance, #risk, #compliance]
-related: [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-five-common-ea-mistakes]], [[2026-12-13-agent-control-plane-seven-capabilities]], [[2026-12-15-grc-standards-and-controls]]
+related: [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-five-common-ea-mistakes]], [[2026-12-13-agent-control-plane-seven-capabilities]], [[2026-12-15-grc-standards-and-controls]], [[2026-12-16-grc-seven-layer-model]]
 ---
 
 # IT GRC — ทำสิ่งที่ถูกไหม อะไรอาจพัง และทำตามข้อผูกพันไหม: สามคำถามที่ต้องตอบร่วมกัน
@@ -89,6 +89,7 @@ related: [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-five-common-ea-m
 - [[2026-12-13-five-common-ea-mistakes]] — governance ที่ไม่ได้ใช้จริง
 - [[2026-12-13-agent-control-plane-seven-capabilities]] — การควบคุมขณะรัน
 - [[2026-12-15-grc-standards-and-controls]] — ภาพ IT GRC จากผู้ทำรายเดียวกัน (COBIT · ITIL · ISO 38500)
+- [[2026-12-16-grc-seven-layer-model]] — IT GRC
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

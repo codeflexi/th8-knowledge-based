@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>8 Building Blocks ของ Enterprise PLM (ฉบับไทย)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Prompt:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root { color-scheme: light; }
+
+/* Layout spec (source: 1080x1350 portrait, pale grey-blue bg): top-left author photo + name, top-right "PLM COACH" logo (not reproduced);
+   title 2 lines centred: "THE 8 BUILDING BLOCKS OF AN" black condensed caps, "ENTERPRISE PLM SYSTEM" royal blue;
+   grid 4 cols x 2 rows of cards: navy header band with white square number badge 01–08 + white title; light-blue body;
+   one-line description; diagram; then two white rows "Role:" and "Delivers:" with blue labels.
+   footer: blue ribbon "E-bike Product Lifecycle in PLM" across a black rule; bike drawing left; 6 rounded boxes Concept→Service with icon on top. */
+:root{--bg:#ffffff;--navy:#121212;--blue:#d7262e;--sky:#f4f4f5;--line:#cfcfcf;--ink:#121212;--muted:#5b5b5b;--white:#ffffff;--yel:#b26a00;--font:'Google Sans','Prompt',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.3;padding:22px max(12px,env(safe-area-inset-left,0px)) 30px}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';display:inline-block}
+.en{display:block;font-size:.8em;font-weight:400;opacity:.78;line-height:1.3}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ttl{grid-column:1/-1;text-align:center;margin:0 0 8px;font-weight:800;letter-spacing:.01em;line-height:1.05}
+.ttl .l1{display:block;font-size:clamp(24px,4vw,44px);color:var(--ink)} .ttl .l2{display:block;font-size:clamp(32px,6vw,68px);color:var(--blue)}
+.ttl .en{font-size:15px;color:var(--muted);margin-top:6px}
+.cd{background:var(--sky);border:2px solid var(--navy);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.ch{background:var(--navy);color:#ffffff;display:flex;gap:10px;align-items:center;padding:8px 10px}
+.no{background:#ffffff;color:var(--navy);font-weight:800;font-size:20px;padding:2px 6px;border-radius:4px}
+.ch h2{margin:0;font-size:19px;line-height:1.1} .ch h2 .en{opacity:.85;font-weight:500}
+.ds{margin:10px 10px 6px;text-align:center;font-size:14px} .ds .en{color:var(--muted)}
+.bd{flex:1;padding:6px 10px 10px}
+.rl{background:#ffffff;margin:0 8px 8px;border:1.5px solid var(--line);border-radius:6px;padding:6px 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.rl b{color:var(--blue);font-size:14px} .rl p{margin:0;font-size:13.5px}
+.it,.cb{display:flex;gap:8px;align-items:center;background:#ffffff;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:left}
+.it .ms,.cb .ms{color:var(--blue)} .it b,.cb b{color:var(--navy);font-size:13.5px;display:block} .it .en,.cb .en{color:var(--ink)}
+.pdm{display:grid;grid-template-columns:minmax(0,1.6fr) 14px minmax(0,1fr);gap:6px;align-items:center}
+.pl{display:grid;gap:8px}
+.brace{align-self:stretch;border:2px solid var(--navy);border-left:0;border-radius:0 6px 6px 0;margin:22px 0}
+.vault{background:#ffffff;border:1.5px solid var(--line);border-radius:8px;padding:12px 6px;text-align:center;color:var(--navy)} .vault .ms{font-size:32px;color:var(--blue)} .vault b{display:block}
+.tree{display:grid;gap:7px;padding-left:18px;border-left:2px solid var(--navy);margin-left:12px}
+.root{background:var(--blue);color:#ffffff;border-radius:8px;padding:8px 12px;display:flex;gap:10px;align-items:center;margin-left:-30px} .root .ms{font-size:30px}
+.leaf{background:#ffffff;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;display:flex;gap:8px;align-items:center;position:relative;color:var(--navy)}
+.leaf::before{content:"";position:absolute;left:-20px;top:50%;width:18px;border-top:2px solid var(--navy)} .leaf .ms{color:var(--blue)} .leaf b .en{display:inline;margin-left:4px;color:var(--ink)}
+.chg{display:grid;gap:10px}
+.chg .cb{position:relative} .chg .cb+.cb::before{content:"↓";position:absolute;top:-15px;left:50%;color:var(--navy);font-weight:700}
+.rev{display:flex;align-items:center;justify-content:center;gap:0;margin-top:4px} .rev span{border:1.5px solid var(--navy);border-radius:6px;padding:4px 14px;background:#ffffff;color:var(--navy);font-weight:700} .rev span.on{background:var(--navy);color:#ffffff} .rev i{width:40px;border-top:2px solid var(--navy)}
+.cfg{width:100%;border-collapse:separate;border-spacing:3px;background:#ffffff;border:1.5px solid var(--line)}
+.cfg th{background:var(--navy);color:#ffffff;font-size:13px;padding:8px 6px;text-align:left} .cfg th .en{color:#ffffff}
+.cfg td{border:1.5px solid var(--line);text-align:center;color:var(--navy);font-weight:600;font-size:13px;padding:6px 2px} .cfg td.on{background:var(--sky)}
+.down{height:28px;width:0;border-left:2px solid var(--navy);margin:4px auto}
+.cfgout{background:#ffffff;border:1.5px solid var(--line);border-radius:8px;padding:8px;display:flex;gap:10px;align-items:center;color:var(--navy)} .cfgout .ms{font-size:44px;color:var(--yel)}
+.pill{display:inline-block;margin-top:4px;border:1.5px solid var(--navy);padding:1px 8px;border-radius:4px;color:var(--ink);font-size:12.5px} .pill .en{display:inline;margin-left:4px}
+.sq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sq>div{background:#ffffff;border:1.5px solid var(--line);border-radius:8px;padding:8px 2px;text-align:center;font-size:12px} .sq .ms{color:var(--blue)} .sq b{display:block;font-size:12px}
+.merge{height:36px;margin:2px 12%;border:2px solid var(--navy);border-top:0;border-radius:0 0 8px 8px;position:relative}
+.merge::after{content:"";position:absolute;left:50%;bottom:-14px;height:14px;border-left:2px solid var(--navy)}
+.sq+.merge+.sq{margin-top:14px}
+.ql{display:grid;gap:4px} .dn{height:14px;width:0;border-left:2px solid var(--navy);margin:0 auto}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px} .pf span{background:#ffffff;border:1.5px solid var(--line);border-radius:8px;text-align:center;padding:5px;color:var(--navy);font-weight:700}
+.intg{display:grid;gap:12px} .i2{display:grid;grid-template-columns:1fr 1fr;gap:6px} .i2 .cb{flex-direction:column;text-align:center;align-items:center}
+.hub{background:var(--navy);color:#ffffff;border-radius:8px;padding:10px;display:flex;gap:10px;align-items:center;margin:0 10%} .hub .ms{font-size:30px} .hub b{font-size:16px}
+.an{display:grid;gap:8px} .field{display:flex;gap:8px;align-items:center} .field .big{font-size:58px;color:var(--yel)}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px} .ev .cb{justify-content:center;text-align:center;padding:6px 3px} .ev b{font-size:12px}
+.trh{margin:0;background:var(--navy);color:#ffffff;text-align:center;border-radius:999px;padding:4px;font-weight:700;font-size:13px} .trh .en{display:inline;margin-left:6px;color:#ffffff}
+.tr{display:grid;grid-template-columns:1fr 10px 1fr 10px 1fr;align-items:center;background:#ffffff;border:1.5px solid var(--line);border-radius:8px;padding:6px} .tr>div{text-align:center;border:1.5px solid var(--line);border-radius:6px;padding:4px 2px;font-size:12px;color:var(--navy)} .tr i{border-top:2px solid var(--navy)}
+.lc{grid-column:1/-1;margin-top:14px;border-top:3px solid var(--ink);display:grid;justify-items:center}
+.lc h2{margin:-20px 0 12px;background:var(--blue);color:#ffffff;padding:6px 60px;border-radius:6px;font-size:24px;text-align:center} .lc h2 .en{color:#ffffff}
+.lr{width:100%;display:grid;grid-template-columns:120px repeat(6,minmax(0,1fr));gap:12px;align-items:center}
+.bike{font-size:110px;color:var(--yel)}
+.lb{background:var(--sky);border:2px solid var(--blue);border-radius:10px;padding:22px 6px 10px;text-align:center;position:relative}
+.lb .ms{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#ffffff;border-radius:50%;padding:4px;color:var(--blue)}
+.lb b{display:block;color:var(--blue);font-size:17px} .lb small{display:block;font-size:13px;margin-top:2px}
+.credit{grid-column:1/-1;font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+@media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)} .lr{grid-template-columns:repeat(2,minmax(0,1fr))} .bike{display:none} .lc h2{padding:6px 16px}}
+/* TH8 theme additions */
+.th8b { display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:#121212; border-bottom:1px solid #e6e6e6; padding-bottom:10px; margin-bottom:12px; width:100%; grid-column:1/-1; font-family:'Google Sans','Prompt',sans-serif }
+.th8b svg { width:34px; height:34px } .th8b span { color:#5b5b5b; font-weight:500 }
+.th8cta { width:100%; grid-column:1/-1; margin-top:16px; background:#121212; color:#fff; border-radius:14px; padding:18px 20px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; text-align:left; font-family:'Google Sans','Prompt',sans-serif; box-sizing:border-box }
+.th8cta b { font-size:clamp(17px,2vw,21px) } .th8cta small { display:block; color:rgba(255,255,255,.7); font-size:13.5px; margin-top:4px }
+.th8cta a { background:#d7262e; color:#fff; text-decoration:none; border-radius:999px; padding:10px 18px; font-weight:700; font-size:14.5px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+.th8cta .ms { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; line-height:1; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; font-size:20px; color:#fff }
+.th8s { width:100%; grid-column:1/-1; display:flex; justify-content:center; align-items:center; gap:8px; font-weight:700; color:#d7262e; font-size:14px; margin-top:10px }
+.th8s svg { width:22px; height:22px }
+@media (max-width:680px) { .th8cta { grid-template-columns:minmax(0,1fr) } }
+.wrap>*:not(.cd){grid-column:1/-1} html,body{overflow-x:clip}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <div class="th8b"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>TH8 <span>· AI ที่วัดผลได้ สำหรับองค์กรไทย</span></div>
+<h1 class="ttl"><span class="l1">8 building blocks ของ</span><span class="l2">ระบบ ENTERPRISE PLM</span><span class="en">THE 8 BUILDING BLOCKS OF AN ENTERPRISE PLM SYSTEM</span></h1>
+<section class="cd"><div class="ch"><span class="no">01</span><h2>การจัดการข้อมูลสินค้า<span class="en">Product Data Management</span></h2></div>
+<p class="ds">ควบคุมไฟล์ CAD แบบ และเอกสารที่ปล่อยใช้<span class="en">Controls CAD files, drawings and released documents.</span></p><div class="bd"><div class="pdm"><div class="pl"><div class="it"><span class="ms" aria-hidden="true">deployed_code</span><div><b>CAD Model</b><span class="en">(.sldasm, .prt)</span></div></div><div class="it"><span class="ms" aria-hidden="true">bar_chart</span><div><b>แบบ · Drawing</b><span class="en">(2D / 3D)</span></div></div><div class="it"><span class="ms" aria-hidden="true">settings</span><div><b>สเปก · Specification</b><span class="en">(e.g., performance)</span></div></div><div class="it"><span class="ms" aria-hidden="true">description</span><div><b>เอกสาร · Document</b><span class="en">(e.g., manual, SOP)</span></div></div></div>
+<div class="brace"></div><div class="vault"><span class="ms" aria-hidden="true">dns</span><b>PLM Vault</b><span class="en">คลังกลาง · (Repository)</span></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>แหล่งข้อมูลสินค้าแหล่งเดียว<span class="en">Single source of product data</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>ไฟล์ เวอร์ชัน และสิทธิ์ที่ควบคุมได้<span class="en">Controlled files, versions, acces</span></p></div></section><section class="cd"><div class="ch"><span class="no">02</span><h2>BOM และโครงสร้างสินค้า<span class="en">BOM & Product Structure</span></h2></div>
+<p class="ds">จัดการชิ้นส่วน ชุดประกอบ และ BOM ฝั่งวิศวกรรม<span class="en">Manages parts, assemblies and engineering BOMs.</span></p><div class="bd"><div class="tree"><div class="root"><span class="ms" aria-hidden="true">pedal_bike</span><b>E-bike<span class="en">(EBOM)</span></b></div><div class="leaf"><span class="ms" aria-hidden="true">crop_free</span><b>โครง<span class="en">Frame (1)</span></b></div><div class="leaf"><span class="ms" aria-hidden="true">battery_full</span><b>แบตเตอรี่<span class="en">Battery (1)</span></b></div><div class="leaf"><span class="ms" aria-hidden="true">settings</span><b>มอเตอร์<span class="en">Motor (1)</span></b></div><div class="leaf"><span class="ms" aria-hidden="true">trip_origin</span><b>ชุดล้อ<span class="en">Wheel Assy (2)</span></b></div><div class="leaf"><span class="ms" aria-hidden="true">album</span><b>เบรก<span class="en">Brakes (1)</span></b></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>กำหนดโครงสร้างสินค้า<span class="en">Defines the product structure</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>ความสัมพันธ์ BOM หลายชั้น<span class="en">Multi-level BOM relationships</span></p></div></section><section class="cd"><div class="ch"><span class="no">03</span><h2>การเปลี่ยนแปลงและปล่อยใช้<span class="en">Change & Release Management</span></h2></div>
+<p class="ds">ส่ง ECR ECO และการอนุมัติข้ามทีม<span class="en">Routes ECR, ECO and approvals across teams.</span></p><div class="bd"><div class="chg"><div class="cb"><span class="ms" aria-hidden="true">assignment</span><div><b>ECR</b> ขอเปลี่ยน<span class="en">(Change Request)</span></div></div><div class="cb"><span class="ms" aria-hidden="true">groups</span><div><b>ทบทวน</b> ข้ามฝ่าย<span class="en">Review (Cross-functional)</span></div></div><div class="cb"><span class="ms" aria-hidden="true">edit_note</span><div><b>ECO</b> สั่งเปลี่ยน<span class="en">(Change Order)</span></div></div><div class="cb"><span class="ms" aria-hidden="true">done_all</span><div><b>ปล่อยใช้</b> ผลิต<span class="en">Release (Production)</span></div></div><div class="rev"><span>Rev A</span><i></i><span class="on">Rev B</span></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>ควบคุมการเปลี่ยนแปลงสินค้า<span class="en">Controls product change</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>revision ที่อนุมัติ และช่วงที่มีผล<span class="en">Approved revisions and effectivity</span></p></div></section><section class="cd"><div class="ch"><span class="no">04</span><h2>การจัดการรุ่นย่อย<span class="en">Configuration Management</span></h2></div>
+<p class="ds">ดูแลรุ่นย่อย ตัวเลือก และกติกาสินค้า<span class="en">Handles variants, options and product rules.</span></p><div class="bd"><table class="cfg"><tr><th>ไซซ์<span class="en">Size</span></th><td>S</td><td class="on">M</td><td>L</td></tr><tr><th>แบตเตอรี่<span class="en">Battery</span></th><td>400 wh</td><td class="on">500wh</td><td>700wh</td></tr><tr><th>ตะแกรง<span class="en">Rack</span></th><td colspan="2">ไม่มี<span class="en">No</span></td><td class="on">มี<span class="en">Yes</span></td></tr></table>
+<div class="down"></div><div class="cfgout"><span class="ms" aria-hidden="true">pedal_bike</span><div><b>ชุดที่เลือก e-bike<span class="en">E-bike Configuration</span></b><span class="pill">ประกอบได้ 100%<span class="en">100% Buildable</span></span></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>จัดการความหลากหลายของสินค้า<span class="en">Manages product variety</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>ชุดตัวเลือกที่ถูกต้องและประกอบได้<span class="en">Valid configurations and options</span></p></div></section><section class="cd"><div class="ch"><span class="no">05</span><h2>ขั้นตอนงานและการทำงานร่วม<span class="en">Workflow & Collaboration</span></h2></div>
+<p class="ds">เชื่อมวิศวกรรม การผลิต คุณภาพ และซัพพลายเออร์<span class="en">Connects engineering, manufacturing, quality and suppliers.</span></p><div class="bd"><div class="sq"><div><span class="ms" aria-hidden="true">settings</span><b>วิศวกรรม<span class="en">Eng.</span></b></div><div><span class="ms" aria-hidden="true">factory</span><b>ผลิต<span class="en">Mfg.</span></b></div><div><span class="ms" aria-hidden="true">verified_user</span><b>คุณภาพ<span class="en">Quality</span></b></div><div><span class="ms" aria-hidden="true">handshake</span><b>ซัพพลายเออร์<span class="en">Supplier</span></b></div></div><div class="merge"></div><div class="sq"><div><span class="ms" aria-hidden="true">assignment</span><b>มอบหมาย<span class="en">Assign</span></b></div><div><span class="ms" aria-hidden="true">search</span><b>ทบทวน<span class="en">Review</span></b></div><div><span class="ms" aria-hidden="true">person_check</span><b>อนุมัติ<span class="en">Approve</span></b></div><div><span class="ms" aria-hidden="true">notifications</span><b>แจ้ง<span class="en">Notify</span></b></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>ประสานงานข้ามฝ่าย<span class="en">Coordinates cross-functional work</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>ตัดสินใจเร็วขึ้นและมองเห็นงาน<span class="en">Faster decisions and visibility</span></p></div></section><section class="cd"><div class="ch"><span class="no">06</span><h2>คุณภาพและการปฏิบัติตามข้อกำหนด<span class="en">Quality & Compliance</span></h2></div>
+<p class="ds">เชื่อมข้อกำหนด การทดสอบ ปัญหา และหลักฐาน<span class="en">Links requirements, testing, issues and compliance evidence.</span></p><div class="bd"><div class="ql"><div class="cb"><span class="ms" aria-hidden="true">description</span><div><b>ข้อกำหนด/สเปก</b><span class="en">Requirement/Spec (e.g., safety, performance)</span></div></div><div class="dn"></div><div class="cb"><span class="ms" aria-hidden="true">science</span><div><b>ทดสอบ/ตรวจ</b><span class="en">Test/Inspection (e.g., functional, durability)</span></div></div><div class="pf"><span>ผ่าน<span class="en">Pass</span></span><span>ไม่ผ่าน<span class="en">Fail</span></span></div><div class="dn"></div><div class="cb"><span class="ms" aria-hidden="true">verified</span><div><b>CAPA/ข้อกำหนด</b><span class="en">CAPA/Compliance (8D, CAPA, audit evidence)</span></div></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>ประกันคุณภาพสินค้า<span class="en">Assures product quality</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>บันทึกคุณภาพที่ตามรอยได้<span class="en">Traceable quality records</span></p></div></section><section class="cd"><div class="ch"><span class="no">07</span><h2>การเชื่อมระบบองค์กร<span class="en">Enterprise Integration</span></h2></div>
+<p class="ds">ซิงก์ PLM กับ ERP MES QMS และระบบบริการ<span class="en">Synchronizes PLM with ERP, MES, QMS and service systems.</span></p><div class="bd"><div class="intg"><div class="i2"><div class="cb"><span class="ms" aria-hidden="true">account_tree</span><div><b>ERP</b><span class="en">(การเงิน ออเดอร์ · Finance, Orders)</span></div></div><div class="cb"><span class="ms" aria-hidden="true">factory</span><div><b>MES</b><span class="en">(การผลิตหน้างาน · Production, Execution)</span></div></div></div><div class="hub"><span class="ms" aria-hidden="true">hub</span><div><b>PLM</b><span class="en">(Product Lifecycle Management)</span></div></div><div class="i2"><div class="cb"><span class="ms" aria-hidden="true">lock</span><div><b>QMS</b><span class="en">(คุณภาพ CAPA · Quality, CAPA)</span></div></div><div class="cb"><span class="ms" aria-hidden="true">build</span><div><b>SCM/บริการ</b><span class="en">SCM/ Service (Supply, Spares, Maintenance)</span></div></div></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>เชื่อมระบบขององค์กร<span class="en">Connects enterprise systems</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>ข้อมูลตรงกันทุกฝ่าย<span class="en">Consistent data across functions</span></p></div></section><section class="cd"><div class="ch"><span class="no">08</span><h2>การวิเคราะห์และตามรอย<span class="en">Analytics & Traceability</span></h2></div>
+<p class="ds">เปลี่ยนข้อมูลวงชีวิตสินค้าเป็นข้อคิด การตามรอย และการตัดสินใจ<span class="en">Turns lifecycle data into insight, traceability and decisions.</span></p><div class="bd"><div class="an"><div class="field"><span class="ms big" aria-hidden="true">pedal_bike</span><div class="cb"><div><b>E-bike ในมือลูกค้า<span class="en">E-bike in Field</span></b><span class="en">SN: EB-10458</span></div></div></div>
+<div class="ev"><div class="cb"><div><b>งานบริการ<span class="en">Service Event (e.g., repair)</span></b></div></div><div class="cb"><div><b>ปัญหาคุณภาพ<span class="en">Quality Event (e.g., issue)</span></b></div></div><div class="cb"><div><b>วิเคราะห์<span class="en">Analytics (KPIs, trends)</span></b></div></div></div>
+<p class="trh">ตามรอยครบเส้น<span class="en">Traceability (End-to-End)</span></p>
+<div class="tr"><div><b>ชิ้นส่วน<span class="en">Part (Motor-001)</span></b></div><i></i><div><b>สินค้า<span class="en">Product (E-bike)</span></b></div><i></i><div><b>ปัญหาหน้างาน<span class="en">Field Issue (Overheat)</span></b></div></div></div></div>
+<div class="rl"><b>หน้าที่<span class="en">Role:</span></b><p>มองเห็นและเรียนรู้<span class="en">Enables visibility and learning</span></p></div>
+<div class="rl"><b>ส่งมอบ<span class="en">Delivers:</span></b><p>KPI การตามรอย และข้อคิดตลอดวงชีวิต<span class="en">KPIs, traceability, lifecycle insight</span></p></div></section>
+<section class="lc"><h2>วงชีวิต e-bike ใน PLM<span class="en">E-bike Product Lifecycle in PLM</span></h2><div class="lr"><span class="ms bike" aria-hidden="true">pedal_bike</span><div class="lb"><span class="ms" aria-hidden="true">lightbulb</span><b>ไอเดีย<span class="en">Concept</span></b><small>ความต้องการ ไอเดีย<span class="en">(Needs, Ideas)</span></small></div><div class="lb"><span class="ms" aria-hidden="true">deployed_code</span><b>ออกแบบ<span class="en">Design</span></b><small>CAD, BOM<span class="en">(CAD, BOM)</span></small></div><div class="lb"><span class="ms" aria-hidden="true">settings</span><b>ผลิต<span class="en">Build</span></b><small>การผลิต<span class="en">(Manufacturing)</span></small></div><div class="lb"><span class="ms" aria-hidden="true">verified_user</span><b>ทดสอบ<span class="en">Validate</span></b><small>ทดสอบ คุณภาพ<span class="en">(Test, Quality)</span></small></div><div class="lb"><span class="ms" aria-hidden="true">rocket_launch</span><b>ปล่อยขาย<span class="en">Release</span></b><small>เปิดตัว ส่งของ<span class="en">(Launch, Supply)</span></small></div><div class="lb"><span class="ms" aria-hidden="true">build</span><b>บริการ<span class="en">Service</span></b><small>ซ่อม ดูแล<span class="en">(Support, Maintain)</span></small></div></div></section>
+ <div class="th8cta"><div><b>ถ้าชิ้นส่วนหนึ่งตัวมีปัญหา องค์กรของคุณรู้ได้ภายในกี่ชั่วโมงว่ากระทบสินค้ากี่ชิ้น</b><small>จับเวลาการตามรอยชิ้นส่วนหนึ่งตัวด้วยกัน · Time one part trace together</small></div><a href="https://th8.ai"><span class="ms" aria-hidden="true">calendar_month</span>นัด Workflow Check · th8.ai</a></div>
+ <div class="th8s"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">  <circle cx="200" cy="200" r="200" fill="#D7262E"/>  <path d="M96 70 L156 128 L244 128 L304 70 L314 236 Q302 330 200 362 Q98 330 86 236 Z" fill="#121212"/>  <circle cx="157" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="243" cy="214" r="38" fill="none" stroke="#FFFFFF" stroke-width="15"/>  <circle cx="157" cy="214" r="12" fill="#D7262E"/>  <circle cx="243" cy="214" r="12" fill="#D7262E"/>  <path d="M188 274 L212 274 L200 296 Z" fill="#FFFFFF"/></svg>วัดก่อน ค่อยขยาย</div>
+ <p class="credit">ฉบับภาษาไทย เรียงตามโครงและสีของภาพ "The 8 Building Blocks of an Enterprise PLM System" โดย Anup Karumanchi (PLM Coach) · เวอร์ชันสี TH8 ทำซ้ำเพื่อการเรียนรู้ · TH8 ไม่มีความเกี่ยวข้องกับ Anup Karumanchi (PLM Coach)</p>
+</main>
+
+</body>
+</html>

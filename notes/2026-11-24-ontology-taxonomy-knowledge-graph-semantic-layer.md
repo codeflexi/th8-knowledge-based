@@ -201,6 +201,9 @@ tags: [#ontology, #knowledge-graph, #semantic-layer, #AI-ready-data, #data-gover
 - [[2026-12-08-ontology-modeling-anti-patterns]] — โน้ตนั้นแยก ontology, taxonomy และ KG โน้ตนี้บอกว่าตอนลงมือออกแบบพลาดตรงไหน
 - [[2026-12-08-own-your-ontology]] — แยก ontology · taxonomy · knowledge graph · semantic layer
 - [[2026-12-14-enterprise-semantic-architecture]] — ontology vs taxonomy vs KG vs semantic layer
+- [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]] — ontology กับ semantic layer ต่างกันอย่างไร
+- [[2026-12-16-twelve-data-architectures-where-context-lives]] — ontology, graph และ semantic layer
+- [[2026-12-16-fractal-business-ontology-okr-to-operations]] — ontology, KG, semantic layer
 
 ## ภาคผนวก
 

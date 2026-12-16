@@ -160,6 +160,7 @@ tags: [#business-architecture, #BPM, #strategy, #value-realization, #capability-
 - [[2026-12-03-human-ai-organization-capability-not-value]] — เฟืองไหนหลวมก็ส่งคุณค่าไม่ได้ ตรงกับข้อ 2 เร่งงานย่อยไม่ช่วยทั้งเส้น
 - [[2026-12-03-who-defines-value-stakeholders]] — value proposition ต้องโยงกับ strategic objectives ก่อนลงไปที่ value stream
 - [[2026-12-13-business-service-design-methodologies]] — คุณค่าธุรกิจ
+- [[2026-12-16-ai-value-operating-scorecard]] — เฟืองของคุณค่าทางธุรกิจ
 
 ## ภาคผนวก
 

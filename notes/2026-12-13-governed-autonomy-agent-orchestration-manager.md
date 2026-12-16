@@ -4,7 +4,7 @@ source: "Beyond Agent Orchestration — The Architecture of Governed Autonomy" (
 captured: 2026-12-13
 type: infographic
 tags: [#agentic-AI, #AI-governance, #orchestration, #validation]
-related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-defense-in-depth-autonomous-agents]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-15-agentic-orchestration-when-not-to]]
+related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-defense-in-depth-autonomous-agents]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-23-gartner-boat-orchestration]], [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-15-agentic-orchestration-when-not-to]], [[2026-12-16-agentic-ai-governance-quick-guide]]
 ---
 
 # Governed autonomy — agent ทำได้ ไม่ได้แปลว่าได้รับอนุญาตให้ทำ
@@ -100,6 +100,7 @@ related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-de
 - [[2026-11-23-gartner-boat-orchestration]] — BPMN คุมขั้นตอน DMN คุมกฎ agent คิด คนตัดสิน
 - [[2026-12-13-should-this-task-be-an-ai-agent]] — ผ่านเทสต์ไม่ได้แปลว่าไม่มีข้อบกพร่อง
 - [[2026-12-15-agentic-orchestration-when-not-to]] — ทำได้ ≠ ได้รับอนุญาต
+- [[2026-12-16-agentic-ai-governance-quick-guide]] — ระดับความอิสระของ agent
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

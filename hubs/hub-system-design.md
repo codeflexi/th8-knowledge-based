@@ -1,7 +1,7 @@
 ---
 title: Hub — System Design
 type: hub
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [#hub, #system-design]
 ---
 
@@ -34,6 +34,7 @@ tags: [#hub, #system-design]
 - [[2026-12-04-seven-cloud-native-patterns]] — 7 รูปแบบ cloud native และวิธีเลือกเริ่มจากปัญหาใหญ่สุด
 - [[2026-12-13-seven-cloud-architecture-patterns]] — 7 รูปแบบสถาปัตยกรรมคลาวด์ — เลือกตามปัญหา
 - [[2026-12-14-eight-caching-strategies]] — Caching แปดแบบ: cache-aside, read-through, refresh-ahead, write-through/back/around, TTL, LRU
+- [[2026-12-16-ot-security-ai-without-replacing-equipment]] — OT security ด้วย AI แบบ passive: เริ่มโรงงานเดียว ตรวจผล แล้วขยาย
 
 ## ศัพท์หลักของหัวข้อนี้
 [[glossary#Idempotency]] · [[glossary#Dead-letter queue (DLQ)]] · [[glossary#Saga / Compensating transaction]] · [[glossary#Correlation ID]] · [[glossary#TTL (Time to live)]] · [[glossary#Distributed lock / Fencing token]] · [[glossary#Redis Streams / Consumer group]]

@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#value-stream, #business-architecture, #capability, #banking]
-related: [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-12-13-togaf-adm-cycle]], [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-business-service-design-methodologies]], [[2026-12-13-product-prioritization-techniques]], [[2026-12-13-five-common-ea-mistakes]]
+related: [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-12-13-togaf-adm-cycle]], [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-business-service-design-methodologies]], [[2026-12-13-product-prioritization-techniques]], [[2026-12-13-five-common-ea-mistakes]], [[2026-12-16-21-end-to-end-business-processes]]
 ---
 
 # Value stream ใน EA — ไล่คุณค่าจากความต้องการของลูกค้าถึงผลลัพธ์ แล้วผูกกับ capability แอป และเทคโนโลยี
@@ -96,6 +96,7 @@ EA มักพูดถึง capability กระบวนการ แอป 
 - [[2026-12-13-business-service-design-methodologies]] — ออกแบบบริการ
 - [[2026-12-13-product-prioritization-techniques]] — จัดลำดับการลงทุนระดับ EA
 - [[2026-12-13-five-common-ea-mistakes]] — เริ่มจากคุณค่า
+- [[2026-12-16-21-end-to-end-business-processes]] — ความต่างของ value stream, process และ capability
 
 ## ภาคผนวก
 ### โครงสร้างภาพ

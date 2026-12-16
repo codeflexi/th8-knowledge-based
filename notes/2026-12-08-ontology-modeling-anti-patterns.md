@@ -5,7 +5,7 @@ source_date: 2026-10-16
 captured: 2026-12-08
 type: video
 tags: [#ontology, #knowledge-graph, #data-modelling, #anti-pattern]
-related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-08-ontology-guardrails-agent-loop]]
+related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-12-03-ontology-knowledge-layer-answer-path]], [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]], [[2026-12-08-data-modelling-18-patterns-six-families]], [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-16-ontology-grows-from-data-model-narrow-waist]]
 ---
 
 # ออกแบบ ontology ผิดตรงไหนบ่อย — anti-pattern และทางออก
@@ -98,6 +98,7 @@ related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026
 - [[2026-12-07-data-models-to-knowledge-graphs-agentic-ai]] — KG ไม่เกิดเองจาก Data Vault ต้อง map และ govern ส่วนโน้ตนี้เป็นรายการสิ่งที่ต้องคุมตอน map
 - [[2026-12-08-data-modelling-18-patterns-six-families]] — rampant classism คล้ายการทำ dimension ทุกค่าเป็นตารางใหม่ เป็นกับดักการแยกชนิดกับค่าเหมือนกัน
 - [[2026-12-08-ontology-guardrails-agent-loop]] — โลกเปิดในโน้ตนั้นอธิบายว่าทำไมกฎ OWL ในคลิปนี้ห้ามไม่ได้ตรง ๆ และ ontology ที่ออกแบบผิดจะทำให้ตัวตรวจผิดตาม
+- [[2026-12-16-ontology-grows-from-data-model-narrow-waist]] — class ที่ไม่มีตัวจริง เป็น anti-pattern แบบหนึ่ง
 
 ## ภาคผนวก
 ### ตรวจข้อเท็จจริง

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1350" role="img" aria-labelledby="t d">
+<title id="t">AI-first บนฐานข้อมูลที่ไม่มีเจ้าของ</title><desc id="d">อาคารองค์กรในกรุงเทพฯ ตัดให้เห็นชั้นกลยุทธ์ AI และชั้นฐานรากข้อมูลที่ยังแตกร้าวและขาดการดูแล</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#526f80"/><stop offset=".56" stop-color="#e8c99d"/><stop offset="1" stop-color="#aab9a8"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="0"><stop stop-color="#203c4e"/><stop offset=".55" stop-color="#527c84"/><stop offset="1" stop-color="#a5b5a6"/></linearGradient>
+ <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#88755d"/><stop offset="1" stop-color="#382f28"/></linearGradient>
+ <pattern id="soil" width="70" height="46" patternUnits="userSpaceOnUse"><path d="M0 18q18-14 36 0t34 0M12 41l14-8 15 8" fill="none" stroke="#d0b88b" stroke-opacity=".22" stroke-width="3"/></pattern>
+ <pattern id="window" width="45" height="39" patternUnits="userSpaceOnUse"><rect x="7" y="6" width="29" height="23" rx="2" fill="#d8d6bd" opacity=".84"/><path d="M21 6v23" stroke="#50727a" stroke-width="2"/></pattern>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#172d35" flood-opacity=".35"/></filter>
+</defs>
+<!-- Bangkok skyline -->
+<rect width="1000" height="1350" fill="#f6f2e9"/><rect x="20" y="20" width="960" height="1310" rx="30" fill="url(#sky)" stroke="#152c36" stroke-width="8"/>
+<g opacity=".72" fill="#687d7d"><path d="M34 495h80v260H34zm94-84h70v344h-70zm85 122h72v222h-72zm626-45h72v268h-72zm80-78h54v346h-54z"/><path d="M895 410v-35l29-27 29 27v35z"/></g>
+<!-- distant Bangkok road and BTS -->
+<path d="M24 704h952" stroke="#d6d2be" stroke-width="17"/><path d="M24 716h952" stroke="#3e5660" stroke-width="8"/><g transform="translate(65 662)"><rect width="154" height="43" rx="12" fill="#eee9d8" stroke="#405b62" stroke-width="5"/><path d="M15 9h35v20H15zm46 0h34v20H61zm45 0h30v20h-30z" fill="#61969a"/><circle cx="30" cy="44" r="8" fill="#253d47"/><circle cx="123" cy="44" r="8" fill="#253d47"/></g>
+<text x="500" y="85" text-anchor="middle" font-family="Prompt,Arial,sans-serif" font-size="37" font-weight="700" fill="#172f3b">AI-FIRST ดูทันสมัย</text><text x="500" y="125" text-anchor="middle" font-family="Prompt,Arial,sans-serif" font-size="23" fill="#243f49">แต่ฐานข้อมูลพร้อมรองรับหรือยัง?</text>
+<!-- cutaway tower -->
+<g filter="url(#sh)" transform="rotate(-3 520 510)">
+<!-- tower body -->
+<path d="M252 185h512v615H252z" fill="url(#glass)" stroke="#172f3b" stroke-width="10"/>
+<!-- floors and windows -->
+<g fill="url(#window)" opacity=".9"><path d="M272 206h472v67H272z"/><path d="M272 286h472v67H272z"/><path d="M272 366h472v67H272z"/><path d="M272 446h472v67H272z"/><path d="M272 526h472v67H272z"/><path d="M272 606h472v67H272z"/><path d="M272 686h472v67H272z"/></g>
+<g stroke="#172f3e" stroke-width="9"><path d="M252 279h512M252 359h512M252 439h512M252 519h512M252 599h512M252 679h512M252 759h512"/></g>
+<!-- tiny people and desks upper floors -->
+<g fill="#e6b960" stroke="#263f48" stroke-width="3"><circle cx="330" cy="237" r="9"/><path d="M320 264q2-20 10-20t11 20z"/><circle cx="455" cy="319" r="9"/><path d="M445 346q2-20 10-20t11 20z"/><circle cx="590" cy="399" r="9"/><path d="M580 426q2-20 10-20t11 20z"/></g>
+<!-- thai roof cap -->
+<path d="M305 184l15-38h380l22 38" fill="#ad8148" stroke="#203a45" stroke-width="8"/><path d="M464 146v-34h104v34" fill="#d9b46d" stroke="#203a45" stroke-width="7"/><path d="M516 112V91" stroke="#203a45" stroke-width="6"/><circle cx="516" cy="83" r="9" fill="#d9b46d"/>
+</g>
+<!-- floor labels: overlay strips -->
+<g font-family="Prompt,Arial,sans-serif" text-anchor="middle" fill="#102b38">
+ <g><rect x="341" y="212" width="333" height="52" rx="9" fill="#f8f4e8" fill-opacity=".94"/><text x="507" y="236" font-size="21" font-weight="700">กลยุทธ์ AI</text><text x="507" y="257" font-size="13">AI STRATEGY</text></g>
+ <g><rect x="341" y="292" width="333" height="52" rx="9" fill="#f8f4e8" fill-opacity=".94"/><text x="507" y="316" font-size="21" font-weight="700">กรณีใช้งาน GenAI</text><text x="507" y="337" font-size="13">GENAI USE CASES</text></g>
+ <g><rect x="341" y="372" width="333" height="52" rx="9" fill="#f8f4e8" fill-opacity=".94"/><text x="507" y="396" font-size="21" font-weight="700">แดชบอร์ดและข้อมูลเชิงลึก</text><text x="507" y="417" font-size="13">DASHBOARDS &amp; INSIGHTS</text></g>
+ <g><rect x="341" y="452" width="333" height="52" rx="9" fill="#e7dfca" fill-opacity=".96"/><text x="507" y="476" font-size="21" font-weight="700">เจ้าของข้อมูล</text><text x="507" y="497" font-size="13">OWNERSHIP</text></g>
+ <g><rect x="341" y="532" width="333" height="52" rx="9" fill="#ded3bd" fill-opacity=".96"/><text x="507" y="556" font-size="21" font-weight="700">เส้นทางข้อมูล</text><text x="507" y="577" font-size="13">LINEAGE</text></g>
+ <g><rect x="341" y="612" width="333" height="52" rx="9" fill="#d9ccb3" fill-opacity=".96"/><text x="507" y="636" font-size="21" font-weight="700">เมทาดาทา</text><text x="507" y="657" font-size="13">METADATA</text></g>
+ <g><rect x="341" y="692" width="333" height="52" rx="9" fill="#d2c2a5" fill-opacity=".96"/><text x="507" y="716" font-size="21" font-weight="700">คุณภาพข้อมูล</text><text x="507" y="737" font-size="13">DATA QUALITY</text></g>
+</g>
+<!-- ground line and broken foundation -->
+<path d="M24 808q130-19 234 1t229-4 255 8 234-5v497H24z" fill="url(#earth)"/><path d="M24 808q130-19 234 1t229-4 255 8 234-5v497H24z" fill="url(#soil)"/>
+<path d="M166 811l118-25 42 25 71-23 56 26 73-30 71 27 72-21 78 20" fill="none" stroke="#f3dfb3" stroke-width="13"/>
+<!-- exposed basement/data layers -->
+<g font-family="Prompt,Arial,sans-serif" text-anchor="middle">
+ <path d="M287 810h455v86H287z" fill="#9b805d" stroke="#423c32" stroke-width="6"/><text x="514" y="846" fill="#fff4dc" font-size="22" font-weight="700">นิยามข้อมูล</text><text x="514" y="873" fill="#ead9b6" font-size="14">DEFINITIONS</text>
+ <path d="M287 896h455v86H287z" fill="#806c51" stroke="#423c32" stroke-width="6"/><text x="514" y="932" fill="#fff4dc" font-size="22" font-weight="700">ข้อมูลต้นทาง</text><text x="514" y="959" fill="#ead9b6" font-size="14">ROOT DATA SOURCES</text>
+ <path d="M287 982h455v86H287z" fill="#695840" stroke="#342f29" stroke-width="6"/><text x="514" y="1018" fill="#fff4dc" font-size="22" font-weight="700">ระบบต้นทางหลายชุด</text><text x="514" y="1045" fill="#ead9b6" font-size="14">CRM · ERP · FILES · LOGS</text>
+</g>
+<!-- tangled pipelines and disconnected boxes -->
+<g fill="none" stroke-linecap="round"><path d="M305 1045C176 1030 188 1140 89 1175s92 67 205 14 180 60 289 18 130 6 254-33" stroke="#c58b55" stroke-width="13"/><path d="M365 1057c-55 101 94 74 43 174s63 49 133-6 104 72 203 17" stroke="#65a8a5" stroke-width="10"/><path d="M683 1050c121 42 25 102 124 111" stroke="#d6b965" stroke-width="12"/><path d="M269 1087l-38 61m268-73-37 60m207-42 25 66" stroke="#352e28" stroke-width="7"/></g>
+<g fill="#bc9f70" stroke="#362f28" stroke-width="5"><rect x="72" y="1120" width="112" height="72" rx="6"/><rect x="815" y="1090" width="102" height="68" rx="6"/><rect x="404" y="1174" width="120" height="69" rx="6"/><rect x="691" y="1170" width="91" height="61" rx="6"/></g><g fill="#302f2a"><circle cx="102" cy="1147" r="7"/><circle cx="128" cy="1147" r="7"/><circle cx="842" cy="1118" r="7"/><circle cx="869" cy="1118" r="7"/><circle cx="436" cy="1201" r="7"/><circle cx="465" cy="1201" r="7"/></g>
+<!-- labels on foundation -->
+<g font-family="Prompt,Arial,sans-serif" fill="#fff3da"><text x="64" y="1087" font-size="18" font-weight="700">ข้อมูลซ้ำ</text><text x="772" y="1071" font-size="18" font-weight="700">ไฟล์กระจัดกระจาย</text><text x="63" y="1230" font-size="18" font-weight="700">ไม่มีคนดูแล</text><text x="754" y="1245" font-size="18" font-weight="700">ระบบไม่เชื่อมกัน</text></g>
+<!-- small cracked callout -->
+<path d="M220 834l-22 48 26 19-29 45 41 26" fill="none" stroke="#e2b66e" stroke-width="8" stroke-linejoin="round"/><path d="M775 810l-23 35 30 25-34 34" fill="none" stroke="#e2b66e" stroke-width="8"/>
+<rect x="95" y="1271" width="810" height="42" rx="14" fill="#f6f0e1" opacity=".95"/><text x="500" y="1299" text-anchor="middle" font-family="Prompt,Arial,sans-serif" font-size="19" font-weight="700" fill="#5a382d">ชั้นบนจะไปได้ไกลแค่ไหน ขึ้นอยู่กับฐานข้อมูลข้างล่าง</text>
+</svg>
