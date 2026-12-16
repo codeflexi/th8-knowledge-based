@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-16
 type: infographic
 tags: [#enterprise-architecture, #career, #EA-leadership, #CIO, #decision-making, #portfolio, #technical-debt]
-related: [[hub-my-positioning]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-18-field-cto-operating-model]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]]
+related: [[hub-my-positioning]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-13-cio-10-questions-before-transformation]], [[2026-11-13-application-portfolio-assessment-7r]], [[2026-11-11-ea-stop-enforcing-start-influencing]], [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-13-thai-5b-enterprise-ops-systems-ai-readiness]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-18-field-cto-operating-model]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-11-23-ea-transition-domain-to-enterprise-leadership]], [[2026-12-16-enterprise-influence-seven-principles]]
 ---
 
 # ก้าวจาก Solution Architect สู่ Enterprise Architect และ 10 เครื่องมือตัดสินใจของผู้บริหาร
@@ -188,6 +188,7 @@ related: [[hub-my-positioning]], [[2026-11-13-ea-enterprise-operating-system]], 
 - [[2026-11-18-field-cto-operating-model]] — เส้นทาง expand-connect-influence-lead ของ EA ไปสู่บทบาทระดับผู้บริหาร Field CTO คืออีกทางของเส้นเดียวกันฝั่งผู้ขาย
 - [[2026-11-23-ea-vs-sa-direction-and-design]] — ก้าวจาก SA ไปเป็น EA ต้องเปลี่ยนคำถามจาก "แบบนี้ดีไหม" เป็น "พอร์ตนี้ไปถูกทางไหม"
 - [[2026-11-23-ea-transition-domain-to-enterprise-leadership]] — ภาพจาก Transform Partner ชุดเดียวกัน โน้ตนั้นเน้นเครื่องมือที่ใช้ในวงผู้บริหาร โน้ตนี้เน้นกองชั้นและ 5 หน้าที่
+- [[2026-12-16-enterprise-influence-seven-principles]] — เกี่ยวข้องกัน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

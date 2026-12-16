@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-11-11
 type: post + diagram
 tags: [#enterprise-architecture, #governance, #influence, #architect-roles, #shadow-IT]
-related: [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-12-01-five-ways-assess-ea-maturity]], [[2026-12-03-ea-value-realization-governance]]
+related: [[2026-11-11-ea-15-second-pitch-boardroom]], [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-11-unbeatable-krathing-mission-to-the-moon]], [[2026-11-11-retail-business-capability-architecture-pl]], [[2026-11-11-medallion-gold-layer-use-case]], [[2026-11-11-onelake-five-architecture-patterns]], [[2026-11-11-integration-architecture-design-for-failure]], [[2026-11-11-multi-agent-orchestration-vs-swarm]], [[2026-11-12-architecture-lifecycle-management]], [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-13-first-30-days-diagnose-organisation]], [[2026-11-13-ea-enterprise-operating-system]], [[2026-11-17-ea-decision-ready-advice]], [[2026-11-20-ea-enabled-ai-architecture-overview]], [[2026-11-20-making-ea-happen-political-architecture]], [[2026-11-23-ea-vs-sa-direction-and-design]], [[2026-12-01-five-ways-assess-ea-maturity]], [[2026-12-03-ea-value-realization-governance]], [[2026-12-16-enterprise-influence-seven-principles]]
 ---
 
 # EA เลิกเป็นตำรวจ แล้วเป็นคนที่ทีมอยากมาหา — Stop Enforcing, Start Influencing
@@ -253,6 +253,7 @@ Build consensus → Facilitate co-creation → Evangelize with stories → Gover
 - [[2026-11-23-why-ea-fails-to-influence-decisions]] — 6 จุดที่สายโซ่ขาด รวมถึง governance ที่ช้า
 - [[2026-12-01-five-ways-assess-ea-maturity]] — EA ที่พิสูจน์คุณค่าได้ไม่ต้องเป็นด่าน
 - [[2026-12-03-ea-value-realization-governance]] — สอดคล้องกัน: เลิกเป็นด่านตรวจ แต่โน้ตนั้นเน้นอิทธิพล โน้ตนี้เน้นตัววัด
+- [[2026-12-16-enterprise-influence-seven-principles]] — เกี่ยวข้องกัน
 
 <!-- ═══ ชั้น 3: ภาคผนวก ═══ -->
 ## ภาคผนวก

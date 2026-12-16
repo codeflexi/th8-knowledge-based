@@ -199,3 +199,4 @@ tags: [#hub, #career, #positioning, #consulting]
 - [[2026-12-09-th8-customer-fit-guide-50-lessons]] — **TH8 Customer-Fit Guide + ตรวจ BMC (9 ธ.ค.):** 8 หลักจาก 50 บทเรียน และผลตรวจ BMC รายบล็อก
 - [[2026-12-09-business-design-workshop-sketchnotes]] — **Business Design toolkit (sketchnote 7 หน้า + แหล่งอ่านต่อ):** เครื่องมือ Strategyzer ที่ใช้ออกแบบและทดสอบข้อเสนอของ TH8
 - [[2026-12-09-th8-playbook-pad-jang-du-yaek-long-mong]] — **TH8 Playbook ปวด · จ้าง · ดู · แยก · ลอง · มอง:** 50 บทเรียนจัดเป็น 6 คำ พร้อมสคริปต์และแม่แบบใช้จริง
+- [[2026-12-16-enterprise-influence-seven-principles]] — 7 หลักการสู่อิทธิพลระดับองค์กร (framework ฝั่ง To)

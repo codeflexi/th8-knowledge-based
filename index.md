@@ -15,6 +15,7 @@
 
 **ทุกโน้ต** — หนึ่งบรรทัดต่อหนึ่งเรื่อง ใหม่สุดอยู่บน
 
+- [[2026-12-16-enterprise-influence-seven-principles]] — 7 หลักการฝั่ง To: มองกว้าง · พูดเป็นเงิน · อยู่ในห้อง พร้อมวิธีทำ สัญญาณ กับดัก และแผน 90 วัน · #enterprise-architecture #decision-making
 - [[2026-12-15-agent-harness-twelve-terms]] — Agent harness 12 คำ (Shivani Virdi): หกกลุ่ม core loop · context management · loaded knowledge · beyond the window · checks & guardrails · observability · context rot ✅ · ตัวตรวจบอกว่าเสร็จ · permission + sandbox อยู่นอกโมเดล · #agent-harness #context-engineering
 - [[2026-12-15-banking-api-platform]] — Banking API platform (ผู้เขียนไม่ระบุ): gateway เป็นแค่ประตูหน้า · ห้าชั้น identity · orchestration · integration · event streaming · observability · domain services เป็นเจ้าของข้อมูล · agent ต้องเรียก governed API · ห้าขั้นถึง AI-ready platform · #banking #api #integration-architecture
 - [[2026-12-15-core-banking-ea-strategy]] — Core banking modernization ผ่าน EA (ผู้เขียนไม่ระบุ): core เก็บบัญชี ยอด การลงบัญชี · journey อยู่นอก core · workflow อนุมัติ core ลงบัญชีแล้วส่ง event · roadmap หกขั้น Monolithic→Autonomous (bounded + human oversight) · reconcile ก่อนปลด · #core-banking #enterprise-architecture

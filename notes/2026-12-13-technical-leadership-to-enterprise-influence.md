@@ -5,7 +5,7 @@ source_date: unknown
 captured: 2026-12-13
 type: infographic
 tags: [#enterprise-architecture, #career, #stakeholder-management, #leadership]
-related: [[2026-12-13-five-common-ea-mistakes]], [[2026-12-13-togaf-adm-cycle]], [[2026-11-19-strategic-governance-architecture]]
+related: [[2026-12-13-five-common-ea-mistakes]], [[2026-12-13-togaf-adm-cycle]], [[2026-11-19-strategic-governance-architecture]], [[2026-12-16-enterprise-influence-seven-principles]]
 ---
 
 # จากผู้นำเทคนิคสู่อิทธิพลระดับองค์กร — ทำไม architect หลุดจากห้องที่ตัดสินใจจริง
@@ -85,6 +85,7 @@ architect สร้างมาตรฐาน governance และ target state
 - [[2026-12-13-five-common-ea-mistakes]] — EA อยู่ต่ำเกินไป ภาษาเทคนิค
 - [[2026-12-13-togaf-adm-cycle]] — วงจร ADM ที่คุณค่าเกิดตอนลงมือ
 - [[2026-11-19-strategic-governance-architecture]] — governance เชิงกลยุทธ์
+- [[2026-12-16-enterprise-influence-seven-principles]] — เกี่ยวข้องกัน
 
 ## ภาคผนวก
 ### โครงสร้างภาพ
