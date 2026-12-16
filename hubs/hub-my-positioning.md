@@ -120,7 +120,7 @@ tags: [#hub, #career, #positioning, #consulting]
 - ประโยคเปิดตัว 7 วินาที (ร่าง 2026-12-15 · ยืนยันด้วยคำตอบข้อ 7): "ผมช่วยให้ทุกฝ่ายในห้อง ชี้กล่องเดียวกันได้ภายใน 90 นาทีครับ" · อีก 3 แบบและสคริปต์ทำให้ดู 2 นาที อยู่ในหน้า HTML ด้านบน
 - เคสที่ทำจนจบ (สถานการณ์ → สิ่งที่ตัดสินใจ → ตัวเลขก่อน/หลัง → บทเรียน): [ใส่เรื่องจริงของคุณ]
 
-## Replica ที่เกี่ยวข้อง (27 หน้า · 2026-12-16)
+## Replica ที่เกี่ยวข้อง (28 หน้า · 2026-12-16)
 ภาพต้นฉบับที่ทำใหม่เป็นภาษาไทย (Replica) จากโน้ตที่ hub นี้ใช้เป็นหลักฐาน จัดตามจุดขาย เลย์เอาต์เป็นงานออกแบบของผู้เขียนต้นฉบับ เครดิตอยู่ท้ายแต่ละหน้า
 
 **ท่าไม้ตาย: กติกาการตัดสินใจ**
@@ -140,6 +140,7 @@ tags: [#hub, #career, #positioning, #consulting]
 |---|---|
 | [พูดภาษา CEO · CIO · CFO](../assets/ea-function-influences-ceo-cio-cfo-replica.html) | [[2026-11-23-ea-function-influences-ceo-cio-cfo]] |
 | [จากผู้นำเทคนิคสู่อิทธิพลระดับองค์กร](../assets/2026-12-13-ea-influence-th8.html) | [[2026-12-13-technical-leadership-to-enterprise-influence]] |
+| [7 หลักการสู่อิทธิพลระดับองค์กร (framework ฝั่ง To)](../assets/2026-12-16-th8-enterprise-influence-framework.html) | [[2026-12-13-technical-leadership-to-enterprise-influence]] |
 | [จาก Solution สู่ Enterprise Architect](../assets/transition-to-ea-replica.html) | [[2026-11-16-transition-to-ea-executive-operating-tools]] |
 | [10 เครื่องมือหน้าเดียวสำหรับผู้บริหาร](../assets/executive-operating-tools-replica.html) | [[2026-11-16-transition-to-ea-executive-operating-tools]] |
 | [EA transition · เชื่อมทุกชั้น](../assets/ea-transition-domain-to-enterprise-replica.html) | [[2026-11-23-ea-transition-domain-to-enterprise-leadership]] |
