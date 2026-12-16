@@ -10,9 +10,9 @@ related: [[2026-12-08-anatomy-of-an-ai-agent]], [[2026-12-08-agentic-loop-archit
 
 # แผนภาพเดียวที่อธิบาย AI agent ทุกตัว — เจ็ดส่วนในวงเดียว และสองจุดตัดสินใจ
 
-**Replica TH8 theme:** [2026-12-09-one-architecture-every-ai-agent-th8.html](../assets/2026-12-09-one-architecture-every-ai-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XZJPENeZks953LJJf1icjS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-09-one-architecture-every-ai-agent-th8.html](../assets/2026-12-09-one-architecture-every-ai-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-one-architecture-every-ai-agent-th8.html)
 
-**Infographic:** [2026-12-09-one-architecture-every-ai-agent-infographic.html](../assets/2026-12-09-one-architecture-every-ai-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5EVu84GqoCZMLAbaCRdh6j) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-09-one-architecture-every-ai-agent-infographic.html](../assets/2026-12-09-one-architecture-every-ai-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-one-architecture-every-ai-agent-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ทุกยี่ห้อมีโครงเหมือนกันไหม และเมื่อ agent ทำงานผิดใน production ควรไปดูตรงไหนก่อน
 

@@ -10,7 +10,7 @@ related: [[2026-12-08-nine-ways-grade-ai-agent]], [[2026-12-04-six-agent-design-
 
 # กายวิภาค agent ที่ตรวจงานตัวเอง — เครื่องมือตัดสิน โมเดลซ่อม คนชี้ขาด
 
-**Replica TH8 theme:** [2026-12-08-self-verifying-agent-anatomy-th8.html](../assets/2026-12-08-self-verifying-agent-anatomy-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6BH1j1UDJ9XwzCtrnQ1gWt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-self-verifying-agent-anatomy-th8.html](../assets/2026-12-08-self-verifying-agent-anatomy-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-self-verifying-agent-anatomy-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** จะให้ agent เขียนโค้ดเองได้อย่างไร โดยไม่ต้องเชื่อคำว่า "เสร็จแล้ว" ของมัน
 

@@ -10,9 +10,9 @@ related: [[2026-12-03-core-banking-to-ai-first-banking]], [[2026-12-15-banking-a
 
 # Core banking modernization ผ่าน EA — อะไรอยู่ใน core อะไรย้ายออก
 
-**Infographic:** [2026-12-15-core-banking-ea-strategy-infographic.html](../assets/2026-12-15-core-banking-ea-strategy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/JSmViLDDAnepJQda4hZCT8) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-core-banking-ea-strategy-infographic.html](../assets/2026-12-15-core-banking-ea-strategy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-core-banking-ea-strategy-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-core-banking-ea-strategy-th8.html](../assets/2026-12-15-core-banking-ea-strategy-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XbGjbJpPqx7QcF5QQf1zA3) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-core-banking-ea-strategy-th8.html](../assets/2026-12-15-core-banking-ea-strategy-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-core-banking-ea-strategy-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ธนาคารจะปรับ core banking โดยไม่ต้องรื้อทั้งหมดได้อย่างไร และอะไรควรอยู่ใน core
 

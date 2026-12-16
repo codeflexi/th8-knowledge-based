@@ -10,9 +10,9 @@ related: [[2026-12-04-sdlc-to-adlc-artifact-chain]], [[2026-11-17-traditional-vs
 
 # AI-DLC คืออะไร ทำไมสำคัญ — ออกแบบวงจรพัฒนาซอฟต์แวร์ใหม่รอบ AI ไม่ใช่เอา AI มาเร่งวงจรเดิม
 
-**Replica TH8 theme:** [2026-12-08-ai-dlc-why-it-matters-th8.html](../assets/2026-12-08-ai-dlc-why-it-matters-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QWcGTHzitjjBUTpM3V7XKi) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-ai-dlc-why-it-matters-th8.html](../assets/2026-12-08-ai-dlc-why-it-matters-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-dlc-why-it-matters-th8.html)
 
-**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4SymEEzzLLyh8SUVdDs1MU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-agent-demo-to-production-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีมพัฒนาที่ใช้ AI เขียนโค้ดแล้ว แต่ส่งงานไม่เร็วขึ้น ติดอยู่ตรงไหน และ AI-DLC ของ AWS เสนอให้เปลี่ยนอะไร
 

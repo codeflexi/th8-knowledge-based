@@ -10,9 +10,9 @@ related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-23-why-ea-
 
 # The EA Capability Orbit — EA เป็นวินัยการตัดสินใจระดับองค์กร
 
-**Infographic:** [2026-12-08-ea-capability-orbit-infographic.html](../assets/2026-12-08-ea-capability-orbit-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GoawFhHkPa74Jj6LyGr5GK) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-ea-capability-orbit-infographic.html](../assets/2026-12-08-ea-capability-orbit-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ea-capability-orbit-infographic.html)
 
-**Replica:** [2026-12-08-ea-capability-orbit-replica.html](../assets/2026-12-08-ea-capability-orbit-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/JJdADGhkUhZ9R6dAKqVjTR) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-08-ea-capability-orbit-replica.html](../assets/2026-12-08-ea-capability-orbit-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ea-capability-orbit-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทุกโครงการผ่านหมด แต่ทำไมองค์กรกลับซับซ้อนขึ้นทุกปี แล้ว EA ควรอยู่ตรงไหนของการตัดสินใจ
 

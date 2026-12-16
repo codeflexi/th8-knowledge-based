@@ -10,9 +10,9 @@ related: [[2026-12-03-shared-enterprise-ontology-agents]], [[2026-12-03-ontology
 
 # The right answer path for every question — ชั้นความรู้ ontology + knowledge base ที่สร้างครั้งเดียวแล้วมีเจ้าของ
 
-**Infographic:** [ontology-knowledge-layer-infographic.html](../assets/ontology-knowledge-layer-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9MVrLs2pXJ4J2CCkoVgHwf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ontology-knowledge-layer-infographic.html](../assets/ontology-knowledge-layer-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ontology-knowledge-layer-infographic.html)
 
-**Replica:** [ontology-knowledge-layer-replica.html](../assets/ontology-knowledge-layer-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/NeBA7GAgLWPvDdQ47PBgLQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ontology-knowledge-layer-replica.html](../assets/ontology-knowledge-layer-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ontology-knowledge-layer-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมงาน ontology ถูกเลื่อนไป "เฟสสอง" ทุกโครงการ และจะทำให้ถูกลงจนอยู่ในเฟสแรกได้อย่างไร
 

@@ -10,9 +10,9 @@ related: [[2026-11-17-visualizing-rag-pipeline]], [[2026-12-08-how-data-lineage-
 
 # 9 แนวคิดของข้อมูลพร้อมใช้กับ AI — RAG ดีได้แค่เท่าท่อข้อมูลของมัน
 
-**Replica TH8 theme:** [2026-12-09-nine-concepts-ai-ready-data-th8.html](../assets/2026-12-09-nine-concepts-ai-ready-data-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Q12RLF1xaC7qA2tAF9hz8B) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-09-nine-concepts-ai-ready-data-th8.html](../assets/2026-12-09-nine-concepts-ai-ready-data-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-nine-concepts-ai-ready-data-th8.html)
 
-**Infographic:** [2026-12-09-nine-concepts-ai-ready-data-infographic.html](../assets/2026-12-09-nine-concepts-ai-ready-data-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GWGsJ8hWd2p5hzT2mxGsAC) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-09-nine-concepts-ai-ready-data-infographic.html](../assets/2026-12-09-nine-concepts-ai-ready-data-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-nine-concepts-ai-ready-data-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** แชตบอตตอบจากเอกสารบริษัทตอบผิดอย่างมั่นใจ ตอบจากนโยบายเก่า หรือเผยเอกสารที่คนถามไม่ควรเห็น ปัญหาอยู่ที่โมเดล หรืออยู่ที่ข้อมูลก่อนถึงโมเดล
 

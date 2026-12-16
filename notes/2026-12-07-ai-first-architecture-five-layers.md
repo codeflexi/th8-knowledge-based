@@ -10,9 +10,9 @@ related: [[2026-11-30-ontology-driven-ai-reference-architecture]], [[2026-12-04-
 
 # AI-First Architecture — ห้าชั้นที่ทำให้ AI ใช้ข้อมูลองค์กรได้จริง
 
-**Infographic:** [2026-12-07-ai-first-architecture-infographic.html](../assets/2026-12-07-ai-first-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UBRPXwyqVPWRQZMJAZ1aTD) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-07-ai-first-architecture-infographic.html](../assets/2026-12-07-ai-first-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-07-ai-first-architecture-infographic.html)
 
-**Replica:** [2026-12-07-ai-first-architecture-replica.html](../assets/2026-12-07-ai-first-architecture-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KomLT9ymn3jpZnnexTaf3B) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-07-ai-first-architecture-replica.html](../assets/2026-12-07-ai-first-architecture-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-07-ai-first-architecture-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ต่อ LLM เข้ากับระบบแล้ว ทำไม AI ยังตอบเรื่องธุรกิจเราผิด ๆ ถูก ๆ และขยายไม่ได้
 

@@ -10,9 +10,9 @@ related: [[2026-11-24-ai-first-culture-skills-structure]], [[2026-12-02-agentic-
 
 # ทักษะ · บริบท · ข้อมูล — สามชั้นที่ทำให้ AI ทำงานได้จริง
 
-**Infographic:** [ai-skills-context-data-infographic.html](../assets/ai-skills-context-data-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Rjex7sUvdwgYTQxAfCDWnZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-skills-context-data-infographic.html](../assets/ai-skills-context-data-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-skills-context-data-infographic.html)
 
-**Replica:** [ai-skills-context-data-replica.html](../assets/ai-skills-context-data-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XjFg1B5MTF3RrcwrJ3fL2v) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-skills-context-data-replica.html](../assets/ai-skills-context-data-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-skills-context-data-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เครื่องมือ AI เปลี่ยนทุกเดือน ทีมควรเรียนอะไรก่อน และทำไม agent ที่ prompt ดีแล้วยังตอบพลาด ถ้าปัญหาอยู่ที่ข้อมูลข้างใต้ด้วย
 

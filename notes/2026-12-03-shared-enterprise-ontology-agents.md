@@ -10,9 +10,9 @@ related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-ai-n
 
 # Why AI Agents Need a Shared Enterprise Ontology — protocol เชื่อม agent แต่ ontology ทำให้เข้าใจตรงกัน
 
-**Infographic:** [shared-enterprise-ontology-infographic.html](../assets/shared-enterprise-ontology-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WzjZW2KXw7UpMh2yVJM6dY) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [shared-enterprise-ontology-infographic.html](../assets/shared-enterprise-ontology-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/shared-enterprise-ontology-infographic.html)
 
-**Replica:** [shared-enterprise-ontology-replica.html](../assets/shared-enterprise-ontology-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/K6rY268rZ8vFhsToMqnta5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [shared-enterprise-ontology-replica.html](../assets/shared-enterprise-ontology-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/shared-enterprise-ontology-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent หลายตัวคุยกันได้แล้วผ่าน MCP และ A2A ทำไมงานข้ามฝ่ายยังออกมาผิด และต้องเพิ่มอะไร
 

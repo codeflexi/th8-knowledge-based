@@ -10,9 +10,9 @@ related: [[2026-12-13-five-common-ea-mistakes]], [[2026-12-13-togaf-adm-cycle]],
 
 # จากผู้นำเทคนิคสู่อิทธิพลระดับองค์กร — ทำไม architect หลุดจากห้องที่ตัดสินใจจริง
 
-**Replica TH8 theme:** [2026-12-13-ea-influence-th8.html](../assets/2026-12-13-ea-influence-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LqUCA69jjA5ZJeQ342py3u) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ea-influence-th8.html](../assets/2026-12-13-ea-influence-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ea-influence-th8.html)
 
-**Infographic:** [2026-12-13-ea-influence-infographic.html](../assets/2026-12-13-ea-influence-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/H9ATPkG8ZSeq2XrBjy3Cs7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ea-influence-infographic.html](../assets/2026-12-13-ea-influence-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ea-influence-infographic.html)
 
 ## คำถาม
 architect สร้างมาตรฐาน governance และ target state ไว้ครบ แต่ตอนที่องค์กรตัดสินเรื่องใหญ่ ทำไม architecture ไม่ได้อยู่ในห้อง

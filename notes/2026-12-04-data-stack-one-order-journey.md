@@ -10,9 +10,9 @@ related: [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-12-
 
 # Modern data stack ผ่านออร์เดอร์เดียว — เกิด · ย้าย · เก็บ · แปลง · ใช้ และมีคนคุมจังหวะ
 
-**Infographic:** [2026-12-04-data-stack-order-infographic.html](../assets/2026-12-04-data-stack-order-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5CBs1GdjRdsKS9EAX1nvmE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-data-stack-order-infographic.html](../assets/2026-12-04-data-stack-order-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-data-stack-order-infographic.html)
 
-**Infographic:** [2026-12-04-data-stack-order-replica.html](../assets/2026-12-04-data-stack-order-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Coui4CS6BSZbywA69GZ6iQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-data-stack-order-replica.html](../assets/2026-12-04-data-stack-order-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-data-stack-order-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ออร์เดอร์หนึ่งรายการในแอป เดินทางยังไงจนกลายเป็นตัวเลขบน dashboard และข้อมูลป้อนโมเดล AI
 

@@ -10,9 +10,9 @@ related: [[2026-12-02-ai-governance-risk-assurance-compliance-audit]], [[2026-11
 
 # ให้ agent ทำงานตัดสินใจ แล้วคุมให้ตรวจได้
 
-**Infographic:** [judgement-agent-controls-infographic.html](../assets/judgement-agent-controls-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/E36nugL3umrWyGqfUDm2cD) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [judgement-agent-controls-infographic.html](../assets/judgement-agent-controls-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/judgement-agent-controls-infographic.html)
 
-**Replica:** [judgement-agent-controls-replica.html](../assets/judgement-agent-controls-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LapMhbHbeziVMKF8iZs6vH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [judgement-agent-controls-replica.html](../assets/judgement-agent-controls-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/judgement-agent-controls-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ในกระบวนการหนึ่ง AI agent ควรเข้าไปทำตรงไหน และต้องมีอะไรรองรับบ้าง ทั้งข้อมูล ความปลอดภัย และหลักฐาน จึงจะกล้าปล่อยให้มันทำงานจริง
 

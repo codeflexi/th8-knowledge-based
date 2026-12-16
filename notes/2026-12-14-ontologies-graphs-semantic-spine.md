@@ -10,9 +10,9 @@ related: [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-08-own-your-ont
 
 # Ontology และกราฟให้อะไรกับ AI agent — ความหมาย · ข้อเท็จจริง · การกระทำ
 
-**Replica TH8 theme:** [2026-12-14-ontologies-graphs-th8.html](../assets/2026-12-14-ontologies-graphs-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Rzcqv4CZnRRhEL6tjprj69) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-ontologies-graphs-th8.html](../assets/2026-12-14-ontologies-graphs-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-ontologies-graphs-th8.html)
 
-**Infographic:** [2026-12-14-ontologies-graphs-infographic.html](../assets/2026-12-14-ontologies-graphs-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/JbvCK9SujbJ85rAugArAt8) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-ontologies-graphs-infographic.html](../assets/2026-12-14-ontologies-graphs-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-ontologies-graphs-infographic.html)
 
 ## คำถาม
 เมื่อ agent ถามว่า "ทำไมรายได้ไตรมาส 3 ลดลง" มันต้องรู้อะไรบ้างก่อนตอบได้ถูก และเครื่องมือ ontology จาก NVIDIA, AWS และ Google ช่วยคนละส่วนอย่างไร

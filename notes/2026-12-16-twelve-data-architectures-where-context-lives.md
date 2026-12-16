@@ -10,9 +10,9 @@ related: [[2026-11-17-data-fabric-mesh-knowledge-graph]], [[2026-11-24-ontology-
 
 # 12 สถาปัตยกรรมข้อมูลสำหรับ AI — context อยู่ที่ไหน แต่ละแบบทำให้บาง context หยิบง่าย บางอย่างหยิบยาก
 
-**Infographic:** [2026-12-16-twelve-data-architectures-infographic.html](../assets/2026-12-16-twelve-data-architectures-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Gr5hwWCqRTZgLhngcvrHGP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-twelve-data-architectures-infographic.html](../assets/2026-12-16-twelve-data-architectures-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-twelve-data-architectures-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-twelve-data-architectures-th8.html](../assets/2026-12-16-twelve-data-architectures-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/1qmp8uEcsUshYdYQFMjKdV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-twelve-data-architectures-th8.html](../assets/2026-12-16-twelve-data-architectures-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-twelve-data-architectures-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ต้องตอบคำถามธุรกิจหนึ่งข้อ ต้องดึง context จากระบบข้อมูลแบบไหนบ้าง และแต่ละแบบเก่งเรื่องอะไร
 

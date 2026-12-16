@@ -10,9 +10,9 @@ related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026
 
 # Semantic Model · Ontology · Knowledge Graph — ตัวเลขที่เชื่อได้ ความหมายร่วม และบริบทที่เชื่อมกัน
 
-**Infographic:** [semantic-ontology-kg-infographic.html](../assets/semantic-ontology-kg-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Te5UnCs8vofqttHsoppMB1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [semantic-ontology-kg-infographic.html](../assets/semantic-ontology-kg-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/semantic-ontology-kg-infographic.html)
 
-**Replica:** [semantic-ontology-kg-replica.html](../assets/semantic-ontology-kg-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WoQ6m8P4jozwi9oMFCE8sv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [semantic-ontology-kg-replica.html](../assets/semantic-ontology-kg-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/semantic-ontology-kg-replica.html)
 
 ## สรุปหน้าเดียว
 

@@ -10,9 +10,9 @@ related: [[2026-12-13-hidden-costs-of-ai-eight-layers]], [[2026-12-14-ai-pilot-v
 
 # The Total Cost of AI Ownership — ต้นทุนที่ business case ไม่แสดง
 
-**Replica TH8 theme:** [2026-12-14-total-cost-of-ai-ownership-th8.html](../assets/2026-12-14-total-cost-of-ai-ownership-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VoyPoq5vYaSDLXsYQ5tW1k) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-total-cost-of-ai-ownership-th8.html](../assets/2026-12-14-total-cost-of-ai-ownership-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-total-cost-of-ai-ownership-th8.html)
 
-**Infographic:** [2026-12-14-total-cost-of-ai-ownership-infographic.html](../assets/2026-12-14-total-cost-of-ai-ownership-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RJnVVrdAbqGqQcHbvSfpoq) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-total-cost-of-ai-ownership-infographic.html](../assets/2026-12-14-total-cost-of-ai-ownership-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-total-cost-of-ai-ownership-infographic.html)
 
 ## คำถาม
 business case ของโครงการ AI ส่วนใหญ่ขออนุมัติแค่ค่าสร้างและค่า license แล้วหลังขึ้นระบบจริง เงินไปหมดกับอะไรบ้าง

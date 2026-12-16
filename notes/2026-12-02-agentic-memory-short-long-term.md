@@ -11,9 +11,9 @@ related: [[2026-11-20-ai-agent-cost-context-engineering]], [[2026-11-12-ai-agent
 
 # Agentic Memory — ความจำระยะสั้นกับระยะยาว ภายใน agent harness
 
-**Infographic:** [agentic-memory-infographic.html](../assets/agentic-memory-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6GFRMA5rYEL6Azfa7vff6j) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agentic-memory-infographic.html](../assets/agentic-memory-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-memory-infographic.html)
 
-**Replica:** [agentic-memory-replica.html](../assets/agentic-memory-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/R1aVhHjCrLBYxn8YcWzzPY) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agentic-memory-replica.html](../assets/agentic-memory-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-memory-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไม AI agent ยิ่งทำงานนาน ยิ่งแพง ยิ่งช้า และบางทีตอบเพี้ยน แล้วต้องจัดการความจำของมันอย่างไร
 

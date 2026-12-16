@@ -10,9 +10,9 @@ related: [[2026-12-08-data-engineering-architecture-aws-azure-gcp]], [[2026-12-1
 
 # Data Engineering บน AWS — 8 บริการหลักทำงานต่อกันอย่างไร
 
-**Replica TH8 theme:** [2026-12-13-aws-de-th8.html](../assets/2026-12-13-aws-de-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/NodixoHKybhkVX6Muaczix) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-aws-de-th8.html](../assets/2026-12-13-aws-de-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-aws-de-th8.html)
 
-**Infographic:** [2026-12-13-aws-de-infographic.html](../assets/2026-12-13-aws-de-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RA5SJjJpBtuPcwd6FBXsJh) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-aws-de-infographic.html](../assets/2026-12-13-aws-de-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-aws-de-infographic.html)
 
 ## คำถาม
 AWS มีบริการเป็นร้อย ถ้าจะสร้าง data pipeline ต้องรู้ตัวไหนบ้าง และแต่ละตัวต่อกันอย่างไร

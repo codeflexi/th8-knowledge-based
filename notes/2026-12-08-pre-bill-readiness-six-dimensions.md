@@ -10,7 +10,7 @@ related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-08-nine-ways-grad
 
 # ใบแจ้งหนี้ครบ ไม่ได้แปลว่าพร้อมส่ง — หกมิติของการตรวจก่อนวางบิล
 
-**Replica TH8 theme:** [2026-12-08-pre-bill-readiness-six-dimensions-th8.html](../assets/2026-12-08-pre-bill-readiness-six-dimensions-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KKN6m4RscCxaSffq96FKFh) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-pre-bill-readiness-six-dimensions-th8.html](../assets/2026-12-08-pre-bill-readiness-six-dimensions-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-pre-bill-readiness-six-dimensions-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมใบแจ้งหนี้ที่ตัวเลขถูกทุกบรรทัด ยังถูกลูกค้าตีกลับ และเงินเข้าช้า
 

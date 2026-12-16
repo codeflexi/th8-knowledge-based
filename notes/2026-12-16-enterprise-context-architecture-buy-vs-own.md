@@ -10,9 +10,9 @@ related: [[2026-12-16-twelve-data-architectures-where-context-lives]], [[2026-12
 
 # ปัญหามักอยู่ที่ context ไม่ใช่โมเดล — ซื้อ AI และเครื่องมือ context ได้ แต่สถาปัตยกรรมความรู้องค์กรต้องเป็นของเรา
 
-**Infographic:** [2026-12-16-enterprise-context-architecture-infographic.html](../assets/2026-12-16-enterprise-context-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RRjosTSuPc9TJNMxRWVY3e) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-enterprise-context-architecture-infographic.html](../assets/2026-12-16-enterprise-context-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-enterprise-context-architecture-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-enterprise-context-architecture-th8.html](../assets/2026-12-16-enterprise-context-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CvtxUcvLhFwGwtSHnsaKQA) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-enterprise-context-architecture-th8.html](../assets/2026-12-16-enterprise-context-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-enterprise-context-architecture-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ซื้อ AI สำเร็จรูปเฉพาะทางมาแล้ว ทำไมยังตอบคำถามที่ข้ามหลายระบบขององค์กรไม่ได้ และอะไรที่องค์กรต้องสร้างเอง
 

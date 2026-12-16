@@ -10,9 +10,9 @@ related: [[2026-12-08-ai-dlc-why-it-matters]], [[2026-12-13-ai-sdlc-15-concepts]
 
 # Agile vs AI-DLC — ใส่ AI ในทุก sprint แล้วยังพลาดโอกาสใหญ่ได้
 
-**Replica TH8 theme:** [2026-12-14-agile-vs-ai-dlc-th8.html](../assets/2026-12-14-agile-vs-ai-dlc-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6vWFxaZesPHzHax3SyjPbg) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-agile-vs-ai-dlc-th8.html](../assets/2026-12-14-agile-vs-ai-dlc-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-agile-vs-ai-dlc-th8.html)
 
-**Infographic:** [2026-12-14-agile-vs-ai-dlc-infographic.html](../assets/2026-12-14-agile-vs-ai-dlc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/THm1PYAbBjHh4VdthbqdrG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-agile-vs-ai-dlc-infographic.html](../assets/2026-12-14-agile-vs-ai-dlc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-agile-vs-ai-dlc-infographic.html)
 
 ## คำถาม
 ถ้าทีมใช้ AI ช่วยเขียนโค้ดในทุก sprint แล้ว ทำไมผู้เขียนบอกว่ายังพลาดโอกาสใหญ่ และ AI-DLC เปลี่ยนอะไรที่ Agile ไม่ได้เปลี่ยน

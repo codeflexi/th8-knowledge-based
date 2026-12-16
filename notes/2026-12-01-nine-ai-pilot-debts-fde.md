@@ -10,9 +10,9 @@ related: [[2026-11-30-fde-decision-making-framework]], [[2026-11-11-ai-enterpris
 
 # 9 หนี้ที่ฆ่า AI pilot และ FDE ใช้หนี้แต่ละก้อนอย่างไร
 
-**Infographic:** [ai-pilot-debt-infographic.html](../assets/ai-pilot-debt-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BEj5MmPCvHGzSueJSbJz1x) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-pilot-debt-infographic.html](../assets/ai-pilot-debt-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-pilot-debt-infographic.html)
 
-**Replica:** [ai-pilot-debt-replica.html](../assets/ai-pilot-debt-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/1bw1ZAuH7HRCnUpCsPk3V1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-pilot-debt-replica.html](../assets/ai-pilot-debt-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-pilot-debt-replica.html)
 
 ## สรุปหน้าเดียว
 

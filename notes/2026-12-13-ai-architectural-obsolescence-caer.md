@@ -10,9 +10,9 @@ related: [[2026-12-08-agent-harness-model-brain-body]], [[2026-12-02-agentic-har
 
 # AI Architectural Obsolescence — เมื่อแนวปฏิบัติที่ดีเมื่อวานกลายเป็นภาระต้นทุนวันนี้ (CAER)
 
-**Replica TH8 theme:** [2026-12-13-caer-th8.html](../assets/2026-12-13-caer-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KwS7GXCFnZxw3d841sbWEC) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-caer-th8.html](../assets/2026-12-13-caer-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-caer-th8.html)
 
-**Infographic:** [2026-12-13-caer-infographic.html](../assets/2026-12-13-caer-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MULW9TmnAix4YZ65aNbuya) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-caer-infographic.html](../assets/2026-12-13-caer-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-caer-infographic.html)
 
 ## คำถาม
 ระบบ AI ที่สร้างไว้ปีที่แล้วยังทำงานได้ดี แต่ส่วนประกอบที่ใส่ไว้เพื่ออุดจุดอ่อนของโมเดลรุ่นเก่า ยังคุ้มเงินอยู่ไหม

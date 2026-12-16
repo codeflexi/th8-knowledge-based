@@ -8,7 +8,7 @@ tags: [#capability-map, #banking, #cards, #core-banking, #thought-machine]
 
 # Cards — capability ละเอียด และ mapping กับ Thought Machine
 
-**Infographic:** [banking-cards-thought-machine-infographic.html](../../assets/banking-cards-thought-machine-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KSd9xcqH6eeTkpXUMhUijT) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [banking-cards-thought-machine-infographic.html](../../assets/banking-cards-thought-machine-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/banking-cards-thought-machine-infographic.html)
 
 > ขยาย **C3 Card Management** ใน [banking-l1-l3.md](banking-l1-l3.md) ให้ลึกถึงระดับกิจกรรม แล้วเทียบว่า Thought Machine (Vault Core และ Vault Payments) ครอบคลุมตรงไหน และตรงไหนต้องใช้ระบบอื่น พื้นหลังเรื่องแนวคิด ledger + smart contract อยู่ในโน้ต [[2026-11-30-ledger-core-erp-thought-machine]]
 

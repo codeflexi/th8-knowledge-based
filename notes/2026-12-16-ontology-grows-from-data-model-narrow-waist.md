@@ -10,9 +10,9 @@ related: [[2026-12-16-ontology-agentic-rag-vs-agentic-rag]], [[2026-12-14-enterp
 
 # Ontology งอกจากเอวคอดของ data model — ความหมายใช้ได้เมื่อผูกกับแถวข้อมูล
 
-**Infographic:** [2026-12-16-ontology-narrow-waist-infographic.html](../assets/2026-12-16-ontology-narrow-waist-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8dNF6VrAPew6cVoDCjWFBk) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-ontology-narrow-waist-infographic.html](../assets/2026-12-16-ontology-narrow-waist-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ontology-narrow-waist-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-ontology-narrow-waist-th8.html](../assets/2026-12-16-ontology-narrow-waist-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WiVrnjvbMtaYNu89tKe9VQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-ontology-narrow-waist-th8.html](../assets/2026-12-16-ontology-narrow-waist-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ontology-narrow-waist-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ลงทุนทำ ontology, glossary และ semantic layer มาอย่างดี แต่ทำไม agent ยังตอบยอดขายผิดได้อย่างมั่นใจ
 

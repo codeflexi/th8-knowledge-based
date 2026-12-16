@@ -10,9 +10,9 @@ related: [[2026-12-08-ai-security-eight-checkpoints]], [[2026-12-03-ai-agent-sec
 
 # Agentic AI Security — แผนที่ความปลอดภัยของ agent ในองค์กร แปดกลุ่มจากคำขอถึงโครงสร้างพื้นฐาน
 
-**Replica TH8 theme:** [2026-12-09-agentic-ai-security-enterprise-map-th8.html](../assets/2026-12-09-agentic-ai-security-enterprise-map-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QSvgi6LiLPXU2TA1WW81AS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-09-agentic-ai-security-enterprise-map-th8.html](../assets/2026-12-09-agentic-ai-security-enterprise-map-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-agentic-ai-security-enterprise-map-th8.html)
 
-**Infographic:** [2026-12-09-agentic-ai-security-enterprise-map-infographic.html](../assets/2026-12-09-agentic-ai-security-enterprise-map-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XdF1aTN8onNg4EevkiVNnS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-09-agentic-ai-security-enterprise-map-infographic.html](../assets/2026-12-09-agentic-ai-security-enterprise-map-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-agentic-ai-security-enterprise-map-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เมื่อ agent ทำงานแทนคนได้เอง องค์กรต้องป้องกันตรงไหนบ้าง และกลุ่มเครื่องมือความปลอดภัยแต่ละกลุ่มดูแลส่วนไหน
 

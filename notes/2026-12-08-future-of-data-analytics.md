@@ -10,7 +10,7 @@ related: [[2026-12-08-statistics-number-pipeline-seven-ideas]], [[2026-12-03-dat
 
 # อนาคตของ data analytics — งานไม่ตาย แต่ย้ายจากเครื่องมือไปหาธุรกิจ
 
-**Infographic:** [2026-12-08-future-of-data-analytics-infographic.html](../assets/2026-12-08-future-of-data-analytics-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TrDhjoGkJvyy5CZCKiB7GF) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-future-of-data-analytics-infographic.html](../assets/2026-12-08-future-of-data-analytics-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-future-of-data-analytics-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ในยุคที่ AI ทำ dashboard และเขียน SQL ได้ นักวิเคราะห์ข้อมูลยังมีงานไหม และควรฝึกอะไรในอีก 3–5 ปี
 

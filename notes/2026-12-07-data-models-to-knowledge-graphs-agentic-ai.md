@@ -10,9 +10,9 @@ related: [[2026-12-07-ai-first-architecture-five-layers]], [[2026-11-24-ontology
 
 # จาก Enterprise Data Model สู่ Knowledge Graph — ชิ้นที่ขาดของ Agentic AI
 
-**Infographic:** [2026-12-07-data-models-to-knowledge-graphs-infographic.html](../assets/2026-12-07-data-models-to-knowledge-graphs-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RYopszPPduiCYdSAD7fnUx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-07-data-models-to-knowledge-graphs-infographic.html](../assets/2026-12-07-data-models-to-knowledge-graphs-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-07-data-models-to-knowledge-graphs-infographic.html)
 
-**Replica:** [2026-12-07-data-models-to-knowledge-graphs-replica.html](../assets/2026-12-07-data-models-to-knowledge-graphs-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WYgHy2Kx4qAPX3JjbzTcxq) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-07-data-models-to-knowledge-graphs-replica.html](../assets/2026-12-07-data-models-to-knowledge-graphs-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-07-data-models-to-knowledge-graphs-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เรามี data warehouse และ lakehouse ครบแล้ว ทำไม AI agent ยังไม่เข้าใจว่าธุรกิจเชื่อมกันอย่างไร
 

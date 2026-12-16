@@ -10,9 +10,9 @@ related: [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-12-01-ge
 
 # Who Defines Value? — ถามว่าใครได้คุณค่า ก่อนถามว่าทำให้เร็วขึ้นยังไง
 
-**Infographic:** [who-defines-value-infographic.html](../assets/who-defines-value-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CVpwoECQgpn6B72YkaiNYD) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [who-defines-value-infographic.html](../assets/who-defines-value-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/who-defines-value-infographic.html)
 
-**Replica:** [who-defines-value-replica.html](../assets/who-defines-value-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9VmcrMFSnTVTRwefwbT44a) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [who-defines-value-replica.html](../assets/who-defines-value-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/who-defines-value-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ผู้บริหารสั่งให้ "ทำกระบวนการให้เร็วขึ้น" แต่เร็วขึ้นสำหรับใคร และถ้าแต่ละฝ่ายอยากได้ไม่เหมือนกัน จะปรับตามใคร
 

@@ -10,9 +10,9 @@ related: [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-02-dat
 
 # โมเดลอ้างอิงสถาปัตยกรรมองค์กร ฉบับร้านค้าปลีกชุมชน (ตัวอย่าง CJ Express)
 
-**Infographic:** [cj-express-ea-infographic.html](../assets/cj-express-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/B7LymBuYw9JxLT259Z1MFh) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [cj-express-ea-infographic.html](../assets/cj-express-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/cj-express-ea-infographic.html)
 
-**Replica:** [cj-express-ea-replica.html](../assets/cj-express-ea-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/K1Mwp7fQbwe2zETG8oKSFC) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [cj-express-ea-replica.html](../assets/cj-express-ea-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/cj-express-ea-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้าเอาโมเดลอ้างอิง EA ของโรงงานมาใช้กับเครือร้านค้าปลีกที่เปิดสาขาเร็วอย่าง CJ Express ต้องเปลี่ยนอะไร และโครงการไหนควรได้งบก่อน
 

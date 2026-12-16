@@ -10,9 +10,9 @@ related: [[2026-12-02-end-to-end-data-mesh-architecture]], [[2026-11-17-self-ser
 
 # Anatomy of a data product — 7 คำที่ต้องตกลงกันก่อนปล่อย data product ตัวแรก
 
-**Infographic:** [anatomy-of-a-data-product-infographic.html](../assets/anatomy-of-a-data-product-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LeQcGz5pnwDjCyCNSYYiLG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [anatomy-of-a-data-product-infographic.html](../assets/anatomy-of-a-data-product-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/anatomy-of-a-data-product-infographic.html)
 
-**Replica:** [anatomy-of-a-data-product-replica.html](../assets/anatomy-of-a-data-product-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GdnErjFg7FQkFCMRW1J9bP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [anatomy-of-a-data-product-replica.html](../assets/anatomy-of-a-data-product-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/anatomy-of-a-data-product-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ตัวเลขรายได้รายเดือนที่ทั้งนักวิเคราะห์และ AI agent ใช้อยู่ทุกวัน เราจะรู้ได้อย่างไรว่าวันนี้ "ใช้ได้" และถ้าไม่ได้ ใครต้องตอบ
 

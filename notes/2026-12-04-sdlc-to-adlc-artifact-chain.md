@@ -10,9 +10,9 @@ related: [[2026-11-16-levi-strauss-17-agents-sdlc]], [[2026-11-17-traditional-vs
 
 # จาก SDLC สู่ ADLC — งานส่งต่อกันด้วยไฟล์ ไม่ใช่ด้วยการประชุม
 
-**Infographic:** [2026-12-04-sdlc-to-adlc-infographic.html](../assets/2026-12-04-sdlc-to-adlc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9U8DBMhAoeKCxioGB9XdWi) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-sdlc-to-adlc-infographic.html](../assets/2026-12-04-sdlc-to-adlc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-sdlc-to-adlc-infographic.html)
 
-**Infographic:** [2026-12-04-sdlc-to-adlc-replica.html](../assets/2026-12-04-sdlc-to-adlc-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TcrFFPdAZRtdZj85UJjJAc) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-sdlc-to-adlc-replica.html](../assets/2026-12-04-sdlc-to-adlc-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-sdlc-to-adlc-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้า AI agent ช่วยได้ทุกขั้นของการพัฒนาซอฟต์แวร์ ขั้นตอนเดิมต้องเปลี่ยนตรงไหน และใครยังต้องตัดสิน
 

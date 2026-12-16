@@ -10,9 +10,9 @@ related: [[2026-12-13-medallion-sales-pipeline]], [[2026-11-11-medallion-gold-la
 
 # Gold ไม่ใช่เส้นชัย — หกรูปแบบการใช้ข้อมูลหลังชั้น Gold
 
-**Replica TH8 theme:** [2026-12-13-gold-consumption-th8.html](../assets/2026-12-13-gold-consumption-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GLhgAtDrqqbRWrNWkbvw5k) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-gold-consumption-th8.html](../assets/2026-12-13-gold-consumption-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-gold-consumption-th8.html)
 
-**Infographic:** [2026-12-13-gold-consumption-infographic.html](../assets/2026-12-13-gold-consumption-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BqYGtmsvVyUAAQd4qXz7WN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-gold-consumption-infographic.html](../assets/2026-12-13-gold-consumption-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-gold-consumption-infographic.html)
 
 ## คำถาม
 ข้อมูลผ่าน Bronze → Silver → Gold แล้ว ถือว่าพร้อมใช้หรือยัง ถ้าผู้ใช้ไม่ใช่แค่ dashboard แต่มี ML model แอป real time และ AI agent

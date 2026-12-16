@@ -10,9 +10,9 @@ related: [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-15-grc-stan
 
 # GRC เจ็ดชั้น — ทิศทางไหลลง ข้อมูลไหลขึ้น และทดสอบด้วยการตามปัญหาหนึ่งเรื่องให้สุดทาง
 
-**Infographic:** [2026-12-16-grc-seven-layer-infographic.html](../assets/2026-12-16-grc-seven-layer-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6Fj6Ka4yDonA3k6rD4PhUw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-grc-seven-layer-infographic.html](../assets/2026-12-16-grc-seven-layer-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-grc-seven-layer-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-grc-seven-layer-th8.html](../assets/2026-12-16-grc-seven-layer-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4b9eVDUubA8QEBNjqpVBNU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-grc-seven-layer-th8.html](../assets/2026-12-16-grc-seven-layer-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-grc-seven-layer-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** องค์กรมีทะเบียนความเสี่ยง คลัง control และรายงานตรวจสอบครบ ทำไมปัญหาเดิมยังเกิดซ้ำ
 

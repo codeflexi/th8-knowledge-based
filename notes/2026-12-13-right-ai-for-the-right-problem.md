@@ -10,9 +10,9 @@ related: [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-13-hidden-cos
 
 # AI ให้ถูกกับโจทย์ — ห้าประเภท ห้างานต่างกัน เริ่มจากกฎก่อน
 
-**Replica TH8 theme:** [2026-12-13-right-ai-th8.html](../assets/2026-12-13-right-ai-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SgLvCVd9xt5akSNVFcjwHm) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-right-ai-th8.html](../assets/2026-12-13-right-ai-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-right-ai-th8.html)
 
-**Infographic:** [2026-12-13-right-ai-infographic.html](../assets/2026-12-13-right-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/2qCEanxk7zG5jEwpDjvKXr) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-right-ai-infographic.html](../assets/2026-12-13-right-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-right-ai-infographic.html)
 
 ## คำถาม
 ทีมเสนอใช้ LLM หรือ agent กับทุกปัญหา จะรู้ได้อย่างไรว่าโจทย์นี้ต้องใช้ AI แบบไหน หรือจริง ๆ แค่กฎธรรมดาก็พอ

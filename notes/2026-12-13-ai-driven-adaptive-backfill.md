@@ -10,9 +10,9 @@ related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-ri
 
 # Adaptive backfill — กู้เฉพาะข้อมูลที่หาย โดยให้ agent เลือกวิธี แต่ให้ด่านและระบบอื่นคุม
 
-**Replica TH8 theme:** [2026-12-13-adaptive-backfill-th8.html](../assets/2026-12-13-adaptive-backfill-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Nmx8YnmXpGexBFfud5sJzt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-adaptive-backfill-th8.html](../assets/2026-12-13-adaptive-backfill-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-adaptive-backfill-th8.html)
 
-**Infographic:** [2026-12-13-adaptive-backfill-infographic.html](../assets/2026-12-13-adaptive-backfill-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VoJ2bxZhHFeNfXcc63gbnH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-adaptive-backfill-infographic.html](../assets/2026-12-13-adaptive-backfill-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-adaptive-backfill-infographic.html)
 
 ## คำถาม
 pipeline ส่งข้อมูลไปไม่ครบ ควรรันใหม่ทั้งหมด หรือกู้เฉพาะส่วนที่หาย และถ้าจะให้ AI ช่วยตัดสิน ต้องคุมอย่างไรไม่ให้ AI สั่งรันงานใหญ่เกินจำเป็น

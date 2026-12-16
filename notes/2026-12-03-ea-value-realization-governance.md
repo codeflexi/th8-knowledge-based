@@ -10,11 +10,11 @@ related: [[2026-11-23-ea-function-influences-ceo-cio-cfo]], [[2026-11-13-cio-10-
 
 # EA ต้องวัดด้วยมูลค่าธุรกิจ ไม่ใช่แค่ตรวจมาตรฐาน
 
-**Infographic:** [ea-value-realization-infographic.html](../assets/ea-value-realization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/R89BbbtCBPUwKZBAxns1xY) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ea-value-realization-infographic.html](../assets/ea-value-realization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ea-value-realization-infographic.html)
 
-**Replica:** [ea-value-realization-replica.html](../assets/ea-value-realization-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9Exd9midXG52LPzQoMg5Z7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ea-value-realization-replica.html](../assets/ea-value-realization-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ea-value-realization-replica.html)
 
-**TH8 version:** [ea-value-realization-th8.html](../assets/ea-value-realization-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GqmtT1E9KTW6BKFpVPTGuU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**TH8 version:** [ea-value-realization-th8.html](../assets/ea-value-realization-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ea-value-realization-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมองค์กรลงเงินไอทีปีละหลายร้อยล้าน มีทีม EA คอยตรวจทุกโครงการ แต่ผู้บริหารยังตอบไม่ได้ว่าเงินก้อนนั้นได้อะไรกลับมา
 

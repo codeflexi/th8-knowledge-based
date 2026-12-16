@@ -10,7 +10,7 @@ related: [[2026-12-03-ai-agent-security-control-map]], [[2026-12-01-ai-guardrail
 
 # Guide to AI Security — guardrail ที่ prompt คือด่านเดียว ระบบที่ปลอดภัยมีแปดด่าน
 
-**Replica TH8 theme:** [2026-12-08-ai-security-eight-checkpoints-th8.html](../assets/2026-12-08-ai-security-eight-checkpoints-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/2mDeV6p548Bz9TMu5wMj4h) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-ai-security-eight-checkpoints-th8.html](../assets/2026-12-08-ai-security-eight-checkpoints-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-security-eight-checkpoints-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ใส่ guardrail กรอง prompt แล้ว ทำไมยังไม่พอจะให้ agent ทำงานกับเงินลูกค้า
 

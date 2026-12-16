@@ -10,9 +10,9 @@ related: [[2026-11-18-claude-ai-operating-system]], [[2026-12-02-agentic-memory-
 
 # ระบบหลังบ้าน AI ของคนทำงานคนเดียว — รับงานจุดเดียว ความจำอยู่ในโฟลเดอร์ รสนิยมเป็น agent ตรวจ
 
-**Infographic:** [systematic-ai-backend-infographic.html](../assets/systematic-ai-backend-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LsJyQQGrizUDmvWihxB3EU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [systematic-ai-backend-infographic.html](../assets/systematic-ai-backend-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/systematic-ai-backend-infographic.html)
 
-**Replica:** [systematic-ai-backend-replica.html](../assets/systematic-ai-backend-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Y2aWjW3QR3ZLySzWqC9sax) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [systematic-ai-backend-replica.html](../assets/systematic-ai-backend-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/systematic-ai-backend-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำงานคนเดียวหรือทีมเล็ก งานหลังบ้านกินเวลาครึ่งวัน จะใช้ AI ช่วยอย่างไรให้งานไม่หลุด และงานที่ออกไปยังเป็นแบบของเรา
 

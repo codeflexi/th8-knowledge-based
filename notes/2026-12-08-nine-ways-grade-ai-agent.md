@@ -10,7 +10,7 @@ related: [[2026-12-08-agent-devops-eight-stages]], [[2026-12-01-controlling-hall
 
 # 9 วิธีให้คะแนน AI agent — ตรวจทั้งเส้นทาง ไม่ใช่แค่คำตอบ
 
-**Replica TH8 theme:** [2026-12-08-nine-ways-grade-ai-agent-th8.html](../assets/2026-12-08-nine-ways-grade-ai-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XPsiVWk9n9kUUzFDCtqkYt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-nine-ways-grade-ai-agent-th8.html](../assets/2026-12-08-nine-ways-grade-ai-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-nine-ways-grade-ai-agent-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ตอบดูดีแล้ว ทำไมยังเอาขึ้นใช้งานจริงไม่ได้
 

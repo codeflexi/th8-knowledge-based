@@ -10,9 +10,9 @@ related: [[2026-12-02-agentic-harness-case-study]], [[2026-12-02-agentic-memory-
 
 # จาก chatbot สู่ agent ที่ทำงานกับระบบหลักได้ — harness, MCP บน API และตัวตนของ agent
 
-**Infographic:** [agent-identity-infographic.html](../assets/agent-identity-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/PM8RuPM7tPoRfmEwoPK638) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agent-identity-infographic.html](../assets/agent-identity-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-identity-infographic.html)
 
-**Replica:** [agent-identity-replica.html](../assets/agent-identity-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4A6mwzyoiXG3sa1sNbvSaB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agent-identity-replica.html](../assets/agent-identity-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-identity-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้าจะให้ AI agent เข้าไปทำงานกับระบบหลักของธนาคารหรือ ERP จริง ต้องต่อเข้าระบบอย่างไร และคุมอย่างไรให้พิสูจน์ได้ว่ามันทำอะไรไปบ้าง
 

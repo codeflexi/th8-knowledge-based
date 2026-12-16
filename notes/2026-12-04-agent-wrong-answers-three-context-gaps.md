@@ -10,9 +10,9 @@ related: [[2026-12-03-ontology-connective-tissue-agentic-ai]], [[2026-12-03-shar
 
 # AI agent ตอบผิดเพราะขาด context สามชั้น — ความหมาย ความเชื่อถือ ขั้นตอน
 
-**Infographic:** [2026-12-04-agent-context-gaps-infographic.html](../assets/2026-12-04-agent-context-gaps-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SARysqqau5mXkZsoZRyrgE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-agent-context-gaps-infographic.html](../assets/2026-12-04-agent-context-gaps-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-agent-context-gaps-infographic.html)
 
-**Replica:** [2026-12-04-agent-context-gaps-replica.html](../assets/2026-12-04-agent-context-gaps-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/YbdeU3HapStG1uBJxVGjzq) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-04-agent-context-gaps-replica.html](../assets/2026-12-04-agent-context-gaps-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-agent-context-gaps-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ที่ต่อฐานข้อมูลองค์กรแล้วยังตอบตัวเลขผิด ผิดที่โมเดล หรือผิดที่ข้อมูลที่ให้มันรู้
 

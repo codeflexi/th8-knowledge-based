@@ -10,9 +10,9 @@ related: [[2026-12-08-agent-harness-model-brain-body]], [[2026-12-08-agentic-loo
 
 # Agent harness 12 คำ — ทุกอย่างที่สร้างรอบโมเดลให้ agent ทำงานได้จริง
 
-**Infographic:** [2026-12-15-agent-harness-twelve-terms-infographic.html](../assets/2026-12-15-agent-harness-twelve-terms-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FVnoav3RrgTwgCcNSp6AV7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-agent-harness-twelve-terms-infographic.html](../assets/2026-12-15-agent-harness-twelve-terms-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-agent-harness-twelve-terms-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-agent-harness-twelve-terms-th8.html](../assets/2026-12-15-agent-harness-twelve-terms-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CPzWQcQ7NCuWwavYBMN74s) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-agent-harness-twelve-terms-th8.html](../assets/2026-12-15-agent-harness-twelve-terms-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-agent-harness-twelve-terms-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** นอกจากตัวโมเดล ต้องสร้างอะไรรอบ ๆ บ้าง agent ถึงจะทำงานใน production ได้โดยไม่หลุด
 

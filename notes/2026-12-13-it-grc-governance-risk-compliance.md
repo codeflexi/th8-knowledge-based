@@ -10,9 +10,9 @@ related: [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-five-common-ea-m
 
 # IT GRC — ทำสิ่งที่ถูกไหม อะไรอาจพัง และทำตามข้อผูกพันไหม: สามคำถามที่ต้องตอบร่วมกัน
 
-**Replica TH8 theme:** [2026-12-13-it-grc-th8.html](../assets/2026-12-13-it-grc-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/NGph88L32TNV9V5Apxz6JW) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-it-grc-th8.html](../assets/2026-12-13-it-grc-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-it-grc-th8.html)
 
-**Infographic:** [2026-12-13-it-grc-infographic.html](../assets/2026-12-13-it-grc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Eao8T7eSmqm2VLvAYXiX71) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-it-grc-infographic.html](../assets/2026-12-13-it-grc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-it-grc-infographic.html)
 
 ## คำถาม
 หลายองค์กรมีทีม IT governance ทีมความเสี่ยง และทีม compliance แยกกัน ใช้ spreadsheet คนละชุด ตรวจกันคนละรอบ จะรวมให้ช่วยตัดสินใจและไม่กลายเป็นด่านที่ขวางนวัตกรรมได้อย่างไร

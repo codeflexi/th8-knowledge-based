@@ -10,9 +10,9 @@ related: [[2026-11-23-seven-layer-enterprise-ai-agent-architecture]], [[2026-12-
 
 # เจ็ดชั้นของ Agentic AI — รับรู้ · ความรู้ · ประสาน · คิด · ลงมือ · จำ · โครงสร้างและการกำกับ
 
-**Infographic:** [2026-12-16-seven-layers-agentic-ai-infographic.html](../assets/2026-12-16-seven-layers-agentic-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TA9nniSE8cg3apMvvLr7gG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-seven-layers-agentic-ai-infographic.html](../assets/2026-12-16-seven-layers-agentic-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-seven-layers-agentic-ai-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-seven-layers-agentic-ai-th8.html](../assets/2026-12-16-seven-layers-agentic-ai-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TcTHzrgyD9LjeYdXFAJiX1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-seven-layers-agentic-ai-th8.html](../assets/2026-12-16-seven-layers-agentic-ai-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-seven-layers-agentic-ai-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ที่ทำงานได้จริงต่างจาก chatbot ตรงไหน และต้องมีชิ้นส่วนอะไรบ้าง
 

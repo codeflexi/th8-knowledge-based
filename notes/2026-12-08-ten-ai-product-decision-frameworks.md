@@ -10,7 +10,7 @@ related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-23-nine
 
 # 10 กรอบคิดที่ AI product leader ใช้ตัดสินว่าจะสร้างอะไร
 
-**Replica TH8 theme:** [2026-12-08-ten-ai-product-decision-frameworks-th8.html](../assets/2026-12-08-ten-ai-product-decision-frameworks-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/P7go3sXkzrNGbwKSzBKjDw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-ten-ai-product-decision-frameworks-th8.html](../assets/2026-12-08-ten-ai-product-decision-frameworks-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ten-ai-product-decision-frameworks-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ผู้บริหารอยากได้ "AI ในแอป" ทีม product จะตัดสินอย่างไรว่าควรสร้างจริงไหม และสร้างแบบไหน
 

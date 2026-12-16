@@ -10,7 +10,7 @@ related: [[2026-11-17-ea-operating-model-transformation]], [[2026-11-13-ea-enter
 
 # การเปลี่ยนแปลงสามระดับ — ปรับกระบวนการ · ปรับวิธีดำเนินงาน · ปรับวิธีหาเงิน
 
-**Replica TH8 theme:** [2026-12-08-three-levels-of-change-th8.html](../assets/2026-12-08-three-levels-of-change-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Ca2vWa6prn4vGZKVP3WozV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-three-levels-of-change-th8.html](../assets/2026-12-08-three-levels-of-change-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-three-levels-of-change-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** โครงการ transformation ของเราควรเปลี่ยนแค่ขั้นตอนงาน เปลี่ยนโครงสร้างองค์กร หรือเปลี่ยนวิธีหาเงิน และถ้าเลือกผิดระดับจะเกิดอะไร
 

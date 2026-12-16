@@ -10,9 +10,9 @@ related: [[2026-12-14-atlas-ai-fde-architecture]], [[2026-11-17-decision-models-
 
 # MOSAIC — multi-agent วิเคราะห์ clinical trial ที่ส่งงานไม่มั่นใจให้คน และเรียนรู้จากการปฏิเสธ
 
-**Replica TH8 theme:** [2026-12-14-mosaic-multi-agent-th8.html](../assets/2026-12-14-mosaic-multi-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7RkHX6uJ6RXQPPiTAdHDt9) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-mosaic-multi-agent-th8.html](../assets/2026-12-14-mosaic-multi-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-mosaic-multi-agent-th8.html)
 
-**Infographic:** [2026-12-14-mosaic-multi-agent-infographic.html](../assets/2026-12-14-mosaic-multi-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DhS5LiN4QR95xc897bazy4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-mosaic-multi-agent-infographic.html](../assets/2026-12-14-mosaic-multi-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-mosaic-multi-agent-infographic.html)
 
 ## คำถาม
 ถ้า agent หลายตัวช่วยกันสรุปข้อมูลที่ผิดไม่ได้ (เช่น ประวัติผู้สนับสนุนการวิจัยยา) จะให้ระบบรู้ได้อย่างไรว่าเมื่อไรต้องส่งให้คนดู และจะทำให้ระบบไม่ผิดซ้ำที่เดิมได้อย่างไร

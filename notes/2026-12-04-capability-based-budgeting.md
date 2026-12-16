@@ -10,9 +10,9 @@ related: [[2026-11-20-capability-based-initiative-roadmap]], [[2026-12-01-strate
 
 # Capability-Based Budgeting — เชื่อมกลยุทธ์กับงบประมาณด้วย business capability
 
-**Infographic:** [capability-based-budgeting-infographic.html](../assets/capability-based-budgeting-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WZuYpkFfPyeu297xqRtFp3) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [capability-based-budgeting-infographic.html](../assets/capability-based-budgeting-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/capability-based-budgeting-infographic.html)
 
-**Replica:** [capability-based-budgeting-replica.html](../assets/capability-based-budgeting-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XwMDfp4h6bDLNteg2rkmmg) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [capability-based-budgeting-replica.html](../assets/capability-based-budgeting-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/capability-based-budgeting-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมงบประมาณที่อนุมัติแต่ละปีมักไม่สะท้อนกลยุทธ์ที่เพิ่งประกาศ และจะเชื่อมสองเรื่องนี้ได้อย่างไร
 

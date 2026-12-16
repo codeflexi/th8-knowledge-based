@@ -10,9 +10,9 @@ related: [[2026-12-02-reference-master-data-ai-standards-guardrails-privacy]], [
 
 # ทำความสะอาดข้อมูลทีละขั้น — แปดขั้นก่อนทำ dashboard
 
-**Replica TH8 theme:** [2026-12-08-data-cleaning-eight-steps-th8.html](../assets/2026-12-08-data-cleaning-eight-steps-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MZ5FeLehAkDWPAZeCXJ6Bz) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-data-cleaning-eight-steps-th8.html](../assets/2026-12-08-data-cleaning-eight-steps-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-data-cleaning-eight-steps-th8.html)
 
-**Lineage + Cleaning + Medallion:** [2026-12-08-lineage-cleaning-medallion-th8.html](../assets/2026-12-08-lineage-cleaning-medallion-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LFPMSHGSD84qNdmiUp4LVJ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Lineage + Cleaning + Medallion:** [2026-12-08-lineage-cleaning-medallion-th8.html](../assets/2026-12-08-lineage-cleaning-medallion-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-lineage-cleaning-medallion-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมยอดขายใน dashboard ไม่ตรงกับยอดในระบบบัญชี ทั้งที่ดึงข้อมูลมาจากที่เดียวกัน
 

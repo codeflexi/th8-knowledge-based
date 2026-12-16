@@ -10,9 +10,9 @@ related: [[2026-11-24-four-agentic-loops]], [[2026-12-08-where-agent-memory-live
 
 # กายวิภาคของ AI agent — วงคิด ความจำ เครื่องมือ และด่านตรวจทุกการกระทำ
 
-**Replica TH8 theme:** [2026-12-08-anatomy-of-an-ai-agent-th8.html](../assets/2026-12-08-anatomy-of-an-ai-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UGRxfFgZBKMia4KFxR9Ute) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-anatomy-of-an-ai-agent-th8.html](../assets/2026-12-08-anatomy-of-an-ai-agent-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-anatomy-of-an-ai-agent-th8.html)
 
-**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4SymEEzzLLyh8SUVdDs1MU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-agent-demo-to-production-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ที่ปล่อยให้ทำงานเองได้ ต่างจาก demo ที่โมเดลตอบคำถามอย่างไร
 

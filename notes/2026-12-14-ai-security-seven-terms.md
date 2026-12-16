@@ -10,9 +10,9 @@ related: [[2026-12-09-agentic-ai-security-enterprise-map]], [[2026-12-01-ai-guar
 
 # เจ็ดคำของ AI security — โจมตีสอง ป้องกันสาม แนวปฏิบัติหนึ่ง เอกสารหนึ่ง
 
-**Replica TH8 theme:** [2026-12-14-ai-security-seven-terms-th8.html](../assets/2026-12-14-ai-security-seven-terms-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/JyQWLAdvv5y8iXRVYs5emN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-ai-security-seven-terms-th8.html](../assets/2026-12-14-ai-security-seven-terms-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-ai-security-seven-terms-th8.html)
 
-**Infographic:** [2026-12-14-ai-security-seven-terms-infographic.html](../assets/2026-12-14-ai-security-seven-terms-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/NosFAHDhUnuRg95AYGfcG1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-ai-security-seven-terms-infographic.html](../assets/2026-12-14-ai-security-seven-terms-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-ai-security-seven-terms-infographic.html)
 
 ## คำถาม
 คำว่า prompt injection, jailbreak, guardrails, red-teaming, PII redaction, AI gateway และ model card ถูกพูดปนกันในที่ประชุม แต่ละคำเป็นอะไร และอยู่ตรงไหนของการป้องกัน

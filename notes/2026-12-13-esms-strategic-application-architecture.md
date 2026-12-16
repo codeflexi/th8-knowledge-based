@@ -10,9 +10,9 @@ related: [[2026-12-13-esms-strategic-technology-architecture]], [[2026-11-19-str
 
 # ESMS Post 12 — application ของระบบบริหารกลยุทธ์ต้องทำงานด้วยกัน ไม่ใช่แค่อยู่ด้วยกัน
 
-**Replica TH8 theme:** [2026-12-13-esms-apps-th8.html](../assets/2026-12-13-esms-apps-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/PfrC7NGmFBJcjkG6k76ZQM) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-esms-apps-th8.html](../assets/2026-12-13-esms-apps-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-esms-apps-th8.html)
 
-**Infographic:** [2026-12-13-esms-apps-infographic.html](../assets/2026-12-13-esms-apps-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CdGTxmpKojWyC7P9GCk1q4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-esms-apps-infographic.html](../assets/2026-12-13-esms-apps-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-esms-apps-infographic.html)
 
 ## คำถาม
 องค์กรมีระบบกลยุทธ์ ระบบโครงการ ระบบ KPI และระบบความเสี่ยงครบ ทำไม dashboard สามชุดยังให้ตัวเลขไม่ตรงกัน

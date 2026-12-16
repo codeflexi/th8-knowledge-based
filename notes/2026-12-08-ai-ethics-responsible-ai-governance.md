@@ -10,7 +10,7 @@ related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-12-ai-go
 
 # AI Ethics vs Responsible AI vs AI Governance — ทิศทาง · ลงมือทำ · กำกับและพิสูจน์
 
-**Replica TH8 theme:** [2026-12-08-ai-ethics-responsible-ai-governance-th8.html](../assets/2026-12-08-ai-ethics-responsible-ai-governance-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/ATENJC3Hfnt8ZpTKPdQaLP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-ai-ethics-responsible-ai-governance-th8.html](../assets/2026-12-08-ai-ethics-responsible-ai-governance-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-ethics-responsible-ai-governance-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** สามคำนี้ที่ใช้สลับกันบ่อย ต่างกันอย่างไร และในองค์กรใครต้องทำส่วนไหน
 

@@ -10,9 +10,9 @@ related: [[2026-12-08-production-agentic-reference-architecture]], [[2026-12-08-
 
 # AI agent ระดับ production แปดชั้น — ชั้นแรกได้ demo อีกเจ็ดชั้นพาไป production
 
-**Replica TH8 theme:** [2026-12-08-ai-agent-eight-layer-stack-th8.html](../assets/2026-12-08-ai-agent-eight-layer-stack-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/JeEKFaJ79dqGE8JyV2itmJ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-ai-agent-eight-layer-stack-th8.html](../assets/2026-12-08-ai-agent-eight-layer-stack-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-agent-eight-layer-stack-th8.html)
 
-**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4SymEEzzLLyh8SUVdDs1MU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-agent-demo-to-production-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีมทำ agent ที่ต่อ LLM ได้แล้ว ยังขาดอะไรอีกก่อนเปิดให้คนในองค์กรใช้จริง
 

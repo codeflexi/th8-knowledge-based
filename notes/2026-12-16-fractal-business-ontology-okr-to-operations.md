@@ -10,9 +10,9 @@ related: [[2026-12-14-enterprise-semantic-architecture]], [[2026-11-24-ontology-
 
 # Fractal Business Ontology — กราฟความรู้เล็กที่สุดที่ผูกเป้าหมาย งาน และตัวชี้วัดให้ตรงกันตลอดเวลา ใช้ซ้ำได้ทุกระดับ
 
-**Infographic:** [2026-12-16-fractal-business-ontology-infographic.html](../assets/2026-12-16-fractal-business-ontology-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Kziqs46gE3oiyaEBwVKmgP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-fractal-business-ontology-infographic.html](../assets/2026-12-16-fractal-business-ontology-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-fractal-business-ontology-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-fractal-business-ontology-th8.html](../assets/2026-12-16-fractal-business-ontology-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3VVcagUsVBocMFE5xtQYQT) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-fractal-business-ontology-th8.html](../assets/2026-12-16-fractal-business-ontology-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-fractal-business-ontology-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** จะรู้ได้อย่างไรว่างานที่ทีมทำทุกวัน ส่งผลต่อ OKR จริงหรือเปล่า และใช้ต้นทุนเท่าไร
 

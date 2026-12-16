@@ -10,9 +10,9 @@ related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-data-governanc
 
 # AI Agent Security Control Map — ตรวจก่อนให้สิทธิ์ agent เพิ่ม
 
-**Infographic:** [ai-agent-security-control-map-infographic.html](../assets/ai-agent-security-control-map-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MYaUUf4fKRTVbhtsMhSoJC) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-agent-security-control-map-infographic.html](../assets/ai-agent-security-control-map-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-agent-security-control-map-infographic.html)
 
-**Replica:** [ai-agent-security-control-map-replica.html](../assets/ai-agent-security-control-map-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/U9iUycCo4Sw8htyAuvdhmZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-agent-security-control-map-replica.html](../assets/ai-agent-security-control-map-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-agent-security-control-map-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent เริ่มอ่านอีเมล แก้ข้อมูล และกดคำสั่งแทนเราได้ ก่อนจะให้สิทธิ์มันเพิ่ม ต้องตรวจอะไรบ้าง และต้องแก้อะไรก่อน
 

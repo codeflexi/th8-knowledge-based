@@ -10,13 +10,13 @@ related: [[2026-12-01-ai-guardrails-working-layers]], [[2026-12-01-what-is-agent
 
 # คุม hallucination ใน Agentic AI — 6 ชั้นป้องกัน จากคำตอบที่เดา สู่คำตอบที่ตรวจได้
 
-**Infographic:** [hallucination-layers-infographic.html](../assets/hallucination-layers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Jquq8UcbFETxVMTz3sqmx5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [hallucination-layers-infographic.html](../assets/hallucination-layers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/hallucination-layers-infographic.html)
 
-**Replica:** [hallucination-layers-replica.html](../assets/hallucination-layers-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/E3TbLGD3YWdSNYSK5r6nxE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [hallucination-layers-replica.html](../assets/hallucination-layers-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/hallucination-layers-replica.html)
 
-**Infographic รวม (วง agent × 6 ชั้น):** [agent-loop-hallucination-infographic.html](../assets/agent-loop-hallucination-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/HUEvZaFtXnPWX9orCRtW97) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic รวม (วง agent × 6 ชั้น):** [agent-loop-hallucination-infographic.html](../assets/agent-loop-hallucination-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-loop-hallucination-infographic.html)
 
-**Replica รวม:** [agent-loop-hallucination-replica.html](../assets/agent-loop-hallucination-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FeoPcw9kseWW98fKKSG8DU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica รวม:** [agent-loop-hallucination-replica.html](../assets/agent-loop-hallucination-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-loop-hallucination-replica.html)
 
 ## สรุปหน้าเดียว
 

@@ -10,9 +10,9 @@ related: [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-04-agent-wrong
 
 # Ontology Agentic RAG vs Agentic RAG — ตรวจว่าเข้าใจคำถามถูก ก่อนไปค้น
 
-**Infographic:** [2026-12-16-ontology-agentic-rag-infographic.html](../assets/2026-12-16-ontology-agentic-rag-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/19Kh3fDJWTqhzHKX1tzMx2) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-ontology-agentic-rag-infographic.html](../assets/2026-12-16-ontology-agentic-rag-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ontology-agentic-rag-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-ontology-agentic-rag-th8.html](../assets/2026-12-16-ontology-agentic-rag-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RLnMeyTG39R7m7aq2YxzKE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-ontology-agentic-rag-th8.html](../assets/2026-12-16-ontology-agentic-rag-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ontology-agentic-rag-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไม AI สองตัวตอบคำถามเดียวกันได้ตัวเลขไม่ตรงกัน ทั้งที่ดูถูกทั้งคู่
 

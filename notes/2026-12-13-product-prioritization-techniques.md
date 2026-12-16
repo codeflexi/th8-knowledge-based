@@ -10,9 +10,9 @@ related: [[2026-12-13-business-service-design-methodologies]], [[2026-12-13-valu
 
 # เทคนิคจัดลำดับงานของ product — สิบเครื่องมือ ใช้คนละคำถาม
 
-**Replica TH8 theme:** [2026-12-13-prioritization-th8.html](../assets/2026-12-13-prioritization-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WyC9Bxoqtm1QFucVD6mntf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-prioritization-th8.html](../assets/2026-12-13-prioritization-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-prioritization-th8.html)
 
-**Infographic:** [2026-12-13-prioritization-infographic.html](../assets/2026-12-13-prioritization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Ch6j4sTcNvcjmvVRmXwFgS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-prioritization-infographic.html](../assets/2026-12-13-prioritization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-prioritization-infographic.html)
 
 ## คำถาม
 backlog ยาวกว่าเวลา งบ และคนเสมอ ทุกฝ่ายมีเรื่องด่วนของตัวเอง product owner จะตัดสินอย่างไรว่าอะไรทำก่อน อะไรรอ และอะไรไม่ทำ โดยอธิบายเหตุผลได้

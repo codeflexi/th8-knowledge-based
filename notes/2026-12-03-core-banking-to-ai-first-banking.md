@@ -10,9 +10,9 @@ related: [[2026-11-30-ledger-core-erp-thought-machine]], [[2026-12-02-agentic-ba
 
 # จาก Core Banking สู่ AI-First Banking — ปรับทีละขั้น แกนบัญชียังเป็นตัวจริง
 
-**Infographic:** [core-banking-ai-first-infographic.html](../assets/core-banking-ai-first-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RRuoGarrcmv6ipAmoptGni) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [core-banking-ai-first-infographic.html](../assets/core-banking-ai-first-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/core-banking-ai-first-infographic.html)
 
-**Replica:** [core-banking-ai-first-replica.html](../assets/core-banking-ai-first-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3PowcX4uXquvVdYub3oQj6) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [core-banking-ai-first-replica.html](../assets/core-banking-ai-first-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/core-banking-ai-first-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ธนาคารที่ยังใช้ core banking ตัวเดิม จะเอา AI มาช่วยลูกค้าและพนักงานได้อย่างไร โดยไม่ต้องรื้อระบบหลักและไม่เสี่ยงกับเงินจริง
 

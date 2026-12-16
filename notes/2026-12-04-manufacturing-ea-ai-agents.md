@@ -10,11 +10,11 @@ related: [[2026-12-04-ai-enabled-ea-practice]], [[2026-12-02-ea-reference-model-
 
 # EA สำหรับโรงงานผลิตด้วย AI agent — แผนที่ capability ของอุตสาหกรรม · สายโซ่ Why-What-How · แมปแอปก่อนซื้อ
 
-**Infographic:** [2026-12-04-manufacturing-ea-infographic.html](../assets/2026-12-04-manufacturing-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CCBMb2jAtmL31gqe3LXLUV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-manufacturing-ea-infographic.html](../assets/2026-12-04-manufacturing-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-manufacturing-ea-infographic.html)
 
-**Replica:** [2026-12-04-manufacturing-ea-replica.html](../assets/2026-12-04-manufacturing-ea-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AFaWLmFnRuZ9A5gfDB3adc) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-04-manufacturing-ea-replica.html](../assets/2026-12-04-manufacturing-ea-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-manufacturing-ea-replica.html)
 
-**Capability map L1–L4:** [2026-12-04-manufacturing-capability-map.html](../assets/2026-12-04-manufacturing-capability-map.html) (เปิดในเบราว์เซอร์) · [CSV](../assets/manufacturing-capability-map-l1-l4.csv) · [JSON](../assets/manufacturing-capability-map-l1-l4.json) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4w94tWA34b6V4HyJ4dWcDY) (ส่วนตัว) — ร่างของเราเอง (ตัวอย่าง) 6 L1 · 20 L2 · 66 L3 · 198 L4
+**Capability map L1–L4:** [2026-12-04-manufacturing-capability-map.html](../assets/2026-12-04-manufacturing-capability-map.html) (เปิดในเบราว์เซอร์) · [CSV](../assets/manufacturing-capability-map-l1-l4.csv) · [JSON](../assets/manufacturing-capability-map-l1-l4.json) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-manufacturing-capability-map.html) — ร่างของเราเอง (ตัวอย่าง) 6 L1 · 20 L2 · 66 L3 · 198 L4
 
 > **คำถามที่เรื่องนี้ตอบ:** โรงงานที่จะลงทุนระบบใหม่ จะรู้ได้อย่างไรก่อนเซ็นสัญญาว่าระบบนั้นช่วยกลยุทธ์จริง และไม่ซ้ำกับของที่มีอยู่
 

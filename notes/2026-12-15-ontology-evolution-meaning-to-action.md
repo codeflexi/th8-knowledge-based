@@ -10,9 +10,9 @@ related: [[2026-12-08-own-your-ontology]], [[2026-12-08-ontology-guardrails-agen
 
 # วิวัฒนาการของ ontology — จากความหมาย สู่การลงมือของ AI agent
 
-**Infographic:** [2026-12-15-ontology-evolution-meaning-to-action-infographic.html](../assets/2026-12-15-ontology-evolution-meaning-to-action-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Ee86a3vhFeHm7V6vgwdED8) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-ontology-evolution-meaning-to-action-infographic.html](../assets/2026-12-15-ontology-evolution-meaning-to-action-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-ontology-evolution-meaning-to-action-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-ontology-evolution-meaning-to-action-th8.html](../assets/2026-12-15-ontology-evolution-meaning-to-action-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XbDHBB3coWAuSavJmm1Uxs) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-ontology-evolution-meaning-to-action-th8.html](../assets/2026-12-15-ontology-evolution-meaning-to-action-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-ontology-evolution-meaning-to-action-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมหลายทีมในองค์กรบอกว่ากำลัง "ทำ ontology" เหมือนกัน แต่คุยกันแล้วไม่ตรงกันเลย
 

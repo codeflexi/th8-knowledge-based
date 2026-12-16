@@ -10,9 +10,9 @@ related: [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-shared-enter
 
 # ทำ EA ให้เป็นเครื่องช่วยตัดสินใจด้วย AI — workflow ครบวง · agent เฉพาะทาง · digital twin
 
-**Infographic:** [2026-12-04-ai-enabled-ea-practice-infographic.html](../assets/2026-12-04-ai-enabled-ea-practice-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KBMk92HVu4LH1utxeRxYfw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-ai-enabled-ea-practice-infographic.html](../assets/2026-12-04-ai-enabled-ea-practice-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-ai-enabled-ea-practice-infographic.html)
 
-**Replica:** [2026-12-04-ai-enabled-ea-practice-replica.html](../assets/2026-12-04-ai-enabled-ea-practice-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/11vDvLxREfa3jsPqDLHqBt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-04-ai-enabled-ea-practice-replica.html](../assets/2026-12-04-ai-enabled-ea-practice-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-ai-enabled-ea-practice-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีม EA ใช้ ChatGPT หรือ Copilot มาเป็นปีแล้ว ทำไมผู้บริหารยังไม่รู้สึกว่าตัดสินใจเร็วขึ้น
 

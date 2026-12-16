@@ -10,7 +10,7 @@ related: [[2026-12-08-how-data-lineage-works-net-revenue]], [[2026-12-08-analyti
 
 # สถาปัตยกรรม data engineering บน AWS, Azure และ GCP — ชื่อบริการเปลี่ยน แต่ชั้นเหมือนเดิม
 
-**Replica TH8 theme:** [2026-12-08-data-engineering-architecture-aws-azure-gcp-th8.html](../assets/2026-12-08-data-engineering-architecture-aws-azure-gcp-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/54LFQ4g2vA8joe6wrS4SLE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-data-engineering-architecture-aws-azure-gcp-th8.html](../assets/2026-12-08-data-engineering-architecture-aws-azure-gcp-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-data-engineering-architecture-aws-azure-gcp-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้าองค์กรใช้คลาวด์มากกว่าหนึ่งเจ้า หรือกำลังจะย้าย ทีมข้อมูลต้องเรียนใหม่หมดไหม และจะเทียบบริการของแต่ละเจ้าอย่างไร
 

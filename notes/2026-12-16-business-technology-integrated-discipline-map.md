@@ -10,9 +10,9 @@ related: [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-togaf
 
 # แผนที่ศาสตร์ธุรกิจกับเทคโนโลยี — AI ทำต้นแบบได้เร็ว แต่การเชื่อมสองโลกยังเป็นงานของ product · architecture · P3M
 
-**Infographic:** [2026-12-16-business-technology-discipline-map-infographic.html](../assets/2026-12-16-business-technology-discipline-map-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/2RWqho4heK9ATV6hR2e66E) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-business-technology-discipline-map-infographic.html](../assets/2026-12-16-business-technology-discipline-map-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-business-technology-discipline-map-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-business-technology-discipline-map-th8.html](../assets/2026-12-16-business-technology-discipline-map-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3UPdYZk42ysnJJLY1fipub) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-business-technology-discipline-map-th8.html](../assets/2026-12-16-business-technology-discipline-map-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-business-technology-discipline-map-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ผู้บริหารธุรกิจใช้ AI ทำต้นแบบแอปได้เองแล้ว ทำไมการพาไปใช้จริงทั้งองค์กรยังยากเหมือนเดิม
 

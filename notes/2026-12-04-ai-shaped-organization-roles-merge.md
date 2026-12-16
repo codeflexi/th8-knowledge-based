@@ -10,9 +10,9 @@ related: [[2026-12-03-fde-vs-engineer-consultant]], [[2026-12-03-internal-fde-te
 
 # The AI-Shaped Organization — บทบาทรวมกัน ทีมใหม่เกิดขึ้น
 
-**Infographic:** [ai-shaped-organization-infographic.html](../assets/ai-shaped-organization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Qxs6fwkG3TmrJ4NLLYV6jZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-shaped-organization-infographic.html](../assets/ai-shaped-organization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-shaped-organization-infographic.html)
 
-**Replica:** [ai-shaped-organization-replica.html](../assets/ai-shaped-organization-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4LhhjMFvBuvZfgpEZzwncL) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-shaped-organization-replica.html](../assets/ai-shaped-organization-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-shaped-organization-replica.html)
 
 **โพสต์ LinkedIn:** [ai-shaped-organization-post.md](../assets/ai-shaped-organization-post.md) · [ไฟล์อ้างอิง](../assets/ai-shaped-organization-post-references.md)
 

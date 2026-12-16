@@ -10,7 +10,7 @@ related: [[2026-11-24-ai-agents-rag-plus-observability]], [[2026-12-08-agent-dev
 
 # Debug AI agent — สิบอย่างที่ต้อง log เพื่อรู้ว่า agent พลาดตรงไหน
 
-**Replica TH8 theme:** [2026-12-08-debug-ai-agent-ten-logs-th8.html](../assets/2026-12-08-debug-ai-agent-ten-logs-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BzsLyUZBoTeybtSQ5p3H49) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-debug-ai-agent-ten-logs-th8.html](../assets/2026-12-08-debug-ai-agent-ten-logs-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-debug-ai-agent-ten-logs-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ตอบผิดหรือทำสิ่งแปลก ๆ แล้วเราจะรู้ได้อย่างไรว่าพลาดที่ขั้นไหน
 

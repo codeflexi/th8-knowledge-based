@@ -10,9 +10,9 @@ related: [[2026-12-03-ea-value-realization-governance]], [[2026-12-03-enterprise
 
 # AI เก่งขึ้น แต่ผลธุรกิจไม่ขยับ — องค์กรที่คนกับ AI ทำงานร่วมกัน
 
-**Infographic:** [human-ai-organization-infographic.html](../assets/human-ai-organization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UseASNwaQGeFRXua1z1sXc) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [human-ai-organization-infographic.html](../assets/human-ai-organization-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/human-ai-organization-infographic.html)
 
-**Replica:** [human-ai-organization-replica.html](../assets/human-ai-organization-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/1VzMTVTDh94gVoJQZ9mqkV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [human-ai-organization-replica.html](../assets/human-ai-organization-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/human-ai-organization-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมองค์กรใช้ AI กันทั่วแล้ว แต่กำไรกับยอดขายแทบไม่ขยับ และต้องจัดองค์กรอย่างไรให้ผลไปถึงธุรกิจ
 

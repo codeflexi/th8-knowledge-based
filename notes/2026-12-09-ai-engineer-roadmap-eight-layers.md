@@ -10,9 +10,9 @@ related: [[2026-11-30-agentic-ai-complete-course]], [[2026-12-08-ai-agent-eight-
 
 # AI Engineer Roadmap — แปดชั้นจากพื้นฐานถึง production และชั้นที่คนมักข้าม
 
-**Replica TH8 theme:** [2026-12-09-ai-engineer-roadmap-eight-layers-th8.html](../assets/2026-12-09-ai-engineer-roadmap-eight-layers-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6VnSPtyJZswQFzhG9GSDA7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-09-ai-engineer-roadmap-eight-layers-th8.html](../assets/2026-12-09-ai-engineer-roadmap-eight-layers-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-ai-engineer-roadmap-eight-layers-th8.html)
 
-**Infographic:** [2026-12-09-ai-engineer-roadmap-eight-layers-infographic.html](../assets/2026-12-09-ai-engineer-roadmap-eight-layers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RaHu92QxdpsNsLARddTspe) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-09-ai-engineer-roadmap-eight-layers-infographic.html](../assets/2026-12-09-ai-engineer-roadmap-eight-layers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-ai-engineer-roadmap-eight-layers-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีมทำ demo แชตบอตได้ในสองสัปดาห์ แต่ขึ้น production ไม่ได้สักที ต้องเรียนอะไรเพิ่ม และเรียงลำดับยังไง
 

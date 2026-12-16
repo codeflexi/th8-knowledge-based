@@ -10,7 +10,7 @@ related: [[2026-12-08-agentic-loop-architecture-nine-parts]], [[2026-11-30-agent
 
 # Agentic AI workflow — agent เปลี่ยนคำขอให้เป็น "ผลที่ตรวจแล้ว" อย่างไร
 
-**Replica TH8 theme:** [2026-12-16-agentic-ai-workflow-th8.html](../assets/2026-12-16-agentic-ai-workflow-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Fd7FFuqB7Sz9qfNMUMzr3t) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-agentic-ai-workflow-th8.html](../assets/2026-12-16-agentic-ai-workflow-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-agentic-ai-workflow-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** chatbot ที่ต่อเครื่องมือได้หนึ่งตัว กับ agent ที่ใช้งานจริงได้ ต่างกันตรงไหน
 

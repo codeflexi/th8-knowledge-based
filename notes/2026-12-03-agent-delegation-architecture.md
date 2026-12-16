@@ -10,9 +10,9 @@ related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-rea
 
 # Agent Delegation Architecture — ส่งงาน ไม่ส่งกุญแจทั้งพวง
 
-**Infographic:** [agent-delegation-infographic.html](../assets/agent-delegation-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FiaAAx8Yqv8Cv2DfcHqNoN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agent-delegation-infographic.html](../assets/agent-delegation-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-delegation-infographic.html)
 
-**Replica:** [agent-delegation-replica.html](../assets/agent-delegation-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SU93W2Ukn35xsjw2jNR1WE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agent-delegation-replica.html](../assets/agent-delegation-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-delegation-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เมื่อ agent ตัวหนึ่งส่งงานต่อให้อีกตัว ตัวที่รับงานควรได้อำนาจแค่ไหน และจะกันไม่ให้สิทธิ์ขยายตัวไปเรื่อย ๆ ได้อย่างไร
 

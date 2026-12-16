@@ -10,9 +10,9 @@ related: [[2026-11-19-ai-governance-map-6-layers]], [[2026-12-02-ai-governance-r
 
 # จากนโยบายสู่การลงมือ: AI governance หกชั้นที่มีหลักฐาน และสถาปัตยกรรมการตัดสินใจ
 
-**Infographic:** [ai-governance-policy-decision-architecture-infographic.html](../assets/ai-governance-policy-decision-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TAdaARAyZHjrePoodTyYGp) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-governance-policy-decision-architecture-infographic.html](../assets/ai-governance-policy-decision-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-governance-policy-decision-architecture-infographic.html)
 
-**Replica:** [ai-governance-policy-decision-architecture-replica.html](../assets/ai-governance-policy-decision-architecture-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5JxWjBVu36qsWqypGBzWFT) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-governance-policy-decision-architecture-replica.html](../assets/ai-governance-policy-decision-architecture-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-governance-policy-decision-architecture-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** มีนโยบาย AI แล้ว ทำไมยังตอบผู้ตรวจไม่ได้ว่า AI ตัดสินอะไรไปบ้าง ใครอนุมัติ และพิสูจน์อย่างไร
 

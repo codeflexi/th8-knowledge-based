@@ -10,9 +10,9 @@ related: [[2026-11-11-ai-enterprise-pilot-to-value-gap]], [[2026-11-13-finops-fi
 
 # Scorecard คุณค่า AI ขององค์กร — เจ็ดมิติ ตัวชี้นำแยกจากผลจริง มีเจ้าของ และวัดต้นทุนต่องานที่ทำสำเร็จ
 
-**Infographic:** [2026-12-16-ai-value-scorecard-infographic.html](../assets/2026-12-16-ai-value-scorecard-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AVuEQNm9tf12bsKyVQsKqS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-ai-value-scorecard-infographic.html](../assets/2026-12-16-ai-value-scorecard-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ai-value-scorecard-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-ai-value-scorecard-th8.html](../assets/2026-12-16-ai-value-scorecard-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AV2tGtNfs6j6vUUp1t1sWG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-ai-value-scorecard-th8.html](../assets/2026-12-16-ai-value-scorecard-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ai-value-scorecard-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** pilot AI ผ่านแล้ว คนใช้เยอะ แต่จะพิสูจน์กับ CFO อย่างไรว่าธุรกิจได้เงินจริง
 

@@ -10,9 +10,9 @@ related: [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-01-what-is-age
 
 # Agentic Harness — จากเรียก LLM ครั้งเดียว สู่วงทำงานที่ตรวจและแก้ตัวเองได้
 
-**Infographic:** [agentic-harness-infographic.html](../assets/agentic-harness-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7TyG8bZaCgt4op3qBoQzVE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agentic-harness-infographic.html](../assets/agentic-harness-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-harness-infographic.html)
 
-**Replica:** [agentic-harness-replica.html](../assets/agentic-harness-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/EMvJgkgEtP5cdyrgYU5rB7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agentic-harness-replica.html](../assets/agentic-harness-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-harness-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไม AI ที่ตอบเก่งตอนลองเล่น พอเอาไปใช้กับงานจริงกลับตอบไม่ครบ ตอบผิด หรือหลุดขั้นตอน แล้วต้องเพิ่มอะไรรอบตัวมัน
 

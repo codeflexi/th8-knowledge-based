@@ -10,7 +10,7 @@ related: [[2026-12-01-ea-bpm-principles-in-ai-era]], [[2026-12-04-capability-bas
 
 # อธิบาย IT ให้ผู้บริหารเข้าใจ — ห้าด้านที่ต่อกัน
 
-**Replica TH8 theme:** [2026-12-08-how-to-explain-it-five-domains-th8.html](../assets/2026-12-08-how-to-explain-it-five-domains-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8ji7NpQY7kFPsSwCTrtvJ6) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-how-to-explain-it-five-domains-th8.html](../assets/2026-12-08-how-to-explain-it-five-domains-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-how-to-explain-it-five-domains-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมงาน IT ที่ทำดีมาทั้งปี ผู้บริหารถึงมองไม่เห็นค่า จนวันที่ระบบล่ม
 

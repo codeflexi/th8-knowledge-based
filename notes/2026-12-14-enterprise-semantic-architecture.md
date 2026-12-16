@@ -10,9 +10,9 @@ related: [[2026-12-13-nvidia-auto-ontology-hands-on]], [[2026-12-01-semantic-mod
 
 # Enterprise Semantic Architecture — ออกแบบ "ความหมาย" ขององค์กรให้ AI ใช้ได้
 
-**Replica TH8 theme:** [2026-12-14-enterprise-semantic-architecture-th8.html](../assets/2026-12-14-enterprise-semantic-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VEKqKXxzesbVRXoLjRrzEz) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-enterprise-semantic-architecture-th8.html](../assets/2026-12-14-enterprise-semantic-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-enterprise-semantic-architecture-th8.html)
 
-**Infographic:** [2026-12-14-enterprise-semantic-architecture-infographic.html](../assets/2026-12-14-enterprise-semantic-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UTaEYgKEsNvmYDUGZE4w3o) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-enterprise-semantic-architecture-infographic.html](../assets/2026-12-14-enterprise-semantic-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-enterprise-semantic-architecture-infographic.html)
 
 ## คำถาม
 องค์กรออกแบบกระบวนการ ระบบ แอป และข้อมูลมาหลายสิบปีแล้ว แต่เคยออกแบบ "ความหมาย" ของคำที่ทุกระบบใช้ร่วมกันหรือยัง และถ้ายังไม่เคย AI จะใช้เหตุผลเกี่ยวกับองค์กรได้ถูกอย่างไร

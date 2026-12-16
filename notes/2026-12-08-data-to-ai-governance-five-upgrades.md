@@ -10,7 +10,7 @@ related: [[2026-12-03-data-governance-to-ai-governance]], [[2026-11-23-ai-data-l
 
 # Turn Data Governance Into AI Governance — ห้าการอัปเกรดจากสิ่งที่มีอยู่แล้ว
 
-**Replica TH8 theme:** [2026-12-08-data-to-ai-governance-five-upgrades-th8.html](../assets/2026-12-08-data-to-ai-governance-five-upgrades-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/HmWUnjwHY2ZpaBBtfVjDB3) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-data-to-ai-governance-five-upgrades-th8.html](../assets/2026-12-08-data-to-ai-governance-five-upgrades-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-data-to-ai-governance-five-upgrades-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** บอร์ดสั่งให้มี AI governance ต้องตั้งหน่วยงานใหม่และเขียนนโยบายใหม่ทั้งชุดไหม
 

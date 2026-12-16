@@ -10,9 +10,9 @@ related: [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-12-13-archi
 
 # TOGAF ADM — วงจรสถาปัตยกรรมองค์กรที่ไม่มีวันจบ มี requirements อยู่ตรงกลาง
 
-**Replica TH8 theme:** [2026-12-13-togaf-adm-th8.html](../assets/2026-12-13-togaf-adm-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3XSxN4CAh3GAAeJoXG1vC5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-togaf-adm-th8.html](../assets/2026-12-13-togaf-adm-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-togaf-adm-th8.html)
 
-**Infographic:** [2026-12-13-togaf-adm-infographic.html](../assets/2026-12-13-togaf-adm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DFhxirZhKWKpah1UyHVuD5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-togaf-adm-infographic.html](../assets/2026-12-13-togaf-adm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-togaf-adm-infographic.html)
 
 ## คำถาม
 TOGAF ADM มีสิบเฟส แต่ละเฟสทำอะไร ได้อะไรออกมา และทำไมผู้เขียนย้ำว่า EA เป็นการเดินทางต่อเนื่อง ไม่ใช่โครงการครั้งเดียว

@@ -10,9 +10,9 @@ related: [[2026-11-30-fde-decision-making-framework]], [[2026-12-01-nine-ai-pilo
 
 # 6 Layers of an Internal FDE Team — ทีม FDE ภายในที่ไม่กลายเป็นคิวตั๋ว
 
-**Infographic:** [internal-fde-team-infographic.html](../assets/internal-fde-team-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9i6xXhnVLhLvp24gzLJ631) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [internal-fde-team-infographic.html](../assets/internal-fde-team-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/internal-fde-team-infographic.html)
 
-**Replica:** [internal-fde-team-replica.html](../assets/internal-fde-team-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/HKhQTaR6gqJAbYMJMi1ABf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [internal-fde-team-replica.html](../assets/internal-fde-team-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/internal-fde-team-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ตั้งทีมสร้างเครื่องมือ AI ให้ฝ่ายต่าง ๆ ในบริษัทแล้ว ทำไมเครื่องมือที่สร้างเสร็จกลับไม่มีคนใช้ หรือพังเงียบหลังทีมย้ายไปงานอื่น
 

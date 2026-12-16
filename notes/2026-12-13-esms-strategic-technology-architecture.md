@@ -10,9 +10,9 @@ related: [[2026-12-13-esms-strategic-application-architecture]], [[2026-11-19-st
 
 # ESMS Post 13 — สถาปัตยกรรมเทคโนโลยีเชิงกลยุทธ์ คือ backbone ของระบบบริหารกลยุทธ์
 
-**Replica TH8 theme:** [2026-12-13-esms-tech-th8.html](../assets/2026-12-13-esms-tech-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QtH3V9L6G3yWLQwdSap1De) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-esms-tech-th8.html](../assets/2026-12-13-esms-tech-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-esms-tech-th8.html)
 
-**Infographic:** [2026-12-13-esms-tech-infographic.html](../assets/2026-12-13-esms-tech-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MJhZfUrukcrWxiF4egZfgt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-esms-tech-infographic.html](../assets/2026-12-13-esms-tech-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-esms-tech-infographic.html)
 
 ## คำถาม
 องค์กรมี cloud มี data lake มีเครื่องมือ AI แล้ว ทำไมการทบทวนกลยุทธ์ยังต้องรวบตัวเลขด้วยมือทุกไตรมาส

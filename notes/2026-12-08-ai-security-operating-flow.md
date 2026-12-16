@@ -10,7 +10,7 @@ related: [[2026-12-08-ai-security-eight-checkpoints]], [[2026-11-23-ai-red-teami
 
 # AI Security Operating Flow — ดูแลความปลอดภัย AI เป็นงานประจำ ไม่ใช่เช็กลิสต์ก่อนขึ้นระบบ
 
-**Replica TH8 theme:** [2026-12-08-ai-security-operating-flow-th8.html](../assets/2026-12-08-ai-security-operating-flow-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TtxhEJZh675pGjhhy42tLm) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-ai-security-operating-flow-th8.html](../assets/2026-12-08-ai-security-operating-flow-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-security-operating-flow-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ผ่าน security review ตอนเปิดใช้ AI แล้ว ทำไมยังต้องมีทีมเฝ้าดูต่อ และงานนั้นหน้าตาเป็นอย่างไร
 

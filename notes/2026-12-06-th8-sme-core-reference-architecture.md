@@ -1,8 +1,8 @@
 # TH8 SME Core — Reference Architecture
 
-**EA + System architecture (ชุดคู่ Vault):** [2026-12-08-th8-sme-erp-architecture.html](../assets/2026-12-08-th8-sme-erp-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Y2itxcMjkPFVnztHDhw9rf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**EA + System architecture (ชุดคู่ Vault):** [2026-12-08-th8-sme-erp-architecture.html](../assets/2026-12-08-th8-sme-erp-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-th8-sme-erp-architecture.html)
 
-> ฉบับออนไลน์ (มี diagram 3 ภาพ): https://claude.ai/artifact/YVREeHGdGgd29xCQeEV9sv (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด) · ที่มา [[2026-12-06-sme-vibe-coding-erp]] · step-map [th8-sme-core-map.html](../assets/th8-sme-core-map.html)
+> ที่มา [[2026-12-06-sme-vibe-coding-erp]] · step-map [th8-sme-core-map.html](../assets/th8-sme-core-map.html)
 
 
 Dec 6, 2026 · @Nattapong
@@ -302,8 +302,8 @@ R = ลงมือทำ · A = ตัดสินและรับผิด�
 
 ### เอกสารที่เกี่ยวข้องของ TH8
 
-- [TH8 SME Core Map (step-map ไล่ Order ผ่าน 5 ชั้น)](https://claude.ai/artifact/9X8phg9PJUMTzkhqyi3LAk) — ภาพ interactive ของสถาปัตยกรรมนี้
-- [Infographic: SME Vibe Coding ERP](https://claude.ai/artifact/Vqy1MhxiSdjHqkjpmghKdj) — ที่มาของปัญหาและบันได 4 ขั้น
+- TH8 SME Core Map (step-map ไล่ Order ผ่าน 5 ชั้น) — ภาพ interactive ของสถาปัตยกรรมนี้
+- Infographic: SME Vibe Coding ERP — ที่มาของปัญหาและบันได 4 ขั้น
 
 ### แหล่งอ่านต่อ
 
@@ -311,4 +311,4 @@ R = ลงมือทำ · A = ตัดสินและรับผิด�
 - [ERPNext](https://erpnext.com/) และ [Odoo](https://www.odoo.com/) — ERP โอเพนซอร์สที่เสนอให้ใช้เป็น Core Ledger
 
 TH8 ไม่มีความเกี่ยวข้องทางธุรกิจกับบริษัทหรือผลิตภัณฑ์ที่กล่าวถึง
-- แผนที่ interactive (TH8 theme): [th8-sme-erp-architecture-map.html](../assets/th8-sme-erp-architecture-map.html) · [ลิงก์](https://claude.ai/artifact/W7rE9Uk3tghsKpeqL44ZdL)
+- แผนที่ interactive (TH8 theme): [th8-sme-erp-architecture-map.html](../assets/th8-sme-erp-architecture-map.html) · [ลิงก์](https://codeflexi.github.io/th8-knowledge-based/assets/th8-sme-erp-architecture-map.html)

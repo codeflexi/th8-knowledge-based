@@ -10,9 +10,9 @@ related: [[2026-12-04-manufacturing-ea-ai-agents]], [[2026-12-02-ea-reference-mo
 
 # 8 building blocks ของ Enterprise PLM — ตามรถหนึ่งคันจากไอเดียถึงงานบริการ
 
-**Infographic:** [2026-12-16-enterprise-plm-infographic.html](../assets/2026-12-16-enterprise-plm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MX86mrwM31z1YVvqW2a4Z7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-enterprise-plm-infographic.html](../assets/2026-12-16-enterprise-plm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-enterprise-plm-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-enterprise-plm-th8.html](../assets/2026-12-16-enterprise-plm-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/2moBYz8ANXNGxzaeDqSRsQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-enterprise-plm-th8.html](../assets/2026-12-16-enterprise-plm-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-enterprise-plm-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ลูกค้าแจ้งว่ามอเตอร์ร้อนเกิน เราตอบได้เร็วแค่ไหนว่ารถคันอื่นที่ใช้มอเตอร์ตัวเดียวกันมีกี่คัน และแบบไหนที่ต้องแก้
 

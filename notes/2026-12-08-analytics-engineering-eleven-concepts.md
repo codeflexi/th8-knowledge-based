@@ -10,9 +10,9 @@ related: [[2026-12-08-analytics-engineering-six-skills]], [[2026-12-08-how-data-
 
 # Analytics engineering 11 คำ — ข้อมูลอยู่ไหน ไหลอย่างไร ทำให้เชื่อได้ และอะไรพังเมื่อรันทุกวัน
 
-**Infographic:** [2026-12-08-analytics-engineering-eleven-concepts-infographic.html](../assets/2026-12-08-analytics-engineering-eleven-concepts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BrhKMXifPXukU8i2DcAbjk) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-analytics-engineering-eleven-concepts-infographic.html](../assets/2026-12-08-analytics-engineering-eleven-concepts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-analytics-engineering-eleven-concepts-infographic.html)
 
-**Replica รวม Lineage + Cleaning + Medallion:** [2026-12-08-lineage-cleaning-medallion-th8.html](../assets/2026-12-08-lineage-cleaning-medallion-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LFPMSHGSD84qNdmiUp4LVJ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica รวม Lineage + Cleaning + Medallion:** [2026-12-08-lineage-cleaning-medallion-th8.html](../assets/2026-12-08-lineage-cleaning-medallion-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-lineage-cleaning-medallion-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ประกาศรับสมัครงานข้อมูลเขียนว่า dbt, data modeling, orchestration, testing แต่ละคำหมายถึงอะไร และต่อกันเป็นงานเดียวได้อย่างไร
 

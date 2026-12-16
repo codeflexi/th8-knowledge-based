@@ -10,9 +10,9 @@ related: [[2026-11-17-self-service-data-platform-ai-agents]], [[2026-11-17-data-
 
 # End-to-End Data Mesh — ให้แต่ละฝ่ายเป็นเจ้าของข้อมูลเป็น "สินค้า" บนแพลตฟอร์มและกติกากลาง
 
-**Infographic:** [data-mesh-infographic.html](../assets/data-mesh-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AomR8Bcf1yM2a4kNG5Vz1Y) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [data-mesh-infographic.html](../assets/data-mesh-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/data-mesh-infographic.html)
 
-**Replica:** [data-mesh-replica.html](../assets/data-mesh-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/J8CByedWbA7oDGDoTboMJ1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [data-mesh-replica.html](../assets/data-mesh-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/data-mesh-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมขอรายงานจากทีม data กลางแล้วต้องรอคิวนาน และทำไมตัวเลขยอดขายของสองฝ่ายในที่ประชุมไม่เคยตรงกัน
 

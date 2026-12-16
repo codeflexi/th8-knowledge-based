@@ -9,9 +9,9 @@ related: [[2026-11-23-zero-trust-ai-agents-reference]], [[2026-12-03-agent-deleg
 
 # แยกการคิดของ agent ออกจากสิทธิ์ลงมือ — agent รู้ว่าต้องทำอะไร ไม่ได้แปลว่าควรถือกุญแจ
 
-**Replica TH8 theme:** [2026-12-13-agent-reasoning-execution-th8.html](../assets/2026-12-13-agent-reasoning-execution-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6X41i5PdMNytTp7P5JyhWk) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-agent-reasoning-execution-th8.html](../assets/2026-12-13-agent-reasoning-execution-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-reasoning-execution-th8.html)
 
-**Infographic:** [2026-12-13-agent-reasoning-execution-infographic.html](../assets/2026-12-13-agent-reasoning-execution-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UUzmhGUsrpSFQDaRyuz8Wx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-agent-reasoning-execution-infographic.html](../assets/2026-12-13-agent-reasoning-execution-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-reasoning-execution-infographic.html)
 
 ## คำถาม
 ถ้าให้ AI agent ดูแลระบบ production ได้ ทำไมไม่ให้สิทธิ์ admin ไปเลย และถ้าไม่ให้ agent จะทำงานได้อย่างไร

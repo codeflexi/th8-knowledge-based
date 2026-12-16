@@ -10,9 +10,9 @@ related: [[2026-12-03-fde-vs-engineer-consultant]], [[2026-12-08-fde-eight-dimen
 
 # Forward Deployed Engineer vs Frontier Engineer — สองบทบาทที่กำลังรวมกัน
 
-**Replica TH8 theme:** [2026-12-13-fde-frontier-th8.html](../assets/2026-12-13-fde-frontier-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SPG3yVcUzBVboocrUsEydB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-fde-frontier-th8.html](../assets/2026-12-13-fde-frontier-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-fde-frontier-th8.html)
 
-**Infographic:** [2026-12-13-fde-frontier-infographic.html](../assets/2026-12-13-fde-frontier-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6R98sfzkmASFYiP9NJGBZw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-fde-frontier-infographic.html](../assets/2026-12-13-fde-frontier-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-fde-frontier-infographic.html)
 
 ## คำถาม
 องค์กรอยากเอา AI จาก POC ไปใช้จริง ควรหาคนที่เข้าใจธุรกิจ หรือคนที่เก่งเทคโนโลยี AI ใหม่ล่าสุด

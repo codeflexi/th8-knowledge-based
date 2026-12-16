@@ -10,9 +10,9 @@ related: [[2026-12-16-industrial-ai-four-levels-build-from-bottom]], [[2026-12-0
 
 # ใช้ AI เฝ้าความปลอดภัย OT โดยไม่ต้องเปลี่ยนเครื่องจักร — ฟังแบบ passive ห้าชั้น และสถาปัตยกรรมอ้างอิง Industrial AI
 
-**Infographic:** [2026-12-16-ot-security-ai-infographic.html](../assets/2026-12-16-ot-security-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/65bvQibTN6RGJUySQ1xDNd) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-ot-security-ai-infographic.html](../assets/2026-12-16-ot-security-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ot-security-ai-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-industrial-ai-ot-architecture-th8.html](../assets/2026-12-16-industrial-ai-ot-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RJYRS2N5UMbdLbJSBYeHpS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-industrial-ai-ot-architecture-th8.html](../assets/2026-12-16-industrial-ai-ot-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-industrial-ai-ot-architecture-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** โรงงานที่มี PLC และ SCADA อายุสิบกว่าปี จะยกระดับความปลอดภัยไซเบอร์ได้อย่างไร โดยไม่หยุดสายการผลิตและไม่ต้องซื้อเครื่องใหม่
 

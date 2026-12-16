@@ -10,9 +10,9 @@ related: [[2026-12-01-assess-before-building-ai-agent]], [[2026-12-03-agent-poli
 
 # Workflow หรือ Agent — คำขอคืนเงินใบเดียว สร้างได้สองแบบ
 
-**Infographic:** [2026-12-04-workflow-vs-agent-infographic.html](../assets/2026-12-04-workflow-vs-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/X8gZLqbcetYpkSNsWr6bzn) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-workflow-vs-agent-infographic.html](../assets/2026-12-04-workflow-vs-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-workflow-vs-agent-infographic.html)
 
-**Replica:** [2026-12-04-workflow-vs-agent-replica.html](../assets/2026-12-04-workflow-vs-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XucFxMn2XBg9o9KdZQxW6W) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-04-workflow-vs-agent-replica.html](../assets/2026-12-04-workflow-vs-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-workflow-vs-agent-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** งานไหนควรให้ AI agent คิดเองว่าจะทำอะไรต่อ และงานไหนเขียนเป็นขั้นตอนตายตัวก็พอ
 

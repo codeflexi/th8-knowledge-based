@@ -10,9 +10,9 @@ related: [[2026-12-13-azure-aws-open-source-de-toolkit]], [[2026-12-13-lakehouse
 
 # End-to-End Data Engineering — 18 บทเรียนบนวงจรชีวิตข้อมูลเดียว
 
-**Replica TH8 theme:** [2026-12-13-e2e-data-engineering-th8.html](../assets/2026-12-13-e2e-data-engineering-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/W7hgdBAmoyvaWfoJ42ZBiH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-e2e-data-engineering-th8.html](../assets/2026-12-13-e2e-data-engineering-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-e2e-data-engineering-th8.html)
 
-**Infographic:** [2026-12-13-e2e-data-engineering-infographic.html](../assets/2026-12-13-e2e-data-engineering-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7V9FjKACrpEj5XtjPVVZAZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-e2e-data-engineering-infographic.html](../assets/2026-12-13-e2e-data-engineering-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-e2e-data-engineering-infographic.html)
 
 ## คำถาม
 ถ้า ChatGPT หรือ Claude เขียน SQL, PySpark, dbt และ Airflow ให้ได้แล้ว คนทำ data engineering ยังต้องรู้อะไร

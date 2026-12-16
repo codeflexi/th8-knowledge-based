@@ -10,9 +10,9 @@ related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-11-ai-e
 
 # จัดลำดับการลงทุน Industrial AI ปี 2027 — สี่ระดับ คนส่วนใหญ่เริ่มจากบน ผู้ชนะสร้างจากล่าง
 
-**Infographic:** [2026-12-16-industrial-ai-four-levels-infographic.html](../assets/2026-12-16-industrial-ai-four-levels-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8qfHTgoVoZh6g4SpCaqJzz) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-industrial-ai-four-levels-infographic.html](../assets/2026-12-16-industrial-ai-four-levels-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-industrial-ai-four-levels-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-industrial-ai-four-levels-th8.html](../assets/2026-12-16-industrial-ai-four-levels-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GUNujB7jud4Quu3YAxHazT) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-industrial-ai-four-levels-th8.html](../assets/2026-12-16-industrial-ai-four-levels-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-industrial-ai-four-levels-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** โรงงานทำ pilot AI มาหลายตัวแล้ว ปีหน้าควรเอางบไปลงตรงไหนก่อน ถึงจะขยายได้จริง
 

@@ -10,7 +10,7 @@ related: [[2026-11-24-ontology-taxonomy-knowledge-graph-semantic-layer]], [[2026
 
 # ออกแบบ ontology ผิดตรงไหนบ่อย — anti-pattern และทางออก
 
-**Infographic:** [2026-12-08-ontology-modeling-anti-patterns-infographic.html](../assets/2026-12-08-ontology-modeling-anti-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CR5uaPJex8YRoYVELsZWc4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-ontology-modeling-anti-patterns-infographic.html](../assets/2026-12-08-ontology-modeling-anti-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ontology-modeling-anti-patterns-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไม knowledge graph ที่ลงแรงทำ ถึงสรุปเรื่องผิดออกมาอย่างมั่นใจ และเราพลาดตรงไหนตอนออกแบบ
 

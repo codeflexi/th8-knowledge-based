@@ -10,9 +10,9 @@ related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-11-12-architectur
 
 # Enterprise Agile Delivery Model — ใครทำอะไร เชื่อมกันอย่างไร จากไอเดียถึง production
 
-**Infographic:** [enterprise-agile-delivery-infographic.html](../assets/enterprise-agile-delivery-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4JpawUS1FMzMCpNyRpe64c) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [enterprise-agile-delivery-infographic.html](../assets/enterprise-agile-delivery-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/enterprise-agile-delivery-infographic.html)
 
-**Replica:** [enterprise-agile-delivery-replica.html](../assets/enterprise-agile-delivery-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/StYzqSw142owjRYrnugs9y) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [enterprise-agile-delivery-replica.html](../assets/enterprise-agile-delivery-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/enterprise-agile-delivery-replica.html)
 
 ## สรุปหน้าเดียว
 

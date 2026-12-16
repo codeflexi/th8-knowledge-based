@@ -10,9 +10,9 @@ related: [[2026-12-03-agent-policy-decision-point]], [[2026-12-03-enterprise-rea
 
 # Digital Twin · Simulation · AI Agent — สามคำถาม สามชั้นของระบบเดียว
 
-**Infographic:** [digital-twin-simulation-agent-infographic.html](../assets/digital-twin-simulation-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AGZ8KBvGM8q6B76BajvNKJ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [digital-twin-simulation-agent-infographic.html](../assets/digital-twin-simulation-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/digital-twin-simulation-agent-infographic.html)
 
-**Replica:** [digital-twin-simulation-agent-replica.html](../assets/digital-twin-simulation-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7BLw9x43C5PyrqsaEsyAVM) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [digital-twin-simulation-agent-replica.html](../assets/digital-twin-simulation-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/digital-twin-simulation-agent-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ในแผนงานเห็น digital twin, simulation และ AI agent อยู่หน้าเดียวกัน สามอย่างนี้ต่างกันอย่างไร และควรลงทุนอะไรก่อน
 

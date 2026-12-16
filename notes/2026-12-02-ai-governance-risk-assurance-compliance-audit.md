@@ -10,9 +10,9 @@ related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-11-18-six-l
 
 # Governance · Risk · Compliance · Assurance · Audit — ห้าคำที่ตอบคนละคำถาม
 
-**Infographic:** [grc-assurance-audit-infographic.html](../assets/grc-assurance-audit-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FjadVfDpC8cxeb8QGMd1kq) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [grc-assurance-audit-infographic.html](../assets/grc-assurance-audit-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/grc-assurance-audit-infographic.html)
 
-**Replica:** [grc-assurance-audit-replica.html](../assets/grc-assurance-audit-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/R1FWLUmHomxSrM8M4j2Ppf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [grc-assurance-audit-replica.html](../assets/grc-assurance-audit-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/grc-assurance-audit-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ประกาศรับสมัครงานและที่ประชุมใช้คำว่า governance, risk, compliance, assurance และ audit ปนกัน แต่ละคำทำหน้าที่อะไร และถ้าองค์กรจะใช้ AI สักตัว ต้องมีครบทุกอย่างไหม
 

@@ -10,9 +10,9 @@ related: [[2026-12-08-production-agentic-reference-architecture]], [[2026-12-04-
 
 # AgenticRAG — แพลตฟอร์มตอบลูกค้าด้วย AI หลายองค์กรในระบบเดียว ตั้งแต่อัปโหลดเอกสารถึงคำตอบมีอ้างอิง
 
-**Replica TH8 theme:** [2026-12-08-agenticrag-multi-tenant-support-platform-th8.html](../assets/2026-12-08-agenticrag-multi-tenant-support-platform-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/69wunShBxxH5tr42nMq2Rr) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-agenticrag-multi-tenant-support-platform-th8.html](../assets/2026-12-08-agenticrag-multi-tenant-support-platform-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agenticrag-multi-tenant-support-platform-th8.html)
 
-**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4SymEEzzLLyh8SUVdDs1MU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica รวม 4 ภาพ:** [2026-12-08-ai-agent-demo-to-production-th8.html](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-agent-demo-to-production-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้าจะทำแชตบอตตอบลูกค้าจากเอกสารของบริษัท ให้ใช้งานจริงได้ ต้องมีชิ้นส่วนอะไรบ้าง นอกจากโมเดลกับ prompt
 

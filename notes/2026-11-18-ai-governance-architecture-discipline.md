@@ -14,9 +14,9 @@ related: [[2026-11-18-six-layers-ai-governance]], [[2026-11-18-ai-agent-operatin
 
 **Replica (ฉบับเดิม ไทยล้วน):** [ai-governance-architecture-discipline-replica.html](../assets/ai-governance-architecture-discipline-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica TH8 theme:** [2026-12-13-ai-gov-architecture-th8.html](../assets/2026-12-13-ai-gov-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KMFYNXJVkvgtGA2rZiDsgB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ai-gov-architecture-th8.html](../assets/2026-12-13-ai-gov-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-gov-architecture-th8.html)
 
-**Infographic:** [2026-12-13-ai-gov-architecture-infographic.html](../assets/2026-12-13-ai-gov-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/EP1WSYLMVErz4FYCmMWJuN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ai-gov-architecture-infographic.html](../assets/2026-12-13-ai-gov-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-gov-architecture-infographic.html)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว

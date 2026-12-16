@@ -10,9 +10,9 @@ related: [[2026-12-13-agent-control-plane-seven-capabilities]], [[2026-12-14-ent
 
 # Application-centric agentic architecture — ใส่ AI agent ลงในระบบเดิม (Gartner)
 
-**Infographic:** [2026-12-15-gartner-application-centric-agentic-crm-infographic.html](../assets/2026-12-15-gartner-application-centric-agentic-crm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/EWBRreBXAH7jDH9NJhBy8M) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-gartner-application-centric-agentic-crm-infographic.html](../assets/2026-12-15-gartner-application-centric-agentic-crm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-gartner-application-centric-agentic-crm-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-gartner-application-centric-agentic-crm-th8.html](../assets/2026-12-15-gartner-application-centric-agentic-crm-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/YUKfPb7apPL3jSrtbpLSNu) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-gartner-application-centric-agentic-crm-th8.html](../assets/2026-12-15-gartner-application-centric-agentic-crm-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-gartner-application-centric-agentic-crm-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** จะเอา AI agent เข้ามาทำงานกับ CRM, ERP และข้อมูลที่มีอยู่แล้วได้ยังไง โดยไม่ต้องรื้อระบบเดิมทิ้ง
 

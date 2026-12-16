@@ -7,7 +7,7 @@ tags: [#hub, #agentic-AI, #AI-coding, #AI-governance, #observability]
 
 # Hub — ทำงานกับ AI agent ให้ไว้ใจได้
 
-**Infographic:** [ai-agent-engineering-infographic.html](../assets/ai-agent-engineering-infographic.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-agent-engineering-infographic.html](../assets/ai-agent-engineering-infographic.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)
 
 **หัวข้อนี้คืออะไร:** รวมคลิปชุดเดียวกันของ IBM Technology 4 ตอน (พ.ย. 2026) มาเป็นเรื่องเดียว คือจะให้ AI agent ทำงานแทนเราได้อย่างไร โดยยังตรวจได้และยังไว้ใจได้ ตั้งแต่สั่งงาน ลงมือทำ ปล่อยให้ทำเอง จนถึงตอนระบบมีปัญหาจริง
 
@@ -232,14 +232,14 @@ IBM Technology (YouTube, พ.ย. 2026)
 - [[2026-12-08-agents-and-skills-desk-shelf]] — agent กับ skill ฉบับปูพื้น: คนที่โต๊ะ · คู่มือบนชั้น · ผู้ช่วยโต๊ะข้าง ๆ
 - [[2026-12-08-ai-security-operating-flow]] — AI Security Operating Flow: ความปลอดภัย AI เป็นวงจรงานประจำ ปิดเคสเมื่อเล่นซ้ำแล้วไม่หลุด
 - [[2026-12-08-debug-ai-agent-ten-logs]] — Debug AI agent: สิบอย่างที่ต้อง log เพื่อย้อนรอยว่าพลาดตรงไหน และ log เองต้องปลอดภัย
-- หน้า TH8 "ให้ LLM เสนอ ให้ Engine ตัดสิน" (สามโซน + ประตูตรวจ · ส่วนลด 50% → 15% · EA เจ็ดชั้น · System Architecture · TH8 Engine + PO เหล็กเส้น 11,200 บาท) · [ไฟล์](../assets/2026-12-08-llm-proposes-engine-decides-th8.html) · [ลิงก์ artifact](https://claude.ai/artifact/2dMw2Nra8PwtfzmHFwcYcu) — ต่อกับ [[2026-12-08-ontology-guardrails-agent-loop]] และ [[2026-12-08-self-verifying-agent-anatomy]]
+- หน้า TH8 "ให้ LLM เสนอ ให้ Engine ตัดสิน" (สามโซน + ประตูตรวจ · ส่วนลด 50% → 15% · EA เจ็ดชั้น · System Architecture · TH8 Engine + PO เหล็กเส้น 11,200 บาท) · [ไฟล์](../assets/2026-12-08-llm-proposes-engine-decides-th8.html) · [ลิงก์ artifact](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-llm-proposes-engine-decides-th8.html) — ต่อกับ [[2026-12-08-ontology-guardrails-agent-loop]] และ [[2026-12-08-self-verifying-agent-anatomy]]
 
 - [[2026-12-08-own-your-ontology]] — Own Your Ontology: ถาม vendor สามเรื่อง กติกา · เจ้าของ · พาไปได้ + demo test สี่ขั้น
 - [[2026-12-08-agenticrag-multi-tenant-support-platform]] — AgenticRAG แพลตฟอร์มตอบลูกค้าหลายองค์กร — อัปโหลด→Docling→chunk→index · ถาม→hybrid+RRF→ตอบ/ถาม/ไม่ตอบ
 - [[2026-12-08-anatomy-of-an-ai-agent]] — กายวิภาค AI agent — loop + memory + tools + policy gate, ต้องมีเงื่อนไขหยุด
 - [[2026-12-08-ai-dlc-why-it-matters]] — AI-DLC ทำไมสำคัญ (Jason Moccia) — ออกแบบวงจรใหม่รอบ AI, bolt ชั่วโมงถึงวัน, Mob Elaboration
 - [[2026-12-08-ai-agent-eight-layer-stack]] — AI agent แปดชั้น — 01 ได้ demo, 02–08 พาไป production
-- หน้ารวม 4 ภาพ "AI agent จาก demo ถึง production" (AI-DLC → กายวิภาค → แปดชั้น → AgenticRAG + ตารางเชื่อมแปดชั้น) · [ไฟล์](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) · [ลิงก์ artifact](https://claude.ai/artifact/4SymEEzzLLyh8SUVdDs1MU) — ต่อกับ [[2026-12-08-ai-dlc-why-it-matters]] [[2026-12-08-anatomy-of-an-ai-agent]] [[2026-12-08-ai-agent-eight-layer-stack]] [[2026-12-08-agenticrag-multi-tenant-support-platform]]
+- หน้ารวม 4 ภาพ "AI agent จาก demo ถึง production" (AI-DLC → กายวิภาค → แปดชั้น → AgenticRAG + ตารางเชื่อมแปดชั้น) · [ไฟล์](../assets/2026-12-08-ai-agent-demo-to-production-th8.html) · [ลิงก์ artifact](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ai-agent-demo-to-production-th8.html) — ต่อกับ [[2026-12-08-ai-dlc-why-it-matters]] [[2026-12-08-anatomy-of-an-ai-agent]] [[2026-12-08-ai-agent-eight-layer-stack]] [[2026-12-08-agenticrag-multi-tenant-support-platform]]
 
 - [[2026-12-09-agent-durability-eleven-concepts]] — 11 แนวคิดความทนทานของ agent — ฟื้น · รอ · คุม
 - [[2026-12-09-ai-engineer-roadmap-eight-layers]] — AI Engineer Roadmap แปดชั้น — ชั้น 4–8 คือสิ่งที่เปลี่ยน demo เป็นผลิตภัณฑ์

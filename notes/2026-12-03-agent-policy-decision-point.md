@@ -10,11 +10,11 @@ related: [[2026-12-03-agent-delegation-architecture]], [[2026-12-03-digital-twin
 
 # Agent Policy Decision Point (PDP) — agent เสนอ PDP ตัดสิน PEP บังคับ
 
-**Infographic:** [agent-pdp-infographic.html](../assets/agent-pdp-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/1sjQ9EhrFX5ciW8zrv2aN7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agent-pdp-infographic.html](../assets/agent-pdp-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-pdp-infographic.html)
 
-**Replica:** [agent-pdp-replica.html](../assets/agent-pdp-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5xySvsTntHhHz82rXYGKqK) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agent-pdp-replica.html](../assets/agent-pdp-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-pdp-replica.html)
 
-**Replica ฉบับ 2:** [agent-pdp-v2-replica.html](../assets/agent-pdp-v2-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SSUw9ShSbTFnXcQLbprtZH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica ฉบับ 2:** [agent-pdp-v2-replica.html](../assets/agent-pdp-v2-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-pdp-v2-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent รู้วิธี restart ระบบหรือลบฐานข้อมูลได้ แล้วใครเป็นคนตัดสินว่ามันทำได้จริงหรือไม่ ก่อนที่มันจะลงมือ
 

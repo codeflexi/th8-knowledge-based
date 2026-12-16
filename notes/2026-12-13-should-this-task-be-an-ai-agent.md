@@ -9,9 +9,9 @@ related: [[2026-12-08-nine-ways-grade-ai-agent]], [[2026-12-08-agent-devops-eigh
 
 # งานนี้ควรเป็น AI agent ไหม — ตรวจก่อนสร้าง แล้วสร้างเป็นวง
 
-**Replica TH8 theme + สรุปบทความ:** [2026-12-13-agent-or-not-th8.html](../assets/2026-12-13-agent-or-not-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Fyw4XsHrHa1AB7gGb7YrAS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme + สรุปบทความ:** [2026-12-13-agent-or-not-th8.html](../assets/2026-12-13-agent-or-not-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-or-not-th8.html)
 
-**Infographic:** [2026-12-13-agent-or-not-infographic.html](../assets/2026-12-13-agent-or-not-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/PbbpswgHBeFDhnswqsyv2v) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-agent-or-not-infographic.html](../assets/2026-12-13-agent-or-not-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-or-not-infographic.html)
 
 ## คำถาม
 ทีมกำลังจะสร้าง agent ให้งานหนึ่ง จะรู้ได้อย่างไรว่างานนั้นต้องใช้ agent จริง ไม่ใช่แค่โค้ดธรรมดาหรือเรียกโมเดลครั้งเดียว และถ้าต้องใช้ จะสร้างอย่างไรให้ขึ้น production ได้

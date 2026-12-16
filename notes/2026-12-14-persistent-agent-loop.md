@@ -10,9 +10,9 @@ related: [[2026-12-09-agent-durability-eleven-concepts]], [[2026-12-08-where-age
 
 # The Persistent Agent Loop บน LangChain — เป้าหมายเดียวที่ตื่น ทำ เรียนรู้ และปรับตัวต่อไปเรื่อย ๆ
 
-**Replica TH8 theme:** [2026-12-14-persistent-agent-loop-th8.html](../assets/2026-12-14-persistent-agent-loop-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SXK5pmLk7b3nvG9r1g5ALv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-persistent-agent-loop-th8.html](../assets/2026-12-14-persistent-agent-loop-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-persistent-agent-loop-th8.html)
 
-**Infographic:** [2026-12-14-persistent-agent-loop-infographic.html](../assets/2026-12-14-persistent-agent-loop-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Wj8RE2yVepHUbVJ9pnx9sj) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-persistent-agent-loop-infographic.html](../assets/2026-12-14-persistent-agent-loop-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-persistent-agent-loop-infographic.html)
 
 ## คำถาม
 agent ที่ "ทำงานต่อเนื่อง" ต่างจาก agent ที่รับคำสั่งแล้วจบอย่างไร และต้องมีอะไรรองรับบ้างจึงไว้ใจให้ทำงานข้ามวันได้

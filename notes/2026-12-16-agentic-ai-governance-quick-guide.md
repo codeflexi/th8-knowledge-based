@@ -10,9 +10,9 @@ related: [[2026-12-13-ai-governance-four-layers]], [[2026-12-13-agent-control-pl
 
 # Agentic AI governance ในหน้าเดียว — กฎหมายบอกว่าอะไร มาตรฐานบอกว่าอย่างไร control ทำให้เกิดจริง
 
-**Infographic:** [2026-12-16-agentic-ai-governance-infographic.html](../assets/2026-12-16-agentic-ai-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RKP2ngex4YZHURR2dFgSkn) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-agentic-ai-governance-infographic.html](../assets/2026-12-16-agentic-ai-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-agentic-ai-governance-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-agentic-ai-governance-th8.html](../assets/2026-12-16-agentic-ai-governance-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7M9LiqYHYJ9nFUyP9fnwD4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-agentic-ai-governance-th8.html](../assets/2026-12-16-agentic-ai-governance-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-agentic-ai-governance-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** จะปล่อยให้ agent ทำงานที่แตะเงินลูกค้า ต้องดูอะไรบ้าง และเริ่มจากตรงไหน
 

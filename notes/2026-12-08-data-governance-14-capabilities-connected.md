@@ -10,7 +10,7 @@ related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-12-03-data-gove
 
 # Data governance หนึ่งกรอบที่เชื่อมกัน — 14 ความสามารถ ใน 5 ขั้น
 
-**Replica TH8 theme:** [2026-12-08-data-governance-14-capabilities-connected-th8.html](../assets/2026-12-08-data-governance-14-capabilities-connected-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/U9tmPh3PDJWg8gQsxqqVdx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-data-governance-14-capabilities-connected-th8.html](../assets/2026-12-08-data-governance-14-capabilities-connected-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-data-governance-14-capabilities-connected-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** data governance ดูเป็นงานเอกสารที่ทำให้ช้า จะทำให้มันช่วยธุรกิจและ AI ได้อย่างไร
 

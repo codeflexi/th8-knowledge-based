@@ -10,9 +10,9 @@ related: [[2026-11-23-kafka-llm-event-driven-backbone]], [[2026-11-17-event-driv
 
 # Top 6 Kafka Consumption Patterns — อ่าน ขยาย กู้คืน และ commit บน Kafka
 
-**Infographic:** [kafka-consumption-patterns-infographic.html](../assets/kafka-consumption-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/H7qCTqFdeb95GWa3oaE55T) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [kafka-consumption-patterns-infographic.html](../assets/kafka-consumption-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/kafka-consumption-patterns-infographic.html)
 
-**Replica:** [kafka-consumption-patterns-replica.html](../assets/kafka-consumption-patterns-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AKpQvJnsXWQQEfzVRmWrbQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [kafka-consumption-patterns-replica.html](../assets/kafka-consumption-patterns-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/kafka-consumption-patterns-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ระบบอ่าน event จาก Kafka แล้วช้า ลำดับสลับ ข้อความเสียทำทั้งคิวค้าง หรือตัดเงินซ้ำ ต้องเลือกวิธีอ่านแบบไหน
 

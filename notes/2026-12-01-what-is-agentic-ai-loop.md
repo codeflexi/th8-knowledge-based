@@ -10,13 +10,13 @@ related: [[2026-11-17-ai-agent-end-to-end-loop]], [[2026-12-01-ai-guardrails-wor
 
 # What Is Agentic AI? — จากเป้าหมายสู่ผลลัพธ์ ผ่านวงคิดและลงมือ 7 ขั้น
 
-**Infographic:** [agentic-ai-loop-infographic.html](../assets/agentic-ai-loop-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CyKTuFbfmqrF1JhPv1yGFk) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agentic-ai-loop-infographic.html](../assets/agentic-ai-loop-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-ai-loop-infographic.html)
 
-**Replica:** [agentic-ai-loop-replica.html](../assets/agentic-ai-loop-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Qd571HF8kGWEBnuUoR6uUF) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agentic-ai-loop-replica.html](../assets/agentic-ai-loop-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-ai-loop-replica.html)
 
-**Infographic รวม (วง agent × 6 ชั้น):** [agent-loop-hallucination-infographic.html](../assets/agent-loop-hallucination-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/HUEvZaFtXnPWX9orCRtW97) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic รวม (วง agent × 6 ชั้น):** [agent-loop-hallucination-infographic.html](../assets/agent-loop-hallucination-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-loop-hallucination-infographic.html)
 
-**Replica รวม:** [agent-loop-hallucination-replica.html](../assets/agent-loop-hallucination-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FeoPcw9kseWW98fKKSG8DU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica รวม:** [agent-loop-hallucination-replica.html](../assets/agent-loop-hallucination-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agent-loop-hallucination-replica.html)
 
 ## สรุปหน้าเดียว
 

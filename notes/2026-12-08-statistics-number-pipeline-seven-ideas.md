@@ -10,7 +10,7 @@ related: [[2026-12-08-data-cleaning-eight-steps]], [[2026-12-02-data-analyst-por
 
 # สถิติสำหรับนักวิเคราะห์ — สี่ขั้นของตัวเลข เจ็ดความคิด สองคำถาม
 
-**Infographic:** [2026-12-08-statistics-number-pipeline-seven-ideas-infographic.html](../assets/2026-12-08-statistics-number-pipeline-seven-ideas-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VGtAQynv8ENRZMP1nPp96G) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-statistics-number-pipeline-seven-ideas-infographic.html](../assets/2026-12-08-statistics-number-pipeline-seven-ideas-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-statistics-number-pipeline-seven-ideas-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** AI เขียน SQL และทำกราฟให้ได้แล้ว แต่จะรู้ได้อย่างไรว่าตัวเลขที่ส่งให้หัวหน้าเชื่อได้
 

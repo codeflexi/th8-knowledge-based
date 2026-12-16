@@ -10,9 +10,9 @@ related: [[2026-12-13-openai-azure-agentic-architecture]], [[2026-11-17-integrat
 
 # 7 รูปแบบสถาปัตยกรรมคลาวด์ — เลือกตัวที่ปัญหาต้องการ ไม่ต้องใช้ครบทั้งเจ็ด
 
-**Replica TH8 theme:** [2026-12-13-cloud-patterns-th8.html](../assets/2026-12-13-cloud-patterns-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6UjrWQP6U9sa5w2o2iBfA7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-cloud-patterns-th8.html](../assets/2026-12-13-cloud-patterns-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-cloud-patterns-th8.html)
 
-**Infographic:** [2026-12-13-cloud-patterns-infographic.html](../assets/2026-12-13-cloud-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7vKFyd4j7YCZEtxMUKhv3V) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-cloud-patterns-infographic.html](../assets/2026-12-13-cloud-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-cloud-patterns-infographic.html)
 
 ## คำถาม
 microservices, event-driven, serverless, service mesh, CQRS, saga, strangler fig แต่ละอันแก้ปัญหาอะไร และเมื่อไรที่ใช้แล้วกลายเป็นความซับซ้อนเกินจำเป็น

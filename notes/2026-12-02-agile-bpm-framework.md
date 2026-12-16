@@ -10,9 +10,9 @@ related: [[2026-12-01-bpm-center-of-excellence-framework]], [[2026-12-01-enterpr
 
 # Agile BPM — ไม่ต้องทำ BPM ให้ agile แค่เลิกทำให้มันแข็ง
 
-**Infographic:** [agile-bpm-infographic.html](../assets/agile-bpm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TCLNddzmPoXDWF9rkAqzss) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agile-bpm-infographic.html](../assets/agile-bpm-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agile-bpm-infographic.html)
 
-**Replica:** [agile-bpm-replica.html](../assets/agile-bpm-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7DapDtKfUhXZYUzYTnRDCZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agile-bpm-replica.html](../assets/agile-bpm-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agile-bpm-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมโครงการปรับกระบวนการในองค์กรถึงใช้เวลาเป็นปี แต่พอเสร็จ งานจริงก็เปลี่ยนไปแล้ว และจะปรับให้เห็นผลเร็วขึ้นได้อย่างไร
 

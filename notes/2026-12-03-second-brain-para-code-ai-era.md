@@ -10,7 +10,7 @@ related: [[2026-12-03-systematic-ai-backend-solo-work]], [[2026-12-02-agentic-me
 
 # Second Brain ยุค AI — PARA และ CODE ต้องปรับอะไร เมื่อ AI อ่านโน้ตแทนเรา
 
-**Infographic:** [second-brain-ai-era-infographic.html](../assets/second-brain-ai-era-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/YJBDVJwEjbMSpn6zSaZWzs) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [second-brain-ai-era-infographic.html](../assets/second-brain-ai-era-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/second-brain-ai-era-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** วิธีจัดโน้ตแบบ Second Brain ยังใช้ได้ไหม เมื่อคนที่อ่านโน้ตเรามากที่สุดกลายเป็น AI แล้วต้องปรับตรงไหน
 

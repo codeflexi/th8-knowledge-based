@@ -14,9 +14,9 @@ related: [[2026-11-18-ai-governance-architecture-discipline]], [[2026-11-19-deci
 
 **Replica (ฉบับเดิม ไทยล้วน):** [capability-centric-enterprise-replica.html](../assets/capability-centric-enterprise-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica TH8 theme:** [2026-12-13-capability-centric-th8.html](../assets/2026-12-13-capability-centric-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DYqu5FwtkQHG2MgPbvgkGN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-capability-centric-th8.html](../assets/2026-12-13-capability-centric-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-capability-centric-th8.html)
 
-**Infographic:** [2026-12-13-capability-centric-infographic.html](../assets/2026-12-13-capability-centric-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VZzZBzTHZmMddsPUVRcYXG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-capability-centric-infographic.html](../assets/2026-12-13-capability-centric-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-capability-centric-infographic.html)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว

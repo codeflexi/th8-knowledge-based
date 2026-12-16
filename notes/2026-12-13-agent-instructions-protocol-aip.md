@@ -10,9 +10,9 @@ related: [[2026-12-13-agent-control-plane-seven-capabilities]], [[2026-11-30-ai-
 
 # Agent Instructions Protocol (AIP) — คำสั่งชี้นำการคิด แต่ policy อิสระเป็นผู้อนุญาตการกระทำ
 
-**Replica TH8 theme:** [2026-12-13-aip-th8.html](../assets/2026-12-13-aip-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/U9kzhcpu8z23rL7zKpRd2P) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-aip-th8.html](../assets/2026-12-13-aip-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-aip-th8.html)
 
-**Infographic:** [2026-12-13-aip-infographic.html](../assets/2026-12-13-aip-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AjdbD6UT4rFCNJahCKbxBJ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-aip-infographic.html](../assets/2026-12-13-aip-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-aip-infographic.html)
 
 ## คำถาม
 คำสั่งของ agent ทุกวันนี้กระจายอยู่ใน prompt หลายที่ ใครแก้ก็ได้ ไม่มีเวอร์ชัน และ agent ตัดสินใจเองว่าจะทำตามแค่ไหน จะจัดการคำสั่งเหล่านี้ให้ตรวจได้และบังคับใช้ได้อย่างไร

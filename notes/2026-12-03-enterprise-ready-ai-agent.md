@@ -10,9 +10,9 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-02-agent-evol
 
 # AI agent ที่พร้อมใช้ในองค์กร — ห้าวงรอบตัว orchestrator
 
-**Infographic:** [enterprise-ready-agent-infographic.html](../assets/enterprise-ready-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4s5L5r3rSc68mWtTfte3Wp) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [enterprise-ready-agent-infographic.html](../assets/enterprise-ready-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/enterprise-ready-agent-infographic.html)
 
-**Replica:** [enterprise-ready-agent-replica.html](../assets/enterprise-ready-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/68uqF6XkJb87xcmmGnQdp4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [enterprise-ready-agent-replica.html](../assets/enterprise-ready-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/enterprise-ready-agent-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ที่เดโมผ่านแล้ว ยังขาดอะไรก่อนจะปล่อยให้แตะข้อมูลลูกค้าและสั่งงานระบบจริง
 

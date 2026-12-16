@@ -10,7 +10,7 @@ related: [[2026-12-02-agentic-memory-short-long-term]], [[2026-12-08-agent-harne
 
 # Where AI Agent Memory Lives — ความจำของ agent มีหกบ้าน
 
-**Replica TH8 theme:** [2026-12-08-where-agent-memory-lives-th8.html](../assets/2026-12-08-where-agent-memory-lives-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/YKge6fmG7E13kxL6UNo89w) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-where-agent-memory-lives-th8.html](../assets/2026-12-08-where-agent-memory-lives-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-where-agent-memory-lives-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เวลาบอกว่า agent "จำได้" มันจำไว้ที่ไหน และทำไมต้องแยกหลายที่
 

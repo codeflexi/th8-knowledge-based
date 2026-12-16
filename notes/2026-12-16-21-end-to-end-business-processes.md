@@ -10,9 +10,9 @@ related: [[2026-11-19-value-stream-in-enterprise-architecture]], [[2026-12-13-va
 
 # 21 กระบวนการ end-to-end ที่ผู้นำการเปลี่ยนแปลงควรเข้าใจ — องค์กรแบ่งแนวตั้ง คุณค่าไหลแนวนอน
 
-**Infographic:** [2026-12-16-21-e2e-processes-infographic.html](../assets/2026-12-16-21-e2e-processes-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FTZDLmcXJ5BX6m2hU1Bt3q) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-21-e2e-processes-infographic.html](../assets/2026-12-16-21-e2e-processes-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-21-e2e-processes-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-21-e2e-processes-th8.html](../assets/2026-12-16-21-e2e-processes-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6Ncb1rz7Z4Lid6TBjXyVa9) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-21-e2e-processes-th8.html](../assets/2026-12-16-21-e2e-processes-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-21-e2e-processes-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมทุกฝ่ายทำ KPI ได้ครบ แต่ลูกค้ายังรอนาน และเงินยังเข้าช้า
 

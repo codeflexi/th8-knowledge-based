@@ -10,9 +10,9 @@ related: [[2026-11-19-capability-centric-enterprise]], [[2026-12-13-aieaf-six-la
 
 # AIEAF Part 08 — operating model สำคัญกว่าผังองค์กร
 
-**Replica TH8 theme:** [2026-12-13-operating-model-th8.html](../assets/2026-12-13-operating-model-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7eDcaF3rXn1e1t7wnhD6X4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-operating-model-th8.html](../assets/2026-12-13-operating-model-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-operating-model-th8.html)
 
-**Infographic:** [2026-12-13-operating-model-infographic.html](../assets/2026-12-13-operating-model-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/STj6qjrBCrHfYLqx7JGsv3) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-operating-model-infographic.html](../assets/2026-12-13-operating-model-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-operating-model-infographic.html)
 
 ## คำถาม
 ปรับโครงสร้างองค์กรใหม่ ย้ายสายบังคับบัญชา เปลี่ยนชื่อตำแหน่งแล้ว ทำไมผลงานไม่ดีขึ้น

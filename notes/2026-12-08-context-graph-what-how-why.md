@@ -10,7 +10,7 @@ related: [[2026-11-17-enterprise-context-fabric]], [[2026-12-07-data-models-to-k
 
 # Context Graph — ชั้น "ทำไม" ที่เชื่อม Data Stack (WHAT) กับ Work Stack (HOW)
 
-**Replica TH8 theme:** [2026-12-08-context-graph-what-how-why-th8.html](../assets/2026-12-08-context-graph-what-how-why-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/HKLwV5NrfqJaZmyUab3HTv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-context-graph-what-how-why-th8.html](../assets/2026-12-08-context-graph-what-how-why-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-context-graph-what-how-why-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** มีทั้ง knowledge graph และ rule engine แล้ว ทำไม agent ยังตัดสินใจไม่เหมือนคนที่ทำงานมานาน และทำไมเรายังไม่กล้าไว้ใจมัน
 

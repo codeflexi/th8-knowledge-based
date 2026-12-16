@@ -12,7 +12,7 @@ related: [[2026-12-04-sdlc-to-adlc-artifact-chain]]
 
 > เอกสารต่อยอด: [[2026-12-06-th8-sme-core-reference-architecture]] (TH8 SME Core — Reference Architecture)
 
-**Infographic:** [2026-12-06-sme-vibe-coding-erp-infographic.html](../assets/2026-12-06-sme-vibe-coding-erp-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Vqy1MhxiSdjHqkjpmghKdj) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-06-sme-vibe-coding-erp-infographic.html](../assets/2026-12-06-sme-vibe-coding-erp-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-06-sme-vibe-coding-erp-infographic.html)
 
 > ไฟล์นี้เก็บไว้เป็นต้นแบบการเล่าเรื่อง (Shape D ใน skill `source-story-post`) เนื้อหาคงตามต้นฉบับ จัดหัวข้อและรูปแบบใหม่ให้อ่านง่าย ตัดแฮชแท็กของเพจและลิงก์ติดตามของ Facebook ออก
 > ห้ามคัดลอกไปโพสต์ในนาม TH8 ใช้เป็นแบบเรียนวิธีเล่าเท่านั้น

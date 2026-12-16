@@ -10,9 +10,9 @@ related: [[2026-12-03-data-ai-roles-2027]], [[2026-12-03-descriptive-predictive-
 
 # The 5 Pillars of a Modern Data Career — ห้าเสาของอาชีพข้อมูล เลือกเสาก่อนเลือกเครื่องมือ
 
-**Infographic:** [five-pillars-data-career-infographic.html](../assets/five-pillars-data-career-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FjAaS5G2ZPi2oAG6GAaFQa) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [five-pillars-data-career-infographic.html](../assets/five-pillars-data-career-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/five-pillars-data-career-infographic.html)
 
-**Replica:** [five-pillars-data-career-replica.html](../assets/five-pillars-data-career-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/V9AjtRmF54a8dtGkYk9ddm) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [five-pillars-data-career-replica.html](../assets/five-pillars-data-career-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/five-pillars-data-career-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** อยากเติบโตในสายข้อมูล แต่เครื่องมือเยอะจนไม่รู้จะเรียนอะไรก่อน ควรเริ่มอย่างไร
 

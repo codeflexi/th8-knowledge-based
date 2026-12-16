@@ -21,8 +21,8 @@
 - บทคัดย่องานวิจัย Gartner เรื่องบทบาทที่รวมกันใน SDLC ยุค AI (product engineer, internal FDE, AI engineer) — [document 8642397](https://www.gartner.com/en/documents/8642397)
 
 ## ภาพประกอบ
-- ใช้ได้: [หน้าอธิบาย TH8](https://claude.ai/artifact/Qxs6fwkG3TmrJ4NLLYV6jZ) (ฉากเป็นตัวอย่างสมมติ)
-- ระวัง: [ฉบับทำตามภาพ Gartner](https://claude.ai/artifact/4LhhjMFvBuvZfgpEZzwncL) เป็นเลย์เอาต์ของ Gartner ถ้าลงโพสต์ต้องคงเครดิต "Source: Gartner" และภาพต้นฉบับมีลิขสิทธิ์ของ Gartner ปลอดภัยกว่าถ้าแนบลิงก์บทความแทนภาพ
+- ใช้ได้: หน้าอธิบาย TH8 (ฉากเป็นตัวอย่างสมมติ)
+- ระวัง: ฉบับทำตามภาพ Gartner เป็นเลย์เอาต์ของ Gartner ถ้าลงโพสต์ต้องคงเครดิต "Source: Gartner" และภาพต้นฉบับมีลิขสิทธิ์ของ Gartner ปลอดภัยกว่าถ้าแนบลิงก์บทความแทนภาพ
 - ทั้งสองลิงก์ยังเป็นส่วนตัว ต้องกดแชร์ก่อนคนอื่นจึงเปิดได้
 
 ## เช็กก่อนโพสต์

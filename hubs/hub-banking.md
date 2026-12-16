@@ -7,13 +7,13 @@ tags: [#hub, #banking]
 
 # Hub — Banking
 
-**Thought Machine Vault · EA + System architecture:** [2026-12-08-thought-machine-vault-architecture.html](../assets/2026-12-08-thought-machine-vault-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7fCbrJEkrWqWGZTA5GAXvx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Thought Machine Vault · EA + System architecture:** [2026-12-08-thought-machine-vault-architecture.html](../assets/2026-12-08-thought-machine-vault-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-thought-machine-vault-architecture.html)
 
 **หัวข้อนี้คืออะไร:** ธนาคารทำงานยังไง ทั้งเงิน กฎ คน และระบบ ใช้เตรียมสัมภาษณ์และคุยงานกับลูกค้าธนาคาร
 
 **Infographic:** [banking-infographic.html](../assets/banking-infographic.html) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)
 
-**Capability map ธนาคารในเอเชีย L1–L4:** [asia-bank-capability-map-l1-l4.html](../assets/asia-bank-capability-map-l1-l4.html) · [CSV](../assets/asia-bank-capability-map-l1-l4.csv) · [JSON](../assets/asia-bank-capability-map-l1-l4.json) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UfKTaE2L3cu9PKdpEoNrne) (ส่วนตัว) — ร่างของเราเอง (ตัวอย่าง) 8 L1 · 34 L2 · 90 L3 · 287 L4 · ป้ายช่องทาง Mobile / Open API / Ops Portal / AI Agent / Thought Machine Vault · ป้าย BOT + ตารางเกณฑ์ ธปท. 18 เรื่อง (อัปเดต 2026-12-04)
+**Capability map ธนาคารในเอเชีย L1–L4:** [asia-bank-capability-map-l1-l4.html](../assets/asia-bank-capability-map-l1-l4.html) · [CSV](../assets/asia-bank-capability-map-l1-l4.csv) · [JSON](../assets/asia-bank-capability-map-l1-l4.json) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/asia-bank-capability-map-l1-l4.html) — ร่างของเราเอง (ตัวอย่าง) 8 L1 · 34 L2 · 90 L3 · 287 L4 · ป้ายช่องทาง Mobile / Open API / Ops Portal / AI Agent / Thought Machine Vault · ป้าย BOT + ตารางเกณฑ์ ธปท. 18 เรื่อง (อัปเดต 2026-12-04)
 
 ## ภาพรวมจากทุกโน้ตในหัวข้อนี้
 ```
@@ -40,4 +40,4 @@ tags: [#hub, #banking]
 
 ## หัวข้อที่เกี่ยวข้อง
 [[hub-enterprise-architecture]] · [[hub-ai-adoption]] · [[hub-my-positioning]]
-- [Thought Machine Vault · แผนที่ interactive](../assets/thought-machine-vault-architecture-map.html) — กดดูแต่ละชั้น ไล่โอนพร้อมเพย์ ฿500 ผ่าน Vault (2026-12-08) · [ลิงก์](https://claude.ai/artifact/5YUgWQu1kM9xu2KDsS9mf2)
+- [Thought Machine Vault · แผนที่ interactive](../assets/thought-machine-vault-architecture-map.html) — กดดูแต่ละชั้น ไล่โอนพร้อมเพย์ ฿500 ผ่าน Vault (2026-12-08) · [ลิงก์](https://codeflexi.github.io/th8-knowledge-based/assets/thought-machine-vault-architecture-map.html)

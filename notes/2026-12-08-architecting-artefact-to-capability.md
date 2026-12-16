@@ -10,9 +10,9 @@ related: [[2026-11-17-ea-decision-ready-advice]], [[2026-11-13-strategy-to-capab
 
 # จาก artefact สู่ capability — วัดงานสถาปัตยกรรมจากการตัดสินใจที่มันช่วย ไม่ใช่จำนวนเอกสาร
 
-**Replica TH8 theme:** [2026-12-08-architecting-artefact-to-capability-th8.html](../assets/2026-12-08-architecting-artefact-to-capability-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DoYZpQyRQoyVSGoLSiZPax) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-architecting-artefact-to-capability-th8.html](../assets/2026-12-08-architecting-artefact-to-capability-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-architecting-artefact-to-capability-th8.html)
 
-**Infographic:** [2026-12-08-artefact-to-capability-infographic.html](../assets/2026-12-08-artefact-to-capability-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/W3Kfr6dtScqTjgsryaEQZs) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-artefact-to-capability-infographic.html](../assets/2026-12-08-artefact-to-capability-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-artefact-to-capability-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีม enterprise architecture ควรทำเอกสารอะไรบ้าง และผู้บริหารควรวัดงานของทีมนี้จากอะไร
 

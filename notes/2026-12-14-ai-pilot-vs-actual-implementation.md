@@ -10,9 +10,9 @@ related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-17-ente
 
 # AI Pilot vs Actual AI Implementation — demo หกกล่อง กับระบบจริงอีกหลายสิบกล่อง
 
-**Replica TH8 theme:** [2026-12-14-ai-pilot-vs-implementation-th8.html](../assets/2026-12-14-ai-pilot-vs-implementation-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LVhwLqSzBXn7Hr7UexDEAP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-ai-pilot-vs-implementation-th8.html](../assets/2026-12-14-ai-pilot-vs-implementation-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-ai-pilot-vs-implementation-th8.html)
 
-**Infographic:** [2026-12-14-ai-pilot-vs-implementation-infographic.html](../assets/2026-12-14-ai-pilot-vs-implementation-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/EMUCYma7dyTVJ7BUg61ESP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-ai-pilot-vs-implementation-infographic.html](../assets/2026-12-14-ai-pilot-vs-implementation-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-ai-pilot-vs-implementation-infographic.html)
 
 ## คำถาม
 ทำไม AI pilot ที่ทำเสร็จในไม่กี่วันและ demo ได้สวย ถึงใช้เวลานานมากกว่าจะเปิดให้ทั้งองค์กรใช้ และสิ่งที่เพิ่มเข้ามาระหว่างทางคืออะไร

@@ -10,9 +10,9 @@ related: [[2026-11-13-ea-enterprise-operating-system]], [[2026-12-14-enterprise-
 
 # Growth Without Architecture Is Expensive — EA คือผังเมืองขององค์กร
 
-**Replica TH8 theme:** [2026-12-14-growth-without-architecture-th8.html](../assets/2026-12-14-growth-without-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QyV7dDD6qAqgZTHpVoDtQ1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-growth-without-architecture-th8.html](../assets/2026-12-14-growth-without-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-growth-without-architecture-th8.html)
 
-**Infographic:** [2026-12-14-growth-without-architecture-infographic.html](../assets/2026-12-14-growth-without-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KFuMP3JV5tX24Qa7UWpiqS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-growth-without-architecture-infographic.html](../assets/2026-12-14-growth-without-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-growth-without-architecture-infographic.html)
 
 ## คำถาม
 องค์กรที่โตเร็วโดยไม่มี enterprise architecture เสียอะไร และ EA ต้องครอบคลุมอะไรบ้างจึงช่วยได้จริง

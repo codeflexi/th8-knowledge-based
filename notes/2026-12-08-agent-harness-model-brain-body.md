@@ -10,11 +10,11 @@ related: [[2026-11-23-nine-ai-concepts-before-buying]], [[2026-12-02-agent-evolu
 
 # Agent harness คืออะไร — โมเดลคือสมอง harness คือร่างกาย
 
-**Infographic:** [2026-12-08-agent-harness-model-brain-body-infographic.html](../assets/2026-12-08-agent-harness-model-brain-body-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Ph1b2VohYNcVcJD9W4NK3v) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-agent-harness-model-brain-body-infographic.html](../assets/2026-12-08-agent-harness-model-brain-body-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agent-harness-model-brain-body-infographic.html)
 
-**Infographic:** [2026-12-08-agent-harness-model-brain-body-replica.html](../assets/2026-12-08-agent-harness-model-brain-body-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/PS7RVqASDMc7W5hJRhcMJ8) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-agent-harness-model-brain-body-replica.html](../assets/2026-12-08-agent-harness-model-brain-body-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agent-harness-model-brain-body-replica.html)
 
-**Replica TH8 theme:** [2026-12-08-agent-harness-model-brain-body-th8.html](../assets/2026-12-08-agent-harness-model-brain-body-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MoPDRdGdiLeMhDtrjRSz7B) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-agent-harness-model-brain-body-th8.html](../assets/2026-12-08-agent-harness-model-brain-body-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agent-harness-model-brain-body-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ใช้ ChatGPT ช่วยเขียนโค้ดอยู่แล้ว ทำไมยังต้องมี "agent" และมันต่างกันตรงไหน
 

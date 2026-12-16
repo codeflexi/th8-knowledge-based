@@ -10,9 +10,9 @@ related: [[2026-12-03-five-pillars-modern-data-career]], [[2026-12-03-data-ai-ro
 
 # Descriptive vs Predictive vs Prescriptive — ข้อมูลชุดเดียว สามคำถาม สามคำตอบ
 
-**Infographic:** [descriptive-predictive-prescriptive-infographic.html](../assets/descriptive-predictive-prescriptive-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5Jt1ZibkirKb4pFUmELRUP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [descriptive-predictive-prescriptive-infographic.html](../assets/descriptive-predictive-prescriptive-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/descriptive-predictive-prescriptive-infographic.html)
 
-**Replica:** [descriptive-predictive-prescriptive-replica.html](../assets/descriptive-predictive-prescriptive-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3bwF4n4NVcBHu6mt4xuKtG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [descriptive-predictive-prescriptive-replica.html](../assets/descriptive-predictive-prescriptive-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/descriptive-predictive-prescriptive-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** มี dashboard ครบแล้ว แต่ผู้บริหารยังถามว่า "แล้วต้องทำอะไร" ขั้นถัดไปของงานวิเคราะห์คืออะไร
 

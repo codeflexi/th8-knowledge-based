@@ -10,7 +10,7 @@ related: [[2026-12-08-ontology-guardrails-agent-loop]], [[2026-12-03-shared-ente
 
 # Own Your Ontology — กติกาที่ใช้ได้จริง · นิยามที่เป็นของเรา · ความหมายที่ย้ายไปได้
 
-**Replica TH8 theme:** [2026-12-08-own-your-ontology-th8.html](../assets/2026-12-08-own-your-ontology-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Uy8bsf7Nvu1Fr1uWAec8i7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-own-your-ontology-th8.html](../assets/2026-12-08-own-your-ontology-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-own-your-ontology-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้าจะซื้อแพลตฟอร์มที่มี ontology ให้ agent ใช้ เราควรถาม vendor อะไร เพื่อไม่ให้ความหมายของธุรกิจเราติดอยู่ในระบบของเขา
 

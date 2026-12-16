@@ -9,9 +9,9 @@ related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-12-13-de
 
 # Governed autonomy — agent ทำได้ ไม่ได้แปลว่าได้รับอนุญาตให้ทำ
 
-**Replica TH8 theme:** [2026-12-13-governed-autonomy-aom-th8.html](../assets/2026-12-13-governed-autonomy-aom-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5cfCWX2TkkEpgaYh28KGQZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-governed-autonomy-aom-th8.html](../assets/2026-12-13-governed-autonomy-aom-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-governed-autonomy-aom-th8.html)
 
-**Infographic:** [2026-12-13-governed-autonomy-infographic.html](../assets/2026-12-13-governed-autonomy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MirZnXNVQgpj7gzyp3QBFn) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-governed-autonomy-infographic.html](../assets/2026-12-13-governed-autonomy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-governed-autonomy-infographic.html)
 
 ## คำถาม
 ถ้าองค์กรมี agent หลายตัวทำงานต่อกันได้แล้ว อะไรทำให้มั่นใจว่าทุกการกระทำได้รับอนุญาต มีเหตุผล และมีคนอื่นตรวจซ้ำได้

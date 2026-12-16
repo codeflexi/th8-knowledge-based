@@ -10,11 +10,11 @@ related: [[2026-11-30-fde-decision-making-framework]], [[2026-12-03-data-ai-role
 
 # แปดด้านของ Forward Deployed Engineer — โค้ดเป็นแค่ด้านเดียว
 
-**Infographic:** [2026-12-08-fde-eight-dimensions-infographic.html](../assets/2026-12-08-fde-eight-dimensions-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/JoAN9xwvAPErvxdDiQnCgX) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-fde-eight-dimensions-infographic.html](../assets/2026-12-08-fde-eight-dimensions-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-fde-eight-dimensions-infographic.html)
 
-**Infographic:** [2026-12-08-fde-eight-dimensions-replica.html](../assets/2026-12-08-fde-eight-dimensions-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6QAzJy3RmVxpkV79tVMb4J) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-fde-eight-dimensions-replica.html](../assets/2026-12-08-fde-eight-dimensions-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-fde-eight-dimensions-replica.html)
 
-**Replica TH8 theme:** [2026-12-08-fde-eight-dimensions-th8.html](../assets/2026-12-08-fde-eight-dimensions-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/62w47XjTioZT15EzhXHh6i) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-fde-eight-dimensions-th8.html](../assets/2026-12-08-fde-eight-dimensions-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-fde-eight-dimensions-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** วิศวกรที่ส่งไปประจำที่ลูกค้าเพื่อทำ AI ต้องเก่งอะไรบ้าง นอกจากเขียนโค้ด
 

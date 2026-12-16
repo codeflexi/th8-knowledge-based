@@ -10,9 +10,9 @@ related: [[2026-12-01-semantic-model-ontology-knowledge-graph]], [[2026-11-30-on
 
 # AI-Native Enterprise — H2L: แปลงความรู้คนเป็นบริบทที่ AI ใช้ได้ ด้วย enterprise ontology
 
-**Infographic:** [ai-native-enterprise-h2l-infographic.html](../assets/ai-native-enterprise-h2l-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Adr2e8CFdLWj4DYRTY8cmj) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-native-enterprise-h2l-infographic.html](../assets/ai-native-enterprise-h2l-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-native-enterprise-h2l-infographic.html)
 
-**Replica:** [ai-native-enterprise-h2l-replica.html](../assets/ai-native-enterprise-h2l-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/HA9wPaZHJg3CfDZPAa3vPH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-native-enterprise-h2l-replica.html](../assets/ai-native-enterprise-h2l-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-native-enterprise-h2l-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไม AI ที่อ่านโค้ดและเอกสารได้ทั้งองค์กร ยังช่วยตัดสินใจเรื่องปรับระบบเก่าได้ไม่ดี และต้องเติมอะไรให้มัน
 

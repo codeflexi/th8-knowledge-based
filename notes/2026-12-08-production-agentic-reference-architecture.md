@@ -10,11 +10,11 @@ related: [[2026-11-16-ai-agent-reference-architecture]], [[2026-12-01-ai-guardra
 
 # สถาปัตยกรรม agent ที่พร้อมขึ้นระบบจริง — คำขอเดียวผ่านสิบด่าน
 
-**Infographic:** [2026-12-08-production-agentic-reference-architecture-infographic.html](../assets/2026-12-08-production-agentic-reference-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QYZLC4LHMtz7qDKpdGpCVV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-production-agentic-reference-architecture-infographic.html](../assets/2026-12-08-production-agentic-reference-architecture-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-production-agentic-reference-architecture-infographic.html)
 
-**Infographic:** [2026-12-08-production-agentic-reference-architecture-replica.html](../assets/2026-12-08-production-agentic-reference-architecture-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/R3XQqX1nQ65dr6SvUaq45Q) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-production-agentic-reference-architecture-replica.html](../assets/2026-12-08-production-agentic-reference-architecture-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-production-agentic-reference-architecture-replica.html)
 
-**Replica TH8 theme:** [2026-12-08-production-agentic-reference-architecture-th8.html](../assets/2026-12-08-production-agentic-reference-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GLowATX5cfXnPw2DCXoryg) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-production-agentic-reference-architecture-th8.html](../assets/2026-12-08-production-agentic-reference-architecture-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-production-agentic-reference-architecture-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้าจะเปิดให้ลูกค้าคุยกับ AI agent ผ่านเว็บจริง ต้องมีด่านอะไรบ้างระหว่างผู้ใช้กับโมเดล
 

@@ -10,9 +10,9 @@ related: [[2026-11-18-bpmn-2-cheat-sheet-for-ba]], [[2026-12-02-agile-bpm-framew
 
 # จาก AS-IS สู่ TO-BE แล้วสร้างด้วย AI harness และ RAG ที่คุมสิทธิ์
 
-**Infographic:** [as-is-to-be-harness-secure-rag-infographic.html](../assets/as-is-to-be-harness-secure-rag-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QHDy6DpUMfHu273MwKqX3j) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [as-is-to-be-harness-secure-rag-infographic.html](../assets/as-is-to-be-harness-secure-rag-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/as-is-to-be-harness-secure-rag-infographic.html)
 
-**Replica:** [as-is-to-be-harness-secure-rag-replica.html](../assets/as-is-to-be-harness-secure-rag-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Pz66qjk8Jwzr63Z6s4agF2) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [as-is-to-be-harness-secure-rag-replica.html](../assets/as-is-to-be-harness-secure-rag-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/as-is-to-be-harness-secure-rag-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** จะปรับกระบวนการให้ดีขึ้นโดยไม่กระโดดไปหาเครื่องมือ และถ้าทางแก้มี AI agent จะสร้างอย่างไรให้ไม่กลายเป็นบอทกระจัดกระจายที่ทำข้อมูลรั่ว
 

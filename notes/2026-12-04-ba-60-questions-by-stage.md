@@ -10,9 +10,9 @@ related: [[2026-12-02-as-is-to-be-ai-harness-secure-rag]], [[2026-12-04-workflow
 
 # 60 คำถามที่ BA ควรถาม แบ่งตามช่วงโครงการ
 
-**Infographic:** [2026-12-04-ba-60-questions-infographic.html](../assets/2026-12-04-ba-60-questions-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Sz977c5wWQmSfEBsUiZ9VM) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-ba-60-questions-infographic.html](../assets/2026-12-04-ba-60-questions-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-ba-60-questions-infographic.html)
 
-**Replica:** [2026-12-04-ba-60-questions-replica.html](../assets/2026-12-04-ba-60-questions-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/1aasBX2k8c32kPr56rruyo) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-04-ba-60-questions-replica.html](../assets/2026-12-04-ba-60-questions-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-ba-60-questions-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมโครงการที่ทีมสร้างระบบได้ดี ยังพลาดเป้า และ BA ควรถามอะไรตั้งแต่สัปดาห์แรก
 

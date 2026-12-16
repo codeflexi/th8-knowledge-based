@@ -10,9 +10,9 @@ related: [[2026-12-13-togaf-adm-cycle]], [[2026-12-01-gears-of-business-value]],
 
 # วิธีออกแบบบริการธุรกิจ 12 แบบ — คำถามคือแบบไหน (หรือผสมแบบไหน) เหมาะกับสถานการณ์นี้
 
-**Replica TH8 theme:** [2026-12-13-service-design-th8.html](../assets/2026-12-13-service-design-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/EvkduqRSMjsqgskRxpkEnS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-service-design-th8.html](../assets/2026-12-13-service-design-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-service-design-th8.html)
 
-**Infographic:** [2026-12-13-service-design-infographic.html](../assets/2026-12-13-service-design-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5nuWeCmczeXhsxFGfiZdoP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-service-design-infographic.html](../assets/2026-12-13-service-design-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-service-design-infographic.html)
 
 ## คำถาม
 เวลาออกแบบบริการใหม่ ควรเริ่มจากข้อมูล จากผู้ใช้ จากเป้าหมายธุรกิจ หรือจากความเสี่ยง และเมื่อไรควรผสมหลายวิธี

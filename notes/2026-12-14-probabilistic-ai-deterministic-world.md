@@ -10,13 +10,13 @@ related: [[2026-12-06-th8-sme-core-reference-architecture]], [[2026-11-17-decisi
 
 # Probabilistic AI in a Deterministic World — AI คิด กติกาคุม ระบบเดิมทำ
 
-**Replica TH8 theme:** [2026-12-14-probabilistic-ai-deterministic-th8.html](../assets/2026-12-14-probabilistic-ai-deterministic-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BFtaUcDMkUrKhuMMzg1d3g) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-probabilistic-ai-deterministic-th8.html](../assets/2026-12-14-probabilistic-ai-deterministic-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-probabilistic-ai-deterministic-th8.html)
 
-**Infographic:** [2026-12-14-probabilistic-ai-deterministic-infographic.html](../assets/2026-12-14-probabilistic-ai-deterministic-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QeJadJJvdnRXBoV3oZkqra) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-probabilistic-ai-deterministic-infographic.html](../assets/2026-12-14-probabilistic-ai-deterministic-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-probabilistic-ai-deterministic-infographic.html)
 
-**Infographic ฉบับผู้บริหาร:** [2026-12-15-llm-vs-code-infographic.html](../assets/2026-12-15-llm-vs-code-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AEcKzm3oALUT3Gv67zR7eU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic ฉบับผู้บริหาร:** [2026-12-15-llm-vs-code-infographic.html](../assets/2026-12-15-llm-vs-code-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-llm-vs-code-infographic.html)
 
-**Infographic ฉบับผู้บริหาร (แบบ replica):** [2026-12-15-llm-vs-code-poster-th8.html](../assets/2026-12-15-llm-vs-code-poster-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/89wUWmNJ2Ct5aosibYijk7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic ฉบับผู้บริหาร (แบบ replica):** [2026-12-15-llm-vs-code-poster-th8.html](../assets/2026-12-15-llm-vs-code-poster-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-llm-vs-code-poster-th8.html)
 
 ## คำถาม
 AI ตอบไม่เหมือนเดิมทุกครั้ง แต่การโอนเงินและบัญชีแยกประเภทต้องถูกต้องทุกครั้ง จะใช้ AI ในระบบแบบนี้อย่างไรโดยไม่เสี่ยง

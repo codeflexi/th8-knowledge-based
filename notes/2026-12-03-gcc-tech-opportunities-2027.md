@@ -10,9 +10,9 @@ related: [[2026-12-03-digital-twin-simulation-agent]], [[2026-12-03-agent-policy
 
 # 10 โอกาสธุรกิจเทคโนโลยีใน GCC ปี 2027 — เงินลงแล้ว ใครส่งมอบได้คือผู้ชนะ
 
-**Infographic:** [gcc-tech-opportunities-2027-infographic.html](../assets/gcc-tech-opportunities-2027-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DoSm7mvSrxfva3smuMNyAF) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [gcc-tech-opportunities-2027-infographic.html](../assets/gcc-tech-opportunities-2027-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/gcc-tech-opportunities-2027-infographic.html)
 
-**Replica:** [gcc-tech-opportunities-2027-replica.html](../assets/gcc-tech-opportunities-2027-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GmidBLL1S7ef5kbUvmibZn) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [gcc-tech-opportunities-2027-replica.html](../assets/gcc-tech-opportunities-2027-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/gcc-tech-opportunities-2027-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ตะวันออกกลางลงเงินกับ AI และ data centre มหาศาล บริษัทเทคโนโลยีจากข้างนอกจะเข้าไปขายอะไร ใครเป็นคนซื้อ และต้องมีอะไรถึงเข้าได้
 

@@ -10,9 +10,9 @@ related: [[2026-12-13-should-this-task-be-an-ai-agent]], [[2026-12-09-agent-dura
 
 # Agentic AI orchestration — ต้องประสาน agent แค่ไหน และเมื่อไรไม่ควรมี
 
-**Infographic:** [2026-12-15-agentic-orchestration-when-not-to-infographic.html](../assets/2026-12-15-agentic-orchestration-when-not-to-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VbFcsXHDZj5dMFMJ3CsbJU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-agentic-orchestration-when-not-to-infographic.html](../assets/2026-12-15-agentic-orchestration-when-not-to-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-agentic-orchestration-when-not-to-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-agentic-orchestration-when-not-to-th8.html](../assets/2026-12-15-agentic-orchestration-when-not-to-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BRpihYtfKePAqhVLrHZ6LG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-agentic-orchestration-when-not-to-th8.html](../assets/2026-12-15-agentic-orchestration-when-not-to-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-agentic-orchestration-when-not-to-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** งานที่ให้ AI agent ทำ ต้องมีตัวประสานงาน (orchestrator) หรือหลาย agent ทุกครั้งไหม
 

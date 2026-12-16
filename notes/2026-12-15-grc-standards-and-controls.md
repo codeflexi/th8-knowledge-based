@@ -10,9 +10,9 @@ related: [[2026-12-13-it-grc-governance-risk-compliance]], [[2026-12-13-ai-gover
 
 # GRC standards & controls — มาตรฐานหลักใช้คู่กันยังไง
 
-**Infographic:** [2026-12-15-grc-standards-and-controls-infographic.html](../assets/2026-12-15-grc-standards-and-controls-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/NuBndAputyPRYG3ttAuKKb) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-grc-standards-and-controls-infographic.html](../assets/2026-12-15-grc-standards-and-controls-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-grc-standards-and-controls-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-grc-standards-and-controls-th8.html](../assets/2026-12-15-grc-standards-and-controls-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RZ7PxPvE1CDncKTroQHjbt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-grc-standards-and-controls-th8.html](../assets/2026-12-15-grc-standards-and-controls-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-grc-standards-and-controls-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** มาตรฐาน GRC มีทั้ง ISO, COSO, IIA, NIST แต่ละตัวตอบอะไร และทำยังไงไม่ให้เป็นแค่แฟ้มเอกสารก่อนวันตรวจ
 

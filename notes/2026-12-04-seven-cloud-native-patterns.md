@@ -10,9 +10,9 @@ related: [[2026-11-17-event-driven-architecture-tech-lead]], [[2026-12-03-core-b
 
 # 7 รูปแบบสถาปัตยกรรม cloud native
 
-**Infographic:** [2026-12-04-cloud-native-patterns-infographic.html](../assets/2026-12-04-cloud-native-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8MMTqRspcm7PtjJjV43rmm) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-cloud-native-patterns-infographic.html](../assets/2026-12-04-cloud-native-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-cloud-native-patterns-infographic.html)
 
-**Replica:** [2026-12-04-cloud-native-patterns-replica.html](../assets/2026-12-04-cloud-native-patterns-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Mh64VoY7Woc71o3N7Ky9Vt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-04-cloud-native-patterns-replica.html](../assets/2026-12-04-cloud-native-patterns-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-cloud-native-patterns-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ย้ายระบบขึ้น cloud แล้ว ทำไมยังล่ม ยังขยายไม่ได้ และยังออกของใหม่ช้าเหมือนเดิม
 

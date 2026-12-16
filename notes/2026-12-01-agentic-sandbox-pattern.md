@@ -10,9 +10,9 @@ related: [[2026-12-01-ai-guardrails-working-layers]], [[2026-11-23-zero-trust-ai
 
 # Agentic Design Pattern — Sandbox: จำกัดรัศมีความเสียหายเมื่อ agent รันโค้ด เรียกเครื่องมือ และแตะไฟล์
 
-**Infographic:** [agentic-sandbox-infographic.html](../assets/agentic-sandbox-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SJxVPNVHKXKjQHxUuPNpgS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agentic-sandbox-infographic.html](../assets/agentic-sandbox-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-sandbox-infographic.html)
 
-**Replica:** [agentic-sandbox-replica.html](../assets/agentic-sandbox-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/R4QdNSaZrnh3sg5Ahff4bE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agentic-sandbox-replica.html](../assets/agentic-sandbox-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-sandbox-replica.html)
 
 ## สรุปหน้าเดียว
 

@@ -10,9 +10,9 @@ related: [[2026-12-13-eval-engineering-101]], [[2026-11-23-nine-ai-concepts-befo
 
 # ประเมินเครื่องมือ AI ด้วย 8 ด่าน — demo สวยไม่ใช่หลักฐาน
 
-**Replica TH8 theme:** [2026-12-13-ai-tool-gates-th8.html](../assets/2026-12-13-ai-tool-gates-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FXAb5mfsHiyc3uR7UdhWYo) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ai-tool-gates-th8.html](../assets/2026-12-13-ai-tool-gates-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-tool-gates-th8.html)
 
-**Infographic:** [2026-12-13-ai-tool-gates-infographic.html](../assets/2026-12-13-ai-tool-gates-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/2pvFm9Bgwzqd2XrfVDSxGP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ai-tool-gates-infographic.html](../assets/2026-12-13-ai-tool-gates-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-tool-gates-infographic.html)
 
 ## คำถาม
 vendor มา demo เครื่องมือ AI ได้น่าประทับใจ จะรู้ได้อย่างไรว่าควรซื้อ ก่อนเซ็นสัญญา

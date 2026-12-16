@@ -36,7 +36,7 @@
 | เครื่องมือนี้ยังใช้ได้ไหม | freshness-check | ตอบในแชต หรือส่วนตรวจในโน้ต |
 | วิเคราะห์ธุรกิจ → capability → pilot → case | business-scan → capability-to-pilots → ai-pilot-case → agent-control-design | โฟลเดอร์งานลูกค้า (นอกคลังนี้) |
 | value stream / BPMN | value-stream-analysis · bpmn-process-analysis | โฟลเดอร์งานลูกค้า |
-| ตัวอย่าง capability L1/L2/L3 ตามอุตสาหกรรม | capability-to-pilots + ดัชนี [private/industry-capability-models-replica.html](private/industry-capability-models-replica.html) ([ออนไลน์](https://claude.ai/artifact/U86dmXTGkejq9FWREnyvsn)) | ร่างใหม่ ติดป้าย (ตัวอย่าง) · ไม่คัดลอกโมเดลที่ขาย |
+| ตัวอย่าง capability L1/L2/L3 ตามอุตสาหกรรม | capability-to-pilots + ดัชนี [private/industry-capability-models-replica.html](private/industry-capability-models-replica.html) | ร่างใหม่ ติดป้าย (ตัวอย่าง) · ไม่คัดลอกโมเดลที่ขาย |
 
 ## หลังงานเสร็จทุกครั้ง (จดกลับ)
 1. `library.py register NOTE --index-line "[[slug]] — …" --hub hub-x --hub-text "…"`

@@ -10,9 +10,9 @@ related: [[2026-11-16-evolution-of-enterprise-architecture]], [[2026-11-13-busin
 
 # BIZBOK vs TOGAF — BA ต้องรู้ทั้ง "ธุรกิจคืออะไร" และ "คำตอบจะไปอยู่ตรงไหนขององค์กร"
 
-**Replica TH8 theme:** [2026-12-13-bizbok-vs-togaf-th8.html](../assets/2026-12-13-bizbok-vs-togaf-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UBxrfZBdcUuTHbst5WKZRY) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-bizbok-vs-togaf-th8.html](../assets/2026-12-13-bizbok-vs-togaf-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-bizbok-vs-togaf-th8.html)
 
-**Infographic:** [2026-12-13-bizbok-vs-togaf-infographic.html](../assets/2026-12-13-bizbok-vs-togaf-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7CyB9jCyas9edkCvvEU1Yx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-bizbok-vs-togaf-infographic.html](../assets/2026-12-13-bizbok-vs-togaf-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-bizbok-vs-togaf-infographic.html)
 
 ## คำถาม
 BA รับ requirement มาเป็นข้อ ๆ แล้วทำไมยังพลาดบ่อย ทั้งที่เขียนครบทุกข้อ กรอบสองตัวนี้ช่วยตรงไหน และต้องใช้ทั้งคู่จริงไหม

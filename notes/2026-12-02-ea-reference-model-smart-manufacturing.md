@@ -10,9 +10,9 @@ related: [[2026-11-24-ai-use-case-to-enterprise-architecture-steel-oee]], [[2026
 
 # โมเดลอ้างอิงสถาปัตยกรรมองค์กรสำหรับโรงงานอัจฉริยะ — ผลลัพธ์บนหัว หกชั้นต่อกัน ฐานรากคือการตัดสินใจ
 
-**Infographic:** [smart-manufacturing-ea-infographic.html](../assets/smart-manufacturing-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UQkyKQVfZHYhqhkthDZctV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [smart-manufacturing-ea-infographic.html](../assets/smart-manufacturing-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/smart-manufacturing-ea-infographic.html)
 
-**Replica:** [smart-manufacturing-ea-replica.html](../assets/smart-manufacturing-ea-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/V3QaDByY2oK31TV4X34nxj) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [smart-manufacturing-ea-replica.html](../assets/smart-manufacturing-ea-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/smart-manufacturing-ea-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** โรงงานที่มีหลายโครงการไอทีและ OT พร้อมกัน จะรู้ได้อย่างไรว่าแต่ละโครงการต่อกันเป็นภาพเดียว และช่วยผลลัพธ์ที่ผู้บริหารสนใจจริง
 

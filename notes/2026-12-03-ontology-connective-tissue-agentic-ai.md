@@ -10,9 +10,9 @@ related: [[2026-12-03-ai-native-enterprise-h2l-ontology]], [[2026-11-24-ontology
 
 # Ontology เนื้อเยื่อที่เชื่อมชิ้นส่วนของ Agentic AI
 
-**Infographic:** [ontology-connective-tissue-infographic.html](../assets/ontology-connective-tissue-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QwY62rvLdYCVAcDiB9vdYj) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ontology-connective-tissue-infographic.html](../assets/ontology-connective-tissue-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ontology-connective-tissue-infographic.html)
 
-**Replica:** [ontology-connective-tissue-replica.html](../assets/ontology-connective-tissue-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/H294HD3R7UZ6t96S3eqaqB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ontology-connective-tissue-replica.html](../assets/ontology-connective-tissue-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ontology-connective-tissue-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ให้ AI ต่อข้อมูลและเครื่องมือได้ครบแล้ว ทำไมมันยังตัดสินใจในงานของบริษัทผิดอยู่
 

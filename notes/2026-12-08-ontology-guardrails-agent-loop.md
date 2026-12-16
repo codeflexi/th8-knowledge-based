@@ -10,7 +10,7 @@ related: [[2026-12-08-ontology-modeling-anti-patterns]], [[2026-12-03-agent-poli
 
 # ทำไม agent ต้องมี ontology — กติกาตรรกะรอบวง tool use
 
-**Infographic:** [2026-12-08-ontology-guardrails-agent-loop-infographic.html](../assets/2026-12-08-ontology-guardrails-agent-loop-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Wqzt4nMArxn6hG3TQ439NC) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-ontology-guardrails-agent-loop-infographic.html](../assets/2026-12-08-ontology-guardrails-agent-loop-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ontology-guardrails-agent-loop-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เขียน prompt ห้ามไว้แล้ว ทำไม agent ยังคืนเงินซ้ำ หรือโอนเงินผิดคน และจะกันอย่างไรให้ได้จริง
 

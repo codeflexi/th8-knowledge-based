@@ -10,9 +10,9 @@ related: [[2026-12-01-strategy-to-pilots-capabilities-value-streams]], [[2026-12
 
 # Value stream ใน EA — ไล่คุณค่าจากความต้องการของลูกค้าถึงผลลัพธ์ แล้วผูกกับ capability แอป และเทคโนโลยี
 
-**Replica TH8 theme:** [2026-12-13-value-stream-ea-th8.html](../assets/2026-12-13-value-stream-ea-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BNvYPHET9d2H4rpWZZY7MR) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-value-stream-ea-th8.html](../assets/2026-12-13-value-stream-ea-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-value-stream-ea-th8.html)
 
-**Infographic:** [2026-12-13-value-stream-ea-infographic.html](../assets/2026-12-13-value-stream-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KcBcXjh8k65dM2fiT7f4PF) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-value-stream-ea-infographic.html](../assets/2026-12-13-value-stream-ea-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-value-stream-ea-infographic.html)
 
 ## คำถาม
 EA มักพูดถึง capability กระบวนการ แอป ข้อมูล เทคโนโลยี แยกกัน จะเห็นได้อย่างไรว่าทั้งหมดรวมกันสร้างคุณค่าให้ลูกค้าตรงไหน และควรลงทุนแก้ตรงไหนก่อน

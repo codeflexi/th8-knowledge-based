@@ -9,9 +9,9 @@ related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-23-nine
 
 # ต้นทุนซ่อนของ AI แปดชั้น — งบ AI ที่ตั้งจากบิล token จะขาดเสมอ
 
-**Replica TH8 theme:** [2026-12-13-hidden-costs-ai-th8.html](../assets/2026-12-13-hidden-costs-ai-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3jfjRrS6SNY2c9RNev3EJx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-hidden-costs-ai-th8.html](../assets/2026-12-13-hidden-costs-ai-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-hidden-costs-ai-th8.html)
 
-**Infographic:** [2026-12-13-hidden-costs-ai-infographic.html](../assets/2026-12-13-hidden-costs-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QVcv5jL5VNP1ZT4erBigDi) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-hidden-costs-ai-infographic.html](../assets/2026-12-13-hidden-costs-ai-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-hidden-costs-ai-infographic.html)
 
 ## คำถาม
 ราคา token ลดลงทุกปี แต่ทำไมงบโครงการ AI ที่ขึ้นระบบจริงกลับบานปลาย และควรตั้งงบด้วยตัวเลขอะไร

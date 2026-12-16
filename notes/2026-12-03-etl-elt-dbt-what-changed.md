@@ -10,9 +10,9 @@ related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-me
 
 # ETL vs ELT vs dbt — What Actually Changed? จากย้ายข้อมูล สู่ขยาย สู่ข้อมูลที่เชื่อได้
 
-**Infographic:** [etl-elt-dbt-infographic.html](../assets/etl-elt-dbt-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/1u4pTmDnYGArvowCA5biLv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [etl-elt-dbt-infographic.html](../assets/etl-elt-dbt-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/etl-elt-dbt-infographic.html)
 
-**Replica:** [etl-elt-dbt-replica.html](../assets/etl-elt-dbt-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GemYGn3Xc3SAKhESLJesZH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [etl-elt-dbt-replica.html](../assets/etl-elt-dbt-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/etl-elt-dbt-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีมข้อมูลกำลังจะย้ายขึ้น cloud ควรเลิก ETL ไหม แล้ว dbt ที่ทุกคนพูดถึงมาแทนอะไร
 

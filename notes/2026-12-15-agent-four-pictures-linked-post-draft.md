@@ -8,9 +8,9 @@ related: [[2026-12-15-gartner-application-centric-agentic-crm]], [[2026-12-15-on
 
 # โพสต์ (พร้อมวาง)
 
-**Infographic:** [2026-12-15-ai-expense-four-checkpoints-infographic.html](../assets/2026-12-15-ai-expense-four-checkpoints-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SyobKcQqusbfBjUsX4vUae) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-ai-expense-four-checkpoints-infographic.html](../assets/2026-12-15-ai-expense-four-checkpoints-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-ai-expense-four-checkpoints-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-ai-expense-four-checkpoints-replica-th8.html](../assets/2026-12-15-ai-expense-four-checkpoints-replica-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4A19pURLhXPgWVk7e46w7b) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-ai-expense-four-checkpoints-replica-th8.html](../assets/2026-12-15-ai-expense-four-checkpoints-replica-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-ai-expense-four-checkpoints-replica-th8.html)
 
 "ถ้า AI ตรวจใบเบิกให้แล้ว หัวหน้ายังอ่านใบเบิกอยู่ไหมครับ?" 🤔
 

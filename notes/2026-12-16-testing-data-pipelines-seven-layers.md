@@ -10,9 +10,9 @@ related: [[2026-12-13-medallion-sales-pipeline]], [[2026-12-13-ai-driven-adaptiv
 
 # ทดสอบ data pipeline 7 ชั้น — รันผ่าน ไม่ได้แปลว่าข้อมูลถูก
 
-**Infographic:** [2026-12-16-testing-data-pipelines-infographic.html](../assets/2026-12-16-testing-data-pipelines-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KsyQWmt3JRLoMmKSBMAQX8) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-testing-data-pipelines-infographic.html](../assets/2026-12-16-testing-data-pipelines-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-testing-data-pipelines-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-testing-data-pipelines-th8.html](../assets/2026-12-16-testing-data-pipelines-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/2hvx1YgXdCt1TbCMpzFDUS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-testing-data-pipelines-th8.html](../assets/2026-12-16-testing-data-pipelines-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-testing-data-pipelines-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** job ขึ้นสีเขียวทุกเช้า แต่ทำไมยอดขายบน dashboard ยังไม่ตรงกับยอดจากหน้าร้าน
 

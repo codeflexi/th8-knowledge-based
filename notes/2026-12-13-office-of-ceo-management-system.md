@@ -10,9 +10,9 @@ related: [[2026-11-19-strategic-governance-architecture]], [[2026-11-19-decision
 
 # สำนักงาน CEO ต้องมีระบบบริหาร ไม่ใช่แค่โครงสร้าง คน และเทคโนโลยี
 
-**Replica TH8 theme:** [2026-12-13-ceo-office-th8.html](../assets/2026-12-13-ceo-office-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/X3o6D6jLc9QoKoRk3CTKYv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ceo-office-th8.html](../assets/2026-12-13-ceo-office-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ceo-office-th8.html)
 
-**Infographic:** [2026-12-13-ceo-office-infographic.html](../assets/2026-12-13-ceo-office-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BLm52bj9FbQHdMeTcoaezu) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ceo-office-infographic.html](../assets/2026-12-13-ceo-office-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ceo-office-infographic.html)
 
 ## คำถาม
 ตั้งสำนักงาน CEO มีทีม มีห้องประชุม มี dashboard ครบแล้ว ทำไมเรื่องที่ตัดสินในห้องผู้บริหารยังไม่ถูกทำต่อ และไม่มีใครรู้ว่ามันได้ผลหรือเปล่า

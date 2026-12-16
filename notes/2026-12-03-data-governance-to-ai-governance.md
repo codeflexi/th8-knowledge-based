@@ -10,9 +10,9 @@ related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-11-18-six-layer
 
 # Turn Data Governance Into AI Governance — ต่อยอดหกตัวควบคุมที่มีอยู่แล้ว
 
-**Infographic:** [data-governance-to-ai-governance-infographic.html](../assets/data-governance-to-ai-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/PLDvLFmj7DHxV4gvWeYR4M) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [data-governance-to-ai-governance-infographic.html](../assets/data-governance-to-ai-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/data-governance-to-ai-governance-infographic.html)
 
-**Replica:** [data-governance-to-ai-governance-replica.html](../assets/data-governance-to-ai-governance-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/J4FX2beET1LMGxCekCdGoA) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [data-governance-to-ai-governance-replica.html](../assets/data-governance-to-ai-governance-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/data-governance-to-ai-governance-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถูกสั่งให้ "ทำ AI governance" แต่ไม่รู้จะเริ่มตรงไหน ต้องเขียนใหม่ทั้งหมด หรือใช้ของที่มีอยู่ได้
 

@@ -10,9 +10,9 @@ related: [[2026-12-09-python-ecosystem-ai-engineers]], [[2026-12-13-eval-enginee
 
 # AI Mastery Cheatsheet — แปดเรื่องที่ต้องอธิบายได้ ไม่ใช่แค่ท่องชื่อ
 
-**Infographic:** [2026-12-15-ai-mastery-cheatsheet-infographic.html](../assets/2026-12-15-ai-mastery-cheatsheet-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UjL9hTWVLZb67EX1kSdjrE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-ai-mastery-cheatsheet-infographic.html](../assets/2026-12-15-ai-mastery-cheatsheet-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-ai-mastery-cheatsheet-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-ai-mastery-cheatsheet-th8.html](../assets/2026-12-15-ai-mastery-cheatsheet-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/36xH2K9VB45sZmmGBbpkWq) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-ai-mastery-cheatsheet-th8.html](../assets/2026-12-15-ai-mastery-cheatsheet-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-ai-mastery-cheatsheet-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** คนที่ทำงาน AI ต้องรู้อะไรบ้าง และรู้แค่ไหนถึงจะเรียกว่าเข้าใจจริง
 

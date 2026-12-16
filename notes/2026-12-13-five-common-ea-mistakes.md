@@ -10,9 +10,9 @@ related: [[2026-12-13-togaf-adm-cycle]], [[2026-12-13-architecture-governance-fo
 
 # ห้าความผิดพลาดของ Enterprise Architecture — จากการทำเอกสาร สู่คุณค่าธุรกิจ
 
-**Replica TH8 theme:** [2026-12-13-ea-mistakes-th8.html](../assets/2026-12-13-ea-mistakes-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Lho8bHG7Exbrtb5qEWvsZ1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ea-mistakes-th8.html](../assets/2026-12-13-ea-mistakes-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ea-mistakes-th8.html)
 
-**Infographic:** [2026-12-13-ea-mistakes-infographic.html](../assets/2026-12-13-ea-mistakes-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4LdtWzNqbX4qVUcqoMwH3g) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ea-mistakes-infographic.html](../assets/2026-12-13-ea-mistakes-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ea-mistakes-infographic.html)
 
 ## คำถาม
 ทำไมหลายองค์กรมีทีม EA มีแผนภาพมากมาย แต่ผู้บริหารยังไม่รู้สึกว่า EA ช่วยตัดสินใจ และจะแก้ตรงไหน

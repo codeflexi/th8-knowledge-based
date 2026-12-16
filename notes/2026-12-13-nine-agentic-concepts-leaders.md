@@ -10,9 +10,9 @@ related: [[2026-12-13-anatomy-of-an-ai-agent-ten-parts]], [[2026-12-08-agent-har
 
 # 9 แนวคิด agentic AI ที่ผู้นำธุรกิจควรรู้
 
-**Replica TH8 theme:** [2026-12-13-nine-agentic-concepts-th8.html](../assets/2026-12-13-nine-agentic-concepts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BR9hexdF6onsu3KwPUEAD1) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-nine-agentic-concepts-th8.html](../assets/2026-12-13-nine-agentic-concepts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-nine-agentic-concepts-th8.html)
 
-**Infographic:** [2026-12-13-nine-agentic-concepts-infographic.html](../assets/2026-12-13-nine-agentic-concepts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/D97ETMgT6M9i7vYixDbzwd) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-nine-agentic-concepts-infographic.html](../assets/2026-12-13-nine-agentic-concepts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-nine-agentic-concepts-infographic.html)
 
 ## คำถาม
 ทีมบอกว่า agent พร้อมแล้ว ผู้บริหารที่ไม่ได้เขียนโค้ดจะถามอะไร ถึงจะรู้ว่าไว้ใจให้ทำงานสำคัญได้จริง

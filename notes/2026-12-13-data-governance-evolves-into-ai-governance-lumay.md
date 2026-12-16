@@ -9,9 +9,9 @@ related: [[2026-12-03-data-governance-to-ai-governance]], [[2026-12-08-data-to-a
 
 # Data governance → AI governance — ไว้ใจข้อมูลได้แล้ว ยังต้องคุมว่า AI ทำอะไรกับข้อมูลนั้น
 
-**Replica TH8 theme:** [2026-12-13-data-to-ai-governance-lumay-th8.html](../assets/2026-12-13-data-to-ai-governance-lumay-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SYLykVT3Pgs28TRAyGi1rY) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-data-to-ai-governance-lumay-th8.html](../assets/2026-12-13-data-to-ai-governance-lumay-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-data-to-ai-governance-lumay-th8.html)
 
-**Infographic:** [2026-12-13-data-to-ai-governance-infographic.html](../assets/2026-12-13-data-to-ai-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8guxg6qCRXoMthdJCkx1UL) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-data-to-ai-governance-infographic.html](../assets/2026-12-13-data-to-ai-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-data-to-ai-governance-infographic.html)
 
 ## คำถาม
 องค์กรที่ทำ data governance ดีแล้ว (มีเจ้าของข้อมูล สิทธิ์ คุณภาพ lineage) ยังต้องเพิ่มอะไรเมื่อเริ่มใช้ AI agent ที่ตัดสินใจและเรียกเครื่องมือได้เอง

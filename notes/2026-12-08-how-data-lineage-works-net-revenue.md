@@ -10,9 +10,9 @@ related: [[2026-11-23-ai-data-lineage-provenance-trust]], [[2026-12-08-analytics
 
 # Data lineage ทำงานอย่างไร — ตาม KPI หนึ่งตัวจากช่องข้อมูลต้นทางไปถึงรายงานปลายทาง
 
-**Replica TH8 theme:** [2026-12-08-how-data-lineage-works-net-revenue-th8.html](../assets/2026-12-08-how-data-lineage-works-net-revenue-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XquGWEvdR7D46rcr7iVsim) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-how-data-lineage-works-net-revenue-th8.html](../assets/2026-12-08-how-data-lineage-works-net-revenue-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-how-data-lineage-works-net-revenue-th8.html)
 
-**Replica + Cleaning + Medallion:** [2026-12-08-lineage-cleaning-medallion-th8.html](../assets/2026-12-08-lineage-cleaning-medallion-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LFPMSHGSD84qNdmiUp4LVJ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica + Cleaning + Medallion:** [2026-12-08-lineage-cleaning-medallion-th8.html](../assets/2026-12-08-lineage-cleaning-medallion-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-lineage-cleaning-medallion-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เมื่อผู้บริหารถามว่า "รายได้สุทธิ 950 มาจากไหน" หรือ "ถ้าแก้สูตรส่วนลด รายงานไหนจะเปลี่ยนบ้าง" เราตอบได้ภายในไม่กี่นาทีไหม
 

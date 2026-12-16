@@ -10,9 +10,9 @@ related: [[2026-11-19-capability-centric-enterprise]], [[2026-11-19-decision-arc
 
 # AIEAF หกชั้น — สถาปัตยกรรมองค์กรยุค AI ที่มีชั้น "intelligence" อยู่ตรงกลาง
 
-**Replica TH8 theme:** [2026-12-13-aieaf-th8.html](../assets/2026-12-13-aieaf-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QaYACeR7JYgP8nk54XXsQC) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-aieaf-th8.html](../assets/2026-12-13-aieaf-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-aieaf-th8.html)
 
-**Infographic:** [2026-12-13-aieaf-infographic.html](../assets/2026-12-13-aieaf-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/87dYnhVGzLjdm5yFmmCi91) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-aieaf-infographic.html](../assets/2026-12-13-aieaf-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-aieaf-infographic.html)
 
 ## คำถาม
 EA แบบเดิมไล่จากกลยุทธ์ ธุรกิจ ข้อมูล แอป ไปถึงเทคโนโลยี แล้วในยุค AI ขาดชั้นไหน

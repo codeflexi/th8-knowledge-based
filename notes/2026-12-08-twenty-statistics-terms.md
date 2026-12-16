@@ -10,7 +10,7 @@ related: [[2026-12-08-statistics-number-pipeline-seven-ideas]], [[2026-12-08-fou
 
 # ศัพท์สถิติ 20 คำที่คนทำงานข้อมูลควรรู้ — จากค่ากลาง ถึงการตัดสินว่าผลจริงไหม
 
-**Replica TH8 theme:** [2026-12-08-twenty-statistics-terms-th8.html](../assets/2026-12-08-twenty-statistics-terms-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/M7o4FHxdWy8upJ8xg62sSf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-twenty-statistics-terms-th8.html](../assets/2026-12-08-twenty-statistics-terms-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-twenty-statistics-terms-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ศัพท์สถิติพื้นฐานที่โผล่ในทุก dashboard และทุกโมเดลมีอะไรบ้าง แต่ละคำใช้ตอบคำถามอะไร
 

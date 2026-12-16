@@ -9,9 +9,9 @@ related: [[2026-12-07-ai-first-architecture-five-layers]], [[2026-11-12-context-
 
 # Life Sciences Reference Architecture — AI ที่ต่อยอดกันได้ ต้องมีฐานข้อมูล ความหมาย และการกำกับที่ใช้ร่วมกัน
 
-**Replica TH8 theme:** [2026-12-13-life-sciences-ref-arch-th8.html](../assets/2026-12-13-life-sciences-ref-arch-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VYAvoV79zVTMphCcyAsYsv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-life-sciences-ref-arch-th8.html](../assets/2026-12-13-life-sciences-ref-arch-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-life-sciences-ref-arch-th8.html)
 
-**Infographic:** [2026-12-13-life-sciences-ref-arch-infographic.html](../assets/2026-12-13-life-sciences-ref-arch-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5Af9n2a4Vp2UrmMomiLCwU) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-life-sciences-ref-arch-infographic.html](../assets/2026-12-13-life-sciences-ref-arch-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-life-sciences-ref-arch-infographic.html)
 
 ## คำถาม
 องค์กรยาและชีววิทยาศาสตร์ลอง AI มาแทบทุกฝ่ายแล้ว ทำไมผลรวมยังไม่ขยับ และควรวางฐานอย่างไรให้โครงการถัดไปเร็วขึ้นแทนที่จะเริ่มใหม่ทุกครั้ง

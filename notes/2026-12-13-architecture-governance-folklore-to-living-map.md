@@ -9,9 +9,9 @@ related: [[2026-12-13-bizbok-vs-togaf-for-business-analyst]], [[2026-11-17-eaga-
 
 # Architecture governance ที่ใช้ตัดสินใจได้ — เลิกพึ่งความรู้ในหัวคน
 
-**Replica TH8 theme:** [2026-12-13-togaf-adm-stages-th8.html](../assets/2026-12-13-togaf-adm-stages-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7WqyaLGJB4fogVyj549yhB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-togaf-adm-stages-th8.html](../assets/2026-12-13-togaf-adm-stages-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-togaf-adm-stages-th8.html)
 
-**Infographic:** [2026-12-13-arch-governance-infographic.html](../assets/2026-12-13-arch-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/NAkd8M39AMRas8MsiQXHg6) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-arch-governance-infographic.html](../assets/2026-12-13-arch-governance-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-arch-governance-infographic.html)
 
 ## คำถาม
 ทำไมองค์กรที่มีทีมสถาปัตยกรรมและวาด diagram ไว้มากมาย ยังตอบไม่ได้ว่า "ถ้าเปลี่ยนระบบนี้ อะไรจะพัง"

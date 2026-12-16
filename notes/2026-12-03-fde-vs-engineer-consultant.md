@@ -10,9 +10,9 @@ related: [[2026-11-30-fde-decision-making-framework]], [[2026-12-01-nine-ai-pilo
 
 # What Is a Forward Deployed Engineer, Really? — FDE ต่างจากวิศวกรและที่ปรึกษาอย่างไร
 
-**Infographic:** [fde-vs-engineer-consultant-infographic.html](../assets/fde-vs-engineer-consultant-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KBjhugqkNxvpHyJ4fs1s12) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [fde-vs-engineer-consultant-infographic.html](../assets/fde-vs-engineer-consultant-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/fde-vs-engineer-consultant-infographic.html)
 
-**Replica:** [fde-vs-engineer-consultant-replica.html](../assets/fde-vs-engineer-consultant-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Rs5inWsVx1TKMKNHAY4Z6A) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [fde-vs-engineer-consultant-replica.html](../assets/fde-vs-engineer-consultant-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/fde-vs-engineer-consultant-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** บริษัท AI จ้าง "Forward Deployed Engineer" กันเยอะ ตกลงงานนี้ต่างจากวิศวกรหรือที่ปรึกษาอย่างไร และวัดผลด้วยอะไร
 

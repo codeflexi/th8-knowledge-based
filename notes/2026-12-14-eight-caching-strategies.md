@@ -10,9 +10,9 @@ related: [[2026-11-11-redis-ten-use-cases]], [[2026-12-08-ai-agent-eight-layer-s
 
 # แปดกลยุทธ์ caching — คำขอเดียว แปดวิธี
 
-**Replica TH8 theme:** [2026-12-14-eight-caching-strategies-th8.html](../assets/2026-12-14-eight-caching-strategies-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9YDrUpxX54hytjiWZZ1pT5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-eight-caching-strategies-th8.html](../assets/2026-12-14-eight-caching-strategies-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-eight-caching-strategies-th8.html)
 
-**Infographic:** [2026-12-14-eight-caching-strategies-infographic.html](../assets/2026-12-14-eight-caching-strategies-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/NmEys6xm3cjWY8345TDgSg) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-eight-caching-strategies-infographic.html](../assets/2026-12-14-eight-caching-strategies-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-eight-caching-strategies-infographic.html)
 
 ## คำถาม
 เมื่อจะใส่ cache หน้าฐานข้อมูล ควรอ่านอย่างไร เขียนอย่างไร และทำให้ข้อมูลสดอยู่อย่างไร แต่ละแบบเสี่ยงอะไร

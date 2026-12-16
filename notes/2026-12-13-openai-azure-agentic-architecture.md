@@ -10,9 +10,9 @@ related: [[2026-12-13-anatomy-of-an-ai-agent-ten-parts]], [[2026-12-13-ai-govern
 
 # OpenAI GPT × Microsoft Azure — สถาปัตยกรรม agent ระดับองค์กร: AI คิด ระบบธุรกิจลงมือ governance ขีดเส้น
 
-**Replica TH8 theme:** [2026-12-13-openai-azure-th8.html](../assets/2026-12-13-openai-azure-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Dd8PYSoiFivJn47LnAJCF2) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-openai-azure-th8.html](../assets/2026-12-13-openai-azure-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-openai-azure-th8.html)
 
-**Infographic:** [2026-12-13-openai-azure-infographic.html](../assets/2026-12-13-openai-azure-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MoZVHjhxxLtbsn3fSEG1DD) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-openai-azure-infographic.html](../assets/2026-12-13-openai-azure-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-openai-azure-infographic.html)
 
 ## คำถาม
 องค์กรที่ใช้ทั้ง OpenAI และ Microsoft อยู่แล้ว จะวางชิ้นส่วน agent อย่างไร เลือก managed agent หรือเขียนเอง และใครรับผิดชอบส่วนไหนเมื่อ agent ทำธุรกรรมจริง

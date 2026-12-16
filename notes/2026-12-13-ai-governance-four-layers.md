@@ -10,9 +10,9 @@ related: [[2026-11-23-ai-governance-target-operating-model]], [[2026-12-08-ai-et
 
 # AI governance สี่ชั้น — กฎหมาย คน วงจรชีวิต และเครื่องมือ ต้องทำงานด้วยกัน
 
-**Replica TH8 theme:** [2026-12-13-ai-gov-layers-th8.html](../assets/2026-12-13-ai-gov-layers-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9e1atLwM1ifaiiWnFiKx5Y) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ai-gov-layers-th8.html](../assets/2026-12-13-ai-gov-layers-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-gov-layers-th8.html)
 
-**Infographic:** [2026-12-13-ai-gov-layers-infographic.html](../assets/2026-12-13-ai-gov-layers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KKAN6xuzrwS4EsBQ8tVUo5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ai-gov-layers-infographic.html](../assets/2026-12-13-ai-gov-layers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-gov-layers-infographic.html)
 
 ## คำถาม
 เมื่อ AI ตัดสินใจลำเอียง ทำข้อมูลรั่ว หรือทำสิ่งที่ไม่ได้รับอนุญาต ใครรับผิดชอบ ใครเข้าไปหยุด และมีอะไรกันไว้ก่อนแล้วบ้าง

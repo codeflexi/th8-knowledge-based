@@ -10,9 +10,9 @@ related: [[2026-12-08-data-governance-14-capabilities-connected]], [[2026-11-24-
 
 # Data governance ทั้งกรอบ ห้าวง — decision authority คือวงที่หลายองค์กรขาด
 
-**Replica TH8 theme:** [2026-12-13-dg-framework-th8.html](../assets/2026-12-13-dg-framework-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Sn738UUUrw2xH5bBuzrm3d) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-dg-framework-th8.html](../assets/2026-12-13-dg-framework-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-dg-framework-th8.html)
 
-**Infographic:** [2026-12-13-dg-framework-infographic.html](../assets/2026-12-13-dg-framework-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3XF9CWX9Qh1aMPoJRXXojF) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-dg-framework-infographic.html](../assets/2026-12-13-dg-framework-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-dg-framework-infographic.html)
 
 ## คำถาม
 องค์กรลงทุนข้อมูลและ AI มาก แต่ตัวเลขยังเถียงกันในห้องประชุม และ AI ยังไม่กล้าใช้กับงานจริง ขาดอะไร

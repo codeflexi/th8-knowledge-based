@@ -10,9 +10,9 @@ related: [[2026-12-01-data-engineering-vs-ai-engineering]], [[2026-11-17-data-fa
 
 # GenAI Databases — ฐานข้อมูล 9 แบบที่อยู่ใต้ระบบ AI
 
-**Infographic:** [genai-databases-infographic.html](../assets/genai-databases-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BW7xCs6k4tk6RTVMgrPMNx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [genai-databases-infographic.html](../assets/genai-databases-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/genai-databases-infographic.html)
 
-**Replica:** [genai-databases-replica.html](../assets/genai-databases-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8EMtEAFLQ41PC9RZX2rkgA) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [genai-databases-replica.html](../assets/genai-databases-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/genai-databases-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำผู้ช่วย AI ขึ้นมาหนึ่งตัว ต้องใช้ฐานข้อมูลแค่ vector database พอไหม หรือต้องมีอะไรอีก
 

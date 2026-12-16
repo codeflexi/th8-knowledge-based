@@ -10,9 +10,9 @@ related: [[2026-11-12-ai-agent-context-types]], [[2026-11-20-ai-agent-cost-conte
 
 # Context engineering หน้าเดียว — หกช่องที่โมเดลอ่าน และสี่วิธีคุมหน้าต่าง
 
-**Infographic:** [2026-12-04-context-engineering-infographic.html](../assets/2026-12-04-context-engineering-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DrVnYaQfWrBBrKCvq6LVfM) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-context-engineering-infographic.html](../assets/2026-12-04-context-engineering-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-context-engineering-infographic.html)
 
-**Infographic:** [2026-12-04-context-engineering-replica.html](../assets/2026-12-04-context-engineering-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QM4qxVoGzSE8WuqRMExPWV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-context-engineering-replica.html](../assets/2026-12-04-context-engineering-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-context-engineering-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ก่อน agent ตัดสินใจ มันควรได้เห็นข้อมูลอะไรบ้าง และเท่าไรถึงพอดี
 

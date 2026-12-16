@@ -10,7 +10,7 @@ related: [[2026-11-23-data-modelling-architecture-wheel]], [[2026-12-07-data-mod
 
 # Data Modelling Techniques — 18 แบบ ใน 6 ตระกูล เลือกตามคำถามที่ข้อมูลต้องตอบ
 
-**Replica TH8 theme:** [2026-12-08-data-modelling-18-patterns-six-families-th8.html](../assets/2026-12-08-data-modelling-18-patterns-six-families-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KvnhH2ben1pidjoiHiDDZn) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-data-modelling-18-patterns-six-families-th8.html](../assets/2026-12-08-data-modelling-18-patterns-six-families-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-data-modelling-18-patterns-six-families-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีมข้อมูลเถียงกันว่าจะใช้ star schema, Data Vault หรือตารางกว้างตารางเดียว จะเลือกอย่างไรให้ไม่ผิด
 

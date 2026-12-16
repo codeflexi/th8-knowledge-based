@@ -10,9 +10,9 @@ related: [[2026-12-08-how-data-lineage-works-net-revenue]], [[2026-12-09-nine-co
 
 # จาก metadata ที่จดไว้เฉย ๆ สู่ metadata ที่คุม production — control plane สำหรับงาน AI
 
-**Replica TH8 theme:** [2026-12-13-active-metadata-th8.html](../assets/2026-12-13-active-metadata-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QxzrAj99RbEB4aBvQcfQtD) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-active-metadata-th8.html](../assets/2026-12-13-active-metadata-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-active-metadata-th8.html)
 
-**Infographic:** [2026-12-13-active-metadata-infographic.html](../assets/2026-12-13-active-metadata-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5cNDk5EzjzRUQB6ccfiFL2) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-active-metadata-infographic.html](../assets/2026-12-13-active-metadata-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-active-metadata-infographic.html)
 
 ## คำถาม
 องค์กรมี data catalog แล้ว แต่ model ก็ยังพังเพราะข้อมูลต้นทางเปลี่ยนโดยไม่มีใครรู้ ทำอย่างไรให้ metadata ช่วยกันปัญหาได้จริง ไม่ใช่แค่เป็นเอกสารที่ไม่มีใครเปิด

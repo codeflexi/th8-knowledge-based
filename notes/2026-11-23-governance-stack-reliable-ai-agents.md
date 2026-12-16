@@ -14,9 +14,9 @@ related: [[2026-11-23-ai-governance-vs-ai-security-agents]], [[2026-11-23-ai-red
 
 **Replica (เวอร์ชันเก่า สีต้นฉบับ):** [governance-stack-ai-agents-replica.html](../assets/governance-stack-ai-agents-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica TH8 theme:** [2026-12-13-governance-stack-th8.html](../assets/2026-12-13-governance-stack-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/CHipXft4VkHYs54gxHchc4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-governance-stack-th8.html](../assets/2026-12-13-governance-stack-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-governance-stack-th8.html)
 
-**Infographic:** [2026-12-13-governance-stack-infographic.html](../assets/2026-12-13-governance-stack-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QPbZDHiMkgRYiaCKksuuaM) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-governance-stack-infographic.html](../assets/2026-12-13-governance-stack-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-governance-stack-infographic.html)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว

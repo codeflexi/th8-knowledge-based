@@ -10,9 +10,9 @@ related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-11-11-ai-e
 
 # กรอบการนำ AI มาใช้ทั้งองค์กร — หกเสา Strategy · Plan · Ready · Govern · Secure · Manage จาก Envision สู่ Launch & Scale
 
-**Infographic:** [2026-12-16-ai-adoption-strategy-infographic.html](../assets/2026-12-16-ai-adoption-strategy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3tfDeP8bkZmQWiZ7KdH4u5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-ai-adoption-strategy-infographic.html](../assets/2026-12-16-ai-adoption-strategy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ai-adoption-strategy-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-ai-adoption-strategy-th8.html](../assets/2026-12-16-ai-adoption-strategy-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5gtpQqVUKWkB6mudRm3fVV) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-ai-adoption-strategy-th8.html](../assets/2026-12-16-ai-adoption-strategy-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-ai-adoption-strategy-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** องค์กรอยากใช้ AI ทั้งบริษัท ต้องทำอะไรบ้าง และทำอะไรก่อนหลัง
 

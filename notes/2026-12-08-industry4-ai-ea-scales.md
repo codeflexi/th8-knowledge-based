@@ -10,11 +10,11 @@ related: [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-08-ea-
 
 # AI ไม่ได้แก้ Industry 4.0 ที่แตกเป็นชิ้น — EA ตัดสินว่าขยายได้ไหม
 
-**Infographic:** [2026-12-08-industry4-ai-ea-scales-infographic.html](../assets/2026-12-08-industry4-ai-ea-scales-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/RuGqbutX3wGTAwSPUVMFfB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-industry4-ai-ea-scales-infographic.html](../assets/2026-12-08-industry4-ai-ea-scales-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-industry4-ai-ea-scales-infographic.html)
 
-**Infographic:** [2026-12-08-industry4-ai-ea-scales-replica.html](../assets/2026-12-08-industry4-ai-ea-scales-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SY1hpFHEsPPG2Kj9dYEAZg) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-industry4-ai-ea-scales-replica.html](../assets/2026-12-08-industry4-ai-ea-scales-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-industry4-ai-ea-scales-replica.html)
 
-**Replica TH8 theme:** [2026-12-08-industry4-ai-ea-scales-th8.html](../assets/2026-12-08-industry4-ai-ea-scales-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Ky33n96hkbF9HzjQJd54gQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-industry4-ai-ea-scales-th8.html](../assets/2026-12-08-industry4-ai-ea-scales-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-industry4-ai-ea-scales-th8.html)
 
 **โพสต์ Facebook:** [2026-12-08-industry4-ai-ea-scales-post.md](../assets/2026-12-08-industry4-ai-ea-scales-post.md)
 
@@ -22,7 +22,7 @@ related: [[2026-12-02-ea-reference-model-smart-manufacturing]], [[2026-12-08-ea-
 
 **โพสต์ Facebook (ประชุม S&OP):** [2026-12-08-connect-data-intelligence-decisions-sop-post.md](../assets/2026-12-08-connect-data-intelligence-decisions-sop-post.md)
 
-**แผนที่ interactive (S&OP × TH8 Engine):** [2026-12-08-sop-th8-engine-map.html](../assets/2026-12-08-sop-th8-engine-map.html) · [ลิงก์](https://claude.ai/artifact/Ukrx2MfomXF1Dyix1GEYe7)
+**แผนที่ interactive (S&OP × TH8 Engine):** [2026-12-08-sop-th8-engine-map.html](../assets/2026-12-08-sop-th8-engine-map.html) · [ลิงก์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-sop-th8-engine-map.html)
 
 **ภาพโพสต์ 4:5 (S&OP หนึ่งรอบ ผ่านสามชั้น):** [2026-12-08-sop-three-floors-post.png](../assets/2026-12-08-sop-three-floors-post.png)
 

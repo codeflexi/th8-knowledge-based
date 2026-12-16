@@ -13,7 +13,7 @@ tags: [#hub, #data-architecture, #AI-ready-data]
 
 **ตัวอย่างที่ใช้ตลอดเรื่อง:** ลูกค้า M001 ซื้อหน้าร้านและบนเว็บ — ตามใบเสร็จชิ้นเดียวผ่านทุกชั้น
 
-**Infographic:** [data-platform-infographic.html](../assets/data-platform-infographic.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [data-platform-infographic.html](../assets/data-platform-infographic.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่)
 
 ## ภาพรวม — 5 คำถาม 5 แนวคิด
 | คำถาม | แนวคิด | อยู่ตรงไหน |
@@ -83,7 +83,7 @@ tags: [#hub, #data-architecture, #AI-ready-data]
 - [[2026-12-08-future-of-data-analytics]] — อนาคตงานนักวิเคราะห์: รู้เครื่องมือ ขายด้วยความรู้ธุรกิจ
 - [[2026-12-08-analytics-engineering-six-skills]] — Analytics engineering หกทักษะ: ตกลงนิยาม → model เดียว → ตรวจสี่ข้อ → ร่องรอย → pipeline รันเอง → ออกแบบจากการตัดสินใจ
 - [[2026-12-08-how-data-lineage-works-net-revenue]] — Data lineage ทำงานอย่างไร: ตาม KPI หนึ่งตัวห้าชั้น upstream/downstream ถึงระดับคอลัมน์
-  - แผนภาพกดดูได้ รวม lineage + cleaning: [Lineage + Cleaning Map](../assets/2026-12-08-lineage-cleaning-step-map.html) · [ลิงก์ artifact](https://claude.ai/artifact/7Zm4gtqLaKscxwqbkJJZvE) — ไล่ Net Revenue 95,000 บาท ผ่าน 8 ชั้น 8 ขั้น
+  - แผนภาพกดดูได้ รวม lineage + cleaning: [Lineage + Cleaning Map](../assets/2026-12-08-lineage-cleaning-step-map.html) · [ลิงก์ artifact](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-lineage-cleaning-step-map.html) — ไล่ Net Revenue 95,000 บาท ผ่าน 8 ชั้น 8 ขั้น
 - [[2026-12-08-data-engineering-architecture-aws-azure-gcp]] — Data engineering บนสามคลาวด์: ห้าชั้นเหมือนกัน ชื่อบริการต่างกัน
 - [[2026-12-08-four-types-of-data-analytics]] — สี่แบบของการวิเคราะห์: เลือกจากคำถาม แต่ละแบบสิบขั้น
 - [[2026-12-08-twenty-statistics-terms]] — ศัพท์สถิติ 20 คำ จัดเป็นสี่กลุ่มตามคำถาม

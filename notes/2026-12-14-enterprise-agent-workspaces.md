@@ -10,9 +10,9 @@ related: [[2026-12-13-agent-control-plane-seven-capabilities]], [[2026-12-13-nin
 
 # Enterprise Agent Workspaces — ให้ agent ร้อยตัวทำงานร่วมกันโดยมีกติกา
 
-**Replica TH8 theme:** [2026-12-14-enterprise-agent-workspaces-th8.html](../assets/2026-12-14-enterprise-agent-workspaces-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AZaPQ3ZHPgFDk7qgboq6L6) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-enterprise-agent-workspaces-th8.html](../assets/2026-12-14-enterprise-agent-workspaces-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-enterprise-agent-workspaces-th8.html)
 
-**Infographic:** [2026-12-14-enterprise-agent-workspaces-infographic.html](../assets/2026-12-14-enterprise-agent-workspaces-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MdyEg8iv44UJviYFRnpq91) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-enterprise-agent-workspaces-infographic.html](../assets/2026-12-14-enterprise-agent-workspaces-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-enterprise-agent-workspaces-infographic.html)
 
 ## คำถาม
 สร้าง agent ตัวเดียวไม่ยาก แต่ถ้าองค์กรมี agent เป็นร้อยตัวที่ต่างทีมดูแล จะให้มันคุยกัน ส่งงานต่อกัน และทำงานที่แตะระบบจริงอย่างปลอดภัยได้อย่างไร

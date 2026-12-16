@@ -8,9 +8,9 @@ tags: [#AI-governance, #guardrails, #AI-security, #agentic-AI, #LLMOps]
 
 # AI Guardrails ทำงานอย่างไร — 6 ด่านจาก prompt เสี่ยงถึงคำตอบที่ปลอดภัย และเทคนิค 4 แบบ
 
-**Infographic:** [ai-guardrails-infographic.html](../assets/ai-guardrails-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/VcCEijGetMhSuWLfzxKs5Q) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-guardrails-infographic.html](../assets/ai-guardrails-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-guardrails-infographic.html)
 
-**Replica:** [ai-guardrails-replica.html](../assets/ai-guardrails-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AGgiwCbxAb7jbErggV17Rt) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-guardrails-replica.html](../assets/ai-guardrails-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-guardrails-replica.html)
 
 ## สรุปหน้าเดียว
 

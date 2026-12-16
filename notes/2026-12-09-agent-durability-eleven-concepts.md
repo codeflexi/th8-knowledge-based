@@ -10,9 +10,9 @@ related: [[2026-12-09-one-architecture-every-ai-agent]], [[2026-12-08-agent-devo
 
 # 11 แนวคิดความทนทานของ agent — ทำให้งานยาวหลายชั่วโมงไม่ต้องเริ่มใหม่เมื่อระบบล้ม
 
-**Replica TH8 theme:** [2026-12-09-agent-durability-eleven-concepts-th8.html](../assets/2026-12-09-agent-durability-eleven-concepts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/HGL4q1uNh7hSRvJZDY6B5E) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-09-agent-durability-eleven-concepts-th8.html](../assets/2026-12-09-agent-durability-eleven-concepts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-agent-durability-eleven-concepts-th8.html)
 
-**Infographic:** [2026-12-09-agent-durability-eleven-concepts-infographic.html](../assets/2026-12-09-agent-durability-eleven-concepts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MzatrmzG64DUK4tR6jUiQq) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-09-agent-durability-eleven-concepts-infographic.html](../assets/2026-12-09-agent-durability-eleven-concepts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-agent-durability-eleven-concepts-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** agent ที่ทำงานยาวหลายชั่วโมง รอคนอนุมัติ เรียก API ภายนอก จะทำยังไงไม่ให้ทำซ้ำ ไม่ให้ค้าง และไม่ให้กินโควตาจนระบบอื่นล่ม
 

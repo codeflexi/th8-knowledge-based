@@ -10,9 +10,9 @@ related: [[2026-12-04-data-stack-one-order-journey]], [[2026-11-17-event-driven-
 
 # Data pipeline หกแบบ — เลือกตามว่าข้อมูลต้องสดแค่ไหน
 
-**Infographic:** [2026-12-08-six-data-pipeline-types-infographic.html](../assets/2026-12-08-six-data-pipeline-types-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Br7QragJG7kHgfcj1dgsD7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-six-data-pipeline-types-infographic.html](../assets/2026-12-08-six-data-pipeline-types-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-six-data-pipeline-types-infographic.html)
 
-**Replica:** [2026-12-08-six-data-pipeline-types-replica.html](../assets/2026-12-08-six-data-pipeline-types-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TwU8Lh7rQvVGaGEo6tw2NX) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [2026-12-08-six-data-pipeline-types-replica.html](../assets/2026-12-08-six-data-pipeline-types-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-six-data-pipeline-types-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** จะย้ายข้อมูลแบบไหนดี ทุกคืน ทุกห้านาที หรือทันทีที่เกิด แล้วต้องเลือกแบบเดียวไหม
 

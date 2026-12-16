@@ -10,11 +10,11 @@ related: [[2026-12-08-six-data-pipeline-types]], [[2026-12-07-data-models-to-kno
 
 # Full load, Incremental, CDC หรือ Streaming — เลือกจากพฤติกรรมของข้อมูลต้นทาง
 
-**Infographic:** [2026-12-08-ingestion-full-incremental-cdc-streaming-infographic.html](../assets/2026-12-08-ingestion-full-incremental-cdc-streaming-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/2UUxgPsmwgxG8iHWmmYA9E) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-ingestion-full-incremental-cdc-streaming-infographic.html](../assets/2026-12-08-ingestion-full-incremental-cdc-streaming-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ingestion-full-incremental-cdc-streaming-infographic.html)
 
-**Infographic:** [2026-12-08-ingestion-full-incremental-cdc-streaming-replica.html](../assets/2026-12-08-ingestion-full-incremental-cdc-streaming-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/1uuSRCPBdYEPZAhsWeUNjZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-ingestion-full-incremental-cdc-streaming-replica.html](../assets/2026-12-08-ingestion-full-incremental-cdc-streaming-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ingestion-full-incremental-cdc-streaming-replica.html)
 
-**Replica TH8 theme:** [2026-12-08-ingestion-full-incremental-cdc-streaming-th8.html](../assets/2026-12-08-ingestion-full-incremental-cdc-streaming-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/F5WA8gxDiiwK8vBFUaoGdQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-ingestion-full-incremental-cdc-streaming-th8.html](../assets/2026-12-08-ingestion-full-incremental-cdc-streaming-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-ingestion-full-incremental-cdc-streaming-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไม pipeline ที่ดึงข้อมูลล้านแถวทุกคืน ทั้งที่เปลี่ยนจริงแค่ไม่กี่พันแถว และจะเลือกวิธีดึงอย่างไร
 

@@ -10,9 +10,9 @@ related: [[2026-12-01-controlling-hallucinations-agentic-ai]], [[2026-11-17-self
 
 # Data Engineering vs AI Engineering — สร้างอะไร อะไรทำให้พัง และดูแลอย่างไร
 
-**Infographic:** [data-vs-ai-engineering-infographic.html](../assets/data-vs-ai-engineering-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9JUyCtHgMsU2Y8bc8t7JHo) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [data-vs-ai-engineering-infographic.html](../assets/data-vs-ai-engineering-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/data-vs-ai-engineering-infographic.html)
 
-**Replica:** [data-vs-ai-engineering-replica.html](../assets/data-vs-ai-engineering-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5MJ3vnCpTvfTnAEj3sbwES) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [data-vs-ai-engineering-replica.html](../assets/data-vs-ai-engineering-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/data-vs-ai-engineering-replica.html)
 
 ## สรุปหน้าเดียว
 

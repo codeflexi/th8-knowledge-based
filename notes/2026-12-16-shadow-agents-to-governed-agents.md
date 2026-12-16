@@ -10,9 +10,9 @@ related: [[2026-12-16-agentic-ai-governance-quick-guide]], [[2026-12-13-agent-co
 
 # จาก shadow agent สู่ agent ที่มีคนดูแล — ไม่ห้ามสร้าง แต่ต้องรู้จัก มีตัวตน มีกติกา และมีบันทึก
 
-**Infographic:** [2026-12-16-shadow-agents-governed-infographic.html](../assets/2026-12-16-shadow-agents-governed-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/6KpGWYfdDLj7J7SyqD6muH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-shadow-agents-governed-infographic.html](../assets/2026-12-16-shadow-agents-governed-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-shadow-agents-governed-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-shadow-agents-governed-th8.html](../assets/2026-12-16-shadow-agents-governed-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GZuFrhj9YEycymaWh6sqNp) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-shadow-agents-governed-th8.html](../assets/2026-12-16-shadow-agents-governed-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-shadow-agents-governed-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทีมต่าง ๆ สร้าง agent กันเองแล้ว ฝ่ายไอทีควรห้าม หรือควรทำอย่างไร
 

@@ -10,9 +10,9 @@ related: [[2026-12-01-ai-theater-10-20-70-ai-native]], [[2026-12-08-three-levels
 
 # Enterprise AI cheat sheet — หกกรอบคิด เรียงตามลำดับการตัดสินใจลงทุน AI
 
-**Replica TH8 theme:** [2026-12-08-enterprise-ai-cheat-sheet-th8.html](../assets/2026-12-08-enterprise-ai-cheat-sheet-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WHmxnQ1uVXrfRApbvoeEuk) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-enterprise-ai-cheat-sheet-th8.html](../assets/2026-12-08-enterprise-ai-cheat-sheet-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-enterprise-ai-cheat-sheet-th8.html)
 
-**Infographic:** [2026-12-08-enterprise-ai-cheat-sheet-infographic.html](../assets/2026-12-08-enterprise-ai-cheat-sheet-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MTzw2E955LPoAkspsEompb) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-enterprise-ai-cheat-sheet-infographic.html](../assets/2026-12-08-enterprise-ai-cheat-sheet-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-enterprise-ai-cheat-sheet-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** องค์กรมีไอเดีย AI เต็มโต๊ะ ทุกหน่วยงานมีงบของตัวเอง แล้วจะตัดสินยังไงว่าทำอะไรก่อน ใช้เงินกับอะไร และใครรับผิดชอบผล
 

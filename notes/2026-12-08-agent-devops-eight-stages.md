@@ -10,7 +10,7 @@ related: [[2026-11-20-enterprise-agentops-security-observability-governance]], [
 
 # DevOps ของ Agentic AI — หนึ่ง release ผ่าน 8 ขั้น
 
-**Replica TH8 theme:** [2026-12-08-agent-devops-eight-stages-th8.html](../assets/2026-12-08-agent-devops-eight-stages-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TwUrZu4CQSCdLe3RjjfmBw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-agent-devops-eight-stages-th8.html](../assets/2026-12-08-agent-devops-eight-stages-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agent-devops-eight-stages-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไม agent ที่ผ่าน test ในเครื่องทีม ปล่อยขึ้นจริงแล้วพัง ทั้งที่มี dashboard ดูอยู่
 

@@ -10,9 +10,9 @@ related: [[2026-12-08-anatomy-of-an-ai-agent]], [[2026-12-08-ai-agent-eight-laye
 
 # กายวิภาค AI agent 10 ส่วน — LLM เป็นแค่หนึ่งกล่อง ที่เหลือคือท่อ
 
-**Replica TH8 theme:** [2026-12-13-agent-10-parts-th8.html](../assets/2026-12-13-agent-10-parts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Qi6ZjY5y2zW1LZpkkfjnNW) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-agent-10-parts-th8.html](../assets/2026-12-13-agent-10-parts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-10-parts-th8.html)
 
-**Infographic:** [2026-12-13-agent-10-parts-infographic.html](../assets/2026-12-13-agent-10-parts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/TbGE69yTmZso1R32sjr7mB) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-agent-10-parts-infographic.html](../assets/2026-12-13-agent-10-parts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-10-parts-infographic.html)
 
 ## คำถาม
 AI agent ที่ทำงานจริงได้ ต้องมีอะไรนอกจาก LLM กับ prompt และทีมควรเริ่มสร้างส่วนไหนก่อน

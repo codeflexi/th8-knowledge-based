@@ -10,9 +10,9 @@ related: [[2026-11-20-supply-chain-ai-three-tiers]], [[2026-12-01-case-study-ret
 
 # 5 โปรเจกต์ของนักวิเคราะห์ข้อมูล กับ 6 งาน data science เบื้องหลัง Black Friday
 
-**Infographic:** [analyst-portfolio-infographic.html](../assets/analyst-portfolio-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5nZw4nzULnquXha63eNefQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [analyst-portfolio-infographic.html](../assets/analyst-portfolio-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/analyst-portfolio-infographic.html)
 
-**Replica:** [analyst-portfolio-replica.html](../assets/analyst-portfolio-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KZV1P53b5S74dRSSeMXJfw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [analyst-portfolio-replica.html](../assets/analyst-portfolio-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/analyst-portfolio-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** นักวิเคราะห์ข้อมูลควรมีผลงานอะไรให้คนจ้างเห็นฝีมือ และงานแบบเดียวกันนี้ถูกใช้จริงตรงไหนตอนร้านค้าปลีกจัดแคมเปญใหญ่
 

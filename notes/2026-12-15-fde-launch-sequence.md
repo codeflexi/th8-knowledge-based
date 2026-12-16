@@ -10,9 +10,9 @@ related: [[2026-11-30-fde-decision-making-framework]], [[2026-12-08-fde-eight-di
 
 # FDE launch sequence — แปดขั้นจากปัญหาถึง production ถาม · ชั่ง · ส่งของทุกขั้น
 
-**Infographic:** [2026-12-15-fde-launch-sequence-infographic.html](../assets/2026-12-15-fde-launch-sequence-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FBMsZSigekeHBFdLacxZe4) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-15-fde-launch-sequence-infographic.html](../assets/2026-12-15-fde-launch-sequence-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-fde-launch-sequence-infographic.html)
 
-**Replica TH8 theme:** [2026-12-15-fde-launch-sequence-th8.html](../assets/2026-12-15-fde-launch-sequence-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/DYw9SsLWMtBMqieEUfY56H) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-15-fde-launch-sequence-th8.html](../assets/2026-12-15-fde-launch-sequence-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-15-fde-launch-sequence-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ทำไมโครงการ AI ที่เดโมผ่าน ถึงไม่ได้ใช้จริงสักที และทีมที่เข้าไปช่วยลูกค้าควรเดินอย่างไร
 

@@ -10,9 +10,9 @@ related: [[2026-11-19-government-intelligence-value-chain]], [[2026-12-13-aieaf-
 
 # กำลังคนภาครัฐยุค AI — ออกแบบการทำงานร่วมระหว่างคนกับ AI ไม่ใช่แค่สอนใช้ AI
 
-**Replica TH8 theme:** [2026-12-13-ps-workforce-th8.html](../assets/2026-12-13-ps-workforce-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/QSMU8aNEsetFUk1pp5KMJN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ps-workforce-th8.html](../assets/2026-12-13-ps-workforce-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ps-workforce-th8.html)
 
-**Infographic:** [2026-12-13-ps-workforce-infographic.html](../assets/2026-12-13-ps-workforce-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Gs7gPsRA9efC45yGMwNbsZ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ps-workforce-infographic.html](../assets/2026-12-13-ps-workforce-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ps-workforce-infographic.html)
 
 ## คำถาม
 หน่วยงานรัฐอบรมข้าราชการให้ใช้ AI ครบทุกคนแล้ว ทำไมงานบริการประชาชนยังไม่ดีขึ้น

@@ -10,9 +10,9 @@ related: [[2026-11-24-ai-build-order-pilot-production-scale]], [[2026-12-13-eval
 
 # 8 บทบาทหลักใน AI transformation — ผู้บริหารแต่ละคนถือส่วนไหน
 
-**Replica TH8 theme:** [2026-12-13-ai-roles-th8.html](../assets/2026-12-13-ai-roles-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XcX2PM2NF3j3UgKHxNgTfj) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ai-roles-th8.html](../assets/2026-12-13-ai-roles-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-roles-th8.html)
 
-**Infographic:** [2026-12-13-ai-roles-infographic.html](../assets/2026-12-13-ai-roles-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/FXYgX9deyWjBgKbfjkBL88) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ai-roles-infographic.html](../assets/2026-12-13-ai-roles-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-roles-infographic.html)
 
 ## คำถาม
 องค์กรมอบเรื่อง AI ให้ฝ่าย IT ดูแลคนเดียว แล้วทำไมโครงการไม่ไปไหน ผู้บริหารคนอื่นต้องถือส่วนไหน

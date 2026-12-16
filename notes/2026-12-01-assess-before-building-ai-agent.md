@@ -8,9 +8,9 @@ tags: [#enterprise-AI, #AI-agent, #enterprise-architecture, #reuse, #AI-governan
 
 # ก่อนสร้าง AI agent ประเมินก่อนว่าองค์กรแก้อะไรไปแล้ว — 5 ความสามารถ และ Reuse · Adapt · Build · Acquire
 
-**Infographic:** [assess-before-agent-infographic.html](../assets/assess-before-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/PJ565N47JcMhe4ZrrYkpbe) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [assess-before-agent-infographic.html](../assets/assess-before-agent-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/assess-before-agent-infographic.html)
 
-**Replica:** [assess-before-agent-replica.html](../assets/assess-before-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/KjzjgCnoTysMzPHcuGqSFf) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [assess-before-agent-replica.html](../assets/assess-before-agent-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/assess-before-agent-replica.html)
 
 ## สรุปหน้าเดียว
 

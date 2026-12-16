@@ -10,9 +10,9 @@ related: [[2026-12-09-ai-engineer-roadmap-eight-layers]], [[2026-11-30-agentic-a
 
 # Python Ecosystem Mind Map — แปดหมวด 64 ไลบรารี เส้นทางของ AI engineer
 
-**Replica TH8 theme:** [2026-12-09-python-ecosystem-ai-engineers-th8.html](../assets/2026-12-09-python-ecosystem-ai-engineers-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WeF1ctcdsTsADsW4k46XtW) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-09-python-ecosystem-ai-engineers-th8.html](../assets/2026-12-09-python-ecosystem-ai-engineers-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-python-ecosystem-ai-engineers-th8.html)
 
-**Infographic:** [2026-12-09-python-ecosystem-ai-engineers-infographic.html](../assets/2026-12-09-python-ecosystem-ai-engineers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/258671NTUeaKSmE2eHS9WQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-09-python-ecosystem-ai-engineers-infographic.html](../assets/2026-12-09-python-ecosystem-ai-engineers-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-09-python-ecosystem-ai-engineers-infographic.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** จะเป็น AI engineer ด้วย Python ต้องรู้ไลบรารีอะไร เรียงลำดับยังไง และไม่ต้องเรียนทุกตัวพร้อมกัน
 

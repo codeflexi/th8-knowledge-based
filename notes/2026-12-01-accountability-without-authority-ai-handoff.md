@@ -10,9 +10,9 @@ related: [[2026-11-12-ai-governance-raci-who-owns-ai]], [[2026-12-01-nine-ai-pil
 
 # รับผิดชอบโดยไม่มีอำนาจ — AI Handoff Date และ 5 ขั้นส่งต่อความเป็นเจ้าของ AI ให้ธุรกิจ
 
-**Infographic:** [ai-handoff-infographic.html](../assets/ai-handoff-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/P7q59T8gHA4mwXYArp3isG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ai-handoff-infographic.html](../assets/ai-handoff-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-handoff-infographic.html)
 
-**Replica:** [ai-handoff-replica.html](../assets/ai-handoff-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/GXVBe3D32U3zvZNR3inny7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ai-handoff-replica.html](../assets/ai-handoff-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ai-handoff-replica.html)
 
 ## สรุปหน้าเดียว
 

@@ -10,9 +10,9 @@ related: [[2026-12-13-ai-sdlc-15-concepts]], [[2026-12-08-self-verifying-agent-a
 
 # Eval engineering 101 — เทสต์สำหรับคำสั่งที่ให้ AI agent
 
-**Replica TH8 theme:** [2026-12-13-eval-101-th8.html](../assets/2026-12-13-eval-101-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XTpPWYgQYT1pj5igtjUrx8) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-eval-101-th8.html](../assets/2026-12-13-eval-101-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-eval-101-th8.html)
 
-**Infographic:** [2026-12-13-eval-101-infographic.html](../assets/2026-12-13-eval-101-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/AohzpamGyRQ4G9rqnfPwFb) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-eval-101-infographic.html](../assets/2026-12-13-eval-101-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-eval-101-infographic.html)
 
 ## คำถาม
 เราเขียนกฎใน AGENTS.md หรือ skill ให้ coding agent แล้ว จะรู้ได้อย่างไรว่า agent ทำตามจริง และเมื่อเปลี่ยน model หรือแก้กฎ มันยังทำตามอยู่ไหม

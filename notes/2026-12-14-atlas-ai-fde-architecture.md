@@ -10,11 +10,11 @@ related: [[2026-12-14-ai-pilot-vs-actual-implementation]], [[2026-12-13-fde-vs-f
 
 # Atlas AI FDE — สถาปัตยกรรม RAG + agent ที่ลงมือได้ แต่ต้องผ่านด่านและคนอนุมัติ
 
-**Replica TH8 theme:** [2026-12-14-atlas-ai-fde-th8.html](../assets/2026-12-14-atlas-ai-fde-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/4F67jUHu4bXNNMHKb5EZxN) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-atlas-ai-fde-th8.html](../assets/2026-12-14-atlas-ai-fde-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-atlas-ai-fde-th8.html)
 
-**Infographic:** [2026-12-14-atlas-ai-fde-infographic.html](../assets/2026-12-14-atlas-ai-fde-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7xYbTb6K2z5CAb6HNHCFWG) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-atlas-ai-fde-infographic.html](../assets/2026-12-14-atlas-ai-fde-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-atlas-ai-fde-infographic.html)
 
-**TH8 Pilot Reference Architecture (ฉบับ TH8):** [th8-pilot-reference-architecture.html](../assets/th8-pilot-reference-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/SdN8AMZ2Si6QByro2jhPpi) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**TH8 Pilot Reference Architecture (ฉบับ TH8):** [th8-pilot-reference-architecture.html](../assets/th8-pilot-reference-architecture.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/th8-pilot-reference-architecture.html)
 
 ## คำถาม
 ถ้าจะสร้างระบบ "คุยกับเอกสาร" ที่ใช้ได้จริงกับลูกค้าหลายราย และให้ agent ทำงานบางอย่างแทนคนได้ด้วย ต้องมีชิ้นส่วนอะไรบ้าง และชิ้นไหนทำให้ระบบน่าไว้ใจ

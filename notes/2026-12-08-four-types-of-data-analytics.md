@@ -10,7 +10,7 @@ related: [[2026-12-08-statistics-number-pipeline-seven-ideas]], [[2026-12-08-twe
 
 # สี่แบบของการวิเคราะห์ข้อมูล — เกิดอะไร · ทำไม · จะเกิดอะไร · ควรทำอะไร
 
-**Replica TH8 theme:** [2026-12-08-four-types-of-data-analytics-th8.html](../assets/2026-12-08-four-types-of-data-analytics-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5VCXdDXFUgrhqDT4ZVPBFT) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-four-types-of-data-analytics-th8.html](../assets/2026-12-08-four-types-of-data-analytics-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-four-types-of-data-analytics-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เมื่อผู้บริหารถามเรื่องข้อมูล เราจะรู้ได้อย่างไรว่าต้องใช้การวิเคราะห์แบบไหน และแต่ละแบบมีขั้นทำงานอย่างไร
 

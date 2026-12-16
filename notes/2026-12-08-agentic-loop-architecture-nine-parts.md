@@ -10,11 +10,11 @@ related: [[2026-12-02-agentic-harness-case-study]], [[2026-11-20-enterprise-ai-g
 
 # AI Agentic Loop Architecture — เก้าหน้าที่ที่ทำงานเป็นเครื่องเดียว
 
-**Infographic:** [2026-12-08-agentic-loop-architecture-nine-parts-infographic.html](../assets/2026-12-08-agentic-loop-architecture-nine-parts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BMe5wLuw7G1XgzuABgHRXb) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-agentic-loop-architecture-nine-parts-infographic.html](../assets/2026-12-08-agentic-loop-architecture-nine-parts-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agentic-loop-architecture-nine-parts-infographic.html)
 
-**Infographic:** [2026-12-08-agentic-loop-architecture-nine-parts-replica.html](../assets/2026-12-08-agentic-loop-architecture-nine-parts-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/JFfsugTf2zPBU7DnW1nt23) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-08-agentic-loop-architecture-nine-parts-replica.html](../assets/2026-12-08-agentic-loop-architecture-nine-parts-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agentic-loop-architecture-nine-parts-replica.html)
 
-**Replica TH8 theme:** [2026-12-08-agentic-loop-architecture-nine-parts-th8.html](../assets/2026-12-08-agentic-loop-architecture-nine-parts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/PW2X1WctdScwbYdAyjoJ5T) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-agentic-loop-architecture-nine-parts-th8.html](../assets/2026-12-08-agentic-loop-architecture-nine-parts-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-agentic-loop-architecture-nine-parts-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ถ้าโมเดลฉลาดพอแล้ว ทำไม agent ยังพังเมื่อเอาไปใช้จริง
 

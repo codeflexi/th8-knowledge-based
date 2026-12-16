@@ -10,7 +10,7 @@ related: [[2026-11-17-medallion-architecture-three-infographics]], [[2026-11-23-
 
 # Data Warehouse vs Lakehouse — ล้างก่อนเก็บ หรือเก็บก่อนแล้วค่อยล้าง
 
-**Replica TH8 theme:** [2026-12-08-data-warehouse-vs-lakehouse-th8.html](../assets/2026-12-08-data-warehouse-vs-lakehouse-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8UvujM3uhECVMSjHVeot94) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-08-data-warehouse-vs-lakehouse-th8.html](../assets/2026-12-08-data-warehouse-vs-lakehouse-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-08-data-warehouse-vs-lakehouse-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** องค์กรเราควรใช้ data warehouse หรือ lakehouse และความต่างข้อเดียวที่ควรจำคืออะไร
 

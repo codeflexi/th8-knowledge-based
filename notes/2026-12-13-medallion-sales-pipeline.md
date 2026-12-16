@@ -10,9 +10,9 @@ related: [[2026-11-12-databricks-medallion-architecture-guide]], [[2026-11-17-me
 
 # Medallion ใน pipeline ข้อมูลขาย — ทำไมต้องมีทั้ง Bronze, Silver และ Gold
 
-**Replica TH8 theme:** [2026-12-13-medallion-sales-th8.html](../assets/2026-12-13-medallion-sales-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WgHquxwXfK2AEUWSrjP6bE) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-medallion-sales-th8.html](../assets/2026-12-13-medallion-sales-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-medallion-sales-th8.html)
 
-**Infographic:** [2026-12-13-medallion-sales-infographic.html](../assets/2026-12-13-medallion-sales-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/YZBhzf7VNNF5AvoJnQztXw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-medallion-sales-infographic.html](../assets/2026-12-13-medallion-sales-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-medallion-sales-infographic.html)
 
 ## คำถาม
 data engineer ส่วนใหญ่รู้ชื่อ Bronze, Silver, Gold แต่ทำไมต้องมีครบสามชั้น ทำ dashboard จากข้อมูลดิบเลยไม่ได้หรือ

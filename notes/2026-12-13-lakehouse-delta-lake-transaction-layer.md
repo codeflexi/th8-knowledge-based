@@ -10,9 +10,9 @@ related: [[2026-12-08-data-warehouse-vs-lakehouse]], [[2026-11-17-medallion-arch
 
 # Lakehouse + Delta Lake — ชั้น transaction ทำให้ lake เชื่อถือได้ แต่ไม่ได้ทำให้ข้อมูลถูก
 
-**Replica TH8 theme:** [2026-12-13-lakehouse-delta-th8.html](../assets/2026-12-13-lakehouse-delta-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7nZKqvU9Ja1ZEtJRNoQccD) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-lakehouse-delta-th8.html](../assets/2026-12-13-lakehouse-delta-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-lakehouse-delta-th8.html)
 
-**Infographic:** [2026-12-13-lakehouse-delta-infographic.html](../assets/2026-12-13-lakehouse-delta-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/ERLYfMf15ZQid7JVGQoMZm) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-lakehouse-delta-infographic.html](../assets/2026-12-13-lakehouse-delta-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-lakehouse-delta-infographic.html)
 
 ## คำถาม
 data lake เก็บได้มหาศาลอยู่แล้ว ทำไมต้องมี lakehouse และ Delta Lake ช่วยอะไร ช่วยไม่ได้อะไร

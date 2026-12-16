@@ -10,9 +10,9 @@ related: [[2026-11-30-ai-governance-vs-ai-control-plane]], [[2026-12-13-ai-gover
 
 # AI agent ไม่ได้ autonomous แต่ไม่มีใครคุม — control plane เจ็ดความสามารถ
 
-**Replica TH8 theme:** [2026-12-13-agent-control-th8.html](../assets/2026-12-13-agent-control-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XcV9dhorDT95Dc9gXxjXtW) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-agent-control-th8.html](../assets/2026-12-13-agent-control-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-control-th8.html)
 
-**Infographic:** [2026-12-13-agent-control-infographic.html](../assets/2026-12-13-agent-control-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/T9ybWNK6McBZkEAZSN7D2X) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-agent-control-infographic.html](../assets/2026-12-13-agent-control-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-agent-control-infographic.html)
 
 ## คำถาม
 สร้าง agent ที่เรียก API ค้นฐานข้อมูล และรัน workflow ได้ง่ายขึ้นทุกวัน แต่จะปล่อยให้ทำงานในองค์กรอย่างปลอดภัยต้องมีอะไรบ้าง

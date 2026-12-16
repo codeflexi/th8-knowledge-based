@@ -10,9 +10,9 @@ related: [[2026-11-24-spec-driven-development-vs-waterfall]], [[2026-12-04-conte
 
 # 15 แนวคิด AI SDLC — AI ช่วยทุกขั้น แต่ต้องมีด่าน วัดผล และกติกา
 
-**Replica TH8 theme:** [2026-12-13-ai-sdlc-th8.html](../assets/2026-12-13-ai-sdlc-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/41DfVsaMVieC3AHNPFYfQx) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-ai-sdlc-th8.html](../assets/2026-12-13-ai-sdlc-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-sdlc-th8.html)
 
-**Infographic:** [2026-12-13-ai-sdlc-infographic.html](../assets/2026-12-13-ai-sdlc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/XYzWNLQWbkCRV4zT1dNNp8) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-ai-sdlc-infographic.html](../assets/2026-12-13-ai-sdlc-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-ai-sdlc-infographic.html)
 
 ## คำถาม
 ทีมพัฒนาเริ่มใช้ AI เขียนโค้ดกันทุกคนแล้ว ผู้บริหารต้องวางอะไรบ้าง ให้ส่งงานเร็วขึ้นโดยคุณภาพและความปลอดภัยไม่ลดลง

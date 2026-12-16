@@ -10,9 +10,9 @@ related: [[2026-12-15-erp-to-erx]], [[2026-12-14-probabilistic-ai-deterministic-
 
 # จาก ERP สู่ ERX ห้าคำถาม — เกิดอะไรขึ้น ทำไม จะเกิดอะไร ควรทำอะไร และลงมือภายในกติกาที่อนุมัติ
 
-**Infographic:** [2026-12-16-erp-to-erx-five-questions-infographic.html](../assets/2026-12-16-erp-to-erx-five-questions-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/BBszhPk7uJLixqMShAL7Ek) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-erp-to-erx-five-questions-infographic.html](../assets/2026-12-16-erp-to-erx-five-questions-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-erp-to-erx-five-questions-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-erp-to-erx-five-questions-th8.html](../assets/2026-12-16-erp-to-erx-five-questions-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UdzP8vNj24eEv5jCgFpuG6) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-erp-to-erx-five-questions-th8.html](../assets/2026-12-16-erp-to-erx-five-questions-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-erp-to-erx-five-questions-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ERP เดิม BI และ AI ที่ซื้อมาแล้ว ต่างจาก ERX ที่ Gartner พูดถึงตรงไหน
 

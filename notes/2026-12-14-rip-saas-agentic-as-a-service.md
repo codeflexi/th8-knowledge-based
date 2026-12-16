@@ -10,9 +10,9 @@ related: [[2026-12-14-enterprise-agent-workspaces]], [[2026-12-13-nine-agentic-c
 
 # RIP SaaS? — จากจ่ายต่อที่นั่ง สู่จ่ายต่อผลลัพธ์ และใครรับผิดชอบคำว่า "เสร็จ"
 
-**Replica TH8 theme:** [2026-12-14-rip-saas-th8.html](../assets/2026-12-14-rip-saas-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/WjyQPB12iyX7rPFYTne3WQ) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-14-rip-saas-th8.html](../assets/2026-12-14-rip-saas-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-rip-saas-th8.html)
 
-**Infographic:** [2026-12-14-rip-saas-infographic.html](../assets/2026-12-14-rip-saas-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/8h66V973S9DhAngwRzP9Gm) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-14-rip-saas-infographic.html](../assets/2026-12-14-rip-saas-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-14-rip-saas-infographic.html)
 
 ## คำถาม
 ถ้า agent ทำงานแทนคนได้ เราจะยังซื้อซอฟต์แวร์แบบจ่ายต่อผู้ใช้อยู่ไหม และถ้าเปลี่ยนไปจ่ายต่อผลลัพธ์ ใครเป็นคนบอกว่าผลลัพธ์นั้น "ใช้ได้"

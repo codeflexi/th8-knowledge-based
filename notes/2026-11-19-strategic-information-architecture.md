@@ -14,9 +14,9 @@ related: [[2026-11-19-decision-architecture-strategic-capability]], [[2026-11-19
 
 **Replica (ฉบับเดิม ไทยล้วน):** [strategic-information-architecture-replica.html](../assets/strategic-information-architecture-replica.html) (เปิดในเบราว์เซอร์) · เวอร์ชันออนไลน์ (ลิงก์ artifact ส่วนตัวไม่เผยแพร่) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
 
-**Replica TH8 theme:** [2026-12-13-esms-info-th8.html](../assets/2026-12-13-esms-info-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/29XTejoc3rcshJ9Heq8reH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-esms-info-th8.html](../assets/2026-12-13-esms-info-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-esms-info-th8.html)
 
-**Infographic:** [2026-12-13-esms-info-infographic.html](../assets/2026-12-13-esms-info-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LHV8gQDBshryC3j6E5JFBH) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-esms-info-infographic.html](../assets/2026-12-13-esms-info-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-esms-info-infographic.html)
 
 <!-- ═══ ชั้น 1: สรุปหน้าเดียว ═══ -->
 ## สรุปหน้าเดียว

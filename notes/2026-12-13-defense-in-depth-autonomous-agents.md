@@ -9,9 +9,9 @@ related: [[2026-12-13-agent-reasoning-vs-privileged-execution]], [[2026-11-20-en
 
 # Defense-in-depth สำหรับ agent — ถ้าชั้นหนึ่งพัง ชั้นอื่นต้องยังกันได้
 
-**Replica TH8 theme:** [2026-12-13-defense-in-depth-agents-th8.html](../assets/2026-12-13-defense-in-depth-agents-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/D1fzi2SqcW5EPqyfG5upz7) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-13-defense-in-depth-agents-th8.html](../assets/2026-12-13-defense-in-depth-agents-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-defense-in-depth-agents-th8.html)
 
-**Infographic:** [2026-12-13-defense-in-depth-agents-infographic.html](../assets/2026-12-13-defense-in-depth-agents-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/7yRTDLMbBzRjp78ga8FVSv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-13-defense-in-depth-agents-infographic.html](../assets/2026-12-13-defense-in-depth-agents-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-13-defense-in-depth-agents-infographic.html)
 
 ## คำถาม
 ถ้า agent ถูกหลอก ถูกเจาะ หรือแค่คิดผิด อะไรจะกันไม่ให้มันสร้างความเสียหายจริง ถ้าคำตอบคือ "prompt guardrail" อย่างเดียว แปลว่ายังมีชั้นเดียว

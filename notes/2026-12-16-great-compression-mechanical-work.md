@@ -10,9 +10,9 @@ related: [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-11-24-a
 
 # The Great Compression — AI บีบงานเชิงกลไก แล้วยกค่าของวิจารณญาณและสถาปัตยกรรมขึ้น
 
-**Infographic:** [2026-12-16-great-compression-infographic.html](../assets/2026-12-16-great-compression-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/LECRpJj6ziwCv14C255SR5) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-16-great-compression-infographic.html](../assets/2026-12-16-great-compression-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-great-compression-infographic.html)
 
-**Replica TH8 theme:** [2026-12-16-great-compression-th8.html](../assets/2026-12-16-great-compression-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3fznRvCbaoxS4w6PeeqZTn) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica TH8 theme:** [2026-12-16-great-compression-th8.html](../assets/2026-12-16-great-compression-th8.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-16-great-compression-th8.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** เมื่อ AI ทำโค้ด รายงาน และงานเอกสารได้ถูกลงมาก งานแบบไหนของเรายังมีค่า
 

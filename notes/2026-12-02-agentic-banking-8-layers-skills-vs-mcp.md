@@ -10,9 +10,9 @@ related: [[2026-12-02-agent-evolution-mcp-api-identity]], [[2026-11-16-ai-agent-
 
 # สถาปัตยกรรม agent ในธนาคาร 8 ชั้น และ Agent Skills ต่างจาก MCP อย่างไร
 
-**Infographic:** [agentic-banking-skills-mcp-infographic.html](../assets/agentic-banking-skills-mcp-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/MX9GAXhPo8fPZ1AZgCDmsa) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [agentic-banking-skills-mcp-infographic.html](../assets/agentic-banking-skills-mcp-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-banking-skills-mcp-infographic.html)
 
-**Replica:** [agentic-banking-skills-mcp-replica.html](../assets/agentic-banking-skills-mcp-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/3DYy5Gjss4ADvn9eKa7a7r) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [agentic-banking-skills-mcp-replica.html](../assets/agentic-banking-skills-mcp-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/agentic-banking-skills-mcp-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ธนาคารที่อยากให้ AI agent ทำงานจริง ต้องมีชั้นอะไรบ้างรอบตัวโมเดล และในชั้นที่ agent ทำงาน "ทักษะ" กับ "การเชื่อมระบบ" ต่างกันอย่างไร
 

@@ -10,9 +10,9 @@ related: [[2026-12-02-judgement-work-agent-governance-controls]], [[2026-12-02-a
 
 # 8 ความเสี่ยง AI ที่ CTO ต้องมีเจ้าของ
 
-**Infographic:** [eight-ai-risks-owners-infographic.html](../assets/eight-ai-risks-owners-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/9Msu4uJF2GzBEJTMTRAtsS) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [eight-ai-risks-owners-infographic.html](../assets/eight-ai-risks-owners-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/eight-ai-risks-owners-infographic.html)
 
-**Replica:** [eight-ai-risks-owners-replica.html](../assets/eight-ai-risks-owners-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Fo5NZrhaBXWWB8VEdd9NtY) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [eight-ai-risks-owners-replica.html](../assets/eight-ai-risks-owners-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/eight-ai-risks-owners-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ก่อนเปิดระบบ AI ให้ลูกค้าใช้ ความเสี่ยงหลักมีอะไรบ้าง แต่ละข้อแก้อย่างไร และใครในทีมต้องเป็นเจ้าของ
 

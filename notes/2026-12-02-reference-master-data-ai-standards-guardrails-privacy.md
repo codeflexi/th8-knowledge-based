@@ -10,9 +10,9 @@ related: [[2026-11-24-data-governance-14-topics-ai-era]], [[2026-12-01-ai-guardr
 
 # ข้อมูลสะอาด กติกาชัด ด่านต่อกัน: สี่ภาพเรื่องข้อมูล มาตรฐาน AI guardrails และ privacy
 
-**Infographic:** [reference-master-data-ai-standards-guardrails-privacy-infographic.html](../assets/reference-master-data-ai-standards-guardrails-privacy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/U5YvNXytKrxNBVdak8cHmX) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [reference-master-data-ai-standards-guardrails-privacy-infographic.html](../assets/reference-master-data-ai-standards-guardrails-privacy-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/reference-master-data-ai-standards-guardrails-privacy-infographic.html)
 
-**Replica:** [reference-master-data-ai-standards-guardrails-privacy-replica.html](../assets/reference-master-data-ai-standards-guardrails-privacy-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/ULPJSZU6YRcfQqzABMaXqp) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [reference-master-data-ai-standards-guardrails-privacy-replica.html](../assets/reference-master-data-ai-standards-guardrails-privacy-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/reference-master-data-ai-standards-guardrails-privacy-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** ก่อนต่อ AI เข้ากับข้อมูลลูกค้า ต้องเตรียมอะไรบ้าง ข้อมูลต้องพร้อมแค่ไหน กติกาไหนบังคับจริง และด่านควบคุมต้องอยู่ตรงไหน
 

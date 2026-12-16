@@ -10,9 +10,9 @@ related: [[2026-11-11-eea-part20-capability-maturity-coherence]], [[2026-11-11-e
 
 # 5 วิธีประเมินความ maturity และคุณค่าของ Enterprise Architecture
 
-**Infographic:** [ea-maturity-assessment-infographic.html](../assets/ea-maturity-assessment-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/Vot16gyBKEnTnkgD3QDUXv) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [ea-maturity-assessment-infographic.html](../assets/ea-maturity-assessment-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ea-maturity-assessment-infographic.html)
 
-**Replica:** [ea-maturity-replica.html](../assets/ea-maturity-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/5uWJjj8Npdna3VdmYZXNMP) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Replica:** [ea-maturity-replica.html](../assets/ea-maturity-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/ea-maturity-replica.html)
 
 ## สรุปหน้าเดียว
 

@@ -10,9 +10,9 @@ related: [[2026-12-04-workflow-vs-agent-refund]], [[2026-11-11-multi-agent-orche
 
 # 6 รูปแบบออกแบบ agent — เลือกแบบที่ง่ายที่สุดที่งานยังผ่าน
 
-**Infographic:** [2026-12-04-six-agent-patterns-infographic.html](../assets/2026-12-04-six-agent-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/UmJXabjAfTux7BztLaypH6) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-six-agent-patterns-infographic.html](../assets/2026-12-04-six-agent-patterns-infographic.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-six-agent-patterns-infographic.html)
 
-**Infographic:** [2026-12-04-six-agent-patterns-replica.html](../assets/2026-12-04-six-agent-patterns-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://claude.ai/artifact/F5p7usaCtKA8NTCopxXaqw) (ส่วนตัว ต้องแชร์ก่อนให้คนอื่นเปิด)
+**Infographic:** [2026-12-04-six-agent-patterns-replica.html](../assets/2026-12-04-six-agent-patterns-replica.html) (เปิดในเบราว์เซอร์) · [เวอร์ชันออนไลน์](https://codeflexi.github.io/th8-knowledge-based/assets/2026-12-04-six-agent-patterns-replica.html)
 
 > **คำถามที่เรื่องนี้ตอบ:** งาน AI ชิ้นนี้ต้องใช้ agent อิสระจริงไหม หรือแค่ต่อขั้นตอนให้ดีก็พอ
 
