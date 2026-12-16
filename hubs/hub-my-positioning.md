@@ -1,7 +1,7 @@
 ---
 title: Hub — จุดขายของผม (ลูกค้า · สัมภาษณ์งาน)
 type: hub
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [#hub, #career, #positioning, #consulting]
 ---
 
@@ -117,6 +117,66 @@ tags: [#hub, #career, #positioning, #consulting]
 - คำตอบข้อ 7 (ใคร · บทบาท · คำตอบ): [ใส่เรื่องจริงของคุณ]
 - ประโยคเปิดตัว 7 วินาที (ร่าง 2026-12-15 · ยืนยันด้วยคำตอบข้อ 7): "ผมช่วยให้ทุกฝ่ายในห้อง ชี้กล่องเดียวกันได้ภายใน 90 นาทีครับ" · อีก 3 แบบและสคริปต์ทำให้ดู 2 นาที อยู่ในหน้า HTML ด้านบน
 - เคสที่ทำจนจบ (สถานการณ์ → สิ่งที่ตัดสินใจ → ตัวเลขก่อน/หลัง → บทเรียน): [ใส่เรื่องจริงของคุณ]
+
+## Replica ที่เกี่ยวข้อง (27 หน้า · 2026-12-16)
+ภาพต้นฉบับที่ทำใหม่เป็นภาษาไทย (Replica) จากโน้ตที่ hub นี้ใช้เป็นหลักฐาน จัดตามจุดขาย เลย์เอาต์เป็นงานออกแบบของผู้เขียนต้นฉบับ เครดิตอยู่ท้ายแต่ละหน้า
+
+**ท่าไม้ตาย: กติกาการตัดสินใจ**
+
+| Replica | โน้ต |
+|---|---|
+| [ใครตัดสินอะไรในค้าปลีก](../assets/retail-decision-authority-replica.html) | [[2026-11-18-retail-decision-authority-engineering]] |
+| [AI คิด กติกาคุม ระบบลงมือ](../assets/2026-12-14-probabilistic-ai-deterministic-th8.html) | [[2026-12-14-probabilistic-ai-deterministic-world]] |
+| [agent คิดและเสนอ ไม่ถือสิทธิ์](../assets/2026-12-13-agent-reasoning-execution-th8.html) | [[2026-12-13-agent-reasoning-vs-privileged-execution]] |
+| [Data governance ห้าวง · decision rights](../assets/2026-12-13-dg-framework-th8.html) | [[2026-12-13-data-governance-whole-framework-rings]] |
+| [Decision architecture](../assets/decision-architecture-strategic-capability-replica.html) | [[2026-11-19-decision-architecture-strategic-capability]] |
+| [AI Handoff · รับผิดชอบโดยไม่มีอำนาจ](../assets/ai-handoff-replica.html) | [[2026-12-01-accountability-without-authority-ai-handoff]] |
+
+**ท่าไม้ตาย: ภาพเดียวที่ทุกฝ่ายเห็นตรงกัน**
+
+| Replica | โน้ต |
+|---|---|
+| [พูดภาษา CEO · CIO · CFO](../assets/ea-function-influences-ceo-cio-cfo-replica.html) | [[2026-11-23-ea-function-influences-ceo-cio-cfo]] |
+| [จากผู้นำเทคนิคสู่อิทธิพลระดับองค์กร](../assets/2026-12-13-ea-influence-th8.html) | [[2026-12-13-technical-leadership-to-enterprise-influence]] |
+| [จาก Solution สู่ Enterprise Architect](../assets/transition-to-ea-replica.html) | [[2026-11-16-transition-to-ea-executive-operating-tools]] |
+| [10 เครื่องมือหน้าเดียวสำหรับผู้บริหาร](../assets/executive-operating-tools-replica.html) | [[2026-11-16-transition-to-ea-executive-operating-tools]] |
+| [EA transition · เชื่อมทุกชั้น](../assets/ea-transition-domain-to-enterprise-replica.html) | [[2026-11-23-ea-transition-domain-to-enterprise-leadership]] |
+| [Field CTO operating model](../assets/field-cto-operating-model-replica.html) | [[2026-11-18-field-cto-operating-model]] |
+
+**พิสูจน์เงินและวัดผล**
+
+| Replica | โน้ต |
+|---|---|
+| [EA → EBITDA](../assets/ea-to-ebitda-replica.html) | [[2026-11-17-ea-investments-to-ebitda]] |
+| [EA วัดด้วยมูลค่าธุรกิจ](../assets/ea-value-realization-th8.html) | [[2026-12-03-ea-value-realization-governance]] |
+| [ต้นทุน AI ทั้งเหนือและใต้น้ำ](../assets/2026-12-14-total-cost-of-ai-ownership-th8.html) | [[2026-12-14-total-cost-of-ai-ownership]] |
+| [AI pilot กับระบบจริง](../assets/2026-12-14-ai-pilot-vs-implementation-th8.html) | [[2026-12-14-ai-pilot-vs-actual-implementation]] |
+| [5 คำถามความเสี่ยงโครงการ](../assets/project-risk-act-deadline-replica.html) | [[2026-11-23-project-risk-five-questions-act-deadline]] |
+
+**ข้อมูลเชื่อได้ (ตัวเลขชุดเดียว)**
+
+| Replica | โน้ต |
+|---|---|
+| [Own Your Ontology](../assets/2026-12-08-own-your-ontology-th8.html) | [[2026-12-08-own-your-ontology]] |
+| [agent ตอบผิดเพราะขาด context สามชั้น](../assets/2026-12-04-agent-context-gaps-replica.html) | [[2026-12-04-agent-wrong-answers-three-context-gaps]] |
+| [9 แนวคิดข้อมูลพร้อมใช้กับ AI](../assets/2026-12-09-nine-concepts-ai-ready-data-th8.html) | [[2026-12-09-nine-concepts-ai-ready-data]] |
+| [ทักษะ · บริบท · ข้อมูล](../assets/ai-skills-context-data-replica.html) | [[2026-12-02-ai-skills-context-engineering-data-architecture]] |
+| [Ontology เชื่อมชิ้นส่วน agent](../assets/ontology-connective-tissue-replica.html) | [[2026-12-03-ontology-connective-tissue-agentic-ai]] |
+
+**ทีมและการส่งมอบ**
+
+| Replica | โน้ต |
+|---|---|
+| [ทีม FDE ภายใน 6 ชั้น](../assets/internal-fde-team-replica.html) | [[2026-12-03-internal-fde-team-six-layers]] |
+| [กลไกการทำงานของทีม EA](../assets/ea-team-mechanisms-replica.html) | [[2026-11-30-ea-team-50-operational-mechanisms]] |
+
+**สถาปัตยกรรมอ้างอิง**
+
+| Replica | โน้ต |
+|---|---|
+| [App modernization blueprint](../assets/app-modernization-blueprint-replica.html) | [[2026-11-13-enterprise-app-modernization-blueprint]] |
+| [AI agent reference architecture](../assets/ai-agent-reference-architecture-replica.html) | [[2026-11-16-ai-agent-reference-architecture]] |
+| [Newsroom multi-agent](../assets/newsroom-multi-agent-replica.html) | [[2026-11-16-newsroom-multi-agent-architecture]] |
 
 ## คำถามที่มักโดนถาม + แนวตอบ
 - **"คุณต่างจากที่ปรึกษาทั่วไปยังไง"** → ผมพิสูจน์ด้วยของที่รันได้และตัวเลขที่ตรวจแล้ว ไม่ใช่สไลด์ 10 โดเมน
